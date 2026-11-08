@@ -10,10 +10,13 @@
 param(
   [int]$Samples = 5,
   [int]$FirstSample = 1,
-  [int]$GapSeconds = 20
+  [int]$GapSeconds = 20,
+  # Extended diagnostics (hashes the running executable, 90 s heartbeat). Off by default: a release start does neither.
+  [switch]$Diagnostics
 )
 $ErrorActionPreference = 'Stop'
 Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+if ($Diagnostics) { $env:DS1TR_STARTUP_DIAGNOSTICS = '1' } else { Remove-Item Env:DS1TR_STARTUP_DIAGNOSTICS -ErrorAction SilentlyContinue }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $desktop = Join-Path $repo 'apps\desktop'
 $base = Join-Path $desktop 'release\win-unpacked'
@@ -73,7 +76,8 @@ function Invoke-Start($exe, $ud, $label) {
     $lines = Read-Log $logFile
     $new = @($lines | Select-Object -Skip $lines0)
     if (-not $completeAt -and ($new | Where-Object { $_.p -eq 'STARTUP_COMPLETE' })) { $completeAt = $sw.Elapsed.TotalSeconds }
-    if ($completeAt -and (($new | Where-Object { $_.p -eq 'EXECUTABLE_IDENTITY' }) -or ($sw.Elapsed.TotalSeconds - $completeAt) -gt 9)) { break }
+    $waitFor = if ($Diagnostics) { 9 } else { 24 }
+    if ($completeAt -and (($Diagnostics -and ($new | Where-Object { $_.p -eq 'EXECUTABLE_IDENTITY' })) -or ($sw.Elapsed.TotalSeconds - $completeAt) -gt $waitFor)) { break }
     Start-Sleep -Milliseconds 250
   }
   $new = @((Read-Log $logFile) | Select-Object -Skip $lines0)
@@ -82,6 +86,7 @@ function Invoke-Start($exe, $ud, $label) {
   $boot = $new | Where-Object { $_.p -eq 'ELECTRON_BOOT' } | Select-Object -First 1
   $complete = $new | Where-Object { $_.p -eq 'STARTUP_COMPLETE' } | Select-Object -First 1
   $ident = $new | Where-Object { $_.p -eq 'EXECUTABLE_IDENTITY' } | Select-Object -First 1
+  $hashLines = @($new | Where-Object { $_.p -eq 'EXECUTABLE_IDENTITY' }).Count
   $timing = $new | Where-Object { $_.p -eq 'BACKEND_TIMING' } | Select-Object -First 1
   $bbooth = $new | Where-Object { $_.p -eq 'BACKEND_BOOT' } | Select-Object -First 1
   $beats = @($new | Where-Object { $_.p -eq 'HEARTBEAT' })
@@ -97,7 +102,7 @@ function Invoke-Start($exe, $ud, $label) {
     startupMs = if ($boot -and $complete) { [int](([DateTimeOffset]::Parse($complete.t)) - $bootAt).TotalMilliseconds } else { $null }
     backendSpawnCallMs = $timing.spawnCallMs; backendSpawnEventMs = $timing.spawnEventMs; backendFirstOutputMs = $timing.firstOutputMs; backendReadyMs = $timing.totalMs; backendBootUptimeMs = $bbooth.bootUptimeMs
     firstRun = if ($boot) { ($new | Where-Object { $_.p -eq 'FIRST_RUN' } | Select-Object -First 1).reasons } else { $null }
-    exeSha256 = $ident.sha256; hashMs = $ident.hashMs
+    exeSha256 = $ident.sha256; hashMs = $ident.hashMs; executableHashLines = $hashLines; heartbeats = $beats.Count
     physFreeBeforeMB = $before.physFreeMB; commitBeforePct = $before.commitPct; commitBeforeMB = $before.commitUsedMB; commitLimitMB = $before.commitLimitMB; pagefileMB = $before.pagefileMB; pagefileUsedMB = $before.pagefileUsedMB
     bootPhysFreeMB = $boot.physFreeMB; bootCommitPct = $boot.commitPct
     minPhysFreeMB = if ($beats) { ($beats | Measure-Object physFreeMB -Minimum).Minimum } else { $null }
@@ -135,7 +140,7 @@ for ($i = $FirstSample; $i -lt ($FirstSample + $Samples); $i++) {
   $second = Invoke-Start $portable $ud 'second'
   $ledger += [pscustomobject]@{ sha256 = $sha; sample = $i; portableSha256 = $wrapperSha; firstRunAt = (Get-Date).ToString('o') }
   $ledger | ConvertTo-Json -Depth 4 | Set-Content $ledgerFile -Encoding UTF8
-  $results += [pscustomobject]@{ sample = $i; innerExeSha256 = $sha; portableSha256 = $wrapperSha; state = $kind; sha256LoggedByApp = $first.exeSha256; hashMatches = ($first.exeSha256 -eq $sha); first = $first; second = $second }
+  $results += [pscustomobject]@{ sample = $i; innerExeSha256 = $sha; portableSha256 = $wrapperSha; state = $kind; sha256LoggedByApp = $first.exeSha256; hashMatches = if ($Diagnostics) { ($first.exeSha256 -eq $sha) } else { $null }; first = $first; second = $second }
   $results | ConvertTo-Json -Depth 6 | Set-Content $resultsFile -Encoding UTF8
   Write-Host ("  first : loaderDelay {0} ms, launch->firstJS {1} ms, startup {2} ms, backend spawn {3}/{4} ms, norton cpu {5}s read {6} MB" -f $first.loaderDelayMs, $first.launchToFirstJsMs, $first.startupMs, $first.backendSpawnCallMs, $first.backendReadyMs, $first.nortonCpuS, $first.nortonReadMB)
   Write-Host ("  second: loaderDelay {0} ms, launch->firstJS {1} ms, startup {2} ms, backend spawn {3}/{4} ms, norton cpu {5}s read {6} MB" -f $second.loaderDelayMs, $second.launchToFirstJsMs, $second.startupMs, $second.backendSpawnCallMs, $second.backendReadyMs, $second.nortonCpuS, $second.nortonReadMB)
