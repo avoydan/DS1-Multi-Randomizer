@@ -1,5 +1,7 @@
 # Startup diagnostics, first-launch freeze investigation
 
+> **Update, 2026-11-08 evening:** a stall occurred during diagnostic work and was partially captured: see `docs/incidents/2026-11-08-system-stall.md`. It involves an application that had completed its start normally, and it supersedes the 'fresh executable plus memory' framing below; the 0.42.3 hardening candidate is **not cleared** by it.
+
 Status (2026-11-08, desktop 0.42.1-qa.1): **NARROWED, not yet explained.** Two full-Windows freezes were seen on the owner's PC right after a fresh Setup install. This page records what the code does at start, what the Windows logs say, what was measured, what was changed (instrumentation and hardening, none of which is claimed to be the cure) and the one controlled physical test that follows.
 
 ## What is known
