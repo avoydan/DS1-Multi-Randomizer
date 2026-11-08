@@ -99,7 +99,8 @@ const cursorHelperCsproj = await readFile(path.join(repositoryRoot, 'tools', 'ga
 const cursorHelperVersion = /<Version>([^<]+)<\/Version>/u.exec(cursorHelperCsproj)?.[1];
 const randomizerVersion = (await readJson(path.join(repositoryRoot, 'engines', 'combined', 'vendor', 'package.json'))).version;
 const fileVersionOf = (info) => (info?.fileVersion ?? '').split('.').slice(0, 3).join('.');
-if (infoOf(mainExe) && fileVersionOf(infoOf(mainExe)) !== version) fail('versions', `the application executable says ${infoOf(mainExe).fileVersion}, package.json says ${version}`);
+// A prerelease identity (0.42.1-qa.1, the internal diagnostic builds) is written in full into the executable's version string; a numeric one is compared by its first three parts.
+if (infoOf(mainExe) && infoOf(mainExe).fileVersion !== version && fileVersionOf(infoOf(mainExe)) !== version) fail('versions', `the application executable says ${infoOf(mainExe).fileVersion}, package.json says ${version}`);
 if (infoOf(fogHostExe) && fileVersionOf(infoOf(fogHostExe)) !== fogVersion) fail('versions', `FogHost.exe says ${infoOf(fogHostExe).fileVersion}, FogHost.csproj says ${fogVersion}`);
 if (infoOf(legacyFogHostExe) && fileVersionOf(infoOf(legacyFogHostExe)) !== legacyFogHostPin.version) fail('versions', `legacy FogHost.exe says ${infoOf(legacyFogHostExe).fileVersion}, source pin says ${legacyFogHostPin.version}`);
 if (infoOf(gameCursorHelperExe) && fileVersionOf(infoOf(gameCursorHelperExe)) !== cursorHelperVersion) fail('versions', `GameCursorHelper.exe says ${infoOf(gameCursorHelperExe).fileVersion}, GameCursorHelper.csproj says ${cursorHelperVersion}`);

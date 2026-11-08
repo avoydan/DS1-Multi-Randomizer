@@ -1,3 +1,6 @@
+import { firstRun, userDataDir as bootUserData } from './startupBoot.js';
+import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
+import { breadcrumb, markStartComplete, stage, startHeartbeat } from './startupLog.js';
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -97,13 +100,38 @@ async function stopBackend(): Promise<void> {
   }
 }
 
-async function startBackend(): Promise<void> {
+/** At most one backend child exists and at most one start is in progress: a second call while a start is running joins it instead of spawning another process. */
+let backendStarting: Promise<void> | null = null;
+function startBackend(): Promise<void> {
+  if (!backendStarting) backendStarting = launchBackend().finally(() => { backendStarting = null; });
+  return backendStarting;
+}
+
+async function launchBackend(): Promise<void> {
   if (!app.isPackaged) return;
-  await stopBackend();
   backendError = null;
+  const outcome = await startWithRetry({
+    attempt: spawnBackendOnce,
+    sleep: (ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms); }),
+    onRetry: (next, delayMs, error) => {
+      breadcrumb('BACKEND_RETRY', 'INFO', { attempt: next, delayMs, reason: error.slice(0, 120) });
+      desktopLog.write('warning', `backend start attempt ${next - 1} failed on a file access error; trying again in ${delayMs} ms`, 'BACKEND_RETRY');
+    },
+  });
+  if (!outcome.ok && outcome.error) {
+    backendError = outcome.error;
+    desktopLog.write('error', `backend startup problem: ${backendError}`, 'BACKEND_UNAVAILABLE');
+  }
+  breadcrumb('BACKEND_OUTCOME', outcome.ok ? 'INFO' : 'FAIL', { attempts: outcome.attempts });
+}
+
+/** One attempt: the previous child (if any) is stopped and gone before the new one is spawned, so at most one backend process exists at any time. */
+async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptResult> {
+  await stopBackend();
   sessionToken = randomUUID();
   const entry = path.join(runtimeRoot, 'apps', 'backend', 'dist', 'server.js');
   const dataTool = path.join(runtimeRoot, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool', 'DsrDataTool.exe');
+  const began = Date.now();
   const child = spawn(process.execPath, [entry], {
     cwd: app.getPath('userData'),
     env: {
@@ -126,30 +154,37 @@ async function startBackend(): Promise<void> {
     windowsHide: true,
   });
   backend = child;
+  breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid: child.pid ?? null, attempt: attemptNumber });
+  child.once('exit', (code, signal) => breadcrumb('BACKEND_CHILD', 'INFO', { event: 'exit', childPid: child.pid ?? null, code, signal }));
   desktopLog.write('info', 'backend process started');
   let output = '';
   let errors = '';
-  await new Promise<void>((resolve) => {
+  let listening = false;
+  let exited = false;
+  return new Promise<BackendAttemptResult>((resolve) => {
     const timeout = setTimeout(() => finish(say('backendTimeout')), 15000);
     let finished = false;
     function finish(error?: string): void {
       if (finished) return;
       finished = true;
       clearTimeout(timeout);
-      if (error) { backendError = `${error}${errors ? ` ${errors.slice(-500)}` : ''}`; desktopLog.write('error', `backend startup problem: ${backendError}`, 'BACKEND_UNAVAILABLE'); }
-      resolve();
+      if (!error) { resolve({ ok: true }); return; }
+      const message = `${error}${errors ? ` ${errors.slice(-500)}` : ''}`;
+      resolve({ ok: false, error: message, retryable: isRetryableBackendFailure({ exited, elapsedMs: Date.now() - began, stderr: errors }) });
     }
     child.stdout?.on('data', (chunk: Buffer) => {
-      output += chunk.toString();
+      if (listening) return;
+      output = (output + chunk.toString()).slice(-4096);
       const match = output.match(/\[backend\] http:\/\/127\.0\.0\.1:(\d+)/);
-      if (match) { backendUrl = `http://127.0.0.1:${match[1]}/api`; desktopLog.write('info', 'backend is listening'); finish(); }
+      if (match) { listening = true; backendUrl = `http://127.0.0.1:${match[1]}/api`; desktopLog.write('info', 'backend is listening'); breadcrumb('BACKEND_READY', 'INFO', { port: Number(match[1]) }); finish(); }
     });
-    child.stderr?.on('data', (chunk: Buffer) => { errors += chunk.toString(); });
+    child.stderr?.on('data', (chunk: Buffer) => { errors = (errors + chunk.toString()).slice(-4096); });
     child.on('error', (error) => finish(say('backendCannotStart', { reason: error.message })));
     child.on('exit', (code) => {
+      exited = true;
       backendUrl = null;
       finish(say('backendExited', { code: String(code) }));
-      if (finished && !backendError) backendError = `${say('backendExited', { code: String(code) })}${errors ? ` ${errors.slice(-500)}` : ''}`;
+      if (finished && listening) backendError = `${say('backendExited', { code: String(code) })}${errors ? ` ${errors.slice(-500)}` : ''}`;
     });
   });
 }
@@ -248,6 +283,10 @@ async function createWindow(): Promise<void> {
     if (isMainFrame && !isAllowedRendererNavigation(url, allowedRendererUrl)) event.preventDefault();
   });
   win.on('closed', () => { if (mainWindow === win) mainWindow = null; });
+  win.webContents.on('did-finish-load', () => breadcrumb('RENDERER_READY', 'INFO'));
+  win.webContents.on('render-process-gone', (_event, details) => breadcrumb('RENDERER_GONE', 'FAIL', { reason: details.reason, exitCode: details.exitCode }));
+  win.on('unresponsive', () => breadcrumb('WINDOW_UNRESPONSIVE', 'FAIL'));
+  win.on('responsive', () => breadcrumb('WINDOW_RESPONSIVE', 'INFO'));
   win.webContents.on('before-input-event', (event, input) => {
     if (!isDevToolsShortcut(input)) return;
     event.preventDefault();
@@ -361,20 +400,38 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
   exists: (target) => access(target).then(() => true, () => false),
 }));
 
-app.whenReady().then(async () => {
-  await loadBuildInfo();
-  await loadSettings();
-  if (settings.freeCursorInMenus === true) await cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10');
-  if (buildDistribution !== 'github') {
-    const distribution = buildDistribution === 'nexus' ? 'nexus' : 'unavailable';
-    inertUpdates = createInertUpdateOperations(unavailableUpdateState({ distribution, currentVersion: app.getVersion(), autoCheck: settings.updates?.autoCheck !== false, nexusPageUrl }));
-  }
-  desktopLog.write('info', `DS1 Multi Randomizer ${app.getVersion()} started (${installModeOf(app.isPackaged, process.env)}, ${buildChannel} channel, ${buildDistribution} distribution), language ${currentLanguage()}`);
-  await startBackend();
-  updates = await createUpdates();
-  await createWindow();
-  scheduleUpdateChecks();
-}).catch((error) => { dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });
+// One application instance per user data folder: a second start (a double click while the first window is still coming up, the installer's "run after finish" plus a shortcut)
+// asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/STARTUP_DIAGNOSTICS.md).
+const singleInstance = app.requestSingleInstanceLock();
+breadcrumb('SINGLE_INSTANCE_LOCK', 'INFO', { acquired: singleInstance });
+app.on('child-process-gone', (_event, details) => breadcrumb('CHILD_PROCESS_GONE', 'FAIL', { type: details.type, reason: details.reason, exitCode: details.exitCode }));
+if (!singleInstance) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    breadcrumb('SECOND_INSTANCE', 'INFO');
+    if (mainWindow) { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.show(); mainWindow.focus(); }
+  });
+  app.whenReady().then(async () => {
+    breadcrumb('ELECTRON_READY', 'INFO');
+    startHeartbeat(2000, 45, { extra: () => ({ appProcesses: app.getAppMetrics().length, backendAlive: backend !== null && backend.exitCode === null }) });
+    await stage('BUILD_INFO', loadBuildInfo);
+    await stage('SETTINGS_LOAD', loadSettings);
+    if (settings.freeCursorInMenus === true) await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true });
+    else breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false });
+    if (buildDistribution !== 'github') {
+      const distribution = buildDistribution === 'nexus' ? 'nexus' : 'unavailable';
+      inertUpdates = createInertUpdateOperations(unavailableUpdateState({ distribution, currentVersion: app.getVersion(), autoCheck: settings.updates?.autoCheck !== false, nexusPageUrl }));
+    }
+    desktopLog.write('info', `DS1 Multi Randomizer ${app.getVersion()} started (${installModeOf(app.isPackaged, process.env)}, ${buildChannel} channel, ${buildDistribution} distribution), language ${currentLanguage()}`);
+    await stage('BACKEND_START', startBackend);
+    updates = await stage('UPDATER_INIT', createUpdates, { distribution: buildDistribution });
+    await stage('WINDOW_CREATE', createWindow);
+    scheduleUpdateChecks();
+    markStartComplete(bootUserData, app.getVersion());
+    breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none' });
+  }).catch((error) => { breadcrumb('STARTUP_FAILED', 'FAIL', { error: String(error).slice(0, 200) }); dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });
+}
 app.on('before-quit', (event) => {
   if (quitting) return;
   event.preventDefault();

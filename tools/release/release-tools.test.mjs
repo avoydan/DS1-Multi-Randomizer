@@ -51,7 +51,7 @@ test('Nexus packaging is a separate unsigned local target with no inherited GitH
   const nexusConfig = await read('apps', 'desktop', 'electron-builder.nexus.yml');
   const packager = await read('apps', 'desktop', 'scripts', 'package-win.mjs');
   const verifier = await read('tools', 'release', 'release-verify.mjs');
-  assert.match(packageJson.version, /^\d+\.\d+\.\d+$/u);
+  assert.match(packageJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/u, 'a release version, or an internal prerelease identity such as 0.42.1-qa.1');
   assert.equal(packageJson.scripts['package:win:github'], 'node scripts/package-win.mjs --distribution=github');
   assert.equal(packageJson.scripts['package:win:nexus'], 'node scripts/package-win.mjs --distribution=nexus');
   assert.match(nexusConfig, /^extends: electron-builder\.yml$/mu);

@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { trackChild } from '../core/breadcrumb.js';
 import type { ChildProcess, SpawnOptions } from 'node:child_process';
 
 export type DsrDataToolCommand = 'scan' | 'patch-enemies';
@@ -78,6 +79,7 @@ export class DsrDataToolExecutor {
         return;
       }
 
+      trackChild('DsrDataTool', child);
       onEvent?.({ type: 'progress', command, status: 'started' });
       let stdout = '';
       let stderr = '';
