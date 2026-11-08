@@ -11,14 +11,14 @@ Corrected 2026-11-08 from the owner's statement.
 | `apps/desktop/assets/branding/ds1tr-icon-source.png` (800 x 800 crop of the approved asset sheet; first version added 2026-10-06, replaced by the crop on 2026-10-08, commit `44d353b`) | master of the application icon | OpenAI / ChatGPT, for this project |
 | `apps/desktop/build/icon.ico` | executable, installer and window icon | derived from the artwork above by `scripts/make-icon.ps1`; nothing added |
 | `apps/desktop/src/assets/branding/app-mark.png` (256 x 256) | the mark in the About view | a scaled version of the same artwork |
-| `docs/ui-redesign/ds1tr-ui-redesign-mockup.png`, `docs/ui-redesign/ds1tr-ui-redesign-banners.png` | the design mockup and the category banner sheet of the redesign; the tracked source of the placeholder crops | OpenAI / ChatGPT, for this project |
-| `apps/desktop/assets/ui/**` and `apps/desktop/assets/branding/brand-bonfire-sword.jpg` (the slots listed in `apps/desktop/assets/ui/ASSETS.md`) | header art, category headers, tab icons, decorations | **today: placeholder crops** of the two images above made by `apps/desktop/scripts/make-ui-art.ps1` (only regions without text); **final: the individual production assets** generated for this project by OpenAI / ChatGPT, dropped into the same slots |
+| `docs/ui-redesign/ds1tr-ui-redesign-mockup.png`, `docs/ui-redesign/ds1tr-ui-redesign-banners.png` | the design mockup and the category banner sheet of the redesign; **design reference only** (no shipped file is cut from them since the production assets were integrated) | OpenAI / ChatGPT, for this project |
+| `apps/desktop/assets/ui/**` and `apps/desktop/assets/branding/brand-bonfire-sword.webp` (the 24 slots listed in `apps/desktop/assets/ui/ASSETS.md`) | header art, category headers, tab icons, decorations | **production assets**: independent artwork generated for this project by OpenAI / ChatGPT on 2026-11-08 at the owner's request (generation notes in `apps/desktop/assets/ui/GENERATION_NOTES.md`: "built-in OpenAI image generation", original painterly dark-fantasy direction, no UI text, watermark, border, franchise logo or copied game artwork); delivered as full-size PNG, shipped as optimized WebP made by `apps/desktop/scripts/optimize-ui-art.py` |
 
 ## Rules for the art
 
 - It carries **no text**: every label is real HTML text (Polish, English, accessibility, scaling).
 - Unrelated decorations are separate files, placed and cropped independently by CSS; transparent PNG/WebP where transparency helps.
-- A production asset replaces a placeholder by taking its name in the same folder (`ASSETS.md`); the provenance above covers it without a new record, as long as it is generated for this project by the owner's request. Anything from another source gets its own row here before it is committed.
+- An asset replaces another by taking its slot name in the same folder (`ASSETS.md`); the provenance above covers it as long as it is generated for this project at the owner's request. Anything from another source gets its own row here before it is committed.
 - No web fonts: headings use the operating system's serif fonts.
 
 ## Notes

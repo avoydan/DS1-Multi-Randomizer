@@ -151,13 +151,13 @@ test('the interface art is a set of named slots with a manifest: every slot has 
   assert.equal(new Set(slots).size, slots.length);
   for (const slot of slots) {
     const found = ['png', 'webp', 'jpg', 'jpeg'].some((extension) => existsSync(path.join(desktop, 'assets', `${slot}.${extension}`)));
-    assert.ok(found, `${slot}: no file (placeholder or production asset)`);
+    assert.ok(found, `${slot}: no file`);
   }
   const art = source('art.ts');
   for (const id of ['items', 'combat', 'transitions', 'world', 'keys', 'progress', 'extras']) assert.ok(art.includes(`ui/category-headers/${id}-artwork`) && art.includes(`ui/category-headers/${id}-backdrop`), `art.ts misses the ${id} header slots`);
   for (const id of ['items', 'combat', 'transitions', 'world', 'keys', 'extras']) assert.ok(art.includes(`ui/tab-icons/${id}`), `art.ts misses the ${id} tab icon`);
   for (const slot of ['ui/decor/header-ruins-moon', 'ui/decor/soul-flowers', 'ui/decor/summary-ruins', 'branding/brand-bonfire-sword']) assert.ok(art.includes(slot) && slots.includes(slot), `${slot}`);
-  for (const stale of ['src/assets/ui']) assert.ok(!existsSync(path.join(desktop, stale)), `${stale} is the old placeholder folder`);
+  for (const stale of ['src/assets/ui']) assert.ok(!existsSync(path.join(desktop, stale)), `${stale} is the old placeholder folder (no crop of a mockup is shipped)`);
   const provenance = readFileSync(path.join(desktop, 'assets', 'branding', 'PROVENANCE.md'), 'utf8');
   assert.match(provenance, /AI-GENERATED PROJECT ASSET/u);
   assert.match(provenance, /OpenAI \/ ChatGPT/u);
@@ -175,4 +175,26 @@ test('one common header component serves every category, and no category header 
   assert.equal((panels.match(/<CategoryBanner /gu) ?? []).length, 2, 'the category header and the Progress group header share the component');
   assert.doesNotMatch(panels, /function CategoryBanner|banner-artwork|banner-backdrop/u, 'no second implementation of the header');
   assert.match(banner, /\{compact \? <h3>\{title\}<\/h3> : <h2>\{title\}<\/h2>\}<p>\{note\}<\/p>/u, 'title and description are real text');
+});
+
+test('the production art is integrated: no placeholder crop is left, every slot is an optimized WebP within a size budget, and the manifest says so', () => {
+  const desktop = path.join(here, '..', '..');
+  const slotFiles = [];
+  const walk = (dir) => { for (const entry of readdirSync(dir, { withFileTypes: true })) { const full = path.join(dir, entry.name); if (entry.isDirectory()) walk(full); else slotFiles.push(full); } };
+  walk(path.join(desktop, 'assets', 'ui'));
+  const images = slotFiles.filter((file) => /\.(png|webp|jpe?g)$/iu.test(file));
+  assert.equal(images.length, 23, 'exactly the 23 slot files of assets/ui (the 24th, the brand sword, is in assets/branding)');
+  for (const file of images) assert.match(file, /\.webp$/u, `${file}: the shipped art is WebP (no leftover placeholder JPEG/PNG)`);
+  assert.ok(!existsSync(path.join(desktop, 'assets', 'branding', 'brand-bonfire-sword.jpg')) && existsSync(path.join(desktop, 'assets', 'branding', 'brand-bonfire-sword.webp')));
+  const sword = path.join(desktop, 'assets', 'branding', 'brand-bonfire-sword.webp');
+  images.push(sword);
+  let total = 0;
+  for (const file of images) { const bytes = readFileSync(file).length; total += bytes; assert.ok(bytes < 200 * 1024, `${file}: ${Math.round(bytes / 1024)} KB is over the 200 KB budget of one slot`); }
+  assert.ok(total < 2 * 1024 * 1024, `the art weighs ${Math.round(total / 1024)} KB (budget 2 MB)`);
+  const manifest = readFileSync(path.join(desktop, 'assets', 'ui', 'ASSETS.md'), 'utf8');
+  assert.doesNotMatch(source('art.ts'), /assets\/\*\*\/\*/u, 'the loader bundles the art slots only, never the whole assets folder (the icon source would end up in dist)');
+  assert.match(manifest, /all 24 slots hold the PRODUCTION assets/u);
+  assert.doesNotMatch(manifest, /PLACEHOLDERS/u);
+  assert.ok(!existsSync(path.join(desktop, 'scripts', 'make-ui-art.ps1')), 'the crop generator of the placeholders is gone');
+  assert.ok(existsSync(path.join(desktop, 'scripts', 'optimize-ui-art.py')) && existsSync(path.join(desktop, 'assets', 'ui', 'GENERATION_NOTES.md')));
 });
