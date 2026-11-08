@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { HEADER_ART, TAB_ART } from './art';
+import { DECOR, TAB_ART } from './art';
 import { TAB_IDS, changedAmong, tabById, type TabId } from './layout';
 import type { RandomizerConfig } from '@ds1tr/contracts';
 
@@ -15,9 +15,9 @@ interface Props {
 export function AppHeader({ tabs, tab, onTab, config }: Props) {
   const { t } = useTranslation();
   return (
-    <header className="app-header" style={{ ['--header-ruins' as string]: `url(${HEADER_ART.ruins})` }}>
+    <header className="app-header" style={{ ['--header-ruins' as string]: `url(${DECOR.headerRuinsMoon})` }}>
       <div className="brand-block">
-        <img className="brand-sword" src={HEADER_ART.sword} alt="" aria-hidden="true" draggable={false} />
+        <img className="brand-sword" src={DECOR.brandBonfireSword} alt="" aria-hidden="true" draggable={false} />
         <div className="brand-text">
           <span className="brand-top">{t('app.brand.top')}</span>
           <strong className="brand-name">{t('app.brand.name')}</strong>

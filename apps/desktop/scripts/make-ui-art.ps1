@@ -1,4 +1,6 @@
-# Regenerates the interface art of the redesign (apps/desktop/src/assets/ui/) from the TRACKED source artwork:
+# PLACEHOLDER ART: regenerates the interface art of the redesign (apps/desktop/assets/ui/, apps/desktop/assets/branding/brand-bonfire-sword.jpg) from the TRACKED concept artwork.
+# The final version uses the individual production assets listed in apps/desktop/assets/ui/ASSETS.md; this script only keeps the placeholders reproducible.
+# The artwork was generated for this project by OpenAI / ChatGPT at the owner's request (apps/desktop/assets/branding/PROVENANCE.md). Source images:
 #   docs/ui-redesign/ds1tr-ui-redesign-banners.png   (the banner sheet: seven category banners)
 #   docs/ui-redesign/ds1tr-ui-redesign-mockup.png    (the full mockup; only the settings cog is taken from it)
 #   apps/desktop/assets/branding/ds1tr-icon-source.png (the application icon artwork; the brand sword is a crop of it)
@@ -11,8 +13,9 @@ $repo = Split-Path -Parent (Split-Path -Parent $desktop)
 $banners = Join-Path $repo 'docs/ui-redesign/ds1tr-ui-redesign-banners.png'
 $mockup = Join-Path $repo 'docs/ui-redesign/ds1tr-ui-redesign-mockup.png'
 $icon = Join-Path $desktop 'assets/branding/ds1tr-icon-source.png'
-$out = Join-Path $desktop 'src/assets/ui'
-New-Item -ItemType Directory -Force $out | Out-Null
+$ui = Join-Path $desktop 'assets/ui'
+$out = $ui
+foreach ($folder in 'category-headers', 'tab-icons', 'decor') { New-Item -ItemType Directory -Force (Join-Path $ui $folder) | Out-Null }
 
 $jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
 function Save-Crop([System.Drawing.Bitmap] $source, [int[]] $rect, [int] $width, [int] $height, [string] $name) {
@@ -41,18 +44,20 @@ $tabRects = @{ items = @(110, 160); combat = @(170, 125); transitions = @(135, 1
 $sheet = [System.Drawing.Bitmap]::FromFile($banners)
 foreach ($id in @("items", "combat", "transitions", "world", "keys", "progress", "extras")) {   # (not $rows.Keys: one of the keys is named "keys")
   $y = $rows[$id][0]; $h = $rows[$id][1]
-  Save-Crop $sheet @(6, $y, 366, $h) 366 $h "banner-left-$id.jpg"
-  Save-Crop $sheet @(1100, $y, 1066, $h) 1066 $h "banner-right-$id.jpg"
-  if ($tabRects.ContainsKey($id)) { Save-Crop $sheet @($tabRects[$id][0], $y, $tabRects[$id][1], $h) $tabRects[$id][1] $h "tab-$id.png" }
+  Save-Crop $sheet @(6, $y, 366, $h) 366 $h "category-headers/$id-artwork.jpg"
+  Save-Crop $sheet @(1100, $y, 1066, $h) 1066 $h "category-headers/$id-backdrop.jpg"
+  if ($tabRects.ContainsKey($id)) { Save-Crop $sheet @($tabRects[$id][0], $y, $tabRects[$id][1], $h) $tabRects[$id][1] $h "tab-icons/$id.png" }
 }
-Save-Crop $sheet @(1100, 312, 1066, 86) 1600 129 'header-ruins.jpg'
-Save-Crop $sheet @(14, 613, 250, 88) 500 176 'corner-flowers.jpg'
+Save-Crop $sheet @(1100, 312, 1066, 86) 1600 129 'decor/header-ruins-moon.jpg'
+Save-Crop $sheet @(14, 613, 250, 88) 500 176 'decor/soul-flowers.jpg'
+Save-Crop $sheet @(1500, 509, 666, 86) 1332 172 'decor/summary-ruins.jpg'
 $sheet.Dispose()
 
 $full = [System.Drawing.Bitmap]::FromFile($mockup)
-Save-Crop $full @(1346, 66, 62, 62) 96 96 'tab-cog.png'   # the Dodatki tab icon of the mockup (the settings cog)
+Save-Crop $full @(1346, 66, 62, 62) 96 96 'tab-icons/extras.png'   # the Dodatki tab icon of the mockup (the settings cog)
 $full.Dispose()
 
 $art = [System.Drawing.Bitmap]::FromFile($icon)
-Save-Crop $art @(170, 10, 480, 780) 288 468 'brand-sword.jpg'
+$out = Join-Path $desktop 'assets/branding'
+Save-Crop $art @(170, 10, 480, 780) 288 468 'brand-bonfire-sword.jpg'
 $art.Dispose()
