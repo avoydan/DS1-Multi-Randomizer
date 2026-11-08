@@ -233,8 +233,6 @@ test('custom advanced settings are detected, listed per section, and ignore the 
   const changed = applySetting(basicOnly, 'enemies.gwyn', 'none');
   assert.deepEqual(customAdvancedSettings(changed), ['enemies.gwyn']);
   assert.deepEqual(sectionsWithCustomSettings(changed), ['combat']);
-  assert.match(text('pl', 'app.basic.customActive'), /^Aktywne są niestandardowe ustawienia zaawansowane\.$/u);
-  assert.match(text('en', 'app.basic.customActive'), /^Custom advanced settings are active\.$/u);
   assert.deepEqual(customAdvancedSettings(applySetting(config(), 'items.progressionLogic', false)), ['items.progressionLogic']);
 });
 

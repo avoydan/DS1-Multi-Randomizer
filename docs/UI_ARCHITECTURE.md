@@ -1,4 +1,4 @@
-# User interface architecture (desktop 0.35.0)
+# User interface architecture (category tabs, 2026-11-08; written for desktop 0.35.0)
 
 The interface is a view of the configuration. It never decides what a world is: Basic / Advanced, the language, the help, the navigation and the sidebar consume no randomness, mutate nothing and are in no Seed Code, preset or history entry. Every control goes through one registry.
 
@@ -11,13 +11,22 @@ The interface is a view of the configuration. It never decides what a world is: 
 
 ## Navigation (sidebar)
 
-Your game (settings, run panel, history) · Presets (current settings, restore the recommended ones, preset or Seed Code) · Seed Code (the current world, load a code, what a code contains) · Import / Export (presets as text) · App settings (language, tools: plan preview, game files check, diagnostics, logs, internal test worlds) · About (version, licence). Loading a Seed Code still generates that world straight away.
+The sidebar (the brand and the six category tabs live in the header band above it): **Your game** (category tabs, run panel, history) · **Saved settings** (the current settings, restore the recommended ones, preset or Seed Code) · **Settings transfer** with the note "Import / Export" (the Seed Code of the current world, loading a code, what a code contains, and the settings as text) · a rule · **App settings** (language, updates, tools: plan preview, game files check, diagnostics, logs, internal test worlds on a developer build) · **About**. The former separate *Presets*, *Seed Code* and *Import / Export* entries are gone: Seed Code and import / export are one transfer view; every "Load seed" button leads there.
+
+The header shows the **six category tabs** (Items, Enemies and bosses, Passages and fog, World and result, Keys and progress, Extras) only on **Your game**. A tab shows one category: a banner (art on both sides, the title and one line, drawn as text so both languages work), the category switch where there is one (Randomize items / enemies / Fog), the panels of options that apply now, and a collapsible **Advanced options** block. The tab and the open block are interface state of the window: they never reach the settings, a preset or a Seed Code (`ui/layout.test.mjs`).
 
 ## Basic and Advanced
 
-* **Basic** (default): *Main options* (Item randomization, Enemy randomization, Transition and fog randomization, Boss randomization), *Additional options* (NPC gifts, Shops), *DLC content*, *Result file* (spoiler file, with the warning that it reveals the world), Generate world, Load seed.
-* **Advanced**: seven accordions with their option counts, each option with its own `?`: Items (10), Enemies (11), Bosses (7), Transitions and fog (15), Keys and progression (4), Classic options (10), World and output (2) = 59 options.
-* They are two views of one state. Switching never resets anything. When advanced values differ from the recommended ones the Basic view says **"Custom advanced settings are active."** (PL: "Aktywne są niestandardowe ustawienia zaawansowane.") and offers **Show them in Advanced mode**, which opens the sections that hold the changed values. The chosen view is a preference of the window (local storage), not part of the settings.
+The layout (`ui/layout.ts`, a view of the registry; the registry in `packages/contracts` is unchanged and still owns every option, rule and help text):
+
+* **Items**: master switch, *What to randomize* (world items, NPC gifts, shops, starting class, starting equipment and, when that is on, starting weapon types); Advanced: enemy drops, guaranteed enemy drops.
+* **Enemies and bosses** (the pattern of the design): master switch, *Ordinary enemies* and *Bosses* side by side (switch, scaling, replacement chance / switch, boss replacement and the boss chances that apply), Advanced in two columns (placement method, size fit, difficulty fit, strictness, type replacement, replacement in ordinary slots, unique bosses, Second Bell Gargoyle, Gwyn weakening, roaming boss souls / mimics, mosquitoes, same enemy, Pinwheel, hostile NPCs, roaming bosses stay dead) and the custom enemy pool.
+* **Passages and fog**: master switch, *Kinds of passages* (ordinary, boss, warps, major and minor PvP, Lordvessel gates); Advanced: random start, disconnected gates, Bed of Chaos fall, strength by distance, Pacifist mode, game language.
+* **World and result**: DLC (a one-line note replaces it while Fog is on: DLC is then always included), the spoiler file with its warning, the summary of the current world.
+* **Keys and progress**: *Key items* (key placement, Lordvessel, Lord Souls, item difficulty) and *Progress* (progression logic, require Lord Souls, allow skips and glitches).
+* **Extras**: classic options (soul items, Fashion Souls, Laundromat) and the game conveniences (free cursor in menus and its shortcut, Skill Issue Mode). The conveniences component stays mounted whatever tab is open, because it reports whether generation may start.
+
+Every visible registry option is drawn exactly once (tested). Basic / Advanced as two modes no longer exist: *basic* is what the tab shows, *advanced* is the collapsible block. A block that holds a value different from the recommended one **opens by itself and counts it on its header** ("2 changed"), and a dot marks a tab with such a value, so nothing custom is out of sight.
 
 ## Help
 
@@ -25,7 +34,7 @@ Every drawn option has a `?` button next to its name. Hover or keyboard focus sh
 
 ## Dependencies
 
-Nothing is hidden without a word. An option that cannot be used now is **disabled and says why** in the row (`help.reasons.*`), and keeps its value (switching Starting equipment off does not reset Starting weapon types). The test walks the configuration space and checks that every disabled state carries a reason that is written in both languages and that each of the 19 reasons is reachable. Options that cannot do anything in this version are **not drawn at all** (see below), and are not counted as custom values.
+**Reveal rule (decision of 2026-11-08, `docs/DECISIONS.md`; it replaces "disabled and says why").** An option that cannot do anything in the current configuration (`settingState().enabled === false`) is **not drawn**; an option that works but carries advice (`warning`) is drawn with the advice. The category switches are always drawn. Nothing is lost: the field keeps its value (switching Starting equipment off does not reset Starting weapon types) and the option returns with the same value when its condition is met again. To stop a tab from silently looking empty, a group with nothing to show says what unlocks it, in words and with a link to the tab that holds the switch ("Not shown yet: Turn on Item randomization to change this option. Open: Items"); a category switch that is off shows one line ("Turn on "Randomize enemies" to see its options."). `ui/layout.test.mjs` walks the configuration space and checks that every hidden option has a reason written in both languages whose unlocking option is itself drawn, and that every empty group names it. The `?` help of an option (and its reason text) is unchanged.
 
 ## Options that are not drawn
 
@@ -86,9 +95,9 @@ Config keys, enums and serialized values did not change.
 * **Lord Gwyn as a replacement boss (Gwyn weakening)**: the chance Gwyn is rejected when a boss is drawn (Strong 85 %, Medium 60 %, None 0); it changes nothing about Gwyn himself.
 * **Fog**: ordinary gates, boss gates, warps, major / minor PvP gates (the gates the fog data tags as PvP; partial evidence), golden Lordvessel gates, random start (sixteen start points), disconnected gates (the two sides of a gate randomized independently), strength by distance from the start, skips and glitches counted as usable, the Kiln of the First Flame kept at the end.
 
-## Differences from the mockup (`docs/ui-redesign/ds1tr-ui-redesign-mockup.png`)
+## Differences from the mockup (`docs/ui-redesign/ds1tr-ui-redesign-mockup.png`, main view redesign of 2026-11-08)
 
-* Basic and Advanced are separate views (as the specification says), not one scrolling page.
-* "Guarantee early weapon" and "Balanced early loot" are not shown in Basic (they do nothing in this version).
-* The window keeps the native frame (no custom title bar); the icon-size preview block of the mockup is presentation, not implemented.
-* The game folder / readiness card sits above the settings, the run panel and the help panel share a sticky right column; on narrow windows the help panel is a bottom sheet.
+* The window keeps the **native frame** (no custom title bar, no minimize / maximize / close drawn inside the header): changing the window creation is outside a UI redesign.
+* **Header and tab art** are crops of the supplied mockup and banner sheet (`docs/ui-redesign/`, `scripts/make-ui-art.ps1`, provenance in `apps/desktop/assets/branding/PROVENANCE.md`); only regions without text are used, so the titles are real text in both languages. The brand sword is a crop of the application icon art; the mockup's baked-in logo lettering is rebuilt with the operating system's serif fonts (no web font). The art has less resolution than a native asset would.
+* **Intentional differences from the mockup**: *Strictness* is not shown while the difficulty fit is a random mode (it only applies to the curve modes: reveal rule); the boss-chance slider appears only when its mode is chosen (it was drawn permanently in the mockup); a game folder / readiness strip sits above the category (the mockup assumes the game is found); the run panel and the hint card share a sticky right column (the hint card is the help panel's empty state, and the full explanation opens in the same place); on narrow windows the right column moves above the tab content and the tabs scroll.
+* Look at it without the application: `npx vite --config vite.preview.config.ts` in `apps/desktop`, then `http://127.0.0.1:5180/preview.html?phase=applied|ready&lang=pl|en` (canned answers, no desktop shell and no backend; it is not part of the build or the package).
