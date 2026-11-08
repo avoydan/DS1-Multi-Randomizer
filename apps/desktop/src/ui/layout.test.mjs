@@ -143,15 +143,36 @@ test('the Game conveniences stay mounted whatever tab is open (they report wheth
   assert.match(app, /\{internalQa && <button role="menuitem"/u);
 });
 
-test('the interface art exists, carries no text, and the UI preview harness is not part of the product build', () => {
-  const art = source('art.ts');
-  const files = [...art.matchAll(/from '\.\.\/assets\/ui\/([^']+)'/gu)].map((match) => match[1]);
-  assert.ok(files.length >= 20);
-  for (const file of files) assert.ok(existsSync(path.join(here, '..', 'assets', 'ui', file)), `${file} is missing`);
+test('the interface art is a set of named slots with a manifest: every slot has a file, the provenance says OpenAI / ChatGPT, and the UI preview harness is not part of the product build', () => {
   const desktop = path.join(here, '..', '..');
+  const manifest = readFileSync(path.join(desktop, 'assets', 'ui', 'ASSETS.md'), 'utf8');
+  const slots = [...manifest.matchAll(/^\| `([^`]+)` \|/gmu)].map((match) => match[1]);
+  assert.equal(slots.length, 24, 'the manifest lists the 24 slots');
+  assert.equal(new Set(slots).size, slots.length);
+  for (const slot of slots) {
+    const found = ['png', 'webp', 'jpg', 'jpeg'].some((extension) => existsSync(path.join(desktop, 'assets', `${slot}.${extension}`)));
+    assert.ok(found, `${slot}: no file (placeholder or production asset)`);
+  }
+  const art = source('art.ts');
+  for (const id of ['items', 'combat', 'transitions', 'world', 'keys', 'progress', 'extras']) assert.ok(art.includes(`ui/category-headers/${id}-artwork`) && art.includes(`ui/category-headers/${id}-backdrop`), `art.ts misses the ${id} header slots`);
+  for (const id of ['items', 'combat', 'transitions', 'world', 'keys', 'extras']) assert.ok(art.includes(`ui/tab-icons/${id}`), `art.ts misses the ${id} tab icon`);
+  for (const slot of ['ui/decor/header-ruins-moon', 'ui/decor/soul-flowers', 'ui/decor/summary-ruins', 'branding/brand-bonfire-sword']) assert.ok(art.includes(slot) && slots.includes(slot), `${slot}`);
+  for (const stale of ['src/assets/ui']) assert.ok(!existsSync(path.join(desktop, stale)), `${stale} is the old placeholder folder`);
+  const provenance = readFileSync(path.join(desktop, 'assets', 'branding', 'PROVENANCE.md'), 'utf8');
+  assert.match(provenance, /AI-GENERATED PROJECT ASSET/u);
+  assert.match(provenance, /OpenAI \/ ChatGPT/u);
+  assert.doesNotMatch(provenance, /generator (not|to be) confirm|unconfirmed|unknown origin/iu, 'the provenance statement is the corrected one');
   assert.doesNotMatch(readFileSync(path.join(desktop, 'vite.config.ts'), 'utf8'), /dev-preview|stub/u);
   assert.doesNotMatch(readFileSync(path.join(desktop, 'index.html'), 'utf8'), /dev-preview|stub/u);
   assert.doesNotMatch(readFileSync(path.join(desktop, 'electron-builder.yml'), 'utf8'), /dev-preview/u);
   assert.ok(existsSync(path.join(desktop, '..', '..', 'docs', 'ui-redesign', 'ds1tr-ui-redesign-mockup.png')) && existsSync(path.join(desktop, '..', '..', 'docs', 'ui-redesign', 'ds1tr-ui-redesign-banners.png')), 'the tracked source art of the redesign');
-  assert.match(readFileSync(path.join(desktop, 'assets', 'branding', 'PROVENANCE.md'), 'utf8'), /Interface art of the redesign/u);
+});
+
+test('one common header component serves every category, and no category header carries text inside a picture', () => {
+  const banner = source('CategoryBanner.tsx');
+  assert.match(banner, /export function CategoryBanner\(/u);
+  const panels = source('CategoryPanels.tsx');
+  assert.equal((panels.match(/<CategoryBanner /gu) ?? []).length, 2, 'the category header and the Progress group header share the component');
+  assert.doesNotMatch(panels, /function CategoryBanner|banner-artwork|banner-backdrop/u, 'no second implementation of the header');
+  assert.match(banner, /\{compact \? <h3>\{title\}<\/h3> : <h2>\{title\}<\/h2>\}<p>\{note\}<\/p>/u, 'title and description are real text');
 });

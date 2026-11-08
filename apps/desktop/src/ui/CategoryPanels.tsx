@@ -2,9 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RandomizerConfig } from '@ds1tr/contracts';
 import { settingById, settingValue } from '@ds1tr/contracts';
-import { BANNER_ART } from './art';
+import { CategoryBanner } from './CategoryBanner';
 import { Icon, type IconName } from './icons';
-import { COMBAT_LAYOUT, changedAmong, groupBlocker, isShown, tabById, tabOf, visibleOf, type BannerId, type GroupDef, type TabId } from './layout';
+import { COMBAT_LAYOUT, changedAmong, groupBlocker, isShown, tabById, tabOf, visibleOf, type GroupDef, type TabId } from './layout';
 import { SettingRow } from './SettingRow';
 import { settingLabelKey, useTx } from './text';
 
@@ -16,18 +16,6 @@ interface PanelProps {
   onTab: (tab: TabId) => void;
   /** Shown under the options of the "World and result" tab: the summary of the current world. */
   worldSummary?: ReactNode;
-}
-
-/** The header of a category: its art on both sides, the title and a one-line description. The text is drawn here (the art has none), so both languages work. */
-export function CategoryBanner({ id, title, note, compact = false }: { id: BannerId; title: string; note: string; compact?: boolean }) {
-  const art = BANNER_ART[id];
-  return (
-    <header className={`category-banner${compact ? ' is-compact' : ''}`} data-banner={id}>
-      <span className="banner-left" style={{ backgroundImage: `url(${art.left})` }} aria-hidden="true" />
-      <span className="banner-right" style={{ backgroundImage: `url(${art.right})` }} aria-hidden="true" />
-      <div className="banner-text">{compact ? <h3>{title}</h3> : <h2>{title}</h2>}<p>{note}</p></div>
-    </header>
-  );
 }
 
 function Rows({ ids, config, onChange }: { ids: readonly string[]; config: RandomizerConfig; onChange: PanelProps['onChange'] }) {

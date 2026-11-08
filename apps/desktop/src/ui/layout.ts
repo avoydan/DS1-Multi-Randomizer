@@ -12,7 +12,7 @@ import { DEFAULT_GENERATION_SETTINGS, VISIBLE_SETTINGS, getByPath, settingById, 
 export const TAB_IDS = ['items', 'combat', 'transitions', 'world', 'keys', 'extras'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
-/** The banner art of a tab (apps/desktop/src/assets/ui). `progress` is the banner of the "Progress" group inside the keys tab. */
+/** The banner art of a tab (apps/desktop/assets/ui/category-headers, `ui/art.ts`). `progress` is the banner of the "Progress" group inside the keys tab. */
 export type BannerId = TabId | 'progress';
 
 export interface GroupDef {

@@ -1,26 +1,28 @@
-# Branding assets: provenance
+# Branding and interface art: provenance
 
-Recorded 2026-11-08 from the owner's statement.
+Corrected 2026-11-08 from the owner's statement.
 
-| Asset | Used for | Classification | Origin |
-|---|---|---|---|
-| `apps/desktop/assets/branding/ds1tr-icon-source.png` (800 x 800, the clean crop of the approved asset sheet; the first, larger version came into the repository on 2026-10-06 and was replaced by the crop on 2026-10-08, commit `44d353b`) | master artwork of the application icon; `scripts/make-icon.ps1` converts it into `build/icon.ico` (16-256 px) | **AI-GENERATED PROJECT ASSET** | Generated specifically for this project by **ChatGPT / OpenAI** (generative image model) at the owner's request, then approved by the owner. The generation prompt and the exact model version are not recorded in the repository. |
-| `apps/desktop/build/icon.ico` | executable, installer and window icon | AI-GENERATED PROJECT ASSET (derived) | Converted from the artwork above by `scripts/make-icon.ps1`; no other content added. |
-| `apps/desktop/src/assets/branding/app-mark.png` (256 x 256) | the mark in the application's sidebar header | AI-GENERATED PROJECT ASSET (derived) | A scaled version of the same artwork (checked visually: same image). |
+## Classification
 
-Notes:
+**AI-GENERATED PROJECT ASSET.** All the artwork below (the application icon, the sidebar mark, and every picture of the redesigned interface) was **generated specifically for DS1 Multi Randomizer by OpenAI / ChatGPT at the project owner's request.** It is original project artwork. It is **not** third-party artwork, **not** stock or licensed imagery, and **not** extracted from Dark Souls or any other game; no game file was used to make it. The generation prompts and exact model versions are not recorded in the repository.
 
-- The artwork shows a burning sword planted in a fire among ruins. It is not a FromSoftware asset and no game file was used to make it. Its subject resembles the bonfire motif of the Dark Souls series; the project is unofficial and says so (README, THIRD_PARTY_NOTICES.md, installer).
-- Rights: the output was produced for the owner by a generative model; the project treats it as an asset the owner may use and distribute under the project's licence terms, subject to the image tool's terms of use (not reproduced here). No third-party stock image or licensed artwork is included.
-- **Nexus AI disclosure:** this asset is AI-generated visual material shipped inside the mod. Together with the AI-written code it supports the tags **AI-Generated Content** and **AI Media** (`docs/PRE_NEXUS_AUDIT.md` section 7; draft wording in `docs/NEXUS_RELEASE_DRAFT.md`).
-- The icon stays in the project; it was not replaced because of the earlier "unknown" status.
-
-## Interface art of the redesign (2026-11-08)
-
-| Asset | Classification | Origin |
+| Asset | Used for | Origin |
 |---|---|---|
-| `docs/ui-redesign/ds1tr-ui-redesign-mockup.png` (1672 x 941) and `docs/ui-redesign/ds1tr-ui-redesign-banners.png` (2172 x 724, seven category banners) | **OWNER-SUPPLIED CONCEPT ART, generator not confirmed**; they look like generative-AI output and are treated as AI-generated project assets until the owner states otherwise | Pasted into the working session by the owner as the design source of truth for the new main view; kept in the repository as the tracked source of every derived asset |
-| `apps/desktop/src/assets/ui/*.jpg|png` (banner left/right art, tab icons, header ruins, corner flowers, cog) | derived: crops of the two images above | `apps/desktop/scripts/make-ui-art.ps1` (regenerable); only regions without baked-in text are used |
-| `apps/desktop/src/assets/ui/brand-sword.jpg` | derived: crop of `ds1tr-icon-source.png` | same script |
+| `apps/desktop/assets/branding/ds1tr-icon-source.png` (800 x 800 crop of the approved asset sheet; first version added 2026-10-06, replaced by the crop on 2026-10-08, commit `44d353b`) | master of the application icon | OpenAI / ChatGPT, for this project |
+| `apps/desktop/build/icon.ico` | executable, installer and window icon | derived from the artwork above by `scripts/make-icon.ps1`; nothing added |
+| `apps/desktop/src/assets/branding/app-mark.png` (256 x 256) | the mark in the About view | a scaled version of the same artwork |
+| `docs/ui-redesign/ds1tr-ui-redesign-mockup.png`, `docs/ui-redesign/ds1tr-ui-redesign-banners.png` | the design mockup and the category banner sheet of the redesign; the tracked source of the placeholder crops | OpenAI / ChatGPT, for this project |
+| `apps/desktop/assets/ui/**` and `apps/desktop/assets/branding/brand-bonfire-sword.jpg` (the slots listed in `apps/desktop/assets/ui/ASSETS.md`) | header art, category headers, tab icons, decorations | **today: placeholder crops** of the two images above made by `apps/desktop/scripts/make-ui-art.ps1` (only regions without text); **final: the individual production assets** generated for this project by OpenAI / ChatGPT, dropped into the same slots |
 
-**Open item for the owner (Nexus):** confirm which tool made the mockup and banner art. Until then they are disclosed as AI-generated (AI Media) and no claim of hand-made artwork is made. No web fonts are used; headings use the operating system's serif fonts.
+## Rules for the art
+
+- It carries **no text**: every label is real HTML text (Polish, English, accessibility, scaling).
+- Unrelated decorations are separate files, placed and cropped independently by CSS; transparent PNG/WebP where transparency helps.
+- A production asset replaces a placeholder by taking its name in the same folder (`ASSETS.md`); the provenance above covers it without a new record, as long as it is generated for this project by the owner's request. Anything from another source gets its own row here before it is committed.
+- No web fonts: headings use the operating system's serif fonts.
+
+## Notes
+
+- The artwork shows a burning sword planted in a fire among ruins, and ruined-city scenery. Its subject resembles the bonfire motif of the Dark Souls series; the project is unofficial and says so (README, THIRD_PARTY_NOTICES.md, installer).
+- Rights: the output was produced for the owner by a generative model; the project treats it as an asset the owner may use and distribute under the project's licence terms, subject to the image tool's terms of use (not reproduced here).
+- **Nexus AI disclosure:** AI-generated visual material ships inside the mod and on its page. Together with the AI-written code it supports the tags **AI-Generated Content** and **AI Media** (`docs/PRE_NEXUS_AUDIT.md` section 7; wording in `docs/NEXUS_RELEASE_DRAFT.md`).

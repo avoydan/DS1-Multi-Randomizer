@@ -23,7 +23,7 @@ import { UpdateNotice } from './ui/UpdatePanel';
 import { useUpdates } from './ui/useUpdates';
 import { useDevTools } from './ui/devTools';
 import { AppHeader } from './ui/AppHeader';
-import { HEADER_ART } from './ui/art';
+import { DECOR } from './ui/art';
 import { CategoryPanel } from './ui/CategoryPanels';
 import { Icon } from './ui/icons';
 import { type TabId } from './ui/layout';
@@ -429,7 +429,7 @@ export function App() {
   const currentSeed = generation?.ok ? generation.seedCode : (appliedEntry?.seedCode ?? lastRun?.seedCode ?? null);
 
   const worldSummary = (
-    <section className="panel summary-panel">
+    <section className="panel summary-panel" style={{ ['--summary-art' as string]: `url(${DECOR.summaryRuins})` }}>
       <header className="panel-head"><Icon name="dice" size={22} /><h3>{t('app.panels.worldSummary')}</h3></header>
       <div className="panel-body">
         <SummaryChips settings={currentSettings} />
@@ -592,7 +592,7 @@ export function App() {
                 <aside className="game-side">
                   {runPanel}
                   <HelpPanel config={config} alwaysVisible />
-                  <div className="side-decor" style={{ backgroundImage: `url(${HEADER_ART.flowers})` }} aria-hidden="true" />
+                  <div className="side-decor" style={{ backgroundImage: `url(${DECOR.soulFlowers})` }} aria-hidden="true" />
                 </aside>
               </div>
             )}

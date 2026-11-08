@@ -30,7 +30,7 @@ Because the two older randomizers carry no licence, all rights remain with their
 | Newtonsoft.Json 13.0.3 (JamesNK/Newtonsoft.Json) | MIT | `resources/runtime/licenses/Newtonsoft.Json-MIT.md`; used by FogHost via SoulsIds |
 | ZstdSharp.Port 0.8.1 | MIT | `resources/runtime/licenses/ZstdSharp.Port-MIT.txt`; a dependency of SoulsFormats |
 
-Production dependency closure of the desktop application, backend and contracts (25 npm packages): 20 MIT, 2 ISC, 1 BlueOak-1.0.0, 1 Python-2.0, 1 first-party (GPL-3.0-only). The packaged application uses no web fonts (system fonts only) and no third-party images. The application icon and the sidebar mark are one **AI-generated project asset**: artwork generated for this project by ChatGPT/OpenAI at the owner's request (`apps/desktop/assets/branding/PROVENANCE.md`).
+Production dependency closure of the desktop application, backend and contracts (25 npm packages): 20 MIT, 2 ISC, 1 BlueOak-1.0.0, 1 Python-2.0, 1 first-party (GPL-3.0-only). The packaged application uses no web fonts (system fonts only) and no third-party images. The application icon, the sidebar mark and all the interface artwork are **AI-generated project assets**: original artwork generated for this project by OpenAI / ChatGPT at the owner's request (`apps/desktop/assets/branding/PROVENANCE.md`); they are not third-party artwork and not Dark Souls assets.
 
 ## 3. Names and game content
 

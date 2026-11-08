@@ -12,7 +12,7 @@ Date: 2026-11-08. Scope: static audit only (documents, source, GitHub metadata, 
 | THIRD_PARTY_NOTICES.md | **PASS** for the repository document (rewritten in this change); the packaged application does not yet carry it (gap G1) |
 | Nexus policy | **OWNER ACTION** (new AI policy page of 2026-11-05, fork/credit rules, permission fields, AI tags, source-code request, Donation Points decision) |
 | AI disclosure | **AI-Generated Content** (code and the AI-generated icon) **+ AI Media** (AI-drafted page text and the AI-generated icon art); AI Assisted is not supportable (section 7) |
-| Icon provenance | **RESOLVED**: AI-GENERATED PROJECT ASSET (ChatGPT/OpenAI, at the owner's request); recorded in `apps/desktop/assets/branding/PROVENANCE.md` |
+| Icon and interface art provenance | **RESOLVED**: AI-GENERATED PROJECT ASSETS (OpenAI / ChatGPT, generated for this project at the owner's request); recorded in `apps/desktop/assets/branding/PROVENANCE.md` |
 | Release gate | **NOT SAFE TO RELEASE** (recurring system stall, `docs/incidents/2026-11-08-system-stall.md`): the packaging fixes of section 5 and the final Nexus candidate are deferred; no upload |
 
 ## 1. Upstreams: facts verified on 2026-11-08
@@ -95,7 +95,7 @@ None of these changes runtime behaviour; they were not made because this task fo
 
 Nexus tags (as relayed, 2026-11-05): **AI-Generated Content** (AI produced most of the code, UI, text or assets), **AI Media** (AI-made promotional material outside the mod: page descriptions, thumbnails, videos), **AI Assisted** (developer-led work with limited AI involvement; needs the tools named, what the AI produced, version-control evidence and demonstrated understanding).
 
-Facts: `AGENTS.md` records ChatGPT, Codex and Claude as working on the repository; 218 of 296 commits carry a `Co-Authored-By: Claude` trailer and 2 are authored by Codex; the page text in `docs/NEXUS_RELEASE_DRAFT.md` was AI-drafted; the vendored upstream itself lists a `codex` contributor. The application icon (`apps/desktop/assets/branding/ds1tr-icon-source.png`, converted to `icon.ico`, and the sidebar mark derived from it) was **generated for this project by ChatGPT/OpenAI at the owner's request** (owner statement, 2026-11-08; recorded in `apps/desktop/assets/branding/PROVENANCE.md`). It is an AI-generated visual asset shipped inside the application.
+Facts: `AGENTS.md` records ChatGPT, Codex and Claude as working on the repository; 218 of 296 commits carry a `Co-Authored-By: Claude` trailer and 2 are authored by Codex; the page text in `docs/NEXUS_RELEASE_DRAFT.md` was AI-drafted; the vendored upstream itself lists a `codex` contributor. The application icon (`apps/desktop/assets/branding/ds1tr-icon-source.png`, converted to `icon.ico`, and the sidebar mark derived from it) was **generated for this project by ChatGPT/OpenAI at the owner's request** (owner statement, 2026-11-08; recorded in `apps/desktop/assets/branding/PROVENANCE.md`). The redesign's interface artwork (header, category headers, tab icons, decorations) has the same provenance. All of it is AI-generated visual material shipped inside the application.
 
 Recommendation: **AI-Generated Content** (AI wrote a substantial or majority share of the code under human direction and review, and the application icon is AI-generated; AI Assisted requires "limited AI involvement") **plus AI Media** (AI-drafted page text and the AI-generated icon art, which may also appear as page art), and a plain public statement of the tools. The owner decides the final tags honestly.
 
