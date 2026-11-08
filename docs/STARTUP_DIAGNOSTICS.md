@@ -4,7 +4,7 @@ Status (2026-11-08, desktop 0.42.1-qa.1): **NARROWED, not yet explained.** Two f
 
 ## What is known
 
-1. **The application's own startup is light and fast.** Measured on this PC with a fresh user data folder (the first start of an empty profile): `ELECTRON_BOOT` to `STARTUP_COMPLETE` 360 ms, five processes (Electron main, GPU, utility, renderer, backend), about 520 MB working set. A second start: 313 ms. Nothing at start hashes, copies, extracts or scans the game; the helper `GameCursorHelper.exe` is not started (it is armed only when the person turned the option on, and then it only runs while Dark Souls runs); the world data for Fog is built on demand by a generation, not at start; the updater makes one metadata request 20 seconds after the window is up.
+1. **The application's own startup is light and fast.** Measured on this PC with a fresh user data folder (the first start of an empty profile): `ELECTRON_BOOT` to `STARTUP_COMPLETE` 360 ms, five processes (Electron main, GPU, utility, renderer, backend), about 520 MB working set. A second start: 313 ms. Nothing at start hashes, copies, extracts or scans the game; the helper `GameCursorHelper.exe` is not started (it is armed only when the person turned the option on, and then it only runs while Dark Souls runs); the renderer's readiness check DOES run automatically at start once a game folder is known (remembered, or found through Steam): game detection and validation, the game state, and, **only when the profile has no snapshot yet, an automatic pristine import** (measured on a fresh state: 200 files / 145 MB in 0.5 s from a warm cache), then the world-data check/preparation for the current profile (fresh state: 59 files / 5 MB in 1.2 s; 0.16 s when it is already there). These are the only operations that exist on the first start of a fresh profile and not on the second; they are small here but they are new files for the protection software to look at; the updater makes one metadata request 20 seconds after the window is up.
 2. **In both incidents the freeze began before the application wrote its first log line.** 8 Nov: the installer wrote the files at 15:05:41-42 (installed copy: creation times), temporary-file activity of the machine continued until 15:05:54, the hard reset was at about 15:06:50 (boot 15:07:10), and `app.log` has no "started" line for that installation until the first start after the reboot (15:25). The 5 Nov incident shows the same: no start line before the reboot. The freeze therefore began within about a minute of the install and, as far as the log can tell, before our JavaScript ran: while the new executable was being written, scanned or run for the first time. (Before 0.42.1-qa.1 nothing recorded earlier than `whenReady`; the new `startup.log` closes that gap.)
 3. **Windows logged nothing about resources, drivers or storage before the resets.** No Resource-Exhaustion-Detector event (2004), no `nvlddmkm`/Display, no `stornvme`/`disk`/`Ntfs` errors, no WHEA event in the ten days before 8 Nov; `Kernel-Power 41` (the reset itself) on 1, 5 and 8 Nov only. The System and Application logs are quiet from 15:02:11 (last periodic event) to the boot. A machine that stops scheduling the event log writer cannot log its own cause, so this is absence of evidence, not exoneration of memory or I/O.
 4. **Background noise on this PC that is not ours:** since 5 Nov hundreds of `LiveKernelEvent` watchdog reports (codes 117 and 193/80e, GPU timeout class) are re-reported by Windows Error Reporting at every boot; a Brother scanner service logs a line per second; `NahimicSvc32` and `ArmourySocketServer` crash repeatedly; VBS with HVCI is on. None of these is shown to be related; the watchdog reports predate the incidents and need the vendor's GPU driver, not this application.
@@ -47,8 +47,8 @@ So the first execution of a new executable **can** be held for about 35 seconds 
 | 7 | updater object created (`electron-updater` import); first check 20 s after start, then every 6 h, 24 h throttle, metadata only (`autoDownload` off) | main | every start (github distribution) | awaited, ~40 ms | `app-update.yml`, `%LOCALAPPDATA%\...-updater` (only when something is downloaded) | one HTTPS request later |
 | 8 | window created, renderer loads | main/renderer/GPU | every start | awaited | `dist/index.html` | ~100 ms |
 | 9 | renderer: health, capabilities, settings, history list | renderer -> backend | every start | async | `settings`, `history/runs.json` | ~100 ms |
-| 10 | game folder discovery/validation, game state, pipeline plan | renderer -> backend | when the UI asks (a remembered game path, or the person's click) | async | registry query, Steam library files, the game's managed folders | hundreds of ms |
-| 11 | world data preparation, pristine import, generation, FogHost, DsrDataTool | backend (+ children) | **only on a person's action** (Generate / Check the game), never at start | async | game files, `state/` | seconds to minutes |
+| 10 | readiness check: game discovery/validation, game state, **pristine import when there is no snapshot (FIRST START OF A FRESH PROFILE)**, world-data check/preparation (**FIRST START AFTER A PROFILE / WORLD-DATA CHANGE**) | renderer -> backend | at every start once a game path is known; the import and the preparation do work only when the state is missing | async (the window is already usable) | registry query, Steam library files, the game's managed folders (copy of 145 MB), `state/` | measured: 0.2-0.5 s warm; import 0.5 s, preparation 1.2 s |
+| 11 | generation, FogHost, DsrDataTool | backend (+ children) | only on a person's action (Generate), never at start | async | game files, `state/` | seconds to minutes |
 
 ## First-run delta (what exists after the first start that did not before)
 
@@ -58,11 +58,13 @@ So the first execution of a new executable **can** be held for about 35 seconds 
 | `userData` Chromium caches (Cache, Code Cache, GPUCache, Dawn*, GrShaderCache, ShaderCache), `Local State`, `Preferences`, `Network`, `Local Storage`, `Session Storage`, `SharedStorage`, `blob_storage`, `DIPS` | absent on a new profile (shared with earlier installs and the Portable build, so usually present) | present | Chromium | shader/GPU cache creation: tens of ms to a second |
 | `logs/app.log`, `logs/startup.log`, `install-state.json` | absent | present | the application | negligible |
 | `settings.json` | absent | written when a setting is saved | main | negligible |
-| `state/` (pristine snapshot, history, world data, runs) | absent | **not created at start**; only by Check the game / Generate | backend | the heavy work, on demand |
+| `state/installs/<id>/pristine` + `snapshot.json` (145 MB, 200 files) | absent on a fresh profile | **created automatically at the first start** once the game is found | backend (`/api/game/import`, called by the readiness check) | 0.5 s warm |
+| `state/world-data/<id>` (59 files, 5 MB) | absent | created at the first start when Fog is on | backend (`/api/world-data/prepare`) | 1.2 s |
+| `state/history`, `state/runs` | absent | only by Generate | backend | on demand |
 | `.updaterId`, updater cache dir | absent | `.updaterId` created at start of the updater; the cache dir only on a download | electron-updater | negligible |
 | game location memory | absent | after the person picks / confirms it | main | negligible |
 
-There is no first-run work in our code that is skipped on the second start. The operations that are expensive **only the first time a file is new to the machine** are outside the code: the antivirus and Windows reputation work on 638 MB of unsigned executables.
+There IS first-run work in our code that is skipped on the second start: the automatic pristine import and the world-data preparation of a fresh profile (small, measured above). On the owner's PC the profile already existed from earlier installs (the state folder is shared and survives uninstall), so neither ran in the physical tests. The operations that are expensive **only the first time a file is new to the machine** are outside the code: the antivirus and Windows reputation work on 638 MB of unsigned executables.
 
 ## Process audit
 
@@ -110,3 +112,38 @@ It is not pushed, tagged or published.
 3. Install `DS1-Multi-Randomizer-0.42.1-qa.1-Setup-x64.exe`. Untick "run after finish" if the page offers it. Wait about two minutes.
 4. Start it once from the Start menu shortcut and leave it alone for a minute.
 5. If Windows freezes: hold the power button to restart (once), then run `tools\diagnostics\collect-freeze-evidence.ps1` (PowerShell, not elevated) and send the zip it puts on the Desktop. If it does not freeze: send `%APPDATA%\ds1-triple-randomizer-desktop\logs\startup.log` all the same, the first-start timings are the baseline.
+
+## Physical first launch of 0.42.1-qa.1 Setup (owner, 2026-11-08): PASS
+
+`startup.log` from the owner's PC holds two starts (the log's UTC times; the application log tells which was which):
+
+| | 16:03:37 UTC | 16:07:37 UTC |
+|---|---|---|
+| kind (`app.log`) | **Portable** | **installed (Setup)**, 3.5 minutes after the installer wrote its files (16:04:02) |
+| `FIRST_RUN` | true, `no-marker` (the marker had been deleted for the test), `userDataExisted=true` | true, `new-executable-path` (the installed path differs from the marker of the Portable start), `userDataExisted=true` |
+| `loaderDelayMs` | 593.7 ms | **532.8 ms** |
+| `ELECTRON_BOOT` -> `STARTUP_COMPLETE` | 1 559 ms | **1 450 ms** |
+| backend | attempt 1, listening 0.2 s after the spawn | attempt 1, `BACKEND_OUTCOME attempts=1` |
+| `BACKEND_START` | 688 ms (494 ms before the spawn event) | 586 ms (478 ms before the spawn event) |
+| `GAME_CURSOR_HELPER` | armed (option on), 175 ms | armed, 211 ms; the game was not running, so no helper process |
+| `UPDATER_INIT` | 31 ms | 33 ms; the first check is due 20 s after start: no request is logged by this build |
+| heartbeat | 3 beats (closed after about 8 s); Electron processes 4 + backend; main RSS 110-114 MB; free memory 8.1-8.3 GB of 32.0 GB | 45 beats (90 s); 4 + backend; 108-113 MB; free memory 10.7-11.4 GB, no trend |
+| backend requests at start | game/detect 72-83 ms, game/state 142-240 ms, world-data/prepare 156-264 ms (all "already there") | same |
+
+Read against the other cases:
+
+- **Pre-code hold: none.** 0.53 s is the same class as the Portable's second start (0.57 s) and 10-12 times the 59-71 ms of a file scanned long ago, nowhere near the 35.7 s observed once on a never-run Portable. The two spawn events (about 0.5 s inside `spawn` of the backend, against 16-20 ms in the untouched local tests) show a small per-process-creation cost that is the protection software or the loader, present on both starts.
+- **Confound, important:** this run did not test a never-seen executable. The Setup installs the same `DS1 Multi Randomizer.exe` (same bytes: both targets come from one unpacked folder; the installed file's SHA-256 `27b60253...0842` equals the build's `win-unpacked` executable) that had already been executed by the Portable start at 16:03 UTC (and by my sampled Portable start earlier), so its hash was known to the machine. The result shows that the installed first start is fine once the main executable is known; it does not show that a never-seen one would be. One other never-run build (also mine) was not held either (0.94 s), so the 35.7 s is one observation in three never-run starts.
+- **Against the two historical Setup freezes:** there the log has no line at all before the reset. This run's first line is written 0.5 s after process creation. If a future failing run again has no `ELECTRON_BOOT`, the stall is before our code; if it has `ELECTRON_BOOT` with a very large `loaderDelayMs`, the hold is in the loader.
+- **Memory:** 8-11 GB were free (about 24 GB in use of 32); the earlier freeze conditions (about 96 % in use, and my measurement of a 43.6 GB commit charge against 31.2 GB of RAM) were much heavier. The log records only physical free memory, not commit or pagefile use.
+
+### Hypotheses after this run
+
+1. **Fresh unsigned executable under real-time scanning:** still the leading lead, but now **plausible rather than established**: one 35.7 s pre-code hold was observed once; this run could not have shown it (known hash); the nature of the hold (cloud lookup, cached verdict, load) is unknown.
+2. **Memory / commit / pagefile pressure as an amplifier:** consistent with the owner's 96 % observation and with this PC routinely running above its physical RAM, **not demonstrated**: this run had 8-11 GB free and no stall.
+3. **Combined (scan of a fresh unsigned executable + commit pressure + Chromium start = a machine-wide stall):** coherent, and it explains why Portable (hash seen again and again) never froze and why the only freezes are first starts of new builds on a loaded machine. **Not proven**; it makes two testable predictions: the hold is longer when free memory/commit headroom is smaller, and it is absent for a known hash.
+4. **Our own code at start:** unchanged conclusion, not the cause (1.4-1.6 s of light work in every measured start).
+
+### Next diagnostic step (one)
+
+Add the system commit/pagefile figures (`process.getSystemMemoryInfo()`: total, free, swapTotal, swapFree) to the heartbeat and the boot line, then take several safe first starts of **never-seen Portable builds** on this PC (each rebuild gives a new executable hash; Portable has never frozen) while recording `loaderDelayMs` against free memory and pagefile headroom, once with a deliberately loaded machine. That tests the combined hypothesis's two predictions without another physical freeze.
