@@ -239,3 +239,49 @@ Scope: signing **only the installer is not enough** for what matters here. Windo
 ### Status after this round
 
 Telemetry: complete (commit, pagefile, executable identity, loader definition, backend stages). Matrix: done (5 fresh hashes). Not established: why two Setup first launches stalled the whole PC, and whether the single 35.7 s pre-code hold is the same phenomenon. The next physical run of 0.42.1-qa.2 would, if it stalls again, show `exeSha256`, `loaderDelayMs`, the spawn stages and the commit/pagefile figures in one log.
+
+
+## Physical run of 0.42.1-qa.2 and 0.42.2 (owner, 2026-11-08): PASS, with two 27-second pre-code holds
+
+`startup.log` of the owner's PC now holds four starts of the new builds (times UTC; memory is the snapshot at `ELECTRON_BOOT`; MB):
+
+| Start | Kind | `loaderDelayMs` | Physical free / total | Commit used / limit (%) | Pagefile (limit - RAM) | Backend `spawn()` | `STARTUP_COMPLETE` after boot | Peak (heartbeats) |
+|---|---|---|---|---|---|---|---|---|
+| 16:56:10 qa.2, first start of this build | **Portable** (temp extraction) | **26 965 ms** | 9 345 / 31 967 | 33 590 / 64 735 (52 %) | 32 768 | 442 ms | 1.37 s | app working set 374 MB, private 236 MB, 4 Electron processes (+ backend) |
+| 16:56:41 qa.2, 30 s later | Setup (installed) | 614 ms | 8 899 / 31 967 | 33 530 / 64 735 (52 %) | 32 768 | 457 ms | 1.50 s | 408 MB / 281 MB, 4 (+1) |
+| 16:58:30 qa.2, second Setup start | Setup | 531 ms | 9 425 / 31 967 | 33 768 / 64 735 (52 %) | 32 768 | 467 ms | 1.63 s | 365 MB / 236 MB, 4 (+1) |
+| **17:01:12 0.42.2, first start after installing it (process created 17:00:45; the installer wrote its files at 17:00:39)** | **Setup** | **27 226 ms** | **8 075 / 31 967** | **35 358 / 64 735 (55 %)** | 32 768 | 477 ms | 1.44 s | **414 MB / 282 MB, 4 (+1); lowest free memory 7 973 MB, commit never above 55 %** |
+
+- **Norton visibly scanned** during the 0.42.2 first launch (owner's observation); the log has the matching 27.2 s hold before our first line of code. Windows stayed responsive, the application started normally and completed in 1.4 s once it ran. The memory figures at that moment: 8.1 GB of 32 GB free, commit 35.4 GB of a 64.7 GB limit (55 %), a 32 GB pagefile counted in the limit (the harness measured 1.1 GB of it in use on this PC), the Electron processes at 414 MB working set / 282 MB private with the backend beside them.
+- **The two holds are almost the same length (26.97 s and 27.23 s)** and the earlier hold of 35.7 s was of the same kind (the first start of a freshly built Portable). A near-constant duration looks like a time-bounded wait (a protection-software lookup that ends when it ends), not like work proportional to the file size; this is an inference from three numbers, not a finding.
+- **All three long holds were the first start of a NEW BUILD's files**: the qa.2 Portable (new `app.asar`, new version), 0.42.2 (new executable and asar), and the earlier fresh Portable. They did **not** happen on starts of files the PC had already seen (0.53, 0.59, 0.61 s, and the 0.5 s of five matrix samples). The matrix changed only the executable's version string; it kept `app.asar` and every runtime file identical, which is why it could not show a hold. The matrix is therefore **not** evidence against a hold on the first start of a new version: that is exactly what the two physical runs show.
+- **The Setup start 30 s after the Portable (qa.2)** found the same bytes already examined and started in 0.6 s: consistent with a verdict that is cached per content after the first look.
+- **Backend `spawn()` is 442-477 ms at every start on the owner's PC** (also on known files, in every one of six physical starts), against 16-59 ms when the harness starts the same executable. That is a constant per-process cost of process creation in this session (process creation of the 235 MB executable is being inspected every time), not a stall: the child's own runtime starts in 77-170 ms and answers 0.1 s later.
+
+### Hypothesis ranking after this run
+
+1. **A pre-code hold imposed by the protection software on the first start of a new build's files** (one or more files new to it: executable, `app.asar`): **observed three times (27.0, 27.2, 35.7 s), mechanism unknown, never on repeat starts.** It exists and is reproducible by launching a new build interactively; in this run it did not hurt the machine.
+2. **That hold, combined with a launch that multiplies while the window is invisible** (before 0.42.1-qa.1 every extra click, and the installer's "run after finish" together with the shortcuts, started another full copy that would all start the moment the hold ended: three launches were 15 processes and 1.6 GB): **plausible and now closed by the single-instance lock**; this is the strongest explanation of how a harmless 27 s wait could have turned into the historical freezes on a PC that was already using 22-31 GB. Not proven.
+3. **Memory / commit pressure as an amplifier:** **not needed for the hold** (both 27 s holds with 8-9 GB free and commit 52-55 %), role in the historical freezes unproven; the figures show a PC that charges more commit than it has RAM (35.4 of 31.9 GB) while paging only about 1 GB.
+4. **The protection software's scan alone causing the system freeze:** **WEAK / NONE** now: three holds of 27-36 s, one with a visible scan, and none froze the machine.
+5. **Our own startup code:** unchanged: 1.4-1.6 s of light, serialized work in every start.
+
+### Can first-launch pressure be reduced safely?
+
+Yes, a little, and none of it needs a sleep or touches antivirus. What the startup does, with the owner's measured costs, and what can move:
+
+| Startup work | Measured | Today | Safe change | Worth it |
+|---|---|---|---|---|
+| Cursor-helper arming: `tasklist.exe` is spawned to look for the game, **awaited before the backend** | 175-211 ms, one extra process creation in the critical path | serialized before the backend, at every start where the option is on (it is on for the owner) | arm it after `STARTUP_COMPLETE` instead (it only has to poll later; the helper itself never starts at launch) | yes: -0.2 s to the window and one process less in the Electron/Chromium start |
+| Diagnostic SHA-256 of the 235 MB executable, 3 s after start | 0.37 s of reading 235 MB, once per Portable start | diagnostic builds only | not in release builds (keep the hash in the marker/`fresh-hash-matrix` harness, or compute it only on request) | yes: it re-reads the very file the protection software is looking at |
+| Heartbeat with `fsync` every 2 s for 90 s | 45 synchronous flushed writes on the UI thread | diagnostic builds | 20 s at 5 s intervals in release builds | minor |
+| Installer "run after finish" | the 0.42.2 start came 6 s after the files were written and held 27 s; the qa.1 Setup started 3.5 minutes after install and held 0.5 s | on | untick/remove, so the first launch is a person's click after the installer has finished and the scan has had time | cheap, consistent with all runs; not proven |
+| Readiness check after the window: detect, validate, state, import (fresh state only), world-data | 0.15-0.2 s warm; import 0.5 s / 145 MB and preparation 1.3 s / 5 MB on a fresh state | already after the window, one request at a time | none | already serialized and light |
+| Backend process creation | 442-477 ms every start here | before the window, awaited | none that is safe: running the backend inside the main process would remove the process (and 110-160 MB) but moves a CPU-heavy server onto the UI thread: an architecture change, not a hardening | no |
+| Updater object (`electron-updater` import) | 32-39 ms | before the window; the first check is 20 s after the start | move after the window and push the state to the renderer | marginal, not recommended |
+
+Everything else at start is already serialized (settings -> helper arming -> backend -> updater -> window -> renderer requests) and nothing overlaps with Chromium's initialisation except the renderer's own requests. No arbitrary delay is justified by these numbers.
+
+### Confidence
+
+Not fixed, and not claimed fixed: the 27 s hold is shown to be real and harmless on its own on this PC, the multiplying-launch path that could have turned it into a freeze is closed, but the original freeze has not been reproduced or measured, so there is no proof that it is gone.
