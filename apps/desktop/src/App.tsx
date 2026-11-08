@@ -466,15 +466,17 @@ export function App() {
         <>
           <div className="generated-status" role="status">
             <strong>{t('app.run.readyTitle')}</strong>
-            <textarea className="run-logs seed-output" readOnly rows={2} aria-label={t('app.run.seedAria')} value={generation.seedCode} onFocus={(event) => event.currentTarget.select()} />
+            <textarea className="run-logs seed-output" readOnly rows={3} aria-label={t('app.run.seedAria')} value={generation.seedCode} onFocus={(event) => event.currentTarget.select()} />
             <SummaryChips settings={generation.settings ?? currentSettings} />
             {generation.settings && isLoadedSeedModified(generation.settings, currentSettings) && <span className="stale-warning">{t('app.run.stale')}</span>}
           </div>
-          <div className="run-actions">
-            <button className="primary" onClick={() => void activate()}>{t('app.run.apply')}</button>
-            <button className="secondary" onClick={() => void copySeed(generation.seedCode)}>{copied ? t('common.copied') : t('common.copySeed')}</button>
+          <div className="run-actions stack">
+            <button className="primary launch" onClick={() => void activate()}><Icon name="arrow" size={18} /><span>{t('app.run.apply')}</span></button>
+          </div>
+          <div className="seed-row-card">
+            <button type="button" className="secondary seed-copy" onClick={() => void copySeed(generation.seedCode)}><Icon name="copy" size={18} /><span>{copied ? t('common.copied') : t('common.copySeed')}</span></button>
             <div className="menu-anchor">
-              <button className="secondary" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}>…</button>
+              <button type="button" className="icon-button" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}><Icon name="more" size={18} /></button>
               {runMenuOpen && (
                 <div className="menu" role="menu">
                   <button role="menuitem" onClick={() => void generateRun()} disabled={generationDisabled}>{t('app.run.randomizeAgain')}</button>
