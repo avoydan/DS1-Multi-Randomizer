@@ -26,10 +26,15 @@ export const executionKind = classifyExecution({ packaged: app.isPackaged, execu
 export const executablePath = process.execPath;
 let executableSize = 0;
 try { executableSize = statSync(process.execPath).size; } catch { /* unreadable */ }
-const cachedSha = cachedExecutableSha(userDataDir, process.execPath);
+/**
+ * Extended diagnostics (hashing the running executable, the 90 s heartbeat) exist only for QA: development, or `DS1TR_STARTUP_DIAGNOSTICS=1`. A release build never rereads its
+ * 235 MB executable, the very file the protection software may be examining: it records the path, the kind, the version, the first-run reason and `loaderDelayMs` only.
+ */
+export const extendedDiagnostics = !app.isPackaged || process.env.DS1TR_STARTUP_DIAGNOSTICS === '1';
+const cachedSha = extendedDiagnostics ? cachedExecutableSha(userDataDir, process.execPath) : null;
 /** Full SHA-256 once known (from the marker or after the deferred hash), otherwise null. */
 export let executableSha256: string | null = cachedSha;
-setLogContext({ v: app.getVersion(), kind: executionKind, exe: cachedSha ? cachedSha.slice(0, 12) : 'pending' });
+setLogContext({ v: app.getVersion(), kind: executionKind, exe: cachedSha ? cachedSha.slice(0, 12) : extendedDiagnostics ? 'pending' : 'off' });
 
 /** The system-memory figures of this moment (one system call); see `memoryFields` for what every field means. */
 export const memorySnapshot = (): BreadcrumbFields => memoryFields(() => process.getSystemMemoryInfo());
@@ -37,7 +42,7 @@ export const memorySnapshot = (): BreadcrumbFields => memoryFields(() => process
 breadcrumb('ELECTRON_BOOT', 'START', {
   version: app.getVersion(), packaged: app.isPackaged, electron: process.versions.electron,
   loaderDelayMs: created ? Math.round((firstJsAtMs - created) * 10) / 10 : null, processCreatedAt: created ? new Date(created).toISOString() : null,
-  ppid: process.ppid, argc: process.argv.length, exePath: process.execPath, exeSizeMB: Math.round(executableSize / 1048576), exeSha256: cachedSha ?? 'pending',
+  ppid: process.ppid, argc: process.argv.length, exePath: process.execPath, exeSizeMB: Math.round(executableSize / 1048576), exeSha256: cachedSha ?? (extendedDiagnostics ? 'pending' : 'off'),
   ...memorySnapshot(),
 });
 export const firstRun = detectFirstRun(userDataDir, app.getVersion());
@@ -48,6 +53,7 @@ breadcrumb('FIRST_RUN', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun
  * the hash took. A copy that was hashed before at the same path is not hashed again (the marker holds the hash); a Portable start always has a new path.
  */
 export async function recordExecutableIdentity(): Promise<string | null> {
+  if (!extendedDiagnostics) return null;
   if (executableSha256) { breadcrumb('EXECUTABLE_IDENTITY', 'INFO', { sha256: executableSha256, cached: true, kind: executionKind, folder: path.basename(path.dirname(process.execPath)) }); return executableSha256; }
   const began = Date.now();
   const sha = await sha256File(process.execPath);

@@ -188,6 +188,14 @@ export function markStartComplete(userDataDir: string, version: string, executab
   try { writeFileSync(stateFile(userDataDir), JSON.stringify({ ...currentState(version), ...(executableSha256 ? { executableSha256 } : {}) })); } catch { /* optional */ }
 }
 
+/**
+ * How long and how often the heartbeat runs. A release build keeps a short one (4 beats, 5 s apart: 20 seconds, enough to see the process count and the memory/commit
+ * right after the start); the extended plan (45 beats, 2 s apart: 90 seconds) is only for explicit diagnostics (`DS1TR_STARTUP_DIAGNOSTICS=1`, development).
+ */
+export function heartbeatPlan(extended: boolean): { intervalMs: number; maxBeats: number } {
+  return extended ? { intervalMs: 2000, maxBeats: 45 } : { intervalMs: 5000, maxBeats: 4 };
+}
+
 export interface HeartbeatDependencies {
   /** Extra numbers from the host (Electron: the number of application processes), never anything sensitive. */
   extra?: () => BreadcrumbFields;
