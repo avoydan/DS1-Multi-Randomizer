@@ -404,6 +404,7 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .panel-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .panel { background: #0b0f16; border: 1px solid #262c37; border-radius: 14px; min-width: 0; }
 .panel.has-banner { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -14px; border-top: 0; }
+.panel.has-banner .panel-head { display: none; }
 .panel-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #1c222c; color: var(--gold-text); }
 .panel-head h3 { color: #f2f4f8; font-size: 19px; font-weight: 700; }
 .panel-body { padding: 6px 20px 16px; }

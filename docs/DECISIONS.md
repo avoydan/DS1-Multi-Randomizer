@@ -1569,3 +1569,13 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 2. **It is not only the file.** FogMod prints a predecessor listing ("From X (gate) to Y", per Area) unconditionally into the host log, which is a route too. The listing in the vendored `GraphConnector.cs` is now behind the same switch (a marked change to the Apache-2.0 file; nothing else in it changed). Hiding it with CSS would have left it in `foghost.log`.
 3. **Switch.** `DS1TR_INTERNAL_QA=1` on a non-public build (packaged build-info `channel` is not `public`; any doubt is public; from source the variable alone). Decided by the backend, reported to the renderer via `GET /api/capabilities`, passed to FogHost by the backend (never inherited from the player's environment). No Settings option.
 4. **Generation is untouched.** The accepting search runs in both builds; only the writing of diagnostics is conditional. Same Seed Code, same world, same package, same replay (goldens V1-V7 verify with and without the switch). The solvability check stays in every build.
+
+## Main view: category tabs and conditional reveal (2026-11-08)
+
+Decision (owner request, mockup-based redesign): the main view shows **one category at a time** behind six header tabs, the Basic / Advanced mode switch is replaced by a collapsible "Advanced options" block per category, the sidebar loses its redundant entries (Seed Code and Import / Export become one *Settings transfer* view, Presets become *Saved settings*), and **options that cannot do anything are not drawn** instead of being shown disabled with a reason.
+
+Why: the long accordion was tiring; most disabled rows were noise; the combat section is the pattern for the rest.
+
+What stays: the settings registry, `settingState` and `applySetting` (rules, resets, help, reasons), the configuration, Seed Codes and generation are untouched; an undrawn option keeps its value; a group that is hidden names the option that unlocks it; a custom value inside a collapsed block is counted on its header and opens it. This reverses the earlier rule "nothing is hidden without a word" in `docs/UI_ARCHITECTURE.md`: it is now "nothing is hidden without a word *where it matters*": the reason is shown as one line for the group, not as a disabled row for each option.
+
+How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the registry, never a second registry) and extend `layout.test.mjs` when an option is added.

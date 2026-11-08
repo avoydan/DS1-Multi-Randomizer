@@ -125,8 +125,6 @@
   "nav": {
     "label": "Nawigacja",
     "game": "Twoja gra",
-    "presets": "Presety",
-    "seed": "Seed Code",
     "transfer": "Transfer ustawień",
     "settings": "Ustawienia aplikacji",
     "about": "O programie",
@@ -134,50 +132,10 @@
     "saved": "Zapisane ustawienia",
     "transferNote": "Import / Eksport"
   },
-  "mode": {
-    "label": "Widok ustawień",
-    "basic": {
-      "title": "Tryb podstawowy",
-      "note": "Zalecany dla większości graczy"
-    },
-    "advanced": {
-      "title": "Tryb zaawansowany",
-      "note": "Pełna kontrola nad wszystkimi opcjami"
-    }
-  },
   "basic": {
-    "customActive": "Aktywne są niestandardowe ustawienia zaawansowane.",
-    "showAdvanced": "Pokaż je w trybie zaawansowanym",
-    "main": {
-      "title": "Główne opcje",
-      "note": "Najważniejsze ustawienia randomizera."
-    },
-    "common": {
-      "title": "Dodatkowe opcje",
-      "note": "Udogodnienia i popularne funkcje."
-    },
-    "dlc": {
-      "title": "Zawartość DLC",
-      "note": "Włącza lub wyłącza losowanie zawartości Artorias of the Abyss."
-    },
     "output": {
-      "title": "Plik z wynikiem",
-      "note": "Plik tekstowy z listą tego, co wylosowano.",
       "warning": "Plik może ujawnić lokalizacje ważnych przedmiotów, bossów i przejść. Otwieraj go tylko, jeśli chcesz znać wynik losowania."
     }
-  },
-  "advancedView": {
-    "title": "Tryb zaawansowany",
-    "note": "Wszystkie opcje z pełnymi opisami. Kliknij ? przy opcji, aby zobaczyć szczegółowe wyjaśnienie.",
-    "back": "Powrót do trybu podstawowego",
-    "options_one": "{{count}} opcja",
-    "options_few": "{{count}} opcje",
-    "options_many": "{{count}} opcji",
-    "options_other": "{{count}} opcji",
-    "changed_one": "{{count}} zmieniona",
-    "changed_few": "{{count}} zmienione",
-    "changed_many": "{{count}} zmienionych",
-    "changed_other": "{{count}} zmienionych"
   },
   "views": {
     "game": {
@@ -210,7 +168,7 @@
       "loadTitle": "Wczytaj Seed Code",
       "loadExplain": "Wklej kod. Jego ustawienia trafiają do opcji Twojej gry, a świat jest generowany automatycznie (w razie potrzeby najpierw przywracana jest oryginalna gra).",
       "whatTitle": "Co zawiera Seed Code",
-      "whatText": "Profil generowania, główne ziarno i każde ustawienie, które decyduje o świecie. Nie zawiera Twojego języka, widoku podstawowego lub zaawansowanego ani folderu gry. Ten sam kod tworzy ten sam świat przy tym samym profilu generowania."
+      "whatText": "Profil generowania, główne ziarno i każde ustawienie, które decyduje o świecie. Nie zawiera Twojego języka, otwartej zakładki kategorii ani folderu gry. Ten sam kod tworzy ten sam świat przy tym samym profilu generowania."
     },
     "settings": {
       "title": "Ustawienia aplikacji",

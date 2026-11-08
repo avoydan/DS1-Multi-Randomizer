@@ -125,8 +125,6 @@
   "nav": {
     "label": "Navigation",
     "game": "Your game",
-    "presets": "Presets",
-    "seed": "Seed Code",
     "transfer": "Settings transfer",
     "settings": "App settings",
     "about": "About",
@@ -134,46 +132,10 @@
     "saved": "Saved settings",
     "transferNote": "Import / Export"
   },
-  "mode": {
-    "label": "Settings view",
-    "basic": {
-      "title": "Basic mode",
-      "note": "Recommended for most players"
-    },
-    "advanced": {
-      "title": "Advanced mode",
-      "note": "Full control over every option"
-    }
-  },
   "basic": {
-    "customActive": "Custom advanced settings are active.",
-    "showAdvanced": "Show them in Advanced mode",
-    "main": {
-      "title": "Main options",
-      "note": "The most important settings of the randomizer."
-    },
-    "common": {
-      "title": "Additional options",
-      "note": "Handy and popular features."
-    },
-    "dlc": {
-      "title": "DLC content",
-      "note": "Turns the randomization of the Artorias of the Abyss content on or off."
-    },
     "output": {
-      "title": "Result file",
-      "note": "A text file that lists what was randomized.",
       "warning": "The file can reveal the locations of important items, bosses and passages. Open it only if you want to know the result."
     }
-  },
-  "advancedView": {
-    "title": "Advanced mode",
-    "note": "All options with full descriptions. Select ? next to an option for a detailed explanation.",
-    "back": "Back to Basic mode",
-    "options_one": "{{count}} option",
-    "options_other": "{{count}} options",
-    "changed_one": "{{count}} changed",
-    "changed_other": "{{count}} changed"
   },
   "views": {
     "game": {
@@ -206,7 +168,7 @@
       "loadTitle": "Load a Seed Code",
       "loadExplain": "Paste a code. Its settings are put in the options of your game, and the world is generated automatically (the original game is restored first when needed).",
       "whatTitle": "What a Seed Code contains",
-      "whatText": "The generation profile, the master seed and every setting that decides a world. It does not contain your language, the Basic or Advanced view or your game folder. The same code makes the same world with the same generation profile."
+      "whatText": "The generation profile, the master seed and every setting that decides a world. It does not contain your language, the open category tab or your game folder. The same code makes the same world with the same generation profile."
     },
     "settings": {
       "title": "App settings",
