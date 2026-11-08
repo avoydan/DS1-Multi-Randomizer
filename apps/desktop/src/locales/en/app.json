@@ -127,10 +127,12 @@
     "game": "Your game",
     "presets": "Presets",
     "seed": "Seed Code",
-    "transfer": "Import / Export",
+    "transfer": "Settings transfer",
     "settings": "App settings",
     "about": "About",
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "saved": "Saved settings",
+    "transferNote": "Import / Export"
   },
   "mode": {
     "label": "Settings view",
@@ -178,10 +180,10 @@
       "note": "Randomize items, enemies and transitions in Dark Souls Remastered."
     },
     "presets": {
-      "title": "Presets",
-      "note": "Your settings, ready to save, share or restore.",
+      "title": "Saved settings",
+      "note": "Your current settings, ready to restore, export or share.",
       "currentTitle": "Current settings",
-      "explain": "The settings you see in Your game are the current preset. Export them as text in Import / Export, or return to the recommended settings here.",
+      "explain": "The settings you see in Your game are the current settings. Export them as text in Settings transfer, or return to the recommended settings here.",
       "reset": "Restore recommended settings",
       "back": "Back to your game",
       "differenceTitle": "Preset or Seed Code?",
@@ -191,9 +193,10 @@
       "seedText": "One exact world: the settings and the seed together. Loading a Seed Code puts its settings in the options and generates that same world straight away."
     },
     "transfer": {
-      "title": "Import / Export",
-      "note": "Move settings between computers as text.",
-      "noSeed": "A preset never contains a seed, so it never recreates a particular world. Use a Seed Code for that."
+      "title": "Settings transfer",
+      "note": "Move settings between computers as text, or share and load an exact world with a Seed Code.",
+      "noSeed": "A preset never contains a seed, so it never recreates a particular world. Use a Seed Code for that.",
+      "textTitle": "Settings as text"
     },
     "seed": {
       "title": "Seed Code",
@@ -269,5 +272,61 @@
     },
     "noticeAvailable": "Update available: version {{version}}.",
     "noticeReady": "Update ready: version {{version}}."
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Settings categories",
+    "items": "Items",
+    "combat": "Enemies and bosses",
+    "transitions": "Passages and fog",
+    "world": "World and result",
+    "keys": "Keys and progress",
+    "extras": "Extras"
+  },
+  "banner": {
+    "items": "Randomizing items, their placement and contents.",
+    "combat": "Ordinary enemies, what fills their places, and the bosses in the arenas.",
+    "transitions": "Randomizing the passages between areas, fog gates and the rules that go with them.",
+    "world": "General world rules, generating and previewing the result.",
+    "keys": "Key items, progress requirements and unlocks.",
+    "progress": "Completion conditions, requirements and the logic of progression.",
+    "extras": "Extra options, conveniences and non-standard modifications."
+  },
+  "panels": {
+    "advancedTitle": "Advanced options",
+    "advancedNote": "Extra control and detailed rules.",
+    "changed_one": "{{count}} changed",
+    "changed_other": "{{count}} changed",
+    "combatRegular": "Ordinary enemies",
+    "combatBosses": "Bosses",
+    "itemsWhat": "What to randomize",
+    "transitionsGates": "Kinds of passages",
+    "worldOutput": "Result and rules",
+    "worldSummary": "Your current world",
+    "keysKeys": "Key items",
+    "keysProgress": "Progress",
+    "extrasClassic": "Classic options",
+    "extrasGame": "Playing the game",
+    "nothingHere": "Nothing to set here right now."
+  },
+  "reveal": {
+    "masterOff": "Turn on “{{setting}}” to see its options.",
+    "blockedBy": "Not shown yet: {{reason}}",
+    "open": "Open: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Hint",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "compactGame": {
+    "show": "Game folder",
+    "ready": "Game ready"
+  },
+  "history": {
+    "title": "Run history"
   }
 }

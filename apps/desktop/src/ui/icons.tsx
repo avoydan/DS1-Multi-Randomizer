@@ -24,6 +24,11 @@ const paths: Record<string, ReactNode> = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   back: <path d="M19 12H5M11 6l-6 6 6 6" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  play: <path d="M8 5l11 7-11 7z" fill="currentColor" />,
+  refresh: <><path d="M20 12a8 8 0 11-2.5-5.8" /><path d="M20 4v5h-5" /></>,
+  copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" /></>,
+  link: <><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1" /></>,
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />,
   question: <><path d="M9.2 9a3 3 0 115 2c-1 .8-2 1.2-2 3" /><path d="M12 17.5h.01" /></>,
 };
 

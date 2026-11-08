@@ -61,7 +61,7 @@ export function HelpPanel({ config, alwaysVisible = false }: { config: Randomize
 
   if (!id) {
     return alwaysVisible
-      ? <aside id="help-panel" className="help-panel is-empty" aria-label={t('help.ui.panelTitle')}><p>{t('help.ui.panelEmpty')}</p></aside>
+      ? <aside id="help-panel" className="help-panel is-empty hint-card" aria-label={t('help.ui.panelTitle')}><span className="hint-mark" aria-hidden="true">?</span><div><strong>{t('app.rightCard.hintTitle')}</strong><p>{t('help.ui.panelEmpty')}</p></div></aside>
       : null;
   }
   const def = settingById(id);

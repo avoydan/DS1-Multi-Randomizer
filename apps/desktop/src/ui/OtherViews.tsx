@@ -38,14 +38,15 @@ export function PresetsView({ settings, onResetDefaults, onGoGame, message }: { 
   );
 }
 
-export function TransferView({ text, onText, onExport, onImport, problems, message }: {
-  text: string; onText: (text: string) => void; onExport: () => void; onImport: () => void; problems: ReactNode; message: string;
+export function TransferView({ text, onText, onExport, onImport, problems, message, withHeader = true }: {
+  text: string; onText: (text: string) => void; onExport: () => void; onImport: () => void; problems: ReactNode; message: string; withHeader?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <>
-      <ViewHeader title={t('app.views.transfer.title')} note={t('app.views.transfer.note')} />
+      {withHeader && <ViewHeader title={t('app.views.transfer.title')} note={t('app.views.transfer.note')} />}
       <section className="card">
+        <h2>{t('app.views.transfer.textTitle')}</h2>
         <textarea className="run-logs" aria-label={t('app.preset.aria')} rows={12} value={text} onChange={(event) => onText(event.target.value)} placeholder={t('app.preset.placeholder')} />
         <div className="run-actions">
           <button type="button" className="secondary" onClick={onExport}>{t('app.preset.export')}</button>
@@ -59,13 +60,15 @@ export function TransferView({ text, onText, onExport, onImport, problems, messa
   );
 }
 
-export function SeedCodeView({ current, busy, onLoaded, onCopy, copied }: {
+export function SeedCodeView({ current, busy, onLoaded, onCopy, copied, withHeader = true }: {
   current: string | null; busy: boolean; onLoaded: (seed: LoadedSeed) => void; onCopy: (code: string) => void; copied: boolean;
+  /** The Seed Code sections now live in the Settings transfer view, under its own header. */
+  withHeader?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <>
-      <ViewHeader title={t('app.views.seed.title')} note={t('app.views.seed.note')} />
+      {withHeader && <ViewHeader title={t('app.views.seed.title')} note={t('app.views.seed.note')} />}
       <section className="card">
         <h2>{t('app.views.seed.currentTitle')}</h2>
         {current

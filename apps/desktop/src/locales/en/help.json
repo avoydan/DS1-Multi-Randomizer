@@ -2,7 +2,7 @@
   "ui": {
     "helpFor": "Explain: {{name}}",
     "panelTitle": "About this option",
-    "panelEmpty": "Select the ? next to an option to read what it does.",
+    "panelEmpty": "Hover over the ? next to an option for a short explanation, or click it for the full one.",
     "close": "Close",
     "what": "What does it do?",
     "affects": "What does it affect?",

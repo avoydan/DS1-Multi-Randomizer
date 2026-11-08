@@ -2,7 +2,7 @@
   "ui": {
     "helpFor": "Wyjaśnienie: {{name}}",
     "panelTitle": "O tej opcji",
-    "panelEmpty": "Wybierz znak ? przy opcji, aby przeczytać, co robi.",
+    "panelEmpty": "Najedź na symbol ? przy opcji, aby zobaczyć krótkie wyjaśnienie, albo kliknij go, aby zobaczyć pełne.",
     "close": "Zamknij",
     "what": "Co robi?",
     "affects": "Czego dotyczy?",
