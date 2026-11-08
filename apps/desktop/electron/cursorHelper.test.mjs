@@ -64,7 +64,7 @@ test('starting the application with the saved preference on behaves like enablin
   const { helper, state } = harness({ gameRunning: false });
   await helper.setEnabled(true, 'Ctrl+Shift+F8'); // what app.whenReady does for a saved freeCursorInMenus
   assert.equal(state.spawns.length, 0);
-  assert.match(mainSource, /if \(settings\.freeCursorInMenus === true\) await cursorHelper\.setEnabled\(true, settings\.freeCursorShortcut \?\? 'F10'\);/u);
+  assert.match(mainSource, /if \(settings\.freeCursorInMenus === true\) await stage\('GAME_CURSOR_HELPER', \(\) => cursorHelper\.setEnabled\(true, settings\.freeCursorShortcut \?\? 'F10'\)/u);
   assert.doesNotMatch(mainSource, /spawn\([^)]*GameCursorHelper/u, 'main.ts never spawns the helper itself');
   // The game appears: exactly one helper with the saved shortcut and the owner pid.
   state.game = true;

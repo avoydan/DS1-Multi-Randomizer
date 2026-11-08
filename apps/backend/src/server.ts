@@ -23,6 +23,7 @@ import { decodeSeedCode } from './core/seedCode.js';
 import { smokeTestWorlds } from './core/smokeTests.js';
 import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from './core/generationProfiles.js';
 import { hintsAvailableFor, hintsForEntry, persistHints } from './core/hintStore.js';
+import { breadcrumb, trackRequest } from './core/breadcrumb.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
 import { AppLogger, LOG_STAGES, type LogLevel, type LogStage } from './core/appLog.js';
@@ -97,6 +98,9 @@ async function readJson<T>(req: http.IncomingMessage): Promise<T> {
   return JSON.parse(raw || '{}') as T;
 }
 
+/** Routes that read the game folder or take long even though they are not "activities". */
+const BREADCRUMB_ROUTES: ReadonlySet<string> = new Set(['/api/installation/validate', '/api/game/detect', '/api/game/state', '/api/pipeline/plan']);
+
 const server = http.createServer(async (req, res) => {
   // The packaged renderer has a null file origin; Vite uses its local dev origin.
   // Reject ordinary web pages before they can call game-mutating endpoints.
@@ -111,6 +115,8 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://${HOST}:${PORT}`);
     const activityKind = req.method === 'POST' ? ACTIVITY_ROUTES.get(url.pathname) : undefined;
     if (activityKind) res.once('close', activity.begin(activityKind));
+    // The routes that touch the game or take long leave START / DONE breadcrumbs (docs/STARTUP_DIAGNOSTICS.md); the rest are not worth a flushed line.
+    if (activityKind || BREADCRUMB_ROUTES.has(url.pathname)) res.once('close', trackRequest(url.pathname));
 
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return send(res, 200, { ok: true, service: 'ds1-triple-randomizer-backend', version: APP_VERSION });
@@ -420,6 +426,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const address = server.address();
+  breadcrumb('BACKEND_LISTENING', 'INFO', { port: typeof address === 'object' && address ? address.port : PORT });
   console.log(`[backend] http://${HOST}:${typeof address === 'object' && address ? address.port : PORT}`);
 });
 process.on('message', (message) => {

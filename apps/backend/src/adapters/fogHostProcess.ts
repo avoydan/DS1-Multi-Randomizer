@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import type { ChildProcess, SpawnOptions } from 'node:child_process';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import type { FogLanguage, FogOptions } from '@ds1tr/contracts';
+import { trackChild } from '../core/breadcrumb.js';
 import { hostEnvironment, internalQaEnabled } from '../core/internalQa.js';
 import { validateFogCompatibility } from './fogCompatibility.js';
 import type { FogCompatibility } from './fogCompatibility.js';
@@ -203,6 +204,7 @@ export class FogHostProcess {
         return;
       }
 
+      trackChild('FogHost', child);
       let settled = false;
       let stdoutBuffer = '';
       const finish = (result: FogHostResponse) => {
