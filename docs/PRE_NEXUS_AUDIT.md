@@ -11,7 +11,9 @@ Date: 2026-11-08. Scope: static audit only (documents, source, GitHub metadata, 
 | README upstream credits | **PASS** (section added in this change) |
 | THIRD_PARTY_NOTICES.md | **PASS** for the repository document (rewritten in this change); the packaged application does not yet carry it (gap G1) |
 | Nexus policy | **OWNER ACTION** (new AI policy page of 2026-11-05, fork/credit rules, permission fields, AI tags, source-code request, Donation Points decision) |
-| AI disclosure | **AI-Generated Content** (code) **+ AI Media** (AI-drafted page text); AI Assisted is not supportable (section 7) |
+| AI disclosure | **AI-Generated Content** (code and the AI-generated icon) **+ AI Media** (AI-drafted page text and the AI-generated icon art); AI Assisted is not supportable (section 7) |
+| Icon provenance | **RESOLVED**: AI-GENERATED PROJECT ASSET (ChatGPT/OpenAI, at the owner's request); recorded in `apps/desktop/assets/branding/PROVENANCE.md` |
+| Release gate | **NOT SAFE TO RELEASE** (recurring system stall, `docs/incidents/2026-11-08-system-stall.md`): the packaging fixes of section 5 and the final Nexus candidate are deferred; no upload |
 
 ## 1. Upstreams: facts verified on 2026-11-08
 
@@ -82,18 +84,20 @@ None of these changes runtime behaviour; they were not made because this task fo
 
 ## 6. Outstanding permissions and contacts
 
-1. **kellernz1** (upstream of the vendored engine; GPL-3.0-only): no permission is legally required beyond the GPL; **recommended**: a courtesy message and, if kellernz1 agrees, a link exchange; Nexus's new fork rule makes this the most visible relationship.
-2. **HotPocketRemix** and **everKalle**: **not required** if the claim "no code, data or binary taken" holds (section 3.4); **recommended** to ask for permission or at least to inform them (their GitHub accounts; the legacy Nexus pages are named in everKalle's and FogMod's READMEs), because the two projects are named as the inspiration and the enemy sampler reproduces documented behaviour. If either declines the comparable option, remove it.
-3. **thefifthmatt**: Apache-2.0 suffices; courtesy contact optional.
-4. **Nexus staff** (support@nexusmods.com): confirmation for the no-network design and the source-code availability is recommended (drafted text in `docs/NEXUS_MODS.md`).
+**Required upstream permissions missing: none.** Everything below is classified OPTIONAL COURTESY unless noted; Nexus's own fork page states that valid copyleft licences such as GPL-3.0 are honoured over its platform defaults, so the kellernz1 relationship is **not blocked** by the absence of personal permission.
+
+1. **kellernz1** (upstream of the vendored engine; GPL-3.0-only): **OPTIONAL COURTESY** (not a required permission): a message and, if kellernz1 agrees, a link exchange; the GPL covers the vendored material, which this audit found to be covered by it.
+2. **HotPocketRemix** and **everKalle**: **OPTIONAL COURTESY**, not a legal prerequisite, because no copyrightable material from their projects is distributed (section 3.4). They are described everywhere as behavioural reference and inspiration, never as incorporated code. A credit/contact message is welcome (their GitHub accounts; their Nexus pages are named in everKalle's and FogMod's READMEs).
+3. **thefifthmatt**: Apache-2.0 suffices; OPTIONAL COURTESY.
+4. **Nexus staff**: **contact not required.** The Nexus guidance asks for staff contact when a mod actually needs network access; the Nexus edition is offline by design (no updater, no update check, no telemetry, no download, no crash reporting), so there is nothing to ask. The suggested support request in `docs/NEXUS_MODS.md` is superseded.
 
 ## 7. AI disclosure recommendation
 
 Nexus tags (as relayed, 2026-11-05): **AI-Generated Content** (AI produced most of the code, UI, text or assets), **AI Media** (AI-made promotional material outside the mod: page descriptions, thumbnails, videos), **AI Assisted** (developer-led work with limited AI involvement; needs the tools named, what the AI produced, version-control evidence and demonstrated understanding).
 
-Facts: `AGENTS.md` records ChatGPT, Codex and Claude as working on the repository; 218 of 296 commits carry a `Co-Authored-By: Claude` trailer and 2 are authored by Codex; the page text in `docs/NEXUS_RELEASE_DRAFT.md` was AI-drafted; the vendored upstream itself lists a `codex` contributor. The origin of the application icon (`apps/desktop/assets/branding/ds1tr-icon-source.png`, converted to `icon.ico`) is not recorded in the repository: **owner to confirm**; if it was generated with AI, AI Media also covers it.
+Facts: `AGENTS.md` records ChatGPT, Codex and Claude as working on the repository; 218 of 296 commits carry a `Co-Authored-By: Claude` trailer and 2 are authored by Codex; the page text in `docs/NEXUS_RELEASE_DRAFT.md` was AI-drafted; the vendored upstream itself lists a `codex` contributor. The application icon (`apps/desktop/assets/branding/ds1tr-icon-source.png`, converted to `icon.ico`, and the sidebar mark derived from it) was **generated for this project by ChatGPT/OpenAI at the owner's request** (owner statement, 2026-11-08; recorded in `apps/desktop/assets/branding/PROVENANCE.md`). It is an AI-generated visual asset shipped inside the application.
 
-Recommendation: **AI-Generated Content** for the code (AI wrote the bulk under human direction and review; AI Assisted requires "limited AI involvement"), **AI Media** for the page text, and a plain public statement of the tools. The owner decides the final tags honestly.
+Recommendation: **AI-Generated Content** (AI wrote a substantial or majority share of the code under human direction and review, and the application icon is AI-generated; AI Assisted requires "limited AI involvement") **plus AI Media** (AI-drafted page text and the AI-generated icon art, which may also appear as page art), and a plain public statement of the tools. The owner decides the final tags honestly.
 
 ## 8. Owner actions before any upload
 
