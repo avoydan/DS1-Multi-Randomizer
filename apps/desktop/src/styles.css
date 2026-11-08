@@ -467,6 +467,7 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 @media (max-width: 1180px) {
   .game-layout { grid-template-columns: minmax(0, 1fr); }
   .game-side { position: static; order: -1; }
+  .side-decor { display: none; }
   .app-header { flex-wrap: wrap; min-height: 0; padding-bottom: 14px; }
   .category-tabs { flex-basis: 100%; max-width: none; }
   .sidebar { height: auto; position: static; }
