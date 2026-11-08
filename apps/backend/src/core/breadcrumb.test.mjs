@@ -8,7 +8,8 @@ import test from 'node:test';
 // The backend's startup breadcrumbs (docs/STARTUP_DIAGNOSTICS.md). The module reads DS1TR_USER_DATA when it loads, like the packaged backend gets it from the shell.
 const dir = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-backend-crumb-'));
 process.env.DS1TR_USER_DATA = dir;
-const { breadcrumb, trackChild, trackRequest } = await import('../../dist/core/breadcrumb.js');
+process.env.DS1TR_STARTUP_CTX = JSON.stringify({ v: '0.42.1-qa.2', kind: 'portable', exe: 'abcdef012345' });
+const { backendBoot, breadcrumb, trackChild, trackRequest } = await import('../../dist/core/breadcrumb.js');
 const read = async () => (await readFile(path.join(dir, 'logs', 'startup.log'), 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
 
 test.after(() => rm(dir, { recursive: true, force: true }));
@@ -29,6 +30,13 @@ test('stages, request durations and child processes are flushed lines in the sha
   assert.equal(typeof lines[3].ms, 'number');
   assert.deepEqual([lines[5].event, lines[5].childPid, lines[6].event, lines[6].code], ['spawned', 4242, 'exit', 0]);
   assert.ok(lines.every((line) => line.pid === process.pid && typeof line.t === 'string'));
+  assert.ok(lines.every((line) => line.v === '0.42.1-qa.2' && line.kind === 'portable' && line.exe === 'abcdef012345'), 'every line carries the version, kind and executable identity the shell handed over');
+});
+
+test('the backend boot line records how long its own runtime took to start, plus its memory', async () => {
+  backendBoot();
+  const boot = (await read()).find((line) => line.p === 'BACKEND_BOOT');
+  assert.ok(boot && typeof boot.bootUptimeMs === 'number' && boot.bootUptimeMs >= 0 && typeof boot.startedAt === 'string');
 });
 
 test('the heavy routes and both child process kinds are instrumented, and nothing is instrumented by reading a request body', async () => {

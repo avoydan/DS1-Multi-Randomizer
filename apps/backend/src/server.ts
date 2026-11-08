@@ -23,7 +23,7 @@ import { decodeSeedCode } from './core/seedCode.js';
 import { smokeTestWorlds } from './core/smokeTests.js';
 import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from './core/generationProfiles.js';
 import { hintsAvailableFor, hintsForEntry, persistHints } from './core/hintStore.js';
-import { breadcrumb, trackRequest } from './core/breadcrumb.js';
+import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
 import { AppLogger, LOG_STAGES, type LogLevel, type LogStage } from './core/appLog.js';
@@ -97,6 +97,8 @@ async function readJson<T>(req: http.IncomingMessage): Promise<T> {
   const raw = Buffer.concat(chunks).toString('utf8');
   return JSON.parse(raw || '{}') as T;
 }
+
+backendBoot();
 
 /** Routes that read the game folder or take long even though they are not "activities". */
 const BREADCRUMB_ROUTES: ReadonlySet<string> = new Set(['/api/installation/validate', '/api/game/detect', '/api/game/state', '/api/pipeline/plan']);

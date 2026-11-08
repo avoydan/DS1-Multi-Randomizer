@@ -1,4 +1,5 @@
-import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, statSync, writeFileSync, writeSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { closeSync, createReadStream, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -23,6 +24,14 @@ const startedAtMs = Date.now();
 let logFile: string | null = null;
 let component = 'main';
 const starts = new Map<string, number>();
+let context: BreadcrumbFields = {};
+
+/**
+ * Fields added to EVERY following breadcrumb of this process (and, through DS1TR_STARTUP_CTX, of the backend): version, kind (setup / portable / unpacked / development) and
+ * the short executable hash `exe`. Antivirus and reputation caches work on the identity of the file, so every line says which file it belongs to.
+ */
+export function setLogContext(fields: BreadcrumbFields): void { context = { ...context, ...fields }; }
+export function logContext(): BreadcrumbFields { return { ...context }; }
 
 function resolveUserData(): string {
   // `app.getPath('userData')` is available before `ready`, but this module must work in plain Node (tests, the backend), so it derives the same folder itself when asked.
@@ -55,7 +64,7 @@ export function breadcrumb(phase: string, status: BreadcrumbStatus = 'INFO', fie
     else if ((status === 'DONE' || status === 'FAIL') && starts.has(key)) { durationMs = Date.now() - (starts.get(key) as number); starts.delete(key); }
     const line = JSON.stringify({
       t: new Date().toISOString(), up: Date.now() - startedAtMs, pid: process.pid, c: component, p: phase, s: status,
-      ...(durationMs !== undefined ? { ms: durationMs } : {}), ...fields,
+      ...context, ...(durationMs !== undefined ? { ms: durationMs } : {}), ...fields,
     });
     const handle = openSync(logFile, 'a');
     try { writeSync(handle, `${line}\n`); fsyncSync(handle); } finally { closeSync(handle); }
@@ -75,9 +84,75 @@ export async function stage<T>(phase: string, body: () => Promise<T> | T, fields
   }
 }
 
+/**
+ * What Electron's `process.getSystemMemoryInfo()` returns (kilobytes, from the Windows `GlobalMemoryStatusEx` call). On Windows `swapTotal` is the COMMIT LIMIT
+ * (`ullTotalPageFile`: physical memory plus the pagefile) and `swapFree` is the commit still available (`ullAvailPageFile`): the commit actually charged is the difference.
+ */
+export interface SystemMemoryInfo { total: number; free: number; swapTotal?: number; swapFree?: number }
+
+/**
+ * One lightweight snapshot, no WMI and no child process (a single system call). Field meanings (all megabytes):
+ *  - `physTotalMB`  installed physical memory;
+ *  - `physFreeMB`   physical memory available to a new allocation without paging (free + standby);
+ *  - `commitLimitMB` the commit limit (physical memory + pagefile size);
+ *  - `commitUsedMB` the commit charge: memory the system has promised to processes (limit - available commit); above `physTotalMB` means the system is relying on the pagefile;
+ *  - `commitFreeMB` the commit still available before allocations start to fail;
+ *  - `commitPct`    commitUsedMB as a percentage of the limit (not of physical memory);
+ *  - `pagefileMB`   commit limit minus physical memory: the size of the pagefile(s) that is counted towards the limit.
+ * Without an Electron-provided source (tests, the backend) only the physical figures from `os` are available.
+ */
+export function memoryFields(read?: () => SystemMemoryInfo): BreadcrumbFields {
+  try {
+    const info = read ? read() : { total: os.totalmem() / 1024, free: os.freemem() / 1024 };
+    const mb = (kilobytes: number): number => Math.round(kilobytes / 1024);
+    const fields: BreadcrumbFields = { physTotalMB: mb(info.total), physFreeMB: mb(info.free) };
+    if (typeof info.swapTotal === 'number' && typeof info.swapFree === 'number' && info.swapTotal > 0) {
+      fields.commitLimitMB = mb(info.swapTotal);
+      fields.commitFreeMB = mb(info.swapFree);
+      fields.commitUsedMB = mb(info.swapTotal - info.swapFree);
+      fields.commitPct = Math.round(((info.swapTotal - info.swapFree) / info.swapTotal) * 100);
+      fields.pagefileMB = Math.max(0, mb(info.swapTotal - info.total));
+    }
+    return fields;
+  } catch { return {}; }
+}
+
+export type ExecutionKind = 'setup' | 'portable' | 'unpacked' | 'development';
+
+/** What kind of copy is running: the portable launcher sets PORTABLE_EXECUTABLE_DIR; an installed copy has the uninstaller next to it; any other packaged folder is "unpacked". */
+export function classifyExecution(input: { packaged: boolean; executable: string; env: NodeJS.ProcessEnv }): ExecutionKind {
+  if (!input.packaged) return 'development';
+  if (input.env.PORTABLE_EXECUTABLE_DIR) return 'portable';
+  const directory = path.dirname(input.executable);
+  return existsSync(path.join(directory, 'Uninstall DS1 Multi Randomizer.exe')) ? 'setup' : 'unpacked';
+}
+
+/** SHA-256 of a file, streamed (never loaded whole). Resolves null when the file cannot be read. */
+export function sha256File(file: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    try {
+      const hash = createHash('sha256');
+      const stream = createReadStream(file);
+      stream.on('data', (chunk) => hash.update(chunk));
+      stream.on('error', () => resolve(null));
+      stream.on('end', () => resolve(hash.digest('hex')));
+    } catch { resolve(null); }
+  });
+}
+
+/** The executable's identity as recorded in the first-run marker, when the same path, size and time were hashed before (a Portable start always has a new path). */
+export function cachedExecutableSha(userDataDir: string, executable: string): string | null {
+  try {
+    const previous = JSON.parse(readFileSync(stateFile(userDataDir), 'utf8')) as Partial<InstallState>;
+    const now = currentState('');
+    if (previous.executable === executable && previous.executableSize === now.executableSize && previous.executableMtimeMs === now.executableMtimeMs && typeof previous.executableSha256 === 'string') return previous.executableSha256;
+  } catch { /* none */ }
+  return null;
+}
+
 export interface FirstRunInfo { firstRun: boolean; reasons: string[]; userDataExisted: boolean }
 
-interface InstallState { version: string; executable: string; executableSize: number; executableMtimeMs: number }
+interface InstallState { version: string; executable: string; executableSize: number; executableMtimeMs: number; executableSha256?: string }
 
 const stateFile = (userDataDir: string): string => path.join(userDataDir, 'install-state.json');
 
@@ -109,8 +184,8 @@ export function detectFirstRun(userDataDir: string, version: string): FirstRunIn
 }
 
 /** Called once a start has completed. */
-export function markStartComplete(userDataDir: string, version: string): void {
-  try { writeFileSync(stateFile(userDataDir), JSON.stringify(currentState(version))); } catch { /* optional */ }
+export function markStartComplete(userDataDir: string, version: string, executableSha256?: string | null): void {
+  try { writeFileSync(stateFile(userDataDir), JSON.stringify({ ...currentState(version), ...(executableSha256 ? { executableSha256 } : {}) })); } catch { /* optional */ }
 }
 
 export interface HeartbeatDependencies {
