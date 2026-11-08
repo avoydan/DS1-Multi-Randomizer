@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { breadcrumb, detectFirstRun, initStartupLog, markStartComplete, stage, startHeartbeat } from '../dist-electron/startupLog.js';
+import { breadcrumb, cachedExecutableSha, classifyExecution, detectFirstRun, initStartupLog, markStartComplete, memoryFields, setLogContext, sha256File, stage, startHeartbeat } from '../dist-electron/startupLog.js';
 
 // Startup breadcrumbs and the first-run marker (docs/STARTUP_DIAGNOSTICS.md).
 const electronDir = path.dirname(fileURLToPath(import.meta.url));
@@ -69,7 +69,7 @@ test('the heartbeat is one timer, bounded, and stops itself', () => {
 
 test('the main process: the boot module is first, one instance per user data folder, one backend at a time, the helper only armed on request', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
-  assert.match(main, /^import \{ firstRun, userDataDir as bootUserData \} from '\.\/startupBoot\.js';/u, 'first import, so the first breadcrumb precedes every other module');
+  assert.match(main, /^import \{[^}]*userDataDir as bootUserData \} from '\.\/startupBoot\.js';/u, 'first import, so the first breadcrumb precedes every other module');
   assert.match(main, /const singleInstance = app\.requestSingleInstanceLock\(\);/u);
   assert.match(main, /if \(!singleInstance\) \{\n  app\.quit\(\);\n\} else \{/u, 'a second start exits instead of starting a backend');
   assert.ok(main.indexOf('requestSingleInstanceLock') < main.indexOf('app.whenReady()'), 'the lock is taken before any startup work is registered');
@@ -131,4 +131,66 @@ test('the main process starts the backend only through the bounded retry, one at
   assert.equal((main.match(/spawnBackendOnce/gu) ?? []).length, 2, 'the attempt function is only referenced by the retry wrapper (plus its own definition)');
   assert.match(main, /output = \(output \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup output is bounded');
   assert.match(main, /errors = \(errors \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup errors are bounded');
+});
+
+// ---- telemetry added for the fresh-hash investigation
+test('system memory: the commit figures are derived from the Windows page-file numbers, in megabytes', () => {
+  // 32 GB RAM, commit limit 40 GB (an 8 GB pagefile), 43 GB... no: 30 GB of commit still available out of 40 => 10 GB charged.
+  const kb = (gb) => gb * 1024 * 1024;
+  const fields = memoryFields(() => ({ total: kb(32), free: kb(11), swapTotal: kb(40), swapFree: kb(30) }));
+  assert.deepEqual(fields, { physTotalMB: 32768, physFreeMB: 11264, commitLimitMB: 40960, commitFreeMB: 30720, commitUsedMB: 10240, commitPct: 25, pagefileMB: 8192 });
+  const paging = memoryFields(() => ({ total: kb(32), free: kb(1), swapTotal: kb(40), swapFree: kb(2) }));
+  assert.ok(paging.commitUsedMB > paging.physTotalMB - 1 && paging.commitPct === 95, 'commit above physical memory means the system relies on the pagefile');
+  assert.deepEqual(memoryFields(() => ({ total: kb(8), free: kb(4) })), { physTotalMB: 8192, physFreeMB: 4096 }, 'no pagefile numbers, no commit fields');
+  assert.deepEqual(memoryFields(() => { throw new Error('no api'); }), {}, 'never throws');
+  assert.ok(memoryFields().physTotalMB > 0, 'plain Node falls back to os');
+});
+
+test('every breadcrumb carries the context (version, kind, executable identity) once it is set', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-ctx-'));
+  try {
+    const file = initStartupLog(dir, 'main');
+    breadcrumb('BEFORE', 'INFO');
+    setLogContext({ v: '0.42.1-qa.2', kind: 'portable', exe: 'pending' });
+    breadcrumb('A', 'INFO');
+    setLogContext({ exe: 'abcdef012345' });
+    breadcrumb('B', 'INFO', { exe: 'explicit-wins' });
+    breadcrumb('C', 'INFO');
+    const all = await lines(file);
+    assert.deepEqual([all[0].v, all[1].v, all[1].kind, all[1].exe, all[2].exe, all[3].exe], [undefined, '0.42.1-qa.2', 'portable', 'pending', 'explicit-wins', 'abcdef012345']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('executable identity: classification, streamed SHA-256, and a hash cache keyed by path, size and time', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-exe-'));
+  try {
+    const exe = path.join(dir, 'DS1 Multi Randomizer.exe');
+    await writeFile(exe, 'not really an executable');
+    const expected = (await import('node:crypto')).createHash('sha256').update('not really an executable').digest('hex');
+    assert.equal(await sha256File(exe), expected);
+    assert.equal(await sha256File(path.join(dir, 'missing.exe')), null);
+    assert.equal(classifyExecution({ packaged: false, executable: exe, env: {} }), 'development');
+    assert.equal(classifyExecution({ packaged: true, executable: exe, env: { PORTABLE_EXECUTABLE_DIR: 'D:/portable' } }), 'portable');
+    assert.equal(classifyExecution({ packaged: true, executable: exe, env: {} }), 'unpacked');
+    await writeFile(path.join(dir, 'Uninstall DS1 Multi Randomizer.exe'), 'x');
+    assert.equal(classifyExecution({ packaged: true, executable: exe, env: {} }), 'setup');
+    // The marker caches the hash; it is only trusted for the same file (path, size, modification time) of the running process.
+    assert.equal(cachedExecutableSha(dir, process.execPath), null);
+    markStartComplete(dir, '0.42.1', expected);
+    assert.equal(cachedExecutableSha(dir, process.execPath), expected);
+    assert.equal(cachedExecutableSha(dir, exe), null, 'another path is another file');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('the main process records the stages of a backend start separately, the commit figures, and the deferred executable hash', () => {
+  const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
+  assert.match(main, /const logTiming = \(outcome: string\): void => breadcrumb\('BACKEND_TIMING'[^\n]*spawnCallMs[^\n]*spawnEventMs[^\n]*firstOutputMs[^\n]*totalMs/u);
+  assert.match(main, /child\.once\('spawn', \(\) => \{ timing\.spawnEventMs = Date\.now\(\) - began; \}\);/u);
+  assert.match(main, /\.\.\.memorySnapshot\(\) \};\n    \} \}\);/u, 'every heartbeat carries the memory snapshot');
+  assert.match(main, /breadcrumb\('STARTUP_COMPLETE', 'INFO', \{[^\n]*\.\.\.memorySnapshot\(\) \}\);/u);
+  assert.match(main, /setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)[^\n]*\}, 3000\)\.unref\(\);/u, 'hashing waits until the start has completed');
+  assert.match(main, /DS1TR_STARTUP_CTX: backendContext\(\)/u);
+  const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
+  assert.match(boot, /breadcrumb\('ELECTRON_BOOT', 'START', \{[\s\S]*?exeSha256[\s\S]*?\.\.\.memorySnapshot\(\)/u);
+  assert.match(boot, /loaderDelayMs: created \? /u);
 });

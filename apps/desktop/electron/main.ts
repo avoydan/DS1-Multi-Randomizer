@@ -1,4 +1,4 @@
-import { firstRun, userDataDir as bootUserData } from './startupBoot.js';
+import { backendContext, executableSha256, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
 import { breadcrumb, markStartComplete, stage, startHeartbeat } from './startupLog.js';
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
@@ -132,6 +132,7 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
   const entry = path.join(runtimeRoot, 'apps', 'backend', 'dist', 'server.js');
   const dataTool = path.join(runtimeRoot, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool', 'DsrDataTool.exe');
   const began = Date.now();
+  const timing: { spawnEventMs?: number; firstOutputMs?: number } = {};
   const child = spawn(process.execPath, [entry], {
     cwd: app.getPath('userData'),
     env: {
@@ -149,12 +150,17 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       DS1TR_DESKTOP_VERSION: app.getVersion(),
       DS1TR_INSTALL_MODE: installModeOf(app.isPackaged, process.env),
       DS1TR_DISTRIBUTION: buildDistribution,
+      DS1TR_STARTUP_CTX: backendContext(),
     },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     windowsHide: true,
   });
+  const spawnReturnedMs = Date.now() - began;
   backend = child;
-  breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid: child.pid ?? null, attempt: attemptNumber });
+  breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid: child.pid ?? null, attempt: attemptNumber, spawnCallMs: spawnReturnedMs });
+  child.once('spawn', () => { timing.spawnEventMs = Date.now() - began; });
+  /** The separate stages of one attempt, from the request to spawn: the call, Node's own 'spawn' event, the first byte the child wrote, and its "listening" line. */
+  const logTiming = (outcome: string): void => breadcrumb('BACKEND_TIMING', 'INFO', { attempt: attemptNumber, outcome, spawnCallMs: spawnReturnedMs, spawnEventMs: timing.spawnEventMs, firstOutputMs: timing.firstOutputMs, totalMs: Date.now() - began });
   child.once('exit', (code, signal) => breadcrumb('BACKEND_CHILD', 'INFO', { event: 'exit', childPid: child.pid ?? null, code, signal }));
   desktopLog.write('info', 'backend process started');
   let output = '';
@@ -173,15 +179,17 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       resolve({ ok: false, error: message, retryable: isRetryableBackendFailure({ exited, elapsedMs: Date.now() - began, stderr: errors }) });
     }
     child.stdout?.on('data', (chunk: Buffer) => {
+      if (timing.firstOutputMs === undefined) timing.firstOutputMs = Date.now() - began;
       if (listening) return;
       output = (output + chunk.toString()).slice(-4096);
       const match = output.match(/\[backend\] http:\/\/127\.0\.0\.1:(\d+)/);
-      if (match) { listening = true; backendUrl = `http://127.0.0.1:${match[1]}/api`; desktopLog.write('info', 'backend is listening'); breadcrumb('BACKEND_READY', 'INFO', { port: Number(match[1]) }); finish(); }
+      if (match) { listening = true; backendUrl = `http://127.0.0.1:${match[1]}/api`; desktopLog.write('info', 'backend is listening'); breadcrumb('BACKEND_READY', 'INFO', { port: Number(match[1]) }); logTiming('ready'); finish(); }
     });
-    child.stderr?.on('data', (chunk: Buffer) => { errors = (errors + chunk.toString()).slice(-4096); });
+    child.stderr?.on('data', (chunk: Buffer) => { if (timing.firstOutputMs === undefined) timing.firstOutputMs = Date.now() - began; errors = (errors + chunk.toString()).slice(-4096); });
     child.on('error', (error) => finish(say('backendCannotStart', { reason: error.message })));
     child.on('exit', (code) => {
       exited = true;
+      if (!listening) logTiming('exited');
       backendUrl = null;
       finish(say('backendExited', { code: String(code) }));
       if (finished && listening) backendError = `${say('backendExited', { code: String(code) })}${errors ? ` ${errors.slice(-500)}` : ''}`;
@@ -414,7 +422,13 @@ if (!singleInstance) {
   });
   app.whenReady().then(async () => {
     breadcrumb('ELECTRON_READY', 'INFO');
-    startHeartbeat(2000, 45, { extra: () => ({ appProcesses: app.getAppMetrics().length, backendAlive: backend !== null && backend.exitCode === null }) });
+    startHeartbeat(2000, 45, { extra: () => {
+      const metrics = app.getAppMetrics();
+      // workingSetSize and privateBytes are kilobytes: the Electron processes' resident and committed (private) memory, summed.
+      const workingSetMB = Math.round(metrics.reduce((sum, item) => sum + item.memory.workingSetSize, 0) / 1024);
+      const privateMB = Math.round(metrics.reduce((sum, item) => sum + (item.memory.privateBytes ?? 0), 0) / 1024);
+      return { appProcesses: metrics.length, appWorkingSetMB: workingSetMB, appPrivateMB: privateMB, backendAlive: backend !== null && backend.exitCode === null, ...memorySnapshot() };
+    } });
     await stage('BUILD_INFO', loadBuildInfo);
     await stage('SETTINGS_LOAD', loadSettings);
     if (settings.freeCursorInMenus === true) await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true });
@@ -428,8 +442,10 @@ if (!singleInstance) {
     updates = await stage('UPDATER_INIT', createUpdates, { distribution: buildDistribution });
     await stage('WINDOW_CREATE', createWindow);
     scheduleUpdateChecks();
-    markStartComplete(bootUserData, app.getVersion());
-    breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none' });
+    markStartComplete(bootUserData, app.getVersion(), executableSha256);
+    breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none', ...memorySnapshot() });
+    // The executable's SHA-256 is computed after the start is complete (streamed, 235 MB) so that it never competes with it, then stored in the marker.
+    setTimeout(() => { void recordExecutableIdentity().then((sha) => { if (sha) markStartComplete(bootUserData, app.getVersion(), sha); }); }, 3000).unref();
   }).catch((error) => { breadcrumb('STARTUP_FAILED', 'FAIL', { error: String(error).slice(0, 200) }); dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });
 }
 app.on('before-quit', (event) => {
