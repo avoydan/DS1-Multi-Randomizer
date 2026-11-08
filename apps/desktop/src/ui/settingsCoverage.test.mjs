@@ -261,13 +261,10 @@ test('the classic options of the old tools that do nothing are hidden, not shown
 
 const uiSource = (name) => readFileSync(path.join(here, name), 'utf8');
 
-test('help, navigation, the mode switch and the language selector have no way to change the configuration', () => {
-  for (const name of ['HelpPanel.tsx', 'Sidebar.tsx', 'OtherViews.tsx', 'text.ts', 'icons.tsx']) {
+test('help, navigation, the category tabs and the language selector have no way to change the configuration', () => {
+  for (const name of ['HelpPanel.tsx', 'Sidebar.tsx', 'AppHeader.tsx', 'OtherViews.tsx', 'text.ts', 'icons.tsx']) {
     assert.doesNotMatch(uiSource(name), /applySetting|setConfig|onChange\(def|api\.(generate|activate|restore)/u, `${name} does not touch the settings`);
   }
-  const views = uiSource('SettingsViews.tsx');
-  const modeSwitch = views.slice(views.indexOf('export function ModeSwitch'), views.indexOf('export function BasicView'));
-  assert.doesNotMatch(modeSwitch, /onChange|applySetting|setConfig/u, 'the mode switch does not change settings');
   assert.doesNotMatch(readFileSync(path.join(here, '..', 'LanguageSelect.tsx'), 'utf8'), /applySetting|setConfig|joinConfig|api\./u);
 });
 

@@ -127,10 +127,12 @@
     "game": "Twoja gra",
     "presets": "Presety",
     "seed": "Seed Code",
-    "transfer": "Import / Eksport",
+    "transfer": "Transfer ustawień",
     "settings": "Ustawienia aplikacji",
     "about": "O programie",
-    "version": "Wersja {{version}}"
+    "version": "Wersja {{version}}",
+    "saved": "Zapisane ustawienia",
+    "transferNote": "Import / Eksport"
   },
   "mode": {
     "label": "Widok ustawień",
@@ -182,10 +184,10 @@
       "note": "Losuj przedmioty, wrogów i przejścia w Dark Souls Remastered."
     },
     "presets": {
-      "title": "Presety",
-      "note": "Twoje ustawienia, gotowe do zapisania, udostępnienia lub przywrócenia.",
+      "title": "Zapisane ustawienia",
+      "note": "Twoje bieżące ustawienia, gotowe do przywrócenia, wyeksportowania lub udostępnienia.",
       "currentTitle": "Bieżące ustawienia",
-      "explain": "Ustawienia widoczne w widoku Twoja gra to bieżący preset. Wyeksportuj je jako tekst w sekcji Import / Eksport albo wróć tutaj do zalecanych ustawień.",
+      "explain": "Ustawienia widoczne w widoku Twoja gra to bieżące ustawienia. Wyeksportuj je jako tekst w sekcji Transfer ustawień albo wróć tutaj do zalecanych ustawień.",
       "reset": "Przywróć zalecane ustawienia",
       "back": "Wróć do swojej gry",
       "differenceTitle": "Preset czy Seed Code?",
@@ -195,9 +197,10 @@
       "seedText": "Jeden dokładny świat: ustawienia i ziarno razem. Wczytanie Seed Code ustawia jego opcje i od razu generuje ten sam świat."
     },
     "transfer": {
-      "title": "Import / Eksport",
-      "note": "Przenoś ustawienia między komputerami jako tekst.",
-      "noSeed": "Preset nigdy nie zawiera ziarna, więc nie odtwarza konkretnego świata. Do tego służy Seed Code."
+      "title": "Transfer ustawień",
+      "note": "Przenoś ustawienia między komputerami jako tekst albo udostępniaj i wczytuj dokładny świat przez Seed Code.",
+      "noSeed": "Preset nigdy nie zawiera ziarna, więc nie odtwarza konkretnego świata. Do tego służy Seed Code.",
+      "textTitle": "Ustawienia jako tekst"
     },
     "seed": {
       "title": "Seed Code",
@@ -273,5 +276,63 @@
     },
     "noticeAvailable": "Dostępna aktualizacja: wersja {{version}}.",
     "noticeReady": "Aktualizacja gotowa: wersja {{version}}."
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Kategorie ustawień",
+    "items": "Przedmioty",
+    "combat": "Wrogowie i bossowie",
+    "transitions": "Przejścia i mgły",
+    "world": "Świat i wynik",
+    "keys": "Klucze i postęp",
+    "extras": "Dodatki"
+  },
+  "banner": {
+    "items": "Losowanie przedmiotów, ich rozmieszczenia i zawartości.",
+    "combat": "Zwykli wrogowie, zawartość ich miejsc oraz bossowie na arenach.",
+    "transitions": "Losowanie przejść między obszarami, mgieł i powiązanych zasad.",
+    "world": "Ogólne zasady losowania świata, generowanie i podgląd wyniku.",
+    "keys": "Kluczowe przedmioty, wymogi postępu i odblokowania.",
+    "progress": "Warunki ukończenia, wymagania i logika rozwoju gry.",
+    "extras": "Dodatkowe opcje, ułatwienia i niestandardowe modyfikacje."
+  },
+  "panels": {
+    "advancedTitle": "Zaawansowane opcje",
+    "advancedNote": "Dodatkowa kontrola i szczegółowe reguły.",
+    "changed_one": "{{count}} zmieniona",
+    "changed_few": "{{count}} zmienione",
+    "changed_many": "{{count}} zmienionych",
+    "changed_other": "{{count}} zmienionych",
+    "combatRegular": "Zwykli wrogowie",
+    "combatBosses": "Bossowie",
+    "itemsWhat": "Co losować",
+    "transitionsGates": "Rodzaje przejść",
+    "worldOutput": "Wynik i zasady",
+    "worldSummary": "Twój bieżący świat",
+    "keysKeys": "Kluczowe przedmioty",
+    "keysProgress": "Postęp",
+    "extrasClassic": "Opcje klasyczne",
+    "extrasGame": "Granie",
+    "nothingHere": "Na razie nie ma tu nic do ustawienia."
+  },
+  "reveal": {
+    "masterOff": "Włącz „{{setting}}”, aby zobaczyć jego opcje.",
+    "blockedBy": "Jeszcze niewidoczne: {{reason}}",
+    "open": "Przejdź do: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Wskazówka",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "compactGame": {
+    "show": "Folder gry",
+    "ready": "Gra gotowa"
+  },
+  "history": {
+    "title": "Historia losowań"
   }
 }

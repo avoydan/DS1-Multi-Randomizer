@@ -12,8 +12,8 @@ import { SummaryChips, shortSeedCode, type LoadedSeed } from './SeedPanel';
 import { RunHistoryPanel } from './RunHistoryPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 import { SmokeTestPanel } from './SmokeTestPanel';
-import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, isLoadedSeedModified, joinConfig, sectionsWithCustomSettings, splitConfig } from '@ds1tr/contracts';
-import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig, SectionId } from '@ds1tr/contracts';
+import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, isLoadedSeedModified, joinConfig, splitConfig } from '@ds1tr/contracts';
+import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig } from '@ds1tr/contracts';
 import { api } from './api';
 import logo from './assets/branding/app-mark.png';
 import { HelpPanel, HelpProvider } from './ui/HelpPanel';
@@ -22,22 +22,17 @@ import { AboutView, AppSettingsView, PresetsView, SeedCodeView, TransferView } f
 import { UpdateNotice } from './ui/UpdatePanel';
 import { useUpdates } from './ui/useUpdates';
 import { useDevTools } from './ui/devTools';
-import { AdvancedView, BasicView, ModeSwitch, type SettingsMode } from './ui/SettingsViews';
+import { AppHeader } from './ui/AppHeader';
+import { HEADER_ART } from './ui/art';
+import { CategoryPanel } from './ui/CategoryPanels';
+import { Icon } from './ui/icons';
+import { type TabId } from './ui/layout';
 import { Sidebar, type ViewId } from './ui/Sidebar';
 
 // The same defaults the smoke-test worlds are built from (contracts): one definition, so the screen and the tests cannot drift apart.
 // The master seed stays empty on purpose: it is made when Randomize is clicked and travels inside the Seed Code.
 const initialConfig: RandomizerConfig = {
   ...joinConfig(structuredClone(DEFAULT_GENERATION_SETTINGS), '', '', true),
-};
-
-/** Which view of the settings is shown is a preference of this window, not part of a world: it is kept next to the language, never in the settings, a preset or a Seed Code. */
-const MODE_STORAGE_KEY = 'ds1tr.settingsMode';
-const readMode = (): SettingsMode => {
-  try { return window.localStorage.getItem(MODE_STORAGE_KEY) === 'advanced' ? 'advanced' : 'basic'; } catch { return 'basic'; }
-};
-const writeMode = (mode: SettingsMode): void => {
-  try { window.localStorage.setItem(MODE_STORAGE_KEY, mode); } catch { /* the preference is a convenience */ }
 };
 
 function stateText(state: GameStateReport | null, t: TFunction): string {
@@ -118,11 +113,9 @@ export function App() {
   /** Internal QA builds only (docs/INTERNAL_QA.md): the backend says so; there is no setting for it and a normal build never shows the solver route. */
   const [internalQa, setInternalQa] = useState(false);
   const [view, setView] = useState<ViewId>('game');
-  const [mode, setModeState] = useState<SettingsMode>(readMode);
-  /** The sections the advanced view opens when it is reached from the basic notice about custom values. */
-  const [focusSections, setFocusSections] = useState<SectionId[]>([]);
+  /** The category tab of the main view: interface state of this window, never part of the settings, a preset or a Seed Code. */
+  const [tab, setTab] = useState<TabId>('items');
   const [viewMessage, setViewMessage] = useState('');
-  const setMode = (next: SettingsMode) => { setModeState(next); writeMode(next); };
 
   useEffect(() => {
     api.health().then(setBackendOnline);
@@ -186,7 +179,6 @@ export function App() {
 
   /** Every control of the settings goes through the registry: the same rules apply in the basic and in the advanced view (packages/contracts/src/settingsRegistry.ts). */
   const changeSetting = useCallback((id: string, value: unknown) => setConfig((current) => applySetting(current, id, value)), []);
-  const showAdvanced = () => { setFocusSections(sectionsWithCustomSettings(config)); setMode('advanced'); };
 
 
   const importPristine = async () => {
@@ -436,6 +428,16 @@ export function App() {
   };
   const currentSeed = generation?.ok ? generation.seedCode : (appliedEntry?.seedCode ?? lastRun?.seedCode ?? null);
 
+  const worldSummary = (
+    <section className="panel summary-panel">
+      <header className="panel-head"><Icon name="dice" size={22} /><h3>{t('app.panels.worldSummary')}</h3></header>
+      <div className="panel-body">
+        <SummaryChips settings={currentSettings} />
+        {currentSeed && <p className="seed-line"><Icon name="link" size={16} /><span title={currentSeed}>{shortSeedCode(currentSeed)}</span></p>}
+      </div>
+    </section>
+  );
+
   const runPanel = (
     <section className={`card run-card phase-${phase}`} aria-labelledby="run-title">
       <div className="section-title"><h2 id="run-title">{phaseTitle(phase, t)}</h2></div>
@@ -455,7 +457,7 @@ export function App() {
           <SummaryChips settings={currentSettings} />
           <div className="run-actions stack">
             <button className="primary big" onClick={() => void generateRun()} disabled={generationDisabled}><span>{t('app.run.randomize')}</span><span aria-hidden="true">→</span></button>
-            <button className="secondary" onClick={() => setView('seed')}>{t('common.loadSeed')}</button>
+            <button className="secondary" onClick={() => setView('transfer')}>{t('common.loadSeed')}</button>
           </div>
         </>
       )}
@@ -476,7 +478,7 @@ export function App() {
               {runMenuOpen && (
                 <div className="menu" role="menu">
                   <button role="menuitem" onClick={() => void generateRun()} disabled={generationDisabled}>{t('app.run.randomizeAgain')}</button>
-                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('seed'); }}>{t('common.loadSeed')}</button>
+                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
                   <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setHintTarget({ id: generation.historyId, exportFirst: false }); }}>{t('hints.action.view')}</button>
                   {internalQa && <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setSolverTarget(generation.historyId); }}>{t('solver.action.view')}</button>}
                 </div>
@@ -491,15 +493,18 @@ export function App() {
           {notice && <div className="notice success apply-notice" role="status"><strong>{t(`app.outcome.${notice}.text`)}</strong><span>{t(`app.outcome.${notice}.sub`)}</span></div>}
           {launchMessage && <div className="notice" role="status">{t(`app.launch.${launchMessage}`)}</div>}
           {pendingSeed && <div className="notice" role="status">{t('app.run.pendingRestore')}</div>}
-          <div className="run-actions">
-            <button className="primary" onClick={() => void launch()} disabled={!config.gamePath}>{t('common.launchGame')}</button>
-            <button className="secondary" onClick={restore}>{pendingSeed ? t('app.run.restoreShared') : t('app.run.restore')}</button>
-            {appliedEntry && <button className="secondary" onClick={() => void copySeed(appliedEntry.seedCode)} title={appliedEntry.seedCode}>{copied ? t('common.copied') : t('app.run.copySeedShort', { seed: shortSeedCode(appliedEntry.seedCode) })}</button>}
+          <div className="run-actions stack">
+            <button className="primary launch" onClick={() => void launch()} disabled={!config.gamePath}><Icon name="play" size={18} /><span>{t('common.launchGame')}</span></button>
+            <button className="secondary restore" onClick={restore}><Icon name="refresh" size={18} /><span>{pendingSeed ? t('app.run.restoreShared') : t('app.run.restore')}</span></button>
+          </div>
+          <div className="seed-row-card">
+            {appliedEntry && <span className="seed-pill" title={appliedEntry.seedCode}><Icon name="link" size={18} /><span>{t('app.rightCard.seedLabel', { seed: shortSeedCode(appliedEntry.seedCode) })}</span></span>}
+            {appliedEntry && <button type="button" className="icon-button" aria-label={copied ? t('common.copied') : t('common.copySeed')} title={copied ? t('common.copied') : t('common.copySeed')} onClick={() => void copySeed(appliedEntry.seedCode)}><Icon name="copy" size={18} /></button>}
             <div className="menu-anchor">
-              <button className="secondary" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}>…</button>
+              <button type="button" className="icon-button" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}><Icon name="more" size={18} /></button>
               {runMenuOpen && (
                 <div className="menu" role="menu">
-                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('seed'); }}>{t('common.loadSeed')}</button>
+                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
                   <button role="menuitem" disabled={!appliedEntry?.hintsAvailable} onClick={() => { setRunMenuOpen(false); if (appliedEntry) setHintTarget({ id: appliedEntry.id, exportFirst: false }); }}>{t('hints.action.view')}</button>
                   {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md); a normal build renders nothing here. */}
                   {appliedEntry?.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!appliedEntry.solverRouteAvailable} title={appliedEntry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setRunMenuOpen(false); setSolverTarget(appliedEntry.id); }}>{t('solver.action.view')}</button>}
@@ -547,61 +552,63 @@ export function App() {
 
   return (
     <HelpProvider>
-      <div className="app-frame">
-        <Sidebar view={view} onView={(next) => { setView(next); setViewMessage(''); }} backend={backendOnline} version={__APP_VERSION__} logo={logo} />
-        <main className="content" id="main">
-          {settingsWarning && <div className="notice">{settingsWarning}</div>}
-          <UpdateNotice updates={updates} hidden={view === 'settings' || view === 'about'} />
-          {startupError && <div className="notice error">{t('app.startupError.text')}<details><summary>{t('app.startupError.details')}</summary>{startupError}</details></div>}
+      <div className="app-shell">
+        <AppHeader tabs={view === 'game'} tab={tab} onTab={setTab} config={config} />
+        <div className="app-body">
+          <Sidebar view={view} onView={(next) => { setView(next); setViewMessage(''); }} backend={backendOnline} version={__APP_VERSION__} />
+          <main className="content" id="main">
+            {settingsWarning && <div className="notice">{settingsWarning}</div>}
+            <UpdateNotice updates={updates} hidden={view === 'settings' || view === 'about'} />
+            {startupError && <div className="notice error">{t('app.startupError.text')}<details><summary>{t('app.startupError.details')}</summary>{startupError}</details></div>}
 
-          {view === 'game' && (
-            <>
-              <header className="view-head with-switch">
-                <div><h1>{t('app.nav.game')}</h1><p>{t('app.views.game.note')}</p></div>
-                <ModeSwitch mode={mode} onMode={setMode} />
-              </header>
-              <section className="card setup-card" aria-label={t('app.sections.game')}>
-                <Readiness
-                  gamePath={config.gamePath}
-                  backendReady={backendOnline === true}
-                  worldNeeded={config.fog.enabled}
-                  busy={busy}
-                  refreshKey={refreshKey}
-                  onPath={(path) => { setConfig((current) => ({ ...current, gamePath: path })); setGameState(null); setGeneration(null); setProblem(null); }}
-                  onState={setGameState}
-                />
-              </section>
-              <div className="game-grid">
-                <div className="settings-column">
-                  {mode === 'basic'
-                    ? <BasicView config={config} onChange={changeSetting} onShowAdvanced={showAdvanced} />
-                    : <AdvancedView config={config} onChange={changeSetting} onBackToBasic={() => setMode('basic')} openSections={focusSections} />}
-                  <GameConvenienceSettings onEnabledChange={setFreeCursorEnabled} onSkillIssueChange={setSkillIssueModeEnabled} onReadyChange={setGameConveniencesReady} />
+            {view === 'game' && (
+              <div className="game-layout">
+                <div className="game-main">
+                  <section className="setup-strip" aria-label={t('app.sections.game')}>
+                    <Readiness
+                      gamePath={config.gamePath}
+                      backendReady={backendOnline === true}
+                      worldNeeded={config.fog.enabled}
+                      busy={busy}
+                      refreshKey={refreshKey}
+                      onPath={(path) => { setConfig((current) => ({ ...current, gamePath: path })); setGameState(null); setGeneration(null); setProblem(null); }}
+                      onState={setGameState}
+                    />
+                  </section>
+                  <CategoryPanel tab={tab} config={config} onChange={changeSetting} onTab={setTab} worldSummary={worldSummary} />
+                  {/* Always mounted (it reports whether the game conveniences are ready); shown in the Extras tab. */}
+                  <div className="extras-slot" hidden={tab !== 'extras'}>
+                    <GameConvenienceSettings onEnabledChange={setFreeCursorEnabled} onSkillIssueChange={setSkillIssueModeEnabled} onReadyChange={setGameConveniencesReady} />
+                  </div>
+                  <section className="card history-card">
+                    <RunHistoryPanel
+                      entries={history} gameState={gameState} busy={busy}
+                      onApply={(entry) => void applyPackage(entry.packagePath)} onRegenerate={(entry) => void regenerate(entry)}
+                      onCopy={(entry) => void copySeed(entry.seedCode)} onLaunch={() => void launch()}
+                      onDelete={requestDelete} onClear={() => void requestClear('clear')} onRemoveOld={() => void requestClear('old')} onSpoiler={spoilerOf} onHints={(entry, exportFirst) => setHintTarget({ id: entry.id, exportFirst })} onSolverRoute={(entry) => setSolverTarget(entry.id)} onDiagnostics={(entry) => setDiagnosticsTarget(entry.id)} onSupportBundle={(entry) => void bundleOf(entry)}
+                    />
+                  </section>
                 </div>
-                <div className="side-column">
+                <aside className="game-side">
                   {runPanel}
-                  <HelpPanel config={config} alwaysVisible={mode === 'advanced'} />
-                </div>
+                  <HelpPanel config={config} alwaysVisible />
+                  <div className="side-decor" style={{ backgroundImage: `url(${HEADER_ART.flowers})` }} aria-hidden="true" />
+                </aside>
               </div>
-              <section className="card history-card">
-                <RunHistoryPanel
-                  entries={history} gameState={gameState} busy={busy}
-                  onApply={(entry) => void applyPackage(entry.packagePath)} onRegenerate={(entry) => void regenerate(entry)}
-                  onCopy={(entry) => void copySeed(entry.seedCode)} onLaunch={() => void launch()}
-                  onDelete={requestDelete} onClear={() => void requestClear('clear')} onRemoveOld={() => void requestClear('old')} onSpoiler={spoilerOf} onHints={(entry, exportFirst) => setHintTarget({ id: entry.id, exportFirst })} onSolverRoute={(entry) => setSolverTarget(entry.id)} onDiagnostics={(entry) => setDiagnosticsTarget(entry.id)} onSupportBundle={(entry) => void bundleOf(entry)}
-                />
-              </section>
+            )}
+
+          {view === 'saved' && <PresetsView settings={currentSettings} onResetDefaults={resetSettings} onGoGame={() => setView('game')} message={viewMessage} />}
+          {view === 'transfer' && (
+            <>
+              <header className="view-head"><h1>{t('app.views.transfer.title')}</h1><p>{t('app.views.transfer.note')}</p></header>
+              <SeedCodeView current={currentSeed} busy={busy} copied={copied} onCopy={(code) => void copySeed(code)} onLoaded={(seed) => void loadSeed(seed)} withHeader={false} />
+              <TransferView
+                withHeader={false}
+                text={presetText} onText={setPresetText} onExport={() => void exportPreset()} onImport={() => void importPreset()} message={viewMessage}
+                problems={presetProblems.length > 0 ? <div className="notice error" role="alert">{t('app.preset.problemsLead')}<ul>{presetProblems.map((problem) => <li key={problem} title={problem}>{problemText(problem)}</li>)}</ul></div> : null}
+              />
             </>
           )}
-
-          {view === 'presets' && <PresetsView settings={currentSettings} onResetDefaults={resetSettings} onGoGame={() => setView('game')} message={viewMessage} />}
-          {view === 'transfer' && (
-            <TransferView
-              text={presetText} onText={setPresetText} onExport={() => void exportPreset()} onImport={() => void importPreset()} message={viewMessage}
-              problems={presetProblems.length > 0 ? <div className="notice error" role="alert">{t('app.preset.problemsLead')}<ul>{presetProblems.map((problem) => <li key={problem} title={problem}>{problemText(problem)}</li>)}</ul></div> : null}
-            />
-          )}
-          {view === 'seed' && <SeedCodeView current={currentSeed} busy={busy} copied={copied} onCopy={(code) => void copySeed(code)} onLoaded={(seed) => void loadSeed(seed)} />}
           {view === 'settings' && <AppSettingsView updates={updates}>{toolsCard}</AppSettingsView>}
           {view === 'about' && <AboutView version={__APP_VERSION__} logo={logo} updates={updates} />}
 
@@ -627,7 +634,8 @@ export function App() {
               <p className="field-note">{t('history.dialog.safety')}</p>
             </ConfirmDialog>
           )}
-        </main>
+          </main>
+        </div>
       </div>
     </HelpProvider>
   );
