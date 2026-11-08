@@ -2,11 +2,12 @@ import type { BannerId, TabId } from './layout';
 
 /**
  * The interface art. Every picture is a named SLOT under `apps/desktop/assets/` (`assets/ui/ASSETS.md` lists them): the slot is resolved by file name and the first extension that
- * exists wins (png, webp, jpg), so a dedicated production asset replaces its placeholder by being dropped in under the same name; nothing in the code changes.
+ * exists wins (png, webp, jpg), so an asset is replaced by dropping a new file in under the same name; nothing in the code changes.
  * The art is decoration without any text: every label of the application is real HTML text.
  * Provenance: apps/desktop/assets/branding/PROVENANCE.md (AI-generated project assets, OpenAI / ChatGPT, made for this project at the owner's request).
  */
-const FILES = import.meta.glob('../../assets/**/*.{png,webp,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+// Only the art slots are bundled: not the whole assets folder (the application icon source in assets/branding is a build input of the icon, not a picture of the interface).
+const FILES = import.meta.glob(['../../assets/ui/**/*.{png,webp,jpg,jpeg}', '../../assets/branding/brand-*.{png,webp,jpg,jpeg}'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const EXTENSIONS = ['png', 'webp', 'jpg', 'jpeg'];
 
 export function slotUrl(slot: string): string {
