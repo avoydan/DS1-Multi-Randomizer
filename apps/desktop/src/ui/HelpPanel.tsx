@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RandomizerConfig } from '@ds1tr/contracts';
 import { settingById, settingState, settingValue } from '@ds1tr/contracts';
@@ -30,14 +30,22 @@ export function HelpButton({ id }: { id: string }) {
   const help = useHelp();
   const open = help.openId === id;
   const name = tx(settingLabelKey(id));
+  const tip = useRef<HTMLSpanElement>(null);
+  /** The short explanation opens to the right of the `?`; when that would leave the window it opens to the left instead (a presentation detail only). */
+  const place = () => requestAnimationFrame(() => {
+    const element = tip.current;
+    if (!element) return;
+    element.classList.remove('flip');
+    if (element.getBoundingClientRect().right > document.documentElement.clientWidth - 8) element.classList.add('flip');
+  });
   return (
-    <span className="help-anchor">
+    <span className="help-anchor" onMouseEnter={place}>
       <button
         type="button" className={`help-button${open ? ' is-open' : ''}`} data-help-for={id}
         aria-label={tx('help.ui.helpFor', { name })} aria-expanded={open} aria-controls="help-panel" aria-describedby={`tip-${id}`}
-        onClick={() => help.toggle(id)}
+        onClick={() => help.toggle(id)} onFocus={place}
       >?</button>
-      <span role="tooltip" id={`tip-${id}`} className="help-tip">{tx(helpKey(id, 'short'))}</span>
+      <span role="tooltip" id={`tip-${id}`} className="help-tip" ref={tip}>{tx(helpKey(id, 'short'))}</span>
     </span>
   );
 }

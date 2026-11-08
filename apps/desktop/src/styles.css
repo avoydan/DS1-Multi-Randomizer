@@ -138,6 +138,7 @@ input.switch:disabled { cursor: not-allowed; opacity: .5; }
 .help-button { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%; background: var(--panel-3); color: var(--gold-text); font-size: 12px; font-weight: 800; line-height: 1; }
 .help-button:hover, .help-button.is-open { background: #3a2f1a; border-color: var(--gold); }
 .help-tip { display: none; position: absolute; z-index: 30; left: -6px; top: calc(100% + 8px); width: 280px; max-width: min(280px, 70vw); padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: #0f131a; color: var(--text); font-size: 13px; font-weight: 400; line-height: 1.4; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); pointer-events: none; }
+.help-tip.flip { left: auto; right: -6px; }
 .help-anchor:hover .help-tip, .help-button:focus-visible + .help-tip { display: block; }
 .help-panel { padding: 18px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel); box-shadow: 0 12px 34px rgba(0, 0, 0, .35); }
 .help-panel.is-empty { color: var(--muted); font-size: 13px; }
@@ -445,6 +446,8 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .seed-row-card { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .seed-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid #2e3541; border-radius: 10px; background: #0e131b; color: #e3e8f0; font-size: 14px; }
 .seed-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seed-row-card .seed-copy { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-radius: 10px; background: #0e131b; border-color: #2e3541; }
+.run-card .seed-output { resize: none; font-size: 12px; line-height: 1.4; }
 .seed-row-card .icon-button { width: 44px; height: 44px; border-radius: 10px; border-color: #2e3541; background: #0e131b; color: #d6dce6; }
 .hint-card { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border: 1px solid #262c37; border-radius: 14px; background: #0b0f16; }
 .hint-card .hint-mark { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border: 2px solid #7d6030; border-radius: 50%; color: var(--gold-text); font-size: 19px; font-weight: 700; }

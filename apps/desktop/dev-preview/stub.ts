@@ -3,25 +3,49 @@ const phase = query.get('phase') ?? 'applied';
 const lang = query.get('lang') === 'en' ? 'en' : 'pl';
 const API = 'http://preview.invalid';
 const seed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
+const stateOf: Record<string, string> = { applied: 'active', repair: 'interrupted', blocked: 'version-changed' };
 const entry = { id: 'preview-1', createdAt: '2026-11-08T09:31:25.355Z', seedCode: seed, profile: 'ds1tr-gen-v7', masterSeed: '1', status: phase === 'applied' ? 'applied' : 'generated', packagePath: 'C:\preview\package', hintsAvailable: true, settings: {} };
 const answers: Record<string, unknown> = {
   '/health': { ok: true },
   '/capabilities': { internalQa: false },
   '/settings/load': { found: false, persisted: null, warning: null },
-  '/history/list': { entries: phase === 'ready' ? [] : [entry] },
+  '/history/list': { entries: phase === 'applied' ? [entry] : [] },
   '/game/detect': { installations: [{ gamePath: 'C:\Games\DARK SOULS REMASTERED', label: 'Steam', valid: true, problems: [] }] },
   '/installation/validate': { valid: true, problems: [] },
-  '/game/state': { state: phase === 'applied' ? 'active' : 'vanilla' },
+  '/game/state': { state: stateOf[phase] ?? 'vanilla', gamePath: 'C:\Games', snapshotId: 'preview', activePackage: null, problems: [] },
   '/world-data/prepare': { ok: true },
   '/enemy-pool': { ok: false, code: 'PREVIEW', message: 'preview' },
   '/settings/save': { ok: true },
   '/log': { ok: true },
 };
+const encoder = new TextEncoder();
+const frame = (event: string, data: unknown) => encoder.encode(`event: ${event}
+data: ${JSON.stringify(data)}
+
+`);
+function generateStream(): Response {
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const stages = [['verify', 0.1], ['combined', 0.45], ['fog', 0.75]] as const;
+      for (const [stage, progress] of stages) {
+        controller.enqueue(frame('progress', { type: 'progress', stage, progress, message: stage }));
+        controller.enqueue(frame('log', { type: 'log', stage, level: 'info', message: `preview ${stage}` }));
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (phase === 'working' && stage === 'combined') await new Promise(() => undefined); // never finishes: the busy state stays on screen
+      }
+      if (phase === 'error') controller.enqueue(frame('result', { ok: false, code: 'FOG_PREREQUISITES_MISSING', message: 'preview refusal', stage: 'fog' }));
+      else controller.enqueue(frame('result', { ok: true, packagePath: 'C:\preview\package', manifestPath: 'C:\preview\manifest.json', manifest: { masterSeed: '1', files: [{ path: 'a' }] }, seedCode: seed, profile: 'ds1tr-gen-v7', historyId: 'preview-1', settings: undefined }));
+      controller.close();
+    },
+  });
+  return new Response(stream, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+}
 const realFetch = window.fetch.bind(window);
 window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
   if (!url.startsWith(API)) return realFetch(input, init);
   const path = url.slice(API.length);
+  if (path === '/runs/generate') return Promise.resolve(generateStream());
   return Promise.resolve(new Response(JSON.stringify(answers[path] ?? {}), { status: 200, headers: { 'Content-Type': 'application/json' } }));
 };
 (window as unknown as { desktop: unknown }).desktop = {
