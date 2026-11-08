@@ -1,6 +1,6 @@
-import { backendContext, executableSha256, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
+import { backendContext, executableSha256, extendedDiagnostics, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
-import { breadcrumb, markStartComplete, stage, startHeartbeat } from './startupLog.js';
+import { breadcrumb, heartbeatPlan, markStartComplete, stage, startHeartbeat } from './startupLog.js';
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -408,6 +408,17 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
   exists: (target) => access(target).then(() => true, () => false),
 }));
 
+/**
+ * The free-cursor option is armed only after the start has completed: arming looks for the game with `tasklist.exe` (a process creation, 175-211 ms on the owner's PC) and nothing
+ * in the window or the backend depends on it. The helper itself still starts only while Dark Souls runs; a failure here never reaches the start or the person.
+ */
+async function armCursorHelperAfterStart(): Promise<void> {
+  if (settings.freeCursorInMenus !== true) { breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false }); return; }
+  try {
+    await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true, afterStartup: true });
+  } catch { /* an optional convenience: the application is already running */ }
+}
+
 // One application instance per user data folder: a second start (a double click while the first window is still coming up, the installer's "run after finish" plus a shortcut)
 // asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/STARTUP_DIAGNOSTICS.md).
 const singleInstance = app.requestSingleInstanceLock();
@@ -422,7 +433,8 @@ if (!singleInstance) {
   });
   app.whenReady().then(async () => {
     breadcrumb('ELECTRON_READY', 'INFO');
-    startHeartbeat(2000, 45, { extra: () => {
+    const beat = heartbeatPlan(extendedDiagnostics);
+    startHeartbeat(beat.intervalMs, beat.maxBeats, { extra: () => {
       const metrics = app.getAppMetrics();
       // workingSetSize and privateBytes are kilobytes: the Electron processes' resident and committed (private) memory, summed.
       const workingSetMB = Math.round(metrics.reduce((sum, item) => sum + item.memory.workingSetSize, 0) / 1024);
@@ -431,8 +443,6 @@ if (!singleInstance) {
     } });
     await stage('BUILD_INFO', loadBuildInfo);
     await stage('SETTINGS_LOAD', loadSettings);
-    if (settings.freeCursorInMenus === true) await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true });
-    else breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false });
     if (buildDistribution !== 'github') {
       const distribution = buildDistribution === 'nexus' ? 'nexus' : 'unavailable';
       inertUpdates = createInertUpdateOperations(unavailableUpdateState({ distribution, currentVersion: app.getVersion(), autoCheck: settings.updates?.autoCheck !== false, nexusPageUrl }));
@@ -444,8 +454,10 @@ if (!singleInstance) {
     scheduleUpdateChecks();
     markStartComplete(bootUserData, app.getVersion(), executableSha256);
     breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none', ...memorySnapshot() });
-    // The executable's SHA-256 is computed after the start is complete (streamed, 235 MB) so that it never competes with it, then stored in the marker.
-    setTimeout(() => { void recordExecutableIdentity().then((sha) => { if (sha) markStartComplete(bootUserData, app.getVersion(), sha); }); }, 3000).unref();
+    // Nothing below is needed for the application to be usable, and none of it can fail the start.
+    void armCursorHelperAfterStart();
+    // Only explicit diagnostics hash the running executable (streamed, 235 MB, 3 s after the start): a release build never rereads it.
+    if (extendedDiagnostics) setTimeout(() => { void recordExecutableIdentity().then((sha) => { if (sha) markStartComplete(bootUserData, app.getVersion(), sha); }); }, 3000).unref();
   }).catch((error) => { breadcrumb('STARTUP_FAILED', 'FAIL', { error: String(error).slice(0, 200) }); dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });
 }
 app.on('before-quit', (event) => {

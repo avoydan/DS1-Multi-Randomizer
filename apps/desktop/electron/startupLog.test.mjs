@@ -77,7 +77,7 @@ test('the main process: the boot module is first, one instance per user data fol
   assert.match(main, /let backendStarting: Promise<void> \| null = null;[\s\S]*launchBackend\(\)\.finally/u, 'concurrent start requests join one start');
   assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'the backend has exactly one spawn site');
   assert.equal((main.match(/[^n] launchBackend\(\)|= launchBackend\(\)|launchBackend\(\)\.finally/gu) ?? []).length, 1, 'launchBackend is only called from the single-flight wrapper');
-  assert.match(main, /if \(settings\.freeCursorInMenus === true\) await stage\('GAME_CURSOR_HELPER'[^\n]*armedOnly: true/u);
+  assert.match(main, /async function armCursorHelperAfterStart\(\)[\s\S]*?armedOnly: true/u, 'the option is only armed on request, after the start');
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
   assert.match(boot, /breadcrumb\('ELECTRON_BOOT', 'START'[\s\S]*loaderDelayMs/u);
   assert.match(boot, /breadcrumb\('FIRST_RUN'/u);
@@ -193,4 +193,49 @@ test('the main process records the stages of a backend start separately, the com
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
   assert.match(boot, /breadcrumb\('ELECTRON_BOOT', 'START', \{[\s\S]*?exeSha256[\s\S]*?\.\.\.memorySnapshot\(\)/u);
   assert.match(boot, /loaderDelayMs: created \? /u);
+});
+
+// ---- 0.42.3 first-launch hardening
+import { heartbeatPlan } from '../dist-electron/startupLog.js';
+
+test('the release heartbeat is 4 beats 5 s apart (20 s); only explicit diagnostics keep the 90 s one', () => {
+  assert.deepEqual(heartbeatPlan(false), { intervalMs: 5000, maxBeats: 4 });
+  assert.equal(heartbeatPlan(false).intervalMs * heartbeatPlan(false).maxBeats, 20_000);
+  assert.deepEqual(heartbeatPlan(true), { intervalMs: 2000, maxBeats: 45 });
+  const beats = [];
+  let cancelled = 0;
+  let tick = () => {};
+  initStartupLog(path.join(os.tmpdir(), 'ds1tr-heartbeat-plan'), 'main');
+  const plan = heartbeatPlan(false);
+  startHeartbeat(plan.intervalMs, plan.maxBeats, { schedule: (callback) => { tick = callback; return { unref() {} }; }, cancel: () => { cancelled += 1; }, extra: () => { beats.push(1); return {}; } });
+  for (let i = 0; i < 10; i += 1) tick();
+  assert.equal(beats.length >= 4, true);
+  assert.ok(cancelled >= 1, 'it stops itself after the fourth beat');
+});
+
+test('the main process: the helper is armed after STARTUP_COMPLETE and never awaited, hashing is diagnostics-only, the heartbeat follows the plan', () => {
+  const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
+  const complete = main.indexOf("breadcrumb('STARTUP_COMPLETE'");
+  assert.ok(complete > 0);
+  assert.ok(main.indexOf('void armCursorHelperAfterStart();') > complete, 'armed after STARTUP_COMPLETE');
+  assert.equal((main.match(/armCursorHelperAfterStart\(\)/gu) ?? []).length, 2, 'one definition, one call');
+  assert.doesNotMatch(main, /await armCursorHelperAfterStart/u, 'the start never waits for it');
+  assert.match(main, /async function armCursorHelperAfterStart\(\): Promise<void> \{[\s\S]*?\} catch \{ \/\* an optional convenience[^\n]*\n\}/u, 'a failure never reaches the start');
+  assert.doesNotMatch(main.slice(main.indexOf('app.whenReady().then('), complete), /cursorHelper\.setEnabled/u, 'nothing in the start before STARTUP_COMPLETE touches the helper (the IPC handlers are the person\'s own toggles)');
+  assert.match(main, /if \(extendedDiagnostics\) setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)/u, 'executable hashing only in diagnostics');
+  assert.match(main, /const beat = heartbeatPlan\(extendedDiagnostics\);\n\s+startHeartbeat\(beat\.intervalMs, beat\.maxBeats,/u);
+  const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
+  assert.match(boot, /export const extendedDiagnostics = !app\.isPackaged \|\| process\.env\.DS1TR_STARTUP_DIAGNOSTICS === '1';/u);
+  assert.match(boot, /export async function recordExecutableIdentity\(\): Promise<string \| null> \{\n  if \(!extendedDiagnostics\) return null;/u, 'a release build returns before touching the executable');
+  assert.match(boot, /const cachedSha = extendedDiagnostics \? cachedExecutableSha/u);
+});
+
+test('the Setup installer does not start the application when it finishes', () => {
+  const builder = readFileSync(path.join(electronDir, '..', 'electron-builder.yml'), 'utf8').replace(/\r\n/gu, '\n');
+  assert.match(builder, /^ {2}runAfterFinish: false$/mu);
+  assert.doesNotMatch(builder, /runAfterFinish: true/u);
+  assert.match(builder, /oneClick: false/u, 'the assisted installer: runAfterFinish: false hides its "run" checkbox (HIDE_RUN_AFTER_FINISH)');
+  const nexus = readFileSync(path.join(electronDir, '..', 'electron-builder.nexus.yml'), 'utf8');
+  assert.match(nexus, /^extends: electron-builder\.yml$/mu, 'the Nexus configuration inherits it');
+  assert.doesNotMatch(nexus, /runAfterFinish/u);
 });

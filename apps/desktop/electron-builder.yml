@@ -61,7 +61,10 @@ nsis:
   shortcutName: DS1 Multi Randomizer
   uninstallDisplayName: DS1 Multi Randomizer
   deleteAppDataOnUninstall: false
-  runAfterFinish: true
+  # The finish page does NOT offer to start the application and the installer never starts it (0.42.3, docs/STARTUP_DIAGNOSTICS.md): a new executable can be held for about
+  # half a minute by protection software right after it is written, and an automatic launch in the same second only adds to that. The person starts it from the shortcut when ready.
+  # (An update installed by the updater still restarts the application: that goes through `--force-run`, not through this option.)
+  runAfterFinish: false
   # The elevation helper (resources/elevate.exe) is only needed for per-machine installs; DS1TR has none, and an elevation helper in the package is a
   # needless heuristic red flag.
   packElevateHelper: false
