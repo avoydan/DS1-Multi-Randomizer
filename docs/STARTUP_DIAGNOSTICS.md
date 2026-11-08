@@ -147,3 +147,95 @@ Read against the other cases:
 ### Next diagnostic step (one)
 
 Add the system commit/pagefile figures (`process.getSystemMemoryInfo()`: total, free, swapTotal, swapFree) to the heartbeat and the boot line, then take several safe first starts of **never-seen Portable builds** on this PC (each rebuild gives a new executable hash; Portable has never frozen) while recording `loaderDelayMs` against free memory and pagefile headroom, once with a deliberately loaded machine. That tests the combined hypothesis's two predictions without another physical freeze.
+
+
+## Fresh-hash investigation (0.42.1-qa.2, 2026-11-08)
+
+### Telemetry added (every start of the diagnostic build)
+
+Every line of `startup.log` (main and backend) carries `v` (version), `kind` (`setup` / `portable` / `unpacked` / `development`) and `exe` (first 12 hex of the executable's SHA-256, or `pending` until it is known). `ELECTRON_BOOT` also carries `exePath`, `exeSizeMB`, `exeSha256` (from the marker when the same file was hashed before, otherwise `pending`), `processCreatedAt` and the memory snapshot; `FIRST_RUN` carries the reason. The SHA-256 itself is computed 3 seconds after `STARTUP_COMPLETE` (streamed, about 0.4 s for 235 MB) and written as `EXECUTABLE_IDENTITY` (`sha256`, `hashMs`, `cached`) and into `install-state.json`. A Portable start always has a new path, so it always hashes.
+
+Memory fields (megabytes; one `process.getSystemMemoryInfo()` call per record, no WMI, no child process; on Windows Electron fills them from `GlobalMemoryStatusEx`):
+
+| Field | Meaning |
+|---|---|
+| `physTotalMB` | installed physical memory |
+| `physFreeMB` | physical memory available to a new allocation without paging (free + standby) |
+| `commitLimitMB` | the commit limit: physical memory + pagefile size |
+| `commitUsedMB` | the commit charge: what the system has promised to processes (limit - available commit). It can exceed physical memory without any paging: it counts reserved promises, not resident pages |
+| `commitFreeMB` | commit still available before allocations start to fail |
+| `commitPct` | `commitUsedMB` as a percentage of the limit (not of physical memory) |
+| `pagefileMB` | commit limit - physical memory: the pagefile size counted into the limit |
+| `appWorkingSetMB`, `appPrivateMB` (heartbeat) | working set and private (committed) memory summed over the Electron processes (`app.getAppMetrics`) |
+| `rssMB`, `heapMB` | this process's resident set and V8 heap; the backend logs its own `BACKEND_MEMORY` |
+
+Backend stages (`BACKEND_TIMING`, one record per attempt, milliseconds from the moment the attempt asked to spawn): `spawnCallMs` (the `spawn()` call returned: process creation), `spawnEventMs` (Node's own `spawn` event), `firstOutputMs` (the first byte the child wrote), `totalMs` (the "listening" line, i.e. the backend answers); the child's own first line is `BACKEND_BOOT` with `bootUptimeMs` (its runtime's start-up before our first line of JavaScript).
+
+### What `loaderDelayMs` is, exactly
+
+`loaderDelayMs = Date.now()` at the first line of `startupBoot.ts` minus `process.getCreationTime()`. `getCreationTime` is the process object's creation time as Windows reports it (`GetProcessTimes` CreationTime). The first line of JavaScript runs after the image was mapped and its DLLs loaded, Electron and Chromium initialised, V8's snapshot and the ICU data read and `app.asar` opened. **A large value proves** that something held the process back after it existed and before our code ran (a DLL or data file load, an on-access scan of a file the process opens, starvation, a stalled disk). **It does not measure** anything before the process object exists: the click, SmartScreen's check in the shell, a scan that must finish before Windows creates the process, the Portable launcher's extraction. A small value therefore does not prove nothing was held up; the matrix measures that part from outside (`startProcessCallMs`: how long `CreateProcess` of the wrapper took; `wrapperToAppProcessMs`: wrapper start to the application process, which for the Portable is the extraction).
+
+### The matrix
+
+Five Portable builds, each with an inner executable whose SHA-256 had never been run on this PC (one version-information string changed with rcedit, nothing else; the app itself logged the same hash it was built with in 5/5 cases), each started FIRST (never-seen files), closed normally, then started SECOND (the same Portable again, a fresh extraction of the same inner hash). Throwaway user data per sample, nothing published. Machine state at every sample was "normal busy": free memory 5.7-8.7 GB of 32 GB, commit 54-61 % of a 64.7 GB limit (37.9 GB charged, pagefile 32 GB of which 1.1 GB in use). No memory pressure was created.
+
+| Sample | Hash | FIRST loaderDelay | SECOND loaderDelay | FIRST / SECOND backend spawn call | FIRST / SECOND backend ready | Physical free / commit % | Norton read FIRST / SECOND | Startup FIRST / SECOND | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `4abc0c4e158a` | 829 ms | 97 ms | 59 / 21 ms | 265 / 164 ms | 6.7 GB / 59 % | 537 / 106 MB | 654 / 426 ms | ok |
+| 2 | `6efbe16b3483` | 565 ms | 100 ms | 22 / 19 ms | 197 / 176 ms | 5.9 GB / 60 % | 556 / 298 MB | 480 / 458 ms | ok |
+| 3 | `78092e39b113` | 520 ms | 86 ms | 17 / 21 ms | 160 / 168 ms | 6.3 GB / 59 % | 244 / 95 MB | 463 / 386 ms | ok |
+| 4 | `50816b1703dd` | 601 ms | 87 ms | 16 / 30 ms | 175 / 226 ms | 8.3 GB / 55 % | 528 / 464 MB | 423 / 579 ms | ok |
+| 5 | `c6102a37892f` | 592 ms | 113 ms | 41 / 20 ms | 254 / 172 ms | 8.7 GB / 55 % | 500 / 422 MB | 528 / 426 ms | ok |
+| median | | **592 ms** | **97 ms** | 22 / 21 ms | 197 / 172 ms | | 528 / 298 MB | 480 / 426 ms | |
+
+Findings:
+
+- **A never-seen hash is repeatedly slower before our code, by a small fixed amount:** first start 520-829 ms against 86-113 ms for the second, in 5 of 5 pairs (+434 to +732 ms, median +479 ms; about six times). `CreateProcess` of the wrapper is also slower the first time (29-85 ms against 10-14 ms). This is the "hash seen / not seen" effect, and it is **half a second, not tens of seconds**.
+- **No large hold in the matrix:** 0 of 5 first starts above 1 s. Together with the earlier never-run starts (35.7 s, 0.94 s) that is **1 large hold in 7 never-seen starts**; the 35.7 s result is not reproduced.
+- **Memory:** the five samples sit in a narrow band (free 5.7-8.7 GB, commit 54-61 %), so no correlation is expected and none is seen: loader delay against free memory before the start r = -0.02, against commit % r = 0.12, against the minimum free memory during the start r = -0.26. The page file was barely used (1.1 GB of 32 GB): this PC's commit charge is above its RAM, but it is not paging.
+- **Norton:** its service read 244-556 MB during a first start and 95-464 MB during a second (the Portable extracts 637 MB afresh every time, so both are scanned); first > second in 5 of 5 but the difference is small in two. CPU time 0.1-0.5 s per start. Loader delay correlates with Norton's read volume at r = 0.48 over five points (not meaningful). A visible Norton popup cannot be observed from here; see "Norton evidence".
+- **Backend process creation:** `spawn()` 16-59 ms (median 22 ms first, 21 ms second); runtime start 104-166 ms; first output 132-221 ms; ready 160-265 ms. The 480-494 ms seen in the owner's physical runs is **not reproduced** here: those figures were START-to-"spawned" in the 0.42.1-qa.1 build, which can only have been spent inside `spawn()` (process creation) because nothing else lies between the two lines; the stage split of 0.42.1-qa.2 will show it in the next physical log.
+- **The Portable costs about 10 s per start** (wrapper start to application process 9.1-10.0 s: extracting 637 MB), the same first or second time. Not related to the freeze, but it is what a Portable user waits for.
+
+### Classification
+
+- **Executable first-run hypothesis (a never-seen unsigned executable is inspected before our code runs): WEAKLY SUPPORTED.** The pattern is repeatable (5 of 5, about +0.5 s), but its size is tiny; the one tens-of-seconds hold is a single observation in seven never-seen starts.
+- **Memory-pressure hypothesis: INCONCLUSIVE, no supporting evidence.** The range of conditions was narrow and no stall occurred; commit above RAM without paging was normal on this PC during every sample.
+- **Combined hypothesis: INCONCLUSIVE.** Nothing here contradicts it and nothing supports it beyond the two historical observations.
+
+### Norton evidence
+
+Norton's scan history is not readable without its own UI or administrator rights (`C:\ProgramData\Norton\Antivirus` is access-denied; `AvEmUpdate.log` and the UI's `cef_log.txt` are readable but hold definition updates and the UI's own log, with no file-level scan entries and no mention of this application; `datascan.json` is a data-scan timestamp). Nothing was changed or disabled. What the matrix records instead is a proxy: the Norton service's CPU seconds and bytes read during each start (table above). **What the owner would check by hand:** Norton -> Security -> History, filter "Recent History"/"Security History" and "Scan"/"File Insight" around the incident times (about 15:05 on 8 Nov, and 16:48-16:54 on 5 Nov), looking for entries naming `DS1 Multi Randomizer.exe`, `GameCursorHelper.exe`, `FogHost.exe`, `DsrDataTool.exe` or the Setup file, with their action and duration; and Norton -> Device Security -> Scans for a scan running at that time. Absence of a popup is not absence of a scan.
+
+### First-start world data (clean state, quantified)
+
+Measured against the packaged backend with an empty state folder and a copy of the clean game subset, six runs (five completed, one import failed, see below):
+
+| Step | Duration | Files / bytes | Memory |
+|---|---|---|---|
+| game snapshot import (`/api/game/import`) | 0.51-0.67 s (mean 0.59 s) | 200 files, 145 MB written | backend about 110-160 MB resident |
+| world-data preparation (`/api/world-data/prepare`) | 1.25-1.33 s | 59 files, 5 MB written | one `FogHost.exe` child, peak working set 50 MB (private 27 MB); the lowest free physical memory during the run was 7.2 GB |
+| the same preparation when it is already there | 0.16-0.19 s | 0 | negligible |
+
+Order: both are requests by the renderer's readiness check, issued after `STARTUP_COMPLETE` (the window is already usable: first request 0.1-0.2 s after it, import 0.5 s, preparation 1.2 s later), so they are **not startup-critical**. One import in the six runs failed once with no recorded reason (a file freshly copied by the harness a moment earlier is the likely cause, a scanner hold; it did not recur in the four runs after it); the application treats it as "the game could not be checked", shows it, does not retry on its own and never loops. A long hold during this work would make these two steps slower; it cannot multiply processes (one backend, one FogHost at a time, world-data preparation is single-flight per cache) and the window stays usable. **Deferral is not recommended**: it already runs after the window is usable, it takes under two seconds, and delaying it would only move the same I/O. (Aside, not related: on this PC's live Steam folder the world-data check ends at once with `WORLD_DATA_GAME_VERSION`, that is, the folder's `m10_00_00_00.msb` is not the expected pristine file, as expected while a randomized world is applied.)
+
+### Code signing assessment (assessment only; nothing bought, configured or changed)
+
+Signing state of the 0.42.1-qa.2 build (`Get-AuthenticodeSignature`):
+
+| File | State |
+|---|---|
+| Setup, Portable, the generated uninstaller | NotSigned |
+| `DS1 Multi Randomizer.exe` (Electron, 235 MB) | NotSigned (editing the resources invalidates upstream's signature, if any; the Electron DLLs `ffmpeg`, `vulkan-1`, `vk_swiftshader`, `dxcompiler` are also unsigned in Electron 44.7.0) |
+| `DsrDataTool.exe`, `FogHost.exe`, legacy `FogHost.exe`, `GameCursorHelper.exe` | NotSigned |
+| `d3dcompiler_47.dll`, `dxil.dll` | Valid (Microsoft) |
+
+What the repository already researched on 2026-11-01 (`docs/CODE_SIGNING.md`, "Owner decision brief"; prices and eligibility were not re-verified today): Smart App Control blocks unsigned files and accepts a validly signed one; SmartScreen reputation still has to build per publisher, warnings do not vanish with a signature, and EV is not recommended for SmartScreen reasons. Norton's reputation service (File Insight / Insight) is documented as weighing file prevalence, age and signature; that is general documented behaviour, not re-checked here, and it supports the observation that a hash seen before is cheaper than one never seen (a signed publisher's files accumulate prevalence across versions, an unsigned file starts at zero for every build).
+
+Options for an individual/open-source project, in the order the document recommends: (A) **Microsoft Artifact Signing** (formerly Trusted Signing): about US$10 a month, individuals only in the US or Canada, identity validation of 1-20 business days, GitHub Action with OIDC, short-lived certificates (every signature timestamped); (B) **SignPath Foundation** (free for open source; discretionary acceptance; needs build from source on a GitHub-hosted runner, a named human approver per release; the project's modified-upstream helpers and the Electron executable are not eligible without review); (C) an **individual OV/IV certificate** (about US$130-380 a year plus a hardware token or cloud signer; hardware-protected keys are mandatory, validity capped at 460 days). Operational complexity: low to medium for A, medium for B (application plus an approval step in every release), medium to high for C (token or cloud signer in CI).
+
+Scope: signing **only the installer is not enough** for what matters here. Windows and the protection software evaluate each executable when it is first run, so the signed installer would not give the application, the three .NET helpers and the legacy FogHost a publisher; the Setup writes six large unsigned executables and the installed application runs from one of them. A useful scope is: the Setup and Portable wrappers, the uninstaller (before it is embedded), `DS1 Multi Randomizer.exe`, and the project's own helpers (`FogHost.exe`, `GameCursorHelper.exe`, `DsrDataTool.exe`, legacy `FogHost.exe`), signed before packaging and re-verified in the final files, with `latest.yml`, the blockmap, the manifest and the checksums regenerated from the signed bytes (the existing `release-verify.mjs --require-signature` already checks signature, timestamp and publisher). Third-party DLLs keep their own state and must never be signed with the project's identity. **Do it now: no.** The first-start effect measured here is half a second and the freeze is not tied to a missing signature by any evidence; signing is worth planning on its own merits (SmartScreen / Smart App Control), not as the cure for this investigation.
+
+### Status after this round
+
+Telemetry: complete (commit, pagefile, executable identity, loader definition, backend stages). Matrix: done (5 fresh hashes). Not established: why two Setup first launches stalled the whole PC, and whether the single 35.7 s pre-code hold is the same phenomenon. The next physical run of 0.42.1-qa.2 would, if it stalls again, show `exeSha256`, `loaderDelayMs`, the spawn stages and the commit/pagefile figures in one log.
