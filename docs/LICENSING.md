@@ -54,3 +54,7 @@ The repository and releases must not contain:
 Users must provide their own installation. All extraction and patch generation
 must happen locally in a disposable workspace. Releases should include a clear
 unofficial-project disclaimer and recommend offline play with modified data.
+
+## Audit record
+
+The upstream licences, pins, derived files, shipped notices and Nexus rules were audited on 2026-11-08: [PRE_NEXUS_AUDIT.md](PRE_NEXUS_AUDIT.md). The README section "Credits and upstream projects" and `THIRD_PARTY_NOTICES.md` are the public statement of which projects this one builds on, who made them, and under which licence or permission.

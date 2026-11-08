@@ -2,6 +2,8 @@
 
 Status as of 2026-11-01 (version 0.40.0). This is a preparation dossier for the owner, not an upload record. **Nothing has been uploaded, published or submitted to Nexus Mods, and no Terms of Service were accepted.** The copy-ready mod page is in [NEXUS_RELEASE_DRAFT.md](NEXUS_RELEASE_DRAFT.md); the gates are in [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md).
 
+> **Update 2026-11-08:** the Nexus policy pages were re-read and the licence/provenance audit was done: see [PRE_NEXUS_AUDIT.md](PRE_NEXUS_AUDIT.md). New since this dossier: File Submission Guidelines updated 2026-11-04; the **AI Policy Changes 2026** page (2026-11-05) with mandatory AI tags for new uploads, fork/derivative credit rules (original source mod linked in the main description; GPL terms govern), and two new permission fields; Donation Points rules (own work or cleared assets only). Three packaging gaps in the shipped licence notices must be fixed before upload (audit section 5).
+
 Verdict: the **Nexus distribution build** (`npm run package:win:nexus -w @ds1tr/desktop`) is designed to meet Nexus's internet-communication rule: it has no application-update network code path and downloads nothing. Two things still need the owner before upload: written confirmation from Nexus staff is recommended (the rule is discretionary), and the Nexus package has **no CI-built provenance or attestation yet** (see "Open gaps").
 
 ## Sources used (read 2026-11-01)

@@ -143,14 +143,20 @@ Security problems: do not post them publicly; see SECURITY.md in the repository.
 
 # Credits
 
-- **kellernz1/ds-randomizer** (GPL-3.0): the item and enemy randomization engine this project builds on.
-- **thefifthmatt**: FogMod and SoulsIds (Apache-2.0), the basis of the fog/world randomization.
-- **JKAnderson's SoulsFormats** (via JuicerMV.SoulsFormats, GPL-3.0): reading and writing Dark Souls file formats.
-- **YamlDotNet**, **Newtonsoft.Json**, **ZstdSharp.Port** (MIT), **Electron**, **React** and the npm/.NET ecosystem.
-- Earlier randomizers (HotPocketRemix's Item Randomizer and everKalle's Enemy Randomizer) inspired the feature set. No code from them is included.
+DS1 Multi Randomizer is a combination of, and builds on, the work of these authors. Links go to the original repositories and pages.
+
+- **kellernz1** - [DSR Randomizer](https://github.com/kellernz1/ds-randomizer) ([Nexus page](https://www.nexusmods.com/darksoulsremastered/mods/1430)), GPL-3.0: the item and enemy/boss randomization engine and the game-data tool this project is a fork of (vendored at a pinned commit and extended).
+- **thefifthmatt** - [FogMod / DS1 Fog Gate Randomizer](https://github.com/thefifthmatt/FogMod) and [SoulsIds](https://github.com/thefifthmatt/SoulsIds), Apache-2.0: the fog gate / world randomization engine (selected sources, five with documented changes) and FogMod's `fog.txt` annotation file, bundled unmodified.
+- **JKAnderson** ([SoulsFormats](https://github.com/JKAnderson/SoulsFormats)) via **JuicerMV** ([`JuicerMV.SoulsFormats`](https://github.com/juicermv/SoulsFormats)), GPL-3.0: reading and writing Dark Souls file formats.
+- **HotPocketRemix** ([Dark Souls Item Randomizer](https://github.com/HotPocketRemix/DarkSoulsItemRandomizer)) and **everKalle** ([Dark Souls Enemy Randomizer](https://github.com/everKalle/Dark-Souls-Enemy-Randomizer)): the original item and enemy randomizers that inspired this feature set. No code or data from them is included. [OWNER: add their Nexus page links if you want; permission has not been requested.]
+- YamlDotNet, Newtonsoft.Json, ZstdSharp.Port (MIT), Electron, .NET, React, i18next, electron-updater and the npm/.NET ecosystem.
 - FromSoftware made Dark Souls; this project is unofficial.
 
-Full notices: THIRD_PARTY_NOTICES.md in the repository and the licenses folder inside the app.
+Full notices: THIRD_PARTY_NOTICES.md in the repository (and, after the packaging fix in `docs/PRE_NEXUS_AUDIT.md` section 5, inside the download).
+
+# AI disclosure [OWNER: confirm before posting]
+
+Recommended tags (`docs/PRE_NEXUS_AUDIT.md` section 7): **AI-Generated Content** (code) and **AI Media** (this page text). Suggested public statement: "Most of the code and this description were written with AI assistants (ChatGPT, Codex and Claude) under the author's direction, review and testing; the full development history is in the public repository. No AI-generated game assets are included. [OWNER: state whether the icon was AI-generated.]" Update it whenever a release changes the AI involvement.
 
 # Changelog
 
