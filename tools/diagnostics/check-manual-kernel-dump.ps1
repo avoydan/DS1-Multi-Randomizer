@@ -22,7 +22,6 @@ $serving = @{}
 try {
   foreach ($d in @(Get-PnpDevice -Class Keyboard -PresentOnly -ErrorAction Stop)) {
     $svc = (Get-PnpDeviceProperty -InstanceId $d.InstanceId -KeyName 'DEVPKEY_Device_Service' -ErrorAction SilentlyContinue).Data
-    $parent = (Get-PnpDeviceProperty -InstanceId $d.InstanceId -KeyName 'DEVPKEY_Device_Parent' -ErrorAction SilentlyContinue).Data
     $bus = if ($d.InstanceId -like 'HID\*') { 'USB/HID' } elseif ($d.InstanceId -like 'ACPI\*' -or $d.InstanceId -like 'ROOT\*') { 'PS/2' } else { ($d.InstanceId -split '\\')[0] }
     Write-MkdInfo ("{0}  [{1}]  function driver: {2}  ({3})" -f $d.FriendlyName, $bus, $svc, $d.Status)
     if ($svc) { $serving[$svc] = $true }
@@ -77,11 +76,13 @@ $configured = $allSet -and $typeOk
 $partly = ($anySet -or $typeOk)
 $rebootRequired = $null
 if ($configured) {
-  $lastChange = if ($writes) { ($writes | Measure-Object -Maximum).Maximum } else { $null }
+  # Preferred evidence: the time the enable script ran (state.lastEnableUtc). Only without a state file (configured by hand) fall back to the newest registry key write time,
+  # which is conservative: an unrelated later write to CrashControl would read as "restart required".
+  $lastChange = $null; $basis = ''
   $state = $null; try { $state = Read-MkdState $stateFile } catch { }
-  if ($state -and $state.lastEnableUtc) { $enableAt = ([DateTime]::Parse($state.lastEnableUtc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)).ToUniversalTime(); if (-not $lastChange -or $enableAt -gt $lastChange) { $lastChange = $enableAt } }
-  # CrashControl's key time also moves for unrelated writes, so a later boot than the newest write of any managed key proves "active"; an earlier one means "restart still required".
-  if ($lastBoot -and $lastChange) { $rebootRequired = ($lastChange -gt $lastBoot) }
+  if ($state -and $state.lastEnableUtc) { $lastChange = ([DateTime]::Parse($state.lastEnableUtc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)).ToUniversalTime(); $basis = 'enable script run time' }
+  elseif ($writes) { $lastChange = ($writes | Measure-Object -Maximum).Maximum; $basis = 'newest registry key write time (no state file)' }
+  if ($lastBoot -and $lastChange) { $rebootRequired = ($lastChange -gt $lastBoot); Write-MkdInfo ("restart check: {0} {1:yyyy-MM-dd HH:mm:ss} UTC vs last boot {2:yyyy-MM-dd HH:mm:ss} UTC" -f $basis, $lastChange, $lastBoot) }
 }
 Write-Host 'Result:'
 if ($configured) {
