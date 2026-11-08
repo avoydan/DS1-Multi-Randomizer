@@ -1,33 +1,37 @@
 # Third-party notices
 
-DS1 Multi Randomizer is licensed under GPL-3.0-only.
+DS1 Multi Randomizer is licensed under GPL-3.0-only (see [LICENSE](LICENSE)). It combines and builds on the projects below. The same list, in plain words, is in the README section "Credits and upstream projects". Licence audit record: [docs/PRE_NEXUS_AUDIT.md](docs/PRE_NEXUS_AUDIT.md) (2026-11-08).
 
-No Dark Souls Remastered game data is included in this repository. A
-selective, pinned vendor of `kellernz1/ds-randomizer` (the files needed to
-build `DsrDataTool.dll`, plus the minimal JavaScript generation core) is
-included under `engines/combined/vendor/` — see
-`engines/combined/vendor/UPSTREAM_PIN.md` for the exact pinned commit, the
-file list, and the blob-identity verification record. FogHost
-(`tools/fog-host/`) vendors selected FogMod and SoulsIds engine sources at
-pinned commits; see `tools/fog-host/vendor/UPSTREAM_PIN.md`. FogMod's
-game-derived `dist/` data is not included: profile v3 and later reconstruct their
-Fog inputs locally from the user's own game files, and the GitHub edition
-downloads the legacy v1/v2 data from FogMod's repository at run time
-(`docs/FOG_DATA_PROVENANCE.md`); the Nexus edition downloads nothing.
+No Dark Souls Remastered game data is included in this repository or in any release. The application works on the player's own installation.
 
-| Component | Upstream | License | Distribution policy |
-| --- | --- | --- | --- |
-| DSR Randomizer | kellernz1/ds-randomizer | GPL-3.0-only | Selectively vendored at a pinned commit under `engines/combined/vendor/`; `tools/DsrDataTool/Program.cs` carries a documented local modification (skip-count fix, GPL-3.0 §5(a) notice, `vendor/patches/`); preserve source, history where practical, license, and notices. A public fork with a source tag matching each distributed binary is still required before distribution (see `docs/LICENSING.md`). |
-| SoulsFormats (via `JuicerMV.SoulsFormats` 0.1.3 NuGet package, used by `DsrDataTool` and FogHost) | JKAnderson/SoulsFormats (distributed as JuicerMV/SoulsFormats) | GPL-3.0-only | Not vendored; restored from NuGet at build time. Dependency notices and license terms must accompany distributed binaries. |
-| FogMod | thefifthmatt/FogMod | Apache-2.0 | Engine sources vendored at `6e6dc78` under `tools/fog-host/vendor/FogMod/` with its LICENSE; `GameDataWriter.cs`, `AnnotationData.cs`, `Graph.cs`, `GraphChecker.cs`, and `GraphConnector.cs` contain local changes and Apache-2.0 §4(b) modification notices. Exact changes are listed in `tools/fog-host/vendor/UPSTREAM_PIN.md`. `dist/` data (FromSoftware-derived) is not vendored or distributed. |
-| SoulsIds | thefifthmatt/SoulsIds | Apache-2.0 | Sources vendored unmodified at `e31a6fd` under `tools/fog-host/vendor/SoulsIds/` with its LICENSE. |
-| YamlDotNet | aaubry/YamlDotNet | MIT | Not vendored; NuGet 7.0.0, used by FogHost. License text must accompany distributed binaries. |
-| Newtonsoft.Json | JamesNK/Newtonsoft.Json | MIT | Not vendored; NuGet 13.0.3, used by FogHost (via SoulsIds). License text must accompany distributed binaries. |
-| DarkSoulsItemRandomizer | HotPocketRemix/DarkSoulsItemRandomizer | No explicit repository license found | Reference behavior only; do not vendor or redistribute without written permission. |
-| Dark-Souls-Enemy-Randomizer | everKalle/Dark-Souls-Enemy-Randomizer | No explicit repository license found | Reference behavior only; do not vendor or redistribute without written permission. |
+## 1. Randomizers this project builds on
 
-Dark Souls, Dark Souls Remastered, and related names and assets are property of
-their respective owners. This project is unofficial and is not affiliated with
-or endorsed by FromSoftware or Bandai Namco Entertainment. The application must
-operate on a user's own installation and must not distribute game binaries,
-assets, or generated packages containing copyrighted game data.
+| Component | Author | Upstream | Licence | Pin | What is used and how |
+| --- | --- | --- | --- | --- | --- |
+| **DSR Randomizer** | kellernz1 | https://github.com/kellernz1/ds-randomizer · Nexus: https://www.nexusmods.com/darksoulsremastered/mods/1430 | GPL-3.0-only. The upstream `LICENSE` file is a short notice ("SPDX-License-Identifier: GPL-3.0-only, Copyright (C) 2026 kellernz1 … version 3") that points to the GNU text; the full GPL-3.0 text is in this repository's `LICENSE` | `f120efe0e95b957b7e76109868c3c9966e22720c` (2026-08-20) | Selective vendor under `engines/combined/vendor/` (the files needed to build `DsrDataTool.dll` and the minimal JavaScript generation core). `tools/DsrDataTool/Program.cs` carries a documented local modification (skip-count fix, GPL-3.0 §5(a) notice, `vendor/patches/`); further local changes are kept as numbered patches in `engines/combined/vendor/patches/`. Blob identities of every unmodified vendored file: `engines/combined/vendor/UPSTREAM_PIN.md`. Upstream has moved on since the pin; the pin is intentional. |
+| **FogMod** ("DS1 Fog Gate Randomizer") | thefifthmatt (Matthew Gruen) | https://github.com/thefifthmatt/FogMod | Apache-2.0 (standard text; at the pin it is the root `LICENSE`, git blob `e454a52586f29b8ce8a6799163eac1f875e9ac01`; no NOTICE file; no copyright line inside the licence text or the source headers) | `6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f` (2020-01-21, the last DS1-only commit) | Engine sources vendored under `tools/fog-host/vendor/FogMod/` and compiled into `FogHost`. `GameDataWriter.cs`, `AnnotationData.cs`, `Graph.cs`, `GraphChecker.cs` and `GraphConnector.cs` contain local changes with Apache-2.0 §4(b) modification notices; every change is listed in `tools/fog-host/vendor/UPSTREAM_PIN.md`. `Program.cs`, the WinForms UI and FogMod's `dist/` data are not vendored, except: **`dist/fog.txt` is bundled unmodified** (`tools/fog-host/upstream/`, git blob `83beace06434ce98e33eaeecde86f17c810dd096`, provenance and reasoning in `tools/fog-host/upstream/PROVENANCE.md`; it is the author's hand-written annotation of areas, gates, warps and item/enemy locations, not extracted game data). Residual note: FogMod's README thanks HotPocketRemix for classifying key-item locations "in a way fog gate randomizer can understand"; that classification, if present in `fog.txt`, was published by FogMod's author under the repository licence. |
+| **SoulsIds** | thefifthmatt | https://github.com/thefifthmatt/SoulsIds | Apache-2.0 (same standard text, blob `e454a52…`) | `e31a6fdb516491b6c731cb2847f22faaabbcf925` (2022-02-15) | Sources vendored **unmodified** under `tools/fog-host/vendor/SoulsIds/` with its LICENSE. |
+| **SoulsFormats** (via the NuGet package `JuicerMV.SoulsFormats` 0.1.3; used by `DsrDataTool`, FogHost and the smoke-verify tool) | JKAnderson (Joseph Anderson); package by JuicerMV | https://github.com/JKAnderson/SoulsFormats (original, archived) · https://github.com/juicermv/SoulsFormats (fork) · https://www.nuget.org/packages/JuicerMV.SoulsFormats | GPL-3.0-only (package metadata `license` expression `GPL-3.0-only`; both repositories carry the GPL-3.0 text) | package 0.1.3 (source commit `c3f100941fa67756407e08b2793381edaabd466f`, branch `stable`) | Not vendored; restored from NuGet at build time and linked into the helper executables. Corresponding source is available from the repositories above and from this repository's tag for each release. |
+| **Dark Souls Item Randomizer** | HotPocketRemix | https://github.com/HotPocketRemix/DarkSoulsItemRandomizer | No licence file and no licence statement in the repository (checked 2026-11-08 at `f7cabbd`) | – | **Behaviour reference only. No code, data or binaries are included.** Comparable options are implemented independently. No permission from the author is recorded; no permission is claimed. |
+| **Dark Souls Enemy Randomizer** | everKalle (Kalle Ever) | https://github.com/everKalle/Dark-Souls-Enemy-Randomizer | No licence file and no licence statement in the repository (checked 2026-11-08 at `83f008d`) | – | **Behaviour reference only. No code, data or binaries are included.** Comparable options (for example the slot-by-slot replacement order and difficulty classes) are implemented independently, with authored tables. No permission from the author is recorded; no permission is claimed. |
+
+Because the two older randomizers carry no licence, all rights remain with their authors. A static screen of this repository's source against their identifiers and long strings (2026-11-08) found only shared Dark Souls vocabulary (item, parameter and file names) and two comments that name legacy functions to describe the behaviour being reproduced; no copied code was found. See the audit for the limits of that check.
+
+## 2. Libraries and runtimes shipped in the application
+
+| Component | Licence | Where it ends up |
+| --- | --- | --- |
+| Electron and Chromium (and the Node.js runtime inside Electron) | MIT / BSD and the Chromium third-party licences | `LICENSE.electron.txt` and `LICENSES.chromium.html` in the application folder |
+| .NET runtime and base class libraries (the `DsrDataTool`, `FogHost` and helper executables are published self-contained) | MIT (Microsoft) | Compiled into the helper executables. The .NET third-party notices file is not yet copied into the package (tracked in the audit). |
+| React, ReactDOM, Scheduler | MIT (Meta Platforms) | `resources/runtime/licenses/React-MIT.txt`, `React-DOM-MIT.txt`, `Scheduler-MIT.txt` |
+| i18next, react-i18next, html-parse-stringify, @babel/runtime, use-sync-external-store | MIT | Bundled into the renderer script. Their licence texts are not yet copied separately (tracked in the audit); they are in the respective npm packages. |
+| electron-updater 6.8.9 and its dependencies (builder-util-runtime, debug, ms, sax, js-yaml, argparse, fs-extra, graceful-fs, jsonfile, universalify, semver, lazy-val, lodash.escaperegexp, lodash.isequal, tiny-typed-emitter) | MIT, ISC, BlueOak-1.0.0 (sax), Python-2.0 (argparse); all permissive and GPL-compatible | GitHub edition only (the Nexus edition does not load it); each package's licence file is inside `app.asar` next to the package |
+| YamlDotNet 7.0.0 (aaubry/YamlDotNet) | MIT | `resources/runtime/licenses/YamlDotNet-MIT.txt`; used by FogHost |
+| Newtonsoft.Json 13.0.3 (JamesNK/Newtonsoft.Json) | MIT | `resources/runtime/licenses/Newtonsoft.Json-MIT.md`; used by FogHost via SoulsIds |
+| ZstdSharp.Port 0.8.1 | MIT | `resources/runtime/licenses/ZstdSharp.Port-MIT.txt`; a dependency of SoulsFormats |
+
+Production dependency closure of the desktop application, backend and contracts (25 npm packages): 20 MIT, 2 ISC, 1 BlueOak-1.0.0, 1 Python-2.0, 1 first-party (GPL-3.0-only). The packaged application uses no web fonts (system fonts only) and no third-party images; the application icon and the in-app mark are project assets (their creation method is recorded in `docs/PRE_NEXUS_AUDIT.md`).
+
+## 3. Names and game content
+
+Dark Souls, Dark Souls Remastered and related names and assets are property of their respective owners (FromSoftware, Bandai Namco Entertainment). This project is unofficial and is not affiliated with or endorsed by them or by any author named above. The application must operate on a user's own installation and must not distribute game binaries, assets, or generated packages containing copyrighted game data.

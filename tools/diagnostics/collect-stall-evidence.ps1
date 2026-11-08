@@ -76,11 +76,11 @@ if ($dumpInfo.Count -eq 0) { Note 'no dump on disk: either none was written (the
 $wer = New-Object System.Collections.Generic.List[object]; $unreadableWer = 0
 foreach ($base in 'C:\ProgramData\Microsoft\Windows\WER\ReportArchive', 'C:\ProgramData\Microsoft\Windows\WER\ReportQueue') {
   if (-not (Test-Path -LiteralPath $base)) { Note "WER folder absent or not readable: $base"; continue }
-  foreach ($d in Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $from -and $_.LastWriteTime -le $to.AddHours(1) }) {
+  foreach ($d in Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.CreationTime -ge $from -and $_.CreationTime -le $to.AddHours(1) }) {   # creation time, NOT LastWriteTime: the queue folders are rewritten at every boot
     $r = Join-Path $d.FullName 'Report.wer'
     $f = @{}; $readable = $true
     try { foreach ($line in Get-Content -LiteralPath $r -ErrorAction Stop) { if ($line -match '^(EventType|EventTime|FriendlyEventName|AppName|AppPath|ReportIdentifier|Sig\[\d\]\.(Name|Value)|DynamicSig\[\d+\]\.(Name|Value)|BugcheckCode|BugcheckParameter\d)=(.*)$') { $f[$Matches[1]] = $Matches[$Matches.Count - 1] } } } catch { $readable = $false; $unreadableWer++ }
-    $wer.Add([pscustomobject]@{ folder = $d.Name; readable = $readable; written = $d.LastWriteTime.ToString('s'); eventType = $f['EventType']; friendly = $f['FriendlyEventName']; app = $f['AppName']; bugcheck = $f['BugcheckCode']; sig = (($f.Keys | Where-Object { $_ -like 'Sig*' } | Sort-Object | ForEach-Object { "$_=$($f[$_])" }) -join ' ') })
+    $wer.Add([pscustomobject]@{ folder = $d.Name; readable = $readable; created = $d.CreationTime.ToString('s'); written = $d.LastWriteTime.ToString('s'); eventType = $f['EventType']; friendly = $f['FriendlyEventName']; app = $f['AppName']; bugcheck = $f['BugcheckCode']; sig = (($f.Keys | Where-Object { $_ -like 'Sig*' } | Sort-Object | ForEach-Object { "$_=$($f[$_])" }) -join ' ') })
   }
 }
 Save $wer.ToArray() 'wer-metadata.csv'
