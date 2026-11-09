@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { RandomizerConfig } from '@ds1tr/contracts';
-import { displayedValue, settingState, type ReasonId, type SettingDef } from '@ds1tr/contracts';
+import { displayedValue, settingState, storedValueFromControl, type ReasonId, type SettingDef } from '@ds1tr/contracts';
 import { EnemyPoolEditor } from '../EnemyPoolEditor';
 import { HelpButton } from './HelpPanel';
 import { helpChoiceKey, settingChoiceKey, settingLabelKey, useTx } from './text';
@@ -73,7 +73,7 @@ export function SettingRow({ def, config, onChange, describe = false, onJumpToSe
       const value = typeof raw === 'number' ? raw : 0;
       control = (
         <div className="range-control">
-          <input id={uid} type="range" min="0" max="100" value={value} disabled={!state.enabled} aria-describedby={describedBy} aria-valuetext={`${value}%`} onChange={(event) => onChange(def.id, Number(event.target.value))} />
+          <input id={uid} type="range" min="0" max="100" value={value} disabled={!state.enabled} aria-describedby={describedBy} aria-valuetext={`${value}%`} onChange={(event) => onChange(def.id, storedValueFromControl(def.id, Number(event.target.value)))} />
           <strong>{value}%</strong>
         </div>
       );

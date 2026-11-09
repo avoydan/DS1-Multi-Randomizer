@@ -8,6 +8,7 @@
     "affects": "Czego dotyczy?",
     "limits": "Ograniczenia i zależności",
     "example": "Przykład",
+    "important": "Ważne",
     "choices": "Możliwe wybory",
     "recommended": "Zalecane",
     "evidencePartial": "Opis oparty na tym, jak kod randomizera mgieł traktuje tę opcję; dokładny skutek w grze nie był tu obserwowany.",
@@ -291,10 +292,12 @@
         }
       },
       "bossChanceBoss": {
-        "short": "Jak często arena, która może przyjąć zwykłego wroga, dostaje bossa.",
-        "what": "Z aren bossów, które biorą udział i mogą przyjąć zwykłego wroga, ten odsetek dostaje bossa; reszta dostaje zwykłego wroga.",
-        "affects": "Trzy wczesne walki, w których zwykły wróg może być ciałem bossa.",
-        "limits": "Wymaga ustawienia „Zamiana bossów” na „Bossowie lub zwykli wrogowie”."
+        "short": "Jak często obsługiwana arena bossa dostaje zwykłego przeciwnika zamiast bossa.",
+        "what": "Określa szansę, że na obsługiwanej arenie bossa pojawi się zwykły przeciwnik zamiast losowego bossa.",
+        "affects": "Dotyczy wyłącznie obsługiwanych walk z Asylum Demonem, Taurus Demonem i Capra Demonem. Pozostałe areny nadal otrzymują losowego bossa.",
+        "important": "Nawet jeśli pojawi się zwykły przeciwnik, walka nadal działa jako walka z bossem, z odpowiednimi mechanikami areny.",
+        "limits": "Wymaga ustawienia „Zamiana bossów” na „Bossowie lub zwykli wrogowie”.",
+        "example": "Przy 10% każda obsługiwana arena ma 10% szansy na zwykłego przeciwnika i 90% na losowego bossa."
       },
       "uniqueBosses": {
         "short": "Każdy boss zostaje użyty raz, zanim jakikolwiek pojawi się po raz drugi.",
@@ -303,10 +306,11 @@
         "limits": "Wymaga ustawienia „Zamiana bossów” na „Losowi bossowie” lub „Bossowie lub zwykli wrogowie”."
       },
       "bossChanceNormal": {
-        "short": "Jak często miejsce zwykłego wroga dostaje bossa.",
-        "what": "Z miejsc zwykłych wrogów, które biorą udział, ten odsetek dostaje bossa (wędrującego bossa) zamiast zwykłego wroga.",
+        "short": "Jak często miejsce zwykłego wroga dostaje bossa zamiast zwykłego wroga.",
+        "what": "Określa szansę, że w miejscu zwykłego przeciwnika pojawi się boss zamiast innego zwykłego wroga.",
         "affects": "Miejsca zwykłych wrogów.",
-        "limits": "Wymaga ustawienia „Zwykłych wrogów zastępuj” na „Bossami lub zwykłymi wrogami”."
+        "limits": "Działa, gdy „Zwykłych wrogów zastępuj” jest ustawione na „Bossami lub zwykłymi wrogami”. Nie gwarantuje dokładnego odsetka bossów: ograniczenia rozmiaru, trudności i limit modeli mogą uniemożliwić niektóre zamiany.",
+        "example": "Przy 10% każde kwalifikujące się miejsce zwykłego wroga ma 10% szansy na otrzymanie bossa. W pozostałych przypadkach losowany jest zwykły przeciwnik."
       },
       "roamingSouls": {
         "short": "Ile dusz daje wędrujący boss.",

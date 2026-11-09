@@ -68,6 +68,7 @@ export function buildInventory() {
       kind: setting.kind,
       serializedValues: setting.kind === 'toggle' ? [true, false] : setting.kind === 'range' ? '0..100 (integer percent)' : setting.kind === 'pool' ? 'null, or a list of model ids' : [...setting.choices],
       default: value === undefined ? null : value,
+      controlShows: setting.complementDisplay ? { rule: '100 - stored value', defaultShown: 100 - value } : null,
       neutralValueOfAnOldRecord: neutralOf(setting),
       section: setting.section,
       subsection: setting.subsection ?? null,
@@ -102,6 +103,7 @@ export function buildMarkdown(inventory) {
     lines.push(`### ${entry.labels.en} (\`${entry.id}\`)`, '');
     lines.push(`* **Mechanic:** ${entry.help.en.what}`, `* **Affects:** ${entry.help.en.affects}`, `* **Limits:** ${entry.help.en.limits}`);
     if (entry.help.en.example) lines.push(`* **Example:** ${entry.help.en.example}`);
+    if (entry.controlShows) lines.push(`* **Control shows:** the complement of the stored value (${entry.controlShows.rule}); the stored value (Default column, config key, Seed Codes, presets, history) keeps the generator's meaning; the control shows \`${entry.controlShows.defaultShown}\` by default.`);
     if (entry.choiceExplanations) lines.push('* **Choices:**', ...Object.entries(entry.choiceExplanations).map(([value, choice]) => `  * \`${value}\` (${choice.label}): ${choice.explanation}`));
     if (entry.dependencies.length > 0) lines.push('* **Disabled or warned when:**', ...entry.dependencies.map((dependency) => `  * \`${dependency.reason}\`: ${dependency.text}`));
     lines.push(`* **Seed Code and presets:** ${entry.seedCode}; ${entry.preset}.`);

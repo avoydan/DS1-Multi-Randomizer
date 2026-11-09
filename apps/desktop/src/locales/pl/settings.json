@@ -196,13 +196,13 @@
       }
     },
     "bossChanceBoss": {
-      "label": "Szansa na bossa tam, gdzie może stanąć zwykły wróg"
+      "label": "Szansa na zastąpienie bossa zwykłym wrogiem"
     },
     "uniqueBosses": {
       "label": "Najpierw użyj każdego bossa raz"
     },
     "bossChanceNormal": {
-      "label": "Szansa na bossa w miejscach zwykłych wrogów"
+      "label": "Szansa na zastąpienie zwykłego wroga bossem"
     },
     "roamingSouls": {
       "label": "Dusze wędrujących bossów"

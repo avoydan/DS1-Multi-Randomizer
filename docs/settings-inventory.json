@@ -30,6 +30,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -74,6 +75,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -123,6 +125,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -171,6 +174,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -219,6 +223,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -267,6 +272,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -316,6 +322,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -364,6 +371,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -412,6 +420,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -461,6 +470,7 @@
         "mixed-pool"
       ],
       "default": "shield-2h",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -526,6 +536,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -555,6 +566,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -584,6 +596,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "items",
       "subsection": null,
@@ -615,6 +628,7 @@
         "race-plus"
       ],
       "default": "vanilla",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "vanilla",
       "section": "keys",
       "subsection": null,
@@ -685,6 +699,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "keys",
       "subsection": null,
@@ -738,6 +753,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "keys",
       "subsection": null,
@@ -792,6 +808,7 @@
         "very-unfair"
       ],
       "default": "fair",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "fair",
       "section": "keys",
       "subsection": null,
@@ -858,6 +875,7 @@
         "transposed"
       ],
       "default": "shuffled",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "classic",
       "subsection": null,
@@ -923,6 +941,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "classic",
       "subsection": null,
@@ -976,6 +995,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "classic",
       "subsection": null,
@@ -1025,6 +1045,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": null,
@@ -1069,6 +1090,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1119,6 +1141,7 @@
         "progressive"
       ],
       "default": "area",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1181,6 +1204,7 @@
         "permutation-v1"
       ],
       "default": "sampling-v1",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1240,6 +1264,7 @@
       "kind": "range",
       "serializedValues": "0..100 (integer percent)",
       "default": 100,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": 100,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1298,6 +1323,7 @@
         "anywhere-except-npcs"
       ],
       "default": "fits",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "anywhere",
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1370,6 +1396,7 @@
         "random"
       ],
       "default": "random-easy-asylum",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "random",
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1445,6 +1472,7 @@
         "very-loose"
       ],
       "default": "loose",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "loose",
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1520,6 +1548,7 @@
         "disabled"
       ],
       "default": "disabled",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "disabled",
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1587,6 +1616,7 @@
       "kind": "pool",
       "serializedValues": "null, or a list of model ids",
       "default": null,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1644,6 +1674,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1696,6 +1727,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1748,6 +1780,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1800,6 +1833,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1852,6 +1886,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "combat",
       "subsection": "regularEnemies",
@@ -1919,6 +1954,7 @@
         "both"
       ],
       "default": "normals",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "normals",
       "section": "combat",
       "subsection": "enemySlots",
@@ -1990,6 +2026,7 @@
       "kind": "range",
       "serializedValues": "0..100 (integer percent)",
       "default": 10,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": 10,
       "section": "combat",
       "subsection": "enemySlots",
@@ -1997,19 +2034,19 @@
       "seedCode": "part of the world (Seed Code, preset, history)",
       "preset": "exported and imported",
       "labels": {
-        "en": "Boss chance in regular enemy spots",
-        "pl": "Szansa na bossa w miejscach zwykłych wrogów"
+        "en": "Chance to replace a normal enemy with a boss",
+        "pl": "Szansa na zastąpienie zwykłego wroga bossem"
       },
       "help": {
         "en": {
-          "short": "How often a regular enemy spot gets a boss.",
-          "what": "Of the regular enemy spots that take part, this share receives a boss (a roaming boss) instead of a regular enemy.",
+          "short": "How often a regular enemy spot gets a boss instead of a regular enemy.",
+          "what": "Controls the chance that a normal enemy location receives a boss instead of another normal enemy.",
           "affects": "Regular enemy spots.",
-          "limits": "Needs \"Replace regular enemies with\" set to \"Bosses or regular enemies\".",
-          "example": null
+          "limits": "Requires the mode that allows normal enemies to be replaced by either bosses or normal enemies (\"Replace regular enemies with\" set to \"Bosses or regular enemies\"). The percentage is a chance, not a guaranteed final proportion: size, difficulty, and model limits may prevent some replacements.",
+          "example": "At 10%, each eligible normal enemy location has a 10% chance to receive a boss. Otherwise, a normal enemy is selected."
         },
         "pl": {
-          "short": "Jak często miejsce zwykłego wroga dostaje bossa."
+          "short": "Jak często miejsce zwykłego wroga dostaje bossa zamiast zwykłego wroga."
         }
       },
       "choiceExplanations": null,
@@ -2048,6 +2085,7 @@
       "kind": "range",
       "serializedValues": "0..100 (integer percent)",
       "default": 50,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": 50,
       "section": "combat",
       "subsection": "enemySlots",
@@ -2109,6 +2147,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "combat",
       "subsection": "enemySlots",
@@ -2170,6 +2209,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2220,6 +2260,7 @@
         "both"
       ],
       "default": "classic",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": "classic",
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2291,6 +2332,10 @@
       "kind": "range",
       "serializedValues": "0..100 (integer percent)",
       "default": 90,
+      "controlShows": {
+        "rule": "100 - stored value",
+        "defaultShown": 10
+      },
       "neutralValueOfAnOldRecord": 90,
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2298,19 +2343,19 @@
       "seedCode": "part of the world (Seed Code, preset, history)",
       "preset": "exported and imported",
       "labels": {
-        "en": "Boss chance where a regular enemy may stand",
-        "pl": "Szansa na bossa tam, gdzie może stanąć zwykły wróg"
+        "en": "Chance to replace a boss with a normal enemy",
+        "pl": "Szansa na zastąpienie bossa zwykłym wrogiem"
       },
       "help": {
         "en": {
-          "short": "How often a boss arena that can take a regular enemy gets a boss.",
-          "what": "Of the boss arenas that take part and can take a regular enemy, this share gets a boss; the rest get a regular enemy.",
-          "affects": "The three early fights that can have a regular enemy as their body.",
-          "limits": "Needs \"Boss replacement\" set to \"Bosses or regular enemies\".",
-          "example": null
+          "short": "How often a supported boss arena gets a regular enemy instead of a boss.",
+          "what": "Controls the chance that an eligible boss arena receives a normal enemy instead of a randomized boss.",
+          "affects": "Only the supported Asylum Demon, Taurus Demon, and Capra Demon encounters. Other boss arenas still receive randomized bosses.",
+          "limits": "Requires boss replacement mode to allow both bosses and normal enemies (\"Boss replacement\" set to \"Bosses or regular enemies\").",
+          "example": "At 10%, each supported boss arena has a 10% chance to receive a normal enemy and a 90% chance to receive a randomized boss."
         },
         "pl": {
-          "short": "Jak często arena, która może przyjąć zwykłego wroga, dostaje bossa."
+          "short": "Jak często obsługiwana arena bossa dostaje zwykłego przeciwnika zamiast bossa."
         }
       },
       "choiceExplanations": null,
@@ -2352,6 +2397,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": false,
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2414,6 +2460,7 @@
         "single-boss"
       ],
       "default": "replace",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2480,6 +2527,7 @@
         "none"
       ],
       "default": "medium",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "combat",
       "subsection": "arenaBosses",
@@ -2545,6 +2593,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2589,6 +2638,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2638,6 +2688,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2687,6 +2738,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2736,6 +2788,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2783,6 +2836,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2830,6 +2884,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2879,6 +2934,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2932,6 +2988,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -2981,6 +3038,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3028,6 +3086,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3077,6 +3136,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3126,6 +3186,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3175,6 +3236,7 @@
         false
       ],
       "default": false,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3235,6 +3297,7 @@
         "TCHINESE"
       ],
       "default": "ENGLISH",
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "transitions",
       "subsection": null,
@@ -3284,6 +3347,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "other",
       "subsection": null,
@@ -3333,6 +3397,7 @@
         false
       ],
       "default": true,
+      "controlShows": null,
       "neutralValueOfAnOldRecord": null,
       "section": "other",
       "subsection": null,

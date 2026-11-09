@@ -196,13 +196,13 @@
       }
     },
     "bossChanceBoss": {
-      "label": "Boss chance where a regular enemy may stand"
+      "label": "Chance to replace a boss with a normal enemy"
     },
     "uniqueBosses": {
       "label": "Use every boss once first"
     },
     "bossChanceNormal": {
-      "label": "Boss chance in regular enemy spots"
+      "label": "Chance to replace a normal enemy with a boss"
     },
     "roamingSouls": {
       "label": "Roaming boss souls"
