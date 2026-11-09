@@ -217,3 +217,41 @@ test('the configured hotkey selects a recent external window and helper lifetime
   assert.match(watcherSource, /SetForegroundWindow\(target\)/u);
   assert.doesNotMatch(watcherSource, /SendAltTab|SendInput|VK_ESCAPE|EscapeFocusHandoff/u);
 });
+
+// ---- DIAGNOSTIC A/B BUILD (0.43.0): the CursorHelper is never armed, so the tasklist probe cannot run from the application's own code paths.
+
+test('diagnostic A/B build: the startup path never arms the CursorHelper, so createGameProcessProbe / tasklist.exe is unreachable from it', () => {
+  assert.match(mainSource, /const DIAGNOSTIC_CURSOR_PROBE_DISABLED = true;/u, 'the experiment switch is on');
+  // After STARTUP_COMPLETE the only thing started is armCursorHelperAfterStart, and its guard returns before cursorHelper.setEnabled(true, ...).
+  const arm = mainSource.slice(mainSource.indexOf('async function armCursorHelperAfterStart'));
+  const body = arm.slice(0, arm.indexOf('\n}\n'));
+  const guard = body.indexOf('if (DIAGNOSTIC_CURSOR_PROBE_DISABLED) {');
+  const call = body.indexOf('cursorHelper.setEnabled(true');
+  assert.ok(guard > 0 && call > guard, 'the guard comes before the arming call');
+  assert.match(body.slice(guard, call), /\breturn;/u, 'the guard returns');
+  assert.match(body, /diagnosticProbeDisabled: true/u, 'the build says so in its startup breadcrumb');
+  // Every other way into the watcher is behind the same switch: setEnabled is called in exactly two places, both guarded.
+  const calls = [...mainSource.matchAll(/cursorHelper\.setEnabled\(/gu)];
+  assert.equal(calls.length, 2, 'two call sites of setEnabled, no more');
+  const toggle = mainSource.split('\n').find((line) => line.includes('cursorHelper.setEnabled(enabled'));
+  assert.match(toggle ?? '', /if \(!DIAGNOSTIC_CURSOR_PROBE_DISABLED\) await cursorHelper\.setEnabled\(enabled/u, 'the settings toggle is guarded');
+  // Nothing else in the application's main process starts the probe or tasklist (the backend's Apply/Restore check is a different module and is untouched).
+  const code = mainSource.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/^\s*\/\/.*$/gmu, '');
+  assert.doesNotMatch(code, /createGameProcessProbe|tasklist/u, 'no code (comments aside) in main.ts starts the probe or tasklist');
+  assert.doesNotMatch(mainSource, /\bsetShortcut\([^)]*\)[^\n]*setEnabled/u);
+});
+
+test('diagnostic A/B build: the saved preference stays, the shortcut path starts no watcher, and the rest of the startup is unchanged', async () => {
+  // A helper that was never armed (what this build is) creates no check, no timer and no process, even when the shortcut is changed.
+  const { helper, state } = harness({ gameRunning: true });
+  assert.equal(await helper.setShortcut('Ctrl+Shift+F8'), true);
+  await helper.whenIdle();
+  assert.deepEqual([state.checks, state.spawns.length, state.live().length], [0, 0, 0]);
+  // The saved preference is only read, never rewritten, by the startup guard (no settings migration, no schema change).
+  const arm = mainSource.slice(mainSource.indexOf('async function armCursorHelperAfterStart'));
+  const body = arm.slice(0, arm.indexOf('\n}\n'));
+  assert.doesNotMatch(body, /saveSettings|settings\s*=|freeCursorInMenus\s*=/u);
+  // Backend, updater, window and the end of the start are where they were: arming still follows STARTUP_COMPLETE, never inside the awaited start.
+  const order = ["stage('BACKEND_START', startBackend)", "stage('UPDATER_INIT'", "stage('WINDOW_CREATE', createWindow)", "breadcrumb('STARTUP_COMPLETE'", 'void armCursorHelperAfterStart()'].map((text) => mainSource.indexOf(text));
+  assert.ok(order.every((position) => position > 0) && [...order].sort((a, b) => a - b).join() === order.join(), 'startup order unchanged');
+});
