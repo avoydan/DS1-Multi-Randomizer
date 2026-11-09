@@ -40,6 +40,12 @@ let buildChannel: BuildChannel = 'public';
 let devToolsShown = false;
 /** The application's own log (userData/logs/app.log); the backend and the support bundle read it. */
 const desktopLog = new DesktopLog(path.join(app.getPath('userData'), 'logs', 'app.log'));
+/**
+ * DIAGNOSTIC A/B BUILD (0.43.0, temporary, reverted by setting this to false or deleting the two guards): the CursorHelper is never armed, so the periodic
+ * `tasklist.exe` probe (createGameProcessProbe) never runs. The saved `freeCursorInMenus` preference is kept and shown; the game-process watcher and the helper
+ * are simply off. See docs/incidents/2026-11-08-system-stall.md.
+ */
+const DIAGNOSTIC_CURSOR_PROBE_DISABLED = true;
 const cursorHelper = createCursorHelper(
   () => app.isPackaged
     ? path.join(runtimeRoot, 'tools', 'game-cursor-helper', 'GameCursorHelper.exe')
@@ -369,7 +375,7 @@ ipcMain.handle('game-conveniences:set-free-cursor', async (event, enabled: unkno
   if (!fromMainWindow(event) || typeof enabled !== 'boolean') return false;
   settings = { ...settings, freeCursorInMenus: enabled };
   await saveSettings();
-  await cursorHelper.setEnabled(enabled, settings.freeCursorShortcut ?? 'F10');
+  if (!DIAGNOSTIC_CURSOR_PROBE_DISABLED) await cursorHelper.setEnabled(enabled, settings.freeCursorShortcut ?? 'F10');
   desktopLog.write('info', `free cursor in menus ${enabled ? 'enabled' : 'disabled'}`);
   return true;
 });
@@ -414,6 +420,7 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
  */
 async function armCursorHelperAfterStart(): Promise<void> {
   if (settings.freeCursorInMenus !== true) { breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false }); return; }
+  if (DIAGNOSTIC_CURSOR_PROBE_DISABLED) { breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false, diagnosticProbeDisabled: true }); return; }
   try {
     await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true, afterStartup: true });
   } catch { /* an optional convenience: the application is already running */ }
