@@ -45,6 +45,11 @@ export interface SettingDef {
   hidden?: 'no-effect' | 'refused';
   /** The choices are names (languages) that need no explanation. */
   plainChoices?: boolean;
+  /**
+   * A range whose control shows the complement of the stored value (`100 - stored`). It is a presentation only: the configuration, presets, Seed Codes and history keep
+   * the generator's own meaning of the field, and only `displayedValue` / `storedValueFromControl` convert, so a value is never turned twice.
+   */
+  complementDisplay?: boolean;
   /** How sure the help text is: `verified` is read from the code that does it, `partial` is read from the code but the exact in-game effect was not observed. */
   evidence: 'verified' | 'partial';
 }
@@ -102,7 +107,8 @@ export const SETTINGS: readonly SettingDef[] = [
   toggle('enemies.roamingDead', 'enemies.placement.roamingBossesStayDead', 'combat', { subsection: 'enemySlots' }),
   toggle('enemies.bosses', 'enemies.randomizeBosses', 'combat', { subsection: 'arenaBosses', basic: 'main' }),
   select('enemies.bossReplacement', 'enemies.placement.bossReplacement', 'combat', ['classic', 'bosses', 'normals', 'both'] satisfies BossReplacementMode[], { subsection: 'arenaBosses' }),
-  range('enemies.bossChanceBoss', 'enemies.placement.bossChanceInBossSlots', 'combat', { subsection: 'arenaBosses' }),
+  // Stored as the chance of a BOSS in a supported arena (generator meaning, default 90); the control shows the chance of a regular enemy (100 - stored, default 10).
+  range('enemies.bossChanceBoss', 'enemies.placement.bossChanceInBossSlots', 'combat', { subsection: 'arenaBosses', complementDisplay: true }),
   toggle('enemies.uniqueBosses', 'enemies.placement.uniqueBosses', 'combat', { subsection: 'arenaBosses' }),
   select('enemies.gargoyle', 'enemies.secondGargoyle', 'combat', ['replace', 'keep', 'single-boss'] satisfies SecondGargoyleMode[], { subsection: 'arenaBosses' }),
   select('enemies.gwyn', 'enemies.gwynNerf', 'combat', ['strong', 'medium', 'none'] satisfies GwynNerfMode[], { subsection: 'arenaBosses' }),
@@ -233,10 +239,19 @@ export function settingState(config: RandomizerConfig, id: string): SettingState
   }
 }
 
-/** What the control shows as its value: the DLC switch shows "on" while the fog randomizer forces it. */
+/**
+ * What the control shows as its value: the DLC switch shows "on" while the fog randomizer forces it, and a complement range shows `100 - stored`.
+ * `storedValueFromControl` is the exact inverse; every control change goes through it before `applySetting` (which only ever sees stored values).
+ */
 export function displayedValue(config: RandomizerConfig, id: string): unknown {
   if (id === 'output.dlc') return config.output.includeDlc || config.fog.enabled;
-  return settingValue(config, id);
+  const stored = settingValue(config, id);
+  return settingById(id).complementDisplay && typeof stored === 'number' ? 100 - stored : stored;
+}
+
+/** The stored (generator) value for what the control shows after a change. Identity for every setting except a complement range. */
+export function storedValueFromControl(id: string, shown: unknown): unknown {
+  return settingById(id).complementDisplay && typeof shown === 'number' ? 100 - shown : shown;
 }
 
 // --- changing a setting -------------------------------------------------------------------------------------------------------------------------------------------

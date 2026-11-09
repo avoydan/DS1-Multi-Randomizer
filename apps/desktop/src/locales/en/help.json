@@ -8,6 +8,7 @@
     "affects": "What does it affect?",
     "limits": "Limits and dependencies",
     "example": "Example",
+    "important": "Important",
     "choices": "Choices",
     "recommended": "Recommended",
     "evidencePartial": "Based on how the fog randomizer's own code treats this option; the exact effect in the game was not observed here.",
@@ -291,10 +292,12 @@
         }
       },
       "bossChanceBoss": {
-        "short": "How often a boss arena that can take a regular enemy gets a boss.",
-        "what": "Of the boss arenas that take part and can take a regular enemy, this share gets a boss; the rest get a regular enemy.",
-        "affects": "The three early fights that can have a regular enemy as their body.",
-        "limits": "Needs \"Boss replacement\" set to \"Bosses or regular enemies\"."
+        "short": "How often a supported boss arena gets a regular enemy instead of a boss.",
+        "what": "Controls the chance that an eligible boss arena receives a normal enemy instead of a randomized boss.",
+        "affects": "Only the supported Asylum Demon, Taurus Demon, and Capra Demon encounters. Other boss arenas still receive randomized bosses.",
+        "important": "Even when a normal enemy appears, the encounter still functions as a boss fight, including the arena's relevant mechanics.",
+        "limits": "Requires boss replacement mode to allow both bosses and normal enemies (\"Boss replacement\" set to \"Bosses or regular enemies\").",
+        "example": "At 10%, each supported boss arena has a 10% chance to receive a normal enemy and a 90% chance to receive a randomized boss."
       },
       "uniqueBosses": {
         "short": "Every boss is used once before any boss appears a second time.",
@@ -303,10 +306,11 @@
         "limits": "Needs \"Boss replacement\" set to \"Random bosses\" or \"Bosses or regular enemies\"."
       },
       "bossChanceNormal": {
-        "short": "How often a regular enemy spot gets a boss.",
-        "what": "Of the regular enemy spots that take part, this share receives a boss (a roaming boss) instead of a regular enemy.",
+        "short": "How often a regular enemy spot gets a boss instead of a regular enemy.",
+        "what": "Controls the chance that a normal enemy location receives a boss instead of another normal enemy.",
         "affects": "Regular enemy spots.",
-        "limits": "Needs \"Replace regular enemies with\" set to \"Bosses or regular enemies\"."
+        "limits": "Requires the mode that allows normal enemies to be replaced by either bosses or normal enemies (\"Replace regular enemies with\" set to \"Bosses or regular enemies\"). The percentage is a chance, not a guaranteed final proportion: size, difficulty, and model limits may prevent some replacements.",
+        "example": "At 10%, each eligible normal enemy location has a 10% chance to receive a boss. Otherwise, a normal enemy is selected."
       },
       "roamingSouls": {
         "short": "How many souls a roaming boss gives.",

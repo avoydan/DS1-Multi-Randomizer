@@ -43,12 +43,12 @@ The view (Basic or Advanced), the language and the help are interface state: the
 | `enemies.pinwheel` | `enemies.pinwheelChaos` | [true,false] | `false` | combat | regularEnemies | Advanced | Keep Pinwheel, replace its clones | Zostaw Pinwheel, zastąp jego klony |
 | `enemies.hostileNpcs` | `enemies.placement.hostileNpcs` | [true,false] | `false` | combat | regularEnemies | Advanced | Hostile NPCs | Wrogie NPC |
 | `enemies.normalReplacement` | `enemies.placement.normalReplacement` | ["none","normals","bosses","both"] | `"normals"` | combat | enemySlots | Advanced | Replace regular enemies with | Zwykłych wrogów zastępuj |
-| `enemies.bossChanceNormal` | `enemies.placement.bossChanceInNormalSlots` | 0..100 (integer percent) | `10` | combat | enemySlots | Advanced | Boss chance in regular enemy spots | Szansa na bossa w miejscach zwykłych wrogów |
+| `enemies.bossChanceNormal` | `enemies.placement.bossChanceInNormalSlots` | 0..100 (integer percent) | `10` | combat | enemySlots | Advanced | Chance to replace a normal enemy with a boss | Szansa na zastąpienie zwykłego wroga bossem |
 | `enemies.roamingSouls` | `enemies.placement.roamingBossSouls` | 0..100 (integer percent) | `50` | combat | enemySlots | Advanced | Roaming boss souls | Dusze wędrujących bossów |
 | `enemies.roamingDead` | `enemies.placement.roamingBossesStayDead` | [true,false] | `false` | combat | enemySlots | Advanced | Roaming bosses stay dead | Wędrujący bossowie zostają martwi |
 | `enemies.bosses` | `enemies.randomizeBosses` | [true,false] | `true` | combat | arenaBosses | Basic (main) and Advanced | Boss randomization | Losowanie bossów |
 | `enemies.bossReplacement` | `enemies.placement.bossReplacement` | ["classic","bosses","normals","both"] | `"classic"` | combat | arenaBosses | Advanced | Boss replacement | Zamiana bossów |
-| `enemies.bossChanceBoss` | `enemies.placement.bossChanceInBossSlots` | 0..100 (integer percent) | `90` | combat | arenaBosses | Advanced | Boss chance where a regular enemy may stand | Szansa na bossa tam, gdzie może stanąć zwykły wróg |
+| `enemies.bossChanceBoss` | `enemies.placement.bossChanceInBossSlots` | 0..100 (integer percent) | `90` | combat | arenaBosses | Advanced | Chance to replace a boss with a normal enemy | Szansa na zastąpienie bossa zwykłym wrogiem |
 | `enemies.uniqueBosses` | `enemies.placement.uniqueBosses` | [true,false] | `false` | combat | arenaBosses | Advanced | Use every boss once first | Najpierw użyj każdego bossa raz |
 | `enemies.gargoyle` | `enemies.secondGargoyle` | ["replace","keep","single-boss"] | `"replace"` | combat | arenaBosses | Advanced | Second Bell Gargoyle | Drugi Bell Gargoyle |
 | `enemies.gwyn` | `enemies.gwynNerf` | ["strong","medium","none"] | `"medium"` | combat | arenaBosses | Advanced | Lord Gwyn as a replacement boss | Lord Gwyn jako boss zamiennik |
@@ -526,11 +526,12 @@ The view (Basic or Advanced), the language and the help are interface state: the
 * **Evidence:** read from the code that does it.
 * **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/core/enemyPlacement.ts`, `engines/combined/vendor/src/core/generator.js`, `engines/combined/vendor/src/core/placement.js`.
 
-### Boss chance in regular enemy spots (`enemies.bossChanceNormal`)
+### Chance to replace a normal enemy with a boss (`enemies.bossChanceNormal`)
 
-* **Mechanic:** Of the regular enemy spots that take part, this share receives a boss (a roaming boss) instead of a regular enemy.
+* **Mechanic:** Controls the chance that a normal enemy location receives a boss instead of another normal enemy.
 * **Affects:** Regular enemy spots.
-* **Limits:** Needs "Replace regular enemies with" set to "Bosses or regular enemies".
+* **Limits:** Requires the mode that allows normal enemies to be replaced by either bosses or normal enemies ("Replace regular enemies with" set to "Bosses or regular enemies"). The percentage is a chance, not a guaranteed final proportion: size, difficulty, and model limits may prevent some replacements.
+* **Example:** At 10%, each eligible normal enemy location has a 10% chance to receive a boss. Otherwise, a normal enemy is selected.
 * **Disabled or warned when:**
   * `enemiesOff`: Turn on Enemy randomization to change this option.
   * `needsBothNormalMode`: Set "Replace regular enemies with" to "Bosses or regular enemies".
@@ -602,11 +603,13 @@ The view (Basic or Advanced), the language and the help are interface state: the
 * **Evidence:** read from the code that does it.
 * **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/core/enemyPlacement.ts`, `engines/combined/vendor/src/core/generator.js`, `engines/combined/vendor/src/core/placement.js`.
 
-### Boss chance where a regular enemy may stand (`enemies.bossChanceBoss`)
+### Chance to replace a boss with a normal enemy (`enemies.bossChanceBoss`)
 
-* **Mechanic:** Of the boss arenas that take part and can take a regular enemy, this share gets a boss; the rest get a regular enemy.
-* **Affects:** The three early fights that can have a regular enemy as their body.
-* **Limits:** Needs "Boss replacement" set to "Bosses or regular enemies".
+* **Mechanic:** Controls the chance that an eligible boss arena receives a normal enemy instead of a randomized boss.
+* **Affects:** Only the supported Asylum Demon, Taurus Demon, and Capra Demon encounters. Other boss arenas still receive randomized bosses.
+* **Limits:** Requires boss replacement mode to allow both bosses and normal enemies ("Boss replacement" set to "Bosses or regular enemies").
+* **Example:** At 10%, each supported boss arena has a 10% chance to receive a normal enemy and a 90% chance to receive a randomized boss.
+* **Control shows:** the complement of the stored value (100 - stored value); the stored value (Default column, config key, Seed Codes, presets, history) keeps the generator's meaning; the control shows `10` by default.
 * **Disabled or warned when:**
   * `bossesOff`: Turn on Boss randomization to change this option.
   * `enemiesOff`: Turn on Enemy randomization to change this option.

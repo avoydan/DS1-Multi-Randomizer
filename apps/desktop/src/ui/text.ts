@@ -16,5 +16,5 @@ export function useTx(): { tx: Tx; exists: (key: string) => boolean } {
 
 export const settingLabelKey = (id: string): string => `settings.${id}.label`;
 export const settingChoiceKey = (id: string, value: string): string => `settings.${id}.options.${value}`;
-export const helpKey = (id: string, part: 'short' | 'what' | 'affects' | 'limits' | 'example'): string => `help.settings.${id}.${part}`;
+export const helpKey = (id: string, part: 'short' | 'what' | 'affects' | 'important' | 'limits' | 'example'): string => `help.settings.${id}.${part}`;
 export const helpChoiceKey = (id: string, value: string): string => `help.settings.${id}.choices.${value}`;

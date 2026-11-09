@@ -85,6 +85,7 @@ export function HelpPanel({ config, alwaysVisible = false }: { config: Randomize
       {!state.enabled && state.reason && <div className="help-unavailable" role="note"><strong>{t('help.ui.unavailable')}</strong> {tx(`help.reasons.${state.reason}`)}</div>}
       <Part title={t('help.ui.what')} text={tx(helpKey(id, 'what'))} />
       <Part title={t('help.ui.affects')} text={tx(helpKey(id, 'affects'))} />
+      {exists(helpKey(id, 'important')) && <Part title={t('help.ui.important')} text={tx(helpKey(id, 'important'))} />}
       <Part title={t('help.ui.limits')} text={tx(helpKey(id, 'limits'))} tone="warn" />
       {exists(helpKey(id, 'example')) && <Part title={t('help.ui.example')} text={tx(helpKey(id, 'example'))} tone="example" />}
       {def.kind === 'select' && !def.plainChoices && def.choices && (

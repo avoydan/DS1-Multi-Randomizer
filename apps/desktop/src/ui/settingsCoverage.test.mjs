@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   BASIC_LAYOUT, COMBAT_SUBSECTION_IDS, DEFAULT_GENERATION_SETTINGS, GENERATION_FIELD_POLICY, SECTION_IDS, SETTINGS, VISIBLE_SETTINGS, applySetting, customAdvancedSettings, displayedValue,
-  joinConfig, sectionsWithCustomSettings, settingById, settingState, settingValue, settingsOfSection, settingsOfSubsection,
+  joinConfig, sectionsWithCustomSettings, settingById, settingState, settingValue, settingsOfSection, settingsOfSubsection, storedValueFromControl,
 } from '@ds1tr/contracts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -202,6 +202,66 @@ test('the DLC switch is locked on while the fog randomizer is on, shows "on", an
   assert.equal(settingState(fog, 'output.dlc').reason, 'dlcWithFog');
   assert.equal(displayedValue(fog, 'output.dlc'), true);
   assert.equal(settingValue(fog, 'output.dlc'), true, 'turning the fog randomizer on puts the DLC back in, as the generation requires');
+});
+
+test('the arena slider shows the chance of a regular enemy (100 - stored) while the stored generator value keeps its meaning, and a value is never inverted twice', () => {
+  const id = 'enemies.bossChanceBoss';
+  const PATH = 'enemies.placement.bossChanceInBossSlots';
+  assert.equal(settingById(id).complementDisplay, true);
+  assert.deepEqual(SETTINGS.filter((setting) => setting.complementDisplay).map((setting) => setting.id), [id], 'only the arena slider is shown as a complement');
+  const both = config((value) => applySetting(value, 'enemies.bossReplacement', 'both'));
+  // default: stored 90 (a boss in 90% of the supported arenas) is shown as 10
+  assert.equal(settingValue(config(), id), 90);
+  assert.equal(displayedValue(config(), id), 10);
+  // UI -> generator: 10 -> 90, 0 -> 100, 50 -> 50, 100 -> 0 (the control change goes through storedValueFromControl, then applySetting, which stores as given)
+  for (const [shown, stored] of [[10, 90], [0, 100], [50, 50], [100, 0]]) {
+    const next = applySetting(both, id, storedValueFromControl(id, shown));
+    assert.equal(settingValue(next, id), stored, `UI ${shown}% -> generator ${stored}%`);
+    assert.equal(displayedValue(next, id), shown, `generator ${stored}% -> UI ${shown}%`);
+    assert.equal(next.enemies.placement.bossChanceInBossSlots, stored, `${PATH} holds the generator meaning`);
+  }
+  // an old saved value (90 = a boss in 90%) reads back as 10 and survives save and reload unchanged; the round trip is exact for every percent
+  for (let shown = 0; shown <= 100; shown += 1) {
+    const stored = storedValueFromControl(id, shown);
+    assert.equal(displayedValue(applySetting(both, id, stored), id), shown);
+    assert.equal(storedValueFromControl(id, displayedValue(applySetting(both, id, shown), id)), shown, 'the two conversions are inverses (no double inversion)');
+    assert.equal(JSON.parse(JSON.stringify(applySetting(both, id, stored))).enemies.placement.bossChanceInBossSlots, stored, 'a saved and reloaded configuration keeps the stored value');
+  }
+  // the stored value never changes with the language or the view, and leaving "both" restores the stored default exactly as before
+  assert.equal(settingValue(applySetting(applySetting(both, id, 70), 'enemies.bossReplacement', 'bosses'), id), 90);
+  // customAdvancedSettings compares stored values: the default is not "changed", a moved slider is
+  assert.deepEqual(customAdvancedSettings(config()), []);
+  assert.deepEqual(customAdvancedSettings(applySetting(both, id, storedValueFromControl(id, 10))).filter((entry) => entry === id), [], 'UI 10% is the default (stored 90)');
+  assert.ok(customAdvancedSettings(applySetting(both, id, storedValueFromControl(id, 30))).includes(id));
+  // every other setting passes through unchanged, in particular the other slider (generator meaning = displayed meaning)
+  for (const setting of VISIBLE_SETTINGS.filter((entry) => entry.id !== id)) {
+    for (const value of setting.kind === 'range' ? [0, 10, 100] : [true, 'x', null]) assert.equal(storedValueFromControl(setting.id, value), value, setting.id);
+  }
+  assert.equal(displayedValue(config(), 'enemies.bossChanceNormal'), 10);
+  assert.equal(storedValueFromControl(id, 'not a number'), 'not a number');
+});
+
+test('the two chance sliders are named by the direction of the replacement, in both languages, and no old wording is left', () => {
+  assert.equal(text('pl', 'settings.enemies.bossChanceNormal.label'), 'Szansa na zastąpienie zwykłego wroga bossem');
+  assert.equal(text('pl', 'settings.enemies.bossChanceBoss.label'), 'Szansa na zastąpienie bossa zwykłym wrogiem');
+  assert.equal(text('en', 'settings.enemies.bossChanceNormal.label'), 'Chance to replace a normal enemy with a boss');
+  assert.equal(text('en', 'settings.enemies.bossChanceBoss.label'), 'Chance to replace a boss with a normal enemy');
+  for (const language of ['en', 'pl']) {
+    const everything = JSON.stringify(resources[language]);
+    assert.doesNotMatch(everything, /Szansa na bossa|tam, gdzie może stanąć|Boss chance (in|where)|where a regular enemy may stand/u, `${language}: an old name of the sliders is still written`);
+    for (const id of ['enemies.bossChanceNormal', 'enemies.bossChanceBoss']) assert.ok(text(language, `help.settings.${id}.example`), `${language}: ${id} has an example`);
+    assert.ok(text(language, 'help.settings.enemies.bossChanceBoss.important'), `${language}: the arena slider says the fight stays a boss fight`);
+    assert.ok(text(language, 'help.ui.important'));
+    assert.match(text(language, 'help.settings.enemies.bossChanceBoss.example'), /10%/u);
+    assert.match(text(language, 'help.settings.enemies.bossChanceBoss.example'), /90%/u);
+  }
+  // the dependency texts name the modes as the interface calls them
+  assert.match(text('pl', 'help.settings.enemies.bossChanceBoss.limits'), /Zamiana bossów.*Bossowie lub zwykli wrogowie/u);
+  assert.match(text('pl', 'help.settings.enemies.bossChanceNormal.limits'), /Zwykłych wrogów zastępuj.*Bossami lub zwykłymi wrogami/u);
+  assert.match(text('en', 'help.settings.enemies.bossChanceBoss.limits'), /Boss replacement.*Bosses or regular enemies/u);
+  assert.match(text('en', 'help.settings.enemies.bossChanceNormal.limits'), /Replace regular enemies with.*Bosses or regular enemies/u);
+  assert.match(readFileSync(path.join(here, 'SettingRow.tsx'), 'utf8'), /storedValueFromControl\(def\.id,/u, 'the control writes through the conversion');
+  assert.match(readFileSync(path.join(here, 'HelpPanel.tsx'), 'utf8'), /'important'/u);
 });
 
 // ---- the two views are one configuration
