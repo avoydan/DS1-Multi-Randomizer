@@ -22,7 +22,6 @@ Add-Type -Namespace Native -Name Ntdll -MemberDefinition @'
 '@
 $dir = Split-Path $Exe -Parent
 New-Item -ItemType Directory -Force "$UserData\logs" | Out-Null
-'{"freeCursorInMenus": true}' | Set-Content "$UserData\settings.json"   # exercises the deferred helper arming
 $log = Join-Path $UserData 'logs\startup.log'
 $samples = New-Object System.Collections.Generic.List[object]
 function Sample([string]$phase) {

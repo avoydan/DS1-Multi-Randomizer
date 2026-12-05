@@ -62,17 +62,11 @@ test('Nexus distribution update guidance and installed version are translated in
   assert.ok(en.app.update.metadataUnavailable && pl.app.update.metadataUnavailable);
 });
 
-test('the local game convenience and free-cursor setting are translated in both languages', () => {
+test('the local game convenience (Skill Issue Mode) is translated in both languages and the removed free-cursor texts are gone', () => {
   assert.equal(en.app.views.settings.gameConveniencesTitle, 'Game conveniences');
   assert.equal(pl.app.views.settings.gameConveniencesTitle, 'Udogodnienia gry');
-  assert.equal(en.app.views.settings.freeCursorLabel, 'Free cursor');
-  assert.equal(pl.app.views.settings.freeCursorLabel, 'Swobodny kursor');
-  assert.equal(en.app.views.settings.freeCursorShortcutLabel, 'Cursor release shortcut');
-  assert.equal(pl.app.views.settings.freeCursorShortcutLabel, 'Skrót zwalniania kursora');
-  assert.ok(en.app.views.settings.freeCursorShortcutDescription.includes('Ctrl+Shift+F8'));
-  assert.ok(pl.app.views.settings.freeCursorShortcutDescription.includes('Ctrl+Shift+F8'));
-  assert.ok(en.app.views.settings.freeCursorDescription.includes('stays visible'));
-  assert.ok(pl.app.views.settings.freeCursorDescription.includes('pozostanie widoczne'));
+  assert.ok(en.app.views.settings.skillIssueLabel && pl.app.views.settings.skillIssueLabel);
+  for (const language of [en, pl]) assert.equal(Object.keys(language.app.views.settings).filter((key) => /cursor/iu.test(key)).length, 0, 'no free-cursor string is left');
 });
 
 test('plural forms are complete: English one/other, Polish one/few/many/other', () => {

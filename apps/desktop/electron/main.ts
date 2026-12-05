@@ -7,8 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { migrateSettings, normalizeFreeCursorShortcut, normalizeGamePath, type StoredSettings } from './settings.js';
-import { createCursorHelper } from './cursorHelper.js';
+import { migrateSettings, normalizeGamePath, type StoredSettings } from './settings.js';
 import { launchGame } from './launchGame.js';
 import { DesktopLog, installModeOf } from './appLog.js';
 import { MAX_SAVE_BYTES, SAVE_KINDS, parseSaveRequest, saveBytes } from './saveFile.js';
@@ -40,19 +39,6 @@ let buildChannel: BuildChannel = 'public';
 let devToolsShown = false;
 /** The application's own log (userData/logs/app.log); the backend and the support bundle read it. */
 const desktopLog = new DesktopLog(path.join(app.getPath('userData'), 'logs', 'app.log'));
-/**
- * DIAGNOSTIC A/B BUILD (0.43.0, temporary, reverted by setting this to false or deleting the two guards): the CursorHelper is never armed, so the periodic
- * `tasklist.exe` probe (createGameProcessProbe) never runs. The saved `freeCursorInMenus` preference is kept and shown; the game-process watcher and the helper
- * are simply off. See docs/incidents/2026-11-08-system-stall.md.
- */
-const DIAGNOSTIC_CURSOR_PROBE_DISABLED = true;
-const cursorHelper = createCursorHelper(
-  () => app.isPackaged
-    ? path.join(runtimeRoot, 'tools', 'game-cursor-helper', 'GameCursorHelper.exe')
-    : path.join(currentDirectory, '..', 'release', 'runtime', 'tools', 'game-cursor-helper', 'GameCursorHelper.exe'),
-  (file) => access(file).then(() => true, () => false),
-  (message) => desktopLog.write('error', message, 'GAME_CURSOR_HELPER'),
-);
 
 /** The language the person chose, or the operating system's when it is Auto (docs/I18N.md). Resolved before the window exists. */
 const systemLocales = (): string[] => [...app.getPreferredSystemLanguages(), app.getLocale()];
@@ -361,31 +347,12 @@ ipcMain.handle('runtime:connection', () => ({
 }));
 // Updates: a narrow surface. Only the main window may call it, nothing takes a path or an address, and the renderer never touches the updater object.
 const fromMainWindow = (event: IpcMainInvokeEvent): boolean => mainWindow !== null && event.sender === mainWindow.webContents;
-ipcMain.handle('game-conveniences:get-free-cursor', (event) => fromMainWindow(event) && settings.freeCursorInMenus === true);
 ipcMain.handle('game-conveniences:get-skill-issue-mode', (event) => fromMainWindow(event) && settings.skillIssueMode === true);
 ipcMain.handle('game-conveniences:set-skill-issue-mode', async (event, enabled: unknown) => {
   if (!fromMainWindow(event) || typeof enabled !== 'boolean') return false;
   settings = { ...settings, skillIssueMode: enabled };
   await saveSettings();
   desktopLog.write('info', `Skill Issue Mode ${enabled ? 'enabled' : 'disabled'}`);
-  return true;
-});
-ipcMain.handle('game-conveniences:get-free-cursor-shortcut', (event) => fromMainWindow(event) ? settings.freeCursorShortcut ?? 'F10' : null);
-ipcMain.handle('game-conveniences:set-free-cursor', async (event, enabled: unknown) => {
-  if (!fromMainWindow(event) || typeof enabled !== 'boolean') return false;
-  settings = { ...settings, freeCursorInMenus: enabled };
-  await saveSettings();
-  if (!DIAGNOSTIC_CURSOR_PROBE_DISABLED) await cursorHelper.setEnabled(enabled, settings.freeCursorShortcut ?? 'F10');
-  desktopLog.write('info', `free cursor in menus ${enabled ? 'enabled' : 'disabled'}`);
-  return true;
-});
-ipcMain.handle('game-conveniences:set-free-cursor-shortcut', async (event, value: unknown) => {
-  if (!fromMainWindow(event)) return false;
-  const shortcut = normalizeFreeCursorShortcut(value);
-  if (!shortcut) return false;
-  if (!await cursorHelper.setShortcut(shortcut)) return false;
-  settings = { ...settings, freeCursorShortcut: shortcut };
-  await saveSettings();
   return true;
 });
 function currentUpdateState(): UpdateState {
@@ -413,18 +380,6 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
   },
   exists: (target) => access(target).then(() => true, () => false),
 }));
-
-/**
- * The free-cursor option is armed only after the start has completed: arming looks for the game with `tasklist.exe` (a process creation, 175-211 ms on the owner's PC) and nothing
- * in the window or the backend depends on it. The helper itself still starts only while Dark Souls runs; a failure here never reaches the start or the person.
- */
-async function armCursorHelperAfterStart(): Promise<void> {
-  if (settings.freeCursorInMenus !== true) { breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false }); return; }
-  if (DIAGNOSTIC_CURSOR_PROBE_DISABLED) { breadcrumb('GAME_CURSOR_HELPER', 'INFO', { armed: false, diagnosticProbeDisabled: true }); return; }
-  try {
-    await stage('GAME_CURSOR_HELPER', () => cursorHelper.setEnabled(true, settings.freeCursorShortcut ?? 'F10'), { armedOnly: true, afterStartup: true });
-  } catch { /* an optional convenience: the application is already running */ }
-}
 
 // One application instance per user data folder: a second start (a double click while the first window is still coming up, the installer's "run after finish" plus a shortcut)
 // asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/STARTUP_DIAGNOSTICS.md).
@@ -461,8 +416,6 @@ if (!singleInstance) {
     scheduleUpdateChecks();
     markStartComplete(bootUserData, app.getVersion(), executableSha256);
     breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none', ...memorySnapshot() });
-    // Nothing below is needed for the application to be usable, and none of it can fail the start.
-    void armCursorHelperAfterStart();
     // Only explicit diagnostics hash the running executable (streamed, 235 MB, 3 s after the start): a release build never rereads it.
     if (extendedDiagnostics) setTimeout(() => { void recordExecutableIdentity().then((sha) => { if (sha) markStartComplete(bootUserData, app.getVersion(), sha); }); }, 3000).unref();
   }).catch((error) => { breadcrumb('STARTUP_FAILED', 'FAIL', { error: String(error).slice(0, 200) }); dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });

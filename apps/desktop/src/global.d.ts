@@ -14,12 +14,8 @@ declare global {
       language(): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }>;
       setLanguage(setting: 'auto' | 'en' | 'pl'): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }>;
       gameConveniences: {
-        freeCursorInMenus(): Promise<boolean>;
-        setFreeCursorInMenus(enabled: boolean): Promise<boolean>;
         skillIssueMode(): Promise<boolean>;
         setSkillIssueMode(enabled: boolean): Promise<boolean>;
-        freeCursorShortcut(): Promise<string>;
-        setFreeCursorShortcut(shortcut: string): Promise<boolean>;
       };
       saveFile(request: { kind: 'html' | 'txt' | 'json' | 'zip'; defaultName: string; content: string }): Promise<{ ok: boolean; canceled: boolean; name?: string; code?: string }>;
       devTools(): Promise<boolean>;

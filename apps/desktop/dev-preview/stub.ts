@@ -55,8 +55,7 @@ window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   language: async () => ({ setting: lang, resolved: lang }),
   setLanguage: async (setting: 'auto' | 'en' | 'pl') => ({ setting, resolved: setting === 'auto' ? lang : setting }),
   gameConveniences: {
-    freeCursorInMenus: async () => false, setFreeCursorInMenus: async () => false, skillIssueMode: async () => false, setSkillIssueMode: async () => false,
-    freeCursorShortcut: async () => 'F10', setFreeCursorShortcut: async () => true,
+    skillIssueMode: async () => false, setSkillIssueMode: async () => false,
   },
   saveFile: async () => ({ ok: false, canceled: true }),
   devTools: async () => false,

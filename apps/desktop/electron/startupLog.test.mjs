@@ -67,7 +67,7 @@ test('the heartbeat is one timer, bounded, and stops itself', () => {
   stop();
 });
 
-test('the main process: the boot module is first, one instance per user data folder, one backend at a time, the helper only armed on request', () => {
+test('the main process: the boot module is first, one instance per user data folder, one backend at a time', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
   assert.match(main, /^import \{[^}]*userDataDir as bootUserData \} from '\.\/startupBoot\.js';/u, 'first import, so the first breadcrumb precedes every other module');
   assert.match(main, /const singleInstance = app\.requestSingleInstanceLock\(\);/u);
@@ -77,7 +77,7 @@ test('the main process: the boot module is first, one instance per user data fol
   assert.match(main, /let backendStarting: Promise<void> \| null = null;[\s\S]*launchBackend\(\)\.finally/u, 'concurrent start requests join one start');
   assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'the backend has exactly one spawn site');
   assert.equal((main.match(/[^n] launchBackend\(\)|= launchBackend\(\)|launchBackend\(\)\.finally/gu) ?? []).length, 1, 'launchBackend is only called from the single-flight wrapper');
-  assert.match(main, /async function armCursorHelperAfterStart\(\)[\s\S]*?armedOnly: true/u, 'the option is only armed on request, after the start');
+  assert.doesNotMatch(main, /armCursorHelperAfterStart|cursorHelper|createCursorHelper/u, 'no helper is armed or created by the start');
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
   assert.match(boot, /breadcrumb\('ELECTRON_BOOT', 'START'[\s\S]*loaderDelayMs/u);
   assert.match(boot, /breadcrumb\('FIRST_RUN'/u);
@@ -213,15 +213,11 @@ test('the release heartbeat is 4 beats 5 s apart (20 s); only explicit diagnosti
   assert.ok(cancelled >= 1, 'it stops itself after the fourth beat');
 });
 
-test('the main process: the helper is armed after STARTUP_COMPLETE and never awaited, hashing is diagnostics-only, the heartbeat follows the plan', () => {
+test('the main process: nothing is armed after STARTUP_COMPLETE, hashing is diagnostics-only, the heartbeat follows the plan', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
   const complete = main.indexOf("breadcrumb('STARTUP_COMPLETE'");
   assert.ok(complete > 0);
-  assert.ok(main.indexOf('void armCursorHelperAfterStart();') > complete, 'armed after STARTUP_COMPLETE');
-  assert.equal((main.match(/armCursorHelperAfterStart\(\)/gu) ?? []).length, 2, 'one definition, one call');
-  assert.doesNotMatch(main, /await armCursorHelperAfterStart/u, 'the start never waits for it');
-  assert.match(main, /async function armCursorHelperAfterStart\(\): Promise<void> \{[\s\S]*?\} catch \{ \/\* an optional convenience[^\n]*\n\}/u, 'a failure never reaches the start');
-  assert.doesNotMatch(main.slice(main.indexOf('app.whenReady().then('), complete), /cursorHelper\.setEnabled/u, 'nothing in the start before STARTUP_COMPLETE touches the helper (the IPC handlers are the person\'s own toggles)');
+  assert.doesNotMatch(main.slice(complete), /void [A-Za-z]+AfterStart\(\)/u, 'no deferred arming call follows STARTUP_COMPLETE');
   assert.match(main, /if \(extendedDiagnostics\) setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)/u, 'executable hashing only in diagnostics');
   assert.match(main, /const beat = heartbeatPlan\(extendedDiagnostics\);\n\s+startHeartbeat\(beat\.intervalMs, beat\.maxBeats,/u);
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
