@@ -14,7 +14,7 @@ test('the release policy is well-formed: the DS1TR executables are unique, the e
   const policy = await readJson(path.join(repositoryRoot, 'tools', 'release', 'release-policy.json'));
   const paths = policy.ds1trExecutables.map((entry) => entry.path);
   assert.equal(new Set(paths).size, paths.length);
-  assert.equal(paths.length, 5, 'the application, DsrDataTool, current and legacy FogHost, and game cursor helper');
+  assert.equal(paths.length, 4, 'the application, DsrDataTool, and the current and legacy FogHost');
   assert.ok(paths.some((entry) => entry.endsWith('/fog-host-legacy/FogHost.exe')));
   assert.ok(policy.forbiddenBinaries.some((entry) => /elevate\.exe$/u.test(entry.path)));
   for (const pattern of policy.forbiddenPatterns) assert.doesNotThrow(() => new RegExp(pattern, 'u'));
@@ -22,16 +22,17 @@ test('the release policy is well-formed: the DS1TR executables are unique, the e
   assert.ok(policy.ds1trArtifacts.length === 2, 'installer and portable');
 });
 
-test('the free-cursor helper is staged, explicitly allowlisted, and version-checked', async () => {
+test('the release policy lists exactly the four DS1TR executables (the removed free-cursor helper is not one of them)', async () => {
   const packager = await read('apps', 'desktop', 'scripts', 'package-win.mjs');
-  const verifier = await read('tools', 'release', 'release-verify.mjs');
-  const helperProject = await read('tools', 'game-cursor-helper', 'GameCursorHelper.csproj');
   const policy = await readJson(path.join(repositoryRoot, 'tools', 'release', 'release-policy.json'));
-  assert.ok(policy.ds1trExecutables.some((entry) => entry.path.endsWith('/game-cursor-helper/GameCursorHelper.exe')));
-  assert.match(packager, /tools\/game-cursor-helper\/GameCursorHelper\.csproj/u);
-  assert.match(packager, /\['--self-test'\]/u);
-  assert.match(verifier, /GameCursorHelper\.csproj/u);
-  assert.match(helperProject, /<TargetFramework>net8\.0<\/TargetFramework>/u);
+  assert.deepEqual(policy.ds1trExecutables.map((entry) => entry.path), [
+    'DS1 Multi Randomizer.exe',
+    'resources/runtime/engines/combined/vendor/tools/DsrDataTool/DsrDataTool.exe',
+    'resources/runtime/tools/fog-host/FogHost.exe',
+    'resources/runtime/tools/fog-host-legacy/FogHost.exe',
+  ]);
+  for (const project of ['DsrDataTool.csproj', 'tools/fog-host/FogHost.csproj']) assert.ok(packager.includes(project), project);
+  assert.match(packager, /\['--self-test'\]|\['--help'\]/u);
 });
 
 test('the packager is per-user, never elevates, does not ship an elevation helper and signs only in release mode', async () => {

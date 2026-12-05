@@ -82,7 +82,6 @@ export function App() {
   const [message, setMessage] = useState('');
   const [gameState, setGameState] = useState<GameStateReport | null>(null);
   const [generation, setGeneration] = useState<GenerationResult | null>(null);
-  const [freeCursorEnabled, setFreeCursorEnabled] = useState(false);
   const [skillIssueModeEnabled, setSkillIssueModeEnabled] = useState(false);
   const [gameConveniencesReady, setGameConveniencesReady] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -167,7 +166,7 @@ export function App() {
     () => Number(config.items.enabled || config.enemies.enabled) + Number(config.fog.enabled),
     [config],
   );
-  const generationDisabled = !config.gamePath || !gameConveniencesReady || (enabledCount === 0 && !freeCursorEnabled && !skillIssueModeEnabled);
+  const generationDisabled = !config.gamePath || !gameConveniencesReady || (enabledCount === 0 && !skillIssueModeEnabled);
 
   const reportError = (error: unknown) => {
     const detail = error instanceof Error ? error.message : String(error);
@@ -580,7 +579,7 @@ export function App() {
                   <CategoryPanel tab={tab} config={config} onChange={changeSetting} onTab={setTab} worldSummary={worldSummary} />
                   {/* Always mounted (it reports whether the game conveniences are ready); shown in the Extras tab. */}
                   <div className="extras-slot" hidden={tab !== 'extras'}>
-                    <GameConvenienceSettings onEnabledChange={setFreeCursorEnabled} onSkillIssueChange={setSkillIssueModeEnabled} onReadyChange={setGameConveniencesReady} />
+                    <GameConvenienceSettings onSkillIssueChange={setSkillIssueModeEnabled} onReadyChange={setGameConveniencesReady} />
                   </div>
                   <section className="card history-card">
                     <RunHistoryPanel

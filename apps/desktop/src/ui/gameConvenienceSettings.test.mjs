@@ -6,8 +6,8 @@ const app = await readFile(new URL('../App.tsx', import.meta.url), 'utf8');
 const appSettings = await readFile(new URL('./OtherViews.tsx', import.meta.url), 'utf8');
 
 test('game conveniences are a Your game card and unlock launcher-only runs when enabled', () => {
-  assert.match(app, /view === 'game'[\s\S]*?<GameConvenienceSettings onEnabledChange=\{setFreeCursorEnabled\} onSkillIssueChange=\{setSkillIssueModeEnabled\} onReadyChange=\{setGameConveniencesReady\} \/>/u);
-  assert.match(app, /enabledCount === 0 && !freeCursorEnabled && !skillIssueModeEnabled/u);
+  assert.match(app, /view === 'game'[\s\S]*?<GameConvenienceSettings onSkillIssueChange=\{setSkillIssueModeEnabled\} onReadyChange=\{setGameConveniencesReady\} \/>/u);
+  assert.match(app, /enabledCount === 0 && !skillIssueModeEnabled/u);
   assert.doesNotMatch(appSettings, /GameConvenienceSettings/u);
 });
 
@@ -23,12 +23,9 @@ test('Skill Issue Mode is local, persisted, sent separately from config, and vis
   assert.doesNotMatch(api, /skillIssueMode:\s*config\./u);
 });
 
-test('the free-cursor shortcut is captured in the game card and saved through the local settings bridge', async () => {
+test('the game card has no free-cursor switch or shortcut field any more, and the launcher-only run needs Skill Issue Mode', async () => {
   const settings = await readFile(new URL('./GameConvenienceSettings.tsx', import.meta.url), 'utf8');
-  assert.match(settings, /freeCursorShortcut\(\)/u);
-  assert.match(settings, /setFreeCursorShortcut\(next\)/u);
-  assert.match(settings, /onKeyDown=\{captureShortcut\}/u);
-  assert.match(settings, /event\.ctrlKey && 'Ctrl'/u);
-  assert.match(settings, /event\.altKey && 'Alt'/u);
-  assert.match(settings, /event\.shiftKey && 'Shift'/u);
+  assert.doesNotMatch(settings, /[Cc]ursor|captureShortcut|onEnabledChange|shortcutKey/u);
+  assert.doesNotMatch(app, /[Ff]reeCursor/u);
+  assert.match(settings, /onSkillIssueChange/u);
 });

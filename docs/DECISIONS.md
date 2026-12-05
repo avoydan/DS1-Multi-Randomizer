@@ -1,10 +1,16 @@
 # Decisions
 
+## The free-cursor feature and its helper are removed (2026-12-05)
+
+Owner decision. The optional "free cursor in menus" convenience (`freeCursorInMenus` and `freeCursorShortcut` in `settings.json`, the card in "Your game", the IPC calls, the Electron `CursorHelper` watcher with its periodic `tasklist.exe` probe, and the self-contained `GameCursorHelper.exe` with its project, packaging, release policy and verifier entries) is removed from the product, not hidden or disabled. **Feature removed as unnecessary process-management complexity during the system-stall investigation.** It is NOT claimed to have caused the stall: the root cause is unproven (docs/incidents/2026-11-08-system-stall.md; the kernel dumps show the class WrPushLock / job object / process creation / process enumeration with Norton kernel drivers on the blocked stacks, and a build without the probe, the diagnostic A/B build of 2026-11-09, did not remove it). It was the only user of `GameCursorHelper.exe` (checked: no other reference in the source, the build or the package), so the helper is removed with it; the temporary diagnostic guard `DIAGNOSTIC_CURSOR_PROBE_DISABLED` of that experiment is gone too. Compatibility: an old `settings.json` that still holds either key is read without an error, the keys are ignored, and the file is NOT rewritten because of them (they disappear when the file is saved for another reason). Not changed: the backend's `tasklist` check before Apply and Restore (`gameState.ts`), `reg query`, the backend spawn, and Skill Issue Mode (the other local game convenience). The earlier decisions below about the helper are history and are superseded by this one. Version stays 0.43.0 (not released).
+
 ## The solver witness observes the accepting search and lives next to the run (2026-11-04)
 
 The owner needs to see why a world is believed solvable. Decisions: (1) the proof is recorded **inside** the search that accepts the world (an optional, read-only `WitnessObserver` parameter of `GraphChecker.Check`, null for every other caller), never rebuilt afterwards and never from `NodeRecord` state that later paths rewrite; (2) FogHost writes `solver-witness.json` as a sidecar next to its log, outside `game/` and outside the response schema (the backend parses the response strictly and the package is hashed), and a failure to write it is logged and never fails generation; (3) the backend keeps the accepted attempt's witness plus the run context in the run folder (like `hints.json`), renders `solver-route.md` from it, and exposes it through one typed route and one panel; (4) nothing about generation changes: no profile, no Seed Code, no V7, `HostVersion` stays `0.7.3` because profiles pin it (only the FogHost project version moved); (5) the witness reports metadata only: an edge kind is named only if the catalog data supports it (the compact catalog has no ladder, drop or elevator tag, so none is shown), and gate descriptions are the catalog's own text. Findings about suspicious routes are recorded in `docs/SOLVER_WITNESS_SUSPECT_ROUTES.md` and are not fixed until the owner has tried the route in the game.
 
 ## Free cursor helper runs only during a Dark Souls Remastered session; releases come only from the workflow (2026-10-31)
+
+*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see the first decision of this file). The text below is history.*
 
 The saved `freeCursorInMenus` preference used to start `GameCursorHelper.exe` at every application start, and the helper installed a global `WH_KEYBOARD_LL` hook before it checked for the game. Electron now only arms a light check (one `tasklist` call every 10 s while the setting is on); it spawns at most one helper per game session when `DarkSoulsRemastered.exe` exists, whether the game was started from the app's Steam button or directly from Steam, and stops it when the game is gone or the setting is off. The helper additionally exits without a hook when the game is not running and runs as one instance per Windows session. This reduces an unnecessary startup hook; it does not make the helper trusted and is not an antivirus remedy.
 
@@ -173,6 +179,8 @@ Date: 2026-10-13 (development decision; superseded 2026-10-14)
 Compact Full Fog V1 compiles pristine DSR facts and project-owned rules into the existing `FogAnnotationCatalog`; it does not introduce another runtime DTO architecture or use `fog.txt` as a source. This was the gate while category coverage was incomplete. The catalog and production gates have since passed; the current runtime decision is recorded above.
 
 ## Free cursor is a local launcher preference with an owned Windows watcher
+
+*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see the first decision of this file). The text below is history.*
 
 Date: 2026-10-12
 

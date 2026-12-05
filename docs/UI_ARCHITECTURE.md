@@ -24,7 +24,7 @@ The layout (`ui/layout.ts`, a view of the registry; the registry in `packages/co
 * **Passages and fog**: master switch, *Kinds of passages* (ordinary, boss, warps, major and minor PvP, Lordvessel gates); Advanced: random start, disconnected gates, Bed of Chaos fall, strength by distance, Pacifist mode, game language.
 * **World and result**: DLC (a one-line note replaces it while Fog is on: DLC is then always included), the spoiler file with its warning, the summary of the current world.
 * **Keys and progress**: *Key items* (key placement, Lordvessel, Lord Souls, item difficulty) and *Progress* (progression logic, require Lord Souls, allow skips and glitches).
-* **Extras**: classic options (soul items, Fashion Souls, Laundromat) and the game conveniences (free cursor in menus and its shortcut, Skill Issue Mode). The conveniences component stays mounted whatever tab is open, because it reports whether generation may start.
+* **Extras**: classic options (soul items, Fashion Souls, Laundromat) and the game conveniences (Skill Issue Mode; the former free-cursor switch was removed). The conveniences component stays mounted whatever tab is open, because it reports whether generation may start.
 
 Every visible registry option is drawn exactly once (tested). Basic / Advanced as two modes no longer exist: *basic* is what the tab shows, *advanced* is the collapsible block. A block that holds a value different from the recommended one **opens by itself and counts it on its header** ("2 changed"), and a dot marks a tab with such a value, so nothing custom is out of sight.
 

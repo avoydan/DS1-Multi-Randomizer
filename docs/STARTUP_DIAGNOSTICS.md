@@ -44,7 +44,7 @@ So the first execution of a new executable **can** be held for about 35 seconds 
 | 2 | `startupBoot`: open breadcrumb log, first-run marker | main | every start | sync, ms | `userData/logs`, `install-state.json` | <5 ms |
 | 3 | single-instance lock | main | every start | sync | named lock | ms |
 | 4 | `app.whenReady`, build info, settings | main | every start | awaited | `runtime/build-info.json`, `settings.json` | <10 ms |
-| 5 | cursor helper armed (only if the option is on) | main (+ `tasklist` every 10 s) | conditional, never on a fresh profile | async | process list | tiny; helper itself starts only while the game runs |
+| 5 | *(removed in 0.43.0: the optional cursor helper and its periodic `tasklist` probe; see docs/DECISIONS.md)* | none | none | none | none | none |
 | 6 | backend spawn (`ELECTRON_RUN_AS_NODE`), wait for "listening" (15 s limit; file-access failures retried, bounded) | backend | every start | **main waits** before the window | `runtime/apps/backend`, state dir path | 60-130 ms measured |
 | 7 | updater object created (`electron-updater` import); first check 20 s after start, then every 6 h, 24 h throttle, metadata only (`autoDownload` off) | main | every start (github distribution) | awaited, ~40 ms | `app-update.yml`, `%LOCALAPPDATA%\...-updater` (only when something is downloaded) | one HTTPS request later |
 | 8 | window created, renderer loads | main/renderer/GPU | every start | awaited | `dist/index.html` | ~100 ms |
@@ -76,13 +76,13 @@ There IS first-run work in our code that is skipped on the second start: the aut
 | backend | `spawnBackendOnce` only | 1 (the previous child is stopped before the next spawn; single-flight wrapper) | no; retries are sequential and bounded to 6 attempts |
 | FogHost | `fogHostProcess.ts` | 1 per generation (the Fog attempt loop is sequential, bounded retries) | no |
 | DsrDataTool | `combinedRandomizerDataToolExecutor.ts` | 1 at a time | no |
-| GameCursorHelper | `cursorHelper.ts` | 1, only while the game runs and the option is on | no; `startedThisSession`, serialized transitions |
-| `reg query`, `tasklist`, `taskkill` | discovery, helper watcher, backend stop | one at a time, with timeouts | no |
+| GameCursorHelper | removed in 0.43.0 (no spawn site, no watcher) | 0 | no |
+| `reg query`, `tasklist`, `taskkill` | discovery (backend), the game check before Apply/Restore (backend), backend stop (only when it does not stop by itself) | one at a time; `reg query` has a timeout, `tasklist` (Apply/Restore) and `taskkill` have none | no |
 | PowerShell / cmd | none at start | 0 | no |
 
 ## Retry / timeout inventory at start
 
-Backend ready wait: 15 s, no retry on timeout (the child is kept; a late "listening" still connects). Backend file-access failure: up to 5 retries, 1+2+4+8+15 s, one process at a time. Updater: first check +20 s, 6 h interval, 24 h throttle, no retry loop. Cursor helper watcher: 10 s idle poll (15 s while running), only when the option is on. Renderer: no polling at start. No loop creates a process without the previous one having ended.
+Backend ready wait: 15 s, no retry on timeout (the child is kept; a late "listening" still connects). Backend file-access failure: up to 5 retries, 1+2+4+8+15 s, one process at a time. Updater: first check +20 s, 6 h interval, 24 h throttle, no retry loop. (The former cursor-helper watcher, a 10 s poll, was removed in 0.43.0.) Renderer: no polling at start. No loop creates a process without the previous one having ended.
 
 ## Experiments run (no physical freeze was provoked)
 
@@ -229,7 +229,7 @@ Signing state of the 0.42.1-qa.2 build (`Get-AuthenticodeSignature`):
 |---|---|
 | Setup, Portable, the generated uninstaller | NotSigned |
 | `DS1 Multi Randomizer.exe` (Electron, 235 MB) | NotSigned (editing the resources invalidates upstream's signature, if any; the Electron DLLs `ffmpeg`, `vulkan-1`, `vk_swiftshader`, `dxcompiler` are also unsigned in Electron 44.7.0) |
-| `DsrDataTool.exe`, `FogHost.exe`, legacy `FogHost.exe`, `GameCursorHelper.exe` | NotSigned |
+| `DsrDataTool.exe`, `FogHost.exe`, legacy `FogHost.exe` | NotSigned |
 | `d3dcompiler_47.dll`, `dxil.dll` | Valid (Microsoft) |
 
 What the repository already researched on 2026-11-01 (`docs/CODE_SIGNING.md`, "Owner decision brief"; prices and eligibility were not re-verified today): Smart App Control blocks unsigned files and accepts a validly signed one; SmartScreen reputation still has to build per publisher, warnings do not vanish with a signature, and EV is not recommended for SmartScreen reasons. Norton's reputation service (File Insight / Insight) is documented as weighing file prevalence, age and signature; that is general documented behaviour, not re-checked here, and it supports the observation that a hash seen before is cheaper than one never seen (a signed publisher's files accumulate prevalence across versions, an unsigned file starts at zero for every build).

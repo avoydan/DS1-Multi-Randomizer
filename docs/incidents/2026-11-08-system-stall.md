@@ -160,6 +160,10 @@ Tally: 3 STRONGLY, 2 LIKELY, 1 POSSIBLY, 1 UNRELATED, 1 PRE-DATES PROJECT, 0 UNK
 - **Published release:** v0.42.0 is already published on GitHub (one more reason for the release gate below). Whether to add a known-issue notice or withdraw it is the owner's decision; this document changes no public page.
 - **Next step unchanged:** wait for a natural recurrence with the manual kernel dump armed; do not provoke one.
 
+### 9.1a Follow-up note: the free-cursor feature was removed (2026-12-05)
+
+After the forensic audit of the process-creation paths and the A/B and Norton Auto-Protect experiments, the owner removed the optional free-cursor feature and its helper (`GameCursorHelper.exe`, the Electron `CursorHelper` watcher and its periodic `tasklist.exe` probe, the setting `freeCursorInMenus`; docs/DECISIONS.md). **Feature removed as unnecessary process-management complexity during the system-stall investigation. It is not claimed to have caused the stall; the root cause is still unproven.** What remains in the application that creates or lists processes: the backend spawn, `reg query` (game discovery, in the backend), `taskkill` (only when the backend does not stop by itself), the backend's `tasklist` before Apply/Restore, and the generation helpers (DsrDataTool, FogHost).
+
 ### 9.2 Release gate
 
 **NOT SAFE TO RELEASE.** Lift only when (A) a kernel dump from a stall names the blocking subsystem, or (B) a reproducible root cause is found by another reliable method and the fix is proven against it. A successful run, a clean test matrix or an absence of stalls in a few launches is not sufficient.
