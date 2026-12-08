@@ -23,10 +23,10 @@ game data (marked *modified* when it differs from the clean installation); **D**
 
 | Group | Files | Class | Equals the clean installation | Handling |
 |---|---|---|---|---|
-| `dist/fog.txt` | 1 | A | n/a | fetched once from the upstream repository at the pinned commit |
-| `dist/DS1R/Layouts/*.xml` | 4 | B | n/a | fetched once from upstream |
-| `dist/DS1R/event/*.emevd.dcx` | 18 | C (modified) | **no**: every file differs (6 events exist only in FogMod's `common`, others are edited) | fetched once from upstream |
-| `dist/DS1R/script/talk/*.talkesdbnd.dcx` | 17 | C (modified) | **no**: every archive contains scripts that differ | fetched once from upstream |
+| `dist/fog.txt` | 1 | A | n/a | not part of the legacy v1/v2 set's package (profile v7 bundles it, see below); formerly fetched once from the upstream repository at the pinned commit (no longer fetched, see the last section) |
+| `dist/DS1R/Layouts/*.xml` | 4 | B | n/a | not bundled; formerly fetched once from upstream (no longer fetched) |
+| `dist/DS1R/event/*.emevd.dcx` | 18 | C (modified) | **no**: every file differs (6 events exist only in FogMod's `common`, others are edited) | not bundled; formerly fetched once from upstream (no longer fetched) |
+| `dist/DS1R/script/talk/*.talkesdbnd.dcx` | 17 | C (modified) | **no**: every archive contains scripts that differ | not bundled; formerly fetched once from upstream (no longer fetched) |
 | `dist/DS1R/map/MapStudio/*.msb` | 18 | C | **yes**, byte-identical | copied from the verified clean snapshot |
 | `dist/DS1R/param/GameParam/GameParam.parambnd.dcx` | 1 | C | **yes**, byte-identical | copied from the verified clean snapshot |
 
