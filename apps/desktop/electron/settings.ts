@@ -6,38 +6,15 @@ export interface StoredSettings {
   gamePath?: string;
   /** The language the person chose (Auto follows the operating system). Absent means Auto. Never part of a world. */
   language?: LanguageSetting;
-  /** Application updates (docs/AUTO_UPDATE.md). Absent means the defaults: automatic checks ON, nothing checked yet. Never part of a world. */
-  updates?: StoredUpdateSettings;
   /** Local starting-character convenience; never used by RandomizerConfig, presets, or Seed Codes. Absent means off. */
   skillIssueMode?: boolean;
 }
 
 /**
- * Keys written by builds that had the removed "free cursor" convenience (docs/DECISIONS.md). They are ignored when a file is read and are NOT a reason to
+ * Keys written by builds that had removed features: the "free cursor" convenience and the in-app update check (docs/DECISIONS.md). They are ignored when a file is read and are NOT a reason to
  * rewrite the file: an old settings.json that still carries them is left exactly as it is, and the keys disappear the next time the file is saved for another reason.
  */
-const REMOVED_SETTING_KEYS: readonly string[] = ['freeCursorInMenus', 'freeCursorShortcut'];
-
-export interface StoredUpdateSettings {
-  /** Only ever stored as `false`: automatic checks are ON unless the person turned them off. */
-  autoCheck?: false;
-  /** When the last check ended, ISO 8601, and whether it succeeded (a failed one is retried after an hour, a successful one after a day). */
-  lastCheckAt?: string;
-  lastCheckOk?: boolean;
-}
-
-/** The update settings of any older or damaged file: only a valid date and booleans survive. */
-export function normalizeUpdateSettings(value: unknown): StoredUpdateSettings | null {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
-  const source = value as Record<string, unknown>;
-  const result: StoredUpdateSettings = {};
-  if (source.autoCheck === false) result.autoCheck = false;
-  if (typeof source.lastCheckAt === 'string' && Number.isFinite(Date.parse(source.lastCheckAt))) {
-    result.lastCheckAt = new Date(Date.parse(source.lastCheckAt)).toISOString();
-    result.lastCheckOk = source.lastCheckOk === true;
-  }
-  return Object.keys(result).length > 0 ? result : null;
-}
+const REMOVED_SETTING_KEYS: readonly string[] = ['freeCursorInMenus', 'freeCursorShortcut', 'updates'];
 
 /**
  * The canonical form of a folder the person chose: absolute, normalized separators, no trailing separator. Anything else is not a
@@ -62,8 +39,6 @@ export function migrateSettings(raw: unknown): { settings: StoredSettings; chang
   if (typeof source.gamePath === 'string' && source.gamePath.trim() !== '') settings.gamePath = source.gamePath;
   const language = normalizeLanguageSetting(source.language);
   if (language && language !== 'auto') settings.language = language;
-  const updates = normalizeUpdateSettings(source.updates);
-  if (updates) settings.updates = updates;
   if (typeof source.skillIssueMode === 'boolean') settings.skillIssueMode = source.skillIssueMode;
   const keptKeys = Object.keys(settings);
   const present = Object.keys(source).filter((key) => !REMOVED_SETTING_KEYS.includes(key));

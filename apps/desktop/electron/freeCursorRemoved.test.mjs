@@ -36,7 +36,7 @@ test('no product source of the desktop application mentions the removed free-cur
   assert.deepEqual(hits, []);
   const mentions = readFileSync(allowed, 'utf8').split(/\r?\n/u).filter((line) => REMOVED.test(line));
   assert.equal(mentions.length, 1);
-  assert.match(mentions[0], /REMOVED_SETTING_KEYS: readonly string\[\] = \['freeCursorInMenus', 'freeCursorShortcut'\];/u);
+  assert.match(mentions[0], /REMOVED_SETTING_KEYS: readonly string\[\] = \['freeCursorInMenus', 'freeCursorShortcut', 'updates'\];/u);
 });
 
 test('the watcher, its tests and the helper project no longer exist', () => {

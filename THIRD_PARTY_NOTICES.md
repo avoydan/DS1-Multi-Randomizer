@@ -25,7 +25,6 @@ Because the two older randomizers carry no licence, all rights remain with their
 | .NET runtime and base class libraries (the `DsrDataTool`, `FogHost` and helper executables are published self-contained) | MIT (Microsoft) | Compiled into the helper executables. The .NET third-party notices file is not yet copied into the package (tracked in the audit). |
 | React, ReactDOM, Scheduler | MIT (Meta Platforms) | `resources/runtime/licenses/React-MIT.txt`, `React-DOM-MIT.txt`, `Scheduler-MIT.txt` |
 | i18next, react-i18next, html-parse-stringify, @babel/runtime, use-sync-external-store | MIT | Bundled into the renderer script. Their licence texts are not yet copied separately (tracked in the audit); they are in the respective npm packages. |
-| electron-updater 6.8.9 and its dependencies (builder-util-runtime, debug, ms, sax, js-yaml, argparse, fs-extra, graceful-fs, jsonfile, universalify, semver, lazy-val, lodash.escaperegexp, lodash.isequal, tiny-typed-emitter) | MIT, ISC, BlueOak-1.0.0 (sax), Python-2.0 (argparse); all permissive and GPL-compatible | GitHub edition only (the Nexus edition does not load it); each package's licence file is inside `app.asar` next to the package |
 | YamlDotNet 7.0.0 (aaubry/YamlDotNet) | MIT | `resources/runtime/licenses/YamlDotNet-MIT.txt`; used by FogHost |
 | Newtonsoft.Json 13.0.3 (JamesNK/Newtonsoft.Json) | MIT | `resources/runtime/licenses/Newtonsoft.Json-MIT.md`; used by FogHost via SoulsIds |
 | ZstdSharp.Port 0.8.1 | MIT | `resources/runtime/licenses/ZstdSharp.Port-MIT.txt`; a dependency of SoulsFormats |

@@ -9,14 +9,13 @@
     "dev": "concurrently -k \"vite\" \"tsc -p electron/tsconfig.json --watch\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "build": "vite build --configLoader runner && tsc -p electron/tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p electron/tsconfig.json --noEmit",
-    "test": "node --test electron/settings.test.mjs electron/language.test.mjs electron/saveFile.test.mjs src/i18n/locales.test.mjs electron/launchGame.test.mjs electron/channel.test.mjs electron/updater.test.mjs electron/updateRuntime.test.mjs electron/windowSecurity.test.mjs electron/gameDirectoryDialog.test.mjs electron/freeCursorRemoved.test.mjs electron/startupLog.test.mjs src/ui/gameConvenienceSettings.test.mjs src/ui/solverRoute.test.mjs src/ui/historyCleanup.test.mjs src/ui/settingsCoverage.test.mjs src/ui/branding.test.mjs ../../tools/release/release-tools.test.mjs ../../tools/release/update-lib.test.mjs src/ui/layout.test.mjs",
+    "test": "node --test electron/settings.test.mjs electron/language.test.mjs electron/saveFile.test.mjs src/i18n/locales.test.mjs electron/launchGame.test.mjs electron/channel.test.mjs electron/windowSecurity.test.mjs electron/gameDirectoryDialog.test.mjs electron/freeCursorRemoved.test.mjs electron/updateCheckerRemoved.test.mjs electron/startupLog.test.mjs src/ui/gameConvenienceSettings.test.mjs src/ui/solverRoute.test.mjs src/ui/historyCleanup.test.mjs src/ui/settingsCoverage.test.mjs src/ui/branding.test.mjs ../../tools/release/release-tools.test.mjs ../../tools/release/update-lib.test.mjs src/ui/layout.test.mjs",
     "package:win": "node scripts/package-win.mjs",
     "package:win:github": "node scripts/package-win.mjs --distribution=github",
     "package:win:nexus": "node scripts/package-win.mjs --distribution=nexus"
   },
   "dependencies": {
     "@ds1tr/contracts": "*",
-    "electron-updater": "6.8.9",
     "i18next": "^26.4.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

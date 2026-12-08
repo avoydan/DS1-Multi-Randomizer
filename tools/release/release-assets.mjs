@@ -44,7 +44,7 @@ if (problems.length === 0) {
   if (manifest.version !== version) fail(`the release manifest is for version ${manifest.version}, not ${version}`);
   if (manifest.channel !== 'public') fail(`the release manifest says channel "${manifest.channel}": only a public-channel build is published`);
   if (!manifest.updates?.publication) fail('the release manifest was not made with --publication: run release-verify.mjs --publication after packaging');
-  if (!manifest.updates?.sourceConfigured) fail('the release manifest says the update source is not set');
+  if (!manifest.updates?.sourceConfigured) fail('the release manifest says the release repository is not set in electron-builder.yml');
   if (manifest.provenance?.workingTreeClean === false) fail('the release manifest says the working tree was not clean when the release was verified');
   for (const [kind, file] of [['installer', sources.installer], ['portable', sources.portable]]) {
     const entry = (manifest.artifacts ?? []).find((artifact) => artifact.kind === kind);

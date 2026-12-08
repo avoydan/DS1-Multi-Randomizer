@@ -30,7 +30,7 @@ Use together with [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) (the workflow mec
 - [ ] **Enable GitHub private vulnerability reporting** (repository Settings > Code security > Private vulnerability reporting). *Open: currently disabled (API reports `enabled: false`); SECURITY.md works without it via the issue fallback but the button is preferable.*
 - [ ] Release notes `docs/release-notes/vX.Y.Z.md` exist, open with Setup recommended, and include one sentence that the release carries build provenance attestations. *Open.*
 - [ ] Draft verified: six assets by `github-actions[bot]`, `sha256sum -c SHA256SUMS.txt`, manifest commit and `workingTreeClean: true`, `latest.yml` sha512 equals the Setup, `Get-AuthenticodeSignature` shows `NotSigned` (unsigned is stated), attestations verify. *Open.*
-- [ ] Published as a pre-release first (`gh release edit vX.Y.Z --draft=false --prerelease`); stable only when explicitly authorized (stable is what enables auto-update for installed copies). *Open.*
+- [ ] Published as a pre-release first (`gh release edit vX.Y.Z --draft=false --prerelease`); stable only when explicitly authorized. *Open.*
 - [ ] README download link, hash and version updated in a later commit; no published release or tag edited or moved. *Open.*
 
 ## NEXUS

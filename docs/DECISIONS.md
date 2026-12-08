@@ -1,5 +1,9 @@
 # Decisions
 
+## The in-app update check is removed: the application is offline-only for updates (2026-12-08)
+
+Owner decision. DS1 Multi Randomizer has **no built-in mechanism for checking for or installing updates**: the "Updates" section of Application settings (the check button, the automatic-check switch, "last checked", the notice line and the card in About), the update settings (`updates.autoCheck`, `lastCheckAt`, `lastCheckOk`), the main-process updater (`updater.ts`, `updateRuntime.ts`, `githubReleaseApi.ts`, `updateSource.ts`, the 20 s start check, the 6 h timer, the `updates:*` IPC calls, the preload `updates` API, the browser-preview stub), and the `electron-updater` library with its staging step are removed, not hidden or disabled. Reason: the shipped application was meant to be offline-only (the Nexus Mods rule on network connections was the reason for that design); a section that sends a request to GitHub is a regression against it. A new version is downloaded by hand from the official distribution page. This claims nothing about Nexus policy beyond what docs/NEXUS_MODS.md and docs/PRE_NEXUS_AUDIT.md already record. Compatibility: an old `settings.json` that still holds the `updates` object is read without an error, the key is ignored (`REMOVED_SETTING_KEYS` in `electron/settings.ts`), and the file is NOT rewritten because of it. Not changed: the GitHub release flow (`release.yml`, `release-assets.mjs`, `latest.yml`, the blockmap and `resources/app-update.yml` are still produced and cross-checked as inert release metadata that nothing in the application reads; the release repository is now read from the `publish` block of `electron-builder.yml` instead of `updateSource.ts`), the generator, Fog, Seed Codes, Apply and Restore, the backend process management and the version (0.43.0, unreleased). `release-verify.mjs` now fails any package whose `main.js`, source or `app.asar` holds a trace of an update mechanism or the updater library. The one remaining outbound request of the shipped runtime is not an update check: the GitHub edition may download FogMod static data for the legacy generation profiles v1/v2 when the files are missing (hash-verified; never in the Nexus edition). The earlier update decisions below are history and are superseded by this one. Dropping the `publish` block and the metadata files is a separate decision for the owner.
+
 ## The free-cursor feature and its helper are removed (2026-12-05)
 
 Owner decision. The optional "free cursor in menus" convenience (`freeCursorInMenus` and `freeCursorShortcut` in `settings.json`, the card in "Your game", the IPC calls, the Electron `CursorHelper` watcher with its periodic `tasklist.exe` probe, and the self-contained `GameCursorHelper.exe` with its project, packaging, release policy and verifier entries) is removed from the product, not hidden or disabled. **Feature removed as unnecessary process-management complexity during the system-stall investigation.** It is NOT claimed to have caused the stall: the root cause is unproven (docs/incidents/2026-11-08-system-stall.md; the kernel dumps show the class WrPushLock / job object / process creation / process enumeration with Norton kernel drivers on the blocked stacks, and a build without the probe, the diagnostic A/B build of 2026-11-09, did not remove it). It was the only user of `GameCursorHelper.exe` (checked: no other reference in the source, the build or the package), so the helper is removed with it; the temporary diagnostic guard `DIAGNOSTIC_CURSOR_PROBE_DISABLED` of that experiment is gone too. Compatibility: an old `settings.json` that still holds either key is read without an error, the keys are ignored, and the file is NOT rewritten because of them (they disappear when the file is saved for another reason). Not changed: the backend's `tasklist` check before Apply and Restore (`gameState.ts`), `reg query`, the backend spawn, and Skill Issue Mode (the other local game convenience). The earlier decisions below about the helper are history and are superseded by this one. Version stays 0.43.0 (not released).
@@ -194,6 +198,8 @@ The roaming-boss modes were already available in public prerelease 0.38.4, so ch
 
 ## Distribution is an immutable build capability, independent of update channel
 
+*Superseded on 2026-12-08: the in-app update check was removed (see the first decision of this file). The text below is history.*
+
 Date: 2026-10-10
 
 Represent `distribution: github | nexus` separately from `channel: public | internal` in packaged build metadata. GitHub remains the default for schema-valid legacy metadata with no distribution field. Missing or malformed metadata and an explicitly invalid distribution fail closed: the app reports updates unavailable and does not load updater code.
@@ -203,6 +209,8 @@ Only a positively identified GitHub distribution dynamically loads `electron-upd
 The variants share `appId`, product metadata, user-data identity, runtime, and source tree. Nexus packaging clears electron-builder's publish configuration and uses separate local artifact names and output path; the GitHub artifact contract stays unchanged. This gate covers application updates only. The Fog data downloader remains a separate subsystem and is unchanged.
 
 ## GitHub prerelease updates are limited to the internal build channel
+
+*Superseded on 2026-12-08: the in-app update check was removed (see the first decision of this file). The text below is history.*
 
 Date: 2026-10-09
 

@@ -3,7 +3,6 @@ import { cp, mkdir, mkdtemp, rm, writeFile, access, readFile } from 'node:fs/pro
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stageRuntimeDependencies } from './stage-dependencies.mjs';
 
 // Modes (docs/RELEASE_TRUST.md):
 //   npm run package:win -w @ds1tr/desktop                 development / test build: the installer and the portable build, NOT signed
@@ -192,17 +191,10 @@ const packageApp = path.join(desktop, 'release', 'package-app');
 await rm(packageApp, { recursive: true, force: true });
 await copy(path.join(desktop, 'dist'), path.join(packageApp, 'dist'));
 await copy(path.join(desktop, 'dist-electron'), path.join(packageApp, 'dist-electron'));
-// The one runtime dependency of the desktop shell is the updater (docs/AUTO_UPDATE.md): its closure is staged from the workspace as the lockfile pinned it, so the packaged
-// application never installs anything from the network. They live in dist-electron/node_modules because electron-builder never walks a node_modules folder at the root of the app
-// (beforeBuild returns false: the dependencies are handled here), while a nested one is copied by the dist-electron/** pattern; Node resolves them from main.js upwards.
-const desktopManifest = JSON.parse(await readFile(path.join(desktop, 'package.json'), 'utf8'));
-const runtimeDependencies = { 'electron-updater': desktopManifest.dependencies['electron-updater'] };
-const stagedDependencies = await stageRuntimeDependencies({ root, names: Object.keys(runtimeDependencies), destination: path.join(packageApp, 'dist-electron', 'node_modules') });
-console.log(`staged ${stagedDependencies.length} runtime packages for the updater`);
 // No productName here on purpose: Electron derives the user data folder (settings, history, presets, state) from this package name, and it must not move (docs/RELEASE_TRUST.md).
 await writeFile(path.join(packageApp, 'package.json'), JSON.stringify({
   name: 'ds1-triple-randomizer-desktop', version: appVersion, main: 'dist-electron/main.js', author: { name: 'DS1 Multi Randomizer project' },
-  type: 'module', license: 'GPL-3.0-only', description: 'Dark Souls Remastered multi randomizer', dependencies: runtimeDependencies,
+  type: 'module', license: 'GPL-3.0-only', description: 'Dark Souls Remastered multi randomizer',
 }, null, 2));
 const signingOverrides = !releaseMode ? [] : [
   '-c.win.signExecutable=true', '-c.win.forceCodeSigning=true',

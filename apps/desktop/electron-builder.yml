@@ -2,10 +2,10 @@ appId: com.ds1tr.desktop
 productName: DS1 Multi Randomizer
 copyright: Copyright © 2026 DS1 Multi Randomizer project
 artifactName: DS1-Multi-Randomizer-${version}-${arch}.${ext}
-# Updates (docs/AUTO_UPDATE.md). The update source is explicit: installed clients get new versions from the public GitHub Releases of this repository and from nowhere else.
-# electron-builder writes it into resources/app-update.yml and generates latest.yml (+ the .blockmap) from the SAME build as the installer; nothing is uploaded by the
-# builder (package-win.mjs passes --publish never): the release workflow creates a DRAFT release and the owner publishes it. The same three values are in
-# electron/updateSource.ts; tools/release/release-verify.mjs fails when they differ. The placeholder REPLACE_WITH_GITHUB_OWNER would mean "not chosen yet": such a build has no update source.
+# Release metadata (docs/AUTO_UPDATE.md). The application has no in-app updates: `publish` only names the GitHub repository the release workflow publishes to. electron-builder writes
+# resources/app-update.yml and generates latest.yml (+ the .blockmap) from the SAME build as the installer (inert for the application; the release tools still cross-check latest.yml with the installer). Nothing is uploaded by the
+# builder (package-win.mjs passes --publish never): the release workflow creates a DRAFT release and the owner publishes it. `node tools/release/update-source.mjs` prints owner/repo from this block;
+# the placeholder REPLACE_WITH_GITHUB_OWNER would mean "not chosen yet": such a build cannot be published.
 publish:
   provider: github
   owner: avoydan

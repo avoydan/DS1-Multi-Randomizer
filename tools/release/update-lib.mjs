@@ -1,4 +1,4 @@
-// The update checks of the release tooling (docs/AUTO_UPDATE.md). Pure functions over text and numbers, so every rule is tested without a build (update-lib.test.mjs);
+// The release-metadata checks of the release tooling (the application itself has no update mechanism: docs/DECISIONS.md, 2026-12-08). Pure functions over text and numbers, so every rule is tested without a build (update-lib.test.mjs);
 // release-verify.mjs and release-assets.mjs do the reading of files and call these. Build-time only: nothing here ships in the application.
 //
 // What is checked, and why: an installed client trusts exactly two things about an update, the repository it follows and the metadata (latest.yml) of the release
@@ -15,13 +15,6 @@ export const UNSET_OWNER = 'REPLACE_WITH_GITHUB_OWNER';
 const OWNER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/u;
 const REPO = /^[A-Za-z0-9._-]{1,100}$/u;
 export const isConfiguredSource = (source) => source?.provider === 'github' && OWNER.test(source.owner ?? '') && source.owner !== UNSET_OWNER && REPO.test(source.repo ?? '');
-
-/** The three values of electron/updateSource.ts. */
-export function parseUpdateSourceTs(text) {
-  const block = /export const UPDATE_SOURCE[^=]*=\s*\{([\s\S]*?)\};/u.exec(text)?.[1] ?? '';
-  const field = (name) => new RegExp(`${name}:\\s*'([^']*)'`, 'u').exec(block)?.[1] ?? null;
-  return { provider: field('provider'), owner: field('owner'), repo: field('repo') };
-}
 
 /** The `publish:` block of electron-builder.yml (flat keys only; anything nested or unknown is returned as a key so that the checks can refuse it). */
 export function parseBuilderPublish(text) {
@@ -54,38 +47,6 @@ export function parseFlatYaml(text) {
   }
   if (files.length > 0) result.files = files;
   return result;
-}
-
-/**
- * The consistency of the update source in the three places that carry it, and the rules the updater code must keep. `publication` is true for a build that is going to
- * be published (a public release, signed or not): an unset owner is then a failure; otherwise it is a warning, because a development build is allowed to have no source.
- */
-export function checkUpdateConfiguration({ sourceTs, builderPublish, updaterText, appUpdate = null, publication }) {
-  const findings = [];
-  const fail = (area, message) => findings.push({ level: 'FAIL', area, message });
-  const warn = (area, message) => findings.push({ level: 'WARN', area, message });
-  const note = (area, message) => findings.push({ level: 'INFO', area, message });
-  if (!builderPublish) { fail('updates', 'electron-builder.yml has no publish block: the packaged application would have no explicit update source'); return findings; }
-  if (builderPublish.provider !== 'github') fail('updates', `the update provider is "${builderPublish.provider}", it must be github`);
-  for (const key of Object.keys(builderPublish)) if (!['provider', 'owner', 'repo', 'releaseType'].includes(key)) fail('updates', `electron-builder.yml publish.${key} is not allowed (a token, a host or a private flag would reach the package)`);
-  if (/token/iu.test(JSON.stringify(builderPublish))) fail('updates', 'the publish block mentions a token: a client never needs one for public releases');
-  for (const name of ['provider', 'owner', 'repo']) if (sourceTs[name] !== builderPublish[name]) fail('updates', `electron/updateSource.ts and electron-builder.yml disagree on ${name}: "${sourceTs[name]}" against "${builderPublish[name]}"`);
-  if (!isConfiguredSource(sourceTs)) (publication ? fail : warn)('updates', `the update source is not set (owner "${sourceTs.owner}"): this build has no way to update${publication ? ' and cannot be published' : ''} (docs/AUTO_UPDATE.md, "One-time setup")`);
-  else note('updates', `update source: github.com/${sourceTs.owner}/${sourceTs.repo}`);
-  for (const [pattern, why] of [
-    [/autoInstallOnAppQuit\s*=\s*false/u, 'autoInstallOnAppQuit is not switched off: an update could install silently when the application closes'],
-    [/allowPrerelease\s*=\s*false/u, 'allowPrerelease is not switched off: a stable client could follow a prerelease'],
-    [/if\s*\(this\.#options\.buildChannel\s*===\s*'internal'\)\s*updater\.allowPrerelease\s*=\s*true/u, 'the prerelease opt-in is not limited to internal builds'],
-    [/autoDownload\s*=\s*false/u, 'autoDownload is not switched off: an update could download without being asked'],
-    [/allowDowngrade\s*=\s*false/u, 'allowDowngrade is not switched off'],
-  ]) if (!pattern.test(updaterText)) fail('updates', why);
-  if (appUpdate) {
-    for (const name of ['provider', 'owner', 'repo']) if (appUpdate[name] !== sourceTs[name]) fail('updates', `the packaged app-update.yml says ${name} "${appUpdate[name]}", the code says "${sourceTs[name]}"`);
-    if (Object.keys(appUpdate).some((key) => /token|password|secret/iu.test(key))) fail('updates', 'the packaged app-update.yml contains a credential field');
-    if (appUpdate.publisherName) note('updates', `the packaged application verifies the publisher of an update: ${appUpdate.publisherName}`);
-    else note('updates', 'the packaged app-update.yml has no publisherName: an unsigned build verifies updates by their sha512 only, not by a signature (docs/AUTO_UPDATE.md, "Unsigned builds")');
-  }
-  return findings;
 }
 
 /**
@@ -131,34 +92,17 @@ export function versionOfTag(tag) {
 }
 
 /**
- * The packaged shell imports electron-updater at start-up, so the updater and everything it requires must be inside app.asar (staged under dist-electron/node_modules by
- * apps/desktop/scripts/package-win.mjs). `entries` are the asar paths (no leading slash, forward slashes), `readJson` returns the parsed package.json of an entry.
- * Returns FAIL findings; an empty array means every runtime package resolves the way Node resolves it from dist-electron/main.js.
+ * Everything that would let the application itself look for, download or install an update: the updater library, its GitHub release lookup, its IPC channels and the
+ * GitHub API host. The application has none of it (docs/DECISIONS.md, 2026-12-08); release-verify.mjs applies this to the main process source and to the packaged main.js.
+ * Returns the names of the traces found; an empty array means there are none.
  */
-export function checkAsarRuntimeDependencies({ entries, readJson, roots = ['electron-updater'] }) {
-  const findings = [];
-  const present = new Set(entries);
-  const base = 'dist-electron';
-  const seen = new Set();
-  const visit = (name, fromDirectory) => {
-    let directory = fromDirectory;
-    for (;;) {
-      const candidate = `${directory}/node_modules/${name}`;
-      if (present.has(`${candidate}/package.json`)) {
-        if (seen.has(candidate)) return;
-        seen.add(candidate);
-        const manifest = readJson(`${candidate}/package.json`);
-        const entry = manifest?.main ? `${candidate}/${manifest.main}`.replace(/\/\.\//gu, '/') : null;
-        if (entry && !present.has(entry) && !present.has(`${entry}.js`)) findings.push({ level: 'FAIL', area: 'updates', message: `app.asar: ${candidate} lacks its entry file ${manifest.main}` });
-        for (const dependency of Object.keys(manifest?.dependencies ?? {})) visit(dependency, candidate);
-        return;
-      }
-      if (directory === base) break;
-      const slash = directory.lastIndexOf('/node_modules/');
-      directory = slash === -1 ? base : directory.slice(0, slash);
-    }
-    findings.push({ level: 'FAIL', area: 'updates', message: `app.asar does not contain ${name} (needed from ${fromDirectory}): the packaged application would fail to start` });
-  };
-  for (const name of roots) visit(name, base);
-  return findings;
-}
+export const UPDATER_TRACES = [
+  ['electron-updater', /electron-updater/u],
+  ['autoUpdater', /\bautoUpdater\b/u],
+  ['checkForUpdates', /checkForUpdates/u],
+  ['githubReleaseApi', /githubReleaseApi/u],
+  ['updateSource', /updateSource/u],
+  ['updates: IPC channel', /['"`]updates:/u],
+  ['api.github.com', /api\.github\.com/u],
+]; 
+export const findUpdaterTraces = (text) => UPDATER_TRACES.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);

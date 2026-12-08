@@ -5,70 +5,40 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
 import {
-  checkAsarRuntimeDependencies, checkLatestYml, checkUpdateConfiguration, findSecrets, isConfiguredSource, parseBuilderPublish, parseFlatYaml, parseUpdateSourceTs, sha512Base64, versionOfTag,
+  checkLatestYml, findSecrets, findUpdaterTraces, isConfiguredSource, parseBuilderPublish, parseFlatYaml, sha512Base64, versionOfTag,
 } from './update-lib.mjs';
 import { repositoryRoot, windowsPowerShellEnvironment } from './release-lib.mjs';
 
-// The update rules of the release tooling (docs/AUTO_UPDATE.md): pure checks over text and numbers, plus structural checks of the committed workflow and configuration.
+// The release-metadata rules of the release tooling: pure checks over text and numbers, plus structural checks of the committed workflow and configuration. The application itself has no
+// update mechanism (docs/DECISIONS.md, 2026-12-08); the GitHub release flow still publishes latest.yml and the blockmap with the installer.
 // Nothing here builds, signs, uploads or contacts GitHub.
 
 const read = (...parts) => readFile(path.join(repositoryRoot, ...parts), 'utf8');
 const requireFromRoot = createRequire(path.join(repositoryRoot, 'package.json'));
-const SOURCE = { provider: 'github', owner: 'ds1-owner', repo: 'DS1-Multi-Randomizer' };
-const UPDATER = "updater.autoDownload = false; updater.autoInstallOnAppQuit = false; updater.allowPrerelease = false; if (this.#options.buildChannel === 'internal') updater.allowPrerelease = true; updater.allowDowngrade = false;";
 
-test('the committed update source targets avoydan/DS1-Multi-Randomizer and matches electron-builder.yml', async () => {
-  const sourceTs = parseUpdateSourceTs(await read('apps', 'desktop', 'electron', 'updateSource.ts'));
+test('the release repository is named once, in the publish block of electron-builder.yml, and the workflow compares the upload target with it', async () => {
   const builder = parseBuilderPublish(await read('apps', 'desktop', 'electron-builder.yml'));
-  const updater = await read('apps', 'desktop', 'electron', 'updater.ts');
-  assert.equal(sourceTs.provider, 'github');
-  assert.deepEqual(sourceTs, { provider: 'github', owner: 'avoydan', repo: 'DS1-Multi-Randomizer' });
-  assert.deepEqual({ provider: builder.provider, owner: builder.owner, repo: builder.repo }, sourceTs, 'the code and electron-builder.yml carry the same three values');
+  assert.deepEqual({ provider: builder.provider, owner: builder.owner, repo: builder.repo }, { provider: 'github', owner: 'avoydan', repo: 'DS1-Multi-Randomizer' });
   assert.equal(builder.releaseType, 'release');
-  const development = checkUpdateConfiguration({ sourceTs, builderPublish: builder, updaterText: updater, publication: false });
-  assert.deepEqual(development.filter((entry) => entry.level === 'FAIL'), [], 'a consistent configuration passes in development mode');
-  if (!isConfiguredSource(sourceTs)) {
-    assert.ok(development.some((entry) => entry.level === 'WARN' && /not set/u.test(entry.message)));
-    const publication = checkUpdateConfiguration({ sourceTs, builderPublish: builder, updaterText: updater, publication: true });
-    assert.ok(publication.some((entry) => entry.level === 'FAIL' && /cannot be published/u.test(entry.message)), 'an unset source can never be published');
-  }
+  assert.equal(isConfiguredSource(builder), true);
+  assert.equal(isConfiguredSource({ ...builder, owner: 'REPLACE_WITH_GITHUB_OWNER' }), false, 'the placeholder owner is never a configured repository');
+  assert.equal(Object.keys(builder).some((key) => /token|private/iu.test(key)), false, 'no token or private flag in the publish block');
 });
 
-test('the configuration check refuses every way the update source can drift or leak', () => {
-  const ok = { sourceTs: SOURCE, builderPublish: { provider: 'github', owner: 'ds1-owner', repo: 'DS1-Multi-Randomizer', releaseType: 'release' }, updaterText: UPDATER, publication: true };
-  assert.deepEqual(checkUpdateConfiguration(ok).filter((entry) => entry.level === 'FAIL'), []);
-  const failures = (patch) => checkUpdateConfiguration({ ...ok, ...patch }).filter((entry) => entry.level === 'FAIL').map((entry) => entry.message).join(' | ');
-  assert.match(failures({ builderPublish: { ...ok.builderPublish, repo: 'Other' } }), /disagree on repo/u);
-  assert.match(failures({ builderPublish: { ...ok.builderPublish, provider: 'generic' } }), /must be github/u);
-  assert.match(failures({ builderPublish: { ...ok.builderPublish, token: 'x' } }), /publish\.token is not allowed/u);
-  assert.match(failures({ builderPublish: { ...ok.builderPublish, private: 'true' } }), /publish\.private is not allowed/u);
-  assert.match(failures({ builderPublish: null }), /no publish block/u);
-  assert.match(failures({ updaterText: UPDATER.replace('autoInstallOnAppQuit = false', 'autoInstallOnAppQuit = true') }), /autoInstallOnAppQuit/u);
-  assert.match(failures({ updaterText: UPDATER.replace('allowPrerelease = false', '') }), /allowPrerelease/u);
-  assert.match(failures({ updaterText: UPDATER.replace("if (this.#options.buildChannel === 'internal') updater.allowPrerelease = true;", '') }), /not limited to internal/u);
-  assert.match(failures({ updaterText: UPDATER.replace('autoDownload = false', '') }), /autoDownload/u);
-  assert.match(failures({ appUpdate: { provider: 'github', owner: 'someone-else', repo: 'DS1-Multi-Randomizer' } }), /app-update\.yml says owner/u);
-  assert.match(failures({ appUpdate: { provider: 'github', owner: 'ds1-owner', repo: 'DS1-Multi-Randomizer', token: 'abc' } }), /credential field/u);
-  assert.match(failures({ sourceTs: { ...SOURCE, owner: 'REPLACE_WITH_GITHUB_OWNER' }, builderPublish: { ...ok.builderPublish, owner: 'REPLACE_WITH_GITHUB_OWNER' } }), /cannot be published/u);
-  // The unsigned state is stated, not hidden.
-  const notes = checkUpdateConfiguration({ ...ok, appUpdate: { provider: 'github', owner: 'ds1-owner', repo: 'DS1-Multi-Randomizer' } }).map((entry) => entry.message).join(' | ');
-  assert.match(notes, /no publisherName/u);
-});
-
-test('build metadata is loaded before the updater is created, and only its internal channel enables prerelease checks', async () => {
-  const main = await read('apps', 'desktop', 'electron', 'main.ts');
-  const updater = await read('apps', 'desktop', 'electron', 'updater.ts');
-  const channel = await read('apps', 'desktop', 'electron', 'channel.ts');
-  const startup = main.slice(main.indexOf('app.whenReady()'));
-  assert.ok(startup.indexOf("await stage('BUILD_INFO', loadBuildInfo)") >= 0, 'startup reads the packaged channel and distribution');
-  assert.ok(startup.indexOf("await stage('BUILD_INFO', loadBuildInfo)") < startup.indexOf("updates = await stage('UPDATER_INIT', createUpdates"), 'immutable build metadata is known before updater setup');
-  assert.match(main, /buildChannel,\s*distribution:\s*'github',\s*source:\s*UPDATE_SOURCE/u, 'the loaded channel is passed to the GitHub update controller');
-  assert.match(main, /DS1TR_DISTRIBUTION:\s*buildDistribution/u, 'the packaged backend receives the immutable distribution policy');
-  assert.match(main, /initializeGithubUpdates\(buildDistribution, async \(\) =>/u, 'only GitHub metadata enters the updater bootstrap');
-  assert.doesNotMatch(main, /^\s*import\s+(?!type\b).*?(?:electron-updater|githubReleaseApi|updateSource|updater\.js)/mu, 'updater networking code is not eagerly imported');
-  assert.match(updater, /updater\.allowPrerelease = false;\s*if \(this\.#options\.buildChannel === 'internal'\) updater\.allowPrerelease = true;/u);
-  assert.match(channel, /return 'public'/u, 'missing or malformed build metadata defaults to public');
+test('the application has no update mechanism: the detector finds every kind of trace and the committed sources have none', async () => {
+  assert.deepEqual(findUpdaterTraces(await read('apps', 'desktop', 'electron', 'main.ts')), []);
+  assert.deepEqual(findUpdaterTraces("import electronUpdater from 'electron-updater';"), ['electron-updater']);
+  assert.deepEqual(findUpdaterTraces('autoUpdater.checkForUpdates()'), ['autoUpdater', 'checkForUpdates']);
+  assert.deepEqual(findUpdaterTraces("ipcMain.handle('updates:check', () => null)"), ['updates: IPC channel']);
+  assert.deepEqual(findUpdaterTraces('fetch("https://api.github.com/repos/x/y/releases/latest")'), ['api.github.com']);
+  assert.deepEqual(findUpdaterTraces("import { UPDATE_SOURCE } from './updateSource.js';"), ['updateSource']);
+  assert.deepEqual(findUpdaterTraces('nothing to see'), []);
+  for (const gone of [['apps', 'desktop', 'electron', 'updater.ts'], ['apps', 'desktop', 'electron', 'updateRuntime.ts'], ['apps', 'desktop', 'electron', 'githubReleaseApi.ts'], ['apps', 'desktop', 'electron', 'updateSource.ts'],
+    ['apps', 'desktop', 'src', 'ui', 'UpdatePanel.tsx'], ['apps', 'desktop', 'src', 'ui', 'useUpdates.ts']]) assert.equal(existsSync(path.join(repositoryRoot, ...gone)), false, gone.join('/'));
+  assert.equal(JSON.parse(await read('apps', 'desktop', 'package.json')).dependencies['electron-updater'], undefined, 'the desktop package does not depend on the updater library');
+  assert.doesNotMatch(await read('package-lock.json'), /node_modules\/electron-updater/u, 'the lockfile does not carry it');
 });
 
 test('latest.yml must describe the installer it was generated with, byte for byte', async () => {
@@ -148,34 +118,16 @@ test('the release workflow is manual, creates a DRAFT only, attests the staged f
   assert.match(runs.find((run) => /release-verify\.mjs/u.test(run)), /--publication --tag "v\$VERSION"/u);
   const secrets = [...text.matchAll(/secrets\.([A-Z_]+)/gu)].map((match) => match[1]);
   assert.deepEqual([...new Set(secrets)], ['RELEASE_REPO_TOKEN'], 'the only secret is the optional token for a separate release repository');
-  assert.match(text, /update-source\.mjs/u, 'the upload target is compared with the repository the clients follow');
+  assert.match(text, /update-source\.mjs/u, 'the upload target is compared with the repository named in electron-builder.yml');
 });
 
 test('the application and the release metadata never carry a token or a private flag', async () => {
   const builder = await read('apps', 'desktop', 'electron-builder.yml');
   const active = builder.split(/\r?\n/u).filter((line) => !line.trim().startsWith('#')).join('\n');
   assert.doesNotMatch(active, /(token|GH_TOKEN|private:\s*true)/iu);
-  const updater = await read('apps', 'desktop', 'electron', 'updater.ts');
   const main = await read('apps', 'desktop', 'electron', 'main.ts');
-  assert.equal(findSecrets(`${updater}\n${main}\n${builder}`).length, 0);
-  assert.doesNotMatch(`${updater}\n${main}`, /requestHeaders|setFeedURL\(\{[^}]*token/u);
-});
-
-test('the updater and everything it requires must be inside app.asar, resolved the way Node resolves them from dist-electron', () => {
-  const manifests = {
-    'dist-electron/node_modules/electron-updater/package.json': { main: 'out/main.js', dependencies: { 'builder-util-runtime': '1', debug: '4' } },
-    'dist-electron/node_modules/builder-util-runtime/package.json': { main: 'out/index.js', dependencies: { debug: '4' } },
-    'dist-electron/node_modules/debug/package.json': { main: 'src/index.js', dependencies: { ms: '2' } },
-    'dist-electron/node_modules/ms/package.json': { main: 'index' },
-  };
-  const files = [...Object.keys(manifests), 'dist-electron/node_modules/electron-updater/out/main.js', 'dist-electron/node_modules/builder-util-runtime/out/index.js', 'dist-electron/node_modules/debug/src/index.js', 'dist-electron/node_modules/ms/index.js'];
-  const readJson = (entry) => manifests[entry];
-  assert.deepEqual(checkAsarRuntimeDependencies({ entries: files, readJson }), []);
-  const without = (name) => files.filter((entry) => !entry.includes(name));
-  assert.match(checkAsarRuntimeDependencies({ entries: without('/electron-updater/'), readJson })[0].message, /does not contain electron-updater/u);
-  assert.match(checkAsarRuntimeDependencies({ entries: without('/ms/'), readJson })[0].message, /does not contain ms/u);
-  assert.match(checkAsarRuntimeDependencies({ entries: files.filter((entry) => entry !== 'dist-electron/node_modules/electron-updater/out/main.js'), readJson })[0].message, /lacks its entry file/u);
-  assert.match(checkAsarRuntimeDependencies({ entries: files.map((entry) => entry.replace('dist-electron/node_modules', 'node_modules')), readJson })[0].message, /does not contain electron-updater/u, 'a root node_modules is not where the shell looks');
+  assert.equal(findSecrets(`${main}\n${builder}`).length, 0);
+  assert.doesNotMatch(main, /requestHeaders|setFeedURL/u);
 });
 
 test('Windows PowerShell started from PowerShell 7 gets no inherited PSModulePath (the hosted runner failed to load Get-AuthenticodeSignature with it)', () => {
