@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import {
-  GENERATION_PROFILE_V1, SEED_CODE_PREFIX, SEED_ENVELOPE_FORMAT, SEED_FORMAT_VERSION, joinConfig,
+  SEED_CODE_PREFIX, SEED_ENVELOPE_FORMAT, SEED_FORMAT_VERSION, isRetiredGenerationProfile, joinConfig,
 } from '@ds1tr/contracts';
 import type { DecodedSeed, GenerationSettings, SeedEnvelope } from '@ds1tr/contracts';
 import { canonicalizeSettings, sparseCanonicalSettings } from './canonicalSettings.js';
@@ -144,6 +144,14 @@ export function decodeSeedCode(input: string): DecodedSeed {
     return malformed('The envelope does not have the expected fields.');
   }
 
+  // A retired profile (ds1tr-gen-v1 / v2, removed in 1.0.0) is a different answer from an unknown one: the code is valid, but this application can no longer reproduce its world.
+  if (isRetiredGenerationProfile(envelope.profile)) {
+    return {
+      ok: false, code: 'RETIRED_PROFILE',
+      message: 'This Seed Code was made with a generation profile that was retired in version 1.0.0, so its world can no longer be recreated. Create a new world instead.',
+      technical: `Generation profile ${envelope.profile} was retired in 1.0.0 and is not available in this application.`,
+    };
+  }
   const profile = resolveGenerationProfile(envelope.profile);
   if (!profile) {
     return {
@@ -169,4 +177,3 @@ export function decodeSeedCode(input: string): DecodedSeed {
   return { ok: true, envelope: canonical, seedCode: encodeSeedCode(canonical) };
 }
 
-export { GENERATION_PROFILE_V1 };

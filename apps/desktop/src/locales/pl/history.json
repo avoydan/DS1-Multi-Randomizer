@@ -26,6 +26,9 @@
   "buildHint": "Wersja aplikacji i profil generowania, w którym powstał ten świat.",
   "legacy": "Starszy profil",
   "legacyHint": "Ten świat powstał w starszym profilu generowania. Jego Seed Code nadal jest poprawny i odtworzy ten sam świat.",
+  "retired": "Wycofany profil",
+  "retiredHint": "Ten świat powstał w profilu generowania wycofanym w wersji 1.0.0. Zostaje w historii i nadal można go zastosować lub przywrócić, ale jego Seed Code nie odtworzy go już ponownie.",
+  "regenerateRetired": "Profil generowania tego świata został wycofany w wersji 1.0.0, więc nie da się go utworzyć ponownie.",
   "deleteApplied": "To losowanie jest zastosowane w grze. Najpierw przywróć oryginalne pliki gry, potem je usuń.",
   "dialog": {
     "cancel": "Anuluj",

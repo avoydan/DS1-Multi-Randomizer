@@ -26,6 +26,9 @@
   "buildHint": "The application version and the generation profile this world was made with.",
   "legacy": "Older profile",
   "legacyHint": "This world was made by an older generation profile. Its Seed Code is still valid and recreates the same world.",
+  "retired": "Retired profile",
+  "retiredHint": "This world was made by a generation profile that was retired in version 1.0.0. It stays in your history and can still be applied or restored, but its Seed Code can no longer recreate it.",
+  "regenerateRetired": "This world's generation profile was retired in version 1.0.0, so it cannot be created again.",
   "deleteApplied": "This world is applied to the game. Restore the original files first, then delete it.",
   "dialog": {
     "cancel": "Cancel",

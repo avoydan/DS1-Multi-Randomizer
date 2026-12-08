@@ -4,9 +4,10 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { RETIRED_GENERATION_PROFILES } from '@ds1tr/contracts';
 import { buildSettings, seedCodeForProfile, v5ExtraCaseSets, v6ExtraCaseSets, v7ExtraCaseSets } from '../../scripts/goldenCompatibility.mjs';
 import { canonicalSettingsJson } from '../../dist/core/canonicalSettings.js';
-import { currentGenerationProfile, resolveGenerationProfile } from '../../dist/core/generationProfiles.js';
+import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from '../../dist/core/generationProfiles.js';
 import { decodeSeedCode, encodeSeedCode } from '../../dist/core/seedCode.js';
 import { deriveSeeds } from '../../dist/core/seeds.js';
 
@@ -20,10 +21,6 @@ import { deriveSeeds } from '../../dist/core/seeds.js';
  * FogHost / data tool variables of the e2e environment) and the same test also runs `goldenCompatibility.mjs verify`.
  */
 const directory = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'fixtures', 'golden');
-const REQUIRED_CASES = [
-  'items-only', 'enemies-classic-permutation', 'enemies-sampling-v1', 'items-enemies-bosses', 'items-enemies-bosses-fog',
-  'broad-items-shops-fog', 'custom-enemy-pool', 'second-gargoyle-keep', 'custom-pool-model-grace', 'world-options',
-];
 
 async function fixtures() {
   const out = [];
@@ -31,18 +28,16 @@ async function fixtures() {
   return out;
 }
 
-test('the v1 golden fixtures cover every required scenario', async () => {
-  const v1 = (await fixtures()).find((fixture) => fixture.file === 'ds1tr-gen-v1.json');
-  assert.ok(v1, 'the ds1tr-gen-v1 fixture file exists');
-  assert.deepEqual(v1.cases.map((entry) => entry.name), REQUIRED_CASES);
-  for (const entry of v1.cases) {
-    assert.match(entry.expected.digest, /^[0-9a-f]{64}$/u, entry.name);
-    assert.ok(entry.expected.fileCount > 0 && Object.keys(entry.expected.files).length === entry.expected.fileCount, `${entry.name} records its package file hashes`);
-    assert.equal(entry.expected.attempts.at(-1), 'success', entry.name);
+test('the golden fixtures belong exactly to the supported profiles: the retired v1 and v2 left no fixture behind and every supported profile keeps one', async () => {
+  const all = await fixtures();
+  const profiles = new Set(all.map((fixture) => fixture.profile));
+  for (const retired of RETIRED_GENERATION_PROFILES) {
+    assert.equal(profiles.has(retired), false, `${retired} is retired: it has no golden fixture`);
+    assert.equal(all.some((fixture) => fixture.file.startsWith(`${retired}.`)), false, `${retired}: no fixture file`);
   }
-  assert.ok(v1.cases.find((entry) => entry.name === 'custom-pool-model-grace').expected.modelGraceMaps >= 1, 'the grace case really exercises the one-model grace');
-  assert.ok(v1.cases.find((entry) => entry.name === 'items-enemies-bosses-fog').settings.fog.enabled);
-  assert.equal(v1.cases.find((entry) => entry.name === 'world-options').settings.fog.language, 'POLISH');
+  assert.deepEqual([...profiles].sort(), supportedGenerationProfiles().slice().sort(), 'a golden fixture exists for every supported profile and for nothing else');
+  const cases = all.reduce((sum, fixture) => sum + fixture.cases.length, 0);
+  assert.ok(cases >= supportedGenerationProfiles().length, `the fixtures hold ${cases} cases (counted, never hard-coded)`);
 });
 
 test('the v3 golden fixture pins a production Compact Fog full-triple run', async () => {

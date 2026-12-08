@@ -16,7 +16,7 @@ import { fullSettings } from './seedTestSupport.mjs';
 // Part G: legacy-style sampling is the default of NEW configurations only. Everything that already carries an algorithm keeps it, and what an older
 // record does not say is still read as the classic permutation (docs/SEED_FORMAT.md, "Defaults and old records").
 
-const envelopeOf = (settings, masterSeed = 'default-test') => ({ format: 'ds1tr-seed', formatVersion: 1, profile: 'ds1tr-gen-v1', masterSeed, settings });
+const envelopeOf = (settings, masterSeed = 'default-test') => ({ format: 'ds1tr-seed', formatVersion: 1, profile: 'ds1tr-gen-v7', masterSeed, settings });
 
 test('a fresh configuration is sampling with the legacy defaults and is valid; the value an older record is read with stays the classic permutation', () => {
   const placement = DEFAULT_GENERATION_SETTINGS.enemies.placement;

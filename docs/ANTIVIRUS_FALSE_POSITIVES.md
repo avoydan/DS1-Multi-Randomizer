@@ -37,4 +37,4 @@ Do not claim that a vendor has cleared the file until the vendor confirms that e
 
 ## What signing changes
 
-If a future release is signed through an accepted, verified setup, Windows can display the certificate publisher and users can verify that the signed bytes have not changed. A signature does not guarantee that SmartScreen or antivirus products will immediately stop warning, and it does not mean that a vendor has cleared the file. See [`CODE_SIGNING.md`](CODE_SIGNING.md) for the current preparation status.
+If a future release is ever signed with a verified identity, Windows can display the certificate publisher and users can verify that the signed bytes have not changed. A signature does not guarantee that SmartScreen or antivirus products will immediately stop warning, and it does not mean that a vendor has cleared the file. See [`CODE_SIGNING.md`](CODE_SIGNING.md) for the current preparation status.

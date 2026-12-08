@@ -60,14 +60,14 @@ async function world(w, { id = 'run-a', failed = false } = {}) {
   await mkdir(path.join(seed, 'mod', 'param'), { recursive: true });
   await writeFile(path.join(seed, 'mod', 'param', 'GameParam.parambnd.dcx'), GAME_MARKER);
   await writeFile(path.join(seed, 'randomizer.json'), JSON.stringify({ placements: { items: [] } }));
-  const manifest = { schemaVersion: 1, appVersion: '0.43.0', generationProfile: 'ds1tr-gen-v1', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', masterSeed: 'seed',
+  const manifest = { schemaVersion: 1, appVersion: '0.43.0', generationProfile: 'ds1tr-gen-v7', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', masterSeed: 'seed',
     attempts: [{ combinedAttempt: 0, fogAttempt: 0, combinedSeed: 'x', fogSeed: 1, result: 'success' }], engines: { combined: '0.5.66' }, validation: ['Combined shared output hashes verified.'],
     files: [{ path: 'mod/param/GameParam.parambnd.dcx', size: 10, sha256: 'a'.repeat(64) }], note: PLANTED };
   await writeFile(path.join(seed, 'run-manifest.json'), JSON.stringify(manifest));
   await writeFile(path.join(folder, 'generation.log'), `2026-10-07T10:00:00.000Z INFO    [ITEM_PLAN] started\n${PLANTED}`);
   if (failed) await writeFile(path.join(folder, 'failed-manifest.json'), JSON.stringify({ ...manifest, attempts: [{ combinedAttempt: 0, fogAttempt: 2, combinedSeed: 'x', fogSeed: 1, result: 'FOG_SEED_UNSOLVABLE' }] }));
   return { folder, seed, entry: {
-    id: 'h1', createdAt: '2026-10-07T10:00:00.000Z', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v1', masterSeed: 'seed', settings: structuredClone(DEFAULT_GENERATION_SETTINGS),
+    id: 'h1', createdAt: '2026-10-07T10:00:00.000Z', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v7', masterSeed: 'seed', settings: structuredClone(DEFAULT_GENERATION_SETTINGS),
     status: 'generated', packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null,
   } };
 }
@@ -116,7 +116,7 @@ test('after a FAILED generation the bundle carries the failed attempt, its stage
   const w = await workspace();
   try {
     const { folder } = await world(w, { id: 'run-failed', failed: true });
-    const operation = w.tracker.begin('generate', { seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v1', workspacePath: folder, plan: { items: true, enemies: false } });
+    const operation = w.tracker.begin('generate', { seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v7', workspacePath: folder, plan: { items: true, enemies: false } });
     operation.event({ type: 'progress', stage: 'fog', progress: 0.5, message: 'fog' });
     operation.event({ type: 'log', stage: 'fog', level: 'error', message: `The fog randomizer could not find a layout ${PLANTED}`, component: 'fog-host' });
     operation.finish({ ok: false, code: 'FOG_SEED_UNSOLVABLE', stage: 'fog' });

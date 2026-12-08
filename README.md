@@ -2,11 +2,13 @@
 
 DS1 Multi Randomizer is a Windows desktop app for creating one deterministic Dark Souls Remastered world with randomized items, enemies and bosses, and world transitions.
 
+**Version 1.0.0 is the first stable public release.** DS1 Multi Randomizer runs locally and does not make automatic outbound Internet connections during normal runtime.
+
 ## Download
 
-[Download latest release — v0.43.0](https://github.com/avoydan/DS1-Multi-Randomizer/releases/tag/v0.43.0)
+[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.0.0`)
 
-Only the current release is offered; earlier builds were withdrawn. The recommended file is `DS1-Multi-Randomizer-0.43.0-Setup-x64.exe` (SHA-256 `271429bb6c372cfbea9148c6ac488e54cdc73dee1294e31357220c7365b33229`); the portable file's SHA-256 is `d683e032b00f20238d32c4ebd9196aeb2efeeba17cf84cbdd61ca196ba18e0ef`. A portable executable is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings.
+The recommended file is `DS1-Multi-Randomizer-1.0.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.0.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.0.0 release notes](docs/release-notes/v1.0.0.md); earlier pre-1.0 builds are not offered, and their notes are kept only as [developer history](docs/history/release-notes/).
 
 ## What it does
 
@@ -29,7 +31,7 @@ The **Your game** screen also has an optional, local **Skill Issue Mode** conven
 Each release includes `SHA256SUMS.txt` and a versioned release manifest. In PowerShell, calculate a file's hash with:
 
 ```powershell
-Get-FileHash .\DS1-Multi-Randomizer-0.43.0-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\DS1-Multi-Randomizer-1.0.0-Setup-x64.exe -Algorithm SHA256
 ```
 
 Compare the `Hash` value with the line for that exact filename in `SHA256SUMS.txt`. A matching hash shows that the file matches the published checksum; it is not a code signature or a safety certification.
@@ -42,15 +44,15 @@ The release carries a GitHub **build provenance attestation** for the Setup, the
 gh attestation verify .\DS1-Multi-Randomizer-X.Y.Z-Setup-x64.exe --repo avoydan/DS1-Multi-Randomizer --signer-workflow avoydan/DS1-Multi-Randomizer/.github/workflows/release.yml
 ```
 
-Replace `X.Y.Z` with the version you downloaded, and repeat the command for `DS1-Multi-Randomizer-X.Y.Z-Portable-x64.exe`. A success means that GitHub's records show this exact file was produced by that workflow in that repository (the attestation names the commit). It is **not** an Authenticode signature, not an antivirus scan and not a safety review, and it does not remove Windows SmartScreen or antivirus warnings. **v0.40.0 and earlier releases have no attestation**, so the command fails for them.
+Replace `X.Y.Z` with the version you downloaded, and repeat the command for `DS1-Multi-Randomizer-X.Y.Z-Portable-x64.exe`. A success means that GitHub's records show this exact file was produced by that workflow in that repository (the attestation names the commit). It is **not** an Authenticode signature, not an antivirus scan and not a safety review, and it does not remove Windows SmartScreen or antivirus warnings.
 
 ## Code signing and antivirus
 
-**The latest release is unsigned.** No SignPath application has been approved and no trusted code-signing certificate is active. Windows SmartScreen or antivirus software may warn about the download. We do not recommend disabling protection or adding an exclusion. See [false-positive reporting and verification](docs/ANTIVIRUS_FALSE_POSITIVES.md), [release trust](docs/RELEASE_TRUST.md), and the [code-signing preparation](docs/CODE_SIGNING.md).
+**The release is unsigned.** No code-signing certificate is in use. Windows SmartScreen or antivirus software may warn about the download. We do not recommend disabling protection or adding an exclusion. See [false-positive reporting and verification](docs/ANTIVIRUS_FALSE_POSITIVES.md), [release trust](docs/RELEASE_TRUST.md), and the [code-signing status](docs/CODE_SIGNING.md).
 
 ## Privacy and network use
 
-There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The application has **no built-in mechanism for checking for or installing updates**: download new versions by hand from the official distribution page. The application makes **no automatic outbound Internet connections** during normal runtime, in either edition: nothing is downloaded and nothing is sent anywhere; the only traffic is between the window and the app's own helper process on your computer. Links (the GPL page, the Nexus page, the Steam launch) open only when you click them. Fog Seed Codes of the oldest generator versions (v1 and v2) need older FogMod data that cannot be bundled and is never fetched, so they work only on a computer that already holds it; every newer Seed Code, and every new world, works from the files in the package and your own game. See the [network audit](docs/NETWORK_AUDIT.md). The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
+There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The application has **no built-in mechanism for checking for or installing updates**: download new versions by hand from the official distribution page. DS1 Multi Randomizer runs locally and makes **no automatic outbound Internet connections** during normal runtime, in either edition: nothing is downloaded and nothing is sent anywhere; the only traffic is between the window and the app's own helper process on your computer. Links (the GPL page, the Nexus page, the Steam launch) open only when you click them. Every world is generated from the files in the package and your own game, with no extra data to fetch. **Seed Codes from the retired generator versions v1 and v2 are no longer supported**: the app recognises such a code and says so instead of generating a different world; Seed Codes of generator versions v3 to v7 keep working. See the [network audit](docs/NETWORK_AUDIT.md) and [generation compatibility](docs/GENERATION_COMPATIBILITY.md). The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Credits and upstream projects
 
@@ -77,6 +79,7 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
+- [Release notes 1.0.0](docs/release-notes/v1.0.0.md) and [developer history of earlier releases](docs/history/release-notes/)
 - [Releases and distribution (the application has no in-app updates)](docs/AUTO_UPDATE.md)
 - [Release trust and executable inventory](docs/RELEASE_TRUST.md)
 - [Nexus Mods readiness dossier](docs/NEXUS_MODS.md) and [draft page text](docs/NEXUS_RELEASE_DRAFT.md)

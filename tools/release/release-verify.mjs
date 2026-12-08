@@ -89,20 +89,17 @@ for (const [kind, name] of [['installer', installerName], ['portable', portableN
 const mainExe = path.join(unpacked, policy.ds1trExecutables[0].path);
 const dataToolExe = path.join(unpacked, policy.ds1trExecutables[1].path);
 const fogHostExe = path.join(unpacked, policy.ds1trExecutables[2].path);
-const legacyFogHostExe = path.join(unpacked, policy.ds1trExecutables[3].path);
-const present = [mainExe, dataToolExe, fogHostExe, legacyFogHostExe, ...artifacts.map((artifact) => artifact.file)].filter((file) => files.length > 0);
+const present = [mainExe, dataToolExe, fogHostExe, ...artifacts.map((artifact) => artifact.file)].filter((file) => files.length > 0);
 const infos = await readVersionInfo(present.filter((file) => /\.exe$/iu.test(file)));
 const infoOf = (file) => infos.find((entry) => entry.file === file);
 const fogCsproj = await readFile(path.join(repositoryRoot, 'tools', 'fog-host', 'FogHost.csproj'), 'utf8');
 const fogVersion = /<Version>([^<]+)<\/Version>/u.exec(fogCsproj)?.[1];
-const legacyFogHostPin = await readJson(path.join(repositoryRoot, 'tools', 'fog-host-legacy', 'source-pin.json'));
 const randomizerVersion = (await readJson(path.join(repositoryRoot, 'engines', 'combined', 'vendor', 'package.json'))).version;
 const fileVersionOf = (info) => (info?.fileVersion ?? '').split('.').slice(0, 3).join('.');
 // A prerelease identity (0.42.1-qa.1, the internal diagnostic builds) is written in full into the executable's version string; a numeric one is compared by its first three parts.
 if (infoOf(mainExe) && infoOf(mainExe).fileVersion !== version && fileVersionOf(infoOf(mainExe)) !== version) fail('versions', `the application executable says ${infoOf(mainExe).fileVersion}, package.json says ${version}`);
 if (infoOf(fogHostExe) && fileVersionOf(infoOf(fogHostExe)) !== fogVersion) fail('versions', `FogHost.exe says ${infoOf(fogHostExe).fileVersion}, FogHost.csproj says ${fogVersion}`);
-if (infoOf(legacyFogHostExe) && fileVersionOf(infoOf(legacyFogHostExe)) !== legacyFogHostPin.version) fail('versions', `legacy FogHost.exe says ${infoOf(legacyFogHostExe).fileVersion}, source pin says ${legacyFogHostPin.version}`);
-for (const [label, file] of [['application', mainExe], ['DsrDataTool', dataToolExe], ['FogHost', fogHostExe], ['legacy FogHost', legacyFogHostExe]]) {
+for (const [label, file] of [['application', mainExe], ['DsrDataTool', dataToolExe], ['FogHost', fogHostExe]]) {
   const info = infoOf(file);
   if (!info) continue;
   if (/GitHub, Inc\.|^$/u.test(info.company ?? '')) fail('metadata', `${label}: the company name is "${info.company ?? ''}" (it must name this project, not the toolchain)`);
@@ -110,12 +107,7 @@ for (const [label, file] of [['application', mainExe], ['DsrDataTool', dataToolE
   if (!info.copyright || !info.copyright.trim()) fail('metadata', `${label}: no copyright text`);
   if (/FromSoftware|Bandai/iu.test(`${info.company} ${info.product} ${info.copyright}`)) fail('metadata', `${label}: the metadata names the game's publisher`);
 }
-const legacySourceNotice = lower.get('resources/runtime/licenses/foghost-legacy-0.5.0-source.txt');
-if (legacySourceNotice) {
-  const text = await readFile(path.join(unpacked, legacySourceNotice), 'utf8');
-  if (!text.includes(legacyFogHostPin.commit) || !text.includes(legacyFogHostPin.tree)) fail('provenance', 'the packaged legacy FogHost source notice does not match source-pin.json');
-}
-// The pinned world data: the commit the application fetches from must be the commit of the FogHost pin.
+// The pinned world data: the commit the world-data inventory is derived from must be the commit of the FogHost pin.
 const pin = await readFile(path.join(repositoryRoot, 'tools', 'fog-host', 'vendor', 'UPSTREAM_PIN.md'), 'utf8');
 const pinCommit = /Pinned commit: `([0-9a-f]{40})`/u.exec(pin)?.[1];
 const worldData = await readFile(path.join(repositoryRoot, 'apps', 'backend', 'src', 'adapters', 'worldData.ts'), 'utf8');
@@ -136,16 +128,14 @@ if (await exists(buildInfoFile)) {
     buildDistribution = info.distribution === undefined ? 'github' : info.distribution;
   } catch { channel = null; }
 }
+// The legacy FogHost (0.5.0, profiles v1 and v2) was removed in 1.0.0: neither its executable nor any record of it may be in a package.
 if (await exists(buildInfoFile)) {
   try {
     const info = JSON.parse(await readFile(buildInfoFile, 'utf8'));
-    if (info.versions?.legacyFogHost !== legacyFogHostPin.version
-      || info.versions?.legacyFogHostSourceCommit !== legacyFogHostPin.commit
-      || info.versions?.legacyFogHostSourceTree !== legacyFogHostPin.tree) {
-      fail('provenance', 'build-info.json does not match the pinned legacy FogHost source identity');
-    }
-  } catch { fail('provenance', 'build-info.json cannot verify the pinned legacy FogHost source identity'); }
+    if (Object.keys(info.versions ?? {}).some((key) => /legacy/iu.test(key))) fail('provenance', 'build-info.json still records a legacy FogHost source identity');
+  } catch { fail('provenance', 'build-info.json cannot be read'); }
 }
+if (files.some((file) => /fog-host-legacy|foghost-legacy/iu.test(file))) fail('structure', 'the package still contains the removed legacy FogHost');
 if (requireSignature && channel !== 'public') fail('channel', `a public release must be a public-channel build; build-info.json says ${channel ?? 'nothing'}`);
 if (buildDistribution !== distribution) fail('distribution', `requested ${distribution} verification but build-info.json says ${buildDistribution}`);
 if (distribution === 'nexus' && channel !== 'public') fail('channel', `a Nexus package must use the public channel; build-info.json says ${channel ?? 'nothing'}`);

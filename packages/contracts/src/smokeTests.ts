@@ -1,8 +1,8 @@
-import { GENERATION_PROFILE_V1 } from './generation.js';
+import { GENERATION_PROFILE_V7 } from './generation.js';
 import type { GenerationSettings } from './generation.js';
 
 /** The test worlds are pinned to this generation profile: a later profile must never silently change them (docs/SMOKE_TESTS.md). */
-export const SMOKE_TEST_PROFILE = GENERATION_PROFILE_V1;
+export const SMOKE_TEST_PROFILE = GENERATION_PROFILE_V7;
 
 /**
  * Runtime smoke tests: small, reproducible worlds for a person who plays the game to check the risky parts of the randomizer.

@@ -10,7 +10,6 @@ import { FogHostProcess, fogHostSchemaVersion, type FogHostRequest, type FogHost
 import { userMessageFor } from './userMessages.js';
 import { trackedItemsFromCompactProjection, type FogTrackedItems } from '../adapters/fogItemRules.js';
 import { trackedItemsFromUpstreamProjection } from '../adapters/upstreamFogProjection.js';
-import { legacyFogTrackedItems } from '../adapters/legacyFogTrackedItems.js';
 import { loadProgressionModel, type ProgressionModel, type ProgressionModelResult, type ProgressionModelVariant } from '../adapters/progressionModel.js';
 import { resolveFogPrerequisites, type FogPreparationContext, type FogPrerequisiteFailure, type FogPrerequisites } from '../adapters/fogPrerequisites.js';
 import { effectiveCombinedEnabled, validateRandomizerConfig } from './configValidation.js';
@@ -102,8 +101,7 @@ export interface GenerationDependencies {
 const defaults: GenerationDependencies = {
   // A caller-supplied directory is never accepted as proof of pristine data.
   getPristineSource: async () => null,
-  // FogHost from tools/fog-host plus the world data the application prepares itself (worldData.ts);
-  // DS1TR_FOG_DATA_ROOT remains a developer override.
+  // FogHost from tools/fog-host plus the world data the application prepares itself, locally (worldData.ts). Nothing is downloaded and there is no override.
   getFogPrerequisites: (language, context) => resolveFogPrerequisites(language, process.env, context),
   combined: executeCombinedGeneration,
   fog: new FogHostProcess(),
@@ -270,18 +268,17 @@ export async function generateRun(
     catch { return fail('fog', 'FOG_PREREQUISITES_MISSING', 'The fog randomizer files could not be found. Click Retry; if it keeps failing, download DS1 Multi Randomizer again.'); }
   }
 
-  // The fog randomizer follows items by lot. New profiles use the same Compact catalog projection as FogHost;
-  // historical profiles use their frozen tracking snapshot.
+  // The fog randomizer follows items by lot, through the same projection FogHost reads: the Compact catalog (v3 to v6) or the bundled upstream fog.txt (v7).
   let fogTrackedItems: FogTrackedItems | null = null;
   if (fogReady) {
     if (profile.fogAnnotationSource === 'upstream-v7') {
       // The semantic source is the upstream fog.txt (every KeyItem, every LotLocation); the Items randomizer then decides where the items go and FogMod's ItemReader reads that placement.
       if (!fogReady.upstreamProjection) return fail('fog', 'FOG_UPSTREAM_PROJECTION_UNAVAILABLE', 'The upstream fog projection is missing.');
       fogTrackedItems = trackedItemsFromUpstreamProjection(fogReady.upstreamProjection);
-    } else if (profile.fogAnnotationSource !== 'legacy-fogmod') {
+    } else {
       if (!fogReady.compactProjection) return fail('fog', 'FOG_COMPACT_PROJECTION_UNAVAILABLE', 'The Compact catalog projection is missing.');
       fogTrackedItems = trackedItemsFromCompactProjection(fogReady.compactProjection);
-    } else fogTrackedItems = legacyFogTrackedItems();
+    }
   }
 
   let progressionModel: ProgressionModel | null = null;
@@ -411,12 +408,10 @@ export async function generateRun(
         fogDataRoot: fogReady!.dataRoot, stagingDirectory: staging.value.stagingDirectory,
         logPath: staging.value.logPath, compatibility,
       };
-      const fogRequest: FogHostRequest = fogRuntime!.schemaVersion === 2
-        ? { schemaVersion: 2, ...commonRequest }
-        : { schemaVersion: fogHostSchemaVersion, ...commonRequest,
-          annotationSource: fogRuntime!.annotationSource,
-          pristineGameDirectory: pristine.directory,
-          expectedAnnotationFingerprint: fogReady!.compactProjection?.catalogFingerprint ?? fogReady!.upstreamProjection?.annotationSha256 ?? '' };
+      const fogRequest: FogHostRequest = { schemaVersion: fogHostSchemaVersion, ...commonRequest,
+        annotationSource: fogRuntime!.annotationSource,
+        pristineGameDirectory: pristine.directory,
+        expectedAnnotationFingerprint: fogReady!.compactProjection?.catalogFingerprint ?? fogReady!.upstreamProjection?.annotationSha256 ?? '' };
       const response: FogHostResponse = await services.fog.execute({
         executablePath: fogReady!.executablePath,
         requestPath: staging.value.requestPath, responsePath: staging.value.responsePath,

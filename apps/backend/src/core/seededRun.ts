@@ -37,6 +37,7 @@ export function prepareRun(body: RunRequestBody, makeSeed: () => string = newMas
     const { envelope } = decoded;
     const profile = resolveGenerationProfile(envelope.profile);
     if (!profile) return { ok: false, code: 'UNSUPPORTED_PROFILE', message: 'This seed needs a newer version of DS1 Multi Randomizer.', technical: envelope.profile };
+    // (A retired profile never gets here: decodeSeedCode refuses it as RETIRED_PROFILE.)
     return {
       ok: true, config: joinConfig(envelope.settings, gamePath, envelope.masterSeed, spoiler), profile, seedCode: decoded.seedCode,
       envelope, fromSeedCode: true,

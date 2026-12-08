@@ -25,7 +25,7 @@ on:
         required: true
         type: string
       golden_attestation:
-        description: 'The first 7 characters of the commit you verified on your computer with goldenCompatibility.mjs verify (51/51 PASS). It must be the commit being built.'
+        description: 'The first 7 characters of the commit you verified on your computer with goldenCompatibility.mjs verify (every golden case PASS: its last line reads RESULT: PASS with the case count). It must be the commit being built.'
         required: true
         type: string
       create_draft:

@@ -36,7 +36,7 @@ const records = [
   record('Humanity', 'normal', place('world pickup', 'Darkroot Garden / Darkroot Basin'), place('enemy drop', 'Enemy drop: Hollow', 'Hollow')),
 ];
 const document = (overrides = {}) => ({
-  format: 'ds1tr-hint-data', schemaVersion: 1, seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', generationProfile: 'ds1tr-gen-v1', createdAt: '2026-10-07T18:30:00.000Z', appVersion: '0.43.0',
+  format: 'ds1tr-hint-data', schemaVersion: 1, seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', generationProfile: 'ds1tr-gen-v7', createdAt: '2026-10-07T18:30:00.000Z', appVersion: '0.43.0',
   settings: structuredClone(DEFAULT_GENERATION_SETTINGS), records, unhintable: 0, ...overrides,
 });
 
@@ -164,7 +164,7 @@ test('the JSON export has a schema version, the Seed Code, the generation profil
   assert.equal(english.schemaVersion, 1);
   assert.equal(english.format, 'ds1tr-hint-sheet');
   assert.equal(english.seedCode, 'DS1TR1-06NJDCP6-ABCD-2G');
-  assert.equal(english.generationProfile, 'ds1tr-gen-v1');
+  assert.equal(english.generationProfile, 'ds1tr-gen-v7');
   assert.equal(english.spoilerLevel, 'full');
   assert.equal(english.language, 'en');
   assert.equal(polish.language, 'pl');

@@ -13,13 +13,14 @@
 //
 // Usage (after `npm run build`; needs a clean game copy and the built helpers, like fogHostE2e.mjs):
 //   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs verify [--app-version 9.9.9]
-//   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v1
-//   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v2 roaming-bosses
 //   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v3 compact-fog
 //   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v4 roaming-boss-fit
 //   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v6 compact-fog
 //   DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/goldenCompatibility.mjs record ds1tr-gen-v7 upstream-fog
 //   (set DS1TR_STATE_DIR to an empty folder to prepare the world data there; DS1TR_FOG_HOST / DS1TR_DATA_TOOL_EXE as usual)
+//
+// The profiles ds1tr-gen-v1 and ds1tr-gen-v2 were retired in 1.0.0: their fixture files were deleted (the one legitimate removal of fixtures; nothing was re-recorded) and
+// `verify` covers exactly the fixture files that exist. The number of cases is counted, never hard-coded.
 
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, rm, writeFile, mkdir, access } from 'node:fs/promises';
@@ -83,152 +84,6 @@ const merge = (base, patch) => {
   }
   return out;
 };
-const off = { items: { enabled: false }, enemies: { enabled: false }, fog: { enabled: false } };
-const broadItems = { randomizeStartingClass: true, randomizeStartingEquipment: true, randomizeGifts: true, randomizeEnemyDrops: true, guaranteedEnemyDrops: true, randomizeShops: true };
-const poolC = ['c1200', 'c1201', 'c1202', 'c2260', 'c2270', 'c2280', 'c2500', 'c2711', 'c2860', 'c2940'];
-
-/** The cases of generation profile ds1tr-gen-v1 (master seeds are fixed strings; recording derives the Seed Codes). */
-export const v1Cases = [
-  { name: 'items-only', masterSeed: 'golden-v1-items-only', patch: { enemies: { enabled: false }, fog: { enabled: false } } },
-  { name: 'enemies-classic-permutation', masterSeed: 'golden-v1-enemies-classic', patch: { items: { enabled: false }, enemies: { randomizeBosses: false }, fog: { enabled: false } } },
-  { name: 'enemies-sampling-v1', masterSeed: 'golden-v1-sampling', patch: { items: { enabled: false }, fog: { enabled: false },
-    enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 60, fit: 'fits', difficultyMode: 'curve', difficultyStrictness: 'strict' } } } },
-  { name: 'items-enemies-bosses', masterSeed: 'golden-v1-ieb', patch: { fog: { enabled: false } } },
-  { name: 'items-enemies-bosses-fog', masterSeed: 'golden-v1-iebf', patch: {} },
-  { name: 'broad-items-shops-fog', masterSeed: 'golden-v1-broad', patch: { items: broadItems } },
-  { name: 'custom-enemy-pool', masterSeed: 'golden-v1-pool', patch: { items: { enabled: false }, fog: { enabled: false },
-    enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', difficultyMode: 'random-easy-asylum', typeReplacement: 'enabled', customPool: poolC } } } },
-  { name: 'second-gargoyle-keep', masterSeed: 'golden-v1-gargoyle', patch: { items: { enabled: false }, fog: { enabled: false }, enemies: { randomizeRegularEnemies: false, secondGargoyle: 'keep', gwynNerf: 'strong' } } },
-  { name: 'custom-pool-model-grace', masterSeed: 'golden-v1-grace-3', patch: { items: { enabled: false }, fog: { enabled: false },
-    enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 60, fit: 'fits', difficultyMode: 'random-easy-asylum', customPool: poolC } } } },
-  { name: 'world-options', masterSeed: 'golden-v1-world', patch: { items: { enabled: false }, enemies: { enabled: false },
-    fog: { majorPvpFogs: true, minorPvpFogs: true, lordvesselGates: true, disconnectedFogs: true, glitchedLogic: true, requireLordSouls: false, language: 'POLISH' } } },
-];
-
-/**
- * Further permanent v1 cases, recorded in their own files (`<profile>.<set>.json`) and never mixed into the first ten. The
- * boss baseline was recorded BEFORE boss sampling existed: sampling-v1 with bosses on (the classic boss planner) must stay
- * byte-identical when boss sampling is added behind a non-neutral option.
- */
-export const v1ExtraCaseSets = {
-  /**
-   * The configuration that used to fail with "Randomizer event ID is already used: 11419980": Type replacement enabled, Placement
-   * anywhere, bosses on (the Bed of Chaos floor event exists) and enough event-requiring placements in Lost Izalith that the custom
-   * event window had to move off the floor event. Recorded with the fixed data tool; it pins the relocated window.
-   */
-  'event-window': [
-    { name: 'type-anywhere-relocated-window', masterSeed: 'golden-v1-boss-combined', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { preventSameEnemy: true, gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'anywhere', typeReplacement: 'enabled' } } } },
-  ],
-  /** Boss sampling (Part D): worlds that use the non-neutral extension keys, frozen from the day they exist. */
-  'boss-sampling': [
-    { name: 'boss-sampling-fog', masterSeed: 'golden-v1-bosssample-fog', patch: { enemies: { gwynNerf: 'strong', secondGargoyle: 'replace',
-      placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', difficultyMode: 'curve', difficultyStrictness: 'strict', bossReplacement: 'bosses' } } } },
-    { name: 'boss-sampling-unique-combined', masterSeed: 'golden-v1-bosssample-unique', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 70, fit: 'anywhere', bossReplacement: 'bosses', uniqueBosses: true } } } },
-  ],
-  /** Bosses in regular enemy slots (Part E1): worlds that use the non-neutral extension keys, frozen from the day they exist. */
-  'roaming-bosses': [
-    { name: 'roaming-both-combined', masterSeed: 'golden-v1-roaming-both', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 60, fit: 'fits', normalReplacement: 'both', bossChanceInNormalSlots: 25 } } } },
-    { name: 'roaming-bosses-souls-stay-dead', masterSeed: 'golden-v1-roaming-souls', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 40, fit: 'anywhere', normalReplacement: 'bosses', typeReplacement: 'enabled-except-roaming-bosses', roamingBossSouls: 80, roamingBossesStayDead: true } } } },
-    { name: 'roaming-both-boss-sampling-fog', masterSeed: 'golden-v1-roaming-fog', patch: { items: { enabled: false },
-      enemies: { gwynNerf: 'strong', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 50, fit: 'fits', normalReplacement: 'both', bossChanceInNormalSlots: 20, bossReplacement: 'bosses' } } } },
-  ],
-  /** A normal enemy as the body of a boss encounter (Part E2): worlds that use the non-neutral extension keys, frozen from the day they exist. */
-  'encounter-bodies': [
-    { name: 'encounter-body-basic', masterSeed: 'golden-v1-body-basic', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeRegularEnemies: false, gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', difficultyMode: 'curve', difficultyStrictness: 'loose', bossReplacement: 'normals' } } } },
-    { name: 'encounter-body-fog', masterSeed: 'golden-v1-body-fog', patch: { items: { enabled: false },
-      enemies: { randomizeRegularEnemies: false, gwynNerf: 'strong', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'anywhere', difficultyMode: 'random', bossReplacement: 'normals' } } } },
-    { name: 'encounter-body-roaming-both', masterSeed: 'golden-v1-body-roaming', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 60, fit: 'fits', normalReplacement: 'both', bossChanceInNormalSlots: 20, bossReplacement: 'both', bossChanceInBossSlots: 50 } } } },
-    { name: 'encounter-body-custom-pool-edge', masterSeed: 'golden-v1-body-pool', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeRegularEnemies: false, gwynNerf: 'none', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'anywhere', difficultyMode: 'random', bossReplacement: 'normals', customPool: poolC } } } },
-  ],
-  /** Hostile NPCs (Part F1): worlds that use the non-neutral extension key, frozen from the day they exist. */
-  'hostile-npcs': [
-    { name: 'hostile-npc-basic', masterSeed: 'golden-v1-npc-basic', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', difficultyMode: 'random-easy-asylum', hostileNpcs: true } } } },
-    { name: 'hostile-npc-fog', masterSeed: 'golden-v1-npc-fog', patch: { items: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 60, fit: 'anywhere', difficultyMode: 'curve', difficultyStrictness: 'loose', hostileNpcs: true } } } },
-    { name: 'hostile-npc-roaming-bosses', masterSeed: 'golden-v1-npc-roaming', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 50, fit: 'fits', normalReplacement: 'both', bossChanceInNormalSlots: 15, hostileNpcs: true } } } },
-    { name: 'hostile-npc-type-replacement-drops', masterSeed: 'golden-v1-npc-type', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', difficultyMode: 'random', typeReplacement: 'enabled', hostileNpcs: true } } } },
-    { name: 'hostile-npc-boss-bodies', masterSeed: 'golden-v1-npc-bodies', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'anywhere', bossReplacement: 'both', bossChanceInBossSlots: 50, hostileNpcs: true } } } },
-  ],
-  /** Soul items Transposed (Part H): worlds that use the non-neutral value, frozen from the day they exist. */
-  'soul-items': [
-    { name: 'souls-transposed-items', masterSeed: 'golden-v1-souls-items', patch: { fog: { enabled: false }, enemies: { enabled: false }, items: { soulItems: 'transposed' } } },
-    { name: 'souls-transposed-all-pools', masterSeed: 'golden-v1-souls-pools', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { soulItems: 'transposed', randomizeGifts: true, randomizeEnemyDrops: true, randomizeShops: true } } },
-    { name: 'souls-transposed-fog', masterSeed: 'golden-v1-souls-fog', patch: { enemies: { enabled: false }, items: { soulItems: 'transposed' } } },
-    { name: 'souls-transposed-triple', masterSeed: 'golden-v1-souls-triple', patch: { items: { soulItems: 'transposed' },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', bossReplacement: 'bosses', normalReplacement: 'both', bossChanceInNormalSlots: 15 } } } },
-  ],
-  /** Key placement (Part H): worlds that use the non-neutral values of the extension fields, frozen from the day they exist. */
-  'key-placement': [
-    { name: 'keys-items', masterSeed: 'golden-v1-keys-items', patch: { fog: { enabled: false }, enemies: { enabled: false }, items: { keyPlacement: 'shuffled' } } },
-    { name: 'keys-lordvessel-lord-souls', masterSeed: 'golden-v1-keys-lords', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { keyPlacement: 'shuffled', randomizeLordvessel: true, randomizeLordSouls: true, soulItems: 'transposed' } } },
-    { name: 'keys-all-pools', masterSeed: 'golden-v1-keys-pools', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { keyPlacement: 'shuffled', randomizeGifts: true, randomizeEnemyDrops: true, randomizeShops: true } } },
-    { name: 'keys-fog', masterSeed: 'golden-v1-keys-fog', patch: { enemies: { enabled: false }, items: { keyPlacement: 'shuffled', randomizeLordvessel: true } } },
-    { name: 'keys-triple', masterSeed: 'golden-v1-keys-triple', patch: { items: { keyPlacement: 'shuffled', randomizeLordSouls: true },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', bossReplacement: 'bosses', normalReplacement: 'both', bossChanceInNormalSlots: 15 } } } },
-  ],
-  /** Race Mode, Race Mode +, item difficulty and the Laundromat Mixup (Part I): worlds that use the non-neutral values, frozen from the day they exist. */
-  'item-modes': [
-    { name: 'race-items', masterSeed: 'golden-v1-race', patch: { fog: { enabled: false }, enemies: { enabled: false }, items: { keyPlacement: 'race' } } },
-    { name: 'race-lords-transposed', masterSeed: 'golden-v1-race-lords', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { keyPlacement: 'race', randomizeLordvessel: true, randomizeLordSouls: true, soulItems: 'transposed' } } },
-    { name: 'race-plus-items', masterSeed: 'golden-v1-raceplus', patch: { fog: { enabled: false }, enemies: { enabled: false }, items: { keyPlacement: 'race-plus' } } },
-    { name: 'unfair-pools', masterSeed: 'golden-v1-unfair', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { itemDifficulty: 'unfair', randomizeGifts: true, randomizeEnemyDrops: true, randomizeShops: true } } },
-    { name: 'very-unfair-transposed', masterSeed: 'golden-v1-veryunfair', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { itemDifficulty: 'very-unfair', soulItems: 'transposed' } } },
-    { name: 'race-very-unfair', masterSeed: 'golden-v1-race-vu', patch: { fog: { enabled: false }, enemies: { enabled: false },
-      items: { keyPlacement: 'race', itemDifficulty: 'very-unfair', randomizeLordvessel: true } } },
-    { name: 'laundromat', masterSeed: 'golden-v1-laundromat', patch: { fog: { enabled: false }, enemies: { enabled: false }, items: { laundromat: true } } },
-    { name: 'race-fog', masterSeed: 'golden-v1-race-fog', patch: { enemies: { enabled: false }, items: { keyPlacement: 'race' } } },
-    { name: 'race-plus-fog', masterSeed: 'golden-v1-raceplus-fog', patch: { enemies: { enabled: false }, items: { keyPlacement: 'race-plus', randomizeLordvessel: true, randomizeLordSouls: true } } },
-    { name: 'very-unfair-fog', masterSeed: 'golden-v1-vu-fog', patch: { enemies: { enabled: false }, items: { itemDifficulty: 'very-unfair', laundromat: true } } },
-    { name: 'triple-modes', masterSeed: 'golden-v1-triple-modes', patch: { items: { keyPlacement: 'race', randomizeLordSouls: true, itemDifficulty: 'unfair', soulItems: 'transposed', laundromat: true },
-      enemies: { gwynNerf: 'medium', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'fits', bossReplacement: 'bosses', normalReplacement: 'both', bossChanceInNormalSlots: 15 } } } },
-  ],
-  // DLC content left out (docs/DLC_AUDIT.md). Only worlds WITHOUT the DLC are recorded here: the worlds with the DLC are the fixtures above, unchanged.
-  'dlc-off': [
-    { name: 'dlc-off-items', masterSeed: 'golden-v1-dlc-items', patch: { fog: { enabled: false }, enemies: { enabled: false }, output: { includeDlc: false }, items: { ...broadItems, soulItems: 'transposed' } } },
-    { name: 'dlc-off-enemies-bosses', masterSeed: 'golden-v1-dlc-enemies', patch: { items: { enabled: false }, fog: { enabled: false }, output: { includeDlc: false },
-      enemies: { gwynNerf: 'strong', secondGargoyle: 'replace', placement: { algorithm: 'sampling-v1', replacementChance: 80, fit: 'anywhere', difficultyMode: 'random', bossReplacement: 'both', bossChanceInBossSlots: 60 } } } },
-    { name: 'dlc-off-triple-without-fog', masterSeed: 'golden-v1-dlc-triple', patch: { fog: { enabled: false }, output: { includeDlc: false }, items: { ...broadItems, soulItems: 'transposed' },
-      enemies: { placement: { algorithm: 'sampling-v1', replacementChance: 70, fit: 'fits', normalReplacement: 'both', hostileNpcs: true } } } },
-    { name: 'dlc-off-race-lords', masterSeed: 'golden-v1-dlc-race', patch: { fog: { enabled: false }, enemies: { enabled: false }, output: { includeDlc: false },
-      items: { keyPlacement: 'race', randomizeLordvessel: true, randomizeLordSouls: true, soulItems: 'transposed' } } },
-  ],
-  'boss-baseline': [
-    { name: 'sampling-bosses-fog', masterSeed: 'golden-v1-boss-fog', patch: { enemies: { gwynNerf: 'strong', secondGargoyle: 'replace',
-      placement: { algorithm: 'sampling-v1', replacementChance: 70, fit: 'fits', difficultyMode: 'curve', difficultyStrictness: 'strict' } } } },
-    { name: 'sampling-bosses-combined-only', masterSeed: 'golden-v1-boss-combined', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { preventSameEnemy: true, gwynNerf: 'medium', secondGargoyle: 'keep', placement: { algorithm: 'sampling-v1', replacementChance: 100, fit: 'anywhere' } } } },
-  ],
-};
-
-/** The corrected destination policy is frozen separately; published v1 fixtures and Seed Codes remain untouched. */
-export const v2ExtraCaseSets = {
-  'roaming-bosses': [
-    { name: 'v2-profile-baseline-items-only', masterSeed: 'golden-v2-profile-baseline', patch: { enemies: { enabled: false }, fog: { enabled: false } } },
-    { name: 'v2-bosses-only-100-anywhere', masterSeed: 'golden-v2-bosses-only-100', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, normalReplacement: 'bosses', fit: 'anywhere', difficultyMode: 'random' } } } },
-    { name: 'v2-both-100-boss-share', masterSeed: 'golden-v2-both-100', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, normalReplacement: 'both', bossChanceInNormalSlots: 100, fit: 'anywhere', difficultyMode: 'random' } } } },
-    { name: 'v2-bosses-only-100-stay-dead', masterSeed: 'golden-v2-bosses-stay-dead', patch: { items: { enabled: false }, fog: { enabled: false },
-      enemies: { randomizeBosses: false, placement: { algorithm: 'sampling-v1', replacementChance: 100, normalReplacement: 'bosses', roamingBossesStayDead: true, fit: 'anywhere', difficultyMode: 'random' } } } },
-  ],
-};
 
 /** Compact Fog is a new generation profile because its project catalog and item tracking change generated worlds. */
 export const v3ExtraCaseSets = {
@@ -237,7 +92,7 @@ export const v3ExtraCaseSets = {
   ],
 };
 
-/** Owner-approved roaming-boss fit rules are isolated to v4; v1-v3 retain their exact historical candidate/fit behavior. */
+/** Owner-approved roaming-boss fit rules are isolated to v4; v3 retains its exact historical candidate/fit behavior. */
 export const v4ExtraCaseSets = {
   'roaming-boss-fit': [
     { name: 'v4-bosses-only-100-anywhere', masterSeed: 'golden-v2-bosses-only-100', patch: { items: { enabled: false }, fog: { enabled: false },
@@ -348,7 +203,7 @@ async function run({ authority, game, temp }, request, label, appVersion) {
 async function main() {
   const [mode, argument] = process.argv.slice(2);
   const source = process.env.DS1TR_GOLDEN_GAME_SOURCE;
-  if (!['verify', 'record', 'probe', 'grace'].includes(mode) || !source) {
+  if (!['verify', 'record', 'probe'].includes(mode) || !source) {
     console.error('Usage: DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> goldenCompatibility.mjs verify|record <profile>|probe <case>');
     process.exit(2);
   }
@@ -358,7 +213,8 @@ async function main() {
   try {
     const context = { ...(await reconstruct(source, temp)), temp };
     if (mode === 'probe') {
-      const spec = v1Cases.find((entry) => entry.name === argument) ?? v1Cases[4];
+      const specs = [v3ExtraCaseSets, v4ExtraCaseSets, v5ExtraCaseSets, v6ExtraCaseSets, v7ExtraCaseSets].flatMap((sets) => Object.values(sets).flat());
+      const spec = specs.find((entry) => entry.name === argument) ?? specs.find((entry) => entry.name === 'v7-upstream-triple');
       const settings = buildSettings(spec.patch);
       const request = { masterSeed: spec.masterSeed, ...settings };
       const first = await run(context, request, 'a', appVersion);
@@ -370,27 +226,12 @@ async function main() {
       console.log(`files ${a.size}; differing between two workspaces: ${differing.join(', ') || 'none'}`);
       return;
     }
-    if (mode === 'grace') {
-      // Finds a master seed whose custom-pool run uses the one-model grace (docs/ENEMY_PLACEMENT_MODEL.md, 10.5).
-      const spec = v1Cases.find((entry) => entry.name === 'custom-pool-model-grace');
-      for (let n = 1; n <= 80; n += 1) {
-        const request = { masterSeed: `golden-v1-grace-${n}`, ...buildSettings(spec.patch) };
-        const { result } = await run(context, request, `grace${n}`, appVersion);
-        const grace = result.ok ? Object.entries(result.manifest.enemyPlacement.summary?.maps ?? {}).filter(([, map]) => map.customPoolModelGrace).map(([id]) => id) : ['failed'];
-        console.log(`golden-v1-grace-${n}: ${grace.join(', ') || '-'}`);
-        if (grace.length > 0 && grace[0] !== 'failed') return;
-      }
-      return;
-    }
     if (mode === 'record') {
       const profile = argument;
       const setName = process.argv[4] && !process.argv[4].startsWith('--') ? process.argv[4] : null;
-      const profileSets = profile === 'ds1tr-gen-v2' ? v2ExtraCaseSets
-        : profile === 'ds1tr-gen-v3' ? v3ExtraCaseSets
-          : profile === 'ds1tr-gen-v4' ? v4ExtraCaseSets
-            : profile === 'ds1tr-gen-v5' ? v5ExtraCaseSets : profile === 'ds1tr-gen-v6' ? v6ExtraCaseSets : profile === 'ds1tr-gen-v7' ? v7ExtraCaseSets : v1ExtraCaseSets;
-      const caseList = setName ? profileSets[setName]
-        : (profile === 'ds1tr-gen-v2' || profile === 'ds1tr-gen-v3' || profile === 'ds1tr-gen-v4' || profile === 'ds1tr-gen-v5' || profile === 'ds1tr-gen-v6' || profile === 'ds1tr-gen-v7' ? [] : v1Cases);
+      const profileSets = { 'ds1tr-gen-v3': v3ExtraCaseSets, 'ds1tr-gen-v4': v4ExtraCaseSets, 'ds1tr-gen-v5': v5ExtraCaseSets, 'ds1tr-gen-v6': v6ExtraCaseSets, 'ds1tr-gen-v7': v7ExtraCaseSets }[profile];
+      if (!profileSets) throw new Error(`${profile} is not a supported generation profile with golden case sets.`);
+      const caseList = setName ? profileSets[setName] : [];
       if (!caseList) throw new Error(`Unknown extra case set ${setName}.`);
       const target = path.join(fixtureDirectory, setName ? `${profile}.${setName}.json` : `${profile}.json`);
       const exists = await access(target).then(() => true, () => false);
@@ -422,11 +263,15 @@ async function main() {
     // verify
     const { readdir } = await import('node:fs/promises');
     let failed = 0;
+    let checked = 0;
+    const perProfile = new Map();
     for (const file of (await readdir(fixtureDirectory)).filter((name) => name.endsWith('.json')).sort()) {
       const fixture = JSON.parse(await readFile(path.join(fixtureDirectory, file), 'utf8'));
       for (const entry of fixture.cases) {
         // DS1TR_GOLDEN_ONLY=name,name verifies only those cases.
         if (process.env.DS1TR_GOLDEN_ONLY && !process.env.DS1TR_GOLDEN_ONLY.split(',').includes(entry.name)) continue;
+        checked += 1;
+        perProfile.set(fixture.profile, (perProfile.get(fixture.profile) ?? 0) + 1);
         const { prepared, result } = await run(context, { seedCode: entry.seedCode }, entry.name, appVersion);
         const actual = result.ok ? await packageDigest(result.manifest.files, result.packagePath) : null;
         const good = result.ok && actual.digest === entry.expected.digest && prepared.profile.id === entry.profile
@@ -440,7 +285,8 @@ async function main() {
         }
       }
     }
-    console.log(failed === 0 ? 'RESULT: PASS' : `RESULT: FAIL (${failed})`);
+    const breakdown = [...perProfile].map(([profileId, count]) => `${profileId}: ${count}`).join(', ');
+    console.log(failed === 0 ? `RESULT: PASS (${checked - failed}/${checked} cases; ${breakdown})` : `RESULT: FAIL (${failed} of ${checked} cases; ${breakdown})`);
     if (failed > 0) process.exitCode = 1;
   } finally {
     await rm(temp, { recursive: true, force: true });

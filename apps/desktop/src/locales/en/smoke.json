@@ -6,7 +6,7 @@
   "groupExtended": "Extended gameplay tests (travel or progression needed)",
   "categoryQuick": "Quick smoke test",
   "categoryExtended": "Extended gameplay test",
-  "played": "Played in the real game ({{date}}): {{result}}. {{note}}",
+  "played": "Played in the real game ({{date}}), on the earlier world of this test made by the retired generator version 1: {{result}}. {{note}} The world made by the current generator has not been played.",
   "resultPassed": "passed",
   "resultPartly": "partly passed",
   "unplayed": "Not played in the real game yet.",

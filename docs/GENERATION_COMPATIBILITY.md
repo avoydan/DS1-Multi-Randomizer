@@ -4,6 +4,22 @@
 > supports its generation profile. **If a change alters the output of an existing seed, it needs a new generation profile.
 > A published profile and its golden fixtures are never edited.**
 
+## Retired profiles (1.0.0)
+
+The generation profiles `ds1tr-gen-v1` and `ds1tr-gen-v2` are **retired** in 1.0.0. The supported profiles are `ds1tr-gen-v3` to `ds1tr-gen-v7`; new worlds use `ds1tr-gen-v7`.
+
+**Why.** A v1/v2 world needed 40 FogMod data files (`fog.txt`, layouts, event and talk scripts) that cannot be bundled (`docs/FOG_DATA_PROVENANCE.md`) and, up to 0.43.0, were downloaded at run time. The owner decided that the application must run fully locally with no automatic outbound connection (`docs/NETWORK_AUDIT.md`), so the only remaining way to serve those profiles was a data folder the player would have to supply. They were removed instead, together with the frozen FogHost 0.5.0 (wire schema 2) that existed only for them.
+
+**This is an intentional Seed Code compatibility break, and it is not hidden or softened:**
+
+- A Seed Code of v1 or v2 is still *read* far enough to identify its profile, and is then refused with the error `RETIRED_PROFILE` (a plain message in English and Polish that names the retired profile). It is deliberately not reported as `UNSUPPORTED_PROFILE` ("needs a newer version"): a newer version will not bring it back.
+- There is **no fallback**: such a code is never generated under another profile (that would be a different world under the same code), and nothing is downloaded. Codes of v1/v2 that other players share cannot be reproduced by 1.0.0.
+- Run history keeps entries made with v1/v2. They are shown with a "retired" badge, *Regenerate* is disabled for them, and *Apply* and *Restore* of the world already generated keep working.
+- Seed Codes of **v3 to v7 are unaffected**: every golden world of those profiles regenerates bit-for-bit (13 cases: v3 1, v4 3, v5 2, v6 4, v7 3; `apps/backend/scripts/goldenCompatibility.mjs verify`).
+- The twelve golden fixture files of v1/v2 were deleted (the only legitimate removal; no fixture of a supported profile was edited or re-recorded). Those files were the only goldens that exercised several combined-engine option sets (item modes, soul items, hostile NPCs, DLC off, key placement, event window, encounter bodies); the combined engine itself is unchanged and still shared by v3 to v7, but its golden coverage of those option sets is smaller than before.
+- Identifiers that v3 to v7 still use keep their historical names: `seed-derivation-v1`, the roaming-boss fit policy `legacy-v1` (v3), the destination policy `protected-v1`, `compact-fog-item-tracking-v1`, and the `DS1TR1-` Seed Code prefix. Retiring a profile did not rename anything a supported profile depends on.
+- `DS1TR_FOG_DATA_ROOT` is no longer read by the application or the backend. The C# FogHost test harness (`tools/fog-host/tests`) still reads it for its data tests, which are reported as skipped without it. A world-data cache folder `f394fa536ba9b66d` left behind on a computer that ran an earlier GitHub build is neither read nor deleted by 1.0.0; it may be removed by hand.
+
 ## Application version vs generation profile
 
 The application version (`0.30.0`, ...) describes the software. A **generation profile** (`ds1tr-gen-v1`, ...) describes the
@@ -15,6 +31,8 @@ deterministic behavior that turns *(master seed, canonical settings)* into a wor
   when it does not know the profile (explicit "needs a newer version" message), never because of an application version.
 
 ## What a profile freezes (`apps/backend/src/core/generationProfiles.ts`)
+
+(The `ds1tr-gen-v1` and `ds1tr-gen-v2` columns record what those profiles froze before their retirement in 1.0.0, see above.)
 
 | Component | `ds1tr-gen-v1` | `ds1tr-gen-v2` | `ds1tr-gen-v3` | `ds1tr-gen-v4` | `ds1tr-gen-v5` |
 |---|---|---|---|---|
@@ -357,7 +375,7 @@ The **third recording (backend 0.45.3)** follows the fix of the DLC drop tables 
 - Keep the frozen v1/v2 FogHost allowlist at 0.5.0. The fresh Nexus package contains FogHost 0.6.0 only, so v1/v2 Fog runs fail closed in that package. This is a release blocker; no output drift is accepted and fixtures must not be rewritten to mask it.
 - V3 remained deterministic: its compact golden regenerated with the same 73-file package digest. Packaged Setup and Portable each generated the recommended Triple v3 world on the safe QA copy; Apply/Restore completed and all 73 generated target paths returned to their pristine snapshot hashes.
 
-## Legacy FogHost compatibility restoration (2026-10-15)
+## Legacy FogHost compatibility restoration (2026-10-15; historical, FogHost 0.5.0 was removed in 1.0.0)
 
 - The authentic FogHost 0.5.0 source is the `tools/fog-host` subtree at Git commit `b2ba7d6148810b367bd01d955688364cad30c845`, tree `438b66455982060760419a755283acaa23997979`. Packaging extracts that exact historical tree; the repository stores only its source pin, not a second mutable implementation.
 - The 16 previously drifting v1 Fog cases return to their recorded package hashes with that host, the existing legacy 59-file data cache, `fog-item-tracking-v1`, and no fixture changes. The legacy protocol is schema 2; the current Compact host protocol is schema 3.
@@ -365,6 +383,6 @@ The **third recording (backend 0.45.3)** follows the fix of the DLC drop tables 
 - The read-only progression-model exporter was added in 0.6.0. Legacy profiles use it only to export a progression graph from legacy data for key placement; the Fog generation request and output remain on 0.5.0. No Compact data is supplied to the legacy host.
 - Final gate (2026-10-15): **55/55 v1/v2 cases and 1/1 v3 Compact case** match their frozen package hashes; no fixture was modified. Packaged backend smoke also confirmed the v1/v2 -> 0.5.0/legacy-data and v3 -> 0.6.0/Compact routes. Exact package digests and regression results are in `docs/IMPLEMENTATION_STATUS.md`.
 
-## Availability of the data of profiles v1 and v2 (2026-12-08)
+## Availability of the data of profiles v1 and v2 (2026-12-08; superseded)
 
-The behavior of a profile is frozen; the availability of its input data is not guaranteed by the package. Profiles v1 and v2 read 40 FogMod data files that cannot be bundled (`docs/FOG_DATA_PROVENANCE.md`) and, since the offline-runtime cleanup, are no longer downloaded (`docs/NETWORK_AUDIT.md`). A v1 or v2 Seed Code therefore still loads, and generates exactly the same world as before, **on a computer that already holds a complete, hash-verified copy of that data** (the world-data cache folder `f394fa536ba9b66d` that earlier GitHub builds created, or a folder named by `DS1TR_FOG_DATA_ROOT`); on any other computer it is refused with `WORLD_DATA_LEGACY_UNAVAILABLE` and a plain message. Their golden fixtures verify against such a cache and were not re-recorded. Profiles v3 to v7 are fully offline.
+Superseded the same day by the retirement of both profiles in 1.0.0 (see "Retired profiles (1.0.0)" at the top). Between the removal of the download and 1.0.0 a v1/v2 Seed Code generated only on a computer that already held a complete, hash-verified copy of the 40 FogMod files; otherwise it was refused with `WORLD_DATA_LEGACY_UNAVAILABLE`. That state, the error code and the developer override no longer exist. Profiles v3 to v7 are fully offline.

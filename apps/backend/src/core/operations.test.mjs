@@ -62,7 +62,7 @@ test('an operation records stage timings, event counts and windows, and an earli
     const tracker = new OperationTracker(root, new AppLogger(path.join(root, 'logs', 'backend.log')), now);
     const workspace = path.join(root, 'runs', 'r1');
     await mkdir(workspace, { recursive: true });
-    const failing = tracker.begin('generate', { seedCode: 'DS1TR1-A', profile: 'ds1tr-gen-v1', workspacePath: workspace });
+    const failing = tracker.begin('generate', { seedCode: 'DS1TR1-A', profile: 'ds1tr-gen-v7', workspacePath: workspace });
     failing.event({ type: 'progress', stage: 'verify', progress: 0.1, message: 'verify' });
     clock += 2000;
     failing.event({ type: 'progress', stage: 'combined', progress: 0.2, message: 'plan' });

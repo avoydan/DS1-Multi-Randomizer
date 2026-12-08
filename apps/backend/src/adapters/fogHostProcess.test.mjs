@@ -17,7 +17,7 @@ const request = {
   schemaVersion: 3, game: 'DS1R', mode: 'dryRun', seed: 0xffffffff,
   options, language: 'ENGLISH', fogDataRoot: 'fog-data',
   stagingDirectory: 'attempt/game', logPath: 'attempt/foghost.log',
-  annotationSource: 'legacy-fogmod', pristineGameDirectory: 'attempt/pristine', expectedAnnotationFingerprint: '',
+  annotationSource: 'compact-v2', pristineGameDirectory: 'attempt/pristine', expectedAnnotationFingerprint: '',
   compatibility: {
     baseDirectory: 'attempt/base',
     combinedFiles: [{
@@ -76,35 +76,33 @@ test('writes request, forwards exact command, parses progress and authoritative 
   ]);
 });
 
-test('runs the frozen schema-v2 legacy request without Compact-only fields', async (t) => {
-  const execution = await fixture(t);
-  const { annotationSource, pristineGameDirectory, expectedAnnotationFingerprint, ...legacyRequest } = request;
-  const v2Request = { ...legacyRequest, schemaVersion: 2 };
-  execution.request = v2Request;
-  const response = { ...success, schemaVersion: 2, hostVersion: '0.5.0' };
-  const process = new FogHostProcess((_command, _args, _options) => {
-    const child = new FakeChild();
-    queueMicrotask(async () => {
-      assert.deepEqual(JSON.parse(await readFile(execution.requestPath, 'utf8')), v2Request);
-      await writeFile(execution.responsePath, JSON.stringify(response));
-      child.emit('close', 0);
-    });
-    return child;
-  });
-  assert.deepEqual(await process.execute(execution), response);
+test('the retired schema-2 contract and the legacy annotation source are refused before any process starts', async (t) => {
+  for (const retired of [
+    { ...request, schemaVersion: 2 },
+    { ...request, annotationSource: 'legacy-fogmod' },
+    (({ annotationSource, pristineGameDirectory, expectedAnnotationFingerprint, ...rest }) => ({ ...rest, schemaVersion: 2 }))(request),
+  ]) {
+    const execution = await fixture(t);
+    execution.request = retired;
+    const process = new FogHostProcess(() => { throw new Error('a retired request must not start a process'); });
+    const rejected = await process.execute(execution);
+    assert.equal(rejected.schemaVersion, 3);
+    assert.equal(rejected.ok, false);
+    assert.equal(rejected.error.code, 'FOG_REQUEST_INVALID');
+  }
+});
 
+test('a response with another schema version than the request is refused as a crashed host', async (t) => {
   const mismatch = await fixture(t);
-  mismatch.request = v2Request;
   const wrongSchemaProcess = new FogHostProcess((_command, _args, _options) => {
     const child = new FakeChild();
     queueMicrotask(async () => {
-      await writeFile(mismatch.responsePath, JSON.stringify(success));
+      await writeFile(mismatch.responsePath, JSON.stringify({ ...success, schemaVersion: 2, hostVersion: '0.5.0' }));
       child.emit('close', 0);
     });
     return child;
   });
   const rejected = await wrongSchemaProcess.execute(mismatch);
-  assert.equal(rejected.schemaVersion, 2);
   assert.equal(rejected.ok, false);
   assert.equal(rejected.error.code, 'FOG_HOST_CRASHED');
 });

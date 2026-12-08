@@ -292,7 +292,7 @@ the repository or used as a substitute for project-owned policy.
 - Local SDK `C:\Users\Adam\dn8sdk\dotnet.exe`: .NET SDK 8.0.425.
 - Fresh FogHost and test project Release build: passed with 0 warnings and 0
   errors using .NET SDK 8.0.425.
-- Full FogHost suite with `DS1TR_FOG_DATA_ROOT`, read-only
+- Full FogHost suite with `DS1TR_FOG_DATA_ROOT` (test harness only since 1.0.0), read-only
   `DS1TR_PRISTINE_DSR_ROOT`, and `DS1TR_TEST_GAME_ROOT` set: **149 passed, 0
   failed, 0 skipped**. This includes the Ceaseless boss-completion and arrival
   checks, event 11410090 classification, and clean-DSR facts.

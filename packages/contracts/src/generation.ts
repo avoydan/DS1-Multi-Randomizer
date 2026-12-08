@@ -10,11 +10,15 @@ import type { EnemyOptions, FogOptions, ItemOptions, RandomizerConfig } from './
  * profile reproduces the same world.
  */
 
-/** The first profile: the deterministic behavior of the application at desktop 0.16.1 / backend 0.29.1. Never edit its meaning. */
-export const GENERATION_PROFILE_V1 = 'ds1tr-gen-v1';
-/** Roaming-boss destination safety fixes; v1 remains available for published Seed Codes. */
-export const GENERATION_PROFILE_V2 = 'ds1tr-gen-v2';
-/** Compact Fog catalog and item-tracking boundary; v1/v2 keep their pinned behavior. */
+/**
+ * Profiles that existed in the 0.x releases and were RETIRED in 1.0.0: `ds1tr-gen-v1` (desktop 0.16.1 behavior) and `ds1tr-gen-v2` (roaming-boss destination safety fixes).
+ * They needed the original FogMod data files, which cannot be bundled or hosted, and the application downloaded them from the Internet. 1.0.0 does not make automatic
+ * Internet connections, so both profiles, their frozen FogHost 0.5.0 and their data are gone: a Seed Code naming one of them is refused as RETIRED_PROFILE (never as "a newer
+ * version"). This list is the ids only; there is no behavior behind them (docs/GENERATION_COMPATIBILITY.md, "Retired profiles").
+ */
+export const RETIRED_GENERATION_PROFILES: readonly string[] = Object.freeze(['ds1tr-gen-v1', 'ds1tr-gen-v2']);
+export const isRetiredGenerationProfile = (id: unknown): boolean => typeof id === 'string' && RETIRED_GENERATION_PROFILES.includes(id);
+/** Compact Fog catalog and item-tracking boundary (the oldest profile this application can still run). */
 export const GENERATION_PROFILE_V3 = 'ds1tr-gen-v3';
 /** Owner-approved roaming-boss fit behavior, with all earlier profiles kept byte-compatible. */
 export const GENERATION_PROFILE_V4 = 'ds1tr-gen-v4';
@@ -62,6 +66,8 @@ export type SeedCodeProblem =
   | 'CHECKSUM'
   | 'UNSUPPORTED_FORMAT'
   | 'UNSUPPORTED_PROFILE'
+  /** The Seed Code names a profile that was retired in 1.0.0 (ds1tr-gen-v1 / v2): it can no longer be reproduced. Not "a newer version". */
+  | 'RETIRED_PROFILE'
   | 'INVALID_SETTINGS';
 
 /** The answer of the decode endpoint (what the app needs to load a Seed Code). */

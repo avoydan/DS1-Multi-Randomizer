@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CURRENT_GENERATION_PROFILE, type GameStateReport, type RunHistoryEntry } from '@ds1tr/contracts';
+import { CURRENT_GENERATION_PROFILE, isRetiredGenerationProfile, type GameStateReport, type RunHistoryEntry } from '@ds1tr/contracts';
 import { SummaryChips, shortSeedCode } from './SeedPanel';
 import { currentLanguage } from './i18n';
 import { formatDateTime } from './i18n/format';
@@ -61,6 +61,8 @@ export function RunHistoryPanel({ entries, gameState, busy, onApply, onRegenerat
         : <div className="history-list" id="run-history-list">
           {entries.map((entry) => {
             const files = Boolean(entry.packageExists);
+            // A world of a retired profile (ds1tr-gen-v1 / v2, removed in 1.0.0) stays in the history: its existing package can still be applied and restored. Its Seed Code can no longer recreate it.
+            const retired = isRetiredGenerationProfile(entry.profile);
             return (
               <div className="history-row" key={entry.id}>
                 <div className="history-main">
@@ -71,12 +73,14 @@ export function RunHistoryPanel({ entries, gameState, busy, onApply, onRegenerat
                   <span className="history-build" title={t('history.buildHint')}>
                     <span className="history-version">{entry.appVersion ? t('history.appVersion', { version: entry.appVersion }) : t('history.appVersionUnknown')}</span>
                     <code className="history-profile">{entry.profile}</code>
-                    {entry.profile !== CURRENT_GENERATION_PROFILE && <span className="history-legacy" title={t('history.legacyHint')}>{t('history.legacy')}</span>}
+                    {retired
+                      ? <span className="history-legacy" title={t('history.retiredHint')}>{t('history.retired')}</span>
+                      : entry.profile !== CURRENT_GENERATION_PROFILE && <span className="history-legacy" title={t('history.legacyHint')}>{t('history.legacy')}</span>}
                   </span>
                 </div>
                 <div className="history-actions">
                   {!files
-                    ? <button className="primary" disabled={busy || !vanilla} title={t('history.regenerateHint')} onClick={() => onRegenerate(entry)}>{t('history.regenerate')}</button>
+                    ? <button className="primary" disabled={busy || !vanilla || retired} title={retired ? t('history.regenerateRetired') : t('history.regenerateHint')} onClick={() => onRegenerate(entry)}>{t('history.regenerate')}</button>
                     : entry.status === 'applied'
                       ? <button className="primary" disabled={busy} onClick={onLaunch}>{t('common.launchGame')}</button>
                       : <button className="primary" disabled={busy || !vanilla} title={vanilla ? '' : t('history.restoreFirst')} onClick={() => onApply(entry)}>{t('history.applyPlay')}</button>}

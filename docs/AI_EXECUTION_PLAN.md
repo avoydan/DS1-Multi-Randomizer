@@ -969,7 +969,7 @@ has been implemented manually, outside this queue. It is not a numbered task
 and changes no task state.
 
 - `tools/fog-host`, FogHost 0.1.0, FogMod re-pinned to `6e6dc78`; backend 0.16.0.
-- The FogMod data root is supplied by the user via `DS1TR_FOG_DATA_ROOT`.
+- The FogMod data root is supplied by the user via `DS1TR_FOG_DATA_ROOT`. (Historical plan; removed from the application in 1.0.0.)
 - Boss randomization + Fog is rejected.
 - Items + Fog is proven on real-format data.
 - Regular enemies + Fog is blocked by an EMEVD merge conflict (open decision).

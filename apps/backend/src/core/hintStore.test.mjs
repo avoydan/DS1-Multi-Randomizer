@@ -13,7 +13,7 @@ const placement = (name, overrides = {}) => ({
   originalLocation: { area: 'Depths', map: 'm10_00_00_00', itemLot: 10 }, randomizedLocation: { area: 'Firelink Shrine', map: 'm10_02_00_00', itemLot: 20 }, ...overrides,
 });
 const placementsDocument = { placements: { items: [placement('Basement Key', { progression: true, keyName: 'basement_key' }), placement('Humanity')], gifts: [], shops: [], enemyDrops: [], bossRewards: [] } };
-const source = { seedCode: 'DS1TR1-AAAA-BBBB', profile: 'ds1tr-gen-v1', createdAt: '2026-10-07T10:00:00.000Z', appVersion: '0.43.0', settings: structuredClone(DEFAULT_GENERATION_SETTINGS) };
+const source = { seedCode: 'DS1TR1-AAAA-BBBB', profile: 'ds1tr-gen-v7', createdAt: '2026-10-07T10:00:00.000Z', appVersion: '0.43.0', settings: structuredClone(DEFAULT_GENERATION_SETTINGS) };
 
 async function runFolder(root, { withPlacements = true } = {}) {
   const folder = await mkdtemp(path.join(root, 'run-'));
@@ -69,7 +69,7 @@ test('an old history entry (no hintsPath) is rebuilt from the placements the run
   const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-hints-'));
   try {
     const { seed } = await runFolder(root);
-    const entry = { id: 'a', createdAt: '2026-01-01T00:00:00.000Z', seedCode: 'DS1TR1-OLD', profile: 'ds1tr-gen-v1', masterSeed: 'm', settings: source.settings, status: 'generated', packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null };
+    const entry = { id: 'a', createdAt: '2026-01-01T00:00:00.000Z', seedCode: 'DS1TR1-OLD', profile: 'ds1tr-gen-v7', masterSeed: 'm', settings: source.settings, status: 'generated', packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null };
     assert.equal(await hintsAvailableFor(entry, root), true);
     const document = await hintsForEntry(entry, root, '0.43.0');
     assert.equal(document.seedCode, 'DS1TR1-OLD');

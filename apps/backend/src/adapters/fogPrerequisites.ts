@@ -17,34 +17,24 @@ import { fogHostRuntimeForProfile, type FogHostRuntimeContract, type GenerationP
 
 const repoRoot = process.env.DS1TR_RUNTIME_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../');
 
-/**
- * Developer/test override: a folder that contains FogMod's `dist` at commit 6e6dc78. Normal users never set it; the
- * application prepares the data itself (worldData.ts).
- */
-export const fogDataRootVariable = 'DS1TR_FOG_DATA_ROOT';
-/** Optional override for the FogHost executable. */
+/** Optional override for the FogHost executable (developers and tests). The world data has no override: the application prepares it itself, locally (worldData.ts). */
 export const fogHostVariable = 'DS1TR_FOG_HOST';
-/** Optional developer override for the frozen v0.5.0 generation host. */
-export const legacyFogHostVariable = 'DS1TR_FOG_HOST_LEGACY';
 export const defaultFogHostExecutable = process.env.DS1TR_RUNTIME_ROOT
   ? path.join(repoRoot, 'tools', 'fog-host', 'FogHost.exe')
   : path.join(repoRoot, 'tools', 'fog-host', 'bin', 'Release', 'net8.0', 'FogHost.exe');
-export const defaultLegacyFogHostExecutable = process.env.DS1TR_RUNTIME_ROOT
-  ? path.join(repoRoot, 'tools', 'fog-host-legacy', 'FogHost.exe')
-  : path.join(repoRoot, 'apps', 'desktop', 'release', 'runtime', 'tools', 'fog-host-legacy', 'FogHost.exe');
 
 export interface FogPrerequisites {
   executablePath: string;
   dataRoot: string;
   readSet: string[];
-  annotationSource: 'legacy-fogmod' | 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
-  /** v0.6.0 exports progression graphs for legacy profiles; generation itself still uses executablePath (v0.5.0). */
+  annotationSource: 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
+  /** The host that exports the progression graph (the same FogHost as `executablePath`). */
   progressionModelExecutablePath: string;
   pristineGameDirectory?: string;
   compactProjection?: CompactFogProjection;
   /** ds1tr-gen-v7: the key items and item lots the upstream fog.txt declares (the item model the Items randomizer follows). */
   upstreamProjection?: UpstreamFogProjection;
-  /** Id of the application-prepared world data set (its folder name); absent when a developer override supplies the data. */
+  /** Id of the application-prepared world data set. */
   worldDataId?: string;
 }
 
@@ -89,23 +79,18 @@ export function worldDataOptionsForProfile(
   cacheRoot = defaultWorldDataCacheRoot(),
 ): WorldDataOptions {
   const upstream = profile.fogAnnotationSource === 'upstream-v7';
-  const compact = profile.fogAnnotationSource !== 'legacy-fogmod';
   const compactDataId = upstream ? upstreamV7WorldDataId
     : profile.fogAnnotationSource === 'compact-v3' ? compactRuntimeWorldDataV3Id
     : profile.fogAnnotationSource === 'compact-v2' ? compactRuntimeWorldDataV2Id : compactRuntimeWorldDataId;
   const runtime = fogHostRuntimeForProfile(profile);
   if (!runtime) throw new Error('The selected generation profile has no supported FogHost runtime contract.');
-  const executablePath = path.resolve(runtime.hostVersion === '0.5.0'
-    ? env[legacyFogHostVariable] || defaultLegacyFogHostExecutable
-    : env[fogHostVariable] || defaultFogHostExecutable);
+  const executablePath = path.resolve(env[fogHostVariable] || defaultFogHostExecutable);
   return {
     cacheRoot,
     pristineDirectory,
-    ...(compact ? {
-      manifest: upstream ? upstreamV7WorldDataManifest : compactRuntimeWorldDataManifest,
-      id: compactDataId,
-      reconstructFiles: (source: string, output: string) => reconstructCompactData(executablePath, source, output, upstream),
-    } : { id: profile.fogEngine.worldDataId }),
+    manifest: upstream ? upstreamV7WorldDataManifest : compactRuntimeWorldDataManifest,
+    id: compactDataId,
+    reconstructFiles: (source: string, output: string) => reconstructCompactData(executablePath, source, output, upstream),
   };
 }
 
@@ -119,22 +104,19 @@ async function names(directory: string): Promise<string[]> {
 }
 
 /**
- * Resolves FogHost and its data root. Without an override the data root is the application's own prepared copy
- * (derived from the pristine snapshot, the files that ship with the application and, for legacy profiles, an already
- * present verified cache; nothing is downloaded, see worldData.ts); the user chooses nothing.
+ * Resolves FogHost and its data root: the application's own prepared copy, derived locally from the pristine snapshot and the files that ship with the
+ * application (nothing is downloaded and nothing external is read, see worldData.ts); the user chooses nothing.
  * FogHost still verifies the data against its pinned hash manifest on every run.
- * Returns null only when there is neither an override nor a preparation context (callers that cannot prepare).
+ * Returns null only when there is no preparation context (callers that cannot prepare).
  */
 export async function resolveFogPrerequisites(
   language: FogLanguage,
   env: NodeJS.ProcessEnv = process.env,
   context?: FogPreparationContext,
 ): Promise<FogPrerequisites | FogPrerequisiteFailure | null> {
-  const configured = env[fogDataRootVariable];
-  if (!configured && !context) return null;
-  const runtime = context?.fogRuntime;
-  if (!runtime || !((runtime.hostVersion === '0.5.0' && runtime.schemaVersion === 2 && runtime.annotationSource === 'legacy-fogmod')
-    || (runtime.hostVersion === '0.6.0' && runtime.schemaVersion === 3 && runtime.annotationSource === 'compact-v1')
+  if (!context) return null;
+  const runtime = context.fogRuntime;
+  if (!runtime || !((runtime.hostVersion === '0.6.0' && runtime.schemaVersion === 3 && runtime.annotationSource === 'compact-v1')
     || (runtime.hostVersion === '0.7.3' && runtime.schemaVersion === 3 && (runtime.annotationSource === 'compact-v2' || runtime.annotationSource === 'compact-v3' || runtime.annotationSource === 'upstream-v7')))) {
     return { failure: {
       code: 'FOG_PROFILE_RUNTIME_INVALID',
@@ -142,12 +124,8 @@ export async function resolveFogPrerequisites(
       technical: 'No supported profile-derived FogHost runtime contract was supplied.',
     } };
   }
-  const hostOverride = runtime.hostVersion === '0.5.0' ? legacyFogHostVariable : fogHostVariable;
-  const defaultHost = runtime.hostVersion === '0.5.0' ? defaultLegacyFogHostExecutable : defaultFogHostExecutable;
-  const executablePath = path.resolve(env[hostOverride] || defaultHost);
-  // Progression model export was added in 0.6.0 as a read-only helper. It may read legacy data,
-  // but the legacy profile's randomized output is always produced by its frozen 0.5.0 executable.
-  const progressionModelExecutablePath = path.resolve(env[fogHostVariable] || defaultFogHostExecutable);
+  const executablePath = path.resolve(env[fogHostVariable] || defaultFogHostExecutable);
+  const progressionModelExecutablePath = executablePath;
   try { await access(executablePath); } catch {
     return { failure: {
       code: 'FOG_HOST_MISSING',
@@ -155,38 +133,28 @@ export async function resolveFogPrerequisites(
       technical: `FogHost executable not found: ${executablePath}`,
     } };
   }
-  let dataRoot: string;
-  let worldDataId: string | undefined;
   const annotationSource = runtime.annotationSource;
-  if (configured) {
-    dataRoot = path.resolve(configured);
-  } else {
-    const prepared = await (context!.prepare ?? prepareWorldData)({
-      cacheRoot: context!.cacheRoot ?? defaultWorldDataCacheRoot(),
-      pristineDirectory: context!.pristineDirectory,
-      ...(annotationSource !== 'legacy-fogmod'
-        ? {
-          manifest: annotationSource === 'upstream-v7' ? upstreamV7WorldDataManifest : compactRuntimeWorldDataManifest,
-          id: annotationSource === 'upstream-v7' ? upstreamV7WorldDataId
-            : annotationSource === 'compact-v3' ? compactRuntimeWorldDataV3Id
-            : annotationSource === 'compact-v2' ? compactRuntimeWorldDataV2Id : compactRuntimeWorldDataId,
-          reconstructFiles: context!.reconstructCompactData
-            ?? ((pristineDirectory: string, outputRoot: string) => reconstructCompactData(executablePath, pristineDirectory, outputRoot, annotationSource === 'upstream-v7')),
-        }
-        : { id: worldDataId }),
-      onProgress: context!.onProgress,
-    });
-    if (!prepared.ok) return { failure: { code: prepared.code, userMessage: prepared.userMessage, technical: prepared.technical } };
-    dataRoot = prepared.root;
-    worldDataId = annotationSource === 'compact-v1' ? 'compact-runtime-offline-v1'
-      : annotationSource === 'upstream-v7' ? upstreamV7WorldDataId
+  const prepared = await (context.prepare ?? prepareWorldData)({
+    cacheRoot: context.cacheRoot ?? defaultWorldDataCacheRoot(),
+    pristineDirectory: context.pristineDirectory,
+    manifest: annotationSource === 'upstream-v7' ? upstreamV7WorldDataManifest : compactRuntimeWorldDataManifest,
+    id: annotationSource === 'upstream-v7' ? upstreamV7WorldDataId
       : annotationSource === 'compact-v3' ? compactRuntimeWorldDataV3Id
-      : annotationSource === 'compact-v2' ? compactRuntimeWorldDataV2Id : path.basename(prepared.root);
-  }
+      : annotationSource === 'compact-v2' ? compactRuntimeWorldDataV2Id : compactRuntimeWorldDataId,
+    reconstructFiles: context.reconstructCompactData
+      ?? ((pristineDirectory: string, outputRoot: string) => reconstructCompactData(executablePath, pristineDirectory, outputRoot, annotationSource === 'upstream-v7')),
+    onProgress: context.onProgress,
+  });
+  if (!prepared.ok) return { failure: { code: prepared.code, userMessage: prepared.userMessage, technical: prepared.technical } };
+  const dataRoot = prepared.root;
+  const worldDataId = annotationSource === 'compact-v1' ? 'compact-runtime-offline-v1'
+    : annotationSource === 'upstream-v7' ? upstreamV7WorldDataId
+    : annotationSource === 'compact-v3' ? compactRuntimeWorldDataV3Id
+    : annotationSource === 'compact-v2' ? compactRuntimeWorldDataV2Id : path.basename(prepared.root);
   const events = await names(path.join(dataRoot, 'dist', 'DS1R', 'event'));
   const maps = await names(path.join(dataRoot, 'dist', 'DS1R', 'map', 'MapStudio'));
   if (annotationSource === 'upstream-v7') {
-    if (!context?.pristineDirectory) return null;
+    if (!context.pristineDirectory) return null;
     try {
       const upstreamProjection = await loadUpstreamFogProjection(executablePath, dataRoot, upstreamV7AnnotationSha256);
       return {
@@ -207,31 +175,27 @@ export async function resolveFogPrerequisites(
       } };
     }
   }
-  if (annotationSource !== 'legacy-fogmod') {
-    if (!context?.pristineDirectory) return null;
-    try {
-      const catalogVersion = runtime.annotationSource === 'compact-v3' ? COMPACT_FOG_CATALOG_V3_VERSION
-        : runtime.annotationSource === 'compact-v2' ? COMPACT_FOG_CATALOG_V2_VERSION : COMPACT_FOG_CATALOG_V1_VERSION;
-      const compactProjection = await loadCompactFogProjection(executablePath, dataRoot, context.pristineDirectory, catalogVersion);
-      return {
-        executablePath,
-        progressionModelExecutablePath,
-        dataRoot,
-        readSet: fogReadSet(events, maps, language),
-        annotationSource,
-        pristineGameDirectory: path.resolve(context.pristineDirectory),
-        compactProjection,
-        ...(worldDataId ? { worldDataId } : {}),
-      };
-    } catch (error) {
-      const technical = error instanceof Error ? error.message : String(error);
-      return { failure: {
-        code: 'FOG_COMPACT_PROJECTION_UNAVAILABLE',
-        userMessage: 'The local fog randomizer catalog could not be prepared. Try again, or check the game files.',
-        technical,
-      } };
-    }
+  if (!context.pristineDirectory) return null;
+  try {
+    const catalogVersion = runtime.annotationSource === 'compact-v3' ? COMPACT_FOG_CATALOG_V3_VERSION
+      : runtime.annotationSource === 'compact-v2' ? COMPACT_FOG_CATALOG_V2_VERSION : COMPACT_FOG_CATALOG_V1_VERSION;
+    const compactProjection = await loadCompactFogProjection(executablePath, dataRoot, context.pristineDirectory, catalogVersion);
+    return {
+      executablePath,
+      progressionModelExecutablePath,
+      dataRoot,
+      readSet: fogReadSet(events, maps, language),
+      annotationSource,
+      pristineGameDirectory: path.resolve(context.pristineDirectory),
+      compactProjection,
+      ...(worldDataId ? { worldDataId } : {}),
+    };
+  } catch (error) {
+    const technical = error instanceof Error ? error.message : String(error);
+    return { failure: {
+      code: 'FOG_COMPACT_PROJECTION_UNAVAILABLE',
+      userMessage: 'The local fog randomizer catalog could not be prepared. Try again, or check the game files.',
+      technical,
+    } };
   }
-  return { executablePath, progressionModelExecutablePath, dataRoot, readSet: fogReadSet(events, maps, language), annotationSource,
-    ...(worldDataId ? { worldDataId } : {}) };
 }

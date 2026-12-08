@@ -2,7 +2,7 @@
 
 ## Current status
 
-- Public Windows releases are **unsigned**. No trusted certificate or approved SignPath project is active. SignPath status is unchanged by the Electron upgrade.
+- Public Windows releases are **unsigned**. No code-signing certificate or signing service is in use ([CODE_SIGNING.md](CODE_SIGNING.md)).
 - An unsigned download can show “Unknown publisher” in Windows SmartScreen and can receive heuristic antivirus warnings. A checksum match establishes file integrity against the published checksum; it does not authenticate the publisher or certify that the program is safe.
 - We do not advise disabling antivirus, adding exclusions, bypassing SmartScreen, packing/obfuscating executables, or using UPX.
 
@@ -10,30 +10,30 @@
 
 `distribution` is a build-time capability separate from the public/internal `channel`. The GitHub distribution is published as a GitHub release (draft first); the Nexus distribution is built for the public channel, remains unsigned and carries no GitHub release metadata (no `app-update.yml`). Neither distribution contains an update mechanism: the application does not check for, download or install updates and makes no request of its own for them (docs/AUTO_UPDATE.md). Both variants keep the same `appId`, product identity, and Electron user-data path, so settings, history, presets, and worlds stay in the existing user profile. Older `settings.json` files that still hold the removed update preferences are read without error and the keys are ignored.
 
-Valid legacy `build-info.json` records without a `distribution` field resolve to `github`. Missing or malformed metadata, or a present but unknown distribution value, resolves to `unavailable`. The distribution is build metadata (logs, release verification, the Nexus page link) and has no effect on runtime behavior: no build of either distribution downloads anything. An unknown value still keeps an unidentified package from being treated as a GitHub build. The distribution setting does not change Electron 44.7.0 or SignPath status.
+Valid legacy `build-info.json` records without a `distribution` field resolve to `github`. Missing or malformed metadata, or a present but unknown distribution value, resolves to `unavailable`. The distribution is build metadata (logs, release verification, the Nexus page link) and has no effect on runtime behavior: no build of either distribution downloads anything. An unknown value still keeps an unidentified package from being treated as a GitHub build. The distribution setting does not change Electron 44.7.0 or the unsigned status.
 
 ## What is distributed
 
 The source of truth is [`tools/release/release-policy.json`](../tools/release/release-policy.json). Paths below are relative to the installed/unpacked app unless noted.
 
-| File | Origin and role | Present signing status | Future SignPath treatment |
+| File | Origin and role | Present signing status | Signing note |
 | --- | --- | --- | --- |
-| `DS1 Multi Randomizer.exe` | Electron executable with this app's name, icon, and resources; Electron itself is upstream | Unsigned in current public builds | Do not sign as a first-party binary without SignPath's written approval; it is based on upstream Electron. Prefer an upstream signature if packaging can preserve one. |
-| `resources/runtime/engines/combined/vendor/tools/DsrDataTool/DsrDataTool.exe` | .NET tool built from the selectively vendored GPL `kellernz1/ds-randomizer` code plus project changes | Unsigned | Approval-dependent modified-upstream binary. A project-controlled public fork/source relationship and the Foundation's other upstream conditions are not yet satisfied/verified. |
-| `resources/runtime/tools/fog-host/FogHost.exe` | Project host compiled with selected, modified FogMod sources and SoulsIds sources | Unsigned | Approval-dependent modified-upstream binary. Do not sign until eligible upstream signed builds, visible fork lineage, and change-review requirements are verified. |
-| `DS1-Multi-Randomizer-<version>-Setup-x64.exe` | Project's electron-builder/NSIS installer | Unsigned | Possible project package candidate, subject to SignPath acceptance of the artifact configuration and its embedded executables. |
-| `DS1-Multi-Randomizer-<version>-Portable-x64.exe` | electron-builder portable wrapper/package | Unsigned | Possible project package candidate, subject to the same review. |
-| `Uninstall DS1 Multi Randomizer.exe` | Generated as part of the NSIS installation | Unsigned | Approval-dependent generated executable; not currently submitted for signing. |
+| `DS1 Multi Randomizer.exe` | Electron executable with this app's name, icon, and resources; Electron itself is upstream | Unsigned in current public builds | Based on upstream Electron; not a first-party binary. If a signing identity is ever added, prefer an upstream signature where packaging can preserve one. |
+| `resources/runtime/engines/combined/vendor/tools/DsrDataTool/DsrDataTool.exe` | .NET tool built from the selectively vendored GPL `kellernz1/ds-randomizer` code plus project changes | Unsigned | Modified-upstream binary (GPL notices and source stay with the package). |
+| `resources/runtime/tools/fog-host/FogHost.exe` | Project host compiled with selected, modified FogMod sources and SoulsIds sources | Unsigned | Modified-upstream binary (Apache-2.0 notices and the change notice stay with the package). |
+| `DS1-Multi-Randomizer-<version>-Setup-x64.exe` | Project's electron-builder/NSIS installer | Unsigned | Project package; signing the wrapper would not sign the executables embedded in it. |
+| `DS1-Multi-Randomizer-<version>-Portable-x64.exe` | electron-builder portable wrapper/package | Unsigned | Project package; same limitation as the Setup. |
+| `Uninstall DS1 Multi Randomizer.exe` | Generated as part of the NSIS installation | Unsigned | Generated executable; would have to be signed before it is embedded. |
 | Electron/Chromium and DirectX runtime DLLs | Upstream runtime files; Microsoft signs `d3dcompiler_47.dll` and `dxil.dll`; Electron's `dxcompiler.dll` is an unsigned Dawn custom build | Retained as provided by Electron; no project signing | Never sign third-party binaries with this project's certificate. Preserve any upstream signature. |
 
-The package also includes source notices and license texts for GPL-3.0-only code, Apache-2.0 FogMod/SoulsIds, and MIT NuGet dependencies. The combined engine and FogHost pin documents list pinned commits, modified files, and third-party terms. Dark Souls Remastered files and FogMod's game-derived `dist/` data are not included. V3 reconstructs its 58 Fog inputs locally from the user's verified game snapshot. GitHub builds can fetch missing pinned legacy inputs for v1/v2 Seed Codes; Nexus builds never fetch upstream Fog data and require a complete, hash-verified legacy cache for those older profiles. See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), [`docs/LICENSING.md`](LICENSING.md), and the two `UPSTREAM_PIN.md` files.
+The package also includes source notices and license texts for GPL-3.0-only code, Apache-2.0 FogMod/SoulsIds, and MIT NuGet dependencies. The combined engine and FogHost pin documents list pinned commits, modified files, and third-party terms. Dark Souls Remastered files and FogMod's game-derived `dist/` data are not included. Every generator profile that remains (v3 to v7) works from files in the package and the user's verified game snapshot: v3 to v6 reconstruct their 58 Fog inputs locally, v7 uses the bundled, unmodified `fog.txt`. No build ever fetches upstream Fog data. See [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), [`docs/LICENSING.md`](LICENSING.md), and the two `UPSTREAM_PIN.md` files.
 
 ## Runtime and installer behavior checked in source
 
 - The installer is per-user and does not request elevation. It creates shortcuts and a per-user uninstall entry. There are no services, scheduled tasks, startup entries, drivers, firewall changes, or hidden persistence.
 - The portable build extracts to a temporary folder when it starts. This is an electron-builder behavior and can attract heuristic attention; it remains available as a secondary download, while the installer is recommended.
 - The backend starts DsrDataTool and FogHost with fixed paths and argument arrays, without a shell. The app also uses fixed `reg query` (game discovery, in the backend), `tasklist` (once before Apply and Restore, in the backend) and `taskkill` (only when the backend does not stop by itself) commands. It does not call PowerShell, `cmd.exe`, `wscript`, `mshta`, `rundll32`, or `certutil`. (The former optional free-cursor helper, a global keyboard hook with a periodic `tasklist` watcher, was removed in 0.43.0; docs/DECISIONS.md.)
-- **No build makes an automatic outbound Internet connection** (docs/NETWORK_AUDIT.md; `release-verify.mjs` checks the built package for it). GitHub builds up to 0.43.0 could download 40 pinned legacy data files from `raw.githubusercontent.com` when a v1/v2 cache was absent or invalid; that download was removed completely on 2026-12-08, so legacy v1/v2 Seed Codes work only when a complete verified copy of their data is already on the computer, and v3 to v7 need no upstream file. There is no update traffic in either distribution. No application data is uploaded to the project.
+- **No build makes an automatic outbound Internet connection** (docs/NETWORK_AUDIT.md; `release-verify.mjs` checks the built package for it). GitHub builds up to 0.43.0 could download 40 pinned legacy data files from `raw.githubusercontent.com` when a v1/v2 cache was absent or invalid; that download was removed, and 1.0.0 retires the v1/v2 generator profiles and the legacy FogHost 0.5.0 altogether (a v1/v2 Seed Code is recognised and refused with an explanatory message; docs/GENERATION_COMPATIBILITY.md). Every remaining profile (v3 to v7) needs no upstream file. There is no update traffic in either distribution. No application data is uploaded to the project.
 - Applying a generated world replaces managed game data only after the user chooses **Apply to game**. The app imports a pristine snapshot for **Restore original game**. Those game-file writes, large self-contained .NET helpers, lack of a signing identity, and portable extraction are expected product behavior, not AV workarounds to remove.
 
 ## Dependency audit and renderer boundary
@@ -85,14 +85,14 @@ Permissions: `id-token: write` lets the step request the Sigstore certificate wi
 
 User check (needs the GitHub CLI; details in the README): `gh attestation verify .\DS1-Multi-Randomizer-X.Y.Z-Setup-x64.exe --repo avoydan/DS1-Multi-Randomizer --signer-workflow avoydan/DS1-Multi-Randomizer/.github/workflows/release.yml`. Maintainers checking a draft add `--source-digest <full 40-character built commit> --deny-self-hosted-runners`.
 
-For the readiness assessment and proposed signed-artifact flow, see [CODE_SIGNING.md](CODE_SIGNING.md). Signing is not enabled by these documents, and the existing unsigned release workflow remains the active path.
+For the signing status and the options considered, see [CODE_SIGNING.md](CODE_SIGNING.md). No signing is configured, and the unsigned release workflow is the only path.
 
 
 ## Local Nexus hardening checkpoint (2026-10-14)
 
 The fresh local Nexus 0.39.0 Setup and Portable pass the release verifier and are unsigned staging artifacts; neither was uploaded. Both artifacts were hash-checked against the generated local manifest. The 168-file unpacked inventory contains the three authored helpers and shipped notices, with no DSR executable, fog.txt, upstream Fog dist, updater metadata, detected secrets, QA fixture data, or pristine game snapshot. Electron is 44.7.0. Production-only npm audit reported zero advisories at the time of the run; development/build-tool findings remain in the full lockfile. These checks are inventory and dependency evidence, not a claim that the application is secure or signed.
 
-Release readiness remains blocked by frozen v1/v2 Fog compatibility: the available golden comparison had 16 v1 Fog output mismatches with FogHost 0.6.0, while the package contains no verified 0.5.0 legacy host. Nexus v3 offline generation and QA-copy Apply/Restore passed. No GitHub release, upload, or signing action was performed.
+(Historical; the v1/v2 profiles and the legacy FogHost were retired in 1.0.0, which removes this blocker.) Release readiness was blocked then by frozen v1/v2 Fog compatibility: the available golden comparison had 16 v1 Fog output mismatches with FogHost 0.6.0, while the package contains no verified 0.5.0 legacy host. Nexus v3 offline generation and QA-copy Apply/Restore passed. No GitHub release, upload, or signing action was performed.
 
 ## SBOM assessment (2026-11-01): deferred
 

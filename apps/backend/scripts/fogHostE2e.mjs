@@ -8,12 +8,11 @@
 // roots (legacy `X.bak` moved over `X`) in the OS temp directory is the "game". Game-derived
 // output and FogMod data never enter the repository.
 //
-// Not part of `npm test`: needs a real installation, built DsrDataTool and FogHost, and
-// network access for the one-time world data download (or DS1TR_FOG_DATA_ROOT as a developer override). By default the
-// run uses the application's own preparation (worldData.ts) in DS1TR_STATE_DIR, exactly like the packaged app.
+// Not part of `npm test`: needs a real installation and built DsrDataTool and FogHost. No network access is involved: the run
+// uses the application's own offline preparation (worldData.ts) in DS1TR_STATE_DIR, exactly like the packaged app.
 //
 // Usage (after `npm run build -w @ds1tr/backend` and building tools/fog-host in Release):
-//   node apps/backend/scripts/fogHostE2e.mjs "<live DSR directory>"   (set DS1TR_STATE_DIR to an empty folder to test the first-run download)
+//   node apps/backend/scripts/fogHostE2e.mjs "<live DSR directory>"   (set DS1TR_STATE_DIR to an empty folder to test the first-run local preparation)
 //   DS1TR_E2E_KEEP=1 keeps the temp directory.
 //   DS1TR_E2E_ENEMIES=0 runs Items + Fog only; DS1TR_E2E_SEED sets the master seed.
 //   DS1TR_E2E_SWEEP=<n> runs <n> seeds (`<DS1TR_E2E_SEED>-<i>`) generation-only and prints
@@ -36,7 +35,6 @@ import { generateRun } from '../dist/core/generationPipeline.js';
 import { currentGenerationProfile } from '../dist/core/generationProfiles.js';
 import { defaultFogHostExecutable, defaultWorldDataCacheRoot } from '../dist/adapters/fogPrerequisites.js';
 import { COMPACT_FOG_CATALOG_V2_FINGERPRINT } from '../dist/adapters/compactFogProjection.js';
-import { worldDataId } from '../dist/adapters/worldData.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const backendPackage = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
@@ -129,9 +127,7 @@ async function attestRun(name, result, workspace, runConfig, diagnostics = null)
   await mkdir(workspace, { recursive: true });
   const workspaceFiles = await treeInventory(workspace);
   const packageFiles = result.ok ? await treeInventory(result.packagePath) : [];
-  const fogDataRoot = process.env.DS1TR_FOG_DATA_ROOT
-    ? path.resolve(process.env.DS1TR_FOG_DATA_ROOT)
-    : path.join(defaultWorldDataCacheRoot(), generationProfile.fogEngine.worldDataId);
+  const fogDataRoot = path.join(defaultWorldDataCacheRoot(), generationProfile.fogEngine.worldDataId);
   const fogDataFiles = await treeInventory(fogDataRoot);
   attestationBase = {
     ...attestationBase,
@@ -340,7 +336,7 @@ async function sweep(count, prefix) {
       // merge touched must be intact. Mismatches in events the combined engine never edited are
       // FogMod's own runtime edits (stock FogMod behavior) and are reported separately.
       const run = spawnSync(process.env.DS1TR_E2E_VERIFY_SKIPS,
-        ['verify-skips', path.join(process.env.DS1TR_FOG_DATA_ROOT || path.join(defaultWorldDataCacheRoot(), worldDataId), 'dist', 'DS1R', 'event'), path.join(result.packagePath, 'event')],
+        ['verify-skips', path.join(defaultWorldDataCacheRoot(), generationProfile.fogEngine.worldDataId, 'dist', 'DS1R', 'event'), path.join(result.packagePath, 'event')],
         { encoding: 'utf8' });
       const mismatched = [...new Set(run.stdout.split(/\r?\n/).filter((l) => l.startsWith('MISMATCH '))
         .map((l) => l.slice(9).split(' ')[0]))];
@@ -407,9 +403,7 @@ try {
       size: (await stat(path.join(source, relativePath))).size,
       sha256,
     })));
-    const fogDataRoot = process.env.DS1TR_FOG_DATA_ROOT
-      ? path.resolve(process.env.DS1TR_FOG_DATA_ROOT)
-      : path.join(defaultWorldDataCacheRoot(), generationProfile.fogEngine.worldDataId);
+    const fogDataRoot = path.join(defaultWorldDataCacheRoot(), generationProfile.fogEngine.worldDataId);
     const fogDataFiles = await treeInventory(fogDataRoot);
     attestationBase = {
       schema: 'ds1tr-ceaseless-e2e-attestation-v2',

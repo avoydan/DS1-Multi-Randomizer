@@ -1,6 +1,6 @@
 {
   "schema": "ds1tr-settings-inventory-2",
-  "generationProfile": "ds1tr-gen-v1",
+  "generationProfile": "ds1tr-gen-v7",
   "counts": {
     "total": 62,
     "drawn": 59,

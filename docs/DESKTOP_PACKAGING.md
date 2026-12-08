@@ -1,12 +1,12 @@
 # Windows desktop packaging
 
-`npm run package:win:github -w @ds1tr/desktop` builds the contracts, backend and desktop, the current .NET 8 tools, and the pinned historical FogHost 0.5.0, stages an isolated runtime, and creates an **unsigned** x64 **installer** (NSIS, per-user, no administrator) and an unsigned **portable** executable under `apps/desktop/release/`, then verifies them (`tools/release/release-verify.mjs`). `npm run package:win` remains a GitHub-flavor alias. The separate `npm run package:win:nexus -w @ds1tr/desktop` target builds public-channel Nexus Setup and Portable artifacts under `apps/desktop/release/nexus/`, clears GitHub publishing metadata, and verifies that the package carries no update mechanism. Neither target publishes or installs anything. Signing, the release mode (`-- --release`), the gate and what users will see are in `docs/RELEASE_TRUST.md`. Build prerequisites are Node/npm and the .NET 8 SDK (`DS1TR_DOTNET_SDK` may point to a specific `dotnet.exe`). The helpers are self-contained, so users need **no** .NET installation; the desktop itself does not need a separate Node installation.
+`npm run package:win:github -w @ds1tr/desktop` builds the contracts, backend and desktop and the current .NET 8 tools, stages an isolated runtime, and creates an **unsigned** x64 **installer** (NSIS, per-user, no administrator) and an unsigned **portable** executable under `apps/desktop/release/`, then verifies them (`tools/release/release-verify.mjs`). `npm run package:win` remains a GitHub-flavor alias. The separate `npm run package:win:nexus -w @ds1tr/desktop` target builds public-channel Nexus Setup and Portable artifacts under `apps/desktop/release/nexus/`, clears GitHub publishing metadata, and verifies that the package carries no update mechanism. Neither target publishes or installs anything. Signing, the release mode (`-- --release`), the gate and what users will see are in `docs/RELEASE_TRUST.md`. Build prerequisites are Node/npm and the .NET 8 SDK (`DS1TR_DOTNET_SDK` may point to a specific `dotnet.exe`). The helpers are self-contained, so users need **no** .NET installation; the desktop itself does not need a separate Node installation.
 
 The installer copies Electron and its `resources/runtime` payload to the install folder; the portable executable extracts them to a temporary folder at every start. The same payload is visible in `release/win-unpacked` for inspection. It includes:
 
 - compiled backend and vendored combined JavaScript core;
-- DsrDataTool and current FogHost 0.7.x (it also generates v3/v4 Compact Fog, byte-identically to the retired 0.6.0 host) as **self-contained win-x64 single-file executables** (about 66 MB each, **not compressed** - a compressed bundle is one block of packer-like data and is decompressed at every start; see `docs/RELEASE_TRUST.md` section 3);
-- frozen FogHost 0.5.0 at `resources/runtime/tools/fog-host-legacy/FogHost.exe`, rebuilt from the exact Git commit/tree in `tools/fog-host-legacy/source-pin.json` during packaging. The package build extracts this history-only source to a temporary directory, verifies its project and runtime versions, publishes it self-contained, smoke-starts it with .NET locations hidden, then removes the temporary source. No duplicate legacy source tree is maintained;
+- DsrDataTool and FogHost 0.7.3 (it also generates v3/v4 Compact Fog, byte-identically to the retired 0.6.0 host) as **self-contained win-x64 single-file executables** (about 66 MB each, **not compressed** - a compressed bundle is one block of packer-like data and is decompressed at every start; see `docs/RELEASE_TRUST.md` section 3);
+- there is exactly one FogHost executable, `resources/runtime/tools/fog-host/FogHost.exe`. The frozen FogHost 0.5.0 that served the retired generator profiles v1/v2 (it was rebuilt from a pinned historical Git commit during packaging) was removed in 1.0.0 together with those profiles; `tools/fog-host-legacy/` no longer exists;
 - the packager smoke-tests every helper with every .NET location hidden (no `DOTNET_ROOT`, a PATH that holds only System32) and fails the build if one does not start;
 - the former optional `GameCursorHelper.exe` free-cursor watcher is **not** part of the package any more (feature removed in 0.43.0 as unnecessary process-management complexity during the system-stall investigation; docs/DECISIONS.md).
 - `@ds1tr/contracts`, which the backend imports at run time. electron-builder never copies a `node_modules` folder through
@@ -18,10 +18,9 @@ world data is prepared by the app (`apps/backend/src/adapters/worldData.ts`, inv
 nothing is ever downloaded (`docs/NETWORK_AUDIT.md`). Profiles v3 to v7: map and parameter files are copied from the verified clean
 snapshot of the player's own installation, the other inputs are rebuilt locally from it, and v7 adds the unmodified FogMod `fog.txt`
 that ships in the package (`tools/fog-host/upstream/`); the data is assembled in a temporary folder and moved into
-`userData/state/world-data/<id>` atomically. Legacy v1/v2 profiles need 59 files, 40 of which are FogMod-authored or edited and cannot be
-bundled: they work only when a complete SHA-256-verified copy already exists in that cache folder, otherwise the app reports
-`WORLD_DATA_LEGACY_UNAVAILABLE`. The player selects no data folder. FogHost still verifies the complete pinned hash manifest
-during generation. `DS1TR_FOG_DATA_ROOT` remains a developer override. `release-verify.mjs` checks the built package for
+`userData/state/world-data/<id>` atomically. There is no other input: the retired v1/v2 profiles needed 40 further FogMod-authored files that cannot
+be bundled, and nothing needing them remains (no download, no cache, no override). The player selects no data folder. FogHost still verifies the complete pinned hash manifest
+during generation. `release-verify.mjs` checks the built package for
 network code and for the bundled data.
 
 Electron starts the backend as a child using its bundled Node mode, an argument vector, a random loopback port, and a per-session API token. It supplies packaged runtime paths through environment variables. The backend owns snapshots, runs, activation and restore under Electron's user-data directory, not the installation directory. The app stops the backend process tree at shutdown. The renderer only calls the typed backend API and selects directories through Electron IPC. The sandboxed preload is compiled as CommonJS (`preload.cts` to `preload.cjs`).
@@ -50,14 +49,11 @@ The backend imports `@ds1tr/contracts` at run time. electron-builder never copie
 
 ## Versioned Fog runtime (desktop 0.39.2)
 
-The Seed Code profile selects the Fog generation executable and request protocol; the app version and the presence of `fog.txt` do not select a host:
+The Seed Code profile selects the Fog request protocol and the accepted host versions; the app version and the presence of `fog.txt` do not select a host. Since 1.0.0 one executable serves every profile and the wire contract is schema 3 only:
 
-| Profile | Generation host | Wire schema | Packaged path |
+| Profile | Accepted FogHost | Wire schema | Packaged path |
 |---|---|---:|---|
-| `ds1tr-gen-v1` / `ds1tr-gen-v2` | FogHost 0.5.0 | 2 | `resources/runtime/tools/fog-host-legacy/FogHost.exe` |
-| `ds1tr-gen-v3` / `ds1tr-gen-v4` | FogHost 0.6.0 required | 3 | `resources/runtime/tools/fog-host/FogHost.exe` (currently built as 0.7.0; profile guard refuses V3/V4) |
-| `ds1tr-gen-v5` | FogHost 0.7.0 | 3 | `resources/runtime/tools/fog-host/FogHost.exe` |
+| `ds1tr-gen-v3` / `ds1tr-gen-v4` | 0.6.0 or 0.7.3 (byte-identical Compact v1 output) | 3 | `resources/runtime/tools/fog-host/FogHost.exe` |
+| `ds1tr-gen-v5` to `ds1tr-gen-v7` | 0.7.3 | 3 | `resources/runtime/tools/fog-host/FogHost.exe` |
 
-The package currently includes the pinned FogHost 0.5.0 for V1/V2 and FogHost 0.7.0 at the Compact-host path for V5. V3/V4 still require FogHost 0.6.0, so their Compact Fog runs are refused by the profile drift guard until a separately pinned 0.6.0 runtime is restored to packaging. Do not relax the profile allow-list to mask this mismatch. Legacy profiles still require their complete hash-verified 59-file data cache. Nexus builds do not download or bundle it, so a v1/v2 Fog run needs that cache already available. V3/v4 use the zero-download Compact v1 path; V5 uses the zero-download Compact v2 path and its own project-owned world-data identity.
-
-FogHost 0.5.0 predates the read-only `progression-model` command. For legacy profiles that use key placement, FogHost 0.6.0 may export this model from the legacy 59-file data root; that helper does not generate or modify Fog outputs. The actual v1/v2 Fog generation request and output still use schema 2 and FogHost 0.5.0. Compact v3-v5 data is never passed to the legacy host.
+The retired profiles `ds1tr-gen-v1` / `ds1tr-gen-v2` (FogHost 0.5.0, wire schema 2) are not served by any executable: a Seed Code of those profiles is refused with a plain message (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). Do not relax the profile allow-list to mask a version mismatch. All remaining profiles use zero-download inputs: Compact v1 to v3 data is rebuilt locally from the player's game, and v7 adds the bundled `fog.txt`.

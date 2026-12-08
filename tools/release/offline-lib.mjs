@@ -17,6 +17,11 @@ export const FORBIDDEN_EVERYWHERE = [
   ['upstream download switch', /allowUpstreamDownloads|worldDataBaseUrl|defaultFetchBytes|\bfetchBytes\b/u],
   ['distribution gate for downloads', /DS1TR_DISTRIBUTION/u],
   ['download error codes', /WORLD_DATA_OFFLINE|WORLD_DATA_DOWNLOAD_CORRUPT/u],
+  // Removed in 1.0.0 together with the generation profiles v1 and v2: the data they needed existed only on the Internet or in an old local cache.
+  ['legacy world-data failure', /WORLD_DATA_LEGACY_UNAVAILABLE/u],
+  ['external Fog data override', /DS1TR_FOG_DATA_ROOT/u],
+  ['legacy FogHost', /DS1TR_FOG_HOST_LEGACY|fog-host-legacy|defaultLegacyFogHostExecutable/u],
+  ['retired upstream data cache', /f394fa536ba9b66d/u],
   ['updater', /\bautoUpdater\b|electron-updater/u],
 ];
 

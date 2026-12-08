@@ -12,10 +12,12 @@ FogHost.exe generate --request <request.json> --response <response.json>
   `docs/FOGHOST_INTEGRATION.md`.
 - Pins and upstream modifications are in `vendor/UPSTREAM_PIN.md`.
 
-## FogMod data root (not bundled)
+## FogMod data root (test harness only; not bundled)
 
-FogMod's `dist/DS1R` files are FromSoftware-derived and are never committed
-or distributed. To supply them:
+The application no longer uses an external FogMod data root (the retired generator
+profiles v1/v2 were its only users; 1.0.0). Only the FogHost data tests below still read
+`DS1TR_FOG_DATA_ROOT`. FogMod's `dist/DS1R` files are FromSoftware-derived and are never committed
+or distributed. To supply them for those tests:
 
 1. Get the folder that contains `dist` from
    https://github.com/thefifthmatt/FogMod at commit `6e6dc78`, for example
@@ -44,7 +46,7 @@ DS1TR_FOG_DATA_ROOT=<fog data> tools/fog-host/tests/bin/Release/net8.0/FogHost.T
 - The Compact Fog regression tests (catalog v3, start reachability, the original hard-lock, the V5 smoke seed, a Ceaseless-rejected world) and the V5/V6
   generation tests need real data: set `DS1TR_COMPACT_DATA_ROOT` (a prepared Compact world-data folder), `DS1TR_PRISTINE_DSR_ROOT` and
   `DS1TR_TEST_GAME_ROOT` (a clean Dark Souls Remastered copy) and `FOGHOST_EXE`. Without them those tests are not run.
-- Annotation sources a request may name: `legacy-fogmod` (profiles v1/v2), `compact-v1` (v3/v4), `compact-v2` (v5, with the frozen Ceaseless post-boss check)
+- Annotation sources a request may name: `legacy-fogmod` (still accepted by the host; no supported profile uses it since the retirement of v1/v2 in 1.0.0), `compact-v1` (v3/v4), `compact-v2` (v5, with the frozen Ceaseless post-boss check)
   and `compact-v3` (v6: physically sound Asylum start, `StartReachabilityValidator`). Acceptance sample for v6:
   `DS1TR_COMPACT_V3_SEEDS=1,2,3 FogHost.Tests.exe compact-v3-seed-sweep`. Design: `docs/COMPACT_FULL_FOG_V3.md`.
 - `upstream-v7` (v7): the original FogMod `dist/fog.txt` (bundled in `upstream/`, see `upstream/PROVENANCE.md`) read unchanged, with the 58 inputs rebuilt from the

@@ -1,5 +1,7 @@
 # DLC audit and the DLC switch
 
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures (`ds1tr-gen-v1.*.json`, `ds1tr-gen-v2.*.json`) and FogHost 0.5.0 cited below were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). This document is kept as the historical record of that work.
+
 Status: implemented (backend 0.45.0, contracts 0.31.0, desktop 0.33.0). Generation profile `ds1tr-gen-v1` is unchanged.
 
 ## What "the DLC" is

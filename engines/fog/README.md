@@ -10,6 +10,7 @@ The backend invokes `FogHost.exe generate --request <json> --response <json>` th
 - `tools/fog-host/FogHost.csproj`
 - `tools/fog-host/bin/Release/net8.0/FogHost.exe`
 
-Fog generation also needs `DS1TR_FOG_DATA_ROOT`: a folder containing FogMod's `dist`
-at `6e6dc78`, supplied by the user (never bundled). See `tools/fog-host/README.md` and
-`docs/FOGHOST_INTEGRATION.md`.
+The application needs no external Fog data folder: the inputs are rebuilt locally from the
+player's own game and the bundled, unmodified `fog.txt` (`docs/FOG_DATA_PROVENANCE.md`). The former
+`DS1TR_FOG_DATA_ROOT` override was removed from the application in 1.0.0; only the C# test
+harness of FogHost still reads it. See `tools/fog-host/README.md` and `docs/FOGHOST_INTEGRATION.md`.
