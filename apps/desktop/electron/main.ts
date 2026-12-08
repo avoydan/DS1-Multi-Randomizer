@@ -133,7 +133,6 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       DS1TR_APP_LOG: desktopLog.file,
       DS1TR_DESKTOP_VERSION: app.getVersion(),
       DS1TR_INSTALL_MODE: installModeOf(app.isPackaged, process.env),
-      DS1TR_DISTRIBUTION: buildDistribution,
       DS1TR_STARTUP_CTX: backendContext(),
     },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
@@ -201,8 +200,11 @@ async function createWindow(): Promise<void> {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      // No automatic outbound connections: on Windows the built-in spellchecker would download hunspell dictionaries from the Chromium CDN.
+      spellcheck: false,
     },
   });
+  win.webContents.session.setSpellCheckerEnabled(false);
   mainWindow = win;
   const developmentRendererUrl = process.env.VITE_DEV_SERVER_URL ?? 'http://127.0.0.1:5173';
   const packagedRendererPath = path.join(currentDirectory, '..', 'dist', 'index.html');

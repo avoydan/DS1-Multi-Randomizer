@@ -10,7 +10,7 @@ test('known technical codes have a plain message without developer terms', () =>
 });
 
 test('messages already written for people pass through without their code prefix', () => {
-  assert.equal(userMessageFor('WORLD_DATA_OFFLINE', 'Check your internet connection and click Retry.'), 'Check your internet connection and click Retry.');
+  assert.equal(userMessageFor('WORLD_DATA_LEGACY_UNAVAILABLE', 'Use a newer Seed Code.'), 'Use a newer Seed Code.');
   assert.equal(userMessageFor('ENEMY_PLACEMENT_CUSTOM_POOL_INVALID', 'ENEMY_PLACEMENT_CUSTOM_POOL_INVALID: no regular slot can take any selected enemy.'), 'no regular slot can take any selected enemy.');
 });
 

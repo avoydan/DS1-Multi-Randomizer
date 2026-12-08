@@ -42,7 +42,7 @@ test('normal use: the data root comes from the application preparation, nothing 
   const result = await resolveFogPrerequisites('ENGLISH', { DS1TR_FOG_HOST_LEGACY: host }, {
     ...legacyContext({ pristineDirectory: 'C:\\pristine' }),
     cacheRoot: 'C:\\cache',
-    prepare: async (options) => { seen.push(options); return { ok: true, root, reused: true, downloaded: 0, derived: 0 }; },
+    prepare: async (options) => { seen.push(options); return { ok: true, root, reused: true, derived: 0 }; },
   });
   assert.equal('failure' in result, false);
   assert.equal(result.dataRoot, path.resolve(root));
@@ -51,21 +51,23 @@ test('normal use: the data root comes from the application preparation, nothing 
     'a v1/v2 generation uses the current host only for read-only progression-model export');
   assert.ok(result.readSet.some((file) => file.endsWith('m10_00_00_00.msb')));
   assert.deepEqual(seen.map((o) => [o.pristineDirectory, o.cacheRoot]), [['C:\\pristine', 'C:\\cache']]);
-  assert.equal(seen[0].allowUpstreamDownloads, false, 'an absent distribution does not grant upstream access');
+  assert.equal('allowUpstreamDownloads' in seen[0], false, 'the preparation options carry no download switch');
 });
 
-test('only the explicit GitHub distribution enables upstream legacy-data downloads', async () => {
+test('no distribution value changes what is prepared: the build flavor has no say in world data', async () => {
   const host = await fakeHost();
   const root = await fakeDataRoot();
-  for (const [distribution, expected] of [['github', true], ['nexus', false], ['invalid', false]]) {
+  const preparations = [];
+  for (const distribution of ['github', 'nexus', 'invalid', undefined]) {
     const seen = [];
-    const result = await resolveFogPrerequisites('ENGLISH', { DS1TR_FOG_HOST_LEGACY: host, DS1TR_DISTRIBUTION: distribution }, {
+    const result = await resolveFogPrerequisites('ENGLISH', { DS1TR_FOG_HOST_LEGACY: host, ...(distribution ? { DS1TR_DISTRIBUTION: distribution } : {}) }, {
       ...legacyContext({ pristineDirectory: 'C:\\pristine' }),
-      prepare: async (options) => { seen.push(options); return { ok: true, root, reused: true, downloaded: 0, derived: 0 }; },
+      prepare: async (options) => { seen.push(options); return { ok: true, root, reused: true, derived: 0 }; },
     });
     assert.equal('failure' in result, false);
-    assert.equal(seen[0].allowUpstreamDownloads, expected, `${distribution} distribution policy`);
+    preparations.push(JSON.stringify(seen[0], (key, value) => (typeof value === 'function' ? 'function' : value)));
   }
+  assert.equal(new Set(preparations).size, 1, 'the same options for every distribution value');
 });
 
 test('world-data preflight selects the Seed Code profile and defaults new runs to the current compact profile', () => {
@@ -75,12 +77,12 @@ test('world-data preflight selects the Seed Code profile and defaults new runs t
   assert.ok(current);
   assert.ok(legacy);
   assert.ok(v5);
-  const nexusEnv = { DS1TR_DISTRIBUTION: 'nexus', DS1TR_FOG_HOST: 'C:\\FogHost.exe', DS1TR_FOG_HOST_LEGACY: 'C:\\FogHost-0.5.0.exe' };
+  const nexusEnv = { DS1TR_FOG_HOST: 'C:\\FogHost.exe', DS1TR_FOG_HOST_LEGACY: 'C:\\FogHost-0.5.0.exe' };
   const compact = worldDataOptionsForProfile(current, 'C:\\Pristine', nexusEnv, 'C:\\Cache');
   assert.equal(compact.id, compactRuntimeWorldDataId);
   assert.equal(compact.manifest, compactRuntimeWorldDataManifest);
   assert.equal(typeof compact.reconstructFiles, 'function');
-  assert.equal(compact.allowUpstreamDownloads, false);
+  assert.equal('allowUpstreamDownloads' in compact, false);
   const compactV2 = worldDataOptionsForProfile(v5, 'C:\\Pristine', nexusEnv, 'C:\\Cache');
   assert.equal(compactV2.id, compactRuntimeWorldDataV2Id);
   assert.equal(compactV2.id, v5.fogEngine.worldDataId);
@@ -94,13 +96,11 @@ test('world-data preflight selects the Seed Code profile and defaults new runs t
   assert.notEqual(compactV3.id, compactRuntimeWorldDataV2Id);
   assert.equal(compactV3.manifest, compactRuntimeWorldDataManifest);
   assert.equal(typeof compactV3.reconstructFiles, 'function');
-  assert.equal(compactV3.allowUpstreamDownloads, false, 'v6 needs no download: its data is reconstructed locally');
+  assert.equal(compactV3.manifest.some((entry) => entry.origin === 'upstream'), false, 'v6 needs no legacy file: its data is reconstructed locally');
   const v1 = worldDataOptionsForProfile(legacy, 'C:\\Pristine', nexusEnv, 'C:\\Cache');
   assert.equal(v1.id, legacy.fogEngine.worldDataId);
-  assert.equal(v1.manifest, undefined);
-  assert.equal(v1.allowUpstreamDownloads, false);
-  const github = worldDataOptionsForProfile(legacy, 'C:\\Pristine', { ...nexusEnv, DS1TR_DISTRIBUTION: 'github' }, 'C:\\Cache');
-  assert.equal(github.allowUpstreamDownloads, true);
+  assert.equal(v1.manifest, undefined, 'v1/v2 keep the pinned legacy manifest; it is satisfied only by an already present verified cache');
+  assert.equal('allowUpstreamDownloads' in v1, false);
 });
 
 test('a developer override (DS1TR_FOG_DATA_ROOT) wins and the application does not prepare anything', async () => {
@@ -117,9 +117,9 @@ test('preparation failures keep the plain message for the person and the exact r
   const host = await fakeHost();
   const result = await resolveFogPrerequisites('ENGLISH', { DS1TR_FOG_HOST_LEGACY: host }, {
     ...legacyContext({ pristineDirectory: 'C:\\pristine' }),
-    prepare: async () => ({ ok: false, code: 'WORLD_DATA_OFFLINE', userMessage: 'Check your internet connection and click Retry.', technical: 'https://raw.githubusercontent.com/...: ENOTFOUND' }),
+    prepare: async () => ({ ok: false, code: 'WORLD_DATA_LEGACY_UNAVAILABLE', userMessage: 'Use a newer Seed Code.', technical: 'The legacy Fog data cache is incomplete or invalid (missing dist/fog.txt).' }),
   });
-  assert.deepEqual(result.failure, { code: 'WORLD_DATA_OFFLINE', userMessage: 'Check your internet connection and click Retry.', technical: 'https://raw.githubusercontent.com/...: ENOTFOUND' });
+  assert.deepEqual(result.failure, { code: 'WORLD_DATA_LEGACY_UNAVAILABLE', userMessage: 'Use a newer Seed Code.', technical: 'The legacy Fog data cache is incomplete or invalid (missing dist/fog.txt).' });
 });
 
 test('missing packaged legacy and current hosts fail closed without cross-version fallback', async () => {

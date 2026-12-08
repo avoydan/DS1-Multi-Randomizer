@@ -106,7 +106,6 @@ export function worldDataOptionsForProfile(
       id: compactDataId,
       reconstructFiles: (source: string, output: string) => reconstructCompactData(executablePath, source, output, upstream),
     } : { id: profile.fogEngine.worldDataId }),
-    allowUpstreamDownloads: env.DS1TR_DISTRIBUTION === 'github',
   };
 }
 
@@ -121,7 +120,8 @@ async function names(directory: string): Promise<string[]> {
 
 /**
  * Resolves FogHost and its data root. Without an override the data root is the application's own prepared copy
- * (derived from the pristine snapshot plus a verified one-time download, see worldData.ts); the user chooses nothing.
+ * (derived from the pristine snapshot, the files that ship with the application and, for legacy profiles, an already
+ * present verified cache; nothing is downloaded, see worldData.ts); the user chooses nothing.
  * FogHost still verifies the data against its pinned hash manifest on every run.
  * Returns null only when there is neither an override nor a preparation context (callers that cannot prepare).
  */
@@ -174,7 +174,6 @@ export async function resolveFogPrerequisites(
             ?? ((pristineDirectory: string, outputRoot: string) => reconstructCompactData(executablePath, pristineDirectory, outputRoot, annotationSource === 'upstream-v7')),
         }
         : { id: worldDataId }),
-      allowUpstreamDownloads: env.DS1TR_DISTRIBUTION === 'github',
       onProgress: context!.onProgress,
     });
     if (!prepared.ok) return { failure: { code: prepared.code, userMessage: prepared.userMessage, technical: prepared.technical } };

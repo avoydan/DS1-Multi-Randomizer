@@ -1,15 +1,18 @@
-﻿// World-randomizer data ("Fog data root") that DS1TR prepares itself. Nothing here is chosen by the user.
+﻿// World-randomizer data ("Fog data root") that DS1TR prepares itself. Nothing here is chosen by the user and nothing is
+// ever downloaded: this module performs no network access of any kind.
 //
 // FogHost reads exactly 59 files from a data root (tools/fog-host/src/DataRoot.cs is the authority and verifies every
 // one of them on every run). Where they come from, established by comparing them with a clean Dark Souls Remastered
 // installation (docs/FOG_DATA_PROVENANCE.md):
 //   - 'game': 18 map files (.msb) and GameParam are byte-identical to the clean installation. They are copied from the
-//     verified pristine snapshot, never downloaded, and a different game build is reported as unsupported.
-//   - 'upstream': fog.txt, 4 layouts, 18 event files and 17 talk files exist only in FogMod's repository at the pinned
-//     commit (the event and talk files are FromSoftware data edited by the FogMod author and differ from the clean
-//     installation). DS1TR does not bundle or host them: the app fetches them once, over HTTPS, from the upstream
-//     repository at the pinned commit, verifies each SHA-256 and keeps them in its own cache.
-// Only static data is ever fetched; nothing downloaded is executed.
+//     verified pristine snapshot and a different game build is reported as unsupported.
+//   - 'reconstructed': Compact EMEVD, talk and layout files, rebuilt locally from the same snapshot (profiles v3 and later).
+//   - 'bundled': fog.txt of profile v7, which ships with the application (tools/fog-host/upstream/PROVENANCE.md).
+//   - 'upstream': fog.txt, 4 layouts, 18 event files and 17 talk files of the legacy profiles v1 and v2. They exist only in
+//     FogMod's repository at the pinned commit; the event and talk files are FromSoftware data edited by the FogMod author,
+//     so DS1TR can neither bundle nor host them. They are never fetched: a legacy Seed Code can be generated only when a
+//     complete, hash-verified copy already exists in the local cache (or is named by DS1TR_FOG_DATA_ROOT). Otherwise
+//     preparation fails with WORLD_DATA_LEGACY_UNAVAILABLE.
 
 import { createHash, randomBytes } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
@@ -20,7 +23,6 @@ import { COMPACT_FOG_CATALOG_V1_FINGERPRINT, COMPACT_FOG_CATALOG_V1_VERSION, COM
 const defaultBundledRoot = process.env.DS1TR_RUNTIME_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../');
 
 export const worldDataSourceCommit = '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f';
-export const worldDataBaseUrl = `https://raw.githubusercontent.com/thefifthmatt/FogMod/${worldDataSourceCommit}/`;
 
 export type WorldDataKind = 'fog-annotations' | 'layout' | 'event' | 'talk' | 'map' | 'param';
 
@@ -30,7 +32,7 @@ export interface WorldDataEntry {
   /** SHA-256 of the content; text files are hashed after CRLF -> LF normalization (as FogHost does). */
   sha256: string;
   text: boolean;
-  /** Size of the file as the upstream repository serves it (used as a download bound). */
+  /** Size in bytes of the file in the upstream repository (informational; verification uses the SHA-256). */
   size: number;
   kind: WorldDataKind;
   origin: 'game' | 'upstream' | 'reconstructed' | 'bundled';
@@ -226,8 +228,6 @@ export type WorldDataFailureCode =
   | 'WORLD_DATA_GAME_FILES'
   | 'WORLD_DATA_RECONSTRUCTION_FAILED'
   | 'WORLD_DATA_LEGACY_UNAVAILABLE'
-  | 'WORLD_DATA_OFFLINE'
-  | 'WORLD_DATA_DOWNLOAD_CORRUPT'
   | 'WORLD_DATA_WRITE_FAILED';
 
 export interface WorldDataFailure {
@@ -240,7 +240,7 @@ export interface WorldDataFailure {
 }
 
 export type WorldDataResult =
-  | { ok: true; root: string; reused: boolean; downloaded: number; derived: number }
+  | { ok: true; root: string; reused: boolean; derived: number }
   | WorldDataFailure;
 
 export interface WorldDataProgress { fraction: number; message: string }
@@ -251,18 +251,12 @@ export interface WorldDataOptions {
   /** Verified clean snapshot of the installation, the source of every 'game' file. */
   pristineDirectory: string;
   manifest?: readonly WorldDataEntry[];
-  baseUrl?: string;
   id?: string;
-  /** Replaceable for tests; the default uses HTTPS `fetch` with a timeout. */
-  fetchBytes?: (url: string, maxBytes: number) => Promise<Uint8Array>;
-  /** Only an explicitly identified GitHub distribution may fetch legacy upstream data. */
-  allowUpstreamDownloads?: boolean;
   /** Application root that holds the bundled files (default: the runtime root, or the repository root in development). */
   bundledRoot?: string;
   /** Builds Compact EMEVD, talk and layout inputs from the verified pristine game snapshot. */
   reconstructFiles?: (pristineDirectory: string, outputRoot: string) => Promise<void>;
   onProgress?: (progress: WorldDataProgress) => void;
-  attempts?: number;
 }
 
 export interface WorldDataVerification { ok: boolean; missing: string[]; altered: string[]; unexpected: string[] }
@@ -290,31 +284,19 @@ export async function verifyWorldDataRoot(root: string, manifest: readonly World
   return { ok: missing.length === 0 && altered.length === 0 && unexpected.length === 0, missing, altered, unexpected };
 }
 
-async function defaultFetchBytes(url: string, maxBytes: number): Promise<Uint8Array> {
-  if (!url.startsWith('https://')) throw new Error('Only HTTPS sources are allowed.');
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000), redirect: 'follow' });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const declared = Number(response.headers.get('content-length') ?? '0');
-  if (declared > maxBytes) throw new Error(`Response of ${declared} bytes exceeds the ${maxBytes} byte bound.`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  if (bytes.length > maxBytes) throw new Error(`Response of ${bytes.length} bytes exceeds the ${maxBytes} byte bound.`);
-  return bytes;
-}
-
 const pending = new Map<string, Promise<WorldDataResult>>();
 
 /**
- * Makes sure a verified data root exists in the application cache and returns it. A valid cache is reused without any
- * network access. Otherwise the set is assembled in a temporary folder next to it (game files copied from the pristine
- * snapshot, the rest downloaded and hash-checked), verified as a whole, and moved into place atomically. The live
- * installation is never touched. Concurrent calls for the same cache share one run.
+ * Makes sure a verified data root exists in the application cache and returns it. A valid cache is reused. Otherwise the
+ * set is assembled in a temporary folder next to it (game files copied from the pristine snapshot, bundled files copied
+ * from the application, Compact files rebuilt locally), verified as a whole, and moved into place atomically. Nothing is
+ * ever downloaded. The live installation is never touched. Concurrent calls for the same cache share one run.
  */
 export function prepareWorldData(options: WorldDataOptions): Promise<WorldDataResult> {
-  const allowUpstreamDownloads = options.allowUpstreamDownloads ?? process.env.DS1TR_DISTRIBUTION === 'github';
-  const key = `${path.resolve(options.cacheRoot, options.id ?? worldDataId)}|upstream=${allowUpstreamDownloads}`;
+  const key = path.resolve(options.cacheRoot, options.id ?? worldDataId);
   const running = pending.get(key);
   if (running) return running;
-  const promise = assemble({ ...options, allowUpstreamDownloads }).finally(() => pending.delete(key));
+  const promise = assemble(options).finally(() => pending.delete(key));
   pending.set(key, promise);
   return promise;
 }
@@ -326,9 +308,6 @@ function failure(code: WorldDataFailureCode, userMessage: string, technical: str
 async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
   const manifest = options.manifest ?? worldDataManifest;
   const id = options.id ?? worldDataId;
-  const baseUrl = options.baseUrl ?? worldDataBaseUrl;
-  const fetchBytes = options.fetchBytes ?? defaultFetchBytes;
-  const attempts = options.attempts ?? 3;
   const report = (fraction: number, message: string): void => options.onProgress?.({ fraction, message });
   const root = path.join(options.cacheRoot, id);
 
@@ -336,24 +315,23 @@ async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
   const current = await verifyWorldDataRoot(root, manifest);
   if (current.ok) {
     report(1, 'Fog randomizer data is ready.');
-    return { ok: true, root, reused: true, downloaded: 0, derived: 0 };
+    return { ok: true, root, reused: true, derived: 0 };
   }
 
-  if (options.allowUpstreamDownloads !== true && manifest.some((entry) => entry.origin === 'upstream')) {
+  if (manifest.some((entry) => entry.origin === 'upstream')) {
     const problems = [
       ...current.missing.map((entry) => `missing ${entry}`),
       ...current.altered.map((entry) => `altered ${entry}`),
       ...current.unexpected.map((entry) => `unexpected ${entry}`),
     ];
     return failure('WORLD_DATA_LEGACY_UNAVAILABLE',
-      'This Seed Code needs legacy Fog data that is not available in the local cache. This distribution does not download legacy Fog files; use a GitHub build to prepare this Seed Code.',
-      `Legacy Fog cache is incomplete or invalid (${problems.join('; ') || 'verification failed'}); upstream download is disabled for this distribution.`);
+      'This Seed Code needs older Fog data that is not part of this application and is never downloaded. It cannot be generated here; use a newer Seed Code instead.',
+      `The legacy Fog data cache is incomplete or invalid (${problems.join('; ') || 'verification failed'}); legacy upstream files are not bundled and DS1 Multi Randomizer never downloads them.`);
   }
 
   const staging = path.join(options.cacheRoot, `.preparing-${randomBytes(6).toString('hex')}`);
   try {
     await mkdir(staging, { recursive: true });
-    let downloaded = 0;
     let derived = 0;
     const needed = manifest.length;
     let done = 0;
@@ -430,32 +408,10 @@ async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
       done += reconstructedEntries.length;
     }
 
-    const toDownload = manifest.filter((candidate) => candidate.origin === 'upstream' && !reusable.has(candidate.path));
-    let next = 0;
-    let firstFailure: WorldDataFailure | null = null;
-    const worker = async (): Promise<void> => {
-      while (firstFailure === null) {
-        const entry = toDownload[next];
-        next += 1;
-        if (!entry) return;
-        const result = await download(entry, baseUrl, fetchBytes, attempts);
-        if ('failure' in result) {
-          firstFailure ??= result.failure;
-          return;
-        }
-        await place(entry, result.bytes);
-        downloaded += 1;
-        done += 1;
-        report(0.2 + 0.7 * (done / needed), 'Downloading required fog randomizer data...');
-      }
-    };
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    if (firstFailure) return firstFailure;
-
     report(0.92, 'Verifying fog randomizer data...');
     const verification = await verifyWorldDataRoot(staging, manifest);
     if (!verification.ok) {
-      return failure('WORLD_DATA_DOWNLOAD_CORRUPT', 'The fog randomizer data could not be verified. Click Retry; if it keeps failing, check your internet connection.',
+      return failure('WORLD_DATA_RECONSTRUCTION_FAILED', 'The fog randomizer data could not be verified. Try again, or verify the game files in Steam.',
         `Prepared set failed verification: missing ${verification.missing.join(', ') || 'none'}; altered ${verification.altered.join(', ') || 'none'}; unexpected ${verification.unexpected.join(', ') || 'none'}.`);
     }
 
@@ -472,36 +428,11 @@ async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
     }
     if (movedAside) await rm(aside, { recursive: true, force: true }).catch(() => undefined);
     report(1, 'Fog randomizer data is ready.');
-    return { ok: true, root, reused: false, downloaded, derived };
+    return { ok: true, root, reused: false, derived };
   } catch (error) {
     return failure('WORLD_DATA_WRITE_FAILED', 'The fog randomizer data could not be prepared. Check that the disk has free space and try again.',
       error instanceof Error ? error.message : String(error));
   } finally {
     await rm(staging, { recursive: true, force: true }).catch(() => undefined);
   }
-}
-
-async function download(
-  entry: WorldDataEntry, baseUrl: string, fetchBytes: NonNullable<WorldDataOptions['fetchBytes']>, attempts: number,
-): Promise<{ bytes: Uint8Array } | { failure: WorldDataFailure }> {
-  const url = baseUrl + entry.path;
-  const bound = Math.max(entry.size * 2, 65536);
-  let lastError = '';
-  let corrupt = false;
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      const bytes = await fetchBytes(url, bound);
-      const actual = hashWorldDataContent(bytes, entry.text);
-      if (actual === entry.sha256) return { bytes };
-      corrupt = true;
-      lastError = `content hash ${actual} does not match the expected ${entry.sha256}`;
-    } catch (error) {
-      corrupt = false;
-      lastError = error instanceof Error ? error.message : String(error);
-    }
-    if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
-  }
-  return corrupt
-    ? { failure: failure('WORLD_DATA_DOWNLOAD_CORRUPT', 'The fog randomizer data arrived damaged. Click Retry.', `${url}: ${lastError}`) }
-    : { failure: failure('WORLD_DATA_OFFLINE', 'The fog randomizer files could not be prepared. Check your internet connection and click Retry.', `${url}: ${lastError}`) };
 }

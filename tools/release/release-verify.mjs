@@ -22,6 +22,8 @@ import {
   exists, listFiles, parseArguments, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File,
 } from './release-lib.mjs';
 import { checkLatestYml, findSecrets, findUpdaterTraces, isConfiguredSource, parseBuilderPublish, parseFlatYaml, sha512Base64, versionOfTag } from './update-lib.mjs';
+import { FORBIDDEN_EVERYWHERE, findJsOfflineViolations } from './offline-lib.mjs';
+import { pathToFileURL } from 'node:url';
 
 const { flags, values } = parseArguments(process.argv.slice(2));
 const requireSignature = flags.has('require-signature');
@@ -203,6 +205,48 @@ if (await exists(asarFile)) {
   if (asarEntries.some((entry) => /(^|\/)node_modules\/electron-updater\//u.test(entry))) fail('updates', 'app.asar contains the electron-updater library');
   for (const trace of findUpdaterTraces(asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
 } else fail('updates', 'resources/app.asar is missing');
+
+// ---- offline runtime (docs/SECURITY_AND_PRIVACY.md, docs/NETWORK_AUDIT.md) ----------------------------------------------------------------
+// The shipped runtime makes no automatic outbound Internet connection, so the package must hold no download code, no remote data URL and no network client, and every file the
+// world randomizer needs that is not derived from the player's own game must be inside the package. The same rules as apps/desktop/electron/offlineRuntime.test.mjs, applied to the build.
+if (await exists(asarFile)) {
+  const asar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
+  const mainJs =asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8');
+  for (const name of findJsOfflineViolations(mainJs)) fail('offline', `the packaged main.js has an outbound-network trace (${name})`);
+  if (!/spellcheck:\s*false/u.test(mainJs) || !/setSpellCheckerEnabled\(\s*false\s*\)/u.test(mainJs)) fail('offline', 'the packaged main.js does not switch the Electron spellchecker off (it would download dictionaries from the Chromium CDN)');
+  // The renderer bundle is minified and may call fetch (loopback API only): only hosts and download plumbing are checked in it.
+  for (const nativeEntry of asar.listPackage(asarFile).filter((name) => /^dist\/assets\/[^/]+\.js$/u.test(name.split('\\').join('/').replace(/^\//u, '')))) {
+    const entry = nativeEntry.split('\\').join('/').replace(/^\//u, '');
+    // asar.extractFile wants the archive's own (platform) separators, so the raw listing name is used.
+    const bundle = asar.extractFile(asarFile, nativeEntry.replace(/^[\\/]/u, '')).toString('utf8');
+    for (const [name, pattern] of FORBIDDEN_EVERYWHERE) if (pattern.test(bundle)) fail('offline', `the packaged renderer bundle ${entry} has an outbound-network trace (${name})`);
+  }
+}
+const runtimeJavaScript = files.filter((relative) => /^resources\/runtime\/(apps\/backend\/dist|engines\/combined\/vendor\/src)\/.*\.(js|mjs|cjs)$/u.test(relative.split('\\').join('/')));
+if (runtimeJavaScript.length < 30) fail('offline', `only ${runtimeJavaScript.length} runtime JavaScript files were found to scan; the package layout changed`);
+for (const relative of runtimeJavaScript) {
+  for (const name of findJsOfflineViolations(await readFile(path.join(unpacked, relative), 'utf8'))) fail('offline', `the packaged ${relative.split('\\').join('/')} has an outbound-network trace (${name})`);
+}
+{
+  const builtWorldData = path.join(repositoryRoot, 'apps', 'backend', 'dist', 'adapters', 'worldData.js');
+  const packagedWorldData = path.join(unpacked, 'resources', 'runtime', 'apps', 'backend', 'dist', 'adapters', 'worldData.js');
+  if (!(await exists(builtWorldData))) fail('offline', 'apps/backend/dist is not built; build the backend before verifying a package');
+  else if (!(await exists(packagedWorldData))) fail('offline', 'the packaged backend has no worldData.js');
+  else {
+    const built = await import(pathToFileURL(builtWorldData).href);
+    if (!(await readFile(builtWorldData)).equals(await readFile(packagedWorldData))) fail('offline', 'the packaged worldData.js differs from the one built from this source tree');
+    for (const [label, manifest] of [['Compact runtime (v3 to v6)', built.compactRuntimeWorldDataManifest], ['upstream V7', built.upstreamV7WorldDataManifest]]) {
+      const upstream = manifest.filter((entry) => entry.origin === 'upstream');
+      if (upstream.length > 0) fail('offline', `the ${label} data set needs ${upstream.length} upstream file(s) that the package cannot contain`);
+      for (const entry of manifest.filter((candidate) => candidate.origin === 'bundled')) {
+        const shipped = path.join(unpacked, 'resources', 'runtime', ...entry.bundledPath.split('/'));
+        if (!(await exists(shipped))) { fail('offline', `the ${label} data set needs ${entry.bundledPath}, which is not in the package`); continue; }
+        if (built.hashWorldDataContent(await readFile(shipped), entry.text) !== entry.sha256) fail('offline', `the packaged ${entry.bundledPath} does not match its pinned SHA-256`);
+      }
+    }
+    if (!findings.some((finding) => finding.area === 'offline' && finding.level === 'FAIL')) note('offline', 'the packaged runtime has no outbound-network code; Compact (v3 to v6) and V7 data sets are complete from the package and the player\'s own game files; legacy v1/v2 data is not bundled and never fetched');
+  }
+}
 const secretTargets = [appUpdateFile, buildInfoFile, latestFile, path.join(unpacked, 'resources', 'app.asar')];
 for (const target of secretTargets) if (await exists(target)) {
   const hits = findSecrets((await readFile(target)).toString('latin1'));

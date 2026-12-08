@@ -1141,7 +1141,7 @@ Verification (all on real-format data):
 The data root is no longer supplied by the user. `apps/backend/src/adapters/worldData.ts` assembles it in
 `<state>/world-data/<id>` and the pipeline passes that folder as `fogDataRoot`; the request schema and FogHost's
 verification are unchanged. 19 files (18 `.msb`, `GameParam.parambnd.dcx`) are copied from the verified pristine snapshot;
-the other 40 are fetched once from the pinned FogMod commit and hash-checked. The per-file inventory, the comparison with a
+the other 40 (legacy profiles v1/v2 only) are FogMod data that is not bundled and, since 2026-12-08, never fetched: they are used only from an already present, hash-verified local cache. The per-file inventory, the comparison with a
 clean installation and the redistribution decision are in `docs/FOG_DATA_PROVENANCE.md`. `DS1TR_FOG_DATA_ROOT` is a
 developer override. FogHost and DsrDataTool are shipped as self-contained single-file executables (`docs/DESKTOP_PACKAGING.md`).
 

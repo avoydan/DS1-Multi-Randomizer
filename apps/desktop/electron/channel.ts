@@ -26,7 +26,8 @@ export function parseNexusPageUrl(value: unknown): string | null {
 
 /**
  * Reads the immutable build flavor. A schema-valid legacy record with no distribution is a GitHub build;
- * malformed metadata or an explicit unknown distribution is the "unavailable" distribution (the backend then never downloads anything).
+ * malformed metadata or an explicit unknown distribution is the "unavailable" distribution. The distribution is build metadata
+ * (logs, release verification, the Nexus page link); no runtime behavior, and in particular no network access, depends on it.
  */
 export function parseRuntimeBuildInfo(buildInfoText: string | null): RuntimeBuildInfo {
   const safe: RuntimeBuildInfo = { channel: 'public', distribution: 'unavailable', nexusPageUrl: null };

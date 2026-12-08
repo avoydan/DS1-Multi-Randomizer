@@ -386,15 +386,15 @@ test('a fog randomizer preparation failure is shown in plain language; the exact
   const events = [];
   const result = await generateRun({ config: config(game, true), workspacePath: workspace }, (event) => events.push(event), {
     getPristineSource: async () => ({ directory: pristine }),
-    getFogPrerequisites: async () => ({ failure: { code: 'WORLD_DATA_OFFLINE', userMessage: 'The fog randomizer files could not be prepared. Check your internet connection and click Retry.', technical: 'https://raw.githubusercontent.com/x: ENOTFOUND' } }),
+    getFogPrerequisites: async () => ({ failure: { code: 'WORLD_DATA_LEGACY_UNAVAILABLE', userMessage: 'This Seed Code needs older Fog data that is not part of this application and is never downloaded. It cannot be generated here; use a newer Seed Code.', technical: 'The legacy Fog data cache is incomplete or invalid (missing dist/fog.txt).' } }),
     combined: async () => { throw new Error('unexpected'); },
   });
   assert.equal(result.ok, false);
-  assert.equal(result.code, 'WORLD_DATA_OFFLINE');
-  assert.match(result.message, /internet connection/u);
-  assert.doesNotMatch(result.message, /ENOTFOUND|githubusercontent|dist|FogMod|FogHost/u);
-  assert.ok(events.some((event) => event.type === 'log' && /ENOTFOUND/u.test(event.message)), 'details are logged');
-  assert.ok(result.manifest.validation.some((line) => /WORLD_DATA_OFFLINE.*ENOTFOUND/u.test(line)), 'details are kept in the manifest');
+  assert.equal(result.code, 'WORLD_DATA_LEGACY_UNAVAILABLE');
+  assert.match(result.message, /never downloaded/u);
+  assert.doesNotMatch(result.message, /dist\/|githubusercontent|FogMod|FogHost/u);
+  assert.ok(events.some((event) => event.type === 'log' && /missing dist\/fog\.txt/u.test(event.message)), 'details are logged');
+  assert.ok(result.manifest.validation.some((line) => /WORLD_DATA_LEGACY_UNAVAILABLE.*missing dist\/fog\.txt/u.test(line)), 'details are kept in the manifest');
 }));
 
 test('the preparation step receives the verified pristine snapshot and reports progress in plain language', async () => fixture(async ({ game, pristine, workspace }) => {
