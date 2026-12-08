@@ -52,6 +52,13 @@
     "preparingFog": "Przygotowywanie randomizera mgieł"
   },
   "progressAria": "Postęp",
+  "generationFailed": {
+    "title": "Nie udało się utworzyć świata",
+    "exhausted": "Randomizer przejść i mgieł nie znalazł poprawnego układu po wszystkich próbach.",
+    "hint": "Każda próba używa nowego seeda. Możesz spróbować ponownie albo zmienić ustawienia mgieł lub rozmieszczenie kluczy.",
+    "worldKept": "Nie udało się utworzyć nowego świata. Obecnie zastosowana gra pozostała bez zmian.",
+    "retry": "Spróbuj ponownie"
+  },
   "run": {
     "randomize": "Generuj świat",
     "chooseSettings": "Wybierz ustawienia, a potem kliknij Generuj świat.",

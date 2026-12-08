@@ -155,6 +155,7 @@ export function buildDiagnostics(input: DiagnosticsInput): Diagnostics {
       lastApply: summarize(operations.apply, runRoot),
       lastRestore: summarize(operations.restore, runRoot),
       lastFailure: summarize(operations.lastFailure, runRoot),
+      resolvedFailure: summarize(operations.resolvedFailure, runRoot),
     },
     release: {
       signing: signingStateOf(input.build, input.installMode),

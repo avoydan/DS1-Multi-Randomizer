@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { access, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { generateRun as runGeneration } from '../../dist/core/generationPipeline.js';
 import { resolveGenerationProfile } from '../../dist/core/generationProfiles.js';
 import { legacyFogTrackedItems } from '../../dist/adapters/legacyFogTrackedItems.js';
+import { AppLogger } from '../../dist/core/appLog.js';
+import { GameStateAuthority } from '../../dist/core/gameState.js';
+import { OperationTracker, readOperationStore } from '../../dist/core/operations.js';
 
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -630,4 +633,173 @@ test('with the fog randomizer off, exhausted key placement retries report the ke
   assert.equal(result.code, 'KEY_PLACEMENT_UNSATISFIABLE');
   assert.ok(calls >= 2 && calls <= 20, `bounded (${calls} attempts)`);
   assert.equal(result.manifest.attempts.length, calls, 'every attempt is recorded');
+}));
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Generation state semantics (1.0.0 gate, docs/GENERATION_STATE.md): a generation is atomic. A run that succeeds after rejected attempts is a plain success; only a run whose every
+// allowed attempt failed is a failure, and then there is no world, no package, no Apply and the applied game is untouched. A later success makes an earlier failure history.
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+const gsVanilla = {
+  'DarkSoulsRemastered.exe': 'exe-v1',
+  'param/GameParam/GameParam.parambnd.dcx': 'param',
+  'map/MapStudio/m10_00_00_00.msb': 'msb-a',
+  'event/m10_00_00_00.emevd.dcx': 'event-a',
+  'script/aiCommon.luabnd.dcx': 'lua',
+};
+async function gsWriteTree(rootDirectory, files) {
+  for (const [relative, content] of Object.entries(files)) {
+    const target = path.join(rootDirectory, ...relative.split('/'));
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, content);
+  }
+}
+async function gsTreeHashes(directory, base = directory) {
+  const result = {};
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) Object.assign(result, await gsTreeHashes(target, base));
+    else result[path.relative(base, target).replaceAll('\\', '/')] = sha(await readFile(target));
+  }
+  return result;
+}
+async function gsFindFiles(directory, name) {
+  const found = [];
+  for (const entry of await readdir(directory, { withFileTypes: true }).catch(() => [])) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) found.push(...await gsFindFiles(target, name));
+    else if (entry.name === name) found.push(target);
+  }
+  return found;
+}
+async function gsFogPackage(rootDirectory, snapshotId, files) {
+  const directory = path.join(rootDirectory, 'package-a');
+  await gsWriteTree(directory, files);
+  const manifest = {
+    schemaVersion: 1, appVersion: 'test', game: 'DSR', masterSeed: 'seed-a', pristineSnapshotId: snapshotId, gameTreeRoot: '', options: {}, attempts: [], engines: {}, validation: [],
+    files: Object.entries(files).map(([file, content]) => ({ path: file, size: content.length, sha256: sha(content) })),
+  };
+  await writeFile(path.join(directory, 'run-manifest.json'), JSON.stringify(manifest));
+  return directory;
+}
+
+/** A fog service that rejects its first `rejections` attempts (a layout that cannot be solved) and accepts the next; `Infinity` rejects every attempt. */
+function fogAfter(rejections, counter = { calls: 0 }) {
+  return {
+    counter,
+    execute: async (execution) => {
+      counter.calls += 1;
+      if (counter.calls <= rejections) return { schemaVersion: 3, ok: false, error: { code: 'FOG_SEED_UNSOLVABLE', retryable: true, retryScope: 'fog', message: 'bad graph' } };
+      const relative = 'param/GameParam/GameParam.parambnd.dcx';
+      const content = 'fogged';
+      await writeFile(path.join(execution.request.stagingDirectory, relative), content);
+      return { schemaVersion: 3, ok: true, hostVersion: 'host-test', fogModCommit: 'pin', annotationSha256: '', mode: 'write', seed: execution.request.seed, fogOptions: '', keyItems: { randomized: false, hash: '' },
+        files: [{ path: relative, size: content.length, sha256: sha(content) }], error: null };
+    },
+  };
+}
+const fogServices = async (root, pristine, fog) => {
+  const executablePath = path.join(root, 'FogHost.exe');
+  await writeFile(executablePath, 'host');
+  const dataRoot = await fogData(root);
+  return { getPristineSource: async () => ({ directory: pristine }), getFogPrerequisites: async () => ({ executablePath, dataRoot, readSet: ['param/GameParam/GameParam.parambnd.dcx'] }), combined: combinedStub(), fog };
+};
+
+test('state: a fog layout accepted after rejected attempts is a plain success: no error event, the retries are information, and the run has its manifest', async () => fixture(async ({ root, game, pristine, workspace }) => {
+  const events = [];
+  const fog = fogAfter(2);
+  const result = await generateRun({ config: config(game, true), workspacePath: workspace }, (event) => events.push(event), await fogServices(root, pristine, fog));
+  assert.equal(result.ok, true);
+  assert.equal(fog.counter.calls, 3);
+  assert.deepEqual(result.manifest.attempts.map((attempt) => attempt.result), ['FOG_SEED_UNSOLVABLE', 'FOG_SEED_UNSOLVABLE', 'success']);
+  assert.deepEqual(events.filter((event) => event.type === 'log' && event.level === 'error'), [], 'no rejected attempt is reported as an error');
+  assert.ok(!events.some((event) => event.type === 'log' && /RETRIES_EXHAUSTED|retries exhausted/iu.test(event.message)), 'nothing says the retries were exhausted');
+  const info = events.filter((event) => event.type === 'log' && event.level === 'info' && /succeeded after/u.test(event.message));
+  assert.equal(info.length, 1);
+  assert.equal(info[0].message, 'Fog generation succeeded after 3 attempts (2 rejected and retried).');
+  assert.ok((await gsFindFiles(workspace, 'run-manifest.json')).length === 1, 'exactly one finished run');
+  // A first-try success says nothing about retries.
+  const quiet = [];
+  const first = await generateRun({ config: config(game, true), workspacePath: `${workspace}-first` }, (event) => quiet.push(event), await fogServices(root, pristine, fogAfter(0)));
+  assert.equal(first.ok, true);
+  assert.ok(!quiet.some((event) => event.type === 'log' && /succeeded after/u.test(event.message)));
+}));
+
+test('state: when every allowed attempt fails the generation is a FAILURE: one error, no run manifest, no package, nothing that can be applied', async () => fixture(async ({ root, game, pristine, workspace }) => {
+  const events = [];
+  const fog = fogAfter(Infinity);
+  const result = await generateRun({ config: config(game, true), workspacePath: workspace }, (event) => events.push(event), await fogServices(root, pristine, fog));
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'FOG_RETRIES_EXHAUSTED');
+  assert.ok(fog.counter.calls >= 2 && fog.counter.calls <= 40, `bounded (${fog.counter.calls} attempts)`);
+  assert.equal(events.filter((event) => event.type === 'log' && event.level === 'error').length, 1, 'the failure is reported once, after the last attempt');
+  assert.ok(!('packagePath' in result), 'no package is offered');
+  assert.deepEqual(await gsFindFiles(workspace, 'run-manifest.json'), [], 'no run-manifest.json exists anywhere in the run: the run is not a world');
+  assert.ok(!events.some((event) => event.type === 'log' && /succeeded after/u.test(event.message)));
+}));
+
+test('state: a failed generation leaves the applied world exactly as it was, and its folder can never be applied', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-state-world-'));
+  try {
+    const gameDirectory = path.join(root, 'game');
+    const pristine = path.join(root, 'pristine');
+    const workspace = path.join(root, 'workspace-b');
+    await gsWriteTree(gameDirectory, gsVanilla);
+    await installation(pristine);
+    const authority = new GameStateAuthority({ stateRoot: path.join(root, 'state'), isGameRunning: async () => false });
+    const imported = await authority.importPristine(gameDirectory);
+    assert.equal(imported.ok, true, JSON.stringify(imported));
+    // World A is applied.
+    const packageA = await gsFogPackage(root, imported.snapshot.snapshotId, { 'map/MapStudio/m10_00_00_00.msb': 'fog-msb-a', 'event/m10_00_00_00.emevd.dcx': 'fog-event-a' });
+    const applied = await authority.activate(gameDirectory, packageA);
+    assert.equal(applied.ok, true, JSON.stringify(applied));
+    const before = await gsTreeHashes(gameDirectory);
+    // World B fails after every attempt.
+    const result = await generateRun({ config: config(gameDirectory, true), workspacePath: workspace }, () => {}, await fogServices(root, pristine, fogAfter(Infinity)));
+    assert.equal(result.ok, false);
+    assert.equal(result.code, 'FOG_RETRIES_EXHAUSTED');
+    assert.deepEqual(await gsTreeHashes(gameDirectory), before, 'not one byte of the game changed');
+    const state = await authority.detectState(gameDirectory);
+    assert.equal(state.state, 'active');
+    assert.equal(state.activePackage, path.resolve(packageA), 'world A is still the applied world');
+    // The failed run is not a package: it cannot be applied now (a world is active) and not after restoring either.
+    assert.equal((await authority.activate(gameDirectory, workspace)).ok, false);
+    const restored = await authority.restore(gameDirectory);
+    assert.equal(restored.ok, true, JSON.stringify(restored));
+    const refused = await authority.activate(gameDirectory, workspace);
+    assert.equal(refused.ok, false);
+    assert.equal(refused.code, 'PACKAGE_INVALID');
+    for (const directory of await readdir(workspace, { withFileTypes: true })) {
+      if (directory.isDirectory()) assert.equal((await authority.activate(gameDirectory, path.join(workspace, directory.name))).ok, false, `${directory.name} is not applicable`);
+    }
+    assert.deepEqual(await gsTreeHashes(gameDirectory), Object.fromEntries(Object.entries(gsVanilla).map(([file, content]) => [file, sha(content)])), 'restored to vanilla, and the refused activations changed nothing');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('state: a success after an earlier failure clears the active error; the failure is kept only as history', async () => fixture(async ({ root, game, pristine, workspace }) => {
+  const tracker = new OperationTracker(path.join(root, 'state'), new AppLogger(path.join(root, 'state', 'logs', 'backend.log')));
+  const run = async (name, fog) => {
+    const operation = tracker.begin('generate', { workspacePath: `${workspace}-${name}` });
+    const result = await generateRun({ config: config(game, true), workspacePath: `${workspace}-${name}` }, (event) => operation.event(event), await fogServices(root, pristine, fog));
+    operation.finish(result.ok ? { ok: true } : { ok: false, code: result.code, stage: result.stage });
+    return { operation, result };
+  };
+  const failed = await run('first', fogAfter(Infinity));
+  assert.equal(failed.result.ok, false);
+  let store = readOperationStore(tracker.file);
+  assert.equal(store.lastFailure.code, 'FOG_RETRIES_EXHAUSTED', 'the failure is the active error until something makes it good');
+  assert.equal(store.generate.ok, false);
+  // The next generation succeeds, after rejected attempts.
+  const worked = await run('second', fogAfter(2));
+  assert.equal(worked.result.ok, true);
+  store = readOperationStore(tracker.file);
+  assert.equal(store.generate.ok, true);
+  assert.equal(store.generate.code, null);
+  assert.equal(store.generate.counts.error, 0, 'the successful run logged no error');
+  assert.equal(store.lastFailure, undefined, 'no active error remains');
+  assert.equal(store.resolvedFailure.code, 'FOG_RETRIES_EXHAUSTED', 'the earlier failure is history');
+  // A failure after a success is active again, and the next success clears it again.
+  assert.equal((await run('third', fogAfter(Infinity))).result.ok, false);
+  assert.equal(readOperationStore(tracker.file).lastFailure.code, 'FOG_RETRIES_EXHAUSTED');
+  assert.equal((await run('fourth', fogAfter(0))).result.ok, true);
+  assert.equal(readOperationStore(tracker.file).lastFailure, undefined);
 }));

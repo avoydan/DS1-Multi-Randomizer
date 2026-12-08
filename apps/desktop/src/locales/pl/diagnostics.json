@@ -14,6 +14,7 @@
     "lastGeneration": "Ostatnie losowanie",
     "lastApply": "Ostatnie zastosowanie",
     "lastRestore": "Ostatnie przywrócenie",
+    "resolvedFailure": "Wcześniejszy błąd (naprawiony późniejszym sukcesem)",
     "code": "Kod przyczyny",
     "stage": "Etap",
     "operationId": "Identyfikator operacji",
@@ -29,6 +30,8 @@
     "timings": "Czasy etapów",
     "events": "Zdarzenia w logu"
   },
+  "fogFirstAttempt": "przyjęte za pierwszą próbą",
+  "fogRetried": "Generowanie mgieł udało się po {{attempts}} próbach (odrzucone i ponowione: łączne {{combined}}, mgły {{fog}})",
   "operation": { "none": "jeszcze nie było", "running": "trwa", "ok": "zakończone powodzeniem", "failed": "zakończone błędem" },
   "installMode": { "installed": "zainstalowana", "portable": "przenośna", "development": "kompilacja deweloperska", "unknown": "nieznana" },
   "signing": { "signed": "podpisana", "unsigned": "niepodpisana (kompilacja deweloperska)", "unknown": "nieznany" },

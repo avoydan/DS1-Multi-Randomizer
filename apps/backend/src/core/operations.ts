@@ -16,9 +16,17 @@ export interface OperationStore {
   generate?: OperationRecord;
   apply?: OperationRecord;
   restore?: OperationRecord;
-  /** The most recent operation that failed, of any kind. */
+  /** The most recent operation that failed, of any kind, and that no later operation has made good (see `RESOLVES`). This is the ACTIVE failure: what the diagnostics screen shows as a problem. */
   lastFailure?: OperationRecord;
+  /** The failure that a later success made good (a generation that failed and then succeeded). History for a support bundle, never shown as a current problem. */
+  resolvedFailure?: OperationRecord;
 }
+
+/**
+ * Which failures a successful operation makes good. A world that was generated after a failed generation, a restore after a failed restore, an Apply after a failed Apply: the
+ * failure is over and must not be reported as the state of the application. A successful restore also ends a failed Apply (the game is vanilla again).
+ */
+const RESOLVES: Record<OperationKind, readonly OperationKind[]> = { generate: ['generate'], apply: ['apply'], restore: ['restore', 'apply'] };
 
 const MAX_NOTES = 20;
 const clip = (text: string): string => (text.length > 600 ? `${text.slice(0, 600)}...` : text);
@@ -52,6 +60,10 @@ export class OperationTracker {
       const store = readOperationStore(this.file);
       store[record.kind] = record;
       if (record.ok === false) store.lastFailure = record;
+      else if (record.ok === true && store.lastFailure && RESOLVES[record.kind].includes(store.lastFailure.kind)) {
+        store.resolvedFailure = store.lastFailure;
+        delete store.lastFailure;
+      }
       mkdirSync(path.dirname(this.file), { recursive: true });
       const temporary = `${this.file}.${process.pid}.tmp`;
       writeFileSync(temporary, JSON.stringify(store, null, 2));

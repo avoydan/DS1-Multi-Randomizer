@@ -1,8 +1,10 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import type { RandomizerConfig } from '@ds1tr/contracts';
 import { settingById, settingState, settingValue } from '@ds1tr/contracts';
 import { Icon } from './icons';
+import { placeOverlay } from './overlay';
 import { helpChoiceKey, helpKey, settingChoiceKey, settingLabelKey, useTx } from './text';
 
 /**
@@ -24,28 +26,56 @@ export function HelpProvider({ children }: { children: ReactNode }) {
   return <HelpContext.Provider value={value}>{children}</HelpContext.Provider>;
 }
 
-/** The `?` next to an option: hover or keyboard focus shows the short explanation, a click (or Enter / Space) opens the full panel. It stays usable on a disabled option. */
+/**
+ * The `?` next to an option: hover or keyboard focus shows the short explanation, a click (or Enter / Space) opens the full panel. It stays usable on a disabled option.
+ * The short explanation is a popup like the menus: rendered in a portal with `position: fixed` and placed by `ui/overlay.ts` (opens below the `?`, flips left / above when
+ * there is no room, stays 8px inside the window), so it can neither widen the document nor be cut off by a card.
+ */
 export function HelpButton({ id }: { id: string }) {
   const { tx } = useTx();
   const help = useHelp();
   const open = help.openId === id;
   const name = tx(settingLabelKey(id));
+  const anchor = useRef<HTMLButtonElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
-  /** The short explanation opens to the right of the `?`; when that would leave the window it opens to the left instead (a presentation detail only). */
-  const place = () => requestAnimationFrame(() => {
-    const element = tip.current;
-    if (!element) return;
-    element.classList.remove('flip');
-    if (element.getBoundingClientRect().right > document.documentElement.clientWidth - 8) element.classList.add('flip');
-  });
+  const [shown, setShown] = useState(false);
+  const [style, setStyle] = useState<CSSProperties | null>(null);
+
+  useLayoutEffect(() => {
+    const target = anchor.current;
+    const popup = tip.current;
+    if (!shown || !target || !popup) { setStyle(null); return; }
+    const box = target.getBoundingClientRect();
+    const result = placeOverlay({
+      trigger: { left: box.left - 6, top: box.top, width: box.width + 12, height: box.height },
+      size: { width: popup.offsetWidth, height: popup.offsetHeight },
+      viewport: { width: document.documentElement.clientWidth, height: window.innerHeight },
+      margin: 8,
+      gap: 8,
+    });
+    setStyle({ left: result.left, top: result.top });
+  }, [shown]);
+
+  useEffect(() => {
+    if (!shown) return undefined;
+    const hide = () => setShown(false);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    return () => { window.removeEventListener('scroll', hide, true); window.removeEventListener('resize', hide); };
+  }, [shown]);
+
   return (
-    <span className="help-anchor" onMouseEnter={place}>
+    <span className="help-anchor" onMouseEnter={() => setShown(true)} onMouseLeave={() => setShown(false)}>
       <button
+        ref={anchor}
         type="button" className={`help-button${open ? ' is-open' : ''}`} data-help-for={id}
         aria-label={tx('help.ui.helpFor', { name })} aria-expanded={open} aria-controls="help-panel" aria-describedby={`tip-${id}`}
-        onClick={() => help.toggle(id)} onFocus={place}
+        onClick={() => help.toggle(id)} onFocus={() => setShown(true)} onBlur={() => setShown(false)}
       >?</button>
-      <span role="tooltip" id={`tip-${id}`} className="help-tip" ref={tip}>{tx(helpKey(id, 'short'))}</span>
+      {createPortal(
+        <span role="tooltip" id={`tip-${id}`} className="help-tip" ref={tip} style={shown ? (style ?? { left: 0, top: 0, visibility: 'hidden' }) : { display: 'none' }}>{tx(helpKey(id, 'short'))}</span>,
+        document.body,
+      )}
     </span>
   );
 }
