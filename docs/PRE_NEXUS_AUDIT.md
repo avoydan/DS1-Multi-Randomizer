@@ -82,6 +82,8 @@ Checked on the installed 0.42.2 package (`resources/runtime/licenses`, `app.asar
 
 None of these changes runtime behaviour; they were not made because this task forbids touching installers and packaging. They are one small packaging change plus a rebuild.
 
+**Status 2026-12-08 (release 0.43.0): G1 to G4 are fixed.** The package carries the full GPL-3.0 text (`LICENSE-GPL-3.0.txt`), `THIRD_PARTY_NOTICES.md`, the .NET runtime licence and notices and the MIT notices of the renderer-bundled packages in `resources/runtime/licenses`; the verifier requires them. G5 and G6 concern the Nexus package and stay open.
+
 ## 6. Outstanding permissions and contacts
 
 **Required upstream permissions missing: none.** Everything below is classified OPTIONAL COURTESY unless noted; Nexus's own fork page states that valid copyleft licences such as GPL-3.0 are honoured over its platform defaults, so the kellernz1 relationship is **not blocked** by the absence of personal permission.

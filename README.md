@@ -50,7 +50,7 @@ Replace `X.Y.Z` with the version you downloaded, and repeat the command for `DS1
 
 ## Privacy and network use
 
-There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The **GitHub** edition checks GitHub Releases for updates (automatic checks can be turned off; files are downloaded only after you ask) and, only for legacy v1/v2 Fog Seed Codes, downloads 40 checksum-verified FogMod data files. New worlds need no download. The **Nexus** edition makes no network connections. Network requests expose ordinary connection metadata to GitHub. The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
+There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The application has **no built-in mechanism for checking for or installing updates**: download new versions by hand from the official distribution page. The **GitHub** edition downloads 40 checksum-verified FogMod data files, only for legacy v1/v2 Fog Seed Codes whose data is not on your computer; new worlds need no download. The **Nexus** edition makes no network connections. A download exposes ordinary connection metadata to GitHub. The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Credits and upstream projects
 
