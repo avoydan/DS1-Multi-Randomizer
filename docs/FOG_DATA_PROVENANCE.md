@@ -62,15 +62,12 @@ is unchanged.
   `FogMod/` directory, but the available evidence does not establish that this license covers `dist/fog.txt`; its
   redistribution status is unresolved. The authorship and license scope for the layout XML files are also not separately
   stated, so they are not bundled.
-- The 40 non-derivable files are fetched by the player's own computer, once, over HTTPS, from the FogMod repository itself
-  (`https://raw.githubusercontent.com/thefifthmatt/FogMod/<pinned commit>/<path>`), each checked against its pinned SHA-256
-  with a size bound, assembled in a temporary folder, verified as a whole and moved into the application cache atomically.
-  Only static data is fetched; nothing downloaded is executed (FogMod.exe is never fetched or run). After that the
-  application works offline from the cache. DS1TR hosts nothing and ships nothing from FogMod's `dist`.
-- Legal note for the project owner: the fetched event and talk files are FromSoftware-derived material that the FogMod
-  repository already publishes. DS1TR does not redistribute them; the player's computer retrieves them from upstream, as the
-  player would by cloning the repository. If the upstream repository is ever removed or the owner objects, the fallback is
-  to refuse the world randomizer with a plain message, never to ship a copy.
+- **Historical (superseded 2026-12-08, see the last section):** the 40 non-derivable files used to be fetched by the player's own computer,
+  once, over HTTPS, from the FogMod repository at the pinned commit, each checked against its pinned SHA-256 and cached. That download no
+  longer exists in any build. DS1TR hosts nothing and ships nothing from FogMod's `dist` except the unmodified `fog.txt` of profile v7.
+- Legal note for the project owner: the event and talk files are FromSoftware-derived material that the FogMod repository publishes.
+  DS1TR does not redistribute them and, since 2026-12-08, does not retrieve them either; legacy profiles v1/v2 use them only from a copy
+  that is already on the player's computer, and are refused with a plain message otherwise, never served from a shipped copy.
 
 ## Inventory
 
