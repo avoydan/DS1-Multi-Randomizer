@@ -10,7 +10,7 @@ Short checklist for every release: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md);
 
 * It does not look for, download or install updates, at start or later, manually or automatically. There is no timer, no IPC call, no setting, no screen.
 * Old `settings.json` files may still contain the removed `updates` object; it is ignored when the file is read and is not a reason to rewrite the file (`REMOVED_SETTING_KEYS` in `apps/desktop/electron/settings.ts`).
-* The one remaining outbound request of the shipped runtime is not an update check: the GitHub edition may download FogMod static data for the legacy generation profiles v1 and v2 (`apps/backend/src/adapters/worldData.ts`, hash-verified, only when the files are missing). The Nexus edition never does. See [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md).
+* The shipped runtime has no outbound Internet request of any kind. The last one, a GitHub-edition download of FogMod static data for the legacy generation profiles v1 and v2, was removed on 2026-12-08. See [NETWORK_AUDIT.md](NETWORK_AUDIT.md) and [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md).
 * Two editions are built from the same sources (`distribution` in `build-info.json`, see [RELEASE_TRUST.md](RELEASE_TRUST.md)): GitHub (installer and portable, published as a release) and Nexus (staged locally, no GitHub release metadata).
 
 ## 2. The GitHub release flow (unchanged)

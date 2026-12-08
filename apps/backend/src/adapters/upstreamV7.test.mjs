@@ -78,17 +78,17 @@ test('the bundled fog.txt is the pinned upstream file, byte for byte, with its p
   assert.match(note, /6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f/u);
 });
 
-test('world data options for V7 never allow or need a download', () => {
+test('world data options for V7 are fully local: bundled and reconstructed inputs only, no upstream origin', () => {
   const v7 = resolveGenerationProfile('ds1tr-gen-v7');
-  const options = worldDataOptionsForProfile(v7, 'C:/pristine', { DS1TR_DISTRIBUTION: 'nexus' }, 'C:/cache');
+  const options = worldDataOptionsForProfile(v7, 'C:/pristine', {}, 'C:/cache');
   assert.equal(options.id, upstreamV7WorldDataId);
   assert.equal(options.manifest, upstreamV7WorldDataManifest);
-  assert.equal(options.allowUpstreamDownloads, false);
+  assert.equal('allowUpstreamDownloads' in options, false, 'there is no download switch to turn on');
   assert.equal(typeof options.reconstructFiles, 'function');
   assert.equal(options.manifest.some((entry) => entry.origin === 'upstream'), false);
 });
 
-test('preparing a V7 data set from nothing works offline: the bundled file is verified and placed, game files are derived, a download is never attempted', async () => {
+test('preparing a V7 data set from nothing works offline: the bundled file is verified and placed, game files are derived, nothing is ever downloaded', async () => {
   const GAME = Buffer.from('map-a');
   const FOG = Buffer.from('Options:\n- Opt: bboc\n');
   const RECON = Buffer.from('rebuilt-event');
@@ -104,28 +104,25 @@ test('preparing a V7 data set from nothing works offline: the bundled file is ve
     { path: 'dist/DS1R/event/common.emevd.dcx', sha256: sha(RECON), text: false, size: 13, kind: 'event', origin: 'reconstructed' },
     { path: 'dist/fog.txt', sha256: sha(FOG), text: true, size: FOG.length, kind: 'fog-annotations', origin: 'bundled', bundledPath: 'tools/fog-host/upstream/fog.txt' },
   ];
-  let fetched = 0;
   try {
     const result = await prepareWorldData({
-      cacheRoot: cache, pristineDirectory: pristine, manifest, id: 'v7-test', bundledRoot, allowUpstreamDownloads: false,
-      fetchBytes: async () => { fetched += 1; throw new Error('the network must not be used'); },
+      cacheRoot: cache, pristineDirectory: pristine, manifest, id: 'v7-test', bundledRoot,
       reconstructFiles: async (_pristine, output) => {
         await mkdir(path.join(output, 'dist', 'DS1R', 'event'), { recursive: true });
         await writeFile(path.join(output, 'dist', 'DS1R', 'event', 'common.emevd.dcx'), RECON);
       },
     });
     assert.equal(result.ok, true, result.ok ? '' : result.technical);
-    assert.equal(fetched, 0);
-    assert.equal(result.downloaded, 0);
+    assert.equal('downloaded' in result, false);
     assert.equal((await verifyWorldDataRoot(result.root, manifest)).ok, true);
     assert.equal((await readFile(path.join(result.root, 'dist', 'fog.txt'))).equals(FOG), true);
     // A second call reuses the verified cache without touching anything.
-    const again = await prepareWorldData({ cacheRoot: cache, pristineDirectory: pristine, manifest, id: 'v7-test', bundledRoot, allowUpstreamDownloads: false });
+    const again = await prepareWorldData({ cacheRoot: cache, pristineDirectory: pristine, manifest, id: 'v7-test', bundledRoot });
     assert.equal(again.ok && again.reused, true);
 
     // A damaged bundled file stops the preparation with a plain message, and nothing is installed.
     await writeFile(path.join(bundledRoot, 'tools', 'fog-host', 'upstream', 'fog.txt'), Buffer.from('tampered'));
-    const damaged = await prepareWorldData({ cacheRoot: await dir(), pristineDirectory: pristine, manifest, id: 'v7-damaged', bundledRoot, allowUpstreamDownloads: false,
+    const damaged = await prepareWorldData({ cacheRoot: await dir(), pristineDirectory: pristine, manifest, id: 'v7-damaged', bundledRoot,
       reconstructFiles: async () => { throw new Error('must not get this far'); } });
     assert.equal(damaged.ok, false);
     assert.equal(damaged.code, 'WORLD_DATA_RECONSTRUCTION_FAILED');

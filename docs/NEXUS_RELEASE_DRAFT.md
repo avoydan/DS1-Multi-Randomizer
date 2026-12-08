@@ -81,7 +81,7 @@ An **optional** convenience that gives a new character a strong starting loadout
 - Supported: Dark Souls Remastered on PC, including its Artorias of the Abyss content; the app can leave the DLC out of the randomization.
 - Not supported: Dark Souls: Prepare to Die Edition, other games, and other platforms.
 - Do not run the app while the game is running or while another tool is editing the same game files. This tool changes game data, so it does not mix with other mods that edit the same files.
-- Seed Codes created by older generator versions still load. **The Nexus edition cannot reproduce the very oldest Fog Seed Codes** (versions 1 and 2) because those need data that only the GitHub edition downloads; the app tells you so.
+- Seed Codes created by older generator versions still load. **The very oldest Fog Seed Codes** (versions 1 and 2) can be reproduced only on a computer that already holds their older Fog data: no edition downloads it, and the app tells you so.
 
 # Known limitations
 
@@ -91,7 +91,7 @@ An **optional** convenience that gives a new character a strong starting loadout
 
 # Updates
 
-DS1 Multi Randomizer has no built-in update check or installer, and the Nexus edition **does not use the internet at all**. To update, download the new version from this page. Each new version is a new file here; older versions stay available under Old files.
+DS1 Multi Randomizer has no built-in update check or installer, and **does not use the internet at all**: no update check, no telemetry, no download. To update, download the new version from this page. Each new version is a new file here; older versions stay available under Old files.
 
 # Security and trust
 
@@ -99,7 +99,7 @@ DS1 Multi Randomizer has no built-in update check or installer, and the Nexus ed
 - **Checksums:** every file's SHA-256 is listed below. In PowerShell: `Get-FileHash .\FILE.zip -Algorithm SHA256`.
 - **Nexus scan:** this page shows Nexus's virus scan result next to each file. A clean scan is not a guarantee, and an alert on a new unsigned file is possible; see the next section.
 - **No telemetry:** the application contains no analytics, tracking, account or crash-reporting code, and does not upload your settings, saves, seeds or game files. The source is public so you can check.
-- **Network:** this edition makes no network connections of its own. We observed only local traffic between the app window and its local backend (127.0.0.1). The GitHub edition checks GitHub for updates.
+- **Network:** this edition makes no network connections of its own. We observed only local traffic between the app window and its local backend (127.0.0.1).
 - **No administrator rights:** the installer is per-user and the app runs as your normal Windows user.
 - **GitHub build provenance:** releases published on GitHub after v0.40.0 carry GitHub build provenance attestations (which repository and workflow built the file, from which commit). **The file on this page is built separately and is not covered by those attestations. [OWNER: replace this sentence if the Nexus build is later attested.]** Provenance is not a signature or a safety guarantee in any case.
 - **Not code-signed:** see below.

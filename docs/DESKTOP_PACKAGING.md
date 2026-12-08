@@ -14,12 +14,15 @@ The installer copies Electron and its `resources/runtime` payload to the install
 - GPL, Apache and third-party notices plus upstream pins and the world randomizer data provenance under `runtime/licenses`.
 
 It deliberately excludes game files, catalogs, generated packages and every file of FogMod's `dist` folder. The world
-legacy v1/v2 profiles' 59 data files are prepared by the app (`apps/backend/src/adapters/worldData.ts`, inventory in
-`docs/FOG_DATA_PROVENANCE.md`): 19 map and parameter files are copied from the verified clean snapshot of the player's own
-installation, and the 40 FogMod-authored or FogMod-edited files are fetched once over HTTPS from the pinned FogMod commit,
-SHA-256 verified, assembled in a temporary folder and moved into `userData/state/world-data/<id>` atomically. The player
-selects no data folder; once the cache is valid, generation needs no network. FogHost still verifies the complete pinned
-hash manifest during generation. `DS1TR_FOG_DATA_ROOT` remains a developer override.
+world data is prepared by the app (`apps/backend/src/adapters/worldData.ts`, inventory in `docs/FOG_DATA_PROVENANCE.md`) and
+nothing is ever downloaded (`docs/NETWORK_AUDIT.md`). Profiles v3 to v7: map and parameter files are copied from the verified clean
+snapshot of the player's own installation, the other inputs are rebuilt locally from it, and v7 adds the unmodified FogMod `fog.txt`
+that ships in the package (`tools/fog-host/upstream/`); the data is assembled in a temporary folder and moved into
+`userData/state/world-data/<id>` atomically. Legacy v1/v2 profiles need 59 files, 40 of which are FogMod-authored or edited and cannot be
+bundled: they work only when a complete SHA-256-verified copy already exists in that cache folder, otherwise the app reports
+`WORLD_DATA_LEGACY_UNAVAILABLE`. The player selects no data folder. FogHost still verifies the complete pinned hash manifest
+during generation. `DS1TR_FOG_DATA_ROOT` remains a developer override. `release-verify.mjs` checks the built package for
+network code and for the bundled data.
 
 Electron starts the backend as a child using its bundled Node mode, an argument vector, a random loopback port, and a per-session API token. It supplies packaged runtime paths through environment variables. The backend owns snapshots, runs, activation and restore under Electron's user-data directory, not the installation directory. The app stops the backend process tree at shutdown. The renderer only calls the typed backend API and selects directories through Electron IPC. The sandboxed preload is compiled as CommonJS (`preload.cts` to `preload.cjs`).
 

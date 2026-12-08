@@ -124,7 +124,7 @@ test('interpolation works in both languages and does not escape paths', async ()
 test('every backend error code has a translation in both languages, so no code ever shows its English text in Polish', () => {
   const codes = Object.keys(en.errors.codes);
   assert.deepEqual(Object.keys(pl.errors.codes).sort(), [...codes].sort());
-  for (const required of ['GAME_INVALID', 'FOG_KEY_CONFLICT', 'PACKAGE_TAMPERED', 'CHECKSUM', 'ACTIVATION_INTERRUPTED', 'WORLD_DATA_OFFLINE', 'WORLD_DATA_LEGACY_UNAVAILABLE']) assert.ok(codes.includes(required), required);
+  for (const required of ['GAME_INVALID', 'FOG_KEY_CONFLICT', 'PACKAGE_TAMPERED', 'CHECKSUM', 'ACTIVATION_INTERRUPTED', 'WORLD_DATA_LEGACY_UNAVAILABLE', 'WORLD_DATA_RECONSTRUCTION_FAILED']) assert.ok(codes.includes(required), required);
 });
 
 // A rough but useful detector for text that was left in the source instead of the resources: visible JSX text and the text attributes of the screens.
