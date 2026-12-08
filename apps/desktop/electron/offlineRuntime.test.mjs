@@ -118,6 +118,7 @@ test('the Electron spellchecker is off, so Electron never downloads hunspell dic
   const main = stripComments(read('apps', 'desktop', 'electron', 'main.ts'));
   assert.match(main, /spellcheck:\s*false/u, 'webPreferences.spellcheck is false');
   assert.match(main, /setSpellCheckerEnabled\(\s*false\s*\)/u, 'the session spellchecker is disabled');
+  assert.match(main, /whenReady\(\)\.then\(async \(\) => \{\s*session\.defaultSession\.setSpellCheckerEnabled\(\s*false\s*\);/u, 'and it is the first thing done when Electron is ready, before any window exists');
   assert.doesNotMatch(main, /setSpellCheckerDictionaryDownloadURL|setSpellCheckerLanguages|spellcheck:\s*true/u);
 });
 

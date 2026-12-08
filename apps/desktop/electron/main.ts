@@ -1,7 +1,7 @@
 import { backendContext, executableSha256, extendedDiagnostics, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
 import { breadcrumb, heartbeatPlan, markStartComplete, stage, startHeartbeat } from './startupLog.js';
-import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell, type IpcMainInvokeEvent } from 'electron';
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
@@ -313,6 +313,8 @@ if (!singleInstance) {
     if (mainWindow) { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.show(); mainWindow.focus(); }
   });
   app.whenReady().then(async () => {
+    // First thing, before any window or renderer exists: no automatic outbound connections, so no hunspell dictionary download from the Chromium CDN.
+    session.defaultSession.setSpellCheckerEnabled(false);
     breadcrumb('ELECTRON_READY', 'INFO');
     const beat = heartbeatPlan(extendedDiagnostics);
     startHeartbeat(beat.intervalMs, beat.maxBeats, { extra: () => {
