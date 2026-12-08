@@ -26,7 +26,7 @@ export function parseNexusPageUrl(value: unknown): string | null {
 
 /**
  * Reads the immutable build flavor. A schema-valid legacy record with no distribution is a GitHub build;
- * malformed metadata or an explicit unknown distribution disables update behavior.
+ * malformed metadata or an explicit unknown distribution is the "unavailable" distribution (the backend then never downloads anything).
  */
 export function parseRuntimeBuildInfo(buildInfoText: string | null): RuntimeBuildInfo {
   const safe: RuntimeBuildInfo = { channel: 'public', distribution: 'unavailable', nexusPageUrl: null };
@@ -43,7 +43,7 @@ export function parseRuntimeBuildInfo(buildInfoText: string | null): RuntimeBuil
   } catch { return safe; }
 }
 
-/** Legacy channel-only parser. Runtime startup also uses parseRuntimeBuildInfo, which separately fails updater behavior closed on invalid metadata. */
+/** Legacy channel-only parser. Runtime startup uses parseRuntimeBuildInfo, which also reads the distribution. */
 export function parseBuildChannel(buildInfoText: string | null): BuildChannel {
   if (buildInfoText === null) return 'public';
   try {

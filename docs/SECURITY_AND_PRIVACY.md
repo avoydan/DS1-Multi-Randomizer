@@ -12,7 +12,7 @@ This page describes the network and local-file behavior of DS1 Multi Randomizer.
 | Build provenance | Releases built after v0.40.0 carry a GitHub build provenance attestation (`gh attestation verify`, see README). v0.40.0 and earlier do not. The Nexus edition is built locally and is **not** covered yet. Provenance names the repository, workflow and commit; it is not a signature, a scan or a safety guarantee. |
 | Code signing | **None.** All releases are unsigned; Windows SmartScreen or antivirus may warn, and a signature would not by itself remove first-release warnings. |
 | Nexus scan | Nexus scans every uploaded file with VirusTotal and shows the result on the Files tab; a clean result is not a guarantee. |
-| Network | GitHub edition: update checks to GitHub (can be turned off), plus a legacy-only Fog data download. Nexus edition: none. Details below. |
+| Network | No update check, no telemetry. GitHub edition: a legacy-only Fog data download (profiles v1/v2, only when the files are missing). Nexus edition: none. Details below. |
 | Telemetry | None: no analytics, accounts, crash reporting or automatic uploads in the code. |
 | Administrator rights | Not needed: per-user installer (`perMachine: false`, `allowElevation: false`) and the app runs as `asInvoker`. |
 | Game files changed | Only the game data files managed by the app (maps, events, parameters and similar) inside the Dark Souls Remastered folder, and only after **Apply to game**. Saves are not touched. |
@@ -24,7 +24,7 @@ This page describes the network and local-file behavior of DS1 Multi Randomizer.
 ## Network behavior
 
 - **No telemetry, accounts, analytics, crash reporting, or automatic support uploads.** The project has no application server. The app does not send the user's game files, settings, seeds, run history, or support bundle to the project.
-- **Update checks (GitHub edition only) contact GitHub Releases.** The **Nexus edition has no update or network code path at all**: it does not load the updater, has no `app-update.yml` and made no non-loopback connection in a live observation (see [NEXUS_MODS.md](NEXUS_MODS.md)). Automatic checks in the GitHub edition are enabled by default and can be disabled in the app's Updates settings; a manual check remains available. A check reads public release metadata. It does not download an update until the user chooses **Download update**. Installation requires a later **Restart and update** action. GitHub can see ordinary connection metadata such as the source IP address and request timing.
+- **No update checks.** The application does not look for newer versions, has no update setting or screen and ships no updater library; a new version is downloaded by hand from the official distribution page. (An update checker that contacted GitHub Releases existed in earlier builds and was removed in 0.43.0.) The **Nexus edition has no network code path at all**: it has no `app-update.yml` and made no non-loopback connection in a live observation (see [NEXUS_MODS.md](NEXUS_MODS.md)).
 - **Fog data is downloaded only for legacy Seed Codes in the GitHub edition.** New worlds (generation profile v5) and v3/v4 Seed Codes reconstruct their Fog data locally from the player's own game files and download nothing. Only profile v1/v2 Seed Codes need 40 upstream data files; the GitHub edition downloads them over HTTPS from the pinned `thefifthmatt/FogMod` commit on `raw.githubusercontent.com`, checks each against a built-in SHA-256 and caches them; the Nexus edition refuses such a Seed Code instead (`WORLD_DATA_LEGACY_UNAVAILABLE`). GitHub can see ordinary connection metadata for these requests.
 - **Support bundles are user initiated.** Export creates a local ZIP at a location chosen by the user. It is not uploaded by the application.
 - **Local state stays on this computer.** Settings, run history, presets, and game path are stored under `%APPDATA%\ds1-triple-randomizer-desktop`. Seed Codes contain settings and a master seed, not personal information.
@@ -45,7 +45,7 @@ The local backend API listens on `127.0.0.1` on a random port and checks a per-s
 
 Public releases are currently **unsigned**. A valid SHA-256 match proves that a file matches the published checksum; it does not prove who built it or certify that it is safe. The release manifest and `SHA256SUMS.txt` are published beside the files. Follow [the verification instructions](ANTIVIRUS_FALSE_POSITIVES.md) and do not disable security software or add exclusions.
 
-The source repository is public under GPL-3.0-only. The release workflow records the source commit and checks package contents, versions, update source, and hashes. See [Release trust](RELEASE_TRUST.md) for the current limits of those checks.
+The source repository is public under GPL-3.0-only. The release workflow records the source commit and checks package contents, versions, release repository, and hashes. See [Release trust](RELEASE_TRUST.md) for the current limits of those checks.
 
 ## Reporting an issue
 

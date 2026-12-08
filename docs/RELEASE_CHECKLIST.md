@@ -1,14 +1,13 @@
 # Release checklist
 
-The short version. For the final public launch (GitHub and Nexus Mods) use [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) as well. The reasons are in [AUTO_UPDATE.md](AUTO_UPDATE.md) (updates, workflow) and [RELEASE_TRUST.md](RELEASE_TRUST.md) (signing, trust).
+The short version. For the final public launch (GitHub and Nexus Mods) use [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) as well. The reasons are in [AUTO_UPDATE.md](AUTO_UPDATE.md) (the release flow) and [RELEASE_TRUST.md](RELEASE_TRUST.md) (signing, trust).
 The workflow stops at a draft and, from the release after v0.40.0, attests its files (build provenance; see [RELEASE_TRUST.md](RELEASE_TRUST.md)). v0.40.0 and earlier have no attestation. Publish as a **public prerelease** by default; publish stable only when explicitly requested.
 
 ## Once, before the first release
 
-- [ ] The update source is set: owner and repository in `apps/desktop/electron/updateSource.ts` **and** `apps/desktop/electron-builder.yml` (`node tools/release/update-source.mjs` prints `owner/repo`).
+- [ ] The release repository is set: owner and repository in the `publish` block of `apps/desktop/electron-builder.yml` (`node tools/release/update-source.mjs` prints `owner/repo`).
 - [ ] The repository is pushed, Actions are enabled, workflow permissions are "read" (the workflow asks for `contents: write` itself). Two-factor authentication is on.
 - [ ] Separate release repository only: secret `RELEASE_REPO_TOKEN` (fine-grained, that repository only, Contents read/write) and variable `RELEASE_REPOSITORY`.
-- [ ] Record the N to N+1 QA from [AUTO_UPDATE.md](AUTO_UPDATE.md), section 11 before calling the updater end-to-end verified.
 
 ## Repeatable flow (verified with v0.40.0)
 
@@ -33,4 +32,4 @@ Never upload files by hand: v0.39.2 was uploaded manually and is the one release
 8. [ ] Read the release notes on the draft and confirm the Setup / Portable links and changelog are correct.
 9. [ ] Publish the draft with GitHub's **Set as a pre-release** option enabled. Stable users continue to ignore it.
 10. [ ] Verify the public release page lists the six expected assets and the release is marked **Pre-release**. Stable releases are published only after explicit authorization.
-11. [ ] Later: check updates from an internal N build as described in [AUTO_UPDATE.md](AUTO_UPDATE.md), section 11. A bad release is never edited; publish a fixed version with a higher number.
+11. [ ] A bad release is never edited; publish a fixed version with a higher number.

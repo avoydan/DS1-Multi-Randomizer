@@ -46,7 +46,7 @@ So the first execution of a new executable **can** be held for about 35 seconds 
 | 4 | `app.whenReady`, build info, settings | main | every start | awaited | `runtime/build-info.json`, `settings.json` | <10 ms |
 | 5 | *(removed in 0.43.0: the optional cursor helper and its periodic `tasklist` probe; see docs/DECISIONS.md)* | none | none | none | none | none |
 | 6 | backend spawn (`ELECTRON_RUN_AS_NODE`), wait for "listening" (15 s limit; file-access failures retried, bounded) | backend | every start | **main waits** before the window | `runtime/apps/backend`, state dir path | 60-130 ms measured |
-| 7 | updater object created (`electron-updater` import); first check 20 s after start, then every 6 h, 24 h throttle, metadata only (`autoDownload` off) | main | every start (github distribution) | awaited, ~40 ms | `app-update.yml`, `%LOCALAPPDATA%\...-updater` (only when something is downloaded) | one HTTPS request later |
+| 7 | *(removed in 0.43.0: the updater object and its first check 20 s after start; the application has no in-app updates)* | none | none | none | none | none |
 | 8 | window created, renderer loads | main/renderer/GPU | every start | awaited | `dist/index.html` | ~100 ms |
 | 9 | renderer: health, capabilities, settings, history list | renderer -> backend | every start | async | `settings`, `history/runs.json` | ~100 ms |
 | 10 | readiness check: game discovery/validation, game state, **pristine import when there is no snapshot (FIRST START OF A FRESH PROFILE)**, world-data check/preparation (**FIRST START AFTER A PROFILE / WORLD-DATA CHANGE**) | renderer -> backend | at every start once a game path is known; the import and the preparation do work only when the state is missing | async (the window is already usable) | registry query, Steam library files, the game's managed folders (copy of 145 MB), `state/` | measured: 0.2-0.5 s warm; import 0.5 s, preparation 1.2 s |
@@ -63,7 +63,6 @@ So the first execution of a new executable **can** be held for about 35 seconds 
 | `state/installs/<id>/pristine` + `snapshot.json` (145 MB, 200 files) | absent on a fresh profile | **created automatically at the first start** once the game is found | backend (`/api/game/import`, called by the readiness check) | 0.5 s warm |
 | `state/world-data/<id>` (59 files, 5 MB) | absent | created at the first start when Fog is on | backend (`/api/world-data/prepare`) | 1.2 s |
 | `state/history`, `state/runs` | absent | only by Generate | backend | on demand |
-| `.updaterId`, updater cache dir | absent | `.updaterId` created at start of the updater; the cache dir only on a download | electron-updater | negligible |
 | game location memory | absent | after the person picks / confirms it | main | negligible |
 
 There IS first-run work in our code that is skipped on the second start: the automatic pristine import and the world-data preparation of a fresh profile (small, measured above). On the owner's PC the profile already existed from earlier installs (the state folder is shared and survives uninstall), so neither ran in the physical tests. The operations that are expensive **only the first time a file is new to the machine** are outside the code: the antivirus and Windows reputation work on 638 MB of unsigned executables.
@@ -82,7 +81,7 @@ There IS first-run work in our code that is skipped on the second start: the aut
 
 ## Retry / timeout inventory at start
 
-Backend ready wait: 15 s, no retry on timeout (the child is kept; a late "listening" still connects). Backend file-access failure: up to 5 retries, 1+2+4+8+15 s, one process at a time. Updater: first check +20 s, 6 h interval, 24 h throttle, no retry loop. (The former cursor-helper watcher, a 10 s poll, was removed in 0.43.0.) Renderer: no polling at start. No loop creates a process without the previous one having ended.
+Backend ready wait: 15 s, no retry on timeout (the child is kept; a late "listening" still connects). Backend file-access failure: up to 5 retries, 1+2+4+8+15 s, one process at a time. (The former updater check, 20 s after the start and then every 6 h, was removed in 0.43.0.) (The former cursor-helper watcher, a 10 s poll, was removed in 0.43.0.) Renderer: no polling at start. No loop creates a process without the previous one having ended.
 
 ## Experiments run (no physical freeze was provoked)
 
@@ -128,7 +127,7 @@ It is not pushed, tagged or published.
 | backend | attempt 1, listening 0.2 s after the spawn | attempt 1, `BACKEND_OUTCOME attempts=1` |
 | `BACKEND_START` | 688 ms (494 ms before the spawn event) | 586 ms (478 ms before the spawn event) |
 | `GAME_CURSOR_HELPER` | armed (option on), 175 ms | armed, 211 ms; the game was not running, so no helper process |
-| `UPDATER_INIT` | 31 ms | 33 ms; the first check is due 20 s after start: no request is logged by this build |
+| `UPDATER_INIT` (stage removed in 0.43.0) | 31 ms | 33 ms |
 | heartbeat | 3 beats (closed after about 8 s); Electron processes 4 + backend; main RSS 110-114 MB; free memory 8.1-8.3 GB of 32.0 GB | 45 beats (90 s); 4 + backend; 108-113 MB; free memory 10.7-11.4 GB, no trend |
 | backend requests at start | game/detect 72-83 ms, game/state 142-240 ms, world-data/prepare 156-264 ms (all "already there") | same |
 
@@ -280,9 +279,9 @@ Yes, a little, and none of it needs a sleep or touches antivirus. What the start
 | Installer "run after finish" | the 0.42.2 start came 6 s after the files were written and held 27 s; the qa.1 Setup started 3.5 minutes after install and held 0.5 s | on | untick/remove, so the first launch is a person's click after the installer has finished and the scan has had time | cheap, consistent with all runs; not proven |
 | Readiness check after the window: detect, validate, state, import (fresh state only), world-data | 0.15-0.2 s warm; import 0.5 s / 145 MB and preparation 1.3 s / 5 MB on a fresh state | already after the window, one request at a time | none | already serialized and light |
 | Backend process creation | 442-477 ms every start here | before the window, awaited | none that is safe: running the backend inside the main process would remove the process (and 110-160 MB) but moves a CPU-heavy server onto the UI thread: an architecture change, not a hardening | no |
-| Updater object (`electron-updater` import) | 32-39 ms | before the window; the first check is 20 s after the start | move after the window and push the state to the renderer | marginal, not recommended |
+| Updater object (`electron-updater` import; removed in 0.43.0) | 32-39 ms | before the window; the first check is 20 s after the start | move after the window and push the state to the renderer | marginal, not recommended |
 
-Everything else at start is already serialized (settings -> helper arming -> backend -> updater -> window -> renderer requests) and nothing overlaps with Chromium's initialisation except the renderer's own requests. No arbitrary delay is justified by these numbers.
+Everything else at start is already serialized (settings -> backend -> window -> renderer requests; the helper arming and the updater stages were removed in 0.43.0) and nothing overlaps with Chromium's initialisation except the renderer's own requests. No arbitrary delay is justified by these numbers.
 
 ### Confidence
 

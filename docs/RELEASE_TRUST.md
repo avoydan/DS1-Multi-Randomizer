@@ -8,9 +8,9 @@
 
 ## Distribution variants (desktop 0.39.0)
 
-`distribution` is a build-time capability separate from the public/internal `channel`. The GitHub distribution retains its existing updater policy. The Nexus distribution is built for the public channel, remains unsigned, and does not initialize `electron-updater`, configure an update feed, request GitHub release metadata, or schedule application update checks. Its update UI shows the installed version and Nexus guidance; the Nexus page button is absent unless an exact canonical URL is configured at build time. Both variants keep the same `appId`, product identity, and Electron user-data path, so settings, history, presets, and worlds stay in the existing user profile. The saved `autoCheck` preference is ignored, not deleted, by Nexus builds.
+`distribution` is a build-time capability separate from the public/internal `channel`. The GitHub distribution is published as a GitHub release (draft first); the Nexus distribution is built for the public channel, remains unsigned and carries no GitHub release metadata (no `app-update.yml`). Neither distribution contains an update mechanism: the application does not check for, download or install updates and makes no request of its own for them (docs/AUTO_UPDATE.md). Both variants keep the same `appId`, product identity, and Electron user-data path, so settings, history, presets, and worlds stay in the existing user profile. Older `settings.json` files that still hold the removed update preferences are read without error and the keys are ignored.
 
-Valid legacy `build-info.json` records without a `distribution` field resolve to `github`. Missing or malformed metadata, or a present but unknown distribution value, disables updater behavior. This protects against accidentally treating an unknown package as a GitHub build. The distribution setting does not change Electron 44.7.0, the updater policy for GitHub builds, or SignPath status.
+Valid legacy `build-info.json` records without a `distribution` field resolve to `github`. Missing or malformed metadata, or a present but unknown distribution value, resolves to `unavailable`: the backend then never downloads anything. This protects against accidentally treating an unknown package as a GitHub build. The distribution setting does not change Electron 44.7.0 or SignPath status.
 
 ## What is distributed
 
@@ -40,7 +40,7 @@ The package also includes source notices and license texts for GPL-3.0-only code
 
 Before the 0.38.4 change, `npm audit --package-lock-only` on 2026-10-10 reported 14 advisories in the lockfile (2 critical, 4 high, 8 moderate), including Electron `34.5.8`. After the upgrade it reported 17 (2 critical, 12 high, 3 moderate); the increase is in the build/development dependency tree. `npm audit --package-lock-only --omit=dev` reported 0 production dependency advisories. The post-upgrade full-lockfile report has no Electron runtime advisory. These counts describe the lockfile and npm's advisory data at the time of the run; they do not establish that the application is secure.
 
-The packaged Electron version is now `44.7.0`, the current stable supported line on the [official release schedule](https://releases.electronjs.org/schedule) as of 2026-10-10. `electron-updater` remains `6.8.9` and `electron-builder` remains `26.15.3`; the upgrade did not change the app ID, package name, user-data path, updater policy, or signing setup.
+The packaged Electron version is now `44.7.0`, the current stable supported line on the [official release schedule](https://releases.electronjs.org/schedule) as of 2026-10-10. `electron-builder` remains `26.15.3`; the upgrade did not change the app ID, package name, user-data path, or signing setup. (The `electron-updater` library that was part of this line was removed in 0.43.0.)
 
 ## Electron 34 to 44 compatibility notes
 
@@ -60,7 +60,7 @@ The remaining full-lockfile findings are in build/development tools, including `
 
 The application and helpers use truthful project metadata: `DS1 Multi Randomizer` product name, `DS1 Multi Randomizer project` company/publisher text where the format requires a value, file descriptions, version, and copyright. No game publisher is named as the software publisher. `release-verify.mjs` checks the executable metadata and expected product versions. The project does not claim that “DS1 Multi Randomizer project” is a registered company.
 
-The release workflow builds from the matching source commit and checks the update owner/repository, tag/version, package files, `latest.yml` against the installer, manifest hashes, and release assets. `SHA256SUMS.txt` is generated from the final staged files. The updater verifies the downloaded installer against `latest.yml` SHA-512; this is integrity checking, not a publisher identity check.
+The release workflow builds from the matching source commit and checks the release owner/repository, tag/version, package files, `latest.yml` against the installer, manifest hashes, and release assets. `SHA256SUMS.txt` is generated from the final staged files. `latest.yml` carries the installer SHA-512; this is integrity checking, not a publisher identity check, and the application itself does not read it (it has no in-app updates).
 
 Use [ANTIVIRUS_FALSE_POSITIVES.md](ANTIVIRUS_FALSE_POSITIVES.md) for checksum instructions and vendor submission steps. The current release is not represented as signed or antivirus-cleared.
 
@@ -68,7 +68,7 @@ Use [ANTIVIRUS_FALSE_POSITIVES.md](ANTIVIRUS_FALSE_POSITIVES.md) for checksum in
 
 `.github/workflows/release.yml` runs only by manual `workflow_dispatch` on a GitHub-hosted Windows runner. Workflow-wide `GITHUB_TOKEN` permission is `contents: read`; only the release job raises it: `contents: write` to create a draft and upload its assets, plus `id-token: write` and `attestations: write` for the provenance attestation step (see "Build provenance attestations" below). The workflow uses `npm ci` with `package-lock.json`, Node 24, .NET 8, runs backend tests, desktop typecheck/tests, builds the public unsigned package, runs the release verifier, and stages hashes from the finished package. The five GitHub Actions in this workflow (checkout, setup-node, setup-dotnet, upload-artifact and `actions/attest` v4.2.2) are pinned to full commit SHAs and a workflow test enforces that. The .NET selector is `8.0.x`, so the SDK patch version follows Microsoft's current 8.0 servicing release; the current manifest does not record the exact SDK patch, and no NuGet `packages.lock.json` was found in the helper projects. Treat those as provenance limits to resolve before adding a signing workflow. Builds are not claimed byte-for-byte reproducible.
 
-The workflow does not print signing secrets because it has no signing secrets and signing is not configured. The optional release-repository token is not needed for this single-repository setup. No secrets are embedded in the app. The renderer cannot provide an updater URL or token; the updater source is explicit in `updateSource.ts` and `electron-builder.yml` and the release verifier checks their agreement with `avoydan/DS1-Multi-Randomizer`.
+The workflow does not print signing secrets because it has no signing secrets and signing is not configured. The optional release-repository token is not needed for this single-repository setup. No secrets are embedded in the app. The release repository is named in the `publish` block of `electron-builder.yml`, and the workflow compares it with the repository it is about to upload to.
 
 ## Build provenance attestations (free, from the release after v0.40.0)
 
@@ -78,7 +78,7 @@ What it shows: GitHub's records say that these exact bytes (by SHA-256) were pro
 
 * It is **not an Authenticode signature.** Windows does not read it; SmartScreen and antivirus products ignore it, so it does not remove warnings or build SmartScreen reputation. Only a trusted code-signing certificate does that ([CODE_SIGNING.md](CODE_SIGNING.md)); the release stays "unsigned" and is described that way.
 * It is **not a scan or a safety review.** It does not say the code or its dependencies are benign: the attestation job also runs `npm ci` and the build, so a compromised dependency or workflow change would be attested like honest code. The mitigation (attesting from a separate job that holds no build dependencies) is a recorded follow-up, not done.
-* It does not change updating: installed clients still verify only the sha512 in `latest.yml`.
+* It does not change how a user installs a release: the application has no in-app updates, and a new version is downloaded and installed by hand.
 * Public attestations are Sigstore transparency-log entries and cannot be deleted with a draft; a draft that is deleted and rebuilt leaves its earlier attestations behind.
 
 Permissions: `id-token: write` lets the step request the Sigstore certificate with the run's OIDC token, `attestations: write` stores the attestation. `artifact-metadata: write` is not requested because storage records are created only with `push-to-registry` (container images). The workflow is dispatched from a branch and the tag is created at publish time, so the recorded ref is the branch: verify with the repository and signer workflow (and, for maintainers, the commit), not with `--source-ref refs/tags/...`.

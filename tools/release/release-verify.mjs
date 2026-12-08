@@ -21,7 +21,7 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import {
   exists, listFiles, parseArguments, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File,
 } from './release-lib.mjs';
-import { checkAsarRuntimeDependencies, checkLatestYml, checkUpdateConfiguration, findSecrets, parseBuilderPublish, parseFlatYaml, parseUpdateSourceTs, sha512Base64, versionOfTag } from './update-lib.mjs';
+import { checkLatestYml, findSecrets, findUpdaterTraces, isConfiguredSource, parseBuilderPublish, parseFlatYaml, sha512Base64, versionOfTag } from './update-lib.mjs';
 
 const { flags, values } = parseArguments(process.argv.slice(2));
 const requireSignature = flags.has('require-signature');
@@ -159,28 +159,16 @@ if (distribution === 'nexus') {
   if (buildMode !== 'nexus-local-unsigned') fail('distribution', `Nexus build mode must be nexus-local-unsigned, build-info.json says ${buildMode ?? 'nothing'}`);
 }
 
-// ---- updates (docs/AUTO_UPDATE.md) ---------------------------------------------------------------------------------------------------
-const sourceTs = parseUpdateSourceTs(await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron', 'updateSource.ts'), 'utf8'));
+// ---- no application updater (docs/DECISIONS.md, 2026-12-08) -----------------------------------------------------------------------------
+// The application has no built-in check for, download of or installation of updates, and it makes no request of its own for them. The GitHub release flow still publishes
+// latest.yml and the blockmap with the installer, and electron-builder still writes resources/app-update.yml for it: inert metadata that nothing in the application reads.
+// The Nexus package must not carry app-update.yml (it would name the GitHub release repository).
+const builderPublish = parseBuilderPublish(builderConfig);
 const appUpdateFile = path.join(unpacked, 'resources', 'app-update.yml');
 const appUpdate = (await exists(appUpdateFile)) ? parseFlatYaml(await readFile(appUpdateFile, 'utf8')) : null;
-if (distribution === 'github') {
-  if (!appUpdate) (publication ? fail : warn)('updates', 'resources/app-update.yml is missing from the package: an installed copy would not know where to look for updates');
-  for (const finding of checkUpdateConfiguration({ sourceTs, builderPublish: parseBuilderPublish(builderConfig), updaterText: await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron', 'updater.ts'), 'utf8'), appUpdate, publication })) findings.push(finding);
-} else {
-  if (appUpdate) fail('updates', 'Nexus package contains resources/app-update.yml, which would advertise the GitHub update source');
-  const mainSource = await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron', 'main.ts'), 'utf8');
-  if (/^\s*import\s+(?!type\b).*?(?:electron-updater|githubReleaseApi|updateSource|updater\.js)/mu.test(mainSource)) fail('updates', 'the Electron main process eagerly imports GitHub updater code');
-  if (!/initializeGithubUpdates\(buildDistribution, async \(\) =>/u.test(mainSource)) fail('updates', 'the GitHub updater is not behind the distribution gate');
-  if (!/shouldScheduleUpdateChecks\(buildDistribution, updates !== null\)/u.test(mainSource)) fail('updates', 'update timers are not gated by the distribution and updater availability');
-  const nexusAsarPath = path.join(unpacked, 'resources', 'app.asar');
-  if (await exists(nexusAsarPath)) {
-    const nexusAsar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
-    const packagedMain = nexusAsar.extractFile(nexusAsarPath, 'dist-electron/main.js').toString('utf8');
-    if (/^\s*import\s+.*?\s+from\s+['"](?:electron-updater|\.\/githubReleaseApi\.js|\.\/updateSource\.js|\.\/updater\.js)['"]/mu.test(packagedMain)) fail('updates', 'the packaged Nexus main process eagerly imports GitHub updater code');
-    else note('updates', 'the packaged Nexus main entry has no eager updater or GitHub API imports');
-  }
-  note('updates', 'Nexus application updates are disabled: updater modules are lazy-loaded only for GitHub builds, timers are gated, and app-update.yml is absent');
-}
+for (const trace of findUpdaterTraces(main)) fail('updates', `the Electron main process source has an update mechanism (${trace})`);
+if (distribution === 'nexus' && appUpdate) fail('updates', 'Nexus package contains resources/app-update.yml, which would advertise the GitHub release repository');
+if (distribution === 'github' && appUpdate) note('updates', 'resources/app-update.yml is inert electron-builder metadata of the GitHub release flow: the application has no updater that reads it');
 if (requestedTag !== null && versionOfTag(requestedTag) !== version) fail('version', `the requested tag ${requestedTag} is not v${version}: a release must carry the version that is packaged`);
 if (publication && channel !== 'public') fail('channel', `a build to be published must be a public-channel build; build-info.json says ${channel ?? 'nothing'}`);
 const buildInfoText = (await exists(buildInfoFile)) ? await readFile(buildInfoFile, 'utf8') : '';
@@ -199,7 +187,7 @@ if (installerArtifact && (await exists(latestFile))) {
   updateAssets.latest = { version: latest.version, path: latest.path, sha512: latest.sha512, releaseDate: latest.releaseDate };
   updateAssets.blockmap = blockmapPresent ? `${installerArtifact.relative}.blockmap` : null;
 } else if (distribution === 'github' && publication) {
-  fail('updates', installerArtifact ? 'latest.yml was not produced next to the installer: installed clients could not see this release' : 'no installer, so no latest.yml to check');
+  fail('updates', installerArtifact ? 'latest.yml was not produced next to the installer: the GitHub release metadata is incomplete' : 'no installer, so no latest.yml to check');
 } else if (distribution === 'github') {
   warn('updates', 'no latest.yml next to the installer (electron-builder writes it with the installer; a development run without the publish block does not)');
 } else if (await exists(latestFile)) {
@@ -207,12 +195,13 @@ if (installerArtifact && (await exists(latestFile))) {
 } else {
   note('updates', 'Nexus package has no latest.yml update metadata');
 }
-// electron-updater remains bundled for the GitHub flavor; Nexus code never initializes or imports it at run time.
+// The package must not contain the updater library or an update mechanism in the main process (both distributions).
 const asarFile = path.join(unpacked, 'resources', 'app.asar');
 if (await exists(asarFile)) {
   const asar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
   const asarEntries = asar.listPackage(asarFile).map((entry) => entry.split('\\').join('/').replace(/^\//u, ''));
-  for (const finding of checkAsarRuntimeDependencies({ entries: asarEntries, readJson: (entry) => JSON.parse(asar.extractFile(asarFile, entry.split('/').join(path.sep)).toString('utf8')) })) findings.push(finding);
+  if (asarEntries.some((entry) => /(^|\/)node_modules\/electron-updater\//u.test(entry))) fail('updates', 'app.asar contains the electron-updater library');
+  for (const trace of findUpdaterTraces(asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
 } else fail('updates', 'resources/app.asar is missing');
 const secretTargets = [appUpdateFile, buildInfoFile, latestFile, path.join(unpacked, 'resources', 'app.asar')];
 for (const target of secretTargets) if (await exists(target)) {
@@ -285,7 +274,7 @@ const manifest = {
   distribution,
   electron: desktopPackage.devDependencies.electron,
   updates: distribution === 'github' ? {
-    provider: sourceTs.provider, owner: sourceTs.owner, repo: sourceTs.repo, sourceConfigured: sourceTs.owner !== 'REPLACE_WITH_GITHUB_OWNER',
+    provider: builderPublish?.provider ?? null, owner: builderPublish?.owner ?? null, repo: builderPublish?.repo ?? null, sourceConfigured: isConfiguredSource(builderPublish),
     networkDisabled: false, tag: requestedTag, publication, latestYml: updateAssets.latest, blockmap: updateAssets.blockmap,
     appUpdate: appUpdate ? { provider: appUpdate.provider ?? null, owner: appUpdate.owner ?? null, repo: appUpdate.repo ?? null, publisherName: appUpdate.publisherName ?? null } : null,
   } : {

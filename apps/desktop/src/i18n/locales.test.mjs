@@ -48,18 +48,8 @@ test('every English key exists in Polish and Polish has no extra keys (plural fo
   assert.deepEqual([...plBases].filter((key) => !enBases.has(key)), [], 'Polish keys that do not exist in English');
 });
 
-test('the no-stable-release update state is a clear informational message in both languages', () => {
-  assert.equal(en.app.update.noStableRelease, 'No stable updates are available. Prerelease versions are not installed automatically.');
-  assert.equal(pl.app.update.noStableRelease, 'Brak dostępnych stabilnych aktualizacji. Wersje testowe nie są instalowane automatycznie.');
-});
-
-test('Nexus distribution update guidance and installed version are translated in both languages', () => {
-  assert.match(en.app.update.nexus.note, /distributed through Nexus Mods/u);
-  assert.match(pl.app.update.nexus.note, /pobrana z Nexus Mods/u);
-  assert.ok(en.app.update.nexus.openPage && pl.app.update.nexus.openPage);
-  assert.ok(en.app.update.installedVersion.includes('{{version}}'));
-  assert.ok(pl.app.update.installedVersion.includes('{{version}}'));
-  assert.ok(en.app.update.metadataUnavailable && pl.app.update.metadataUnavailable);
+test('the translations carry no update-checker strings (the in-app update check was removed)', () => {
+  for (const language of [en, pl]) assert.equal(language.app.update, undefined);
 });
 
 test('the local game convenience (Skill Issue Mode) is translated in both languages and the removed free-cursor texts are gone', () => {

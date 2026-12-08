@@ -60,6 +60,5 @@ window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   saveFile: async () => ({ ok: false, canceled: true }),
   devTools: async () => false,
   onDevTools: () => () => undefined,
-  updates: { state: async () => null, check: async () => null, download: async () => null, install: async () => ({ ok: false }), openReleasePage: async () => false, openNexusPage: async () => false, setAutoCheck: async () => null, onState: () => () => undefined },
   connection: async () => ({ apiBase: API, token: 'preview', error: null, gamePath: 'C:\Games\DARK SOULS REMASTERED' }),
 };

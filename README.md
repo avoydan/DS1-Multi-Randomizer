@@ -67,7 +67,7 @@ DS1 Multi Randomizer is built on the work of other Dark Souls modders. They are 
 
 These two older randomizers have no licence in their repositories, so no right to copy their code is assumed, and none was taken. No permission from either author is recorded in this repository; if either author prefers a different kind of credit or wants a comparable option removed, open an issue.
 
-Other components: Electron and Chromium, .NET (self-contained helper programs), React, i18next, electron-updater, YamlDotNet, Newtonsoft.Json and ZstdSharp.Port, each under its own permissive licence. The exact files, versions, licences and modifications are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the pinned commits are recorded in `engines/combined/vendor/UPSTREAM_PIN.md` and `tools/fog-host/vendor/UPSTREAM_PIN.md`, and the Fog data provenance is in [docs/FOG_DATA_PROVENANCE.md](docs/FOG_DATA_PROVENANCE.md). Dark Souls, Dark Souls Remastered and related names belong to FromSoftware and Bandai Namco Entertainment; no game files are included.
+Other components: Electron and Chromium, .NET (self-contained helper programs), React, i18next, YamlDotNet, Newtonsoft.Json and ZstdSharp.Port, each under its own permissive licence. The exact files, versions, licences and modifications are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the pinned commits are recorded in `engines/combined/vendor/UPSTREAM_PIN.md` and `tools/fog-host/vendor/UPSTREAM_PIN.md`, and the Fog data provenance is in [docs/FOG_DATA_PROVENANCE.md](docs/FOG_DATA_PROVENANCE.md). Dark Souls, Dark Souls Remastered and related names belong to FromSoftware and Bandai Namco Entertainment; no game files are included.
 
 ## Source and license
 
@@ -77,7 +77,7 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
-- [Installation, updates, and release process](docs/AUTO_UPDATE.md)
+- [Releases and distribution (the application has no in-app updates)](docs/AUTO_UPDATE.md)
 - [Release trust and executable inventory](docs/RELEASE_TRUST.md)
 - [Nexus Mods readiness dossier](docs/NEXUS_MODS.md) and [draft page text](docs/NEXUS_RELEASE_DRAFT.md)
 - [Publication checklist](docs/PUBLICATION_CHECKLIST.md)

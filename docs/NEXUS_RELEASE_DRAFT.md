@@ -91,7 +91,7 @@ An **optional** convenience that gives a new character a strong starting loadout
 
 # Updates
 
-The Nexus edition **does not check for updates and does not use the internet at all**. To update, download the new version from this page. The separate edition on GitHub can check GitHub for new releases; that option is not in the file you downloaded here. Each new version is a new file here; older versions stay available under Old files.
+DS1 Multi Randomizer has no built-in update check or installer, and the Nexus edition **does not use the internet at all**. To update, download the new version from this page. Each new version is a new file here; older versions stay available under Old files.
 
 # Security and trust
 
@@ -149,7 +149,7 @@ DS1 Multi Randomizer is a combination of, and builds on, the work of these autho
 - **thefifthmatt** - [FogMod / DS1 Fog Gate Randomizer](https://github.com/thefifthmatt/FogMod) and [SoulsIds](https://github.com/thefifthmatt/SoulsIds), Apache-2.0: the fog gate / world randomization engine (selected sources, five with documented changes) and FogMod's `fog.txt` annotation file, bundled unmodified.
 - **JKAnderson** ([SoulsFormats](https://github.com/JKAnderson/SoulsFormats)) via **JuicerMV** ([`JuicerMV.SoulsFormats`](https://github.com/juicermv/SoulsFormats)), GPL-3.0: reading and writing Dark Souls file formats.
 - **HotPocketRemix** ([Dark Souls Item Randomizer](https://github.com/HotPocketRemix/DarkSoulsItemRandomizer)) and **everKalle** ([Dark Souls Enemy Randomizer](https://github.com/everKalle/Dark-Souls-Enemy-Randomizer)): the original item and enemy randomizers that inspired this feature set. No code or data from them is included. [OWNER: add their Nexus page links if you want; permission has not been requested.]
-- YamlDotNet, Newtonsoft.Json, ZstdSharp.Port (MIT), Electron, .NET, React, i18next, electron-updater and the npm/.NET ecosystem.
+- YamlDotNet, Newtonsoft.Json, ZstdSharp.Port (MIT), Electron, .NET, React, i18next and the npm/.NET ecosystem.
 - FromSoftware made Dark Souls; this project is unofficial.
 
 Full notices: THIRD_PARTY_NOTICES.md in the repository (and, after the packaging fix in `docs/PRE_NEXUS_AUDIT.md` section 5, inside the download).

@@ -14,8 +14,6 @@ import { MAX_SAVE_BYTES, SAVE_KINDS, parseSaveRequest, saveBytes } from './saveF
 import { isDevToolsShortcut, parseRuntimeBuildInfo, type BuildChannel, type BuildDistribution } from './channel.js';
 import { handleWindowOpenRequest, isAllowedRendererNavigation } from './windowSecurity.js';
 import { createGameDirectoryPicker } from './gameDirectoryDialog.js';
-import type { UpdateController, UpdateState, UpdaterLike } from './updater.js';
-import { createInertUpdateOperations, initializeGithubUpdates, shouldScheduleUpdateChecks, unavailableUpdateState, UPDATE_STATE_EVENT } from './updateRuntime.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -28,12 +26,7 @@ let sessionToken = '';
 let settings: StoredSettings = {};
 let quitting = false;
 let mainWindow: BrowserWindow | null = null;
-/** Application updates (docs/AUTO_UPDATE.md): the policy lives in updater.ts; this file only wires the real parts. */
-let updates: UpdateController | null = null;
 let buildDistribution: BuildDistribution = 'github';
-let nexusPageUrl: string | null = null;
-let updateTiming: { PERIODIC_CHECK_MS: number; STARTUP_CHECK_DELAY_MS: number } | null = null;
-let inertUpdates: ReturnType<typeof createInertUpdateOperations> | null = null;
 /** Whether the internal test tools are shown: always in an internal or development build, and in a public build only after the optional shortcut (this session only). */
 let buildChannel: BuildChannel = 'public';
 let devToolsShown = false;
@@ -56,11 +49,10 @@ async function saveSettings(): Promise<void> {
 async function loadBuildInfo(): Promise<void> {
   if (!app.isPackaged) { buildChannel = 'internal'; buildDistribution = 'github'; devToolsShown = true; return; }
   let buildInfoText: string | null = null;
-  try { buildInfoText = await readFile(path.join(runtimeRoot, 'build-info.json'), 'utf8'); } catch { /* invalid metadata disables application update behavior */ }
+  try { buildInfoText = await readFile(path.join(runtimeRoot, 'build-info.json'), 'utf8'); } catch { /* unreadable metadata falls back to the public channel */ }
   const buildInfo = parseRuntimeBuildInfo(buildInfoText);
   buildChannel = buildInfo.channel;
   buildDistribution = buildInfo.distribution;
-  nexusPageUrl = buildInfo.nexusPageUrl;
   devToolsShown = buildChannel === 'internal';
 }
 
@@ -189,64 +181,6 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
   });
 }
 
-/**
- * Is the backend working on files right now (a generation, an Apply, a Restore, ...)? Asked before the application restarts to install an update. No running backend
- * means nothing is running; a running backend that cannot answer counts as busy, because "cannot confirm it is idle" must never restart over a half-written game folder.
- */
-async function backendHasActivity(): Promise<boolean> {
-  const child = backend;
-  if (!app.isPackaged || !child || child.exitCode !== null || !backendUrl) return false;
-  try {
-    const response = await fetch(`${backendUrl}/activity`, { headers: { 'X-DS1TR-Token': sessionToken }, signal: AbortSignal.timeout(2500) });
-    if (!response.ok) return true;
-    return ((await response.json()) as { busy?: unknown }).busy !== false;
-  } catch { return true; }
-}
-
-async function createUpdates(): Promise<UpdateController | null> {
-  return initializeGithubUpdates(buildDistribution, async () => {
-    // Keep every updater/network module behind the immutable build metadata gate. A Nexus or invalid-metadata process does not load electron-updater or GitHub API code.
-    const [{ default: electronUpdater }, { UPDATE_SOURCE }, { confirmNoStableReleaseViaGitHubApi }, updaterModule] = await Promise.all([
-      import('electron-updater'), import('./updateSource.js'), import('./githubReleaseApi.js'), import('./updater.js'),
-    ]);
-    updateTiming = { PERIODIC_CHECK_MS: updaterModule.PERIODIC_CHECK_MS, STARTUP_CHECK_DELAY_MS: updaterModule.STARTUP_CHECK_DELAY_MS };
-    const controller = new updaterModule.UpdateController({
-      createUpdater: () => electronUpdater.autoUpdater as unknown as UpdaterLike,
-      currentVersion: app.getVersion(),
-      mode: installModeOf(app.isPackaged, process.env),
-      buildChannel,
-      distribution: 'github',
-      source: UPDATE_SOURCE,
-      confirmNoStableRelease: confirmNoStableReleaseViaGitHubApi,
-      prefs: {
-        get: () => ({ autoCheck: settings.updates?.autoCheck !== false, lastCheckAt: settings.updates?.lastCheckAt ?? null, lastCheckOk: settings.updates?.lastCheckOk === true }),
-        set: async (patch) => {
-          const next = { ...settings.updates };
-          if ('autoCheck' in patch) { if (patch.autoCheck === false) next.autoCheck = false; else delete next.autoCheck; }
-          if (patch.lastCheckAt !== undefined) next.lastCheckAt = patch.lastCheckAt ?? undefined;
-          if (patch.lastCheckOk !== undefined) next.lastCheckOk = patch.lastCheckOk;
-          const { updates: _previous, ...rest } = settings;
-          settings = Object.keys(next).length > 0 ? { ...rest, updates: next } : rest;
-          await saveSettings();
-        },
-      },
-      isOperationActive: backendHasActivity,
-      openExternal: (url) => shell.openExternal(url),
-      log: (level, message, code) => desktopLog.write(level, message, code),
-    });
-    controller.subscribe((state) => { mainWindow?.webContents.send(UPDATE_STATE_EVENT, state); });
-    return controller;
-  });
-}
-
-/** The first automatic check waits until the window has been up for a while; a long-running session checks again every few hours (the 24-hour throttle decides whether it really runs). */
-function scheduleUpdateChecks(): void {
-  if (!shouldScheduleUpdateChecks(buildDistribution, updates !== null)) return;
-  if (!updateTiming) return;
-  setTimeout(() => { void updates?.maybeAutoCheck(); }, updateTiming.STARTUP_CHECK_DELAY_MS).unref();
-  setInterval(() => { void updates?.maybeAutoCheck(); }, updateTiming.PERIODIC_CHECK_MS).unref();
-}
-
 /** The DS1TR icon: shipped next to the runtime when packaged, in build/ during development. */
 const iconPath = () => (app.isPackaged ? path.join(process.resourcesPath, 'icon.ico') : path.join(currentDirectory, '..', 'build', 'icon.ico'));
 
@@ -345,7 +279,7 @@ ipcMain.handle('runtime:connection', () => ({
   error: backendError,
   gamePath: settings.gamePath ?? '',
 }));
-// Updates: a narrow surface. Only the main window may call it, nothing takes a path or an address, and the renderer never touches the updater object.
+// The settings bridge is a narrow surface: only the main window may call it and nothing takes a path or an address.
 const fromMainWindow = (event: IpcMainInvokeEvent): boolean => mainWindow !== null && event.sender === mainWindow.webContents;
 ipcMain.handle('game-conveniences:get-skill-issue-mode', (event) => fromMainWindow(event) && settings.skillIssueMode === true);
 ipcMain.handle('game-conveniences:set-skill-issue-mode', async (event, enabled: unknown) => {
@@ -355,23 +289,6 @@ ipcMain.handle('game-conveniences:set-skill-issue-mode', async (event, enabled: 
   desktopLog.write('info', `Skill Issue Mode ${enabled ? 'enabled' : 'disabled'}`);
   return true;
 });
-function currentUpdateState(): UpdateState {
-  if (updates) return updates.getState();
-  if (inertUpdates) return inertUpdates.getState();
-  const distribution = buildDistribution === 'nexus' ? 'nexus' : 'unavailable';
-  return unavailableUpdateState({ distribution, currentVersion: app.getVersion(), autoCheck: settings.updates?.autoCheck !== false, nexusPageUrl });
-}
-ipcMain.handle('updates:get', (event) => (fromMainWindow(event) ? (updates ?? inertUpdates)?.getState() ?? currentUpdateState() : null));
-ipcMain.handle('updates:check', (event) => (fromMainWindow(event) ? updates ? updates.check({ manual: true }) : inertUpdates?.check() ?? currentUpdateState() : null));
-ipcMain.handle('updates:download', (event) => (fromMainWindow(event) ? updates?.download() ?? inertUpdates?.download() ?? currentUpdateState() : null));
-ipcMain.handle('updates:install', async (event) => (fromMainWindow(event) ? updates ? updates.install() : inertUpdates?.install() ?? { ok: false, code: 'NOT_SUPPORTED', state: currentUpdateState() } : { ok: false, code: 'NOT_SUPPORTED' }));
-ipcMain.handle('updates:open-release', async (event) => (fromMainWindow(event) ? updates?.openReleasePage() ?? inertUpdates?.openReleasePage() ?? false : false));
-ipcMain.handle('updates:open-nexus-page', async (event) => {
-  if (!fromMainWindow(event) || buildDistribution !== 'nexus' || !nexusPageUrl) return false;
-  await shell.openExternal(nexusPageUrl);
-  return true;
-});
-ipcMain.handle('updates:set-auto-check', async (event, enabled: unknown) => (fromMainWindow(event) && typeof enabled === 'boolean' ? updates ? updates.setAutoCheck(enabled) : inertUpdates?.setAutoCheck(enabled) ?? currentUpdateState() : null));
 ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof gamePath === 'string' ? gamePath : '', {
   openExternal: (url) => shell.openExternal(url),
   startDetached: async (executable, directory) => {
@@ -405,15 +322,9 @@ if (!singleInstance) {
     } });
     await stage('BUILD_INFO', loadBuildInfo);
     await stage('SETTINGS_LOAD', loadSettings);
-    if (buildDistribution !== 'github') {
-      const distribution = buildDistribution === 'nexus' ? 'nexus' : 'unavailable';
-      inertUpdates = createInertUpdateOperations(unavailableUpdateState({ distribution, currentVersion: app.getVersion(), autoCheck: settings.updates?.autoCheck !== false, nexusPageUrl }));
-    }
     desktopLog.write('info', `DS1 Multi Randomizer ${app.getVersion()} started (${installModeOf(app.isPackaged, process.env)}, ${buildChannel} channel, ${buildDistribution} distribution), language ${currentLanguage()}`);
     await stage('BACKEND_START', startBackend);
-    updates = await stage('UPDATER_INIT', createUpdates, { distribution: buildDistribution });
     await stage('WINDOW_CREATE', createWindow);
-    scheduleUpdateChecks();
     markStartComplete(bootUserData, app.getVersion(), executableSha256);
     breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none', ...memorySnapshot() });
     // Only explicit diagnostics hash the running executable (streamed, 235 MB, 3 s after the start): a release build never rereads it.
