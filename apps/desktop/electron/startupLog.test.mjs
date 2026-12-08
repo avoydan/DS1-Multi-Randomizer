@@ -220,7 +220,7 @@ test('the main process: nothing is armed after STARTUP_COMPLETE, hashing is diag
   assert.doesNotMatch(main.slice(complete), /void [A-Za-z]+AfterStart\(\)/u, 'no deferred arming call follows STARTUP_COMPLETE');
   assert.match(main, /if \(extendedDiagnostics\) setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)/u, 'executable hashing only in diagnostics');
   assert.match(main, /const beat = heartbeatPlan\(extendedDiagnostics\);\n\s+startHeartbeat\(beat\.intervalMs, beat\.maxBeats,/u);
-  const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
+  const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8').replace(/\r\n/gu, '\n');
   assert.match(boot, /export const extendedDiagnostics = !app\.isPackaged \|\| process\.env\.DS1TR_STARTUP_DIAGNOSTICS === '1';/u);
   assert.match(boot, /export async function recordExecutableIdentity\(\): Promise<string \| null> \{\n  if \(!extendedDiagnostics\) return null;/u, 'a release build returns before touching the executable');
   assert.match(boot, /const cachedSha = extendedDiagnostics \? cachedExecutableSha/u);
