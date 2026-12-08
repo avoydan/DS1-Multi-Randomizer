@@ -22,14 +22,14 @@ Because the two older randomizers carry no licence, all rights remain with their
 | Component | Licence | Where it ends up |
 | --- | --- | --- |
 | Electron and Chromium (and the Node.js runtime inside Electron) | MIT / BSD and the Chromium third-party licences | `LICENSE.electron.txt` and `LICENSES.chromium.html` in the application folder |
-| .NET runtime and base class libraries (the `DsrDataTool`, `FogHost` and helper executables are published self-contained) | MIT (Microsoft) | Compiled into the helper executables. The .NET third-party notices file is not yet copied into the package (tracked in the audit). |
+| .NET runtime and base class libraries (the `DsrDataTool`, `FogHost` and helper executables are published self-contained) | MIT (Microsoft) | Compiled into the helper executables. The licence and the third-party notices of the .NET 8.0.31 runtime pack are `resources/runtime/licenses/dotnet-runtime-LICENSE.txt` and `dotnet-runtime-THIRD-PARTY-NOTICES.txt`. |
 | React, ReactDOM, Scheduler | MIT (Meta Platforms) | `resources/runtime/licenses/React-MIT.txt`, `React-DOM-MIT.txt`, `Scheduler-MIT.txt` |
-| i18next, react-i18next, html-parse-stringify, @babel/runtime, use-sync-external-store | MIT | Bundled into the renderer script. Their licence texts are not yet copied separately (tracked in the audit); they are in the respective npm packages. |
+| i18next, react-i18next, html-parse-stringify, @babel/runtime, use-sync-external-store | MIT | Bundled into the renderer script. Their licence texts are `resources/runtime/licenses/i18next-MIT.txt`, `react-i18next-MIT.txt`, `html-parse-stringify-MIT.txt`, `use-sync-external-store-MIT.txt` and `babel-runtime-MIT.txt`. |
 | YamlDotNet 7.0.0 (aaubry/YamlDotNet) | MIT | `resources/runtime/licenses/YamlDotNet-MIT.txt`; used by FogHost |
 | Newtonsoft.Json 13.0.3 (JamesNK/Newtonsoft.Json) | MIT | `resources/runtime/licenses/Newtonsoft.Json-MIT.md`; used by FogHost via SoulsIds |
 | ZstdSharp.Port 0.8.1 | MIT | `resources/runtime/licenses/ZstdSharp.Port-MIT.txt`; a dependency of SoulsFormats |
 
-Production dependency closure of the desktop application, backend and contracts (25 npm packages): 20 MIT, 2 ISC, 1 BlueOak-1.0.0, 1 Python-2.0, 1 first-party (GPL-3.0-only). The packaged application uses no web fonts (system fonts only) and no third-party images. The application icon, the sidebar mark and all the interface artwork are **AI-generated project assets**: original artwork generated for this project by OpenAI / ChatGPT at the owner's request (`apps/desktop/assets/branding/PROVENANCE.md`); they are not third-party artwork and not Dark Souls assets.
+Production dependency closure of the desktop application, backend and contracts (11 npm packages, recomputed from the lockfile after the in-app updater and its dependencies were removed): 8 MIT third-party packages (React, ReactDOM, Scheduler, i18next, react-i18next, html-parse-stringify, use-sync-external-store, @babel/runtime) and 3 first-party workspace packages (GPL-3.0-only). The packaged application uses no web fonts (system fonts only) and no third-party images. The application icon, the sidebar mark and all the interface artwork are **AI-generated project assets**: original artwork generated for this project by OpenAI / ChatGPT at the owner's request (`apps/desktop/assets/branding/PROVENANCE.md`); they are not third-party artwork and not Dark Souls assets.
 
 ## 3. Names and game content
 
