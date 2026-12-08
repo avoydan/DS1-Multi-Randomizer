@@ -4,6 +4,7 @@ import { CURRENT_GENERATION_PROFILE, type GameStateReport, type RunHistoryEntry 
 import { SummaryChips, shortSeedCode } from './SeedPanel';
 import { currentLanguage } from './i18n';
 import { formatDateTime } from './i18n/format';
+import { PopupMenu } from './ui/PopupMenu';
 
 /** The creation time in the current app language (display only; the entry keeps the ISO time). */
 export const formatRunTime = (iso: string): string => formatDateTime(iso, currentLanguage());
@@ -80,22 +81,17 @@ export function RunHistoryPanel({ entries, gameState, busy, onApply, onRegenerat
                       ? <button className="primary" disabled={busy} onClick={onLaunch}>{t('common.launchGame')}</button>
                       : <button className="primary" disabled={busy || !vanilla} title={vanilla ? '' : t('history.restoreFirst')} onClick={() => onApply(entry)}>{t('history.applyPlay')}</button>}
                   <button className="secondary" onClick={() => onCopy(entry)}>{t('common.copySeed')}</button>
-                  <div className="menu-anchor">
-                    <button className="secondary" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={menuFor === entry.id} onClick={() => setMenuFor(menuFor === entry.id ? null : entry.id)}>…</button>
-                    {menuFor === entry.id && (
-                      <div className="menu" role="menu">
-                        <button role="menuitem" disabled={!entry.hintsAvailable} title={entry.hintsAvailable ? '' : t('hints.action.unavailable')} onClick={() => { setMenuFor(null); onHints(entry, false); }}>{t('hints.action.view')}</button>
-                        <button role="menuitem" disabled={!entry.hintsAvailable} title={entry.hintsAvailable ? '' : t('hints.action.unavailable')} onClick={() => { setMenuFor(null); onHints(entry, true); }}>{t('hints.action.export')}</button>
-                        {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md). */}
-                        {entry.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!entry.solverRouteAvailable} title={entry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setMenuFor(null); onSolverRoute(entry); }}>{t('solver.action.view')}</button>}
-                        <button role="menuitem" onClick={() => showSettings(entry)}>{t('history.viewSettings')}</button>
-                        <button role="menuitem" onClick={() => { setMenuFor(null); onDiagnostics(entry); }}>{t('history.diagnostics')}</button>
-                        <button role="menuitem" onClick={() => { setMenuFor(null); onSupportBundle(entry); }}>{t('support.ui.export')}</button>
-                        {entry.spoilerPath && <button role="menuitem" onClick={() => void showSpoiler(entry)}>{t('history.viewSpoiler')}</button>}
-                        <button role="menuitem" className="danger" disabled={entry.status === 'applied'} title={entry.status === 'applied' ? t('history.deleteApplied') : ''} onClick={() => { setMenuFor(null); onDelete(entry); }}>{t('history.delete')}</button>
-                      </div>
-                    )}
-                  </div>
+                  <PopupMenu open={menuFor === entry.id} onOpenChange={(next) => setMenuFor(next ? entry.id : null)} label={t('common.moreActions')} triggerClassName="secondary" trigger="…">
+                    <button role="menuitem" disabled={!entry.hintsAvailable} title={entry.hintsAvailable ? '' : t('hints.action.unavailable')} onClick={() => { setMenuFor(null); onHints(entry, false); }}>{t('hints.action.view')}</button>
+                    <button role="menuitem" disabled={!entry.hintsAvailable} title={entry.hintsAvailable ? '' : t('hints.action.unavailable')} onClick={() => { setMenuFor(null); onHints(entry, true); }}>{t('hints.action.export')}</button>
+                    {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md). */}
+                    {entry.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!entry.solverRouteAvailable} title={entry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setMenuFor(null); onSolverRoute(entry); }}>{t('solver.action.view')}</button>}
+                    <button role="menuitem" onClick={() => showSettings(entry)}>{t('history.viewSettings')}</button>
+                    <button role="menuitem" onClick={() => { setMenuFor(null); onDiagnostics(entry); }}>{t('history.diagnostics')}</button>
+                    <button role="menuitem" onClick={() => { setMenuFor(null); onSupportBundle(entry); }}>{t('support.ui.export')}</button>
+                    {entry.spoilerPath && <button role="menuitem" onClick={() => void showSpoiler(entry)}>{t('history.viewSpoiler')}</button>}
+                    <button role="menuitem" className="danger" disabled={entry.status === 'applied'} title={entry.status === 'applied' ? t('history.deleteApplied') : ''} onClick={() => { setMenuFor(null); onDelete(entry); }}>{t('history.delete')}</button>
+                  </PopupMenu>
                 </div>
                 {details?.id === entry.id && (
                   <div>

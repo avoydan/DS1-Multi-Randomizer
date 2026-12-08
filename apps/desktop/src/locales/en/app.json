@@ -52,6 +52,13 @@
     "preparingFog": "Preparing the fog randomizer"
   },
   "progressAria": "Progress",
+  "generationFailed": {
+    "title": "Could not create the world",
+    "exhausted": "The item, enemy and fog randomizer did not find a working layout after all attempts.",
+    "hint": "Every attempt uses a new seed. You can try again, or change the fog settings or the key placement.",
+    "worldKept": "Could not create the new world. The game you have applied right now was left unchanged.",
+    "retry": "Try again"
+  },
   "run": {
     "randomize": "Generate world",
     "chooseSettings": "Choose your settings, then click Generate world.",

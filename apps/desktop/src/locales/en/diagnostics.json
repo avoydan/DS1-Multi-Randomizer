@@ -14,6 +14,7 @@
     "lastGeneration": "Last randomization",
     "lastApply": "Last apply",
     "lastRestore": "Last restore",
+    "resolvedFailure": "Earlier failure (resolved by a later success)",
     "code": "Reason code",
     "stage": "Stage",
     "operationId": "Operation ID",
@@ -29,6 +30,8 @@
     "timings": "Stage times",
     "events": "Log events"
   },
+  "fogFirstAttempt": "accepted on the first attempt",
+  "fogRetried": "Fog generation succeeded after {{attempts}} attempts (rejected and retried: combined {{combined}}, fog {{fog}})",
   "operation": { "none": "none yet", "running": "running", "ok": "succeeded", "failed": "failed" },
   "installMode": { "installed": "installed", "portable": "portable", "development": "development build", "unknown": "unknown" },
   "signing": { "signed": "signed", "unsigned": "unsigned (development build)", "unknown": "unknown" },

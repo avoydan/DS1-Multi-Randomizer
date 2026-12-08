@@ -137,7 +137,7 @@ export async function assembleSupportBundle(deps: SupportDependencies, request: 
       name: 'generation/generation-summary.json',
       content: {
         schemaVersion: 1, manifestSource: source, operations: {
-          generate: operations.generate ?? null, apply: operations.apply ?? null, restore: operations.restore ?? null, lastFailure: operations.lastFailure ?? null,
+          generate: operations.generate ?? null, apply: operations.apply ?? null, restore: operations.restore ?? null, lastFailure: operations.lastFailure ?? null, resolvedFailure: operations.resolvedFailure ?? null,
         },
       },
     },

@@ -54,7 +54,7 @@ test('events of the pipeline map to the named stages', () => {
   assert.equal(logStageFor('package', undefined, both), 'PACKAGE');
 });
 
-test('an operation records stage timings, event counts and windows, and the last failure survives the next success', async () => {
+test('an operation records stage timings, event counts and windows, and an earlier failure becomes history with the next success', async () => {
   const root = await fresh();
   try {
     let clock = Date.parse('2026-10-07T10:00:00.000Z');
@@ -83,9 +83,35 @@ test('an operation records stage timings, event counts and windows, and the last
     good.finish({ ok: true });
     const store = readOperationStore(tracker.file);
     assert.equal(store.generate.ok, true);
-    assert.equal(store.lastFailure.code, 'COMBINED_RETRIES_EXHAUSTED', 'the failure stays available after a later success');
+    assert.equal(store.lastFailure, undefined, 'a later success of the same kind makes the failure good: it is no longer the active error');
+    assert.equal(store.resolvedFailure.code, 'COMBINED_RETRIES_EXHAUSTED', 'it stays as history');
     assert.notEqual(good.correlationId, failing.correlationId);
     assert.match(failing.correlationId, /^[0-9a-f-]{36}$/u);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('which success makes which failure good: generation by generation, Apply by Apply, a restore ends a failed Apply, and nothing else does', async () => {
+  const root = await fresh();
+  try {
+    const tracker = new OperationTracker(root, new AppLogger(path.join(root, 'logs', 'backend.log')));
+    const fail = (kind, code) => tracker.begin(kind).finish({ ok: false, code, stage: 'seed' });
+    const pass = (kind) => tracker.begin(kind).finish({ ok: true });
+    const active = () => readOperationStore(tracker.file).lastFailure?.code ?? null;
+    fail('apply', 'GAME_RUNNING');
+    pass('generate');
+    assert.equal(active(), 'GAME_RUNNING', 'a world generated after a failed Apply does not make the Apply good');
+    pass('restore');
+    assert.equal(active(), null, 'restoring the original game ends a failed Apply');
+    fail('generate', 'FOG_RETRIES_EXHAUSTED');
+    pass('apply');
+    pass('restore');
+    assert.equal(active(), 'FOG_RETRIES_EXHAUSTED', 'only a later generation makes a failed generation good');
+    // An operation that is still running is not a result: the failure stays until it ends well.
+    tracker.begin('generate');
+    assert.equal(active(), 'FOG_RETRIES_EXHAUSTED');
+    pass('generate');
+    assert.equal(active(), null);
+    assert.equal(readOperationStore(tracker.file).resolvedFailure.code, 'FOG_RETRIES_EXHAUSTED');
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 

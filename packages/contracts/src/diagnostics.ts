@@ -84,7 +84,10 @@ export interface Diagnostics {
     lastGenerate: OperationSummary | null;
     lastApply: OperationSummary | null;
     lastRestore: OperationSummary | null;
+    /** The ACTIVE failure: the last operation that failed and that no later success has made good. Null when the last generation / apply / restore worked. */
     lastFailure: OperationSummary | null;
+    /** A failure that a later success made good (a generation that failed and was then generated again). History only: never shown as a current problem. */
+    resolvedFailure?: OperationSummary | null;
   };
   release: { signing: SigningState; artifactVersion: string | null; mode: string | null; builtAt: string | null };
   history: { entries: number };
@@ -93,6 +96,13 @@ export interface Diagnostics {
 // --- texts -------------------------------------------------------------------------------------------------------------------------------------------
 
 const line = (label: string, value: string | number | null | undefined): string => `${label}: ${value === null || value === undefined || value === '' ? '-' : value}`;
+/** A world is always a SUCCESS: rejected attempts before the accepted one are retries, reported as information ("succeeded after N attempts"), never as a failure. */
+function fogAttemptsText(t: Translate, fog: { attempts: number; retries: { combined: number; fog: number } }): string {
+  return fog.attempts > 1
+    ? t('diagnostics.fogRetried', { attempts: fog.attempts, combined: fog.retries.combined, fog: fog.retries.fog })
+    : t('diagnostics.fogFirstAttempt');
+}
+
 const seconds = (milliseconds: number): string => `${(milliseconds / 1000).toFixed(1)} s`;
 
 export interface DiagnosticsTextOptions {
@@ -140,6 +150,8 @@ export function buildDiagnosticsText(diagnostics: Diagnostics, t: Translate, opt
   out.push(...operationLines(t, t('diagnostics.field.lastGeneration'), diagnostics.generation.lastGenerate, options));
   out.push(...operationLines(t, t('diagnostics.field.lastApply'), diagnostics.generation.lastApply, options));
   out.push(...operationLines(t, t('diagnostics.field.lastRestore'), diagnostics.generation.lastRestore, options));
+  const resolved = diagnostics.generation.resolvedFailure;
+  if (resolved) out.push(line(t('diagnostics.field.resolvedFailure'), `${resolved.code ?? '-'} (${formatTime(resolved.finishedAt ?? resolved.startedAt)})`));
   out.push('', t('diagnostics.section.technical'), '-'.repeat(t('diagnostics.section.technical').length));
   out.push(line(t('diagnostics.field.versions'), `desktop ${app.desktopVersion ?? '-'}, backend ${app.backendVersion}, contracts ${app.contractsVersion ?? '-'}`));
   out.push(line(t('diagnostics.field.profile'), app.generationProfile));
@@ -150,7 +162,7 @@ export function buildDiagnosticsText(diagnostics: Diagnostics, t: Translate, opt
     out.push(line(t('diagnostics.field.masterSeed'), world.masterSeed));
     out.push(line(t('diagnostics.field.runId'), world.runId));
     out.push(line(t('diagnostics.field.package'), `${world.package.fileCount} / ${world.package.totalBytes} B / ${world.package.fileListSha256}`));
-    out.push(line(t('diagnostics.field.fog'), world.fog.enabled ? `${world.fog.attempts} attempt(s), retries combined ${world.fog.retries.combined}, fog ${world.fog.retries.fog}` : t('hints.off')));
+    out.push(line(t('diagnostics.field.fog'), world.fog.enabled ? fogAttemptsText(t, world.fog) : t('hints.off')));
   }
   const last = diagnostics.generation.lastFailure ?? diagnostics.generation.lastGenerate;
   if (last) {

@@ -79,3 +79,24 @@ test('the formatter hook is used for times, never for ids or hashes', () => {
   assert.match(text, /World created: FORMATTED/u);
   assert.ok(text.includes('3f2b8c1e-1111-4222-8333-444455556666') && text.includes('b'.repeat(64)) === false);
 });
+
+test('a world that needed several attempts reads as a success after N attempts; a failure that a later success made good is history, never the current problem', () => {
+  const retried = diagnostics({
+    world: { entry, manifest: { appVersion: '0.43.0', attempts: [{ combinedAttempt: 0, fogAttempt: 0, result: 'FOG_SEED_UNSOLVABLE' }, { combinedAttempt: 0, fogAttempt: 1, result: 'FOG_SEED_UNSOLVABLE' }, { combinedAttempt: 0, fogAttempt: 2, result: 'success' }], files: [], engines: { combined: '0.5.66', fog: '0.5.0 / 6e6dc78' } }, runRoot: 'C:/runs' },
+    operations: { schemaVersion: 1, generate: { ...operation(), workspacePath: null, packagePath: null }, resolvedFailure: { ...operation({ ok: false, code: 'FOG_RETRIES_EXHAUSTED', stage: 'FOG_PLAN' }), workspacePath: null, packagePath: null } },
+  });
+  assert.equal(retried.generation.lastFailure, null, 'nothing is the active failure');
+  assert.equal(retried.generation.resolvedFailure.code, 'FOG_RETRIES_EXHAUSTED');
+  const english = buildDiagnosticsText(retried, translators.en);
+  clean(english);
+  assert.match(english, /Fog generation succeeded after 3 attempts \(rejected and retried: combined 0, fog 2\)/u);
+  assert.match(english, /Last randomization: succeeded/u);
+  assert.match(english, /Earlier failure \(resolved by a later success\): FOG_RETRIES_EXHAUSTED/u);
+  assert.doesNotMatch(english, /Last randomization: failed|Reason code: FOG_RETRIES_EXHAUSTED/u, 'the resolved failure is not presented as the last result');
+  const polish = buildDiagnosticsText(retried, translators.pl);
+  clean(polish);
+  assert.match(polish, /Generowanie mgieł udało się po 3 próbach/u);
+  assert.match(polish, /Ostatnie losowanie: zakończone powodzeniem/u);
+  // A first-attempt success has no retry line.
+  assert.match(buildDiagnosticsText(diagnostics(), translators.en), /Fog randomizer: accepted on the first attempt/u);
+});

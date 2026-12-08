@@ -180,6 +180,17 @@ export async function generateRun(
   };
   const progress = (stage: string, value: number, message: string): void =>
     onEvent({ type: 'progress', stage, progress: value, message });
+  /**
+   * The run is accepted. A run is atomic: it is either this success (a written run-manifest.json) or `fail` (none). The attempts the engines rejected before the accepted one were
+   * RETRIES that worked: they are information for the log, never an error, and never visible to the person as one (docs/GENERATION_STATE.md).
+   */
+  const succeeded = (result: GenerationResult): GenerationResult => {
+    const attempts = manifest.attempts.length;
+    if (result.ok && attempts > 1) {
+      onEvent({ type: 'log', stage: 'package', level: 'info', message: `${config.fog.enabled ? 'Fog generation' : 'Generation'} succeeded after ${attempts} attempts (${attempts - 1} rejected and retried).` });
+    }
+    return result;
+  };
 
   if (!workspace || contained(config.gamePath, workspace)) {
     return fail('verify', 'WORKSPACE_UNSAFE', 'Choose a workspace outside the game installation.');
@@ -356,7 +367,7 @@ export async function generateRun(
       manifest.gameTreeRoot = combined?.ok ? 'mod' : '';
       const qaFailure = await applyQaOverlay(packagePath);
       if (qaFailure) return qaFailure;
-      return finish(packagePath, manifest, progress, fail);
+      return succeeded(await finish(packagePath, manifest, progress, fail));
     }
     let retryCombined = false;
     // With shuffled keys a fog layout that cannot be found is a conflict between the key placement and the fog options (typed FOG_KEY_CONFLICT).
@@ -441,7 +452,7 @@ export async function generateRun(
         // The staging game tree is the final generated package. Activation is separate.
         const qaFailure = await applyQaOverlay(staging.value.stagingDirectory);
         if (qaFailure) return qaFailure;
-        return finish(staging.value.stagingDirectory, manifest, progress, fail);
+        return succeeded(await finish(staging.value.stagingDirectory, manifest, progress, fail));
       } catch (error) { return fail('validation', 'FOG_OUTPUT_INVALID', String(error)); }
     }
     if (!retryCombined) return fail('fog', fogFailureCode('FOG_RETRIES_EXHAUSTED'), 'Fog retries exhausted.');

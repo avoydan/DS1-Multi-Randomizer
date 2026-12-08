@@ -26,6 +26,9 @@ import { CategoryPanel } from './ui/CategoryPanels';
 import { Icon } from './ui/icons';
 import { type TabId } from './ui/layout';
 import { Sidebar, type ViewId } from './ui/Sidebar';
+import { PopupMenu } from './ui/PopupMenu';
+import { GenerationFailedNotice } from './ui/GenerationFailedNotice';
+import { canApplyGeneration, describeGenerationFailure, finishGeneration, startGeneration } from './ui/generationState';
 
 // The same defaults the smoke-test worlds are built from (contracts): one definition, so the screen and the tests cannot drift apart.
 // The master seed stays empty on purpose: it is made when Randomize is clicked and travels inside the Seed Code.
@@ -156,7 +159,8 @@ export function App() {
   }, [settingsReady, settingsKey, config.output.generateSpoilerLog]);
 
   const appliedEntry = history.find((entry) => entry.status === 'applied') ?? null;
-  const phase = deriveRunPhase({ busy, gameState: gameState?.state ?? null, hasGeneratedWorld: generation?.ok === true });
+  // Apply exists only for a generation that finished as a complete success (docs/GENERATION_STATE.md).
+  const phase = deriveRunPhase({ busy, gameState: gameState?.state ?? null, hasGeneratedWorld: canApplyGeneration(generation) });
 
   const enabledCount = useMemo(
     () => Number(config.items.enabled || config.enemies.enabled) + Number(config.fog.enabled),
@@ -198,8 +202,9 @@ export function App() {
     setRunMenuOpen(false);
     setPendingSeed(null);
     setLogs([]);
-    setGeneration(null);
-    setProblem(null);
+    const fresh = startGeneration<GenerationResult, ErrorInfo>();
+    setGeneration(fresh.generation);
+    setProblem(fresh.problem);
     setNotice(null);
     setLaunchMessage(null);
     setCopied(false);
@@ -208,14 +213,16 @@ export function App() {
         if (event.type === 'progress') { setProgress(event.progress); setProgressStage(event.stage); setMessage(progressLabel(event.stage, t)); }
         else setLogs((current) => [...current, `[${event.stage}] ${event.level}: ${event.message}`]);
       }, seedCode, skillIssueModeEnabled);
-      setGeneration(result);
+      // One result per generation: a success (a world, Apply) or a failure after every allowed attempt (no world, no Apply). Retries inside the generator never get here.
+      const outcome = finishGeneration<GenerationResult, ErrorInfo>(result, (failure) => ({ code: failure.ok ? undefined : failure.code, detail: failure.ok ? undefined : failure.message }));
+      setGeneration(outcome.generation);
+      setProblem(outcome.problem);
       if (result.correlationId) setLastOperationId(result.correlationId);
       if (result.ok) {
         const detail = result as typeof result & { masterSeed?: string };
         setLastRun({ seedCode: result.seedCode, profile: result.profile, masterSeed: detail.masterSeed ?? result.manifest.masterSeed });
         void refreshHistory();
       } else {
-        setProblem({ code: result.code, detail: result.message });
         setLogs((current) => [...current, `[${result.stage}] failed: ${result.code}`]);
       }
       setMessage(result.ok ? t('app.message.worldReady') : t(`errors.codes.${result.code}` as never, { defaultValue: result.message }) as string);
@@ -248,7 +255,7 @@ export function App() {
   };
 
   const activate = async () => {
-    if (generation?.ok) await applyPackage(generation.packagePath);
+    if (generation?.ok && canApplyGeneration(generation)) await applyPackage(generation.packagePath);
   };
 
   const restore = async () => {
@@ -433,6 +440,10 @@ export function App() {
     </section>
   );
 
+  // A failed generation is shown as one: its own title, the one action that helps (try again) and, when a world is applied, that this world is untouched.
+  const generationFailure = describeGenerationFailure({ generation, problem, gameState: gameState?.state ?? null });
+  const canRetryGeneration = phase === 'ready';
+
   const runPanel = (
     <section className={`card run-card phase-${phase}`} aria-labelledby="run-title">
       <div className="section-title"><h2 id="run-title">{phaseTitle(phase, t)}</h2></div>
@@ -444,7 +455,7 @@ export function App() {
         </div>
       )}
       {phase !== 'working' && <p className="run-state">{stateText(gameState, t)}</p>}
-      {problem && <ErrorNotice error={problem} />}
+      {generationFailure && problem ? <GenerationFailedNotice failure={generationFailure} error={problem} onRetry={canRetryGeneration ? () => void generateRun() : undefined} retryDisabled={generationDisabled} /> : problem && <ErrorNotice error={problem} />}
 
       {phase === 'ready' && (
         <>
@@ -470,17 +481,12 @@ export function App() {
           </div>
           <div className="seed-row-card">
             <button type="button" className="secondary seed-copy" onClick={() => void copySeed(generation.seedCode)}><Icon name="copy" size={18} /><span>{copied ? t('common.copied') : t('common.copySeed')}</span></button>
-            <div className="menu-anchor">
-              <button type="button" className="icon-button" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}><Icon name="more" size={18} /></button>
-              {runMenuOpen && (
-                <div className="menu" role="menu">
-                  <button role="menuitem" onClick={() => void generateRun()} disabled={generationDisabled}>{t('app.run.randomizeAgain')}</button>
-                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
-                  <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setHintTarget({ id: generation.historyId, exportFirst: false }); }}>{t('hints.action.view')}</button>
-                  {internalQa && <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setSolverTarget(generation.historyId); }}>{t('solver.action.view')}</button>}
-                </div>
-              )}
-            </div>
+            <PopupMenu open={runMenuOpen} onOpenChange={setRunMenuOpen} label={t('common.moreActions')} triggerClassName="icon-button" trigger={<Icon name="more" size={18} />}>
+              <button role="menuitem" onClick={() => void generateRun()} disabled={generationDisabled}>{t('app.run.randomizeAgain')}</button>
+              <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
+              <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setHintTarget({ id: generation.historyId, exportFirst: false }); }}>{t('hints.action.view')}</button>
+              {internalQa && <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setSolverTarget(generation.historyId); }}>{t('solver.action.view')}</button>}
+            </PopupMenu>
           </div>
         </>
       )}
@@ -497,17 +503,12 @@ export function App() {
           <div className="seed-row-card">
             {appliedEntry && <span className="seed-pill" title={appliedEntry.seedCode}><Icon name="link" size={18} /><span>{t('app.rightCard.seedLabel', { seed: shortSeedCode(appliedEntry.seedCode) })}</span></span>}
             {appliedEntry && <button type="button" className="icon-button" aria-label={copied ? t('common.copied') : t('common.copySeed')} title={copied ? t('common.copied') : t('common.copySeed')} onClick={() => void copySeed(appliedEntry.seedCode)}><Icon name="copy" size={18} /></button>}
-            <div className="menu-anchor">
-              <button type="button" className="icon-button" aria-label={t('common.moreActions')} aria-haspopup="menu" aria-expanded={runMenuOpen} onClick={() => setRunMenuOpen((open) => !open)}><Icon name="more" size={18} /></button>
-              {runMenuOpen && (
-                <div className="menu" role="menu">
-                  <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
-                  <button role="menuitem" disabled={!appliedEntry?.hintsAvailable} onClick={() => { setRunMenuOpen(false); if (appliedEntry) setHintTarget({ id: appliedEntry.id, exportFirst: false }); }}>{t('hints.action.view')}</button>
-                  {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md); a normal build renders nothing here. */}
-                  {appliedEntry?.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!appliedEntry.solverRouteAvailable} title={appliedEntry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setRunMenuOpen(false); setSolverTarget(appliedEntry.id); }}>{t('solver.action.view')}</button>}
-                </div>
-              )}
-            </div>
+            <PopupMenu open={runMenuOpen} onOpenChange={setRunMenuOpen} label={t('common.moreActions')} triggerClassName="icon-button" trigger={<Icon name="more" size={18} />}>
+              <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
+              <button role="menuitem" disabled={!appliedEntry?.hintsAvailable} onClick={() => { setRunMenuOpen(false); if (appliedEntry) setHintTarget({ id: appliedEntry.id, exportFirst: false }); }}>{t('hints.action.view')}</button>
+              {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md); a normal build renders nothing here. */}
+              {appliedEntry?.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!appliedEntry.solverRouteAvailable} title={appliedEntry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setRunMenuOpen(false); setSolverTarget(appliedEntry.id); }}>{t('solver.action.view')}</button>}
+            </PopupMenu>
           </div>
         </>
       )}
