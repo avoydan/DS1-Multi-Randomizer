@@ -8,10 +8,10 @@ const MAIN: Array<{ id: ViewId; icon: IconName; note?: boolean }> = [
 ];
 const FOOT: Array<{ id: ViewId; icon: IconName }> = [{ id: 'settings', icon: 'gear' }, { id: 'about', icon: 'info' }];
 
-interface Props { view: ViewId; onView: (view: ViewId) => void; backend: boolean | null; version: string }
+interface Props { view: ViewId; onView: (view: ViewId) => void; version: string }
 
-/** The navigation: Your game, Saved settings, Settings transfer (import / export, Seed Code), then App settings and About. Choosing a destination never touches the configuration. */
-export function Sidebar({ view, onView, backend, version }: Props) {
+/** The navigation: Your game, Saved settings, Settings transfer (import / export, Seed Code), then App settings and About; the version is the footer of the column. Choosing a destination never touches the configuration. */
+export function Sidebar({ view, onView, version }: Props) {
   const { t } = useTranslation();
   const entry = ({ id, icon, note }: { id: ViewId; icon: IconName; note?: boolean }) => (
     <li key={id}>
@@ -23,11 +23,12 @@ export function Sidebar({ view, onView, backend, version }: Props) {
   );
   return (
     <nav className="sidebar" aria-label={t('app.nav.label')}>
-      <ul className="nav-list">{MAIN.map(entry)}</ul>
-      <hr className="nav-rule" />
-      <ul className="nav-list">{FOOT.map(entry)}</ul>
+      <div className="sidebar-top">
+        <ul className="nav-list">{MAIN.map(entry)}</ul>
+        <hr className="nav-rule" />
+        <ul className="nav-list">{FOOT.map(entry)}</ul>
+      </div>
       <div className="sidebar-foot">
-        <div className={`status ${backend ? 'online' : 'offline'}`} role="status"><span aria-hidden="true" /> {backend === null ? t('app.status.starting') : backend ? t('app.status.ready') : t('app.status.offline')}</div>
         <small className="version">{t('app.nav.version', { version })}</small>
       </div>
     </nav>

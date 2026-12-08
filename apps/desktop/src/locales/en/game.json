@@ -24,11 +24,12 @@
   "folderLabel": "Dark Souls Remastered folder",
   "browse": "Browse",
   "useFolder": "Use this folder",
-  "world": {
-    "label": "Fog randomizer",
-    "preparing": "Preparing fog randomizer...",
-    "ready": "Fog randomizer ready",
-    "attention": "Fog randomizer needs attention",
+  "components": {
+    "checking": "Checking the randomizers...",
+    "preparing": "Preparing the randomizers...",
+    "ready": "All randomizers ready",
+    "readyNote": "All required components are available.",
+    "attention": "Randomizers need attention",
     "retry": "Retry"
   }
 }

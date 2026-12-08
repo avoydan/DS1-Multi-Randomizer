@@ -552,7 +552,7 @@ export function App() {
       <div className="app-shell">
         <AppHeader tabs={view === 'game'} tab={tab} onTab={setTab} config={config} />
         <div className="app-body">
-          <Sidebar view={view} onView={(next) => { setView(next); setViewMessage(''); }} backend={backendOnline} version={__APP_VERSION__} />
+          <Sidebar view={view} onView={(next) => { setView(next); setViewMessage(''); }} version={__APP_VERSION__} />
           <main className="content" id="main">
             {settingsWarning && <div className="notice">{settingsWarning}</div>}
             {startupError && <div className="notice error">{t('app.startupError.text')}<details><summary>{t('app.startupError.details')}</summary>{startupError}</details></div>}
@@ -563,8 +563,7 @@ export function App() {
                   <section className="setup-strip" aria-label={t('app.sections.game')}>
                     <Readiness
                       gamePath={config.gamePath}
-                      backendReady={backendOnline === true}
-                      worldNeeded={config.fog.enabled}
+                      backend={backendOnline}
                       busy={busy}
                       refreshKey={refreshKey}
                       onPath={(path) => { setConfig((current) => ({ ...current, gamePath: path })); setGameState(null); setGeneration(null); setProblem(null); }}
