@@ -24,11 +24,12 @@
   "folderLabel": "Folder Dark Souls Remastered",
   "browse": "Przeglądaj",
   "useFolder": "Użyj tego folderu",
-  "world": {
-    "label": "Randomizer mgieł",
-    "preparing": "Przygotowywanie randomizera mgieł...",
-    "ready": "Randomizer mgieł gotowy",
-    "attention": "Randomizer mgieł wymaga uwagi",
+  "components": {
+    "checking": "Sprawdzanie randomizerów...",
+    "preparing": "Przygotowywanie randomizerów...",
+    "ready": "Wszystkie randomizery gotowe",
+    "readyNote": "Wszystkie wymagane komponenty są dostępne.",
+    "attention": "Randomizery wymagają uwagi",
     "retry": "Ponów"
   }
 }

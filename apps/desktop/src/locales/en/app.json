@@ -3,11 +3,6 @@
     "title": "Multi Randomizer",
     "tagline": "Randomize items, enemies and fog gates of Dark Souls Remastered."
   },
-  "status": {
-    "starting": "Starting...",
-    "ready": "Ready",
-    "offline": "Not running"
-  },
   "startupError": {
     "text": "DS1 Multi Randomizer could not start its engine. Close and reopen the app; if it keeps happening, download the app again.",
     "details": "Details"

@@ -15,6 +15,25 @@ The sidebar (the brand and the six category tabs live in the header band above i
 
 The header shows the **six category tabs** (Items, Enemies and bosses, Passages and fog, World and result, Keys and progress, Extras) only on **Your game**. A tab shows one category: a banner (art on both sides, the title and one line, drawn as text so both languages work), the category switch where there is one (Randomize items / enemies / Fog), the panels of options that apply now, and a collapsible **Advanced options** block. The tab and the open block are interface state of the window: they never reach the settings, a preset or a Seed Code (`ui/layout.test.mjs`).
 
+## Header modes, sticky navigation, sidebar footer (1.0.0)
+
+**Two header modes only** (`styles.css`, `.app-header`; pinned by `ui/headerShell.test.mjs`, measured in a real browser with `.workspace/tmp/ui-qa.mjs`):
+
+- **COMPACT** (default, every window narrower than 1400px): the brand on its own row, the six tabs under it, one column.
+- **WIDE** (from **1400px**): a CSS grid `max-content | minmax(0, 1fr)`: the brand in its own column, the tabs in the rest (never wider than 1040px, centred). The navigation cannot enter the brand's area because it has no cell there.
+
+**The brand has one size at every width**: sword 130px high, "DS1" 58px, "MULTI RANDOMIZER" 21px, the game line 11px, in a column of at least `--brand-w` (328px; the art plus the widest line measure 320px). No media query touches it and nothing keys on the window height (the old `max-height: 820px` rule made "DS1" 24px on a 1447px window, and the old fixed 300 / 220px columns were narrower than the 320px brand, so the tabs covered it at 1200-1280px).
+
+**Why 1400px.** The longest tab label ("Wrogowie i bossowie") is 151px wide at the 15px tab font; a tab has 12px of padding. One row needs brand column 328px + gap 22px + header padding 38px + 6 tabs of at least 163px + the 15px scrollbar = 1383px; 1400px adds a margin (tabs are 165.8px wide there, 173px from 1447px on, where the 1040px cap starts). Below it the tabs go under the brand (1266px and 1366px are two rows: the one-row layout has no breathing space there).
+
+**Sticky (CSS `position: sticky`, no script).** In WIDE the whole header (151px) stays on screen. In COMPACT only the tab row stays: the header sticks at `top: -150px` (the brand row), so the brand row scrolls away and the tabs remain (125px) instead of a 275px band. `--pin-h` is the height of the part that stays (151px / 125px); everything that sticks below it uses it: the navigation of the sidebar, the run panel (`.game-side`) and `scroll-padding-top` (keyboard focus is never hidden under the header). The header paints its own dark base under the art, so cards scrolling under it never show through.
+
+**The sidebar is a fixed column of the application**: a flex column as tall as the page; the navigation (`.sidebar-top`) sticks under the header, the version (`.sidebar-foot`) sticks to the bottom edge of the window, the space between is the flexible empty area. The version is the only footer content: the former "Ready" status pill is gone (it only said the engine process answered). No `overflow` on the column (it would stop the sticky parts) and no height computed from the viewport.
+
+## One global readiness status
+
+The main view shows two cards at the top: the game (folder, "Change game folder") and **one global status** — "All randomizers ready" (green check, plus "All required components are available.") or "Randomizers need attention" with the concrete problem below it and Retry. `ui/readiness.ts` is the verdict, a pure function over the real conditions: the engine of the application answers; the game is found, complete and its pristine snapshot exists (the game card owns that message; this card stays hidden meanwhile); the packaged components exist (the backend's own `engineStatus` from `/pipeline/plan`: the item/enemy randomizer with its data tool, and the fog host; probed with a known-valid default configuration so the person's current switches cannot fail the probe); the local fog data is prepared from the user's game (`/world-data/prepare`). It is "ready" only when every one of them reported success: a missing, empty or still-running answer is "checking", never "ready" (`ui/headerShell.test.mjs`). It is deliberately one line, not a dashboard: details appear only when something is wrong. The former "Fog randomizer ready" card (shown only while the fog switch was on) and the sidebar "Ready" pill are gone.
+
 ## Basic and Advanced
 
 The layout (`ui/layout.ts`, a view of the registry; the registry in `packages/contracts` is unchanged and still owns every option, rule and help text):

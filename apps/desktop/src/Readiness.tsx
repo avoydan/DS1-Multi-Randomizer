@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { decideStartupInstallation } from '@ds1tr/contracts';
+import { DEFAULT_GENERATION_SETTINGS, decideStartupInstallation, joinConfig } from '@ds1tr/contracts';
 import type { GameStateReport } from '@ds1tr/contracts';
 import { api, type DetectedInstallation } from './api';
-import { useErrorText, type ErrorInfo } from './ErrorNotice';
+import { useErrorText } from './ErrorNotice';
+import { engineCheck, summarizeReadiness, type ComponentCheck } from './ui/readiness';
 
 interface Props {
   gamePath: string;
-  backendReady: boolean;
-  /** The fog randomizer (fog gates) is switched on, so its data has to be ready. */
-  worldNeeded: boolean;
+  /** The engine of the application: null while it starts, false when it did not come up. */
+  backend: boolean | null;
   onPath: (path: string) => void;
   onState: (state: GameStateReport | null) => void;
   /** Bumped by the parent after it changed the game files (apply / restore) so the status is re-read. */
@@ -26,17 +26,18 @@ type GameStatus =
   | { kind: 'ready' }
   | { kind: 'problem'; problem: 'notComplete' | 'notVerified' | 'cannotCheck' | Exclude<GameStateReport['state'], 'vanilla' | 'active'> };
 
-type WorldStatus = { kind: 'idle' } | { kind: 'preparing' } | { kind: 'ready' } | { kind: 'failed'; error: ErrorInfo };
-
 /**
- * First-run readiness: finds Dark Souls Remastered, checks it and prepares the fog randomizer, all without asking the
- * person for anything but, at most, which installation to use. Technical details stay in the backend log.
+ * First-run readiness: finds Dark Souls Remastered, checks it, and then reports ONE global status for all randomizers
+ * (`ui/readiness.ts`: the engine, the packaged components, the local fog data), all without asking the person for anything
+ * but, at most, which installation to use. Technical details stay in the backend log.
  */
-export function Readiness({ gamePath, backendReady, worldNeeded, onPath, onState, refreshKey, busy }: Props) {
+export function Readiness({ gamePath, backend, onPath, onState, refreshKey, busy }: Props) {
+  const backendReady = backend === true;
   const { t } = useTranslation();
   const errorText = useErrorText();
   const [game, setGame] = useState<GameStatus>({ kind: 'searching' });
-  const [world, setWorld] = useState<WorldStatus>({ kind: 'idle' });
+  const [engines, setEngines] = useState<ComponentCheck>({ kind: 'idle' });
+  const [worldData, setWorldData] = useState<ComponentCheck>({ kind: 'idle' });
   const [showFolder, setShowFolder] = useState(false);
   const [draft, setDraft] = useState('');
   const started = useRef(false);
@@ -47,7 +48,8 @@ export function Readiness({ gamePath, backendReady, worldNeeded, onPath, onState
 
   const checkGame = useCallback(async (path: string) => {
     setGame({ kind: 'checking' });
-    setWorld({ kind: 'idle' });
+    setEngines({ kind: 'idle' });
+    setWorldData({ kind: 'idle' });
     try {
       const validation = await api.validateInstallation(path);
       if (validation.valid && manual.current === path) void window.desktop?.rememberGamePath(path);
@@ -104,19 +106,38 @@ export function Readiness({ gamePath, backendReady, worldNeeded, onPath, onState
     void checkGame(gamePath);
   }, [backendReady, gamePath, refreshKey, checkGame]);
 
-  const prepareWorld = useCallback(async () => {
-    setWorld({ kind: 'preparing' });
+  /** The packaged components first (the backend's own engine status, probed with a known-valid default configuration so the person's current switches cannot fail the probe), then the local fog data from the user's game. */
+  const prepareComponents = useCallback(async () => {
+    setEngines({ kind: 'checking' });
+    setWorldData({ kind: 'idle' });
+    let found: ComponentCheck;
+    try {
+      const plan = await api.plan(joinConfig(structuredClone(DEFAULT_GENERATION_SETTINGS), gamePath, 'preview', false));
+      found = engineCheck(plan.engineStatus);
+    } catch (error) {
+      found = { kind: 'failed', code: 'READINESS_CANNOT_CHECK', detail: error instanceof Error ? error.message : String(error) };
+    }
+    setEngines(found);
+    if (found.kind !== 'ready') return;
+    setWorldData({ kind: 'checking' });
     try {
       const result = await api.prepareWorldData(gamePath);
-      setWorld(result.ok ? { kind: 'ready' } : { kind: 'failed', error: { code: result.code, detail: result.userMessage } });
-    } catch {
-      setWorld({ kind: 'failed', error: { code: 'FOG_PREREQUISITES_MISSING' } });
+      setWorldData(result.ok ? { kind: 'ready' } : { kind: 'failed', code: result.code, detail: result.userMessage });
+    } catch (error) {
+      setWorldData({ kind: 'failed', code: 'READINESS_CANNOT_CHECK', detail: error instanceof Error ? error.message : String(error) });
     }
   }, [gamePath]);
 
   useEffect(() => {
-    if (game.kind === 'ready' && worldNeeded && world.kind === 'idle') void prepareWorld();
-  }, [game.kind, worldNeeded, world.kind, prepareWorld]);
+    if (game.kind === 'ready' && engines.kind === 'idle') void prepareComponents();
+  }, [game.kind, engines.kind, prepareComponents]);
+
+  const readiness = summarizeReadiness({
+    backend,
+    game: game.kind === 'ready' ? 'ready' : game.kind === 'problem' || game.kind === 'missing' ? 'blocked' : 'pending',
+    engines,
+    worldData,
+  });
 
   const choose = async () => {
     const selected = await window.desktop?.selectGameDirectory();
@@ -155,14 +176,19 @@ export function Readiness({ gamePath, backendReady, worldNeeded, onPath, onState
           <button className="secondary" disabled={!draft.trim()} onClick={() => { pick(draft.trim()); setShowFolder(false); }}>{t('game.useFolder')}</button>
         </div>
       )}
-      {worldNeeded && game.kind === 'ready' && (
-        <div className={`readiness-row ${world.kind}`}>
-          <span className="readiness-mark">{world.kind === 'ready' ? '✓' : world.kind === 'failed' ? '!' : '…'}</span>
+      {readiness.kind !== 'hidden' && (
+        <div className={`readiness-row components ${readiness.kind === 'attention' ? 'failed' : readiness.kind}`} role="status">
+          <span className="readiness-mark">{readiness.kind === 'ready' ? '✓' : readiness.kind === 'attention' ? '!' : '…'}</span>
           <div>
-            <strong>{world.kind === 'ready' ? t('game.world.ready') : world.kind === 'failed' ? t('game.world.attention') : world.kind === 'preparing' ? t('game.world.preparing') : t('game.world.label')}</strong>
-            {world.kind === 'failed' && <p>{errorText(world.error)}</p>}
+            <strong>
+              {readiness.kind === 'ready' && t('game.components.ready')}
+              {readiness.kind === 'attention' && t('game.components.attention')}
+              {readiness.kind === 'checking' && (readiness.preparing ? t('game.components.preparing') : t('game.components.checking'))}
+            </strong>
+            {readiness.kind === 'ready' && <small>{t('game.components.readyNote')}</small>}
+            {readiness.kind === 'attention' && <p>{errorText({ code: readiness.code, detail: readiness.detail })}</p>}
           </div>
-          {world.kind === 'failed' && <button className="secondary" onClick={() => void prepareWorld()}>{t('game.world.retry')}</button>}
+          {readiness.kind === 'attention' && readiness.code !== 'READINESS_BACKEND_OFFLINE' && <button className="secondary" onClick={() => void prepareComponents()}>{t('game.components.retry')}</button>}
         </div>
       )}
     </div>

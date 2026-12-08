@@ -20,6 +20,10 @@
   --bad-line: #633131;
   --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Hoefler Text", Georgia, "Times New Roman", serif;
   --cream: #f3e6c6;
+  /* Header geometry (see .app-header): the brand column, the brand row, and the height of the header part that stays on screen while the page scrolls. */
+  --brand-w: 328px;
+  --brand-row: 150px;
+  --pin-h: 125px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -27,6 +31,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: var(--pin-h); }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -43,16 +48,20 @@ p { color: var(--muted); margin: 5px 0 0; }
 
 /* ---- frame: header with category tabs, left navigation, content */
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(1200px 500px at 70% -8%, #1b1a24 0%, transparent 60%), var(--bg); }
-.app-header { position: relative; display: flex; align-items: center; gap: 22px; min-height: 148px; padding: 10px 24px 10px 14px; border-bottom: 1px solid #1a1f29; overflow: hidden;
+/* The header has exactly two modes (docs/UI_ARCHITECTURE.md, "Header modes"): COMPACT (default) = the brand on its own row with the six tabs under it; WIDE (min-width 1400px, measured: brand column + six tabs
+   that keep every label on one line) = [brand column][tabs]. The brand has ONE size at every width (its column --brand-w is never narrower than its art plus its widest line), so nothing is clipped or covered.
+   The header is sticky: in WIDE all of it stays (--pin-h), in COMPACT only the tab row stays (the brand row scrolls away: top = minus the brand row). --pin-h is the height of the part that stays; the sidebar and the
+   side column start below it. */
+.app-header { position: sticky; top: calc(-1 * var(--brand-row)); z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; row-gap: 0; padding: 0 24px 14px 14px; border-bottom: 1px solid #1a1f29; overflow: hidden;
   background: linear-gradient(90deg, #07090d 0%, #07090dd9 24%, #07090d66 56%, #07090d26 100%), var(--header-ruins) right 34% / cover no-repeat, #07090d; }
 .app-header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34px; background: linear-gradient(180deg, transparent, var(--bg)); pointer-events: none; }
-.brand-block { display: flex; align-items: center; gap: 4px; flex: none; width: 300px; position: relative; z-index: 1; }
+.brand-block { display: flex; align-items: center; gap: 4px; min-width: var(--brand-w); width: max-content; height: var(--brand-row); position: relative; z-index: 1; }
 .brand-sword { display: block; height: 130px; width: auto; user-select: none; pointer-events: none; filter: drop-shadow(0 6px 14px #000a); }
 .brand-text { display: grid; line-height: 1; margin-left: 4px; }
 .brand-top { font-family: var(--serif); font-size: 58px; font-weight: 700; color: var(--cream); letter-spacing: -1px; text-shadow: 0 2px 12px #000a, 0 0 22px #f0b94f33; }
 .brand-name { margin-top: 2px; white-space: nowrap; font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--cream); letter-spacing: .5px; text-shadow: 0 1px 8px #000b; }
 .brand-game { margin-top: 12px; white-space: nowrap; color: #aab2c0; font-size: 11px; font-weight: 600; letter-spacing: 3px; }
-.category-tabs { position: relative; z-index: 1; flex: 1; min-width: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-left: auto; margin-right: auto; border: 1px solid #2a303c; border-radius: 14px; background: #090c12d9; box-shadow: 0 10px 30px #0008; }
+.category-tabs { position: relative; z-index: 1; min-width: 0; margin-top: 8px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid #2a303c; border-radius: 14px; background: #090c12d9; box-shadow: 0 10px 30px #0008; }
 .category-tabs button { position: relative; display: grid; grid-template-rows: 54px auto; justify-items: center; align-items: center; gap: 6px; min-height: 100px; padding: 10px 6px 12px; border: 0; border-right: 1px solid #1d222c; background: none; color: #d3d9e4; font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center; }
 .category-tabs button:first-child { border-radius: 13px 0 0 13px; }
 .category-tabs button:last-child { border-right: 0; border-radius: 0 13px 13px 0; }
@@ -61,8 +70,11 @@ p { color: var(--muted); margin: 5px 0 0; }
 .category-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #221d12, #15130d); color: #f5d99a; box-shadow: inset 0 0 0 2px var(--gold), 0 0 22px #f0b94f40; z-index: 1; border-radius: 12px; }
 .category-tabs .tab-dot { position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px #f0b94f; }
 .app-body { flex: 1; display: grid; grid-template-columns: 262px minmax(0, 1fr); min-height: 0; }
-.sidebar { position: sticky; top: 0; align-self: start; height: calc(100vh - 148px); display: flex; flex-direction: column; gap: 6px; padding: 18px 14px 14px; border-right: 1px solid #161b24; overflow-y: auto;
-  background: radial-gradient(260px 220px at 8% 100%, #3a1d0f55, transparent 70%), linear-gradient(180deg, #090c12 0%, #07090d 100%); }
+/* The sidebar is a fixed column of the application: a flex column as tall as the page, the navigation sticks under the header at the top (.sidebar-top), the version sticks to the bottom edge of the window (.sidebar-foot),
+   and the space between them is the flexible empty area. Neither moves with the main content. (No overflow on the column: it would stop the sticky parts.) */
+.sidebar { display: flex; flex-direction: column; padding: 0 14px; border-right: 1px solid #161b24;
+  background: radial-gradient(260px 220px at 8% 100%, #3a1d0f55, transparent 70%) fixed, linear-gradient(180deg, #090c12 0%, #07090d 100%); }
+.sidebar-top { position: sticky; top: var(--pin-h); display: grid; gap: 6px; padding-top: 18px; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .nav-list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 1px solid transparent; border-radius: 11px; background: none; color: #b9c1ce; font-size: 15.5px; font-weight: 600; text-align: left; }
 .nav-list button:hover { background: var(--panel-2); color: var(--text); }
@@ -70,11 +82,8 @@ p { color: var(--muted); margin: 5px 0 0; }
 .nav-label { display: grid; line-height: 1.25; }
 .nav-label small { color: #8c95a4; font-size: 12.5px; font-weight: 500; }
 .nav-rule { width: 100%; height: 1px; margin: 10px 0 8px; border: 0; background: #1e2430; }
-.sidebar-foot { margin-top: auto; display: grid; gap: 10px; padding-top: 14px; }
-.status { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border: 1px solid #262c37; border-radius: 100px; background: #0b0e14; color: #d3d9e4; font-size: 14px; width: fit-content; }
-.status span { width: 9px; height: 9px; border-radius: 50%; background: #835252; }
-.status.online span { background: #4fd37a; box-shadow: 0 0 12px #4fd37a99; }
-.version { color: #9aa3b2; font-size: 13px; padding-left: 8px; }
+.sidebar-foot { position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 16px 8px; }
+.version { color: #9aa3b2; font-size: 13px; }
 .content { padding: 18px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; max-width: 1640px; }
 
 /* ---- view header (the other views) */
@@ -342,12 +351,6 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .solver-route h3 { margin: 16px 0 6px; font-size: 15px; color: #d9a95f; }
 .solver-route-text { margin: 0; max-height: 52vh; overflow: auto; padding: 12px; border: 1px solid #242a33; border-radius: 10px; background: #0f1319; color: #c7cdd6; font: 12.5px/1.5 Consolas, 'Cascadia Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .solver-tree-toggle { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-@media (max-width: 1000px), (max-height: 820px) {
-  .sidebar { gap: 12px; padding-top: 14px; }
-  .brand img { max-width: 88px; }
-  .brand-top { font-size: 24px; }
-  .brand strong { font-size: 19px; }
-}
 
 /* Application updates (docs/AUTO_UPDATE.md) */
 .update-auto { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); cursor: pointer; }
@@ -370,7 +373,7 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 /* ---- main view: setup strip, category panel, banner, panels, master bar, advanced block, right card */
 .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 .game-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
-.game-side { position: sticky; top: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
+.game-side { position: sticky; top: calc(var(--pin-h) + 14px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
 .setup-strip { padding: 0; }
 .setup-strip .readiness { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 10px; }
 .setup-strip .path-row { grid-column: 1 / -1; }
@@ -442,22 +445,29 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .hint-card p { margin: 3px 0 0; color: #b9c1ce; font-size: 14px; }
 .extras-slot { display: grid; gap: 14px; }
 .extras-slot[hidden] { display: none; }
-.side-decor { height: 170px; background: right bottom / contain no-repeat; pointer-events: none; filter: drop-shadow(0 8px 16px #0009); }
+/* The flowers shrink (never disappear abruptly) so the sticky side column always fits under the pinned header: its other cards are about 510px, the rest of the window height below the header is the flowers' room. */
+.side-decor { height: clamp(0px, calc(100vh - var(--pin-h) - 600px), 170px); background: right bottom / contain no-repeat; pointer-events: none; filter: drop-shadow(0 8px 16px #0009); }
 .setting-row.is-tile { border: 0; }
 .spoiler-warning { margin-top: 10px; }
 
-@media (max-width: 1280px) {
+/* Header modes. The tab label never shrinks because the window got larger: it is 15px wherever a label fits on one line, and a step smaller only where the tabs are narrower than that (compact, below 1100px). */
+@media (max-width: 1100px) {
   .category-tabs button { font-size: 13.5px; }
-  .brand-block { width: 220px; }
-  .brand-top { font-size: 48px; }
+}
+@media (max-width: 920px) {
+  .category-tabs button { font-size: 12.5px; }
+}
+/* WIDE: the brand has its own column, the tabs get the rest (never wider than 1040px, centred in it). 1400px is where the narrowest tab (brand column + 22px gap + paddings leave 6 tabs of >= 165px) still holds
+   the longest label ("Wrogowie i bossowie", 151px at 15px) on one line with a margin; below it the tabs go under the brand. The whole header stays on screen (--pin-h = brand row + border). */
+@media (min-width: 1400px) {
+  :root { --pin-h: 151px; }
+  .app-header { top: 0; grid-template-columns: max-content minmax(0, 1fr); column-gap: 22px; padding-bottom: 0; }
+  .category-tabs { width: 100%; max-width: 1040px; justify-self: center; margin-top: 0; }
 }
 @media (max-width: 1180px) {
   .game-layout { grid-template-columns: minmax(0, 1fr); }
   .game-side { position: static; order: -1; }
   .side-decor { display: none; }
-  .app-header { flex-wrap: wrap; min-height: 0; padding-bottom: 14px; }
-  .category-tabs { flex-basis: 100%; max-width: none; }
-  .sidebar { height: auto; position: static; }
 }
 @media (max-width: 960px) {
   .panel-pair { grid-template-columns: minmax(0, 1fr); }
@@ -470,12 +480,13 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 @media (max-width: 760px) {
   .app-body { grid-template-columns: minmax(0, 1fr); }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar-top { position: static; display: flex; flex-wrap: wrap; align-items: center; padding-top: 0; }
   .nav-list { display: flex; flex-wrap: wrap; }
   .nav-rule { display: none; }
-  .brand-block { width: auto; }
+  .brand-block { min-width: 0; width: auto; height: auto; }
   .brand-sword { display: none; }
   .brand-text { margin-left: 0; }
-  .sidebar-foot { margin-top: 0; padding-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
+  .sidebar-foot { position: static; margin-top: 0; padding: 0 0 0 8px; }
 }
 
 /* The category panel adapts to its own width (container query): the advanced columns stack when the panel is narrow, the two panels of the combat tab stack when it is very narrow. */

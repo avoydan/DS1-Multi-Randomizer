@@ -1,6 +1,8 @@
 const query = new URLSearchParams(window.location.search);
 const phase = query.get('phase') ?? 'applied';
 const lang = query.get('lang') === 'en' ? 'en' : 'pl';
+// ?components=missing | data-failed shows the global readiness status in its failure states.
+const components = query.get('components');
 const API = 'http://preview.invalid';
 const seed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
 const stateOf: Record<string, string> = { applied: 'active', repair: 'interrupted', blocked: 'version-changed' };
@@ -13,7 +15,8 @@ const answers: Record<string, unknown> = {
   '/game/detect': { installations: [{ gamePath: 'C:\Games\DARK SOULS REMASTERED', label: 'Steam', valid: true, problems: [] }] },
   '/installation/validate': { valid: true, problems: [] },
   '/game/state': { state: stateOf[phase] ?? 'vanilla', gamePath: 'C:\Games', snapshotId: 'preview', activePackage: null, problems: [] },
-  '/world-data/prepare': { ok: true },
+  '/world-data/prepare': components === 'data-failed' ? { ok: false, code: 'WORLD_DATA_RECONSTRUCTION_FAILED', userMessage: 'preview refusal' } : { ok: true },
+  '/pipeline/plan': { seeds: {}, stages: [], engineStatus: [{ name: 'combined', ready: true, mode: 'executable', detail: 'preview' }, { name: 'fog', ready: components !== 'missing', mode: components === 'missing' ? 'missing' : 'executable', detail: 'preview' }] },
   '/enemy-pool': { ok: false, code: 'PREVIEW', message: 'preview' },
   '/settings/save': { ok: true },
   '/log': { ok: true },

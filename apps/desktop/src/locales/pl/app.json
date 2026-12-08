@@ -3,11 +3,6 @@
     "title": "Multi Randomizer",
     "tagline": "Losuj przedmioty, wrogów i bramy mgły w Dark Souls Remastered."
   },
-  "status": {
-    "starting": "Uruchamianie...",
-    "ready": "Gotowe",
-    "offline": "Nie działa"
-  },
   "startupError": {
     "text": "DS1 Multi Randomizer nie mógł uruchomić swojego silnika. Zamknij aplikację i otwórz ją ponownie; jeśli problem się powtarza, pobierz aplikację jeszcze raz.",
     "details": "Szczegóły"
