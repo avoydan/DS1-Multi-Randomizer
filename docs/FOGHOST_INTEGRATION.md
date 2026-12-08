@@ -1,3 +1,5 @@
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures and FogHost 0.5.0 cited in this log were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"); `DS1TR_FOG_DATA_ROOT` is read only by the C# test harness. This document is kept as the historical record of that work.
+
 ## Night Shift harness and Compact V2 differential results (2026-10-26)
 
 ### Process-safety audit

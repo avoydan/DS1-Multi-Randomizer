@@ -10,7 +10,7 @@ test('known technical codes have a plain message without developer terms', () =>
 });
 
 test('messages already written for people pass through without their code prefix', () => {
-  assert.equal(userMessageFor('WORLD_DATA_LEGACY_UNAVAILABLE', 'Use a newer Seed Code.'), 'Use a newer Seed Code.');
+  assert.equal(userMessageFor('WORLD_DATA_GAME_VERSION', 'This version of Dark Souls Remastered is not supported by the fog randomizer yet.'), 'This version of Dark Souls Remastered is not supported by the fog randomizer yet.');
   assert.equal(userMessageFor('ENEMY_PLACEMENT_CUSTOM_POOL_INVALID', 'ENEMY_PLACEMENT_CUSTOM_POOL_INVALID: no regular slot can take any selected enemy.'), 'no regular slot can take any selected enemy.');
 });
 

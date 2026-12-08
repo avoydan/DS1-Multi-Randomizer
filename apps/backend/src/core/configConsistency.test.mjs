@@ -29,7 +29,7 @@ const UI_NOTES = {
 
 test('every setting of a world has a default, is exported in a preset and survives a Seed Code', () => {
   const preset = exportPreset(defaultConfig);
-  const decoded = decodeSeedCode(encodeSeedCode({ profile: 'ds1tr-gen-v1', masterSeed: 'audit-seed', settings: defaults }));
+  const decoded = decodeSeedCode(encodeSeedCode({ profile: 'ds1tr-gen-v7', masterSeed: 'audit-seed', settings: defaults }));
   assert.equal(decoded.ok, true);
   const problems = [];
   for (const path of seedFields) {

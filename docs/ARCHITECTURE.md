@@ -153,7 +153,7 @@ SHA-256 namespaces. Record both derivation versions.
 The user-visible identity of a world is a **Seed Code** (`DS1TR1-...`), not the master seed. The code carries the generation
 profile id, the internal master seed (the derivation above runs from it unchanged) and the complete canonical settings
 (`docs/SEED_FORMAT.md`). The backend owns encode/decode, settings persistence and run history; the renderer only displays
-them. A **generation profile** (`ds1tr-gen-v1`, `apps/backend/src/core/generationProfiles.ts`) is an immutable compatibility
+them. A **generation profile** (`ds1tr-gen-v7` is current; v1 and v2 are retired, `docs/GENERATION_COMPATIBILITY.md`; `apps/backend/src/core/generationProfiles.ts`) is an immutable compatibility
 contract naming the exact deterministic components (seed derivation, retry bounds, combined engine version, FogHost/FogMod
 commit/world data, item tracking rules); the application version is not part of it and is only recorded in the manifest. The
 pipeline takes derivation and bounds from the profile and stops with `GENERATION_PROFILE_MISMATCH` if an engine it ran is not on

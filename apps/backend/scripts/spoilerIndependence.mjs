@@ -1,7 +1,8 @@
 // Proves that the spoiler preference (excluded from Seed Codes) does not change the world: the package digest of a golden case with
 // the spoiler log ON equals the recorded digest once spoiler.txt itself is left out.
+// usage: DS1TR_GOLDEN_GAME_SOURCE=<clean game dir> node apps/backend/scripts/spoilerIndependence.mjs <case name>... (any case of apps/backend/fixtures/golden, for example v7-upstream-triple)
 import { createHash } from 'node:crypto';
-import { cp, mkdtemp, readFile, rm, mkdir } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, readdir, rm, mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,9 @@ import { packageDigest } from './goldenCompatibility.mjs';
 
 const source = process.env.DS1TR_GOLDEN_GAME_SOURCE;
 const names = process.argv.slice(2);
-const fixture = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'golden', 'ds1tr-gen-v1.json'), 'utf8'));
+const fixtureDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'golden');
+const fixture = { cases: [] };
+for (const file of (await readdir(fixtureDirectory)).filter((name) => name.endsWith('.json')).sort()) fixture.cases.push(...JSON.parse(await readFile(path.join(fixtureDirectory, file), 'utf8')).cases);
 const temp = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-spoiler-'));
 let failed = 0;
 try {

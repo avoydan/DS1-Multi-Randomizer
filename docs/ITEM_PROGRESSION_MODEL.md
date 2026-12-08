@@ -1,5 +1,7 @@
 # Item and progression model: soul items, key placement, Lordvessel and Lord Souls
 
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures (`ds1tr-gen-v1.*.json`, `ds1tr-gen-v2.*.json`) and FogHost 0.5.0 cited below were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). This document is kept as the historical record of that work.
+
 Status labels used here: **AUTOMATED VERIFIED** (a test or script in the repository passes), **STATICALLY VERIFIED** (checked on files and game data, the game was not played), **GAMEPLAY VERIFIED / UNVERIFIED**, **UNSUPPORTED**, **DEFERRED**.
 Nothing in this document is GAMEPLAY VERIFIED.
 

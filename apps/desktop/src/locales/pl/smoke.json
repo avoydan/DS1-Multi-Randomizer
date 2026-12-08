@@ -6,7 +6,7 @@
   "groupExtended": "Rozszerzone testy rozgrywki (potrzebna podróż lub postęp)",
   "categoryQuick": "Szybki test dymny",
   "categoryExtended": "Rozszerzony test rozgrywki",
-  "played": "Zagrane w prawdziwej grze ({{date}}): {{result}}. {{note}}",
+  "played": "Zagrane w prawdziwej grze ({{date}}) na wcześniejszym świecie tego testu, utworzonym przez wycofaną wersję generatora 1: {{result}}. {{note}} Świat utworzony przez obecny generator nie był jeszcze testowany w grze.",
   "resultPassed": "zaliczone",
   "resultPartly": "zaliczone częściowo",
   "unplayed": "Jeszcze nie zagrano w prawdziwej grze.",

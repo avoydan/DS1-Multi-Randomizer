@@ -79,7 +79,7 @@ test('the user name and host name are replaced as whole words only (an item call
 test('what a support person needs survives: Seed Codes, hashes, versions, timestamps, run ids', () => {
   const keep = [
     'DS1TR1-06NJDCP6-ABCD-EFGH-2G', 'a'.repeat(64), '0123456789abcdef'.repeat(4), '2026-10-07T18:30:00.000Z', 'run 3f2b8c1e-1111-4222-8333-444455556666', 'desktop 0.31.0 backend 0.43.0',
-    'ds1tr-gen-v1', 'FOG_RETRIES_EXHAUSTED', 'at 18:30:00 the stage PACKAGE ended',
+    'ds1tr-gen-v7', 'FOG_RETRIES_EXHAUSTED', 'at 18:30:00 the stage PACKAGE ended',
   ];
   assert.equal(redact(keep.join('\n')), keep.join('\n'));
 });

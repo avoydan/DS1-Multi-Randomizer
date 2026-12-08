@@ -1,5 +1,7 @@
 # Generation guard audit
 
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures (`ds1tr-gen-v1.*.json`, `ds1tr-gen-v2.*.json`) and FogHost 0.5.0 cited below were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). This document is kept as the historical record of that work.
+
 ## G-14 roaming-pool follow-up and owner-approved fit classes (2026-10-15)
 
 G-14's Pinwheel Chaos coupling is corrected for roaming bosses. `bossSourceSlots` retains its original Chaos gate for arena boss shuffling, while `roamingBossCandidates` explicitly requests the main Pinwheel source even when Pinwheel Chaos is enabled. The arena encounter behavior remains unchanged. The focused boss test and a real-catalog Chaos-on generation confirm Pinwheel remains available to roaming placement.

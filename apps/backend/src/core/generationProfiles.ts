@@ -1,4 +1,4 @@
-import { CURRENT_GENERATION_PROFILE, GENERATION_PROFILE_V1, GENERATION_PROFILE_V2, GENERATION_PROFILE_V3, GENERATION_PROFILE_V4, GENERATION_PROFILE_V5, GENERATION_PROFILE_V6, GENERATION_PROFILE_V7 } from '@ds1tr/contracts';
+import { CURRENT_GENERATION_PROFILE, GENERATION_PROFILE_V3, GENERATION_PROFILE_V4, GENERATION_PROFILE_V5, GENERATION_PROFILE_V6, GENERATION_PROFILE_V7 } from '@ds1tr/contracts';
 import { SEED_DERIVATION_V1, type SeedDerivation } from './seeds.js';
 
 /**
@@ -7,6 +7,8 @@ import { SEED_DERIVATION_V1, type SeedDerivation } from './seeds.js';
  * A profile is an immutable compatibility contract: the exact deterministic components that turn a master seed and a canonical
  * configuration into a world. The application version is deliberately absent. A Seed Code names its profile, and any
  * application that still lists the profile reproduces the same world.
+ *
+ * Profiles `ds1tr-gen-v1` and `ds1tr-gen-v2` were retired in 1.0.0 (RETIRED_GENERATION_PROFILES in the contracts package): their entries, their frozen FogHost 0.5.0 and their data are gone.
  *
  * RULE: once a profile id has appeared in a shared Seed Code its entry below is frozen. A change that alters the output of
  * existing seeds (placement, candidate order, RNG call order, retry semantics, Fog transformation, ...) gets a NEW profile; the
@@ -24,11 +26,11 @@ export interface GenerationProfile {
   /** Combined engine (items, enemies, bosses): the RANDOMIZER_VERSION values that produce this profile's output. */
   readonly combinedEngine: { readonly randomizerVersions: readonly string[] };
   /** Which audited destination handling the combined engine applies to roaming bosses. */
-  readonly roamingBossDestinationPolicy: 'protected-v1' | 'safe-handlers-v2';
+  readonly roamingBossDestinationPolicy: 'safe-handlers-v2';
   /** Frozen roaming-boss candidate and fit-class rules; not a user setting. */
   readonly roamingBossFitPolicy: 'legacy-v1' | 'owner-approved-v1';
-  /** Whether this profile selects the legacy pinned FogMod annotation source or the project Compact catalog. */
-  readonly fogAnnotationSource: 'legacy-fogmod' | 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
+  /** Which annotation source the Fog engine reads: one of the project Compact catalogs, or the bundled upstream fog.txt (v7). */
+  readonly fogAnnotationSource: 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
   /** Fog engine: FogHost versions with identical output, the pinned FogMod commit, and the world data set it reads. */
   readonly fogEngine: {
     readonly hostVersions: readonly string[];
@@ -45,7 +47,7 @@ export interface GenerationProfile {
    * Item shuffle rules for the world randomizer (docs/FOG_ITEM_TRACKING.md) that this profile applies when Fog is on. `upstream-fog-item-tracking-v7` is derived at run time from the
    * upstream fog.txt itself (every KeyItem and every LotLocation), never from a catalog or a frozen snapshot.
    */
-  readonly fogItemTracking: 'fog-item-tracking-v1' | 'compact-fog-item-tracking-v1' | 'upstream-fog-item-tracking-v7';
+  readonly fogItemTracking: 'compact-fog-item-tracking-v1' | 'upstream-fog-item-tracking-v7';
   /**
    * Completes the settings of a Seed Code created by this profile when the running application knows options that did not
    * exist then. Each such option must be given the value that reproduces the old behavior (never the current default).
@@ -58,44 +60,10 @@ export interface GenerationProfile {
  * The schema is deliberately kept separate from the application's own version.
  */
 export interface FogHostRuntimeContract {
-  readonly hostVersion: '0.5.0' | '0.6.0' | '0.7.3';
-  readonly schemaVersion: 2 | 3;
-  readonly annotationSource: 'legacy-fogmod' | 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
+  readonly hostVersion: '0.6.0' | '0.7.3';
+  readonly schemaVersion: 3;
+  readonly annotationSource: 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
 }
-
-const v1: GenerationProfile = Object.freeze({
-  id: GENERATION_PROFILE_V1,
-  title: 'First generation profile (desktop 0.16.1 behavior)',
-  seedDerivation: SEED_DERIVATION_V1,
-  retryBounds: Object.freeze({ maxCombinedAttempts: 3, maxFogAttempts: 5 }),
-  combinedEngine: Object.freeze({ randomizerVersions: Object.freeze(['0.5.66']) }),
-  roamingBossDestinationPolicy: 'protected-v1',
-  roamingBossFitPolicy: 'legacy-v1',
-  fogAnnotationSource: 'legacy-fogmod',
-  fogEngine: Object.freeze({
-    // Legacy profiles remain pinned to the FogHost version verified by their frozen outputs.
-    hostVersions: Object.freeze(['0.5.0']),
-    fogModCommit: '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f',
-    worldDataId: 'f394fa536ba9b66d',
-  }),
-  fogItemTracking: 'fog-item-tracking-v1',
-  // v1 knows every option that exists today; a future option gets its v1 value here.
-  completeSettings: (raw: unknown) => raw,
-});
-
-const v2: GenerationProfile = Object.freeze({
-  id: GENERATION_PROFILE_V2,
-  title: 'Roaming boss destination safety fixes',
-  seedDerivation: SEED_DERIVATION_V1,
-  retryBounds: Object.freeze({ maxCombinedAttempts: 3, maxFogAttempts: 5 }),
-  combinedEngine: Object.freeze({ randomizerVersions: Object.freeze(['0.5.66']) }),
-  roamingBossDestinationPolicy: 'safe-handlers-v2',
-  roamingBossFitPolicy: 'legacy-v1',
-  fogAnnotationSource: 'legacy-fogmod',
-  fogEngine: v1.fogEngine,
-  fogItemTracking: v1.fogItemTracking,
-  completeSettings: v1.completeSettings,
-});
 
 const v3: GenerationProfile = Object.freeze({
   id: GENERATION_PROFILE_V3,
@@ -117,7 +85,8 @@ const v3: GenerationProfile = Object.freeze({
     compactCatalogFingerprint: '8c03fd3de1cd7c772d5c933753ae54eab35f9e8b70a1aef2954322330d0002d4',
   }),
   fogItemTracking: 'compact-fog-item-tracking-v1',
-  completeSettings: v2.completeSettings,
+  // v3 knows every option that exists today; a future option gets its v3 value here (the options that appeared after v3 are completed with the values that reproduce its behavior).
+  completeSettings: (raw: unknown) => raw,
 });
 
 const v4: GenerationProfile = Object.freeze({
@@ -200,7 +169,7 @@ const v7: GenerationProfile = Object.freeze({
   completeSettings: v6.completeSettings,
 });
 
-const registry: ReadonlyMap<string, GenerationProfile> = new Map([[v1.id, v1], [v2.id, v2], [v3.id, v3], [v4.id, v4], [v5.id, v5], [v6.id, v6], [v7.id, v7]]);
+const registry: ReadonlyMap<string, GenerationProfile> = new Map([[v3.id, v3], [v4.id, v4], [v5.id, v5], [v6.id, v6], [v7.id, v7]]);
 
 export function resolveGenerationProfile(id: string): GenerationProfile | null {
   return registry.get(id) ?? null;
@@ -215,11 +184,6 @@ export function fogHostRuntimeForProfile(
   profile: Pick<GenerationProfile, 'fogEngine' | 'fogAnnotationSource' | 'fogItemTracking'>,
 ): FogHostRuntimeContract | null {
   const versions = profile.fogEngine.hostVersions;
-  if (profile.fogAnnotationSource === 'legacy-fogmod'
-    && profile.fogItemTracking === 'fog-item-tracking-v1'
-    && versions.includes('0.5.0')) {
-    return Object.freeze({ hostVersion: '0.5.0', schemaVersion: 2, annotationSource: 'legacy-fogmod' });
-  }
   if (profile.fogAnnotationSource === 'compact-v1'
     && profile.fogItemTracking === 'compact-fog-item-tracking-v1'
     && versions.includes('0.6.0')
@@ -262,7 +226,7 @@ export interface ObservedComponents {
   combinedRandomizerVersion?: string;
   fogHostVersion?: string;
   fogModCommit?: string;
-  /** Folder name of the prepared world data (its id); absent when a developer override supplies the data. */
+  /** Folder name of the prepared world data (its id). */
   worldDataId?: string;
   compactCatalogVersion?: string;
   compactCatalogFingerprint?: string;

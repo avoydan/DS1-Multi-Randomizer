@@ -81,7 +81,7 @@ An **optional** convenience that gives a new character a strong starting loadout
 - Supported: Dark Souls Remastered on PC, including its Artorias of the Abyss content; the app can leave the DLC out of the randomization.
 - Not supported: Dark Souls: Prepare to Die Edition, other games, and other platforms.
 - Do not run the app while the game is running or while another tool is editing the same game files. This tool changes game data, so it does not mix with other mods that edit the same files.
-- Seed Codes created by older generator versions still load. **The very oldest Fog Seed Codes** (versions 1 and 2) can be reproduced only on a computer that already holds their older Fog data: no edition downloads it, and the app tells you so.
+- Seed Codes created by the generator versions 3 to 7 still load and give the same world. **Seed Codes of the retired generator versions 1 and 2 are no longer supported**: the app recognises them and tells you so instead of generating a different world; nothing is downloaded.
 
 # Known limitations
 
@@ -91,7 +91,7 @@ An **optional** convenience that gives a new character a strong starting loadout
 
 # Updates
 
-DS1 Multi Randomizer has no built-in update check or installer, and **does not use the internet at all**: no update check, no telemetry, no download. To update, download the new version from this page. Each new version is a new file here; older versions stay available under Old files.
+DS1 Multi Randomizer has no built-in update check or installer, and **does not make automatic Internet connections during normal use**: no update check, no telemetry, no download. To update, download the new version from this page. Each new version is a new file here; older versions stay available under Old files.
 
 # Security and trust
 

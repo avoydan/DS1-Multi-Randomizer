@@ -15,7 +15,7 @@ characters.)
 | In the code | Why |
 |---|---|
 | seed format version (the `1` of `DS1TR1`) | the container itself can evolve without breaking old codes |
-| generation profile id (`ds1tr-gen-v1`) | selects the exact deterministic behavior (engines, seed derivation, retries) |
+| generation profile id (`ds1tr-gen-v7` for new worlds) | selects the exact deterministic behavior (engines, seed derivation, retries) |
 | internal master seed | the existing named seed derivation runs from it unchanged (`SHA256(master + ":items")`, ...) |
 | the **complete resolved settings** | every generation-affecting option, explicitly; **not** a difference from today's defaults |
 | checksum | detects typos and truncation before any work is done |
@@ -74,6 +74,7 @@ Errors (plain wording for the person, exact reason in `technical`):
 | `CHECKSUM` | invalid or damaged (a character was changed or lost) |
 | `UNSUPPORTED_FORMAT` | made by a newer container format: "update the app" |
 | `UNSUPPORTED_PROFILE` | the profile is unknown to this application: "needs a newer version" |
+| `RETIRED_PROFILE` | the profile is known but was retired in 1.0.0 (`ds1tr-gen-v1`, `ds1tr-gen-v2`): the code is read, refused with a plain message, never generated under another profile (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles") |
 | `INVALID_SETTINGS` | the settings cannot be used (for example a removed option value) |
 
 A change to any of the format-1 definitions above (dictionary, alphabet, key order, checksum, layout) would break every existing

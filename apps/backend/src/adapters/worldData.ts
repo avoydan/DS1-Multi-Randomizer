@@ -8,11 +8,11 @@
 //     verified pristine snapshot and a different game build is reported as unsupported.
 //   - 'reconstructed': Compact EMEVD, talk and layout files, rebuilt locally from the same snapshot (profiles v3 and later).
 //   - 'bundled': fog.txt of profile v7, which ships with the application (tools/fog-host/upstream/PROVENANCE.md).
-//   - 'upstream': fog.txt, 4 layouts, 18 event files and 17 talk files of the legacy profiles v1 and v2. They exist only in
-//     FogMod's repository at the pinned commit; the event and talk files are FromSoftware data edited by the FogMod author,
-//     so DS1TR can neither bundle nor host them. They are never fetched: a legacy Seed Code can be generated only when a
-//     complete, hash-verified copy already exists in the local cache (or is named by DS1TR_FOG_DATA_ROOT). Otherwise
-//     preparation fails with WORLD_DATA_LEGACY_UNAVAILABLE.
+//   - 'upstream': fog.txt, 4 layouts, 18 event files and 17 talk files as they exist in FogMod's repository at the pinned commit. This is only the BASE
+//     inventory (`worldDataManifest`) the supported manifests are derived from: the Compact manifest replaces every one of them with its locally
+//     reconstructed counterpart and drops fog.txt, the v7 manifest bundles fog.txt. No manifest that is prepared contains an 'upstream' file: they are
+//     FromSoftware data edited by the FogMod author, DS1TR can neither bundle nor host them, and nothing is downloaded (the legacy profiles v1 and v2 that
+//     read them were retired in 1.0.0).
 
 import { createHash, randomBytes } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
@@ -104,11 +104,6 @@ export const worldDataManifest: readonly WorldDataEntry[] = [
   { path: 'dist/fog.txt', sha256: '77a10b4015c51bdfbe1499f38344c85540a63bfa1ef6370ad9c1ebdc9a2d2af6', text: true, size: 147516, kind: 'fog-annotations', origin: 'upstream' },
 ];
 
-/** Identifies the prepared set; changes when the pinned source or any expected hash changes. */
-export const worldDataId = createHash('sha256')
-  .update(`${worldDataSourceCommit}\n${worldDataManifest.map((entry) => `${entry.path}:${entry.sha256}`).join('\n')}`)
-  .digest('hex').slice(0, 16);
-
 const compactReconstructionVersion = 'ds1tr-local-fog-data-v1';
 const compactReconstructedFiles: Readonly<Record<string, { sha256: string; size: number }>> = Object.freeze({
   'dist/DS1R/Layouts/GAME_AREA_PARAM_ST.xml': { sha256: '64a5ffd5130a344e7eb3ee0947ce5a5a866d97e7c2b36544142510e978ada09b', size: 1401 },
@@ -152,7 +147,7 @@ const compactReconstructedFiles: Readonly<Record<string, { sha256: string; size:
   'dist/DS1R/script/talk/m18_01_00_00.talkesdbnd.dcx': { sha256: 'fa2e5c0a3b7d540b1b7cf73e9c6b33495159d6cb796d9aa6c22dcafa15db7477', size: 7473 },
 });
 
-/** Compact runtime omits the legacy YAML and reconstructs game-derived inputs locally; profiles v1/v2 keep the original 59-file manifest. */
+/** Compact runtime omits the upstream YAML and reconstructs game-derived inputs locally (profiles v3 to v6). */
 export const compactRuntimeWorldDataManifest = worldDataManifest
   .filter((entry) => entry.path !== 'dist/fog.txt')
   .map((entry) => {
@@ -227,7 +222,6 @@ export type WorldDataFailureCode =
   | 'WORLD_DATA_GAME_VERSION'
   | 'WORLD_DATA_GAME_FILES'
   | 'WORLD_DATA_RECONSTRUCTION_FAILED'
-  | 'WORLD_DATA_LEGACY_UNAVAILABLE'
   | 'WORLD_DATA_WRITE_FAILED';
 
 export interface WorldDataFailure {
@@ -246,12 +240,13 @@ export type WorldDataResult =
 export interface WorldDataProgress { fraction: number; message: string }
 
 export interface WorldDataOptions {
-  /** Application-managed cache folder; the prepared set lives in `<cacheRoot>/<worldDataId>`. */
+  /** Application-managed cache folder; the prepared set lives in `<cacheRoot>/<id>`. */
   cacheRoot: string;
   /** Verified clean snapshot of the installation, the source of every 'game' file. */
   pristineDirectory: string;
-  manifest?: readonly WorldDataEntry[];
-  id?: string;
+  /** The manifest to prepare (compact or v7): every entry must be obtainable locally. */
+  manifest: readonly WorldDataEntry[];
+  id: string;
   /** Application root that holds the bundled files (default: the runtime root, or the repository root in development). */
   bundledRoot?: string;
   /** Builds Compact EMEVD, talk and layout inputs from the verified pristine game snapshot. */
@@ -262,7 +257,7 @@ export interface WorldDataOptions {
 export interface WorldDataVerification { ok: boolean; missing: string[]; altered: string[]; unexpected: string[] }
 
 /** Same rules as FogHost's DataRoot.Verify: every manifest file present with the right hash, nothing extra in the enumerated folders. */
-export async function verifyWorldDataRoot(root: string, manifest: readonly WorldDataEntry[] = worldDataManifest): Promise<WorldDataVerification> {
+export async function verifyWorldDataRoot(root: string, manifest: readonly WorldDataEntry[]): Promise<WorldDataVerification> {
   const missing: string[] = [];
   const altered: string[] = [];
   for (const entry of manifest) {
@@ -293,7 +288,7 @@ const pending = new Map<string, Promise<WorldDataResult>>();
  * ever downloaded. The live installation is never touched. Concurrent calls for the same cache share one run.
  */
 export function prepareWorldData(options: WorldDataOptions): Promise<WorldDataResult> {
-  const key = path.resolve(options.cacheRoot, options.id ?? worldDataId);
+  const key = path.resolve(options.cacheRoot, options.id);
   const running = pending.get(key);
   if (running) return running;
   const promise = assemble(options).finally(() => pending.delete(key));
@@ -306,8 +301,8 @@ function failure(code: WorldDataFailureCode, userMessage: string, technical: str
 }
 
 async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
-  const manifest = options.manifest ?? worldDataManifest;
-  const id = options.id ?? worldDataId;
+  const manifest = options.manifest;
+  const id = options.id;
   const report = (fraction: number, message: string): void => options.onProgress?.({ fraction, message });
   const root = path.join(options.cacheRoot, id);
 
@@ -316,17 +311,6 @@ async function assemble(options: WorldDataOptions): Promise<WorldDataResult> {
   if (current.ok) {
     report(1, 'Fog randomizer data is ready.');
     return { ok: true, root, reused: true, derived: 0 };
-  }
-
-  if (manifest.some((entry) => entry.origin === 'upstream')) {
-    const problems = [
-      ...current.missing.map((entry) => `missing ${entry}`),
-      ...current.altered.map((entry) => `altered ${entry}`),
-      ...current.unexpected.map((entry) => `unexpected ${entry}`),
-    ];
-    return failure('WORLD_DATA_LEGACY_UNAVAILABLE',
-      'This Seed Code needs older Fog data that is not part of this application and is never downloaded. It cannot be generated here; use a newer Seed Code instead.',
-      `The legacy Fog data cache is incomplete or invalid (${problems.join('; ') || 'verification failed'}); legacy upstream files are not bundled and DS1 Multi Randomizer never downloads them.`);
   }
 
   const staging = path.join(options.cacheRoot, `.preparing-${randomBytes(6).toString('hex')}`);

@@ -1,5 +1,7 @@
 # World randomizer item tracking
 
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures (`ds1tr-gen-v1.*.json`, `ds1tr-gen-v2.*.json`) and FogHost 0.5.0 cited below were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). This document is kept as the historical record of that work.
+
 Bug found in the first gameplay smoke test of the packaged 0.16.0 app: with more item categories switched on, generation
 failed after all three combined attempts with `FOG_UPSTREAM_INCOMPATIBLE: Couldn't find darkmoon_seance_ring in item lots`,
 and the app told the player to try another seed. This note records the cause, the fix and the evidence.

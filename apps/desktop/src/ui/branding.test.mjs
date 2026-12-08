@@ -63,9 +63,10 @@ test('the application, the installer and the reports carry the new name', () => 
 });
 
 test('the stable internal identifiers are unchanged by the rename', () => {
-  // Seed Codes, the generation profile and the seed derivation: old codes keep generating the same world.
+  // Seed Codes, the generation profiles and the seed derivation: every supported code keeps generating the same world (the retired profiles v1 and v2 are only remembered by id).
   assert.match(read('packages/contracts/src/generation.ts'), /SEED_CODE_PREFIX = 'DS1TR'/u);
-  assert.match(read('packages/contracts/src/generation.ts'), /GENERATION_PROFILE_V1 = 'ds1tr-gen-v1'/u);
+  assert.match(read('packages/contracts/src/generation.ts'), /GENERATION_PROFILE_V7 = 'ds1tr-gen-v7'/u);
+  assert.match(read('packages/contracts/src/generation.ts'), /RETIRED_GENERATION_PROFILES: readonly string\[\] = Object\.freeze\(\['ds1tr-gen-v1', 'ds1tr-gen-v2'\]\)/u);
   assert.match(read('apps/backend/src/core/seeds.ts'), /ds1-triple-randomizer:v1:\$\{masterSeed\}:\$\{stream\}/u);
   // The installed copy keeps its identity: the application id (upgrade and uninstall) and the name of the packaged package, which is what Electron derives the user data
   // folder from (settings, history, presets, state). package-win.mjs must not add a productName to that package.json.

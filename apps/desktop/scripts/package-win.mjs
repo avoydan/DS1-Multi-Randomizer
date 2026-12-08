@@ -1,6 +1,5 @@
 ﻿import { execFileSync, spawn } from 'node:child_process';
-import { cp, mkdir, mkdtemp, rm, writeFile, access, readFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { cp, mkdir, rm, writeFile, access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -89,7 +88,6 @@ const publishArgs = ['-c', 'Release', '-r', 'win-x64', '--self-contained', 'true
   '-p:PublishSingleFile=true', '-p:DebugType=None', '-p:DebugSymbols=false'];
 const dataTool = path.join(runtime, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool');
 const fogHost = path.join(runtime, 'tools', 'fog-host');
-const legacyFogHost = path.join(runtime, 'tools', 'fog-host-legacy');
 for (const [project, output, probe] of [
   ['engines/combined/vendor/tools/DsrDataTool/DsrDataTool.csproj', dataTool, ['--help']],
   ['tools/fog-host/FogHost.csproj', fogHost, []],
@@ -104,42 +102,6 @@ for (const [project, output, probe] of [
     child.on('error', reject);
     child.on('exit', (code) => (code === 0 || code === 2 ? resolve() : reject(new Error(`${exe} did not start on its own (exit ${code}).`))));
   });
-}
-const legacyFogHostPin = JSON.parse(await readFile(path.join(root, 'tools', 'fog-host-legacy', 'source-pin.json'), 'utf8'));
-const legacyFogHostTree = execFileSync('git', ['rev-parse', `${legacyFogHostPin.commit}:${legacyFogHostPin.subtree}`], { cwd: root, windowsHide: true }).toString().trim();
-if (legacyFogHostTree !== legacyFogHostPin.tree) throw new Error(`Legacy FogHost source tree changed: expected ${legacyFogHostPin.tree}, got ${legacyFogHostTree}.`);
-const legacyBuildRoot = await mkdtemp(path.join(tmpdir(), 'ds1tr-foghost-legacy-build-'));
-try {
-  const archivePath = path.join(legacyBuildRoot, 'source.tar');
-  const archive = execFileSync('git', ['archive', '--format=tar', legacyFogHostPin.commit, legacyFogHostPin.subtree], {
-    cwd: root, windowsHide: true, maxBuffer: 128 * 1024 * 1024,
-  });
-  await writeFile(archivePath, archive);
-  const sourceRoot = path.join(legacyBuildRoot, 'source');
-  await mkdir(sourceRoot, { recursive: true });
-  const tarExe = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
-  await run(tarExe, ['-xf', archivePath, '-C', sourceRoot], root);
-  const legacyFogHostProject = path.join(sourceRoot, legacyFogHostPin.subtree, 'FogHost.csproj');
-  const historicalProject = await readFile(legacyFogHostProject, 'utf8');
-  const historicalProgram = await readFile(path.join(sourceRoot, legacyFogHostPin.subtree, 'src', 'Program.cs'), 'utf8');
-  if (!historicalProject.includes(`<Version>${legacyFogHostPin.version}</Version>`)
-    || !historicalProgram.includes(`HostVersion = "${legacyFogHostPin.version}"`)) {
-    throw new Error(`Pinned legacy FogHost source does not declare version ${legacyFogHostPin.version}.`);
-  }
-  await run(dotnet, ['restore', legacyFogHostProject, '-r', 'win-x64', '--configfile', nugetConfig, '--ignore-failed-sources'], root, dotnetEnv);
-  await run(dotnet, ['publish', legacyFogHostProject, ...publishArgs, '-o', legacyFogHost], root, dotnetEnv);
-  const legacyExe = path.join(legacyFogHost, 'FogHost.exe');
-  const hidden = { SystemRoot: process.env.SystemRoot, PATH: path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32'), DOTNET_MULTILEVEL_LOOKUP: '0' };
-  await new Promise((resolve, reject) => {
-    const child = spawn(legacyExe, ['generate'], { env: hidden, stdio: 'ignore', windowsHide: true });
-    child.on('error', reject);
-    child.on('exit', (code) => (code === 0 || code === 2 ? resolve() : reject(new Error(`${legacyExe} did not start on its own (exit ${code}).`))));
-  });
-} finally {
-  const tempRoot = path.resolve(legacyBuildRoot).toLowerCase();
-  const allowedRoot = `${path.resolve(tmpdir()).toLowerCase()}${path.sep.toLowerCase()}`;
-  if (!tempRoot.startsWith(allowedRoot)) throw new Error(`Refusing to remove unexpected legacy build directory ${legacyBuildRoot}.`);
-  await rm(legacyBuildRoot, { recursive: true, force: true });
 }
 await copy(path.join(root, 'apps/backend/dist'), path.join(runtime, 'apps/backend/dist'));
 // The backend imports @ds1tr/contracts at run time; the packaged runtime has no workspace node_modules, so it is staged where Node resolves it.
@@ -177,10 +139,9 @@ for (const [source, target] of [
   ['apps/desktop/licenses/Newtonsoft.Json-MIT.md', 'Newtonsoft.Json-MIT.md'],
   ['apps/desktop/licenses/ZstdSharp.Port-MIT.txt', 'ZstdSharp.Port-MIT.txt'],
 ]) await copy(path.join(root, source), path.join(notices, target));
-await writeFile(path.join(notices, 'FogHost-legacy-0.5.0-source.txt'), `Frozen legacy FogHost ${legacyFogHostPin.version} source\nGit commit: ${legacyFogHostPin.commit}\nSubtree: ${legacyFogHostPin.subtree}\nSubtree tree: ${legacyFogHostPin.tree}\nWire schema: ${legacyFogHostPin.schemaVersion}\nThe package builds this exact historical tree at packaging time; no legacy source copy is maintained in the current source tree.\n`);
 await copy(path.join(root, 'engines/combined/vendor/UPSTREAM_PIN.md'), path.join(notices, 'combined-engine-upstream-pin.md'));
-const fogDataNotice = 'No distribution downloads FogMod static data or anything else at run time: v3 to v7 reconstruct their 58 inputs locally from the player’s own game files, v7 additionally reads FogMod’s unmodified fog.txt (Apache-2.0) that ships with the application, and legacy v1/v2 Seed Codes are generated only when a complete hash-verified local copy of their older data already exists (that data is not bundled and is never fetched).';
-await writeFile(path.join(notices, 'README.txt'), `DS1 Multi Randomizer is GPL-3.0-only: the full licence text is LICENSE-GPL-3.0.txt in this folder and THIRD_PARTY_NOTICES.md lists every component with its licence. Third-party notices and pinned source details are in this folder. Electron and Chromium licenses are in the application root. JuicerMV.SoulsFormats 0.1.3 declares GPL-3.0-only; ZstdSharp.Port 0.8.1, YamlDotNet 7.0.0, and Newtonsoft.Json 13.0.3 declare MIT. FogMod static data (annotations, layouts, and event and talk scripts edited by its author) is never bundled. ${fogDataNotice} The map and parameter files the world randomizer needs are copied from the player’s own Dark Souls Remastered installation (see world-randomizer-data-provenance.md). The .NET helper programs are published self-contained and include the .NET runtime (MIT, Microsoft; dotnet-runtime-LICENSE.txt and dotnet-runtime-THIRD-PARTY-NOTICES.txt). The renderer bundles React, i18next, react-i18next, html-parse-stringify, use-sync-external-store and @babel/runtime (MIT; their notices are in this folder). Corresponding source of every release: https://github.com/avoydan/DS1-Multi-Randomizer at the tag of that version.\n`);
+const fogDataNotice = 'No distribution downloads FogMod static data or anything else at run time: v3 to v7 reconstruct their 58 inputs locally from the player’s own game files, v7 additionally reads FogMod’s unmodified fog.txt (Apache-2.0) that ships with the application. The older generation profiles v1 and v2, which needed FogMod’s own event and talk scripts, were retired in 1.0.0 together with their separate FogHost, so nothing is looked up or fetched for them.';
+await writeFile(path.join(notices, 'README.txt'), `DS1 Multi Randomizer is GPL-3.0-only: the full licence text is LICENSE-GPL-3.0.txt in this folder and THIRD_PARTY_NOTICES.md lists every component with its licence. Third-party notices and pinned source details are in this folder. Electron and Chromium licenses are in the application root. JuicerMV.SoulsFormats 0.1.3 declares GPL-3.0-only; ZstdSharp.Port 0.8.1, YamlDotNet 7.0.0, and Newtonsoft.Json 13.0.3 declare MIT. FogMod's layouts and its event and talk scripts (edited by its author) are never bundled; only its unmodified annotation file fog.txt is. ${fogDataNotice} The map and parameter files the world randomizer needs are copied from the player’s own Dark Souls Remastered installation (see world-randomizer-data-provenance.md). The .NET helper programs are published self-contained and include the .NET runtime (MIT, Microsoft; dotnet-runtime-LICENSE.txt and dotnet-runtime-THIRD-PARTY-NOTICES.txt). The renderer bundles React, i18next, react-i18next, html-parse-stringify, use-sync-external-store and @babel/runtime (MIT; their notices are in this folder). Corresponding source of every release: https://github.com/avoydan/DS1-Multi-Randomizer at the tag of that version.\n`);
 // Build information the running application can report in its diagnostics and support bundle (docs/DIAGNOSTICS.md). The signing state is NOT recorded as a
 // fact here: a public build (--release) is only accepted after tools/release/release-verify.mjs required a trusted signature, a development build is unsigned.
 const readVersion = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8')).version;
@@ -191,8 +152,7 @@ await writeFile(path.join(runtime, 'build-info.json'), `${JSON.stringify({
   schema: 'ds1tr-build-info-1', version: appVersion, commit,
   mode: distribution === 'nexus' ? 'nexus-local-unsigned' : releaseMode ? 'public' : unsignedRelease ? 'unsigned-release' : 'development',
   channel, distribution, nexusPageUrl: distribution === 'nexus' ? nexusPageUrl : null,
-  versions: { desktop: appVersion, backend: await readVersion('apps/backend/package.json'), contracts: await readVersion('packages/contracts/package.json'), foghostProject: fogHostProject,
-    legacyFogHost: legacyFogHostPin.version, legacyFogHostSourceCommit: legacyFogHostPin.commit, legacyFogHostSourceTree: legacyFogHostPin.tree },
+  versions: { desktop: appVersion, backend: await readVersion('apps/backend/package.json'), contracts: await readVersion('packages/contracts/package.json'), foghostProject: fogHostProject },
   builtAt: new Date().toISOString(),
 }, null, 2)}\n`);
 const packageApp = path.join(desktop, 'release', 'package-app');

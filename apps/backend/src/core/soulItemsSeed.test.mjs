@@ -13,7 +13,7 @@ import { fullSettings } from './seedTestSupport.mjs';
 
 // Soul items "Transposed" (Part H) travels through every record that keeps settings: Seed Code, preset, saved settings. Nothing that exists changes.
 
-const envelopeOf = (settings, masterSeed = 'souls-test') => ({ format: 'ds1tr-seed', formatVersion: 1, profile: 'ds1tr-gen-v1', masterSeed, settings });
+const envelopeOf = (settings, masterSeed = 'souls-test') => ({ format: 'ds1tr-seed', formatVersion: 1, profile: 'ds1tr-gen-v7', masterSeed, settings });
 const withSouls = (soulItems) => fullSettings({ items: { soulItems } });
 
 test('Transposed is a valid setting and round-trips through a Seed Code; the codes of the two older modes are unchanged by its existence', () => {

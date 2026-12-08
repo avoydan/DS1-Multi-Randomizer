@@ -10,7 +10,7 @@ import { base32Decode, base32Encode, decodeSeedCode, encodeSeedCode, serializeEn
 import { prepareRun } from '../../dist/core/seededRun.js';
 import { BROAD_ITEMS, fullConfig, fullSettings } from './seedTestSupport.mjs';
 
-const PROFILE = 'ds1tr-gen-v1';
+const PROFILE = 'ds1tr-gen-v7';
 const envelopeOf = (settings, masterSeed = '4118795099') => ({ profile: PROFILE, masterSeed, settings });
 const broad = () => fullSettings({
   items: BROAD_ITEMS,
@@ -151,6 +151,14 @@ test('unknown or newer codes get explicit, plain errors: unsupported profile and
   assert.match(unsupported.message, /newer version of DS1 Multi Randomizer/u);
   assert.doesNotMatch(unsupported.message, /ds1tr-gen/u, 'the profile id is a diagnostic detail');
   assert.match(unsupported.technical, /ds1tr-gen-v9/u);
+  // A code of a retired profile (v1 and v2, removed in 1.0.0) is not a newer code: it says so and never suggests an update.
+  for (const retiredProfile of ['ds1tr-gen-v1', 'ds1tr-gen-v2']) {
+    const retired = decodeSeedCode(encodeSeedCode({ profile: retiredProfile, masterSeed: '1', settings: fullSettings() }));
+    assert.equal(retired.ok, false, retiredProfile);
+    assert.equal(retired.code, 'RETIRED_PROFILE', retiredProfile);
+    assert.doesNotMatch(retired.message, /newer version|ds1tr-gen/u, retiredProfile);
+    assert.match(retired.technical, new RegExp(retiredProfile, 'u'));
+  }
   const newerFormat = decodeSeedCode(encodeSeedCode(envelopeOf(fullSettings())).replace('DS1TR1', 'DS1TR2'));
   assert.equal(newerFormat.code, 'UNSUPPORTED_FORMAT');
   assert.match(newerFormat.message, /newer version/u);

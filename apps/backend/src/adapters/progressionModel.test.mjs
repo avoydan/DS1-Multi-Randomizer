@@ -4,11 +4,12 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { PROGRESSION_MODEL_FORMAT, loadProgressionModel } from '../../dist/adapters/progressionModel.js';
-import { worldDataManifest, worldDataSourceCommit } from '../../dist/adapters/worldData.js';
+import { worldDataSourceCommit } from '../../dist/adapters/worldData.js';
 
 // The progression model of the world data (Part H): exported once by FogHost, cached next to the data, validated against the pinned annotation.
+// The upstream-v7 source (the bundled fog.txt) is the fixture here; the Compact sources have their own test below.
 
-const annotationSha256 = worldDataManifest.find((entry) => entry.path === 'dist/fog.txt').sha256;
+const annotationSha256 = 'b'.repeat(64);
 const goodModel = () => ({
   format: PROGRESSION_MODEL_FORMAT, fogModCommit: worldDataSourceCommit, annotationSha256, start: 'a', areas: ['a'], edges: [],
   keys: [], lotAreas: {}, optionalAreas: [], prison: { start: 'a', mustReach: 'a', areas: ['a'] },
@@ -18,7 +19,7 @@ async function fixture(fn) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-model-'));
   const dataRoot = path.join(root, 'world-data', 'abc123');
   await mkdir(dataRoot, { recursive: true });
-  try { await fn({ root, dataRoot, prerequisites: { executablePath: path.join(root, 'FogHost.exe'), dataRoot } }); }
+  try { await fn({ root, dataRoot, prerequisites: { executablePath: path.join(root, 'FogHost.exe'), dataRoot, annotationSource: 'upstream-v7', upstreamProjection: { annotationSha256 } } }); }
   finally { await rm(root, { recursive: true, force: true }); }
 }
 
@@ -33,7 +34,7 @@ test('the model is exported once with an argument array (no shell), cached besid
   const first = await loadProgressionModel(prerequisites, exporting(goodModel(), calls));
   assert.equal(first.ok, true);
   assert.equal(first.fromCache, false);
-  assert.deepEqual(calls[0].args.slice(0, 3), ['progression-model', '--data-root', dataRoot]);
+  assert.deepEqual(calls[0].args.slice(0, 5), ['progression-model', '--data-root', dataRoot, '--annotation-source', 'upstream-v7']);
   assert.equal(calls[0].executable, prerequisites.executablePath);
   const second = await loadProgressionModel(prerequisites, async () => { throw new Error('the cache must be used'); });
   assert.equal(second.ok, true);
@@ -43,8 +44,8 @@ test('the model is exported once with an argument array (no shell), cached besid
   assert.deepEqual(leftovers, [], 'no temporary file remains');
 }));
 
-test('legacy profile progression graphs use the current read-only exporter while Fog generation keeps its pinned legacy host', async () => fixture(async ({ prerequisites, dataRoot, root }) => {
-  const currentExporter = path.join(root, 'FogHost-0.6.0.exe');
+test('a separately configured read-only exporter executable is the one that runs for the model', async () => fixture(async ({ prerequisites, dataRoot, root }) => {
+  const currentExporter = path.join(root, 'FogHost-exporter.exe');
   const calls = [];
   const result = await loadProgressionModel({ ...prerequisites, progressionModelExecutablePath: currentExporter }, exporting(goodModel(), calls));
   assert.equal(result.ok, true);
@@ -54,7 +55,7 @@ test('legacy profile progression graphs use the current read-only exporter while
 }));
 
 test('a cached model of another annotation or commit is not used: it is exported again', async () => fixture(async ({ prerequisites, dataRoot }) => {
-  const cacheFile = path.join(path.dirname(dataRoot), `${path.basename(dataRoot)}.progression-model.json`);
+  const cacheFile = path.join(path.dirname(dataRoot), `${path.basename(dataRoot)}.upstream-v7.progression-model.json`);
   await writeFile(cacheFile, JSON.stringify({ ...goodModel(), annotationSha256: 'f'.repeat(64) }));
   const calls = [];
   const result = await loadProgressionModel(prerequisites, exporting(goodModel(), calls));

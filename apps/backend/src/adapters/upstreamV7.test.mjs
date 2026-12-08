@@ -6,7 +6,6 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkProfileComponents, currentGenerationProfile, fogHostRuntimeForProfile, resolveGenerationProfile } from '../../dist/core/generationProfiles.js';
-import { legacyFogTrackedItems } from '../../dist/adapters/legacyFogTrackedItems.js';
 import { worldDataOptionsForProfile } from '../../dist/adapters/fogPrerequisites.js';
 import { parseUpstreamFogProjection, trackedItemsFromUpstreamProjection, UPSTREAM_FOG_PROJECTION_FORMAT } from '../../dist/adapters/upstreamFogProjection.js';
 import {
@@ -132,7 +131,7 @@ test('preparing a V7 data set from nothing works offline: the bundled file is ve
   }
 });
 
-test('the upstream item model keeps every upstream KeyItem and LotLocations entry and equals what the legacy snapshot froze from the same fog.txt', () => {
+test('the upstream item model keeps every upstream KeyItem and LotLocations entry and rejects a projection of another fog.txt', () => {
   const lots = [1090, 1100, 2500];
   const projection = parseUpstreamFogProjection({
     format: UPSTREAM_FOG_PROJECTION_FORMAT, annotationSha256: upstreamV7AnnotationSha256,
@@ -143,17 +142,13 @@ test('the upstream item model keeps every upstream KeyItem and LotLocations entr
   assert.throws(() => parseUpstreamFogProjection({ ...projection, annotationSha256: 'a'.repeat(64) }, upstreamV7AnnotationSha256), /does not match the pinned fog\.txt/u);
   assert.throws(() => parseUpstreamFogProjection({ ...projection, items: [{ equipType: 3, itemId: 2510, required: false, name: 'x' }] }, upstreamV7AnnotationSha256), /no required key items/u);
   assert.throws(() => parseUpstreamFogProjection({ ...projection, items: [projection.items[0], projection.items[0]] }, upstreamV7AnnotationSha256), /repeats key item/u);
-  // The frozen legacy snapshot (profiles v1/v2) came from this very file: 27 key items, 25 required, 440 lots.
-  const legacy = legacyFogTrackedItems();
-  assert.equal(legacy.items.length, 27);
-  assert.equal(legacy.items.filter((item) => item.required).length, 25);
-  assert.equal(legacy.lotStarts.length, 440);
 });
 
 test('the V7 run reads the upstream item model from the host, not from a catalog: a data root is only read through the projection command', async () => {
   const source = await readFile(path.join(repoRoot, 'apps', 'backend', 'src', 'core', 'generationPipeline.ts'), 'utf8');
   assert.match(source, /upstream-v7[\s\S]{0,400}trackedItemsFromUpstreamProjection/u);
-  assert.doesNotMatch(source.slice(source.indexOf("=== 'upstream-v7'"), source.indexOf("=== 'upstream-v7'") + 700), /trackedItemsFromCompactProjection/u);
+  const upstreamBranchStart = source.indexOf("=== 'upstream-v7'");
+  assert.doesNotMatch(source.slice(upstreamBranchStart, source.indexOf('} else {', upstreamBranchStart)), /trackedItemsFromCompactProjection/u, 'the upstream branch never reads the Compact catalog');
   const files = await readdir(path.join(repoRoot, 'tools', 'fog-host', 'upstream'));
   assert.deepEqual(files.sort(), ['.gitattributes', 'PROVENANCE.md', 'fog.txt']);
 });

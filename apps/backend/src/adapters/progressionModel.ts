@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { worldDataManifest, worldDataSourceCommit } from './worldData.js';
+import { worldDataSourceCommit } from './worldData.js';
 import type { FogPrerequisites } from './fogPrerequisites.js';
 
 /**
@@ -35,8 +35,6 @@ export type ProgressionModelResult =
   | { ok: true; model: ProgressionModel; fromCache: boolean }
   | { ok: false; code: 'KEY_PLACEMENT_MODEL_UNAVAILABLE'; message: string; technical: string };
 
-const expectedLegacyAnnotationSha256 = worldDataManifest.find((entry) => entry.path === 'dist/fog.txt')?.sha256;
-
 export const KEY_PLACEMENT_MODEL_MESSAGE = 'Key placement needs the world data of the fog randomizer, which could not be prepared. Click Generate world again, or turn Key placement off.';
 
 function isModel(value: unknown, variant: ProgressionModelVariant, expectedAnnotationSha256: string, annotationSource: string): value is ProgressionModel {
@@ -63,20 +61,18 @@ export async function loadProgressionModel(
   run: HostRunner = runHost,
   variant: ProgressionModelVariant = 'vanilla',
 ): Promise<ProgressionModelResult> {
-  const annotationSource = prerequisites.annotationSource ?? 'legacy-fogmod';
-  // Legacy and upstream-v7 read the real fog.txt (the progression model is FogMod's own graph); only the Compact sources build a catalog from the installed game.
+  const annotationSource = prerequisites.annotationSource;
+  // upstream-v7 reads the real fog.txt (the progression model is FogMod's own graph); the Compact sources build a catalog from the installed game.
   const upstream = annotationSource === 'upstream-v7';
-  const compact = annotationSource !== 'legacy-fogmod' && !upstream;
+  const compact = !upstream;
   const expectedAnnotationSha256 = upstream
     ? prerequisites.upstreamProjection?.annotationSha256
-    : compact
-      ? prerequisites.compactProjection?.catalogFingerprint
-      : expectedLegacyAnnotationSha256;
+    : prerequisites.compactProjection?.catalogFingerprint;
   if (!expectedAnnotationSha256) return failure('The selected fog annotation source has no verified identity.');
   if (compact && !prerequisites.pristineGameDirectory)
     return failure('The Compact progression model requires the verified pristine game directory.');
   // One cache file per variant: a vanilla model is never served for Race Mode + (or the reverse). The vanilla name is the one of every earlier version.
-  const suffix = `${compact || upstream ? `.${annotationSource}` : ''}${variant === 'vanilla' ? '' : `.${variant}`}`;
+  const suffix = `.${annotationSource}${variant === 'vanilla' ? '' : `.${variant}`}`;
   const cacheFile = path.join(path.dirname(prerequisites.dataRoot), `${path.basename(prerequisites.dataRoot)}${suffix}.progression-model.json`);
   try {
     const cached = JSON.parse(await readFile(cacheFile, 'utf8')) as unknown;

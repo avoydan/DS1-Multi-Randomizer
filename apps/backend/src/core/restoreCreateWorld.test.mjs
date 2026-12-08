@@ -22,8 +22,8 @@ async function generated(root, history, runRoot, { seedCode, area, now }) {
   await writeFile(path.join(seed, 'randomizer.json'), JSON.stringify({ placements: { items: [placement('Basement Key', area)] } }));
   await writeFile(path.join(seed, 'run-manifest.json'), JSON.stringify({ appVersion: '0.44.1', attempts: [], files: [] }));
   const settings = structuredClone(DEFAULT_GENERATION_SETTINGS);
-  const hintsPath = await persistHints(workspace, { seedCode, profile: 'ds1tr-gen-v1', createdAt: now.toISOString(), appVersion: '0.44.1', settings });
-  return history.addOrRefresh({ seedCode, profile: 'ds1tr-gen-v1', masterSeed: seedCode, settings, packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null, hintsPath, now });
+  const hintsPath = await persistHints(workspace, { seedCode, profile: 'ds1tr-gen-v7', createdAt: now.toISOString(), appVersion: '0.44.1', settings });
+  return history.addOrRefresh({ seedCode, profile: 'ds1tr-gen-v7', masterSeed: seedCode, settings, packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null, hintsPath, now });
 }
 
 test('restoring and creating a new world keeps the old entry intact and gives the new world its own hints, status and diagnostics world', async () => {

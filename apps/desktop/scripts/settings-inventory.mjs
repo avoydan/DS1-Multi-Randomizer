@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  BASIC_LAYOUT, COMBAT_SUBSECTION_IDS, DEFAULT_GENERATION_SETTINGS, GENERATION_FIELD_POLICY, NEUTRAL_ENEMY_PLACEMENT_OPTIONS, NEUTRAL_KEY_OPTIONS, SECTION_IDS, SETTINGS, applySetting, joinConfig,
+  BASIC_LAYOUT, COMBAT_SUBSECTION_IDS, CURRENT_GENERATION_PROFILE, DEFAULT_GENERATION_SETTINGS, GENERATION_FIELD_POLICY, NEUTRAL_ENEMY_PLACEMENT_OPTIONS, NEUTRAL_KEY_OPTIONS, SECTION_IDS, SETTINGS, applySetting, joinConfig,
   settingState, settingValue,
 } from '@ds1tr/contracts';
 
@@ -84,7 +84,7 @@ export function buildInventory() {
       implementation: implementation(setting),
     };
   });
-  return { schema: 'ds1tr-settings-inventory-2', generationProfile: 'ds1tr-gen-v1', counts: { total: entries.length, drawn: entries.filter((entry) => !entry.hidden).length, hidden: entries.filter((entry) => entry.hidden).length, basic: Object.values(BASIC_LAYOUT).flat().length }, sections: SECTION_IDS, combatSubsections: COMBAT_SUBSECTION_IDS, entries };
+  return { schema: 'ds1tr-settings-inventory-2', generationProfile: CURRENT_GENERATION_PROFILE, counts: { total: entries.length, drawn: entries.filter((entry) => !entry.hidden).length, hidden: entries.filter((entry) => entry.hidden).length, basic: Object.values(BASIC_LAYOUT).flat().length }, sections: SECTION_IDS, combatSubsections: COMBAT_SUBSECTION_IDS, entries };
 }
 
 const cell = (value) => String(value ?? '').replace(/\|/gu, '\\|').replace(/\n/gu, ' ');

@@ -73,6 +73,6 @@ test('the build, the release policy and the verifier no longer know GameCursorHe
     assert.doesNotMatch(read(...file), /GameCursorHelper|game-cursor-helper|gameCursorHelper|cursorHelper/u, file.join('/'));
   }
   const policy = JSON.parse(read('tools', 'release', 'release-policy.json'));
-  assert.deepEqual(policy.ds1trExecutables.map((entry) => path.basename(entry.path)), ['DS1 Multi Randomizer.exe', 'DsrDataTool.exe', 'FogHost.exe', 'FogHost.exe']);
+  assert.deepEqual(policy.ds1trExecutables.map((entry) => path.basename(entry.path)), ['DS1 Multi Randomizer.exe', 'DsrDataTool.exe', 'FogHost.exe']);
   assert.equal(policy.ds1trExecutables.some((entry) => /cursor/iu.test(entry.path)), false);
 });

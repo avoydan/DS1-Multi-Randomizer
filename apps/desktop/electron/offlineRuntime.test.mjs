@@ -1,5 +1,6 @@
 // DS1 Multi Randomizer makes no automatic outbound Internet connection during normal runtime (docs/SECURITY_AND_PRIVACY.md, docs/NETWORK_AUDIT.md).
-// The only runtime download there ever was (legacy Fog data for Seed Codes v1/v2, from raw.githubusercontent.com) is gone, and these tests keep the whole shipped
+// The only runtime download there ever was (Fog data for Seed Codes v1/v2, from raw.githubusercontent.com) is gone, and since 1.0.0 so are the profiles that needed it
+// (no legacy data cache, no legacy FogHost, no external data folder). These tests keep the whole shipped
 // source (Electron main, renderer, backend, contracts, the Node engine and the .NET helpers) free of it. The same rule is applied to the built package by
 // tools/release/release-verify.mjs. Allowed: the loopback API (127.0.0.1) and links a person opens on purpose (GPL page, Nexus page, steam://).
 import assert from 'node:assert/strict';
@@ -136,7 +137,7 @@ test('production dependencies include no HTTP client, socket library or updater'
   }
 });
 
-test('the world-data module is local-only: legacy data is never fetched and the legacy failure says so plainly', () => {
+test('the world-data module is local-only: nothing is fetched, no message sends the person to the Internet, and no legacy failure exists any more', () => {
   const worldData = stripComments(read('apps', 'backend', 'src', 'adapters', 'worldData.ts'));
   assert.doesNotMatch(worldData, FETCH_CALL);
   assert.doesNotMatch(worldData, /\bhttps?:|\bAbortSignal\.timeout|\bretry|\battempts\b/iu);
@@ -144,8 +145,28 @@ test('the world-data module is local-only: legacy data is never fetched and the 
     const codes = JSON.parse(read('apps', 'desktop', 'src', 'locales', language, 'errors.json')).codes;
     assert.equal(codes.WORLD_DATA_OFFLINE, undefined, `${language}: no offline/retry message for a download that no longer exists`);
     assert.equal(codes.WORLD_DATA_DOWNLOAD_CORRUPT, undefined, language);
+    assert.equal(codes.WORLD_DATA_LEGACY_UNAVAILABLE, undefined, `${language}: the legacy world-data failure was removed together with the profiles v1 and v2`);
+    assert.ok(codes.RETIRED_PROFILE, `${language}: a Seed Code of a retired profile has its own message`);
     assert.doesNotMatch(Object.values(codes).join('\n'), /internet|GitHub build|połączenie z internetem/iu, `${language}: no message sends the person to the Internet`);
   }
+});
+
+test('1.0.0 has no legacy profile runtime: no registry entry, no legacy FogHost source or packaging, no external Fog data folder, no legacy request contract', () => {
+  assert.equal(existsSync(path.join(repository, 'tools', 'fog-host-legacy')), false, 'the pinned legacy FogHost source is gone');
+  const profiles = stripComments(read('apps', 'backend', 'src', 'core', 'generationProfiles.ts'));
+  assert.doesNotMatch(profiles, /legacy-fogmod|(?<!compact-)fog-item-tracking-v1'|0\.5\.0/u, 'no profile names the legacy annotation source, tracking or host');
+  for (const file of jsSources.backend) {
+    const code = stripComments(readFileSync(file, 'utf8'));
+    assert.doesNotMatch(code, /legacy-fogmod|DS1TR_FOG_DATA_ROOT|DS1TR_FOG_HOST_LEGACY/u, `${rel(file)} has no legacy runtime code`);
+  }
+  assert.doesNotMatch(stripComments(read('apps', 'backend', 'src', 'adapters', 'fogHostProcess.ts')), /schemaVersion:\s*2\b|2 \| 3/u, 'the FogHost wire contract is schema 3 only');
+  assert.equal(existsSync(path.join(repository, 'apps', 'backend', 'src', 'adapters', 'legacyFogTrackedItems.ts')), false, 'the frozen legacy tracking snapshot is gone');
+  const packager = stripComments(read('apps', 'desktop', 'scripts', 'package-win.mjs'));
+  assert.doesNotMatch(packager, /fog-host-legacy|legacyFogHost|FogHost-legacy|source-pin\.json/u, 'the packager neither builds nor ships a legacy FogHost');
+  const policy = JSON.parse(read('tools', 'release', 'release-policy.json'));
+  assert.equal(JSON.stringify(policy).match(/legacy/giu), null, 'the release policy knows no legacy executable or notice');
+  const workflow = read('.github', 'workflows', 'release.yml');
+  assert.doesNotMatch(workflow, /fog-host-legacy|DS1TR_FOG_DATA_ROOT/u);
 });
 
 test('the packager no longer tells the person that any build downloads data', () => {
@@ -161,6 +182,9 @@ test('the pattern tables themselves detect what they are meant to detect', () =>
   assert.deepEqual(findJsOfflineViolations("import net from 'node:net';"), ['raw sockets / dns / tls']);
   assert.deepEqual(findJsOfflineViolations('// fetch( raw.githubusercontent.com in a comment is not code'), []);
   assert.deepEqual(findDotnetOfflineViolations('using System.Net.Http; var c = new HttpClient();'), ['HttpClient / WebClient / WebRequest', 'System.Net']);
+  assert.deepEqual(findJsOfflineViolations("const root = process.env.DS1TR_FOG_DATA_ROOT; code = 'WORLD_DATA_LEGACY_UNAVAILABLE'"), ['legacy world-data failure', 'external Fog data override']);
+  assert.deepEqual(findJsOfflineViolations("path.join(root, 'tools', 'fog-host-legacy', 'FogHost.exe'); const id = 'f394fa536ba9b66d'"), ['legacy FogHost', 'retired upstream data cache']);
+  assert.deepEqual(findJsOfflineViolations("const known = 'ds1tr-gen-v1'"), [], 'the id of a retired profile alone is not a violation: the Seed Code dictionary and the retired-profile list name it');
   assert.ok(JS_NETWORK_CLIENTS.length >= 8 && DOTNET_NETWORK_CLIENTS.length >= 3 && FORBIDDEN_EVERYWHERE.length >= 6);
   assert.ok(LOOPBACK_URL.test('http://127.0.0.1:43177/api') && LOOPBACK_URL.test('http://localhost:5173') && !LOOPBACK_URL.test('https://example.com'));
 });

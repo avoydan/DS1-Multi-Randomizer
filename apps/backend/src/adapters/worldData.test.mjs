@@ -8,8 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  compactRuntimeWorldDataId, compactRuntimeWorldDataManifest, hashWorldDataContent, prepareWorldData, verifyWorldDataRoot,
-  worldDataId, worldDataManifest,
+  compactRuntimeWorldDataId, compactRuntimeWorldDataManifest, hashWorldDataContent, prepareWorldData, upstreamV7WorldDataManifest, verifyWorldDataRoot,
+  worldDataManifest,
 } from '../../dist/adapters/worldData.js';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -26,20 +26,6 @@ const localManifest = [
   { path: 'dist/DS1R/event/common.emevd.dcx', sha256: sha(RECONSTRUCTED), text: false, size: 12, kind: 'event', origin: 'reconstructed' },
   { path: 'dist/fog.txt', sha256: sha(BUNDLED), text: true, size: 28, kind: 'fog-annotations', origin: 'bundled', bundledPath: 'tools/fog-host/upstream/fog.txt' },
 ];
-// The legacy shape: the same files, but three of them exist only upstream (they are never fetched, never bundled).
-const LEGACY_FILES = {
-  'dist/DS1R/event/common.emevd.dcx': Buffer.from('event-common'),
-  'dist/DS1R/script/talk/m10_00_00_00.talkesdbnd.dcx': Buffer.from('talk-10'),
-  'dist/fog.txt': Buffer.from('line1\nline2\n'),
-};
-const legacyManifest = [
-  localManifest[0],
-  localManifest[1],
-  { path: 'dist/DS1R/event/common.emevd.dcx', sha256: sha(LEGACY_FILES['dist/DS1R/event/common.emevd.dcx']), text: false, size: 12, kind: 'event', origin: 'upstream' },
-  { path: 'dist/DS1R/script/talk/m10_00_00_00.talkesdbnd.dcx', sha256: sha(LEGACY_FILES['dist/DS1R/script/talk/m10_00_00_00.talkesdbnd.dcx']), text: false, size: 7, kind: 'talk', origin: 'upstream' },
-  { path: 'dist/fog.txt', sha256: sha(LEGACY_FILES['dist/fog.txt']), text: true, size: 12, kind: 'fog-annotations', origin: 'upstream' },
-];
-
 async function pristineWith(overrides = {}) {
   const root = await dir();
   const files = { 'map/MapStudio/m10_00_00_00.msb': GAME_FILE_A, 'param/GameParam/GameParam.parambnd.dcx': GAME_FILE_B, ...overrides };
@@ -75,25 +61,13 @@ async function localOptions(cacheRoot, pristineDirectory, extra = {}) {
   return { cacheRoot, pristineDirectory, manifest: localManifest, id: 'test-set', bundledRoot: await bundledRootWith(), reconstructFiles: reconstructor().reconstructFiles, ...extra };
 }
 
-/** Writes a complete legacy data root straight into the cache, the way a pre-existing local cache looks. */
-async function seedLegacyCache(cacheRoot, id = 'legacy-set') {
-  const root = path.join(cacheRoot, id);
-  const files = { ...LEGACY_FILES, 'dist/DS1R/map/MapStudio/m10_00_00_00.msb': GAME_FILE_A, 'dist/DS1R/param/GameParam/GameParam.parambnd.dcx': GAME_FILE_B };
-  for (const [relative, content] of Object.entries(files)) {
-    await mkdir(path.dirname(path.join(root, relative)), { recursive: true });
-    await writeFile(path.join(root, relative), content);
-  }
-  return root;
-}
-
-test('the real manifest is the 59 files FogHost reads: 19 derived from the game, 40 only in the pinned upstream commit', async () => {
+test('the base manifest is the 59 files FogHost reads: 19 derived from the game, 40 that exist upstream (and are rebuilt locally or bundled, never fetched)', async () => {
   assert.equal(worldDataManifest.length, 59);
   assert.equal(new Set(worldDataManifest.map((entry) => entry.path)).size, 59);
   assert.equal(worldDataManifest.filter((entry) => entry.origin === 'game').length, 19);
   assert.equal(worldDataManifest.filter((entry) => entry.origin === 'upstream').length, 40);
   for (const entry of worldDataManifest.filter((e) => e.origin === 'game')) assert.ok(entry.kind === 'map' || entry.kind === 'param');
   for (const entry of worldDataManifest.filter((e) => e.origin === 'upstream')) assert.ok(['event', 'talk', 'layout', 'fog-annotations'].includes(entry.kind));
-  assert.match(worldDataId, /^[0-9a-f]{16}$/u);
 });
 
 test('the manifest equals the hash manifest compiled into FogHost (tools/fog-host/src/DataRoot.cs)', async () => {
@@ -103,7 +77,7 @@ test('the manifest equals the hash manifest compiled into FogHost (tools/fog-hos
   assert.deepEqual(worldDataManifest.map((entry) => `${entry.path}|${entry.sha256}|${entry.text}`).sort(), [...hostEntries].sort());
 });
 
-test('the Compact runtime has 58 offline inputs while v1/v2 retain the pinned 59-file manifest', () => {
+test('the Compact runtime has 58 offline inputs and no supported manifest contains a file that only exists upstream', () => {
   assert.equal(worldDataManifest.length, 59);
   assert.equal(worldDataManifest.filter((entry) => entry.origin === 'upstream').length, 40);
   assert.equal(compactRuntimeWorldDataManifest.length, 58);
@@ -112,6 +86,13 @@ test('the Compact runtime has 58 offline inputs while v1/v2 retain the pinned 59
   assert.equal(compactRuntimeWorldDataManifest.filter((entry) => entry.origin === 'upstream').length, 0);
   assert.ok(!compactRuntimeWorldDataManifest.some((entry) => entry.path === 'dist/fog.txt'));
   assert.match(compactRuntimeWorldDataId, /^[0-9a-f]{16}$/u);
+  assert.equal(upstreamV7WorldDataManifest.length, 59);
+  assert.equal(upstreamV7WorldDataManifest.filter((entry) => entry.origin === 'upstream').length, 0, 'the v7 manifest bundles fog.txt and rebuilds the rest locally');
+});
+
+test('a world-data export that names the retired legacy cache no longer exists', async () => {
+  const module = await import('../../dist/adapters/worldData.js');
+  assert.equal('worldDataId' in module, false, 'the id of the 59-file upstream set (legacy cache f394fa536ba9b66d) is gone');
 });
 
 test('text content is hashed after CRLF normalization, binary content as is', () => {
@@ -130,12 +111,9 @@ test('preparing world data never touches the network: not fetch, not http, not h
   try {
     const local = await prepareWorldData(await localOptions(await dir(), await pristineWith()));
     assert.equal(local.ok, true);
-    const legacyCold = await prepareWorldData({ cacheRoot: await dir(), pristineDirectory: await pristineWith(), manifest: legacyManifest, id: 'legacy-set' });
-    assert.equal(legacyCold.ok, false);
-    const cache = await dir();
-    await seedLegacyCache(cache);
-    const legacyWarm = await prepareWorldData({ cacheRoot: cache, pristineDirectory: await pristineWith(), manifest: legacyManifest, id: 'legacy-set' });
-    assert.equal(legacyWarm.ok, true);
+    // A set that needs a file which exists only upstream cannot be satisfied locally: it fails, and still never reaches for the network.
+    const upstreamOnly = await prepareWorldData({ cacheRoot: await dir(), pristineDirectory: await pristineWith(), manifest: worldDataManifest, id: 'upstream-only-set' });
+    assert.equal(upstreamOnly.ok, false);
   } finally {
     globalThis.fetch = original.fetch;
     http.request = original.http; http.get = original.httpGet;
@@ -165,38 +143,26 @@ test('cache miss: game files are copied from the pristine snapshot, bundled file
   assert.deepEqual((await readdir(cache)).sort(), ['test-set'], 'no temporary folder is left behind');
 });
 
-test('legacy Seed Codes: a complete verified local cache is reused; a cold, partial or damaged cache is refused and left untouched', async () => {
-  const cold = await dir();
-  const pristine = await pristineWith();
-  const legacy = (cache) => prepareWorldData({ cacheRoot: cache, pristineDirectory: pristine, manifest: legacyManifest, id: 'legacy-set' });
-
-  const missing = await legacy(cold);
-  assert.equal(missing.ok, false);
-  assert.equal(missing.code, 'WORLD_DATA_LEGACY_UNAVAILABLE');
-  assert.match(missing.userMessage, /never downloaded/u);
-  assert.doesNotMatch(missing.userMessage, /internet|GitHub|Retry|dist\/|sha256/iu);
-  assert.deepEqual(await readdir(cold), [], 'a cold request does not create or repair a cache');
-
+test('a manifest that still needs a file that exists only upstream is refused with a plain failure: nothing is fetched, nothing is installed, no legacy code is reported', async () => {
   const cache = await dir();
-  const root = await seedLegacyCache(cache);
-  const reused = await legacy(cache);
-  assert.equal(reused.ok, true);
-  assert.equal(reused.reused, true);
-  assert.equal(reused.root, root);
+  const result = await prepareWorldData({ cacheRoot: cache, pristineDirectory: await pristineWith(), manifest: worldDataManifest, id: 'upstream-only-set', reconstructFiles: async () => undefined });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'WORLD_DATA_GAME_VERSION', 'the first unsatisfiable file is reported; there is no special "legacy unavailable" outcome any more');
+  assert.doesNotMatch(result.userMessage, /internet|GitHub|dist\/|sha256|legacy|older Fog data/iu);
+  assert.deepEqual(await readdir(cache), [], 'no cache folder and no temporary leftovers');
+});
 
-  await rm(path.join(root, 'dist', 'DS1R', 'script', 'talk', 'm10_00_00_00.talkesdbnd.dcx'));
-  const partial = await legacy(cache);
-  assert.equal(partial.ok, false);
-  assert.equal(partial.code, 'WORLD_DATA_LEGACY_UNAVAILABLE');
-  assert.match(partial.technical, /missing dist\/DS1R\/script\/talk\/m10_00_00_00\.talkesdbnd\.dcx/u);
-
-  await writeFile(path.join(root, 'dist', 'fog.txt'), 'corrupt');
-  const corrupted = await legacy(cache);
-  assert.equal(corrupted.ok, false);
-  assert.equal(corrupted.code, 'WORLD_DATA_LEGACY_UNAVAILABLE');
-  assert.match(corrupted.technical, /altered dist\/fog\.txt/u);
-  assert.equal(await readFile(path.join(root, 'dist', 'fog.txt'), 'utf8'), 'corrupt', 'an invalid legacy cache is not repaired or replaced');
-  assert.deepEqual((await readdir(cache)).sort(), ['legacy-set'], 'no staging folder is created for a legacy request');
+test('a leftover cache of a retired profile (for example the 0.43.0 folder f394fa536ba9b66d) is neither read nor touched nor required', async () => {
+  const cache = await dir();
+  const orphan = path.join(cache, 'f394fa536ba9b66d');
+  await mkdir(path.join(orphan, 'dist'), { recursive: true });
+  await writeFile(path.join(orphan, 'dist', 'fog.txt'), 'old upstream data');
+  const result = await prepareWorldData(await localOptions(cache, await pristineWith()));
+  assert.equal(result.ok, true, 'a fresh set is prepared locally whether or not the orphan exists');
+  assert.equal(await readFile(path.join(orphan, 'dist', 'fog.txt'), 'utf8'), 'old upstream data', 'the orphan is left exactly as it was');
+  assert.deepEqual((await readdir(cache)).sort(), ['f394fa536ba9b66d', 'test-set']);
+  const empty = await dir();
+  assert.equal((await prepareWorldData(await localOptions(empty, await pristineWith()))).ok, true, 'and the same set is prepared when no legacy cache ever existed (a fresh machine)');
 });
 
 test('reconstructed inputs are built locally from the verified pristine snapshot', async () => {

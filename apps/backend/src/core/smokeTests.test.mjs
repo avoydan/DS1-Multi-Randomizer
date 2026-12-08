@@ -108,8 +108,8 @@ test('quick worlds are ordinary worlds: no override, no forced placement, nothin
   }
 });
 
-test('every smoke-test world is a valid configuration whose Seed Code decodes to exactly its settings, pinned to ds1tr-gen-v1', () => {
-  assert.equal(SMOKE_TEST_PROFILE, 'ds1tr-gen-v1');
+test('every smoke-test world is a valid configuration whose Seed Code decodes to exactly its settings, pinned to ds1tr-gen-v7', () => {
+  assert.equal(SMOKE_TEST_PROFILE, 'ds1tr-gen-v7');
   const { worlds, checklist } = smokeTestWorlds();
   assert.equal(worlds.length, SMOKE_SCENARIOS.length);
   assert.equal(checklist.length, SMOKE_TEST_CHECKLIST.length);
@@ -119,7 +119,7 @@ test('every smoke-test world is a valid configuration whose Seed Code decodes to
     validateRandomizerConfig(joinConfig(settings, 'validation-only', scenario.masterSeed, false));
     const decoded = decodeSeedCode(world.seedCode);
     assert.equal(decoded.ok, true, world.id);
-    assert.equal(decoded.envelope.profile, 'ds1tr-gen-v1');
+    assert.equal(decoded.envelope.profile, 'ds1tr-gen-v7');
     assert.equal(decoded.envelope.masterSeed, scenario.masterSeed);
     assert.deepEqual(decoded.envelope.settings, settings);
     assert.equal(encodeSeedCode(decoded.envelope), world.seedCode, 'the code re-encodes identically');

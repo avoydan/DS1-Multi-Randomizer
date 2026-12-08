@@ -9,7 +9,7 @@ import type { FogCompatibility } from './fogCompatibility.js';
 
 export type FogHostMode = 'dryRun' | 'write';
 export type FogHostOptions = Omit<FogOptions, 'enabled' | 'language'>;
-export type FogAnnotationSource = 'legacy-fogmod' | 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
+export type FogAnnotationSource = 'compact-v1' | 'compact-v2' | 'compact-v3' | 'upstream-v7';
 
 export const fogHostSchemaVersion = 3;
 
@@ -25,12 +25,7 @@ interface FogHostRequestBase {
   compatibility: FogCompatibility;
 }
 
-/** Frozen legacy wire contract used by generation profiles v1 and v2. */
-export interface FogHostRequestV2 extends FogHostRequestBase {
-  schemaVersion: 2;
-}
-
-/** Current Compact Fog wire contract used by generation profile v3. */
+/** The Fog wire contract of every supported generation profile (v3 and later). The schema-2 contract of the retired profiles v1 and v2 was removed in 1.0.0. */
 export interface FogHostRequestV3 extends FogHostRequestBase {
   schemaVersion: 3;
   annotationSource: FogAnnotationSource;
@@ -38,7 +33,7 @@ export interface FogHostRequestV3 extends FogHostRequestBase {
   expectedAnnotationFingerprint: string;
 }
 
-export type FogHostRequest = FogHostRequestV2 | FogHostRequestV3;
+export type FogHostRequest = FogHostRequestV3;
 
 export type FogHostErrorCode =
   | 'FOG_REQUEST_INVALID' | 'FOG_DATA_MISSING' | 'FOG_STAGING_UNSAFE'
@@ -75,9 +70,8 @@ interface FogHostSuccessResponseBase {
 }
 
 export type FogHostResponse =
-  | ({ schemaVersion: 2 } & FogHostSuccessResponseBase)
   | ({ schemaVersion: 3 } & FogHostSuccessResponseBase)
-  | { schemaVersion: 2 | 3; ok: false; error: FogHostError };
+  | { schemaVersion: 3; ok: false; error: FogHostError };
 
 export interface FogHostExecutionRequest {
   executablePath: string;
@@ -142,7 +136,7 @@ function parseResponse(value: unknown, request: FogHostRequest): FogHostResponse
   return value as unknown as FogHostResponse;
 }
 
-function failure(code: FogHostErrorCode, message: string, schemaVersion: 2 | 3): FogHostResponse {
+function failure(code: FogHostErrorCode, message: string, schemaVersion: 3): FogHostResponse {
   return { schemaVersion, ok: false, error: { code, message, retryable: false, retryScope: null } };
 }
 
@@ -154,16 +148,12 @@ export class FogHostProcess {
     execution: FogHostExecutionRequest,
     onEvent?: (event: FogHostEvent) => void,
   ): Promise<FogHostResponse> {
-    const schemaVersion = execution.request.schemaVersion === 2 ? 2 : 3;
-    const protocolFieldsValid = execution.request.schemaVersion === 2
-      ? !('annotationSource' in execution.request)
-        && !('pristineGameDirectory' in execution.request)
-        && !('expectedAnnotationFingerprint' in execution.request)
-      : ['legacy-fogmod', 'compact-v1', 'compact-v2', 'compact-v3', 'upstream-v7'].includes(execution.request.annotationSource)
-        && typeof execution.request.pristineGameDirectory === 'string'
-        && typeof execution.request.expectedAnnotationFingerprint === 'string';
+    const schemaVersion = fogHostSchemaVersion;
+    const protocolFieldsValid = ['compact-v1', 'compact-v2', 'compact-v3', 'upstream-v7'].includes(execution.request.annotationSource)
+      && typeof execution.request.pristineGameDirectory === 'string'
+      && typeof execution.request.expectedAnnotationFingerprint === 'string';
     if (!uint32(execution.request.seed)
-      || ![2, fogHostSchemaVersion].includes(execution.request.schemaVersion)
+      || execution.request.schemaVersion !== fogHostSchemaVersion
       || !protocolFieldsValid
       || execution.request.game !== 'DS1R' || !['dryRun', 'write'].includes(execution.request.mode)
       || !Number.isSafeInteger(execution.timeoutMs) || execution.timeoutMs <= 0

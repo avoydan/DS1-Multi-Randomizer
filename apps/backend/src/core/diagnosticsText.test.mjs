@@ -20,11 +20,11 @@ for (const language of ['en', 'pl']) {
 }
 
 const operation = (overrides = {}) => ({ correlationId: '3f2b8c1e-1111-4222-8333-444455556666', kind: 'generate', startedAt: '2026-10-07T10:00:00.000Z', finishedAt: '2026-10-07T10:00:09.000Z', ok: true, code: null, stage: null,
-  seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v1', historyId: 'h1', timings: { ITEM_PLAN: 4200, FOG_PLAN: 4800 }, counts: { info: 5, warning: 1, error: 0, events: 12 }, windows: {}, warnings: [], errors: [], runId: 'run-a', ...overrides });
-const entry = { id: 'h1', createdAt: '2026-10-07T10:00:00.000Z', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v1', masterSeed: 'seed', settings: structuredClone(DEFAULT_GENERATION_SETTINGS), status: 'applied', packagePath: 'x', manifestPath: 'y', spoilerPath: null };
+  seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v7', historyId: 'h1', timings: { ITEM_PLAN: 4200, FOG_PLAN: 4800 }, counts: { info: 5, warning: 1, error: 0, events: 12 }, windows: {}, warnings: [], errors: [], runId: 'run-a', ...overrides });
+const entry = { id: 'h1', createdAt: '2026-10-07T10:00:00.000Z', seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', profile: 'ds1tr-gen-v7', masterSeed: 'seed', settings: structuredClone(DEFAULT_GENERATION_SETTINGS), status: 'applied', packagePath: 'x', manifestPath: 'y', spoilerPath: null };
 const diagnostics = (extra = {}) => buildDiagnostics({
   now: new Date('2026-10-07T11:00:00.000Z'), versions: { desktop: '0.31.0', backend: '0.43.0', contracts: '0.29.0' },
-  profile: { id: 'ds1tr-gen-v1', combinedRandomizerVersions: ['0.5.66'], fogHostVersions: ['0.5.0'], fogModCommit: '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f', worldDataId: 'f394fa536ba9b66d' },
+  profile: { id: 'ds1tr-gen-v7', combinedRandomizerVersions: ['0.5.66'], fogHostVersions: ['0.7.3'], fogModCommit: '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f', worldDataId: '82f7a04c33a2e42c' },
   build: { schema: 'ds1tr-build-info-1', version: '0.31.0', commit: 'abc1234', mode: 'development', versions: { desktop: '0.31.0', backend: '0.43.0', contracts: '0.29.0', foghostProject: '0.6.0' }, builtAt: '2026-10-07T09:00:00.000Z' },
   installMode: 'installed', language: 'pl', platform: { os: 'win32 10.0', arch: 'x64', node: 'v20.19.0' }, game: { pathConfigured: true, state: 'active', pristineSnapshot: true },
   operations: { schemaVersion: 1, generate: { ...operation(), workspacePath: null, packagePath: null } },

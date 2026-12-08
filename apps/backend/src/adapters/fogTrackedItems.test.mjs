@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadCombinedRandomizerCore } from '../../dist/adapters/combinedRandomizerCore.js';
 import { trackedItemsFromCompactProjection } from '../../dist/adapters/fogItemRules.js';
-import { legacyFogTrackedItems } from '../../dist/adapters/legacyFogTrackedItems.js';
 
 // Items the world randomizer (FogMod) follows by lot may only be placed in lots it annotates (docs/FOG_ITEM_TRACKING.md).
 
@@ -201,18 +200,4 @@ test('Compact tracking projection is copied without reinterpretation', () => {
   tracked.items[0].required = false;
   tracked.lotStarts.push(6190);
   assert.deepEqual(source, { items: [{ equipType: 3, itemId: 2510, required: true }], lotStarts: [1090, 2500] });
-});
-
-test('historical profiles use frozen tracking data without reading fog.txt', () => {
-  const first = legacyFogTrackedItems();
-  const second = legacyFogTrackedItems();
-  assert.equal(first.items.length, 27);
-  assert.equal(first.lotStarts.length, 440);
-  assert.ok(first.items.some((item) => item.equipType === 3 && item.itemId === 2510 && item.required));
-  assert.ok(first.items.some((item) => item.equipType === 3 && item.itemId === 3500 && !item.required));
-  assert.deepEqual(second, first);
-  first.items.pop();
-  first.lotStarts.pop();
-  assert.equal(second.items.length, 27);
-  assert.equal(second.lotStarts.length, 440);
 });

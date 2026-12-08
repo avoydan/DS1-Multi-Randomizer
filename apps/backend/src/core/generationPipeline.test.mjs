@@ -6,28 +6,37 @@ import path from 'node:path';
 import test from 'node:test';
 import { generateRun as runGeneration } from '../../dist/core/generationPipeline.js';
 import { resolveGenerationProfile } from '../../dist/core/generationProfiles.js';
-import { legacyFogTrackedItems } from '../../dist/adapters/legacyFogTrackedItems.js';
+import { COMPACT_FOG_PROJECTION_FORMAT } from '../../dist/adapters/compactFogProjection.js';
+import { trackedItemsFromCompactProjection } from '../../dist/adapters/fogItemRules.js';
 import { AppLogger } from '../../dist/core/appLog.js';
 import { GameStateAuthority } from '../../dist/core/gameState.js';
 import { OperationTracker, readOperationStore } from '../../dist/core/operations.js';
 
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 
-// These behavior tests predate Compact Fog and intentionally exercise the frozen v2 contract.
-const v2Profile = resolveGenerationProfile('ds1tr-gen-v2');
+// These behavior tests exercise the pipeline with stubbed engines on the Compact Fog contract of the oldest supported profile (v3). The stub host reports
+// itself as 'host-test' with the pinned commit 'pin', and the stubbed prerequisites carry the Compact projection the real preparation would load from FogHost.
+const baseProfile = resolveGenerationProfile('ds1tr-gen-v3');
 const stubProfile = {
-  ...v2Profile,
+  ...baseProfile,
   combinedEngine: { randomizerVersions: ['0.5.66', 'test-engine'] },
-  fogEngine: { ...v2Profile.fogEngine, hostVersions: ['0.5.0', 'host-test'], fogModCommit: 'pin' },
+  fogEngine: { ...baseProfile.fogEngine, hostVersions: [...baseProfile.fogEngine.hostVersions, 'host-test'], fogModCommit: 'pin' },
+};
+const stubProjection = {
+  format: COMPACT_FOG_PROJECTION_FORMAT,
+  catalogVersion: baseProfile.fogEngine.compactCatalogVersion,
+  catalogFingerprint: baseProfile.fogEngine.compactCatalogFingerprint,
+  items: [{ equipType: 2, itemId: 149, required: true }, { equipType: 3, itemId: 2510, required: true }],
+  lotStarts: [1300020, 1090],
 };
 function generateRun(request, onEvent, services) {
   const profile = request.profile ?? stubProfile;
   const getFogPrerequisites = services?.getFogPrerequisites;
-  const testServices = getFogPrerequisites && profile.id === 'ds1tr-gen-v2'
+  const testServices = getFogPrerequisites && profile.id === stubProfile.id
     ? { ...services, getFogPrerequisites: async (...args) => {
       const prepared = await getFogPrerequisites(...args);
       if (!prepared || 'failure' in prepared) return prepared;
-      return { ...prepared, annotationSource: 'legacy-fogmod', worldDataId: prepared.worldDataId ?? 'f394fa536ba9b66d' };
+      return { ...prepared, annotationSource: 'compact-v1', worldDataId: prepared.worldDataId ?? baseProfile.fogEngine.worldDataId, compactProjection: stubProjection };
     } }
     : services;
   return runGeneration({ ...request, profile }, onEvent, testServices);
@@ -132,8 +141,6 @@ test('generation profile selects its frozen roaming-boss destination and fit pol
   const seen = [];
   const stub = combinedStub();
   for (const [id, destinationPolicy, fitPolicy] of [
-    ['ds1tr-gen-v1', 'protected-v1', 'legacy-v1'],
-    ['ds1tr-gen-v2', 'safe-handlers-v2', 'legacy-v1'],
     ['ds1tr-gen-v3', 'safe-handlers-v2', 'legacy-v1'],
     ['ds1tr-gen-v4', 'safe-handlers-v2', 'owner-approved-v1'],
     ['ds1tr-gen-v5', 'safe-handlers-v2', 'owner-approved-v1'],
@@ -230,7 +237,7 @@ test('owner QA overlay is opt-in, runs after Fog output, and leaves world seeds,
         keyItems: { randomized: false, hash: '' },
         files: [{ path: relative, size: content.length, sha256: sha(content) }], error: null };
     } };
-    const result = await generateRun({ config: config(game, true), workspacePath, seedCode: 'ds1tr-gen-v2-qa-test', skillIssueMode: enabled }, () => {}, {
+    const result = await generateRun({ config: config(game, true), workspacePath, seedCode: 'qa-test-seed-code', skillIssueMode: enabled }, () => {}, {
       getPristineSource: async () => ({ directory: pristine, snapshotId: 'qa-snapshot' }),
       getFogPrerequisites: async () => ({ executablePath, dataRoot, readSet: ['param/GameParam/GameParam.parambnd.dcx'] }),
       combined: async (request, onEvent) => { combinedRequest = request; return combinedStub()(request, onEvent); },
@@ -247,8 +254,8 @@ test('owner QA overlay is opt-in, runs after Fog output, and leaves world seeds,
     });
     assert.equal(result.ok, true, result.message);
     assert.equal(result.manifest.ownerQaLoadout, enabled ? true : undefined);
-    assert.equal(result.manifest.seedCode, 'ds1tr-gen-v2-qa-test');
-    assert.equal(result.manifest.generationProfile, 'ds1tr-gen-v2');
+    assert.equal(result.manifest.seedCode, 'qa-test-seed-code');
+    assert.equal(result.manifest.generationProfile, 'ds1tr-gen-v3');
     assert.deepEqual(order, enabled ? ['fog', 'qa'] : ['fog']);
     runs.push({ result, combinedRequest, fogRequest, file: await readFile(path.join(result.packagePath, 'param/GameParam/GameParam.parambnd.dcx'), 'utf8') });
   }
@@ -389,15 +396,15 @@ test('a fog randomizer preparation failure is shown in plain language; the exact
   const events = [];
   const result = await generateRun({ config: config(game, true), workspacePath: workspace }, (event) => events.push(event), {
     getPristineSource: async () => ({ directory: pristine }),
-    getFogPrerequisites: async () => ({ failure: { code: 'WORLD_DATA_LEGACY_UNAVAILABLE', userMessage: 'This Seed Code needs older Fog data that is not part of this application and is never downloaded. It cannot be generated here; use a newer Seed Code.', technical: 'The legacy Fog data cache is incomplete or invalid (missing dist/fog.txt).' } }),
+    getFogPrerequisites: async () => ({ failure: { code: 'WORLD_DATA_GAME_VERSION', userMessage: 'This version of Dark Souls Remastered is not supported by the fog randomizer yet. Verify the game files in Steam, or turn the fog randomizer off.', technical: 'dist/DS1R/map/MapStudio/m10_00_00_00.msb does not match the expected content (sha256 abc, expected def).' } }),
     combined: async () => { throw new Error('unexpected'); },
   });
   assert.equal(result.ok, false);
-  assert.equal(result.code, 'WORLD_DATA_LEGACY_UNAVAILABLE');
-  assert.match(result.message, /never downloaded/u);
-  assert.doesNotMatch(result.message, /dist\/|githubusercontent|FogMod|FogHost/u);
-  assert.ok(events.some((event) => event.type === 'log' && /missing dist\/fog\.txt/u.test(event.message)), 'details are logged');
-  assert.ok(result.manifest.validation.some((line) => /WORLD_DATA_LEGACY_UNAVAILABLE.*missing dist\/fog\.txt/u.test(line)), 'details are kept in the manifest');
+  assert.equal(result.code, 'WORLD_DATA_GAME_VERSION');
+  assert.match(result.message, /not supported by the fog randomizer/u);
+  assert.doesNotMatch(result.message, /dist\/|githubusercontent|FogMod|FogHost|sha256/u);
+  assert.ok(events.some((event) => event.type === 'log' && /m10_00_00_00\.msb does not match/u.test(event.message)), 'details are logged');
+  assert.ok(result.manifest.validation.some((line) => /WORLD_DATA_GAME_VERSION.*m10_00_00_00\.msb does not match/u.test(line)), 'details are kept in the manifest');
 }));
 
 test('the preparation step receives the verified pristine snapshot and reports progress in plain language', async () => fixture(async ({ game, pristine, workspace }) => {
@@ -405,11 +412,11 @@ test('the preparation step receives the verified pristine snapshot and reports p
   let context = null;
   await generateRun({ config: config(game, true), workspacePath: workspace }, (event) => events.push(event), {
     getPristineSource: async () => ({ directory: pristine }),
-    getFogPrerequisites: async (_language, received) => { context = received; received.onProgress({ fraction: 0.5, message: 'Downloading required fog randomizer data...' }); return null; },
+    getFogPrerequisites: async (_language, received) => { context = received; received.onProgress({ fraction: 0.5, message: 'Preparing fog randomizer data...' }); return null; },
     combined: async () => { throw new Error('unexpected'); },
   });
   assert.equal(context.pristineDirectory, pristine);
-  assert.ok(events.some((event) => event.type === 'progress' && event.stage === 'fog' && /Downloading required fog randomizer data/u.test(event.message)));
+  assert.ok(events.some((event) => event.type === 'progress' && event.stage === 'fog' && /Preparing fog randomizer data/u.test(event.message)));
 }));
 
 test('technical failures are turned into plain messages while the code and detail stay available', async () => fixture(async ({ game, pristine, workspace }) => {
@@ -437,7 +444,7 @@ test('Fog runs hand the combined engine the items the fog randomizer follows and
     combined: async (request, onEvent) => { requests.push(request); return stub(request, onEvent); },
     fog: { execute: async () => ({ schemaVersion: 3, ok: false, error: { code: 'FOG_ENGINE_FAILED', retryable: false, retryScope: 'none', message: 'stop here' } }) },
   });
-  assert.deepEqual(requests[0].fogTrackedItems, legacyFogTrackedItems());
+  assert.deepEqual(requests[0].fogTrackedItems, trackedItemsFromCompactProjection(stubProjection));
   // Without the fog randomizer nothing is constrained.
   const plain = [];
   await generateRun({ config: config(game, false), workspacePath: path.join(root, 'plain') }, () => {}, {

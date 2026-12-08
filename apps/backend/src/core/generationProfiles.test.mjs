@@ -13,35 +13,25 @@ import { fullConfig, fullSettings } from './seedTestSupport.mjs';
 
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 
-test('v1 through v6 keep their frozen behavior while upstream v7 is current for new worlds', () => {
-  const profile = resolveGenerationProfile('ds1tr-gen-v1');
-  const corrected = resolveGenerationProfile('ds1tr-gen-v2');
+test('v3 through v6 keep their frozen behavior while upstream v7 is current for new worlds; v1 and v2 are retired', () => {
   const compactLegacy = resolveGenerationProfile('ds1tr-gen-v3');
   const historicalCurrent = resolveGenerationProfile('ds1tr-gen-v4');
   const current = resolveGenerationProfile('ds1tr-gen-v5');
   const startReachability = resolveGenerationProfile('ds1tr-gen-v6');
   assert.ok(startReachability);
-  assert.ok(profile);
-  assert.ok(corrected);
   assert.ok(compactLegacy);
   assert.ok(historicalCurrent);
   assert.ok(current);
-  assert.deepEqual(supportedGenerationProfiles(), ['ds1tr-gen-v1', 'ds1tr-gen-v2', 'ds1tr-gen-v3', 'ds1tr-gen-v4', 'ds1tr-gen-v5', 'ds1tr-gen-v6', 'ds1tr-gen-v7']);
+  assert.equal(resolveGenerationProfile('ds1tr-gen-v1'), null, 'v1 was retired in 1.0.0');
+  assert.equal(resolveGenerationProfile('ds1tr-gen-v2'), null, 'v2 was retired in 1.0.0');
+  assert.deepEqual(supportedGenerationProfiles(), ['ds1tr-gen-v3', 'ds1tr-gen-v4', 'ds1tr-gen-v5', 'ds1tr-gen-v6', 'ds1tr-gen-v7']);
   assert.equal(currentGenerationProfile().id, 'ds1tr-gen-v7');
   // v6 is published and frozen: it keeps the Compact v3 catalog and the Compact tracking.
   assert.equal(startReachability.fogAnnotationSource, 'compact-v3');
   assert.equal(startReachability.fogItemTracking, 'compact-fog-item-tracking-v1');
   assert.equal(startReachability.fogEngine.worldDataId, 'de58b0aaa51c8ce9');
   assert.equal(startReachability.fogEngine.compactCatalogFingerprint, 'f2775c4a80f0ee41e4ccc0bf50fff4ea3714e11da73339c140cb3d6c6fe254a5');
-  assert.doesNotMatch(profile.id, /\d+\.\d+/u, 'a profile id never contains an application version');
-  assert.deepEqual(profile.combinedEngine.randomizerVersions, ['0.5.66']);
-  assert.equal(profile.roamingBossDestinationPolicy, 'protected-v1');
-  assert.equal(profile.roamingBossFitPolicy, 'legacy-v1');
-  assert.deepEqual(corrected.combinedEngine.randomizerVersions, ['0.5.66']);
-  assert.equal(corrected.roamingBossDestinationPolicy, 'safe-handlers-v2');
-  assert.equal(corrected.roamingBossFitPolicy, 'legacy-v1');
-  assert.deepEqual(corrected.fogEngine.hostVersions, ['0.5.0']);
-  assert.equal(corrected.fogAnnotationSource, 'legacy-fogmod');
+  assert.doesNotMatch(compactLegacy.id, /\d+\.\d+/u, 'a profile id never contains an application version');
   assert.deepEqual(compactLegacy.combinedEngine.randomizerVersions, ['0.5.66']);
   assert.equal(compactLegacy.roamingBossDestinationPolicy, 'safe-handlers-v2');
   assert.equal(compactLegacy.roamingBossFitPolicy, 'legacy-v1');
@@ -54,18 +44,15 @@ test('v1 through v6 keep their frozen behavior while upstream v7 is current for 
   assert.equal(historicalCurrent.fogAnnotationSource, 'compact-v1');
   assert.deepEqual(current.fogEngine.hostVersions, ['0.7.3']);
   assert.equal(current.fogAnnotationSource, 'compact-v2');
-  assert.deepEqual(profile.fogEngine.hostVersions, ['0.5.0']);
-  assert.deepEqual(fogHostRuntimeForProfile(profile), { hostVersion: '0.5.0', schemaVersion: 2, annotationSource: 'legacy-fogmod' });
-  assert.deepEqual(fogHostRuntimeForProfile(corrected), { hostVersion: '0.5.0', schemaVersion: 2, annotationSource: 'legacy-fogmod' });
   assert.deepEqual(fogHostRuntimeForProfile(compactLegacy), { hostVersion: '0.6.0', schemaVersion: 3, annotationSource: 'compact-v1' });
   assert.deepEqual(fogHostRuntimeForProfile(historicalCurrent), { hostVersion: '0.6.0', schemaVersion: 3, annotationSource: 'compact-v1' });
   assert.deepEqual(fogHostRuntimeForProfile(current), { hostVersion: '0.7.3', schemaVersion: 3, annotationSource: 'compact-v2' });
-  assert.equal(fogHostRuntimeForProfile({ ...profile, fogEngine: { ...profile.fogEngine, hostVersions: ['0.6.0'] } }), null,
-    'a legacy data/tracking profile cannot be silently routed to the current host');
-  assert.equal(profile.fogEngine.fogModCommit, '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f');
-  assert.equal(profile.fogEngine.worldDataId, 'f394fa536ba9b66d');
-  assert.deepEqual({ ...profile.retryBounds }, { maxCombinedAttempts: 3, maxFogAttempts: 5 });
-  assert.equal(profile.fogItemTracking, 'fog-item-tracking-v1');
+  assert.equal(fogHostRuntimeForProfile({ ...current, fogEngine: { ...current.fogEngine, hostVersions: ['0.5.0'] } }), null,
+    'a profile that names the retired 0.5.0 host cannot be routed to any host');
+  assert.equal(fogHostRuntimeForProfile({ ...compactLegacy, fogAnnotationSource: 'legacy-fogmod', fogItemTracking: 'fog-item-tracking-v1' }), null,
+    'the legacy annotation source no longer maps to a runtime');
+  assert.equal(current.fogEngine.fogModCommit, '6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f');
+  assert.deepEqual({ ...current.retryBounds }, { maxCombinedAttempts: 3, maxFogAttempts: 5 });
   assert.equal(historicalCurrent.fogEngine.compactCatalogFingerprint, '8c03fd3de1cd7c772d5c933753ae54eab35f9e8b70a1aef2954322330d0002d4');
   assert.equal(current.fogEngine.compactCatalogVersion, 'ds1tr-compact-full-fog-v2');
   assert.equal(current.fogEngine.compactCatalogFingerprint, '73f3c842d51490d45a836a489105b37f57d702eaa2ffda084f42781e5aaef00f');
@@ -74,7 +61,13 @@ test('v1 through v6 keep their frozen behavior while upstream v7 is current for 
   assert.notEqual(current.fogEngine.compactCatalogFingerprint, historicalCurrent.fogEngine.compactCatalogFingerprint);
   assert.match(current.fogEngine.compactCatalogFingerprint, /^[a-f0-9]{64}$/u,
     'v5 must pin the computed immutable Compact v2 catalog fingerprint');
-  assert.ok(Object.isFrozen(profile), 'a registered profile cannot be edited at runtime');
+  assert.ok(Object.isFrozen(current), 'a registered profile cannot be edited at runtime');
+  for (const id of supportedGenerationProfiles()) {
+    const profile = resolveGenerationProfile(id);
+    assert.notEqual(profile.fogAnnotationSource, 'legacy-fogmod', id);
+    assert.ok(!profile.fogEngine.hostVersions.includes('0.5.0'), `${id} does not name the retired FogHost 0.5.0`);
+    assert.notEqual(profile.fogEngine.worldDataId, 'f394fa536ba9b66d', `${id} does not name the retired upstream data cache`);
+  }
 
   // v6 (Compact Fog v3: physically sound Asylum start, general start-reachability rule): its own annotation source, catalog and world data.
   assert.equal(startReachability.fogAnnotationSource, 'compact-v3');
@@ -96,10 +89,10 @@ test('v1 through v6 keep their frozen behavior while upstream v7 is current for 
   assert.equal(current.fogEngine.worldDataId, 'ef625777d6aa5abf');
 });
 
-test('seed derivation of v1 is frozen: these exact seeds can never change', () => {
+test('seed derivation v1 is frozen (it is the derivation of every supported profile): these exact seeds can never change', () => {
   const first = deriveAttemptSeeds('golden-seed', 0, 0, SEED_DERIVATION_V1);
   assert.deepEqual(first, deriveAttemptSeeds('golden-seed', 0, 0), 'the default derivation is the v1 one');
-  assert.deepEqual(first, deriveAttemptSeeds('golden-seed', 0, 0, resolveGenerationProfile('ds1tr-gen-v1').seedDerivation));
+  assert.deepEqual(first, deriveAttemptSeeds('golden-seed', 0, 0, resolveGenerationProfile('ds1tr-gen-v3').seedDerivation));
   assert.notDeepEqual(first, deriveAttemptSeeds('golden-seed', 1, 0));
   assert.notDeepEqual(first, deriveAttemptSeeds('golden-seed', 0, 1));
   // The digests are pinned by the golden fixtures; this pins the function itself.
@@ -109,13 +102,13 @@ test('seed derivation of v1 is frozen: these exact seeds can never change', () =
 });
 
 test('components outside the profile lists are refused, those inside are accepted', () => {
-  const profile = resolveGenerationProfile('ds1tr-gen-v1');
-  assert.equal(checkProfileComponents(profile, { combinedRandomizerVersion: '0.5.66', fogHostVersion: '0.5.0', fogModCommit: profile.fogEngine.fogModCommit, worldDataId: 'f394fa536ba9b66d' }), null);
+  const profile = resolveGenerationProfile('ds1tr-gen-v5');
+  assert.equal(checkProfileComponents(profile, { combinedRandomizerVersion: '0.5.66', fogHostVersion: '0.7.3', fogModCommit: profile.fogEngine.fogModCommit, worldDataId: profile.fogEngine.worldDataId }), null);
   assert.equal(checkProfileComponents(profile, {}), null);
   assert.match(checkProfileComponents(profile, { fogHostVersion: '0.6.0' }), /FogHost 0\.6\.0/u);
   assert.match(checkProfileComponents(profile, { combinedRandomizerVersion: '0.5.67' }), /combined engine 0\.5\.67 is not on the list/u);
-  assert.match(checkProfileComponents(profile, { fogHostVersion: '0.7.0' }), /FogHost 0\.7\.0/u);
-  const current = resolveGenerationProfile('ds1tr-gen-v5');
+  assert.match(checkProfileComponents(profile, { fogHostVersion: '0.5.0' }), /FogHost 0\.5\.0/u, 'the retired legacy host is refused by every profile');
+  const current = profile;
   assert.equal(checkProfileComponents(current, { fogHostVersion: '0.7.3' }), null);
   assert.match(checkProfileComponents(current, { fogHostVersion: '0.7.2' }), /FogHost 0\.7\.2/u);
   assert.match(checkProfileComponents(current, { fogHostVersion: '0.7.0' }), /FogHost 0\.7\.0/u);
@@ -174,11 +167,35 @@ test('new worlds use v7 while the original V4 hard-lock Seed Code remains exact 
     assert.equal(v6Run.profile.id, 'ds1tr-gen-v6');
     assert.equal(v6Run.seedCode, v6Code);
   }
-  // A code made by a profile this application does not know is an explicit, specific refusal, never a guess.
+  // A code made by a profile this application does not know yet is an explicit, specific refusal, never a guess.
   const future = encodeSeedCode({ profile: 'ds1tr-gen-v8', masterSeed: '1', settings: fullSettings() });
   const refused = prepareRun({ ...fullConfig(), seedCode: future });
   assert.equal(refused.ok, false);
   assert.equal(refused.code, 'UNSUPPORTED_PROFILE');
+});
+
+// Two real codes of the retired profiles (recorded from the 0.43.0 golden fixtures before they were deleted in 1.0.0).
+const RETIRED_SEED_CODES = {
+  'ds1tr-gen-v1': 'DS1TR1-06NJDCP6-977WYJ81-9E03V80B-S82A6DEF-D36M7QWT-0XD1142Q-YCG9E0AR-NCEQ68KB-3NRFK0D5-RT0S879R-5CE6GR9H-BBHGS9GT-0W04TCPB-94',
+  'ds1tr-gen-v2': 'DS1TR1-06NWCQQ3-32GXEE79-Z4WJJR09-BPM7NQD4-RKHD976C-QKAD26K8-X3AM1T1P-HXB42GXT-1A10DM38-3N28AEG8-00ZH4954',
+};
+
+test('Seed Codes of the retired profiles v1 and v2 are refused as retired: valid codes this application can no longer reproduce, never "a newer version" and never a fallback to another profile', () => {
+  for (const [id, code] of Object.entries(RETIRED_SEED_CODES)) {
+    const decoded = decodeSeedCode(code);
+    assert.equal(decoded.ok, false, id);
+    assert.equal(decoded.code, 'RETIRED_PROFILE', id);
+    assert.ok(decoded.technical.includes(id), `the technical text names ${id}`);
+    assert.match(decoded.message, /retired in version 1\.0\.0/u);
+    assert.doesNotMatch(decoded.message, /newer version|Update the app/iu, 'a retired code is not a code from the future');
+    const run = prepareRun({ ...fullConfig(), seedCode: code });
+    assert.equal(run.ok, false, id);
+    assert.equal(run.code, 'RETIRED_PROFILE', id);
+  }
+  // The same holds for a freshly made envelope: nothing resolves a retired profile, so nothing can silently run it as v7.
+  const synthetic = encodeSeedCode({ profile: 'ds1tr-gen-v1', masterSeed: '1', settings: fullSettings() });
+  assert.equal(prepareRun({ ...fullConfig(), seedCode: synthetic }).code, 'RETIRED_PROFILE');
+  assert.equal(prepareRun({ ...fullConfig(), seedCode: encodeSeedCode({ profile: 'ds1tr-gen-v2', masterSeed: '1', settings: fullSettings() }) }).code, 'RETIRED_PROFILE');
 });
 
 async function installation(directory) {

@@ -1,5 +1,7 @@
 # Enemy placement model
 
+> **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures (`ds1tr-gen-v1.*.json`, `ds1tr-gen-v2.*.json`) and FogHost 0.5.0 cited below were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"). This document is kept as the historical record of that work.
+
 Design for the next legacy-parity group: Replacement chance, Boss / Normal enemy / NPC replacement
 modes, Boss chance, Placement fit, Difficulty mode and strictness, Type replacement, and the options that
 depend on the same machinery (Unique bosses, Roaming boss souls, Respawning roaming bosses, Hostile NPCs,
