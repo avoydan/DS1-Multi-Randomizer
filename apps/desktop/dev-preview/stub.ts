@@ -12,7 +12,9 @@ let generations = 0;
 const API = 'http://preview.invalid';
 const seed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
 const stateOf: Record<string, string> = { applied: 'active', repair: 'interrupted', blocked: 'version-changed' };
-const entry = { id: 'preview-1', createdAt: '2026-11-08T09:31:25.355Z', seedCode: seed, profile: 'ds1tr-gen-v7', masterSeed: '1', status: phase === 'applied' ? 'applied' : 'generated', packagePath: 'C:\preview\package', hintsAvailable: true, settings: DEFAULT_GENERATION_SETTINGS };
+// ?retired=1 shows the history entry of a retired generation profile (ds1tr-gen-v2).
+const retired = query.get('retired') === '1';
+const entry = { id: 'preview-1', createdAt: '2026-11-08T09:31:25.355Z', seedCode: seed, profile: retired ? 'ds1tr-gen-v2' : 'ds1tr-gen-v7', masterSeed: '1', status: phase === 'applied' ? 'applied' : 'generated', packagePath: 'C:\preview\package', hintsAvailable: true, settings: DEFAULT_GENERATION_SETTINGS };
 const answers: Record<string, unknown> = {
   '/health': { ok: true },
   '/capabilities': { internalQa: false },
@@ -45,7 +47,7 @@ function generateStream(): Response {
       generations += 1;
       if (phase === 'error') controller.enqueue(frame('result', { ok: false, code: 'FOG_PREREQUISITES_MISSING', message: 'preview refusal', stage: 'fog' }));
       else if (generate === 'fail' || (generate === 'retry-fail' && generations === 1)) controller.enqueue(frame('result', { ok: false, code: 'FOG_RETRIES_EXHAUSTED', message: 'Fog retries exhausted (5): FOG_SEED_UNSOLVABLE: bad graph', stage: 'fog' }));
-      else controller.enqueue(frame('result', { ok: true, packagePath: 'C:\preview\package', manifestPath: 'C:\preview\manifest.json', manifest: { masterSeed: '1', files: [{ path: 'a' }] }, seedCode: seed, profile: 'ds1tr-gen-v7', historyId: 'preview-1', settings: undefined }));
+      else controller.enqueue(frame('result', { ok: true, packagePath: 'C:\preview\package', manifestPath: 'C:\preview\manifest.json', manifest: { masterSeed: '1', files: [{ path: 'a' }] }, seedCode: seed, profile: 'ds1tr-gen-v7', historyId: 'preview-1', settings: DEFAULT_GENERATION_SETTINGS }));
       controller.close();
     },
   });
