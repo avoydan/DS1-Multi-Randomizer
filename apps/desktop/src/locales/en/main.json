@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Select the Dark Souls Remastered folder",
+  "saveFileTitle": "Save file",
+  "startupFailedTitle": "Desktop startup failed",
+  "backendTimeout": "Backend startup timed out. Check the packaged runtime files.",
+  "backendCannotStart": "Cannot start backend: {{reason}}",
+  "backendExited": "Backend exited with code {{code}}."
+}

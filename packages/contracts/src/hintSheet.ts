@@ -199,7 +199,8 @@ export function summarizeWorld(settings: GenerationSettings): WorldSummaryLine[]
 
 // --- exports -----------------------------------------------------------------------------------------------------------------------------------------------
 
-export type HintExportLanguage = 'en' | 'pl';
+/** The code of the application language the export is written in (en, pl, de, zh-CN ...); the texts come from the translate function the caller passes. */
+export type HintExportLanguage = string;
 export type HintExportFormat = 'html' | 'txt' | 'json';
 export type Translate = (key: string, params?: Record<string, string | number>) => string;
 
@@ -227,7 +228,8 @@ export function hintFileName(seedCode: string, level: HintLevel, format: HintExp
   return `DS1TR-${shortSeed(seedCode)}-hints-${level}.${format}`;
 }
 
-const locale = (language: HintExportLanguage): string => (language === 'pl' ? 'pl-PL' : 'en-GB');
+/** Date formatting locale: British English and Polish as before, every other application language by its own code. */
+const locale = (language: HintExportLanguage): string => (language === 'pl' ? 'pl-PL' : language === 'en' ? 'en-GB' : language);
 function dateText(iso: string, language: HintExportLanguage): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;

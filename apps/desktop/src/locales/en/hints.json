@@ -18,10 +18,6 @@
       "description": "Every item placement: where it lies now, where it lay in the clean game, and what kind of item it is."
     }
   },
-  "languages": {
-    "en": "English",
-    "pl": "Polski"
-  },
   "sections": {
     "keys": "Key items",
     "lord": "Lordvessel and Lord Souls",

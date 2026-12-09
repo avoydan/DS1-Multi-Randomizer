@@ -1,3 +1,4 @@
+import { LANGUAGE_CODES, type AppLanguage } from './languages';
 import enApp from '../locales/en/app.json';
 import enCommon from '../locales/en/common.json';
 import enDiagnostics from '../locales/en/diagnostics.json';
@@ -13,28 +14,36 @@ import enSettings from '../locales/en/settings.json';
 import enSmoke from '../locales/en/smoke.json';
 import enSolver from '../locales/en/solver.json';
 import enSupport from '../locales/en/support.json';
-import plApp from '../locales/pl/app.json';
-import plCommon from '../locales/pl/common.json';
-import plDiagnostics from '../locales/pl/diagnostics.json';
-import plErrors from '../locales/pl/errors.json';
-import plGame from '../locales/pl/game.json';
-import plHelp from '../locales/pl/help.json';
-import plHints from '../locales/pl/hints.json';
-import plHistory from '../locales/pl/history.json';
-import plPlan from '../locales/pl/plan.json';
-import plPool from '../locales/pl/pool.json';
-import plSeed from '../locales/pl/seed.json';
-import plSettings from '../locales/pl/settings.json';
-import plSmoke from '../locales/pl/smoke.json';
-import plSolver from '../locales/pl/solver.json';
-import plSupport from '../locales/pl/support.json';
 
 /**
  * The resource files live in `locales/<language>/<area>.json`, one file per area ("namespace" in the project's sense). They are bundled as
  * the groups of one i18next namespace, so every key is `area.path.to.text` and the whole key set is type-checked from the English files.
- * Both languages must provide every area (checked by i18n/locales.test.mjs).
+ * Every language folder provides every area (checked by i18n/locales.test.mjs; the developer-only `smoke` area exists for en and pl only and
+ * falls back to English elsewhere). The `main` area is for the Electron main process (electron/mainMessages.generated.ts) and is not bundled here.
+ *
+ * All 24 languages are bundled statically (about 100 KB of JSON each, no network, no dynamic chunk loading): the packaged app loads from
+ * files, and a language switch must never wait for or depend on a fetch.
  */
 export const en = { common: enCommon, app: enApp, settings: enSettings, game: enGame, help: enHelp, hints: enHints, history: enHistory, seed: enSeed, smoke: enSmoke, solver: enSolver, pool: enPool, plan: enPlan, diagnostics: enDiagnostics, support: enSupport, errors: enErrors } as const;
-export const pl = { common: plCommon, app: plApp, settings: plSettings, game: plGame, help: plHelp, hints: plHints, history: plHistory, seed: plSeed, smoke: plSmoke, solver: plSolver, pool: plPool, plan: plPlan, diagnostics: plDiagnostics, support: plSupport, errors: plErrors } as const;
 
-export const resources = { en: { translation: en }, pl: { translation: pl } } as const;
+type Area = keyof typeof en;
+type Translation = { [A in Area]: (typeof en)[A] };
+/** Other languages have the English shape; a developer-only area may be absent and then falls back to English. */
+export type LanguageResource = { [A in Area]?: Partial<(typeof en)[A]> | Record<string, unknown> };
+
+const modules = import.meta.glob<Record<string, unknown>>('../locales/*/*.json', { eager: true, import: 'default' });
+
+function languageResource(code: string): LanguageResource {
+  const resource: Record<string, unknown> = {};
+  const prefix = `../locales/${code}/`;
+  for (const [file, content] of Object.entries(modules)) {
+    if (!file.startsWith(prefix)) continue;
+    const area = file.slice(prefix.length).replace(/.json$/u, '');
+    if (area !== 'main') resource[area] = content;
+  }
+  return resource as LanguageResource;
+}
+
+const resourceFor = (code: AppLanguage): { translation: LanguageResource | Translation } => ({ translation: code === 'en' ? en : languageResource(code) });
+
+export const resources = Object.fromEntries(LANGUAGE_CODES.map((code) => [code, resourceFor(code)])) as { en: { translation: typeof en } } & Record<AppLanguage, { translation: LanguageResource }>;

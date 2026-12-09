@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Wybierz folder Dark Souls Remastered",
+  "saveFileTitle": "Zapisz plik",
+  "startupFailedTitle": "Nie udało się uruchomić aplikacji",
+  "backendTimeout": "Uruchamianie silnika przekroczyło limit czasu. Sprawdź pliki aplikacji.",
+  "backendCannotStart": "Nie można uruchomić silnika: {{reason}}",
+  "backendExited": "Silnik zakończył pracę z kodem {{code}}."
+}

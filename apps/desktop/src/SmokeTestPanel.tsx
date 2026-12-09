@@ -4,6 +4,7 @@ import { describeSmokeExpectedWith, describeSmokeTargetWith, type GenerationSett
 import { api, type SmokeTestList } from './api';
 import { ErrorNotice, type ErrorInfo } from './ErrorNotice';
 import { currentLanguage } from './i18n';
+import { intlLocaleOf } from './i18n/languages';
 import { formatNumber } from './i18n/format';
 import type { LoadedSeed } from './SeedPanel';
 
@@ -41,7 +42,7 @@ export function SmokeTestPanel({ busy, onCreate }: Props) {
   const lines = (id: string, field: string, source: readonly string[]): string[] => source.map((line, index) => text(id, `${field}.${index}`, line));
   // The target and the expectation are built from the structured data with the templates of the current language; game names stay English.
   const translate: SmokeTranslate = (key, params) => t(key as never, params as never) as unknown as string;
-  const locale = currentLanguage() === 'pl' ? 'pl-PL' : 'en-GB';
+  const locale = intlLocaleOf(currentLanguage());
   const estimate = (seconds: number): string => {
     if (seconds < 90) return t('smoke.estimateSeconds', { count: seconds });
     const minutes = Math.round(seconds / 30) / 2;

@@ -30,6 +30,24 @@
   font-synthesis: none;
   color-scheme: dark;
 }
+/*
+ * Font fallbacks per language (docs/I18N.md, "Fonts"). The look stays the Dark Souls one (Inter / Palatino-style serif for headings); the
+ * stacks below only decide which installed font carries the glyphs the main fonts do not have. document.documentElement.lang is set by the
+ * i18n layer, so these rules follow the app language, not the operating system. Every name is a font that ships with Windows 10/11 or a common
+ * Noto/Source Han family, so nothing is downloaded.
+ */
+:root:lang(zh-CN) { --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", "Microsoft YaHei UI", serif; font-family: Inter, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Segoe UI", sans-serif; }
+:root:lang(zh-TW) { --serif: "Source Han Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", "Microsoft JhengHei UI", serif; font-family: Inter, "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", "Source Han Sans TC", "Segoe UI", sans-serif; }
+:root:lang(ja) { --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "Source Han Serif JP", "MS PMincho", "Yu Gothic UI", serif; font-family: Inter, "Yu Gothic UI", "Meiryo UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Source Han Sans JP", "Segoe UI", sans-serif; }
+:root:lang(ko) { --serif: "Noto Serif CJK KR", "Source Han Serif K", "Batang", "Malgun Gothic", serif; font-family: Inter, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Source Han Sans K", "Segoe UI", sans-serif; }
+:root:lang(th) { --serif: "Leelawadee UI", "Noto Serif Thai", "Tahoma", serif; font-family: Inter, "Leelawadee UI", "Segoe UI", "Tahoma", "Noto Sans Thai", sans-serif; }
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", "Book Antiqua", Georgia, serif; font-family: Inter, "Segoe UI", "Tahoma", "Arial", sans-serif; }
+/* Scripts with stacked marks (Thai, Vietnamese) and the CJK scripts need more line height than the Latin default so nothing is clipped; word breaks follow the script. */
+:root:lang(th) body, :root:lang(vi) body { line-height: 1.6; }
+:root:lang(zh-CN) body, :root:lang(zh-TW) body, :root:lang(ja) body, :root:lang(ko) body { line-height: 1.55; }
+:root:lang(zh-CN), :root:lang(zh-TW), :root:lang(ja) { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+:root:lang(th) { word-break: normal; overflow-wrap: anywhere; }
+:root:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: var(--pin-h); }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
