@@ -8,7 +8,7 @@
   },
   "regenerate": "Bestanden opnieuw aanmaken",
   "regenerateHint": "De gegenereerde bestanden zijn opgeruimd. Hiermee wordt dezelfde wereld opnieuw gemaakt.",
-  "applyPlay": "Toepassen / Spelen",
+  "applyPlay": "Toepassen op het spel",
   "restoreFirst": "Herstel eerst het originele spel.",
   "viewSettings": "Instellingen bekijken",
   "viewSpoiler": "Spoilerbestand bekijken",
@@ -32,7 +32,7 @@
   "deleteApplied": "Deze wereld is op het spel toegepast. Herstel eerst de originele bestanden en verwijder de wereld daarna.",
   "dialog": {
     "cancel": "Annuleren",
-    "safety": "Hiermee wordt de applicatie niet verwijderd, worden Dark Souls-savegames niet gewijzigd en worden de geïnstalleerde spelbestanden niet gewijzigd. Gedeelde gegevens (de kopie van de originele bestanden, wereldgegevens, instellingen) blijven staan.",
+    "safety": "De app wordt niet verwijderd en je Dark Souls-savegames en de geïnstalleerde spelbestanden blijven ongewijzigd. Gedeelde gegevens (de kopie van de originele bestanden, wereldgegevens, instellingen) blijven staan.",
     "clearTitle": "Geschiedenis wissen?",
     "clearBody": "Te verwijderen geschiedenisitems: {{count}}. Hun diagnosebestanden gaan mee (gegenereerde pakketten, spoilerbestand, hints en manifest).",
     "clearConfirm": "Items verwijderen: {{count}}",

@@ -8,7 +8,7 @@
   },
   "regenerate": "Dosyaları yeniden oluştur",
   "regenerateHint": "Oluşturulan dosyalar temizlenmişti. Bu işlem aynı dünyayı yeniden oluşturur.",
-  "applyPlay": "Uygula / Oyna",
+  "applyPlay": "Oyuna uygula",
   "restoreFirst": "Önce orijinal oyunu geri yükleyin.",
   "viewSettings": "Ayarları görüntüle",
   "viewSpoiler": "Spoiler dosyasını görüntüle",
@@ -32,7 +32,7 @@
   "deleteApplied": "Bu dünya oyuna uygulanmış durumda. Önce orijinal dosyaları geri yükleyin, sonra silin.",
   "dialog": {
     "cancel": "İptal",
-    "safety": "Bu işlem uygulamayı kaldırmaz, Dark Souls kayıtlarınızı değiştirmez ve kurulu oyun dosyalarına dokunmaz. Ortak veriler (orijinal dosyaların kopyası, dünya verileri, ayarlar) kalır.",
+    "safety": "Bu işlem uygulamayı kaldırmaz, Dark Souls kayıtlarınızı değiştirmez ve kurulu oyun dosyalarına dokunmaz. Ortak veriler (orijinal dosyaların kopyası, harita verileri, ayarlar) kalır.",
     "clearTitle": "Geçmiş temizlensin mi?",
     "clearBody": "Kaldırılacak geçmiş girdisi sayısı: {{count}}. Tanılama dosyaları da (oluşturulan paketler, spoiler, ipuçları ve manifest) bunlarla birlikte kaldırılır.",
     "clearConfirm": "Girdileri kaldır: {{count}}",

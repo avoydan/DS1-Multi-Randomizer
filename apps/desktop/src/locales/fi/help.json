@@ -2,7 +2,7 @@
   "ui": {
     "helpFor": "Selitä: {{name}}",
     "panelTitle": "Tietoja tästä asetuksesta",
-    "panelEmpty": "Lyhyt selitys näkyy, kun osoitin viedään asetuksen vieressä olevan ?-merkin päälle; koko selitys avautuu merkkiä napsauttamalla.",
+    "panelEmpty": "Lyhyt selitys näkyy, kun osoitin viedään asetuksen vieressä olevan kysymysmerkin päälle; koko selitys avautuu merkkiä napsauttamalla.",
     "close": "Sulje",
     "what": "Mitä se tekee?",
     "affects": "Mihin se vaikuttaa?",

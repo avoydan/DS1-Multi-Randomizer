@@ -43,7 +43,7 @@
   "where": {
     "world": {
       "broad": "v oblasti „{{area}}“",
-      "exact": "oblast „{{area}}“, místo, kde v původní hře leží „{{former}}“"
+      "exact": "v oblasti „{{area}}“, na místě, kde v původní hře leží „{{former}}“"
     },
     "boss": {
       "broad": "jako odměna za bosse",

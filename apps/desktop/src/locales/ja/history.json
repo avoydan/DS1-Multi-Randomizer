@@ -8,7 +8,7 @@
   },
   "regenerate": "ファイルを再生成",
   "regenerateHint": "生成されたファイルは整理されました。同じワールドをもう一度作成します。",
-  "applyPlay": "適用／プレイ",
+  "applyPlay": "ゲームに適用",
   "restoreFirst": "先に元のゲームを復元してください。",
   "viewSettings": "設定を表示",
   "viewSpoiler": "ネタバレファイルを表示",

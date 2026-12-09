@@ -113,6 +113,18 @@ try {
       for (const step of entry.sticky) if (!step.navInView || !step.activeReachable) fail(`${where} sticky`, `navigation not usable at scroll ${step.y}`);
       if (shots.has(lang) && [1266, 1600].includes(width)) await shoot(`${lang}-main-${width}.png`);
 
+      // history rows: Regenerate files, Apply to game (generated files on disk, game original), Launch game (applied) and the retired-profile pill
+      entry.history = {};
+      for (const [name, query] of [['regenerate-retired', 'phase=applied&retired=1'], ['apply', 'phase=ready&history=files'], ['launch', 'phase=applied&history=files']]) {
+        await load(query, width, lang);
+        await evaluate(`document.querySelector('.history-toggle')?.click()`);
+        await sleep(300);
+        entry.history[name] = await evaluate('window.__qa.snapshot()');
+        for (const message of failuresOf(entry.history[name])) fail(`${where} history ${name}`, message);
+        if (shots.has(lang) && width === 1266) { await evaluate(`document.querySelector('.history')?.scrollIntoView({ block: 'start' })`); await sleep(200); await shoot(`${lang}-history-${name}-${width}.png`); }
+      }
+      await load('phase=applied', width, lang);
+
       // popups: the run menu and a help tooltip at the right edge
       entry.popups = {};
       const menuPoint = await evaluate(`(() => { const b = document.querySelector('.run-card [aria-haspopup=menu]'); if (!b) return null; b.scrollIntoView({ block: 'nearest' }); b.click(); return true; })()`);

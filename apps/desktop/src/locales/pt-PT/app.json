@@ -167,7 +167,7 @@
       "loadTitle": "Carregar um código de semente",
       "loadExplain": "Cole um código. As respetivas definições são colocadas nas opções de «O seu jogo» e o mundo é gerado automaticamente (o jogo original é restaurado primeiro, se for necessário).",
       "whatTitle": "O que contém um código de semente",
-      "whatText": "O perfil de geração, a semente mestra e todas as definições que determinam um mundo. Não contém o idioma, o separador de categoria aberto nem a pasta do jogo. O mesmo código cria o mesmo mundo com o mesmo perfil de geração."
+      "whatText": "O perfil de geração, a semente mestra e todas as definições que determinam um mundo. Não contém o idioma da aplicação, o separador de categoria aberto nem a pasta do jogo. O mesmo código cria o mesmo mundo com o mesmo perfil de geração."
     },
     "settings": {
       "title": "Definições da app",

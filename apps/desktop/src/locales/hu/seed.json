@@ -1,5 +1,5 @@
 {
-  "label": "Megosztott világkód",
-  "placeholder": "Illesszen be egy világkódot (DS1TR1-...)",
+  "label": "Megosztott seedkód",
+  "placeholder": "Illesszen be egy seedkódot (DS1TR1-...)",
   "load": "Betöltés"
 }

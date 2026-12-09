@@ -21,7 +21,7 @@
     "versions": "Versies",
     "profile": "Generatieprofiel",
     "engines": "Engines",
-    "commit": "Build-commit",
+    "commit": "Buildcommit",
     "platform": "Systeem",
     "masterSeed": "Master seed",
     "runId": "Run-ID",

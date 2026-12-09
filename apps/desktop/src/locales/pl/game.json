@@ -8,14 +8,14 @@
     "problem": "Dark Souls Remastered wymaga uwagi"
   },
   "problem": {
-    "notComplete": "Ten folder nie wygląda na kompletną instalację Dark Souls Remastered. Zweryfikuj pliki gry w Steam albo wybierz inny folder.",
-    "notVerified": "Nie udało się zweryfikować Dark Souls Remastered. Jeśli używano na nim innych randomizerów, zweryfikuj pliki gry w Steam i spróbuj ponownie.",
+    "notComplete": "Ten folder nie wygląda na kompletną instalację Dark Souls Remastered. Sprawdź spójność plików gry w Steam albo wybierz inny folder.",
+    "notVerified": "Nie udało się zweryfikować Dark Souls Remastered. Jeśli używano na nim innych randomizerów, sprawdź spójność plików gry w Steam i spróbuj ponownie.",
     "cannotCheck": "Nie udało się sprawdzić Dark Souls Remastered. Uruchom aplikację ponownie i spróbuj jeszcze raz.",
     "invalid": "Ten folder nie wygląda na Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered jest sprawdzane.",
     "version-changed": "Dark Souls Remastered zostało zaktualizowane. Przywróć oryginalne pliki gry, a potem spróbuj ponownie.",
     "interrupted": "Poprzednia zmiana w grze została przerwana. Użyj „Przywróć oryginalne pliki”, aby ją naprawić.",
-    "modified": "Niektóre pliki gry zostały zmienione przez inne narzędzie. Zweryfikuj pliki gry w Steam, a potem spróbuj ponownie."
+    "modified": "Niektóre pliki gry zostały zmienione przez inne narzędzie. Sprawdź spójność plików gry w Steam, a potem spróbuj ponownie."
   },
   "useCopy": "Użyj kopii w {{path}}",
   "selectFolder": "Wybierz folder gry",

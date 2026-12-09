@@ -465,7 +465,7 @@
       },
       "gameLanguage": {
         "short": "Az a nyelvi mappa, amelybe a ködkapu-randomizáló extra üzenetei kerülnek.",
-        "what": "A ködkapu-randomizáló néhány eseményüzenetet ad a játékhoz. Ezek az itt kiválasztott nyelvi mappába íródnak, ezért azt a nyelvet kell választani, amelyen a játék fut. Része a világnak és a világkódjának, és különálló a program nyelvétől.",
+        "what": "A ködkapu-randomizáló néhány eseményüzenetet ad a játékhoz. Ezek az itt kiválasztott nyelvi mappába íródnak, ezért azt a nyelvet kell választani, amelyen a játék fut. Része a világnak és a seedkódjának, és különálló a program nyelvétől.",
         "affects": "Csak a ködkapu-randomizáló által hozzáadott üzenetek.",
         "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
       }

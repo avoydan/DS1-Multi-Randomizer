@@ -11,7 +11,7 @@
       "release": "build-oplysningerne (version, commit, signaturstatus)"
     },
     "never": "Det, der aldrig er med: dine filer til Dark Souls Remastered eller filer genereret ud fra dem, programfiler, certifikater eller nøgler, miljøvariabler, adgangskoder, tokens, cookies, browserdata eller mappen med dit spil.",
-    "redaction": "Før gemningen har appen fjernet dit Windows-brugernavn, dit computernavn, mapperne i din profil, appens data, den midlertidige mappe og spilmappen (de vises som <USER>, <HOST>, <USER_DATA>, <TEMP> og <GAME_DIR>) samt adgangskoder, tokens, nøgler, cookies, e-mail- og netværksadresser. Seedkoden og filernes hashes bevares med vilje. Gennemse filerne, hvis du vil kontrollere det.",
+    "redaction": "Før arkivet blev gemt, fjernede appen dit Windows-brugernavn, dit computernavn, mapperne i din profil, appens data, den midlertidige mappe og spilmappen (de vises som <USER>, <HOST>, <USER_DATA>, <TEMP> og <GAME_DIR>) samt adgangskoder, tokens, nøgler, cookies, e-mail- og netværksadresser. Seedkoden og filernes hashes bevares med vilje. Gennemse filerne, hvis du vil kontrollere det.",
     "reproduce": "For at genskabe den samme verden: brug »Indlæs seed« med seedkoden i summary.txt. Genereringsprofilen og versionerne står i diagnostics.json."
   },
   "ui": {

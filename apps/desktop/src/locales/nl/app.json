@@ -25,7 +25,7 @@
     "active": "Er is een gerandomiseerd spel toegepast. Herstel het originele spel voordat een nieuw gerandomiseerd spel wordt gemaakt.",
     "interrupted": "Een eerdere wijziging is onderbroken. Klik op “Origineel spel herstellen” om dit te repareren.",
     "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
-    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Verifieer eerst de spelbestanden in Steam.",
+    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Controleer eerst de integriteit van de spelbestanden in Steam.",
     "invalid": "Deze map is geen installatie van Dark Souls Remastered.",
     "no-snapshot": "Het spel wordt gecontroleerd…",
     "looking": "Zoeken naar het spel…"
@@ -112,7 +112,7 @@
     "nothing": "Nog niets om te tonen."
   },
   "plan": {
-    "title": "Pipeline-voorbeeld",
+    "title": "Pipelinevoorbeeld",
     "behaviorsAria": "Wat de geselecteerde instellingen doen",
     "disabled": "uitgeschakeld"
   },
@@ -127,7 +127,7 @@
     "label": "Navigatie",
     "game": "Jouw spel",
     "transfer": "Instellingen delen",
-    "settings": "App-voorkeuren",
+    "settings": "Appvoorkeuren",
     "about": "Over de app",
     "version": "Versie {{version}}",
     "saved": "Jouw instellingen",
@@ -167,10 +167,10 @@
       "loadTitle": "Een Seedcode laden",
       "loadExplain": "Plak een code. De instellingen ervan worden in de opties gezet en de wereld wordt automatisch gegenereerd (het originele spel wordt zo nodig eerst hersteld).",
       "whatTitle": "Wat een Seedcode bevat",
-      "whatText": "Het generatieprofiel, de master seed en alle instellingen die een wereld bepalen. De taal, het geopende categorietabblad en de spelmap zitten er niet in. Dezelfde code maakt dezelfde wereld met hetzelfde generatieprofiel."
+      "whatText": "Het generatieprofiel, de master seed en alle instellingen die een wereld bepalen. De taal van de app, het geopende categorietabblad en de spelmap zitten er niet in. Dezelfde code maakt dezelfde wereld met hetzelfde generatieprofiel."
     },
     "settings": {
-      "title": "App-voorkeuren",
+      "title": "Appvoorkeuren",
       "note": "Taal en hulpmiddelen.",
       "languageTitle": "Taal",
       "languageNote": "De taal van deze app. Deze verandert nooit een wereld en maakt geen deel uit van een Seedcode.",
@@ -178,7 +178,7 @@
       "gameConveniencesNote": "Lokale instellingen van de launcher. Ze hebben geen invloed op het genereren van werelden of op Seedcodes.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Wat hulp nodig bij dat hele “git gud”-gedoe? Nieuwe personages beginnen absurd sterk, zodat gerandomiseerde werelden verkend kunnen worden zonder zorgen over de gevechtsprogressie. Dit heeft geen invloed op de gerandomiseerde wereld of de Seedcode.",
-      "skillIssueOverrideNote": "Skill Issue Mode vervangt de startstats, de uitrusting en de items die worden ontvangen (er komen een Skull Lantern, de Sunlight Maggot, de Pinwheel masks, extra ringen en stapels helende en nuttige verbruiksitems bij, eenmalig bij de start). De opties “Startstats van klassen”, “Startuitrusting” en “Soorten startwapens” behouden hun opgeslagen waarden."
+      "skillIssueOverrideNote": "Skill Issue Mode vervangt de startstats, de uitrusting en de items die je krijgt (er komen een Skull Lantern, de Sunlight Maggot, de maskers van Pinwheel, extra ringen en stapels helende en nuttige verbruiksitems bij, eenmalig bij de start). De opties “Startstats van klassen”, “Startuitrusting” en “Soorten startwapens” behouden hun opgeslagen waarden."
     },
     "about": {
       "title": "Over de app",

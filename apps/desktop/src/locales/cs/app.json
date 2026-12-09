@@ -22,10 +22,10 @@
   },
   "state": {
     "vanilla": "Vaše hra je původní a připravená k randomizaci.",
-    "active": "Randomizovaná hra je použita. Před vytvořením nového světa nejprve obnovte původní hru.",
+    "active": "Randomizovaný svět je použit ve hře. Před vytvořením nového nejprve obnovte původní hru.",
     "interrupted": "Předchozí změna byla přerušena. Opravíte ji kliknutím na „Obnovit původní hru“.",
     "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
-    "modified": "Některé herní soubory změnil jiný nástroj. Nejprve ověřte celistvost herních souborů v aplikaci Steam.",
+    "modified": "Některé herní soubory změnil jiný nástroj. Nejprve ověřte integritu souborů hry v aplikaci Steam.",
     "invalid": "Tato složka není instalací hry Dark Souls Remastered.",
     "no-snapshot": "Kontrola vaší hry…",
     "looking": "Hledání vaší hry…"
@@ -46,7 +46,7 @@
   },
   "work": {
     "working": "Probíhá zpracování",
-    "applying": "Použití randomizované hry",
+    "applying": "Použití světa ve hře",
     "restoring": "Obnovení původní hry",
     "preparingFog": "Příprava randomizéru mlhy"
   },
@@ -77,12 +77,12 @@
     "worldReady": "Vaše randomizovaná hra je připravena.",
     "seedCopied": "Kód seedu zkopírován.",
     "seedCopyFailed": "Označte kód seedu a zkopírujte ho pomocí Ctrl+C.",
-    "planDone": "Plán postupu byl vytvořen. Plánovaná rozšíření zůstávají vypnutá, dokud nebudou implementována.",
+    "planDone": "Plán postupu zpracování byl vytvořen. Plánovaná rozšíření zůstávají vypnutá, dokud nebudou implementována.",
     "failed": "Něco se pokazilo."
   },
   "outcome": {
     "applied": {
-      "text": "Randomizovaná hra byla úspěšně použita.",
+      "text": "Randomizovaný svět byl úspěšně použit ve hře.",
       "sub": "Nyní můžete spustit hru Dark Souls Remastered."
     },
     "restored": {
@@ -168,7 +168,7 @@
       "loadTitle": "Načíst kód seedu",
       "loadExplain": "Vložte kód. Jeho nastavení se přenese do možností a svět se vygeneruje automaticky (v případě potřeby se nejprve obnoví původní hra).",
       "whatTitle": "Co obsahuje kód seedu",
-      "whatText": "Profil generování, hlavní seed a každé nastavení, které určuje svět. Neobsahuje váš jazyk, otevřenou kartu kategorie ani složku vaší hry. Stejný kód vytvoří stejný svět se stejným profilem generování."
+      "whatText": "Profil generování, hlavní seed a každé nastavení, které určuje svět. Neobsahuje jazyk aplikace, otevřenou kartu kategorie ani složku vaší hry. Stejný kód vytvoří stejný svět se stejným profilem generování."
     },
     "settings": {
       "title": "Nastavení aplikace",
@@ -211,7 +211,7 @@
   },
   "panels": {
     "advancedTitle": "Pokročilé možnosti",
-    "advancedNote": "Další kontrola a podrobná pravidla.",
+    "advancedNote": "Jemnější nastavení a podrobná pravidla.",
     "changed_one": "Změněno: {{count}}",
     "changed_few": "Změněno: {{count}}",
     "changed_other": "Změněno: {{count}}",

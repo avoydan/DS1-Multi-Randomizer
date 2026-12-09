@@ -10,7 +10,7 @@
     "unavailable": "A megoldó útvonala nem érhető el ehhez a világhoz. A megoldó útvonal megjelenése előtt készült, a futtatási mappája elveszett, vagy a ködkapu-randomizáló ki volt kapcsolva. A világ újralétrehozásához használja a „Fájlok újragenerálása” gombot.",
     "warning": "Ez az útvonal spoiler: megnevezi, hová vezetnek a ködkapuk és a kulcstárgyak.",
     "intro": "Ez az a pontos útvonal, amellyel a megoldó teljesíthetőnek fogadta el ezt a világot. Kövesse a játékban; az első végrehajthatatlan lépés megmutatja, hol tér el a megoldó modellje a valódi játéktól.",
-    "seedCode": "Világkód",
+    "seedCode": "Seedkód",
     "profile": "Generálási profil",
     "fogSeed": "Köd-seed",
     "attempt": "Próbálkozás",

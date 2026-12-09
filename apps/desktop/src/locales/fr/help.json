@@ -10,7 +10,7 @@
     "example": "Exemple",
     "important": "Important",
     "choices": "Choix",
-    "evidencePartial": "D’après la façon dont le code du randomiseur de brume traite cette option ; l’effet exact en jeu n’a pas été observé ici.",
+    "evidencePartial": "D’après la façon dont le code du randomizer de brume traite cette option ; l’effet exact en jeu n’a pas été observé ici.",
     "selected": "Sélectionné",
     "unavailable": "Indisponible",
     "jumpToSetting": "Aller à : {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Réglez « Remplacement des boss » sur « Des boss ou des ennemis ordinaires ».",
     "needsNormalEnemiesMode": "Réglez « Remplacer les ennemis ordinaires par » sur « Uniquement des ennemis ordinaires » ou « Des boss ou des ennemis ordinaires ».",
     "customPoolActive": "Indisponible avec un pool d’ennemis personnalisé.",
-    "dlcWithFog": "Le randomiseur de brume inclut toujours les zones du DLC : cette option reste donc activée tant qu’il est activé.",
+    "dlcWithFog": "Le randomizer de brume inclut toujours les zones du DLC : cette option reste donc activée tant qu’il est activé.",
     "warnKeysNeedWorldItems": "« Placement des clés » nécessite « Objets à ramasser dans les zones » : activez-le, sinon le monde ne peut pas être généré.",
     "warnRandomStart": "« Départ aléatoire » nécessite d’activer « Portes de brume ordinaires » ou « Portes de brume des boss »."
   },
@@ -109,10 +109,10 @@
         }
       },
       "keyPlacement": {
-        "short": "Détermine si les clés qui ouvrent le jeu sont déplacées.",
-        "what": "Les clés sont les objets dont le jeu a besoin pour progresser (par exemple la Clé de la cave, le Passe partout et l’Emblème d’Artorias). Les modes les déplacent vers d’autres emplacements d’objets à ramasser et vérifient le résultat pour que chaque zone reste accessible et que l’Autel de Lige-feu reste atteignable.",
+        "short": "Détermine si les clés qui débloquent la progression sont déplacées.",
+        "what": "Les clés sont les objets nécessaires pour progresser dans le jeu (par exemple la Clé de la cave, le Passe partout et l’Emblème d’Artorias). Les modes les déplacent vers d’autres emplacements d’objets à ramasser et vérifient le résultat pour que chaque zone reste accessible et que l’Autel de Lige-feu reste atteignable.",
         "affects": "Le placement des objets clés. « Difficulté des objets », « Placement du Calice royal » et « Placement des Âmes du Seigneur » s’appuient dessus.",
-        "limits": "Nécessite d’activer « Objets à ramasser dans les zones ». « Race Mode + » est toujours « Équitable ». Avec le randomiseur de brume activé, « Race Mode + » est généré comme « Race Mode ».",
+        "limits": "Nécessite d’activer « Objets à ramasser dans les zones ». « Race Mode + » est toujours « Équitable ». Avec le randomizer de brume activé, « Race Mode + » est généré comme « Race Mode ».",
         "choices": {
           "vanilla": "Chaque clé reste là où le jeu la place.",
           "shuffled": "Les clés passent à d’autres emplacements ; un contrôle de sécurité garantit que le jeu reste terminable.",
@@ -124,13 +124,13 @@
         "short": "Déplace le Calice royal vers un autre emplacement.",
         "what": "Le Calice royal rejoint le mélange des clés : il se trouve à un autre emplacement du jeu, et Gwynevere remet à la place un autre objet du pool. L’Autel de Lige-feu a toujours besoin du Calice royal dans votre inventaire.",
         "affects": "Le Calice royal et le cadeau de Gwynevere.",
-        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec les portes de brume dorées du randomiseur de brume."
+        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec les portes de brume dorées du randomizer de brume."
       },
       "lordSouls": {
         "short": "Déplace les quatre Âmes du Seigneur vers d’autres emplacements.",
         "what": "Les quatre Âmes du Seigneur (Foyer du Chaos, Nito, Seath et les Quatre Rois) rejoignent le mélange des clés et peuvent se trouver ailleurs. Ce sont des récompenses de boss : les combats de boss eux-mêmes restent en place.",
         "affects": "Les emplacements des Âmes du Seigneur et les objets qui s’y trouvent à la place.",
-        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec « Exiger les Âmes du Seigneur » du randomiseur de brume."
+        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec « Exiger les Âmes du Seigneur » du randomizer de brume."
       },
       "difficulty": {
         "short": "À quel point les bons objets sont tenus à l’écart des endroits faciles.",
@@ -381,7 +381,7 @@
     "fog": {
       "enabled": {
         "short": "Mélange les liaisons entre les zones.",
-        "what": "Randomise l’endroit où mène chaque porte de brume, téléportation et passage, de sorte que le jeu est relié d’une manière nouvelle. Le monde est généré de façon à pouvoir toujours être terminé.",
+        "what": "Randomise l’endroit où mène chaque porte de brume, téléportation et passage, de sorte que les zones sont reliées d’une manière nouvelle. Le monde est généré de façon à pouvoir toujours être terminé.",
         "affects": "Les portes de brume, les téléportations et l’ordre dans lequel on atteint les zones.",
         "limits": "Inclut toujours les zones du DLC : « Inclure le contenu DLC » ne peut donc pas être désactivé tant que cette option est activée."
       },
@@ -404,15 +404,15 @@
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       },
       "majorPvp": {
-        "short": "Portes de brume majeures dans les lieux que le randomiseur de brume marque comme PvP.",
-        "what": "Dans les données du randomiseur de brume, certaines portes de brume sont étiquetées comme portes PvP, et certaines d’entre elles comme majeures (par exemple entre le Sanctuaire de Lige-feu et le Village des Mort-vivants). Désactivé, ces portes restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation comme les autres portes.",
-        "affects": "Les portes de brume étiquetées PvP majeures dans les données du randomiseur de brume.",
+        "short": "Portes de brume majeures dans les lieux que le randomizer de brume marque comme PvP.",
+        "what": "Dans les données du randomizer de brume, certaines portes de brume sont étiquetées comme portes PvP, et certaines d’entre elles comme majeures (par exemple entre le Sanctuaire de Lige-feu et le Village des Mort-vivants). Désactivé, ces portes restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation comme les autres portes.",
+        "affects": "Les portes de brume étiquetées PvP majeures dans les données du randomizer de brume.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       },
       "minorPvp": {
-        "short": "Portes de brume mineures dans les lieux que le randomiseur de brume marque comme PvP.",
-        "what": "Les autres portes de brume étiquetées comme portes PvP dans les données du randomiseur de brume. Désactivé, elles restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation.",
-        "affects": "Les portes de brume étiquetées PvP mineures dans les données du randomiseur de brume.",
+        "short": "Portes de brume mineures dans les lieux que le randomizer de brume marque comme PvP.",
+        "what": "Les autres portes de brume étiquetées comme portes PvP dans les données du randomizer de brume. Désactivé, elles restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation.",
+        "affects": "Les portes de brume étiquetées PvP mineures dans les données du randomizer de brume.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Modifie les événements de sol de l’arène du Foyer du Chaos.",
-        "what": "Le randomiseur de brume remplace deux événements de sol de la carte du Foyer du Chaos par ses propres versions, pour que le joueur ne tombe pas (le nom de l’option dans le randomiseur de brume est No-Fall Bed of Chaos).",
+        "what": "Le randomizer de brume remplace deux événements de sol de la carte du Foyer du Chaos par ses propres versions, pour que le joueur ne tombe pas (le nom de l’option dans le randomizer de brume est No-Fall Bed of Chaos).",
         "affects": "L’arène du Foyer du Chaos.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       },
@@ -443,12 +443,12 @@
         "short": "La force des ennemis et des boss suit l’éloignement d’une zone par rapport au départ.",
         "what": "Les points de vie et les dégâts des ennemis et des boss d’une zone sont ajustés selon la distance à laquelle cette zone se retrouve du départ par rapport au jeu d’origine : une zone qui arrive plus tôt est plus facile, une zone qui arrive plus tard est plus difficile. Les zones qui arrivent tôt dans le jeu d’origine ne sont pas rendues plus faciles.",
         "affects": "La force des ennemis et des boss dans chaque zone.",
-        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Distinct de « Mise à l’échelle de la force des ennemis » du randomiseur d’ennemis."
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Distinct de « Mise à l’échelle de la force des ennemis » du randomizer d’ennemis."
       },
       "glitched": {
         "short": "Le monde peut exiger des skips et des glitches pour être terminé.",
-        "what": "Les liaisons que le randomiseur de brume marque comme difficiles (skips et glitches) comptent comme utilisables quand il vérifie que le monde peut être terminé : un monde peut donc n’être terminable qu’avec eux.",
-        "affects": "La façon dont le randomiseur de brume décide qu’un monde peut être terminé.",
+        "what": "Les liaisons que le randomizer de brume marque comme difficiles (skips et glitches) comptent comme utilisables quand il vérifie que le monde peut être terminé : un monde peut donc n’être terminable qu’avec eux.",
+        "affects": "La façon dont le randomizer de brume décide qu’un monde peut être terminé.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Sans cette option, aucun skip n’est supposé."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Supprime la condition de boss vaincu pour quitter une arène de boss.",
-        "what": "Dans les téléportations que le randomiseur de brume crée pour les sorties des arènes de boss, les deux drapeaux qui lient la sortie à la défaite du boss sont effacés. Le but de l’option est de permettre de quitter une arène de boss sans gagner le combat.",
+        "what": "Dans les téléportations que le randomizer de brume crée pour les sorties des arènes de boss, les deux drapeaux qui lient la sortie à la défaite du boss sont effacés. Le but de l’option est de permettre de quitter une arène de boss sans gagner le combat.",
         "affects": "Les sorties des arènes de boss.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       },
       "gameLanguage": {
-        "short": "Le dossier de langue où sont écrits les messages supplémentaires du randomiseur de brume.",
-        "what": "Le randomiseur de brume ajoute quelques messages d’événement au jeu. Ils sont écrits dans le dossier de langue que vous choisissez ici : choisissez donc la langue dans laquelle votre jeu s’exécute. Elle fait partie du monde et de son code de seed, et reste distincte de la langue de cette application.",
-        "affects": "Uniquement les messages ajoutés par le randomiseur de brume.",
+        "short": "Le dossier de langue où sont écrits les messages supplémentaires du randomizer de brume.",
+        "what": "Le randomizer de brume ajoute quelques messages d’événement au jeu. Ils sont écrits dans le dossier de langue que vous choisissez ici : choisissez donc la langue dans laquelle votre jeu s’exécute. Elle fait partie du monde et de son code de seed, et reste distincte de la langue de cette application.",
+        "affects": "Uniquement les messages ajoutés par le randomizer de brume.",
         "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Inclut dans la randomisation les zones, ennemis, boss et objets du DLC.",
         "what": "Activé : le contenu d’Artorias of the Abyss participe à la randomisation. Désactivé : ses zones, ennemis, boss, objets, marchands et cadeaux de PNJ sont laissés de côté ; le DLC lui-même reste dans votre jeu exactement tel quel et n’est simplement pas randomisé.",
         "affects": "Tout ce qui appartient à la carte du DLC.",
-        "limits": "Ne peut pas être désactivée tant que le randomiseur de brume est activé : il inclut toujours les zones du DLC."
+        "limits": "Ne peut pas être désactivée tant que le randomizer de brume est activé : il inclut toujours les zones du DLC."
       },
       "spoiler": {
         "short": "Enregistre un fichier texte avec la liste complète de ce qui a été randomisé.",
         "what": "Écrit un fichier texte avec chaque objet, ennemi, boss, cadeau, butin et boutique modifié, et l’endroit où il se trouvait avant et après. La « Fiche d’indices » fonctionne sans lui. Vous pouvez lire le fichier dans l’« Historique des générations ».",
         "affects": "Uniquement l’enregistrement de ce fichier. Il révèle le monde : ouvrez-le uniquement si vous voulez savoir.",
-        "limits": "Il ne liste pas les liaisons du randomiseur de brume."
+        "limits": "Il ne liste pas les liaisons du randomizer de brume."
       }
     }
   }

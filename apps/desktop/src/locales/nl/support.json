@@ -20,6 +20,6 @@
     "saved": "Opgeslagen: {{name}} (bestanden: {{count}}, {{size}})",
     "cancelled": "Exporteren geannuleerd.",
     "failed": "Het supportpakket kon niet worden gemaakt.",
-    "note": "Een ZIP met een samenvatting, gestructureerde diagnostiek, de nieuwste logregels en het manifest van je laatste wereld. Geen spelbestanden, geen persoonlijke mappen; geheimen worden vóór het opslaan verwijderd."
+    "note": "Een ZIP met een samenvatting, gestructureerde diagnostiek, de nieuwste logregels en het manifest van je laatste wereld. Geen spelbestanden, geen persoonlijke mappen; gevoelige gegevens worden vóór het opslaan verwijderd."
   }
 }

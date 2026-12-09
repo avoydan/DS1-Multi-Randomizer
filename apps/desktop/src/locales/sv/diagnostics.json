@@ -34,7 +34,7 @@
     "events": "Loggposter"
   },
   "fogFirstAttempt": "godkänd vid första försöket",
-  "fogRetried": "Dimslumpningen lyckades efter {{attempts}} försök (avvisade och omprövade: kombinerade {{combined}}, dimma {{fog}})",
+  "fogRetried": "Dimslumpningen lyckades efter {{attempts}} försök (avvisade och gjorda om: kombinerade {{combined}}, dimma {{fog}})",
   "operation": {
     "none": "ingen ännu",
     "running": "pågår",

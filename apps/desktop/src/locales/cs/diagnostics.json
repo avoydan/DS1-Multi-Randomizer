@@ -54,7 +54,7 @@
   },
   "gameState": {
     "vanilla": "původní, připravená k randomizaci",
-    "active": "použita randomizovaná hra",
+    "active": "použit randomizovaný svět",
     "interrupted": "změna byla přerušena (nutná oprava)",
     "version-changed": "aktualizovaná od uložení původních souborů",
     "modified": "změněná jiným nástrojem",

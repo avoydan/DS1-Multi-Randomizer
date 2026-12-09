@@ -1,7 +1,7 @@
 {
   "action": {
     "view": "Çözücü rotası",
-    "unavailable": "Bu dünya için çözücü rotası yok. Çözücü rotası var olmadan önce oluşturulmuş ya da Sis grafiği yok. Oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın."
+    "unavailable": "Bu dünya için çözücü rotası yok. Dünya, çözücü rotası var olmadan önce oluşturulmuş ya da sis grafiği içermiyor. Oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın."
   },
   "viewer": {
     "title": "Çözücü rotası",

@@ -24,7 +24,7 @@
     "commit": "Commit kompilacji",
     "platform": "System",
     "masterSeed": "Master seed",
-    "runId": "Identyfikator uruchomienia",
+    "runId": "Identyfikator losowania",
     "package": "Wygenerowana paczka (pliki / rozmiar / skrót listy)",
     "fog": "Randomizer mgieł",
     "timings": "Czasy etapów",

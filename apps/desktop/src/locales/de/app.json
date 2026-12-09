@@ -25,7 +25,7 @@
     "active": "Ein randomisiertes Spiel ist angewendet. Vor einer neuen Welt das Originalspiel wiederherstellen.",
     "interrupted": "Eine frühere Änderung wurde unterbrochen. Auf „Original wiederherstellen“ klicken, um sie zu reparieren.",
     "version-changed": "Dark Souls Remastered wurde aktualisiert. Die Originaldateien des Spiels wiederherstellen, dann erneut versuchen.",
-    "modified": "Einige Spieldateien wurden von einem anderen Tool geändert. Zuerst die Spieldateien in Steam überprüfen.",
+    "modified": "Einige Spieldateien wurden von einem anderen Tool geändert. Zuerst die Spieldateien in Steam auf Fehler überprüfen.",
     "invalid": "Dieser Ordner ist keine Installation von Dark Souls Remastered.",
     "no-snapshot": "Spiel wird geprüft...",
     "looking": "Spiel wird gesucht..."
@@ -63,7 +63,7 @@
     "chooseSettings": "Einstellungen wählen, dann auf „Welt erzeugen“ klicken.",
     "readyTitle": "Das randomisierte Spiel ist bereit",
     "seedAria": "Seed-Code",
-    "stale": "Die Einstellungen wurden nach dem Erzeugen dieser Welt geändert. „Auf das Spiel anwenden“ installiert die oben gezeigte Welt; „Welt erzeugen“ erzeugt eine neue.",
+    "stale": "Die Einstellungen wurden nach dem Erzeugen dieser Welt geändert. „Auf das Spiel anwenden“ installiert die oben gezeigte Welt; „Erneut erzeugen“ erzeugt eine neue.",
     "apply": "Auf das Spiel anwenden",
     "randomizeAgain": "Erneut erzeugen",
     "restore": "Original wiederherstellen",
@@ -155,13 +155,13 @@
     },
     "transfer": {
       "title": "Austausch von Einstellungen",
-      "note": "Einstellungen als Text zwischen Computern übertragen oder per Seed-Code eine genaue Welt teilen und laden.",
+      "note": "Einstellungen als Text zwischen Computern übertragen oder per Seed-Code eine bestimmte Welt teilen und laden.",
       "noSeed": "Ein Preset enthält nie einen Seed und stellt daher nie eine bestimmte Welt wieder her. Dafür dient der Seed-Code.",
       "textTitle": "Einstellungen als Text"
     },
     "seed": {
       "title": "Seed-Code",
-      "note": "Eine genaue Welt teilen oder nachbauen.",
+      "note": "Eine bestimmte Welt teilen oder neu erzeugen.",
       "currentTitle": "Aktuelle Welt",
       "none": "Es wurde noch keine Welt erzeugt. Nach dem Erzeugen erscheint hier ihr Seed-Code.",
       "loadTitle": "Seed-Code laden",

@@ -101,7 +101,7 @@
     "normalReplacement": {
       "label": "Almindelige fjender erstattes med",
       "options": {
-        "none": "Intet (de bliver)",
+        "none": "Intet (de forbliver)",
         "normals": "Kun almindelige fjender",
         "bosses": "Kun bosser",
         "both": "Bosser eller almindelige fjender"

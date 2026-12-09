@@ -59,7 +59,7 @@
     },
     "shop": {
       "broad": "kaupassa myytävänä",
-      "exact": "kaupassa, alkuperäisessä pelissä kohteen ”{{owner}}” paikalla"
+      "exact": "kaupassa, alkuperäisessä pelissä esineen ”{{owner}}” paikalla"
     }
   },
   "cleanGame": "Alkuperäisessä pelissä: {{place}}",

@@ -116,7 +116,7 @@
         "choices": {
           "vanilla": "Jeder Schlüssel bleibt, wo das Spiel ihn platziert.",
           "shuffled": "Schlüssel wandern an andere Fundorte; eine Sicherheitsprüfung hält die Welt abschließbar.",
-          "race": "Wie „Gemischt“, aber Schlüssel und Embers liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen. Gut für Races.",
+          "race": "Wie „Gemischt“, aber Schlüssel und Glut liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen. Gut für Races.",
           "race-plus": "Wie Race Mode, aber die Welt kann Skips und Glitches erfordern (den Ziegendämon-Skip, den Siegel-Skip ...); ohne sie kann es zum Softlock kommen."
         }
       },
@@ -372,8 +372,8 @@
         "affects": "Boss-Ziehungen.",
         "limits": "Erfordert eingeschaltete „Boss-Randomisierung“.",
         "choices": {
-          "strong": "Gwyn wird zu 85 % der Zeit abgelehnt.",
-          "medium": "Gwyn wird zu 60 % der Zeit abgelehnt.",
+          "strong": "Gwyn wird in 85 % der Fälle abgelehnt.",
+          "medium": "Gwyn wird in 60 % der Fälle abgelehnt.",
           "none": "Gwyn wird nie abgelehnt."
         }
       }
@@ -429,7 +429,7 @@
       },
       "disconnected": {
         "short": "Der Weg durch ein Tor und zurück führt nicht an den Ausgangsort zurück.",
-        "what": "Normalerweise sind die beiden Seiten eines Nebeltors gepaart, sodass der Rückweg zum Ort führt, von dem der Weg kam. Mit dieser Option werden die beiden Seiten unabhängig voneinander randomisiert, sodass ein Tor, durch das der Weg kam, beim Umdrehen woandershin führen kann.",
+        "what": "Normalerweise sind die beiden Seiten eines Nebeltors gepaart, sodass der Rückweg zu dem Ort führt, von dem man gekommen ist. Mit dieser Option werden die beiden Seiten unabhängig voneinander randomisiert, sodass ein Tor, durch das man gekommen ist, beim Umdrehen woandershin führen kann.",
         "affects": "Wie Nebeltore verbunden sind.",
         "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
       },

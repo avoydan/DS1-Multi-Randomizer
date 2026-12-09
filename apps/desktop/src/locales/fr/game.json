@@ -9,12 +9,12 @@
   },
   "problem": {
     "notComplete": "Ce dossier ne ressemble pas à une installation complète de Dark Souls Remastered. Vérifiez l’intégrité des fichiers du jeu dans Steam, ou choisissez un autre dossier.",
-    "notVerified": "Dark Souls Remastered n’a pas pu être validé. Si vous avez utilisé d’autres randomiseurs dessus, vérifiez l’intégrité des fichiers du jeu dans Steam, puis réessayez.",
+    "notVerified": "Dark Souls Remastered n’a pas pu être validé. Si vous avez utilisé d’autres randomizers dessus, vérifiez l’intégrité des fichiers du jeu dans Steam, puis réessayez.",
     "cannotCheck": "Dark Souls Remastered n’a pas pu être vérifié. Redémarrez l’application et réessayez.",
     "invalid": "Ce dossier ne ressemble pas à Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered est en cours de vérification.",
     "version-changed": "Dark Souls Remastered a été mis à jour. Restaurez les fichiers d’origine du jeu, puis réessayez.",
-    "interrupted": "Une modification précédente du jeu a été interrompue. Utilisez « Restaurer le jeu d’origine » pour la réparer.",
+    "interrupted": "Une modification précédente du jeu a été interrompue. Utilisez « Restaurer le jeu d’origine » pour réparer le jeu.",
     "modified": "Certains fichiers du jeu ont été modifiés par un autre outil. Vérifiez l’intégrité des fichiers du jeu dans Steam, puis réessayez."
   },
   "useCopy": "Utiliser la copie dans {{path}}",
@@ -25,11 +25,11 @@
   "browse": "Parcourir",
   "useFolder": "Utiliser ce dossier",
   "components": {
-    "checking": "Vérification des randomiseurs…",
-    "preparing": "Préparation des randomiseurs…",
-    "ready": "Tous les randomiseurs sont prêts",
+    "checking": "Vérification des randomizers…",
+    "preparing": "Préparation des randomizers…",
+    "ready": "Tous les randomizers sont prêts",
     "readyNote": "Tous les composants nécessaires sont disponibles.",
-    "attention": "Les randomiseurs demandent votre attention",
+    "attention": "Les randomizers demandent votre attention",
     "retry": "Réessayer"
   }
 }

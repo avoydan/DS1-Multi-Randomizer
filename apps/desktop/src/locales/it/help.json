@@ -286,7 +286,7 @@
         "choices": {
           "classic": "I boss vengono mescolati tra le arene, come nelle versioni precedenti.",
           "bosses": "Ogni arena estrae il proprio boss; un boss può comparire più di una volta.",
-          "normals": "I tre primi scontri ricevono un nemico comune come corpo; ogni altro boss resta se stesso.",
+          "normals": "I primi tre scontri ricevono un nemico comune come corpo; ogni altro boss resta se stesso.",
           "both": "Quei tre scontri possono ricevere un nemico comune; ogni altra arena riceve un boss casuale."
         }
       },

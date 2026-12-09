@@ -8,14 +8,14 @@
     "problem": "Dark Souls Remastered krever oppmerksomhet"
   },
   "problem": {
-    "notComplete": "Denne mappen ser ikke ut som en komplett installasjon av Dark Souls Remastered. Verifiser spillfilene i Steam, eller velg en annen mappe.",
-    "notVerified": "Dark Souls Remastered kunne ikke verifiseres. Hvis det er brukt andre randomiseringsverktøy på spillet, verifiser spillfilene i Steam og prøv igjen.",
+    "notComplete": "Denne mappen ser ikke ut som en komplett installasjon av Dark Souls Remastered. Sjekk etter feil i spillfilene i Steam, eller velg en annen mappe.",
+    "notVerified": "Dark Souls Remastered kunne ikke verifiseres. Hvis det er brukt andre randomiseringsverktøy på spillet, sjekk etter feil i spillfilene i Steam og prøv igjen.",
     "cannotCheck": "Dark Souls Remastered kunne ikke sjekkes. Start appen på nytt og prøv igjen.",
     "invalid": "Denne mappen ser ikke ut som Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered blir sjekket.",
     "version-changed": "Dark Souls Remastered ble oppdatert. Gjenopprett de originale spillfilene, og prøv deretter igjen.",
     "interrupted": "En tidligere endring av spillet ble avbrutt. Bruk «Gjenopprett originalspill» for å reparere det.",
-    "modified": "Noen spillfiler ble endret av et annet verktøy. Verifiser spillfilene i Steam, og prøv deretter igjen."
+    "modified": "Noen spillfiler ble endret av et annet verktøy. Sjekk etter feil i spillfilene i Steam, og prøv deretter igjen."
   },
   "useCopy": "Bruk kopien i {{path}}",
   "selectFolder": "Velg spillmappe",

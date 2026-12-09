@@ -23,7 +23,7 @@
   "state": {
     "vanilla": "Votre jeu est dans son état d’origine et prêt à être randomisé.",
     "active": "Un jeu randomisé est appliqué. Restaurez le jeu d’origine avant de générer un nouveau monde.",
-    "interrupted": "Une modification précédente a été interrompue. Cliquez sur « Restaurer le jeu d’origine » pour la réparer.",
+    "interrupted": "Une modification précédente a été interrompue. Cliquez sur « Restaurer le jeu d’origine » pour réparer le jeu.",
     "version-changed": "Dark Souls Remastered a été mis à jour. Restaurez les fichiers d’origine du jeu, puis réessayez.",
     "modified": "Certains fichiers du jeu ont été modifiés par un autre outil. Vérifiez d’abord l’intégrité des fichiers du jeu dans Steam.",
     "invalid": "Ce dossier n’est pas une installation de Dark Souls Remastered.",
@@ -48,12 +48,12 @@
     "working": "Traitement en cours",
     "applying": "Application du jeu randomisé",
     "restoring": "Restauration du jeu d’origine",
-    "preparingFog": "Préparation du randomiseur de brume"
+    "preparingFog": "Préparation du randomizer de brume"
   },
   "progressAria": "Progression",
   "generationFailed": {
     "title": "Impossible de générer le monde",
-    "exhausted": "Les randomiseurs d’objets, d’ennemis et de brume n’ont pas trouvé de disposition valable après toutes les tentatives.",
+    "exhausted": "Les randomizers d’objets, d’ennemis et de brume n’ont pas trouvé de disposition valable après toutes les tentatives.",
     "hint": "Chaque tentative utilise une nouvelle seed. Vous pouvez réessayer, ou modifier les réglages de brume ou le réglage « Placement des clés ».",
     "worldKept": "Impossible de générer le nouveau monde. Le jeu actuellement appliqué est resté inchangé.",
     "retry": "Réessayer"
@@ -167,7 +167,7 @@
       "loadTitle": "Charger un code de seed",
       "loadExplain": "Collez un code. Ses réglages sont placés dans les options de votre jeu et le monde est généré automatiquement (le jeu d’origine est d’abord restauré si nécessaire).",
       "whatTitle": "Contenu d’un code de seed",
-      "whatText": "Le profil de génération, la seed maître et tous les réglages qui déterminent un monde. Il ne contient ni votre langue, ni l’onglet de catégorie ouvert, ni votre dossier de jeu. Le même code génère le même monde avec le même profil de génération."
+      "whatText": "Le profil de génération, la seed maître et tous les réglages qui déterminent un monde. Il ne contient ni la langue de l’application, ni l’onglet de catégorie ouvert, ni votre dossier de jeu. Le même code génère le même monde avec le même profil de génération."
     },
     "settings": {
       "title": "Réglages de l’app",

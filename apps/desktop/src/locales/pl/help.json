@@ -135,7 +135,7 @@
       "difficulty": {
         "short": "Jak mocno dobre przedmioty są trzymane z dala od łatwych miejsc.",
         "what": "Decyduje tylko, które z dozwolonych miejsc dany przedmiot woli; nigdy nie sprawia, że świata nie da się ukończyć. Uczciwy umieszcza przedmioty gdziekolwiek z równą szansą. Nieuczciwy trzyma pożądane przedmioty z dala od miejsc na widoku. Bardzo nieuczciwy je ukrywa i rzadko umieszcza we wczesnych obszarach. DS1TR ocenia przedmioty i miejsca własnymi regułami na podstawie danych gry, więc przybliża oryginalne narzędzie.",
-        "affects": "Gdzie leżą przedmioty w pulach, które włączyłeś (świat, dary, łupy, sklepy).",
+        "affects": "Gdzie leżą przedmioty w pulach, które są włączone (świat, dary, łupy, sklepy).",
         "limits": "Tryb wyścigu + jest zawsze Uczciwy.",
         "choices": {
           "fair": "Przedmioty mają równe szanse znaleźć się gdziekolwiek.",
@@ -146,7 +146,7 @@
       "soulItems": {
         "short": "Co dzieje się z duszami i duszami bossów jako przedmiotami.",
         "what": "Dusze, które można podnieść (Dusza zaginionego nieumarłego i inne), oraz dusze bossów też są przedmiotami. Zwykle są tasowane jak każdy inny przedmiot.",
-        "affects": "Przedmioty-dusze w pulach, które włączyłeś (świat, dary, łupy).",
+        "affects": "Przedmioty-dusze w pulach, które są włączone (świat, dary, łupy).",
         "limits": "Wymaga co najmniej jednej z opcji: Przedmioty leżące w świecie, Dary od NPC, Łupy z wrogów.",
         "choices": {
           "shuffled": "Dusze są tasowane jak każdy inny przedmiot.",
@@ -291,12 +291,12 @@
         }
       },
       "bossChanceBoss": {
-        "short": "Jak często obsługiwana arena bossa dostaje zwykłego przeciwnika zamiast bossa.",
-        "what": "Określa szansę, że na obsługiwanej arenie bossa pojawi się zwykły przeciwnik zamiast losowego bossa.",
+        "short": "Jak często obsługiwana arena bossa dostaje zwykłego wroga zamiast bossa.",
+        "what": "Określa szansę, że na obsługiwanej arenie bossa pojawi się zwykły wróg zamiast losowego bossa.",
         "affects": "Dotyczy wyłącznie obsługiwanych walk z bossami: Demon z Azylu, Demon taurus i Demon Capra. Pozostałe areny nadal otrzymują losowego bossa.",
-        "important": "Nawet jeśli pojawi się zwykły przeciwnik, walka nadal działa jako walka z bossem, z odpowiednimi mechanikami areny.",
+        "important": "Nawet jeśli pojawi się zwykły wróg, walka nadal działa jako walka z bossem, z odpowiednimi mechanikami areny.",
         "limits": "Wymaga ustawienia „Zamiana bossów” na „Bossowie lub zwykli wrogowie”.",
-        "example": "Przy 10% każda obsługiwana arena ma 10% szansy na zwykłego przeciwnika i 90% na losowego bossa."
+        "example": "Przy 10% każda obsługiwana arena ma 10% szansy na zwykłego wroga i 90% na losowego bossa."
       },
       "uniqueBosses": {
         "short": "Każdy boss zostaje użyty raz, zanim jakikolwiek pojawi się po raz drugi.",
@@ -306,10 +306,10 @@
       },
       "bossChanceNormal": {
         "short": "Jak często miejsce zwykłego wroga dostaje bossa zamiast zwykłego wroga.",
-        "what": "Określa szansę, że w miejscu zwykłego przeciwnika pojawi się boss zamiast innego zwykłego wroga.",
+        "what": "Określa szansę, że w miejscu zwykłego wroga pojawi się boss zamiast innego zwykłego wroga.",
         "affects": "Miejsca zwykłych wrogów.",
         "limits": "Działa, gdy „Zwykłych wrogów zastępuj” jest ustawione na „Bossami lub zwykłymi wrogami”. Nie gwarantuje dokładnego odsetka bossów: ograniczenia rozmiaru, trudności i limit modeli mogą uniemożliwić niektóre zamiany.",
-        "example": "Przy 10% każde kwalifikujące się miejsce zwykłego wroga ma 10% szansy na otrzymanie bossa. W pozostałych przypadkach losowany jest zwykły przeciwnik."
+        "example": "Przy 10% każde kwalifikujące się miejsce zwykłego wroga ma 10% szansy na otrzymanie bossa. W pozostałych przypadkach losowany jest zwykły wróg."
       },
       "roamingSouls": {
         "short": "Ile dusz daje wędrujący boss.",
@@ -428,8 +428,8 @@
         "limits": "Wymaga włączonego losowania przejść i mgieł oraz losowania zwykłych bram mgły lub bram mgły bossów."
       },
       "disconnected": {
-        "short": "Przejście przez bramę i powrót nie odprowadza cię tam, skąd przyszedłeś.",
-        "what": "Zwykle dwie strony bramy mgły są sparowane, więc powrót prowadzi do miejsca, z którego przyszedłeś. Przy tej opcji obie strony są losowane niezależnie, więc brama, przez którą przeszedłeś, może po odwróceniu się prowadzić gdzie indziej.",
+        "short": "Przejście przez bramę i powrót nie odprowadza cię tam, skąd przychodzisz.",
+        "what": "Zwykle dwie strony bramy mgły są sparowane, więc powrót prowadzi do miejsca, z którego przychodzisz. Przy tej opcji obie strony są losowane niezależnie, więc brama, przez którą przechodzisz, może po odwróceniu się prowadzić gdzie indziej.",
         "affects": "Jak łączą się bramy mgły.",
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       },
@@ -465,7 +465,7 @@
       },
       "gameLanguage": {
         "short": "Folder językowy, do którego zapisywane są dodatkowe komunikaty randomizera mgieł.",
-        "what": "Randomizer mgieł dodaje do gry kilka komunikatów zdarzeń. Są zapisywane do folderu języka, który tu wybierzesz, więc wybierz język, w którym działa Twoja gra. To część świata i jego Seed Code, niezależna od języka tej aplikacji.",
+        "what": "Randomizer mgieł dodaje do gry kilka komunikatów zdarzeń. Są zapisywane do folderu języka, który tu wybierzesz, więc wybierz język, w którym działa Twoja gra. To część świata i jego kodu seeda, niezależna od języka tej aplikacji.",
         "affects": "Tylko komunikaty dodane przez randomizer mgieł.",
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       }
@@ -479,7 +479,7 @@
       },
       "spoiler": {
         "short": "Zapisuje plik tekstowy z pełną listą tego, co wylosowano.",
-        "what": "Zapisuje plik tekstowy z każdym przedmiotem, wrogiem, bossem, darem, łupem i sklepem, które zostały zmienione, wraz z tym, co było przed i po. Arkusz podpowiedzi działa bez niego. Plik można przeczytać w Historii uruchomień.",
+        "what": "Zapisuje plik tekstowy z każdym przedmiotem, wrogiem, bossem, darem, łupem i sklepem, które zostały zmienione, wraz z tym, co było przed i po. Arkusz podpowiedzi działa bez niego. Plik można przeczytać w Historii losowań.",
         "affects": "Tylko to, czy ten plik jest zapisywany. Zdradza świat: otwieraj go tylko, jeśli chcesz wiedzieć.",
         "limits": "Nie zawiera połączeń randomizera mgieł."
       }

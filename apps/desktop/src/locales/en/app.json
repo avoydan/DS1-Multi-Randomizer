@@ -17,7 +17,7 @@
     "apply": "Apply preset",
     "exported": "Preset exported. Copy the text to share these settings.",
     "applied": "Preset applied. Review the settings, then click Generate world.",
-    "resetDone": "Settings restored to the defaults.",
+    "resetDone": "Settings reset to the recommended values.",
     "problemsLead": "The preset could not be applied. Technical details (in English):"
   },
   "state": {
@@ -142,10 +142,10 @@
     "game": {},
     "presets": {
       "title": "Saved settings",
-      "note": "Your current settings, ready to restore, export or share.",
+      "note": "Your current settings, ready to reset, export or share.",
       "currentTitle": "Current settings",
       "explain": "The settings you see in Your game are the current settings. Export them as text in Settings transfer, or return to the recommended settings here.",
-      "reset": "Restore recommended settings",
+      "reset": "Reset to recommended settings",
       "back": "Back to your game",
       "differenceTitle": "Preset or Seed Code?",
       "presetTerm": "Preset",
@@ -167,7 +167,7 @@
       "loadTitle": "Load a Seed Code",
       "loadExplain": "Paste a code. Its settings are put in the options of your game, and the world is generated automatically (the original game is restored first when needed).",
       "whatTitle": "What a Seed Code contains",
-      "whatText": "The generation profile, the master seed and every setting that decides a world. It does not contain your language, the open category tab or your game folder. The same code makes the same world with the same generation profile."
+      "whatText": "The generation profile, the master seed and every setting that decides a world. It does not contain the language of this app, the open category tab or your game folder. The same code makes the same world with the same generation profile."
     },
     "settings": {
       "title": "App settings",

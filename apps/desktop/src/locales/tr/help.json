@@ -110,7 +110,7 @@
       },
       "keyPlacement": {
         "short": "Oyunda ilerlemek için gereken anahtarların yer değiştirip değiştirmeyeceğini belirler.",
-        "what": "Anahtarlar, oyunun ilerlemek için gerek duyduğu eşyalardır (örneğin Basement Key, Master Key ve Crest of Artorias). Modlar bunları haritadaki başka toplama noktalarına taşır ve sonucu denetler; böylece her bölgeye ve Firelink Altar bölgesine ulaşılabilir kalır.",
+        "what": "Anahtarlar, oyunda ilerlemek için gereken eşyalardır (örneğin Basement Key, Master Key ve Crest of Artorias). Modlar bunları haritadaki başka toplama noktalarına taşır ve sonucu denetler; böylece her bölgeye ve Firelink Altar bölgesine ulaşılabilir kalır.",
         "affects": "Anahtar eşyaların yerleşimi. “Eşya zorluğu”, “Lordvessel yerleşimi” ve “Lord Soul yerleşimi” buna dayanır.",
         "limits": "“Haritada duran eşyalar” gerekir. “Race Mode +” her zaman “Adil” zorlukla çalışır. Sis randomizer açıkken “Race Mode +” da “Race Mode” gibi oluşturulur.",
         "choices": {
@@ -453,7 +453,7 @@
       },
       "requireLordSouls": {
         "short": "Kiln of the First Flame sonda kalır ve Lord Soul eşyalarını gerektirir.",
-        "what": "Açık: Kiln of the First Flame girişleri randomize edilmez; bu yüzden Kiln dünyanın sonunda kalır. Kapalı: girişleri de randomize edilir. (Dünyanın mantığında Lord Gwyn için tırmanış, Lordvessel eşyasını ve dört Lord Soul eşyasını gerektirir: Bed of Chaos, Nito, Seath ve Four Kings.)",
+        "what": "Açık: Kiln of the First Flame girişleri randomize edilmez; bu yüzden Kiln en sonda kalır. Kapalı: girişleri de randomize edilir. (Dünyanın mantığında Lord Gwyn için tırmanış, Lordvessel eşyasını ve dört Lord Soul eşyasını gerektirir: Bed of Chaos, Nito, Seath ve Four Kings.)",
         "affects": "Oyunun sonu.",
         "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır. “Lord Soul yerleşimi” ile ilgisi yoktur."
       },

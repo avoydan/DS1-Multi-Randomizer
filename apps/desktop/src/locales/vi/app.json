@@ -25,14 +25,14 @@
     "active": "Đang áp dụng một game đã ngẫu nhiên hóa. Hãy khôi phục game gốc trước khi tạo game ngẫu nhiên hóa mới.",
     "interrupted": "Một thay đổi trước đó đã bị gián đoạn. Nhấn “Khôi phục game gốc” để sửa chữa.",
     "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy khôi phục tệp game gốc, rồi thử lại.",
-    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Trước tiên hãy xác minh tệp game trong Steam.",
+    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Trước tiên hãy kiểm tra lại dữ liệu trò chơi trong Steam.",
     "invalid": "Thư mục này không phải bản cài đặt Dark Souls Remastered.",
     "no-snapshot": "Đang kiểm tra game...",
     "looking": "Đang tìm game..."
   },
   "phase": {
     "generated": "Sẵn sàng áp dụng",
-    "applied": "Game đã ngẫu nhiên hóa",
+    "applied": "Game đã ngẫu nhiên hóa",
     "repair": "Cần sửa chữa",
     "blocked": "Game của bạn",
     "working": "Đang xử lý",
@@ -63,9 +63,9 @@
     "chooseSettings": "Hãy chọn cài đặt, rồi nhấn “Tạo thế giới”.",
     "readyTitle": "Game ngẫu nhiên hóa đã sẵn sàng",
     "seedAria": "Mã seed",
-    "stale": "Cài đặt đã bị đổi sau khi thế giới này được tạo. “Áp dụng vào game” sẽ áp dụng thế giới hiển thị ở trên; “Tạo thế giới” tạo ra một thế giới mới.",
+    "stale": "Cài đặt đã thay đổi sau khi thế giới này được tạo. “Áp dụng vào game” sẽ áp dụng thế giới hiển thị ở trên; “Tạo thế giới mới” sẽ tạo ra một thế giới khác.",
     "apply": "Áp dụng vào game",
-    "randomizeAgain": "Tạo lại thế giới",
+    "randomizeAgain": "Tạo thế giới mới",
     "restore": "Khôi phục game gốc",
     "restoreShared": "Khôi phục và tạo thế giới",
     "pendingRestore": "Để tạo thế giới được chia sẻ, hãy khôi phục game gốc trước. Sau đó thế giới sẽ được tạo tự động.",
@@ -119,7 +119,7 @@
     "eyebrow": "GIỚI THIỆU & PHÁP LÝ",
     "title": "Phần mềm tự do theo giấy phép GPL-3.0-only",
     "copyright": "Bản quyền © 2026 những người đóng góp cho DS1 Multi Randomizer. Chương trình này hoàn toàn không có bảo hành. Được phép phân phối lại và sửa đổi theo GNU GPL phiên bản 3. Mã nguồn tương ứng và toàn văn giấy phép đi kèm mọi bản phát hành.",
-    "disclaimer": "Dự án không chính thức này không liên kết với FromSoftware hay Bandai Namco Entertainment. Chỉ dùng với bản cài đặt game của chính mình và chơi dữ liệu game đã sửa đổi ở chế độ ngoại tuyến.",
+    "disclaimer": "Dự án không chính thức này không liên kết với FromSoftware hay Bandai Namco Entertainment. Chỉ dùng với bản cài đặt game của chính mình và chơi game với dữ liệu đã sửa đổi ở chế độ ngoại tuyến.",
     "readLicense": "Đọc giấy phép GNU GPL v3"
   },
   "nav": {
@@ -141,10 +141,10 @@
     "game": {},
     "presets": {
       "title": "Cài đặt đã lưu",
-      "note": "Cài đặt hiện tại, sẵn sàng để khôi phục, xuất hoặc chia sẻ.",
+      "note": "Cài đặt hiện tại, sẵn sàng để đặt lại, xuất hoặc chia sẻ.",
       "currentTitle": "Cài đặt hiện tại",
       "explain": "Các cài đặt hiển thị trong mục Game của bạn chính là cài đặt hiện tại. Hãy xuất chúng thành văn bản trong mục Chuyển cài đặt, hoặc quay về cài đặt khuyến nghị tại đây.",
-      "reset": "Khôi phục cài đặt khuyến nghị",
+      "reset": "Đặt lại về cài đặt khuyến nghị",
       "back": "Quay lại game",
       "differenceTitle": "Preset hay mã seed?",
       "presetTerm": "Preset",
@@ -166,7 +166,7 @@
       "loadTitle": "Tải mã seed",
       "loadExplain": "Dán một mã. Các cài đặt của mã được đặt vào tùy chọn, và thế giới được tạo tự động (game gốc sẽ được khôi phục trước nếu cần).",
       "whatTitle": "Mã seed chứa gì",
-      "whatText": "Hồ sơ tạo, seed chính và mọi cài đặt quyết định một thế giới. Mã không chứa ngôn ngữ, thẻ nhóm đang mở hay thư mục game. Cùng một mã sẽ tạo ra cùng một thế giới với cùng một hồ sơ tạo."
+      "whatText": "Hồ sơ tạo, seed chính và mọi cài đặt quyết định một thế giới. Mã không chứa ngôn ngữ của ứng dụng, thẻ nhóm đang mở hay thư mục game. Cùng một mã sẽ tạo ra cùng một thế giới với cùng một hồ sơ tạo."
     },
     "settings": {
       "title": "Cài đặt ứng dụng",

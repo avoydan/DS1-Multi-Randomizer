@@ -8,7 +8,7 @@
   },
   "regenerate": "Regenerar archivos",
   "regenerateHint": "Los archivos generados se eliminaron. Esto vuelve a crear el mismo mundo.",
-  "applyPlay": "Aplicar / Jugar",
+  "applyPlay": "Aplicar al juego",
   "restoreFirst": "Restaura primero el juego original.",
   "viewSettings": "Ver ajustes",
   "viewSpoiler": "Ver archivo de spoilers",

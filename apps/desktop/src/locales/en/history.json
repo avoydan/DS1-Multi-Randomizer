@@ -8,7 +8,7 @@
   },
   "regenerate": "Regenerate files",
   "regenerateHint": "The generated files were cleaned up. This creates the same world again.",
-  "applyPlay": "Apply / Play",
+  "applyPlay": "Apply to game",
   "restoreFirst": "Restore the original game first.",
   "viewSettings": "View settings",
   "viewSpoiler": "View spoiler file",

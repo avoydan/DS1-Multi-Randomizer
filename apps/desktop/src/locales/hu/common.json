@@ -6,10 +6,10 @@
   "cancel": "Mégse",
   "close": "Bezárás",
   "launchGame": "Játék indítása",
-  "copySeed": "Világkód másolása",
+  "copySeed": "Seedkód másolása",
   "copied": "Másolva",
   "moreActions": "További műveletek",
-  "loadSeed": "Világkód betöltése",
+  "loadSeed": "Seedkód betöltése",
   "chips": {
     "items": "Tárgyak",
     "enemies": "Ellenségek",

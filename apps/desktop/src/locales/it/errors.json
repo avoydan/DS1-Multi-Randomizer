@@ -56,7 +56,7 @@
     "GAME_STATE_NOT_VANILLA": "Il gioco al momento non è originale. Ripristina prima il gioco originale.",
     "PRISTINE_COPY_DAMAGED": "I file originali salvati del gioco sono danneggiati, quindi non è stato modificato nulla. Verifica l’integrità dei file di gioco su Steam.",
     "ACTIVATION_FAILED": "Non è stato possibile applicare il gioco randomizzato e i file originali sono stati rimessi al loro posto.",
-    "ACTIVATION_INTERRUPTED": "L’applicazione al gioco è stata interrotta prima che fosse possibile annullarla. Clicca su “Ripristina gioco originale” per riparare il gioco.",
+    "ACTIVATION_INTERRUPTED": "L’operazione di applicazione al gioco è stata interrotta prima che fosse possibile annullarla. Clicca su “Ripristina gioco originale” per riparare il gioco.",
     "SNAPSHOT_STALE": "Il gioco è stato aggiornato da quando sono stati salvati i suoi file originali, quindi il ripristino potrebbe danneggiarlo. Verifica l’integrità dei file di gioco su Steam.",
     "RESTORE_INCOMPLETE": "Non è stato possibile ripristinare alcuni file del gioco. Clicca di nuovo su “Ripristina gioco originale”.",
     "CHECKSUM": "Questo codice seed non è valido o è danneggiato. Copialo di nuovo dalla persona che lo ha condiviso.",

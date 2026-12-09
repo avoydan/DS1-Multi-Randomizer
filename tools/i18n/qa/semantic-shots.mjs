@@ -85,6 +85,12 @@ for (const lang of langs) {
   });
   await sleep(350);
   await step('popup-menu', async () => { await shoot('05-popup-menu.png'); });
+  await step('history-apply', async () => {
+    await load('phase=ready&history=files', lang);
+    await click('.history-toggle'); await sleep(300);
+    await evaluate(`document.querySelector('.history')?.scrollIntoView({ block: 'start' })`); await sleep(250);
+    await shoot('20-history-apply.png');
+  });
   await step('tooltip', async () => {
     await load('phase=applied', lang);
     await click('#tab-combat'); await sleep(300);

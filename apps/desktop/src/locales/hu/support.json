@@ -5,14 +5,14 @@
     "contents": "Tartalma:",
     "files": {
       "summary": "a program, a játék és az utolsó világ olvasható összefoglalója",
-      "diagnostics": "ugyanezek az információk strukturált adatként (verziók, világkód, beállítások, újrapróbálkozások, időzítések)",
+      "diagnostics": "ugyanezek az információk strukturált adatként (verziók, seedkód, beállítások, újrapróbálkozások, időzítések)",
       "generation": "a futtatási jegyzék a csomagfájlok hashértékeivel, az utolsó műveletek összefoglalójával és az ellenőrzés okkódjaival",
       "logs": "a program naplójának, a háttérszolgáltatás naplójának és az utolsó randomizálás naplójának legújabb sorai",
       "release": "a build adatai (verzió, commit, aláírás állapota)"
     },
     "never": "Ami soha nincs benne: a Dark Souls Remastered fájljai vagy a belőlük generált bármely fájl, futtatható fájlok, tanúsítványok vagy kulcsok, környezeti változók, jelszavak, tokenek, sütik, böngészőadatok, illetve a játék mappája.",
-    "redaction": "Mentés előtt a program eltávolította a Windows-felhasználónevet, a számítógép nevét, a profil mappáit, a programadatokat, az ideiglenes mappát és a játék mappáját (ezek <USER>, <HOST>, <USER_DATA>, <TEMP> és <GAME_DIR> formában jelennek meg), valamint a jelszavakat, tokeneket, kulcsokat, sütiket, e-mail- és hálózati címeket. A világkód és a fájlhashek szándékosan megmaradnak. Ellenőrzéshez nézze át a fájlokat.",
-    "reproduce": "Ugyanennek a világnak az újralétrehozásához használja a „Világkód betöltése” funkciót a summary.txt fájlban lévő világkóddal. A generálási profil és a verziók a diagnostics.json fájlban találhatók."
+    "redaction": "Mentés előtt a program eltávolította a Windows-felhasználónevet, a számítógép nevét, a profil mappáit, a programadatokat, az ideiglenes mappát és a játék mappáját (ezek <USER>, <HOST>, <USER_DATA>, <TEMP> és <GAME_DIR> formában jelennek meg), valamint a jelszavakat, tokeneket, kulcsokat, sütiket, e-mail- és hálózati címeket. A seedkód és a fájlhashek szándékosan megmaradnak. Ellenőrzéshez nézze át a fájlokat.",
+    "reproduce": "Ugyanennek a világnak az újralétrehozásához használja a „Seedkód betöltése” funkciót a summary.txt fájlban lévő seedkóddal. A generálási profil és a verziók a diagnostics.json fájlban találhatók."
   },
   "ui": {
     "export": "Támogatási csomag exportálása",
