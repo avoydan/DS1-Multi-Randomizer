@@ -103,7 +103,7 @@ for (const file of jsxFiles) {
 // .ts text builders and the main process: string literals that read like sentences or labels (two words or more, letters, no code-looking content).
 const sentence = /^[A-Z][a-z]+(?:[ '][A-Za-z0-9,.:()'’\-/%+]+){1,}[.!?:]?$/u;
 const textBuilders = sourceFiles.filter((file) => (file.startsWith(path.join(desktop, 'src')) && file.endsWith('.ts'))
-  || file.startsWith(path.join(desktop, 'electron')));
+  || file.startsWith(path.join(desktop, 'electron'))).filter((file) => !file.endsWith('.generated.ts'));
 const candidateLiterals = [];
 for (const file of textBuilders) {
   const source = readFileSync(file, 'utf8');
