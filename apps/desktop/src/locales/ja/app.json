@@ -1,0 +1,236 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Dark Souls Remasteredのアイテム、敵、霧の扉をランダム化します。"
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizerのエンジンを起動できませんでした。アプリを閉じて、もう一度開いてください。それでも改善しない場合は、アプリをもう一度ダウンロードしてください。",
+    "details": "詳細"
+  },
+  "sections": {
+    "game": "ゲーム"
+  },
+  "preset": {
+    "aria": "設定プリセット",
+    "placeholder": "DS1TRプリセットをここに貼り付けるか、現在の設定をエクスポートしてください。",
+    "export": "現在の設定をエクスポート",
+    "apply": "プリセットを反映",
+    "exported": "プリセットをエクスポートしました。このテキストをコピーすると、設定を共有できます。",
+    "applied": "プリセットを反映しました。設定を確認してから、「ワールドを生成」をクリックしてください。",
+    "resetDone": "設定を推奨設定に戻しました。",
+    "problemsLead": "プリセットを反映できませんでした。技術的な詳細（英語）："
+  },
+  "state": {
+    "vanilla": "ゲームは元の状態で、ランダム化の準備ができています。",
+    "active": "ランダム化されたゲームが適用されています。新しいワールドを作る前に、元のゲームを復元してください。",
+    "interrupted": "以前の変更が中断されました。「元のゲームを復元」をクリックして修復してください。",
+    "version-changed": "Dark Souls Remasteredが更新されました。元のゲームファイルを復元してから、もう一度お試しください。",
+    "modified": "一部のゲームファイルが別のツールによって変更されています。先にSteamでゲームファイルの整合性を確認してください。",
+    "invalid": "このフォルダーはDark Souls Remasteredのインストール先ではありません。",
+    "no-snapshot": "ゲームを確認しています…",
+    "looking": "ゲームを探しています…"
+  },
+  "phase": {
+    "generated": "適用できます",
+    "applied": "ランダム化済みゲーム",
+    "repair": "修復が必要",
+    "blocked": "ゲーム",
+    "working": "処理中",
+    "ready": "ワールドを生成"
+  },
+  "progress": {
+    "checking": "ゲームを確認中",
+    "combined": "アイテムと敵をランダム化中",
+    "fog": "霧の扉とワープをランダム化中",
+    "working": "処理中"
+  },
+  "work": {
+    "working": "処理中",
+    "applying": "ランダム化されたゲームを適用中",
+    "restoring": "元のゲームを復元中",
+    "preparingFog": "霧ランダマイザーを準備中"
+  },
+  "progressAria": "進行状況",
+  "generationFailed": {
+    "title": "ワールドを作成できませんでした",
+    "exhausted": "アイテム・敵・霧のランダマイザーは、すべての試行で動作する配置を見つけられませんでした。",
+    "hint": "試行のたびに新しいシードが使われます。もう一度試すか、霧の設定や鍵の配置を変更してください。",
+    "worldKept": "新しいワールドを作成できませんでした。現在適用されているゲームは変更されていません。",
+    "retry": "もう一度試す"
+  },
+  "run": {
+    "randomize": "ワールドを生成",
+    "chooseSettings": "設定を選んでから、「ワールドを生成」をクリックしてください。",
+    "readyTitle": "ランダム化されたゲームの準備ができました",
+    "seedAria": "シードコード",
+    "stale": "このワールドを作成した後に、設定が変更されました。「ゲームに適用」は上に表示されているワールドを導入し、「ワールドを生成」は新しいワールドを作成します。",
+    "apply": "ゲームに適用",
+    "randomizeAgain": "もう一度生成",
+    "restore": "元のゲームを復元",
+    "restoreShared": "復元して共有ワールド作成",
+    "pendingRestore": "共有ワールドを作成するには、先に元のゲームを復元してください。復元後に自動的に作成されます。",
+    "pendingRepair": "共有ワールドを作成するには、先にゲームを修復してください。修復後に自動的に作成されます。",
+    "pendingBlocked": "共有ワールドは、ゲームの準備ができ次第、作成されます。"
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remasteredを確認しました。",
+    "worldReady": "ランダム化されたゲームの準備ができました。",
+    "seedCopied": "シードコードをコピーしました。",
+    "seedCopyFailed": "シードコードを選択して、Ctrl+Cでコピーしてください。",
+    "planDone": "パイプラインの計画を生成しました。予定されている拡張機能は、実装されるまで無効のままです。",
+    "failed": "問題が発生しました。"
+  },
+  "outcome": {
+    "applied": {
+      "text": "ランダム化されたゲームを適用しました。",
+      "sub": "Dark Souls Remasteredを起動できます。"
+    },
+    "restored": {
+      "text": "元のゲームを復元しました。",
+      "sub": "Dark Souls Remasteredは元のファイルに戻りました。"
+    }
+  },
+  "launch": {
+    "steam": "SteamからDark Souls Remasteredを起動しています…",
+    "executable": "Dark Souls Remasteredを起動しています…",
+    "failed": "Dark Souls Remasteredを起動できませんでした。Steamから起動してください。",
+    "noBridge": "SteamからDark Souls Remasteredを起動してください。"
+  },
+  "spoiler": {
+    "SPOILER_NONE": "このワールドにはネタバレファイルがありません。",
+    "SPOILER_UNAVAILABLE": "ネタバレファイルはもう利用できません。「ファイルを再生成」で、もう一度作成できます。",
+    "unreadable": "ネタバレファイルを読み取れませんでした。"
+  },
+  "advanced": {
+    "title": "ツール",
+    "preview": "ランダム化の計画をプレビュー",
+    "checkAgain": "ゲームファイルを再確認",
+    "internalSeed": "内部マスターシード：{{seed}}、生成プロファイル：{{profile}}",
+    "files_other": "ファイル：{{path}}（{{count}}個）",
+    "detailsAria": "詳細",
+    "nothing": "まだ表示できるものはありません。"
+  },
+  "plan": {
+    "title": "パイプラインのプレビュー",
+    "behaviorsAria": "選択中の設定の動作",
+    "disabled": "無効"
+  },
+  "legal": {
+    "eyebrow": "概要と法的情報",
+    "title": "GPL-3.0-onlyのフリーソフトウェア",
+    "copyright": "Copyright © 2026 DS1 Multi Randomizerの貢献者。このプログラムには一切の保証がありません。GNU GPLバージョン3に従って、再配布および改変できます。対応するソースコードと完全なライセンス文は、すべてのリリースに付属しています。",
+    "disclaimer": "この非公式プロジェクトは、FromSoftwareおよびBandai Namco Entertainmentとは関係ありません。ご自身のゲームのインストールでのみ使用し、改変したゲームデータはオフラインでプレイしてください。",
+    "readLicense": "GNU GPL v3ライセンスを読む"
+  },
+  "nav": {
+    "label": "ナビゲーション",
+    "game": "ゲーム",
+    "transfer": "設定の受け渡し",
+    "settings": "アプリ設定",
+    "about": "バージョン情報",
+    "version": "バージョン{{version}}",
+    "saved": "保存した設定",
+    "transferNote": "インポート／エクスポート"
+  },
+  "basic": {
+    "output": {
+      "warning": "このファイルを開くと、重要なアイテム、ボス、通路の場所が分かってしまうことがあります。結果を知りたい場合にのみ開いてください。"
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "保存した設定",
+      "note": "現在の設定です。復元、エクスポート、共有ができます。",
+      "currentTitle": "現在の設定",
+      "explain": "「ゲーム」に表示されている設定が、現在の設定です。「設定の受け渡し」でテキストとしてエクスポートするか、ここで推奨設定に戻せます。",
+      "reset": "推奨設定に戻す",
+      "back": "ゲームに戻る",
+      "differenceTitle": "プリセットとシードコードの違い",
+      "presetTerm": "プリセット",
+      "presetText": "設定だけです。プリセットを反映すると、オプションが変わるだけで、何も作成されません。その後の生成では、毎回新しいランダムシードで新しいワールドが作られます。",
+      "seedTerm": "シードコード",
+      "seedText": "特定の1つのワールドです。設定とシードがセットになっています。シードコードを読み込むと、その設定がオプションに入り、同じワールドがすぐに生成されます。"
+    },
+    "transfer": {
+      "title": "設定の受け渡し",
+      "note": "設定をテキストとして別のパソコンに移したり、シードコードで正確なワールドを共有・読み込みしたりできます。",
+      "noSeed": "プリセットにはシードが含まれないため、特定のワールドを再現することはありません。再現するには、シードコードを使ってください。",
+      "textTitle": "テキストとしての設定"
+    },
+    "seed": {
+      "title": "シードコード",
+      "note": "正確なワールドを共有したり、再現したりします。",
+      "currentTitle": "現在のワールド",
+      "none": "まだワールドが生成されていません。生成すると、そのシードコードがここに表示されます。",
+      "loadTitle": "シードコードを読み込む",
+      "loadExplain": "コードを貼り付けてください。その設定がゲームのオプションに入り、ワールドが自動的に生成されます（必要な場合は、先に元のゲームが復元されます）。",
+      "whatTitle": "シードコードの内容",
+      "whatText": "生成プロファイル、マスターシード、ワールドを決めるすべての設定が含まれます。言語、開いているカテゴリータブ、ゲームのフォルダーは含まれません。同じ生成プロファイルなら、同じコードから同じワールドが作られます。"
+    },
+    "settings": {
+      "title": "アプリ設定",
+      "note": "言語とツール。",
+      "languageTitle": "言語",
+      "languageNote": "このアプリの言語です。ワールドには影響せず、シードコードにも含まれません。",
+      "gameConveniencesTitle": "ゲームの便利機能",
+      "gameConveniencesNote": "ローカルのランチャー設定です。ワールドの生成やシードコードには影響しません。",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "いわゆる「git gud」（腕を磨け）が少し苦手ですか？新しいキャラクターが圧倒的に強い状態で始まるので、戦闘の成長を気にせずに、ランダム化されたワールドを探索できます。ランダム化されたワールドやシードコードには影響しません。",
+      "skillIssueOverrideNote": "Skill Issue Modeは、初期ステータス、初期装備、受け取るアイテムを上書きします（頭蓋ランタン、太陽虫、三人羽織のマスク、追加の指輪、回復用や補助用の消耗品の山が、開始時に一度だけ付与されます）。「初期クラスのステータス」「初期装備」「初期武器の種類」のオプションは、保存された値のままです。"
+    },
+    "about": {
+      "title": "バージョン情報",
+      "version": "バージョン{{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "設定カテゴリー",
+    "items": "アイテム",
+    "combat": "敵とボス",
+    "transitions": "通路と霧",
+    "world": "ワールドと結果",
+    "keys": "鍵と進行",
+    "extras": "その他"
+  },
+  "banner": {
+    "items": "アイテム、その配置と中身のランダム化。",
+    "combat": "通常の敵、その配置場所に入るもの、ボス部屋のボス。",
+    "transitions": "エリア間の通路、霧の扉、それに伴うルールのランダム化。",
+    "world": "ワールド全般のルール、結果の生成とプレビュー。",
+    "keys": "鍵アイテム、進行に必要な条件、ロックの解除。",
+    "progress": "クリア条件、必要条件、進行のロジック。",
+    "extras": "追加オプション、便利機能、標準外の改変。"
+  },
+  "panels": {
+    "advancedTitle": "詳細オプション",
+    "advancedNote": "より細かい制御と詳細なルール。",
+    "changed_other": "{{count}}件変更",
+    "combatRegular": "通常の敵",
+    "combatBosses": "ボス",
+    "itemsWhat": "ランダム化する対象",
+    "transitionsGates": "通路の種類",
+    "worldOutput": "結果とルール",
+    "worldSummary": "現在のワールド",
+    "keysKeys": "鍵アイテム",
+    "keysProgress": "進行",
+    "extrasClassic": "クラシックオプション",
+    "extrasGame": "プレイ時の設定",
+    "nothingHere": "現在、設定できる項目はありません。"
+  },
+  "reveal": {
+    "masterOff": "「{{setting}}」をオンにすると、そのオプションが表示されます。",
+    "blockedBy": "まだ表示されません：{{reason}}",
+    "open": "開く：{{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "ヒント",
+    "seedLabel": "シード：{{seed}}"
+  },
+  "history": {}
+}

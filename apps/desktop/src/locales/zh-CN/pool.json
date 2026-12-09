@@ -1,0 +1,21 @@
+{
+  "fullPool": "完整池：游戏中的每一种普通敌人。原始工具中的Boss和NPC条目暂不可用。",
+  "reading": "正在从原版游戏数据中读取敌人列表……",
+  "loadList": "加载敌人列表",
+  "selected": "已选择{{chosen}}种，共{{total}}种普通敌人。按体型等级0-5：{{sizes}}。",
+  "selectOne": "请至少选择一种敌人，或关闭自定义敌人池。",
+  "noFit_other": "在“仅限容得下的位置”下，有{{count}}个普通敌人位置没有足够小的已选敌人，将保持原样。",
+  "unknown_other": "有{{count}}个所选ID不在此游戏的数据中（{{ids}}）；生成将被拒绝。",
+  "removeThem": "移除这些",
+  "filterPlaceholder": "按模型或地图筛选",
+  "filterLabel": "筛选敌人",
+  "all": "全选",
+  "none": "全不选",
+  "reset": "重置",
+  "resetHint": "恢复为完整池",
+  "groupLabel": "普通敌人",
+  "meta": "体型{{size}} · 难度{{difficulty}} · {{slots}} · {{maps}}",
+  "slots_other": "{{count}}个位置",
+  "maps_other": "{{count}}张地图",
+  "noMatch": "没有符合筛选条件的敌人。"
+}

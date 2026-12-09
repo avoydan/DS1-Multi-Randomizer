@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remasteredが見つかりました",
+    "searching": "Dark Souls Remasteredを探しています…",
+    "checking": "Dark Souls Remasteredを確認しています…",
+    "choose": "Dark Souls Remasteredが複数見つかりました",
+    "missing": "Dark Souls Remasteredを自動では見つけられませんでした。",
+    "problem": "Dark Souls Remasteredの確認が必要です"
+  },
+  "problem": {
+    "notComplete": "このフォルダーは、Dark Souls Remasteredの完全なインストール先ではないようです。Steamでゲームファイルの整合性を確認するか、別のフォルダーを選んでください。",
+    "notVerified": "Dark Souls Remasteredを検証できませんでした。他のランダマイザーを使ったことがある場合は、Steamでゲームファイルの整合性を確認してから、もう一度お試しください。",
+    "cannotCheck": "Dark Souls Remasteredを確認できませんでした。アプリを再起動して、もう一度お試しください。",
+    "invalid": "このフォルダーはDark Souls Remasteredではないようです。",
+    "no-snapshot": "Dark Souls Remasteredを確認しています。",
+    "version-changed": "Dark Souls Remasteredが更新されました。元のゲームファイルを復元してから、もう一度お試しください。",
+    "interrupted": "ゲームへの以前の変更が中断されました。「元のゲームを復元」で修復してください。",
+    "modified": "一部のゲームファイルが別のツールによって変更されています。Steamでゲームファイルの整合性を確認してから、もう一度お試しください。"
+  },
+  "useCopy": "{{path}}のコピーを使う",
+  "selectFolder": "ゲームのフォルダーを選択",
+  "changeFolder": "ゲームのフォルダーを変更",
+  "folderPlaceholder": "Dark Souls Remasteredのフォルダーを入力するか、「参照」を使ってください",
+  "folderLabel": "Dark Souls Remasteredのフォルダー",
+  "browse": "参照",
+  "useFolder": "このフォルダーを使う",
+  "components": {
+    "checking": "ランダマイザーを確認しています…",
+    "preparing": "ランダマイザーを準備しています…",
+    "ready": "すべてのランダマイザーの準備ができました",
+    "readyNote": "必要なコンポーネントはすべて利用できます。",
+    "attention": "ランダマイザーの確認が必要です",
+    "retry": "再試行"
+  }
+}

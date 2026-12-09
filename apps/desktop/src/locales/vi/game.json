@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Đã tìm thấy Dark Souls Remastered",
+    "searching": "Đang tìm Dark Souls Remastered...",
+    "checking": "Đang kiểm tra Dark Souls Remastered...",
+    "choose": "Tìm thấy nhiều hơn một bản Dark Souls Remastered",
+    "missing": "Không thể tự động tìm thấy Dark Souls Remastered.",
+    "problem": "Dark Souls Remastered cần được chú ý"
+  },
+  "problem": {
+    "notComplete": "Thư mục này không giống một bản cài đặt Dark Souls Remastered đầy đủ. Hãy xác minh tệp game trong Steam, hoặc chọn thư mục khác.",
+    "notVerified": "Không thể xác minh Dark Souls Remastered. Nếu đã dùng các trình ngẫu nhiên hóa khác trên game này, hãy xác minh tệp game trong Steam rồi thử lại.",
+    "cannotCheck": "Không thể kiểm tra Dark Souls Remastered. Hãy khởi động lại ứng dụng rồi thử lại.",
+    "invalid": "Thư mục này không giống Dark Souls Remastered.",
+    "no-snapshot": "Đang kiểm tra Dark Souls Remastered.",
+    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy khôi phục tệp game gốc, rồi thử lại.",
+    "interrupted": "Một thay đổi trước đó đối với game đã bị gián đoạn. Dùng “Khôi phục game gốc” để sửa chữa.",
+    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Hãy xác minh tệp game trong Steam, rồi thử lại."
+  },
+  "useCopy": "Dùng bản trong {{path}}",
+  "selectFolder": "Chọn thư mục game",
+  "changeFolder": "Đổi thư mục game",
+  "folderPlaceholder": "Nhập thư mục Dark Souls Remastered, hoặc dùng Duyệt",
+  "folderLabel": "Thư mục Dark Souls Remastered",
+  "browse": "Duyệt",
+  "useFolder": "Dùng thư mục này",
+  "components": {
+    "checking": "Đang kiểm tra các trình ngẫu nhiên hóa...",
+    "preparing": "Đang chuẩn bị các trình ngẫu nhiên hóa...",
+    "ready": "Mọi trình ngẫu nhiên hóa đã sẵn sàng",
+    "readyNote": "Tất cả thành phần cần thiết đều khả dụng.",
+    "attention": "Các trình ngẫu nhiên hóa cần được chú ý",
+    "retry": "Thử lại"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "เลือกโฟลเดอร์ Dark Souls Remastered",
+  "saveFileTitle": "บันทึกไฟล์",
+  "startupFailedTitle": "แอปเดสก์ท็อปเริ่มทำงานไม่สำเร็จ",
+  "backendTimeout": "แบ็กเอนด์เริ่มทำงานไม่ทันเวลา ให้ตรวจสอบไฟล์รันไทม์ที่มากับแอป",
+  "backendCannotStart": "เริ่มแบ็กเอนด์ไม่ได้: {{reason}}",
+  "backendExited": "แบ็กเอนด์หยุดทำงานด้วยรหัส {{code}}"
+}

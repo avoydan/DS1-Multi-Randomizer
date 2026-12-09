@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "語言",
+    "auto": "自動"
+  },
+  "cancel": "取消",
+  "close": "關閉",
+  "launchGame": "啟動遊戲",
+  "copySeed": "複製種子碼",
+  "copied": "已複製",
+  "moreActions": "更多動作",
+  "loadSeed": "載入種子碼",
+  "chips": {
+    "items": "道具",
+    "enemies": "敵人",
+    "bosses": "頭目",
+    "fog": "霧門",
+    "dlc": "DLC"
+  }
+}

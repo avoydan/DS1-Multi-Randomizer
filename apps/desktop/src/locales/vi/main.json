@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Chọn thư mục Dark Souls Remastered",
+  "saveFileTitle": "Lưu tệp",
+  "startupFailedTitle": "Không khởi động được ứng dụng máy tính",
+  "backendTimeout": "Backend khởi động quá thời gian chờ. Hãy kiểm tra các tệp runtime đã đóng gói.",
+  "backendCannotStart": "Không thể khởi động backend: {{reason}}",
+  "backendExited": "Backend đã thoát với mã {{code}}."
+}

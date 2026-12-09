@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "道具與敵人",
+    "fog": "霧門隨機化工具"
+  },
+  "modes": {
+    "source": "原始碼",
+    "executable": "程式",
+    "missing": "缺少"
+  },
+  "details": {
+    "ready": "已偵測到封裝的執行階段檔案。",
+    "source": "已偵測到原始碼；此工作區中的配接器橋接尚未就緒。",
+    "executable": "已偵測到可執行檔；此工作區中的橋接尚未就緒。",
+    "missing": "缺少引擎檔案；請重新安裝桌面應用程式。"
+  },
+  "labels": {
+    "items": "道具",
+    "soulItems": "靈魂道具",
+    "keyItems": "關鍵道具",
+    "lordvessel": "王器",
+    "lordSouls": "王的靈魂",
+    "itemDifficulty": "道具難度",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "敵人配置",
+    "enemiesAndBosses": "敵人與頭目",
+    "fogRandomizer": "霧門隨機化工具"
+  },
+  "pools": {
+    "worldItems": "地圖上的道具",
+    "npcGifts": "NPC贈禮",
+    "enemyDrops": "敵人掉落物",
+    "shops": "商店"
+  },
+  "values": {
+    "notRandomized": "未隨機化",
+    "itemsShuffled": "已打亂：{{pools}}",
+    "itemsExtrasOnly": "僅限所選的額外項目（未開啟任何道具池）",
+    "souls": {
+      "noEffect": "無作用（請開啟地圖上的道具、NPC贈禮或敵人掉落物）",
+      "shuffled": "已打亂（較小的靈魂隨其他道具移動；頭目靈魂仍留在各自的頭目身上）",
+      "replaced": "已替換（較小的靈魂變成其他消耗品）",
+      "transposed": "已轉換（頭目靈魂加入道具池，每個有75%的機率變成以該靈魂製成的武器）"
+    },
+    "keys": {
+      "vanilla": "維持遊戲原本的位置（進度道具受到保護）",
+      "shuffled": "已打亂（依世界圖，以經過安全性檢查的填入方式配置：每個區域都可到達，且能到達傳火祭壇；贈禮、商店與掉落物絕不會放置關鍵道具）",
+      "race": "Race Mode（關鍵道具與餘燼只會出現在頭目獎勵、寶箱，以及關鍵道具原本所在的位置；同樣適用上述安全性檢查）",
+      "race-plus": "Race Mode +（與Race Mode相同，但世界可能需要略過與漏洞才能通關，例如山羊頭惡魔略過或封印略過；沒有它們可能會陷入無法繼續的狀態）"
+    },
+    "vessel": {
+      "vanilla": "維持遊戲原本的位置（由Gwynevere給予）",
+      "shuffled": "與關鍵道具一同打亂（Gwynevere會改為給予道具池中的其他道具）"
+    },
+    "lordSouls": {
+      "vanilla": "維持遊戲原本的位置（四位王的獎勵）",
+      "shuffled": "與關鍵道具一同打亂（四個獎勵會移到其他拾取點，而四位王則會掉落其他道具）"
+    },
+    "difficulty": {
+      "fair": "公平（道具放在任何位置的機會均等）",
+      "unfair": "不公平（搶手的道具不會放在顯眼處）",
+      "very-unfair": "極不公平（搶手的道具會被藏起來，且很少出現在前期區域）"
+    },
+    "laundromatOn": "開啟（NPC角色會穿上其他NPC穿的防具；只有外觀與防具數值會改變）",
+    "placement": {
+      "sampling": "取樣（每個位置各自選擇相容的替換對象）",
+      "permutation": "經典排列（打亂現有的敵人）"
+    },
+    "on": "開啟",
+    "off": "關閉"
+  }
+}

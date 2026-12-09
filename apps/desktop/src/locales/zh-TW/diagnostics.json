@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - 診斷",
+  "section": {
+    "summary": "摘要",
+    "technical": "技術詳細資料"
+  },
+  "field": {
+    "application": "應用程式",
+    "installMode": "安裝方式",
+    "signing": "簽章",
+    "game": "遊戲",
+    "snapshot": "已儲存的原版檔案",
+    "seedCode": "種子碼",
+    "worldStatus": "世界狀態",
+    "created": "世界產生時間",
+    "world": "世界",
+    "lastGeneration": "最近一次隨機化",
+    "lastApply": "最近一次套用",
+    "lastRestore": "最近一次還原",
+    "resolvedFailure": "先前的失敗（已被之後的成功解決）",
+    "code": "原因代碼",
+    "stage": "階段",
+    "operationId": "操作ID",
+    "versions": "版本",
+    "profile": "產生設定檔",
+    "engines": "引擎",
+    "commit": "建置提交（commit）",
+    "platform": "平台",
+    "masterSeed": "主種子",
+    "runId": "執行ID",
+    "package": "產生的套件（檔案數／大小／清單雜湊）",
+    "fog": "霧門隨機化工具",
+    "timings": "各階段耗時",
+    "events": "記錄事件"
+  },
+  "fogFirstAttempt": "第一次嘗試即通過",
+  "fogRetried": "霧門產生在嘗試{{attempts}}次後成功（被拒絕並重試：道具與敵人{{combined}}次，霧門{{fog}}次）",
+  "operation": {
+    "none": "尚無",
+    "running": "執行中",
+    "ok": "成功",
+    "failed": "失敗"
+  },
+  "installMode": {
+    "installed": "已安裝",
+    "portable": "可攜式",
+    "development": "開發版",
+    "unknown": "未知"
+  },
+  "signing": {
+    "signed": "已簽署",
+    "unsigned": "未簽署（開發版）",
+    "unknown": "未知"
+  },
+  "gameState": {
+    "vanilla": "原版，可進行隨機化",
+    "active": "已套用隨機化遊戲",
+    "interrupted": "變更被中斷（需要修復）",
+    "version-changed": "自儲存原版檔案之後已更新",
+    "modified": "已被其他工具變更",
+    "invalid": "不是Dark Souls Remastered資料夾",
+    "no-snapshot": "尚未檢查",
+    "unknown": "未檢查"
+  },
+  "worldStatus": {
+    "generated": "已產生",
+    "applied": "已套用",
+    "restored": "已還原"
+  },
+  "yes": "是",
+  "no": "否",
+  "noWorld": "尚無世界",
+  "panel": {
+    "title": "診斷與支援",
+    "intro": "此安裝、遊戲與最近一個世界的摘要，用於找出問題。不包含資料夾名稱與個人資料。",
+    "loading": "正在收集診斷資料…",
+    "failed": "無法收集診斷資料。",
+    "technicalToggle": "技術詳細資料",
+    "copy": "複製診斷資料",
+    "copied": "已複製診斷資料。",
+    "copyFailed": "請選取「技術詳細資料」下的文字，並以Ctrl+C複製。",
+    "refresh": "重新整理",
+    "healthy": "一切看起來正常。",
+    "lastFailure": "最近一次操作失敗。",
+    "forWorld": "世界{{seed}}的診斷資料"
+  }
+}

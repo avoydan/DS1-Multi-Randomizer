@@ -100,13 +100,13 @@
     "wrongType": "The option {{option}} has a value of the wrong kind.",
     "masterSeedRequired": "The preset has no master seed.",
     "invalidChoice": "A setting has a value this version does not know.",
-    "racePlusFair": "Race Mode + is only available with Fair item difficulty.",
-    "keysNeedWorldItems": "Key placement needs Items and World items to be on.",
+    "racePlusFair": "“Race Mode +” is only available when “Item difficulty” is “Fair”.",
+    "keysNeedWorldItems": "Key placement needs “Item randomization” and “Items lying in the world” to be on.",
     "keysProtected": "Key placement and protected-item randomization cannot be combined.",
-    "lordNeedsKeys": "The Lordvessel and Lord Souls switches need Key placement other than Vanilla.",
+    "lordNeedsKeys": "“Lordvessel placement” and “Lord Soul placement” need “Key placement” to be set to something other than “Original”.",
     "protectedBlocked": "Protected-item randomization is not available yet.",
     "dlcWithFog": "DLC content can only be left out when the fog randomizer is off: the fog randomizer always includes the DLC areas.",
-    "randomStart": "A random start needs boss fogs or traversable fogs to be on.",
+    "randomStart": "“Random start” needs “Boss fog gates” or “Ordinary fog gates” to be on.",
     "nothingEnabled": "Turn on at least one of items, enemies, bosses or the fog randomizer."
   }
 }

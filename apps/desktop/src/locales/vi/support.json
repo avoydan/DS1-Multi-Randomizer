@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Gói hỗ trợ",
+    "what": "Tệp nén này do DS1 Multi Randomizer tạo ra để người khác có thể giúp xử lý sự cố. Không có gì được gửi đi đâu cả: nơi lưu do người dùng tự chọn và người nhận do người dùng tự quyết định. Hãy mở summary.txt trước.",
+    "contents": "Bên trong có:",
+    "files": {
+      "summary": "bản tóm tắt dễ đọc về ứng dụng, game và thế giới gần nhất",
+      "diagnostics": "cùng thông tin đó dưới dạng dữ liệu có cấu trúc (phiên bản, mã seed, cài đặt, số lần thử lại, thời gian)",
+      "generation": "manifest của lần tạo cùng hash của các tệp trong gói, tóm tắt các thao tác gần nhất và mã lý do của bước kiểm tra",
+      "logs": "các dòng mới nhất của nhật ký ứng dụng, nhật ký backend và nhật ký của lần ngẫu nhiên hóa gần nhất",
+      "release": "thông tin bản dựng (phiên bản, commit, trạng thái chữ ký)"
+    },
+    "never": "Những thứ không bao giờ có trong đó: tệp Dark Souls Remastered hay bất kỳ tệp nào được tạo từ chúng, tệp thực thi, chứng chỉ hoặc khóa, biến môi trường, mật khẩu, token, cookie, dữ liệu trình duyệt, hoặc thư mục game.",
+    "redaction": "Trước khi lưu, ứng dụng đã xóa tên người dùng Windows, tên máy tính, các thư mục trong hồ sơ người dùng, dữ liệu ứng dụng, thư mục tạm và thư mục game (chúng xuất hiện dưới dạng <USER>, <HOST>, <USER_DATA>, <TEMP> và <GAME_DIR>), cùng mật khẩu, token, khóa, cookie, địa chỉ e-mail và địa chỉ mạng. Mã seed và hash của các tệp được giữ lại có chủ ý. Có thể xem qua các tệp để tự kiểm tra.",
+    "reproduce": "Để tạo lại đúng thế giới đó: dùng “Tải mã seed” với mã seed trong summary.txt. Hồ sơ tạo và các phiên bản nằm trong diagnostics.json."
+  },
+  "ui": {
+    "export": "Xuất gói hỗ trợ",
+    "exporting": "Đang chuẩn bị gói hỗ trợ...",
+    "saved": "Đã lưu: {{name}} ({{count}} tệp, {{size}})",
+    "cancelled": "Đã hủy xuất.",
+    "failed": "Không thể tạo gói hỗ trợ.",
+    "note": "Tệp ZIP gồm bản tóm tắt, dữ liệu chẩn đoán có cấu trúc, các dòng nhật ký mới nhất và manifest của thế giới gần nhất. Không có tệp game, không có thư mục cá nhân; thông tin bí mật được xóa trước khi lưu."
+  }
+}

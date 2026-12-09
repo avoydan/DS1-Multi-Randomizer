@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "道具隨機化"
+    },
+    "worldItems": {
+      "label": "地圖上的道具"
+    },
+    "progressionLogic": {
+      "label": "保護進度贈禮與商店商品"
+    },
+    "npcGifts": {
+      "label": "NPC贈禮"
+    },
+    "enemyDrops": {
+      "label": "敵人掉落物"
+    },
+    "guaranteedDrops": {
+      "label": "敵人必定掉落物品"
+    },
+    "shops": {
+      "label": "商店"
+    },
+    "startingClass": {
+      "label": "起始職業屬性"
+    },
+    "startingEquipment": {
+      "label": "起始裝備"
+    },
+    "startingItems": {
+      "label": "起始武器類型",
+      "options": {
+        "shield-1h": "盾牌與單手武器",
+        "shield-2h": "盾牌與單手或雙手武器",
+        "mixed-pool": "左手可持任何武器"
+      }
+    },
+    "keyPlacement": {
+      "label": "關鍵道具配置",
+      "options": {
+        "vanilla": "原版",
+        "shuffled": "打亂",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "王器配置"
+    },
+    "lordSouls": {
+      "label": "王的靈魂配置"
+    },
+    "difficulty": {
+      "label": "道具難度",
+      "options": {
+        "fair": "公平",
+        "unfair": "不公平",
+        "very-unfair": "極不公平"
+      }
+    },
+    "soulItems": {
+      "label": "靈魂道具",
+      "options": {
+        "shuffled": "與其他道具一同打亂",
+        "replaced": "較小的靈魂變成其他道具",
+        "transposed": "頭目靈魂可能變成武器"
+      }
+    },
+    "fashionSouls": {
+      "label": "拆分防具套裝"
+    },
+    "laundromat": {
+      "label": "NPC服裝"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "敵人隨機化"
+    },
+    "regular": {
+      "label": "一般敵人"
+    },
+    "scaling": {
+      "label": "敵人強度調整",
+      "options": {
+        "vanilla": "自身強度",
+        "area": "依區域",
+        "progressive": "漸進"
+      }
+    },
+    "algorithm": {
+      "label": "配置方式",
+      "options": {
+        "sampling-v1": "為每個位置選擇替換對象",
+        "permutation-v1": "打亂現有敵人"
+      }
+    },
+    "replacementChance": {
+      "label": "替換機率"
+    },
+    "normalReplacement": {
+      "label": "一般敵人替換為",
+      "options": {
+        "none": "無（維持原樣）",
+        "normals": "僅一般敵人",
+        "bosses": "僅頭目",
+        "both": "頭目或一般敵人"
+      }
+    },
+    "fit": {
+      "label": "替換對象的體型",
+      "options": {
+        "fits": "僅限放得下的位置",
+        "anywhere": "任何位置",
+        "anywhere-except-npcs": "任何位置（NPC位置除外）"
+      }
+    },
+    "difficultyMode": {
+      "label": "難度對應",
+      "options": {
+        "curve-easy-asylum": "相近難度，北方不死院較簡單",
+        "curve": "相近難度",
+        "random-easy-asylum": "隨機，北方不死院較簡單",
+        "random": "完全隨機"
+      }
+    },
+    "strictness": {
+      "label": "對應嚴格度",
+      "options": {
+        "strict": "嚴格",
+        "loose": "稍微寬鬆",
+        "very-loose": "非常寬鬆"
+      }
+    },
+    "typeReplacement": {
+      "label": "依種類替換",
+      "options": {
+        "enabled": "同種類使用相同替換",
+        "enabled-except-roaming-bosses": "相同，遊走頭目除外",
+        "disabled": "各位置各自替換"
+      }
+    },
+    "customPool": {
+      "label": "自訂敵人池"
+    },
+    "bosses": {
+      "label": "頭目隨機化"
+    },
+    "bossReplacement": {
+      "label": "頭目替換",
+      "options": {
+        "classic": "在頭目房之間打亂",
+        "bosses": "隨機頭目",
+        "normals": "前期戰鬥改用一般敵人",
+        "both": "頭目或一般敵人"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "頭目替換為一般敵人的機率"
+    },
+    "uniqueBosses": {
+      "label": "每個頭目先各用一次"
+    },
+    "bossChanceNormal": {
+      "label": "一般敵人替換為頭目的機率"
+    },
+    "roamingSouls": {
+      "label": "遊走頭目的靈魂"
+    },
+    "roamingDead": {
+      "label": "遊走頭目不再復活"
+    },
+    "mimics": {
+      "label": "替換Mimic"
+    },
+    "hostileNpcs": {
+      "label": "敵對NPC"
+    },
+    "mosquitoes": {
+      "label": "替換會重生的蚊子"
+    },
+    "sameEnemy": {
+      "label": "禁止替換成同種類"
+    },
+    "pinwheel": {
+      "label": "保留三人屍術師，替換其分身"
+    },
+    "gargoyle": {
+      "label": "第二隻守鐘的石像鬼",
+      "options": {
+        "replace": "替換為其他頭目",
+        "keep": "保留",
+        "single-boss": "移除（舊版DS1TR行為）"
+      }
+    },
+    "gwyn": {
+      "label": "烏薪王葛溫作為替換頭目",
+      "options": {
+        "strong": "稀少（85%機率被排除）",
+        "medium": "較不稀少（60%機率被排除）",
+        "none": "無限制"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "通道與霧門隨機化"
+    },
+    "traversable": {
+      "label": "一般霧門"
+    },
+    "bossFogs": {
+      "label": "頭目霧門"
+    },
+    "warps": {
+      "label": "地點之間的傳送"
+    },
+    "majorPvp": {
+      "label": "主要PvP霧門"
+    },
+    "minorPvp": {
+      "label": "次要PvP霧門"
+    },
+    "lordvesselGates": {
+      "label": "金色王器霧門"
+    },
+    "randomStart": {
+      "label": "隨機起點"
+    },
+    "disconnected": {
+      "label": "兩側不成對的霧門"
+    },
+    "noFall": {
+      "label": "渾沌的溫床免墜落"
+    },
+    "scaling": {
+      "label": "依與起點的距離調整強度"
+    },
+    "glitched": {
+      "label": "允許略過與漏洞"
+    },
+    "requireLordSouls": {
+      "label": "需要王的靈魂"
+    },
+    "pacifist": {
+      "label": "和平模式"
+    },
+    "gameLanguage": {
+      "label": "霧門訊息語言",
+      "options": {
+        "ENGLISH": "英文",
+        "FRENCH": "法文",
+        "GERMAN": "德文",
+        "ITALIAN": "義大利文",
+        "JAPANESE": "日文",
+        "KOREAN": "韓文",
+        "NSPANISH": "拉丁美洲西班牙文",
+        "POLISH": "波蘭文",
+        "PORTUGUESE": "葡萄牙文",
+        "RUSSIAN": "俄文",
+        "SCHINESE": "簡體中文",
+        "SPANISH": "西班牙文",
+        "TCHINESE": "繁體中文"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "包含DLC內容"
+    },
+    "spoiler": {
+      "label": "儲存劇透檔案"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "action": {
+    "view": "查看提示",
+    "export": "导出提示",
+    "unavailable": "此世界没有提示数据。"
+  },
+  "levels": {
+    "low": {
+      "name": "少量剧透",
+      "description": "只包含最重要的进度道具（关键道具、王器、王的灵魂），并且只给出每件所在的大致区域或地点类型。"
+    },
+    "progression": {
+      "name": "进度道具",
+      "description": "每件进度道具，以及它所在的确切地点名称。"
+    },
+    "full": {
+      "name": "完整剧透",
+      "description": "每一处道具放置：它现在在哪里、在原版游戏中在哪里，以及是哪种道具。"
+    }
+  },
+  "sections": {
+    "keys": "关键道具",
+    "lord": "王器和王的灵魂",
+    "progression": "其他进度道具",
+    "bossSouls": "Boss灵魂",
+    "other": "其他道具"
+  },
+  "summary": {
+    "items": "道具",
+    "enemies": "敌人",
+    "bosses": "Boss",
+    "fog": "雾门随机器",
+    "keyPlacement": "关键道具放置",
+    "itemDifficulty": "道具难度",
+    "soulItems": "灵魂类道具",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "敌人放置算法",
+    "gameLanguage": "雾门消息的语言",
+    "dlc": "DLC内容"
+  },
+  "on": "开启",
+  "off": "关闭",
+  "where": {
+    "world": {
+      "broad": "位于{{area}}",
+      "exact": "{{area}}，即原版游戏中{{former}}所在的拾取点"
+    },
+    "boss": {
+      "broad": "作为Boss奖励",
+      "exact": "作为Boss奖励（原版游戏中该奖励是{{owner}}）"
+    },
+    "gift": {
+      "broad": "由NPC给予",
+      "exact": "作为NPC赠礼（原版游戏中该赠礼是{{owner}}）"
+    },
+    "enemy": {
+      "broad": "由敌人掉落",
+      "exact": "作为敌人掉落（原版游戏中该掉落是{{owner}}）"
+    },
+    "shop": {
+      "broad": "在商店出售",
+      "exact": "在商店出售，取代原版游戏中的{{owner}}"
+    }
+  },
+  "cleanGame": "原版游戏中：{{place}}",
+  "note": {
+    "transposed": "用{{soul}}制作的武器。"
+  },
+  "empty": "此世界没有可列出的道具放置。",
+  "export": {
+    "title": "DS1 Multi Randomizer - 提示表",
+    "seedCode": "种子码",
+    "profile": "生成配置",
+    "created": "世界创建时间",
+    "level": "剧透等级",
+    "language": "语言",
+    "settings": "世界设置",
+    "footer": "由DS1 Multi Randomizer生成。此表含有剧透。它不是攻略，也不会更改游戏中的任何内容。"
+  },
+  "viewer": {
+    "title": "提示表",
+    "close": "关闭",
+    "loading": "正在加载提示表……",
+    "unavailable": "此世界没有可用的提示表。它是在提示表功能出现之前生成的，数据已不存在。请使用“重新生成文件”再次创建该世界。",
+    "spoilerWarning": "此表含有剧透。切换等级只会改变显示的内容；世界不会改变。",
+    "level": "剧透等级",
+    "search": "搜索",
+    "searchPlaceholder": "道具、区域、Boss或NPC",
+    "noMatch": "没有与搜索匹配的内容。",
+    "count_other": "{{count}}条提示",
+    "exportTitle": "导出",
+    "exportLanguage": "导出所用语言",
+    "exportCurrent": "当前程序语言（{{language}}）",
+    "exportHtml": "导出HTML",
+    "exportTxt": "导出TXT",
+    "exportJson": "导出JSON",
+    "exported": "已保存：{{name}}",
+    "exportFailed": "无法保存文件。",
+    "exportCancelled": "已取消导出。",
+    "exportNote": "导出的内容采用此处选择的剧透等级。HTML可在任何浏览器中打开，且可离线使用。",
+    "unhintable_other": "有{{count}}处放置无法描述，未列出。"
+  },
+  "noProgression": "在这些设置下，没有移动任何关键道具或其他进度道具：它们都在游戏原本放置的位置。选择“完整剧透”可查看每一处放置。"
+}

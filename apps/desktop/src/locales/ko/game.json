@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered를 찾았습니다",
+    "searching": "Dark Souls Remastered를 찾는 중...",
+    "checking": "Dark Souls Remastered를 확인하는 중...",
+    "choose": "Dark Souls Remastered 설치본이 둘 이상 발견되었습니다",
+    "missing": "Dark Souls Remastered를 자동으로 찾지 못했습니다.",
+    "problem": "Dark Souls Remastered에 조치가 필요합니다"
+  },
+  "problem": {
+    "notComplete": "이 폴더는 완전한 Dark Souls Remastered 설치본으로 보이지 않습니다. Steam에서 게임 파일 무결성을 검사하거나 다른 폴더를 선택하십시오.",
+    "notVerified": "Dark Souls Remastered를 검증할 수 없었습니다. 다른 랜덤마이저를 사용한 적이 있다면 Steam에서 게임 파일 무결성을 검사한 뒤 다시 시도하십시오.",
+    "cannotCheck": "Dark Souls Remastered를 확인하지 못했습니다. 앱을 다시 시작한 다음 다시 시도하십시오.",
+    "invalid": "이 폴더는 Dark Souls Remastered로 보이지 않습니다.",
+    "no-snapshot": "Dark Souls Remastered를 확인하는 중입니다.",
+    "version-changed": "Dark Souls Remastered가 업데이트되었습니다. 원본 게임 파일을 복원한 다음 다시 시도하십시오.",
+    "interrupted": "게임에 대한 이전 변경 작업이 중단되었습니다. “원본 게임 복원”을 사용하여 복구하십시오.",
+    "modified": "일부 게임 파일이 다른 도구에 의해 변경되었습니다. Steam에서 게임 파일 무결성을 검사한 다음 다시 시도하십시오."
+  },
+  "useCopy": "{{path}}의 설치본 사용",
+  "selectFolder": "게임 폴더 선택",
+  "changeFolder": "게임 폴더 변경",
+  "folderPlaceholder": "Dark Souls Remastered 폴더를 입력하거나 “찾아보기”를 사용하십시오",
+  "folderLabel": "Dark Souls Remastered 폴더",
+  "browse": "찾아보기",
+  "useFolder": "이 폴더 사용",
+  "components": {
+    "checking": "랜덤마이저를 확인하는 중...",
+    "preparing": "랜덤마이저를 준비하는 중...",
+    "ready": "모든 랜덤마이저 준비 완료",
+    "readyNote": "필요한 구성 요소를 모두 사용할 수 있습니다.",
+    "attention": "랜덤마이저에 조치가 필요합니다",
+    "retry": "다시 시도"
+  }
+}

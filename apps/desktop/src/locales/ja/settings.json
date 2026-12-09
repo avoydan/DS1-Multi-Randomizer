@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "アイテムのランダム化"
+    },
+    "worldItems": {
+      "label": "フィールドに落ちているアイテム"
+    },
+    "progressionLogic": {
+      "label": "進行に必要な贈り物と商品を保護"
+    },
+    "npcGifts": {
+      "label": "NPCの贈り物"
+    },
+    "enemyDrops": {
+      "label": "敵のドロップ"
+    },
+    "guaranteedDrops": {
+      "label": "敵の確定ドロップ"
+    },
+    "shops": {
+      "label": "ショップ"
+    },
+    "startingClass": {
+      "label": "初期クラスのステータス"
+    },
+    "startingEquipment": {
+      "label": "初期装備"
+    },
+    "startingItems": {
+      "label": "初期武器の種類",
+      "options": {
+        "shield-1h": "盾と片手武器",
+        "shield-2h": "盾と片手または両手武器",
+        "mixed-pool": "左手は任意の武器"
+      }
+    },
+    "keyPlacement": {
+      "label": "鍵の配置",
+      "options": {
+        "vanilla": "元の配置",
+        "shuffled": "シャッフル",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "王の器の配置"
+    },
+    "lordSouls": {
+      "label": "王のソウルの配置"
+    },
+    "difficulty": {
+      "label": "アイテムの難易度",
+      "options": {
+        "fair": "公平",
+        "unfair": "不公平",
+        "very-unfair": "非常に不公平"
+      }
+    },
+    "soulItems": {
+      "label": "ソウルのアイテム",
+      "options": {
+        "shuffled": "他のアイテムと同じようにシャッフル",
+        "replaced": "小さなソウルは他のアイテムに変化",
+        "transposed": "ボスのソウルは武器になることがある"
+      }
+    },
+    "fashionSouls": {
+      "label": "防具セットを分割"
+    },
+    "laundromat": {
+      "label": "NPCの服装"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "敵のランダム化"
+    },
+    "regular": {
+      "label": "通常の敵"
+    },
+    "scaling": {
+      "label": "敵の強さの調整",
+      "options": {
+        "vanilla": "元の強さのまま",
+        "area": "エリアに合わせる",
+        "progressive": "段階的"
+      }
+    },
+    "algorithm": {
+      "label": "配置方法",
+      "options": {
+        "sampling-v1": "配置場所ごとに置き換えを選ぶ",
+        "permutation-v1": "既存の敵をシャッフル"
+      }
+    },
+    "replacementChance": {
+      "label": "置き換え確率"
+    },
+    "normalReplacement": {
+      "label": "通常の敵の置き換え先",
+      "options": {
+        "none": "なし（そのまま）",
+        "normals": "通常の敵のみ",
+        "bosses": "ボスのみ",
+        "both": "ボスまたは通常の敵"
+      }
+    },
+    "fit": {
+      "label": "置き換えのサイズ",
+      "options": {
+        "fits": "収まる場所のみ",
+        "anywhere": "どこでも",
+        "anywhere-except-npcs": "どこでも（NPCの場所を除く）"
+      }
+    },
+    "difficultyMode": {
+      "label": "難易度の対応",
+      "options": {
+        "curve-easy-asylum": "同程度の難易度、不死院は易しめ",
+        "curve": "同程度の難易度",
+        "random-easy-asylum": "ランダム、不死院は易しめ",
+        "random": "完全ランダム"
+      }
+    },
+    "strictness": {
+      "label": "対応の厳しさ",
+      "options": {
+        "strict": "厳密",
+        "loose": "やや緩め",
+        "very-loose": "かなり緩め"
+      }
+    },
+    "typeReplacement": {
+      "label": "種類ごとの置き換え",
+      "options": {
+        "enabled": "同じ種類は同じ敵に置き換え",
+        "enabled-except-roaming-bosses": "同上（徘徊ボスを除く）",
+        "disabled": "配置場所ごとに個別"
+      }
+    },
+    "customPool": {
+      "label": "敵のカスタムプール"
+    },
+    "bosses": {
+      "label": "ボスのランダム化"
+    },
+    "bossReplacement": {
+      "label": "ボスの置き換え",
+      "options": {
+        "classic": "ボス部屋の間でシャッフル",
+        "bosses": "ランダムなボス",
+        "normals": "序盤の戦闘に通常の敵",
+        "both": "ボスまたは通常の敵"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "ボスを通常の敵に置き換える確率"
+    },
+    "uniqueBosses": {
+      "label": "すべてのボスを先に一度ずつ使う"
+    },
+    "bossChanceNormal": {
+      "label": "通常の敵をボスに置き換える確率"
+    },
+    "roamingSouls": {
+      "label": "徘徊ボスのソウル"
+    },
+    "roamingDead": {
+      "label": "徘徊ボスは倒したら復活しない"
+    },
+    "mimics": {
+      "label": "Mimicを置き換える"
+    },
+    "hostileNpcs": {
+      "label": "敵対NPC"
+    },
+    "mosquitoes": {
+      "label": "復活する蚊を置き換える"
+    },
+    "sameEnemy": {
+      "label": "同じ種類への置き換えを禁止"
+    },
+    "pinwheel": {
+      "label": "三人羽織は残し、分身を置き換える"
+    },
+    "gargoyle": {
+      "label": "2体目の鐘のガーゴイル",
+      "options": {
+        "replace": "別のボスに置き換え",
+        "keep": "そのまま",
+        "single-boss": "削除（以前のDS1TRの動作）"
+      }
+    },
+    "gwyn": {
+      "label": "置き換えボスとしての薪の王グウィン",
+      "options": {
+        "strong": "まれ（85%の確率で却下）",
+        "medium": "ややまれ（60%の確率で却下）",
+        "none": "制限なし"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "通路と霧のランダム化"
+    },
+    "traversable": {
+      "label": "通常の霧の扉"
+    },
+    "bossFogs": {
+      "label": "ボスの霧の扉"
+    },
+    "warps": {
+      "label": "場所間のワープ"
+    },
+    "majorPvp": {
+      "label": "メジャーなPvPの霧の扉"
+    },
+    "minorPvp": {
+      "label": "マイナーなPvPの霧の扉"
+    },
+    "lordvesselGates": {
+      "label": "王の器の金色の霧の扉"
+    },
+    "randomStart": {
+      "label": "ランダムスタート"
+    },
+    "disconnected": {
+      "label": "切り離された霧の扉"
+    },
+    "noFall": {
+      "label": "落下しない混沌の苗床"
+    },
+    "scaling": {
+      "label": "スタートからの距離に応じた強さ"
+    },
+    "glitched": {
+      "label": "スキップとグリッチを許可"
+    },
+    "requireLordSouls": {
+      "label": "王のソウルを必須にする"
+    },
+    "pacifist": {
+      "label": "平和主義モード"
+    },
+    "gameLanguage": {
+      "label": "霧のメッセージの言語",
+      "options": {
+        "ENGLISH": "英語",
+        "FRENCH": "フランス語",
+        "GERMAN": "ドイツ語",
+        "ITALIAN": "イタリア語",
+        "JAPANESE": "日本語",
+        "KOREAN": "韓国語",
+        "NSPANISH": "ラテンアメリカのスペイン語",
+        "POLISH": "ポーランド語",
+        "PORTUGUESE": "ポルトガル語",
+        "RUSSIAN": "ロシア語",
+        "SCHINESE": "簡体字中国語",
+        "SPANISH": "スペイン語",
+        "TCHINESE": "繁体字中国語"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "DLCコンテンツを含める"
+    },
+    "spoiler": {
+      "label": "ネタバレファイルを保存"
+    }
+  }
+}

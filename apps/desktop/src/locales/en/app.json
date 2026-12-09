@@ -63,7 +63,7 @@
     "chooseSettings": "Choose your settings, then click Generate world.",
     "readyTitle": "Your randomized game is ready",
     "seedAria": "Seed Code",
-    "stale": "You changed the settings after this world was created. Apply installs the world shown above; Generate world creates a new one.",
+    "stale": "You changed the settings after this world was created. “Apply to game” installs the world shown above; “Generate again” creates a new one.",
     "apply": "Apply to game",
     "randomizeAgain": "Generate again",
     "restore": "Restore original game",

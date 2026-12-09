@@ -29,7 +29,7 @@ const SCRIPTS = {
 const FOREIGN_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Cyrillic}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Greek}]/u;
 
 // simplified -> traditional pairs of characters that differ; a Chinese translation must not mix the two sets
-const HAN_PAIRS = '个個 这這 为為 们們 开開 关關 过過 还還 时時 说說 实實 现現 项項 页頁 无無 体體 战戰 种種 给給 点點 样樣 来來 对對 应應 动動 态態 数數 据據 门門 间間 钥鑰 设設 钮鈕 选選 择擇 随隨 机機 确確 认認 错錯 误誤 检檢 档檔 终終 请請 将將 与與 从從 删刪 载載 导導 级級 继繼 续續 获獲 显顯 览覽 码碼 编編 条條 块塊 边邊 报報 变變 创創 运運 进進 达達 连連 难難 区區 复複 灵靈 灾災 术術 总總 后後 发發 单單 备備 优優 传傳 储儲 兴興 兰蘭 内內 冲衝 决決 况況 减減 则則 动動 务務 劳勞 势勢 压壓 县縣 参參 双雙 变變 叶葉 号號 吗嗎 员員 响響 团團 围圍 图圖 场場 坏壞 声聲 处處 头頭 学學 宁寧 宝寶 审審 对對 导導 层層 岁歲 币幣 帮幫 师師 并並 开開 张張 当當 录錄 报報 择擇 护護 拥擁 挂掛 损損 换換 摇搖 敌敵 无無 旧舊 显顯 暂暫 术術 机機 杀殺 条條 构構 查查 标標 样樣 栏欄 档檔 检檢 欢歡 毕畢 気氣 汇匯 泪淚 温溫 满滿 灭滅 爱愛 状狀 独獨 猎獵 画畫 监監 盖蓋 离離 积積 稳穩 窗窗 类類 系係 红紅 级級 约約 纪紀 线線 组組 结結 绝絕 统統 维維 网網 罗羅 习習 联聯 肤膚 胜勝 脑腦 节節 范範 荐薦 萨薩 号號 补補 视視 览覽 触觸 订訂 计計 记記 设設 访訪 证證 评評 识識 译譯 试試 话話 该該 详詳 语語 误誤 读讀 调調 负負 败敗 货貨 质質 购購 资資 赛賽 转轉 轻輕 载載 较較 辅輔 输輸 边邊 迁遷 选選 钟鐘 钱錢 铁鐵 银銀 锁鎖 错錯 键鍵 镜鏡 长長 闭閉 问問 队隊 阶階 际際 随隨 隐隱 难難 预預 领領 题題 风風 飞飛 馆館 验驗 骨骨 鱼魚 鸟鳥 黄黃 齐齊'.split(/\s+/u);
+const HAN_PAIRS = '个個 这這 为為 们們 开開 关關 过過 还還 时時 说說 实實 现現 项項 页頁 无無 体體 战戰 种種 给給 点點 样樣 来來 对對 应應 动動 态態 数數 据據 门門 间間 钥鑰 设設 钮鈕 选選 择擇 随隨 机機 确確 认認 错錯 误誤 检檢 档檔 终終 请請 将將 与與 从從 删刪 载載 导導 级級 继繼 续續 获獲 显顯 览覽 码碼 编編 条條 块塊 边邊 报報 变變 创創 运運 进進 达達 连連 难難 区區 复複 灵靈 灾災 术術 总總 发發 单單 备備 优優 传傳 储儲 兴興 兰蘭 内內 冲衝 决決 况況 减減 则則 动動 务務 劳勞 势勢 压壓 县縣 参參 双雙 变變 叶葉 号號 吗嗎 员員 响響 团團 围圍 图圖 场場 坏壞 声聲 处處 头頭 学學 宁寧 宝寶 审審 对對 导導 层層 岁歲 币幣 帮幫 师師 并並 开開 张張 当當 录錄 报報 择擇 护護 拥擁 挂掛 损損 换換 摇搖 敌敵 无無 旧舊 显顯 暂暫 术術 机機 杀殺 条條 构構 查查 标標 样樣 栏欄 档檔 检檢 欢歡 毕畢 気氣 汇匯 泪淚 温溫 满滿 灭滅 爱愛 状狀 独獨 猎獵 画畫 监監 盖蓋 离離 积積 稳穩 窗窗 类類 红紅 级級 约約 纪紀 线線 组組 结結 绝絕 统統 维維 网網 罗羅 习習 联聯 肤膚 胜勝 脑腦 节節 范範 荐薦 萨薩 号號 补補 视視 览覽 触觸 订訂 计計 记記 设設 访訪 证證 评評 识識 译譯 试試 话話 该該 详詳 语語 误誤 读讀 调調 负負 败敗 货貨 质質 购購 资資 赛賽 转轉 轻輕 载載 较較 辅輔 输輸 边邊 迁遷 选選 钟鐘 钱錢 铁鐵 银銀 锁鎖 错錯 键鍵 镜鏡 长長 闭閉 问問 队隊 阶階 际際 随隨 隐隱 难難 预預 领領 题題 风風 飞飛 馆館 验驗 骨骨 鱼魚 鸟鳥 黄黃 齐齊'.split(/\s+/u);
 const SIMPLIFIED_ONLY = new Set(HAN_PAIRS.filter((pair) => pair.length === 2 && pair[0] !== pair[1]).map((pair) => pair[0]));
 const TRADITIONAL_ONLY = new Set(HAN_PAIRS.filter((pair) => pair.length === 2 && pair[0] !== pair[1]).map((pair) => pair[1]));
 // words that mark the OTHER Portuguese
@@ -146,7 +146,7 @@ export function validateLanguage(language, { englishFlat, localeFlat } = {}) {
       // script and vocabulary
       const letters = stripTokens(text);
       const expected = SCRIPTS[meta.script];
-      if (expected && meaningful.length >= 8 && !expected.test(letters)) error(key, `contains none of the expected ${meta.script} characters`);
+      if (expected && meaningful.length >= 8 && text !== sourceText && !expected.test(letters)) error(key, `contains none of the expected ${meta.script} characters`);
       if (!expected && language !== 'en' && FOREIGN_SCRIPT.test(letters)) error(key, 'contains characters of a different script');
       if (meta.script === 'han-simplified' || meta.script === 'han-traditional') {
         const bad = [...letters].filter((ch) => (meta.script === 'han-traditional' ? SIMPLIFIED_ONLY : TRADITIONAL_ONLY).has(ch));

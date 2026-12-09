@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "已找到Dark Souls Remastered",
+    "searching": "正在查找Dark Souls Remastered……",
+    "checking": "正在检查Dark Souls Remastered……",
+    "choose": "找到了不止一份Dark Souls Remastered",
+    "missing": "无法自动找到Dark Souls Remastered。",
+    "problem": "Dark Souls Remastered需要处理"
+  },
+  "problem": {
+    "notComplete": "此文件夹看起来不是完整的Dark Souls Remastered安装目录。请在Steam中验证游戏文件完整性，或选择其他文件夹。",
+    "notVerified": "无法验证Dark Souls Remastered。如果曾用其他随机器修改过它，请在Steam中验证游戏文件完整性后重试。",
+    "cannotCheck": "无法检查Dark Souls Remastered。请重新启动程序后重试。",
+    "invalid": "此文件夹看起来不是Dark Souls Remastered。",
+    "no-snapshot": "正在检查Dark Souls Remastered。",
+    "version-changed": "Dark Souls Remastered已更新。请先还原原版游戏文件，然后重试。",
+    "interrupted": "上一次对游戏的更改被中断。请使用“还原原版游戏”进行修复。",
+    "modified": "部分游戏文件已被其他工具更改。请在Steam中验证游戏文件完整性，然后重试。"
+  },
+  "useCopy": "使用{{path}}中的副本",
+  "selectFolder": "选择游戏文件夹",
+  "changeFolder": "更改游戏文件夹",
+  "folderPlaceholder": "输入Dark Souls Remastered文件夹，或点击“浏览”",
+  "folderLabel": "Dark Souls Remastered文件夹",
+  "browse": "浏览",
+  "useFolder": "使用此文件夹",
+  "components": {
+    "checking": "正在检查随机器……",
+    "preparing": "正在准备随机器……",
+    "ready": "随机器已全部就绪",
+    "readyNote": "所有必需的组件均可用。",
+    "attention": "随机器需要处理",
+    "retry": "重试"
+  }
+}

@@ -100,13 +100,13 @@
     "wrongType": "Opcja {{option}} ma wartość niewłaściwego rodzaju.",
     "masterSeedRequired": "Preset nie zawiera głównego seeda.",
     "invalidChoice": "Któreś ustawienie ma wartość nieznaną tej wersji.",
-    "racePlusFair": "Race Mode + jest dostępny tylko z trudnością przedmiotów Fair.",
-    "keysNeedWorldItems": "Rozmieszczenie kluczy wymaga włączonych Przedmiotów i Przedmiotów ze świata.",
+    "racePlusFair": "„Tryb wyścigu +” jest dostępny tylko wtedy, gdy „Trudność przedmiotów” to „Uczciwy”.",
+    "keysNeedWorldItems": "Rozmieszczenie kluczy wymaga włączonych opcji „Losowanie przedmiotów” i „Przedmioty leżące w świecie”.",
     "keysProtected": "Rozmieszczenia kluczy nie można łączyć z losowaniem przedmiotów chronionych.",
-    "lordNeedsKeys": "Przełączniki Naczynia Władcy i Dusz władców wymagają rozmieszczenia kluczy innego niż Vanilla.",
+    "lordNeedsKeys": "„Rozmieszczenie Naczynia Władcy” i „Rozmieszczenie Dusz władców” wymagają, aby „Rozmieszczenie kluczy” było ustawione inaczej niż „Oryginalne”.",
     "protectedBlocked": "Losowanie przedmiotów chronionych nie jest jeszcze dostępne.",
     "dlcWithFog": "Zawartość DLC można pominąć tylko przy wyłączonym randomizerze mgieł: randomizer mgieł zawsze obejmuje obszary DLC.",
-    "randomStart": "Losowy start wymaga włączonych mgieł bossów lub mgieł do przejścia.",
+    "randomStart": "„Losowy start” wymaga włączonych „Bram mgły bossów” lub „Zwykłych bram mgły”.",
     "nothingEnabled": "Włącz co najmniej jedno z: przedmioty, przeciwnicy, bossowie lub randomizer mgieł."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "语言",
+    "auto": "自动"
+  },
+  "cancel": "取消",
+  "close": "关闭",
+  "launchGame": "启动游戏",
+  "copySeed": "复制种子码",
+  "copied": "已复制",
+  "moreActions": "更多操作",
+  "loadSeed": "加载种子码",
+  "chips": {
+    "items": "道具",
+    "enemies": "敌人",
+    "bosses": "Boss",
+    "fog": "雾门",
+    "dlc": "DLC"
+  }
+}

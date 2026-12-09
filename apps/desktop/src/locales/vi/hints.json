@@ -1,0 +1,104 @@
+{
+  "action": {
+    "view": "Xem gợi ý",
+    "export": "Xuất gợi ý",
+    "unavailable": "Không có dữ liệu gợi ý cho thế giới này."
+  },
+  "levels": {
+    "low": {
+      "name": "Ít spoiler",
+      "description": "Chỉ các vật phẩm tiến trình quan trọng nhất (chìa khóa, Lordvessel, Lord Souls), và chỉ nêu khu vực chung hoặc loại nơi chứa từng món."
+    },
+    "progression": {
+      "name": "Tiến trình",
+      "description": "Mọi vật phẩm tiến trình, kèm tên chính xác của nơi chứa nó."
+    },
+    "full": {
+      "name": "Spoiler đầy đủ",
+      "description": "Mọi vị trí vật phẩm: hiện nằm ở đâu, trước đây nằm ở đâu trong game gốc, và đó là loại vật phẩm gì."
+    }
+  },
+  "sections": {
+    "keys": "Vật phẩm chìa khóa",
+    "lord": "Lordvessel và Lord Souls",
+    "progression": "Vật phẩm tiến trình khác",
+    "bossSouls": "Soul của boss",
+    "other": "Vật phẩm khác"
+  },
+  "summary": {
+    "items": "Vật phẩm",
+    "enemies": "Kẻ địch",
+    "bosses": "Boss",
+    "fog": "Trình ngẫu nhiên hóa sương mù",
+    "keyPlacement": "Bố trí chìa khóa",
+    "itemDifficulty": "Độ khó vật phẩm",
+    "soulItems": "Vật phẩm soul",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Thuật toán bố trí kẻ địch",
+    "gameLanguage": "Ngôn ngữ thông báo sương mù",
+    "dlc": "Nội dung DLC"
+  },
+  "on": "bật",
+  "off": "tắt",
+  "where": {
+    "world": {
+      "broad": "ở {{area}}",
+      "exact": "{{area}}, tại điểm nhặt nơi {{former}} nằm trong game gốc"
+    },
+    "boss": {
+      "broad": "là phần thưởng boss",
+      "exact": "là phần thưởng boss chứa {{owner}} trong game gốc"
+    },
+    "gift": {
+      "broad": "do NPC trao",
+      "exact": "là quà NPC vốn là {{owner}} trong game gốc"
+    },
+    "enemy": {
+      "broad": "do kẻ địch rơi ra",
+      "exact": "là vật rơi từ kẻ địch chứa {{owner}} trong game gốc"
+    },
+    "shop": {
+      "broad": "bán trong cửa hàng",
+      "exact": "trong cửa hàng, ở vị trí của {{owner}} trong game gốc"
+    }
+  },
+  "cleanGame": "Trong game gốc: {{place}}",
+  "note": {
+    "transposed": "Vũ khí chế từ {{soul}}."
+  },
+  "empty": "Thế giới này không có vị trí vật phẩm nào để liệt kê.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Bảng gợi ý",
+    "seedCode": "Mã seed",
+    "profile": "Hồ sơ tạo",
+    "created": "Thế giới được tạo lúc",
+    "level": "Mức spoiler",
+    "language": "Ngôn ngữ",
+    "settings": "Cài đặt thế giới",
+    "footer": "Được tạo bởi DS1 Multi Randomizer. Bảng này chứa spoiler. Đây không phải hướng dẫn và không thay đổi gì trong game."
+  },
+  "viewer": {
+    "title": "Bảng gợi ý",
+    "close": "Đóng",
+    "loading": "Đang tải bảng gợi ý...",
+    "unavailable": "Bảng gợi ý không khả dụng cho thế giới này. Thế giới được tạo trước khi bảng gợi ý tồn tại và dữ liệu của nó đã mất. Dùng “Tạo lại tệp” để tạo lại thế giới.",
+    "spoilerWarning": "Bảng này chứa spoiler. Đổi mức chỉ thay đổi nội dung hiển thị; thế giới không thay đổi.",
+    "level": "Mức spoiler",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Vật phẩm, khu vực, boss hoặc NPC",
+    "noMatch": "Không có kết quả khớp với tìm kiếm.",
+    "count_other": "{{count}} gợi ý",
+    "exportTitle": "Xuất",
+    "exportLanguage": "Ngôn ngữ của bản xuất",
+    "exportCurrent": "Ngôn ngữ ứng dụng hiện tại ({{language}})",
+    "exportHtml": "Xuất HTML",
+    "exportTxt": "Xuất TXT",
+    "exportJson": "Xuất JSON",
+    "exported": "Đã lưu: {{name}}",
+    "exportFailed": "Không thể lưu tệp.",
+    "exportCancelled": "Đã hủy xuất.",
+    "exportNote": "Bản xuất có mức spoiler đã chọn ở đây. HTML mở được trong mọi trình duyệt và hoạt động ngoại tuyến.",
+    "unhintable_other": "{{count}} vị trí không thể mô tả nên không được liệt kê."
+  },
+  "noProgression": "Với các cài đặt này, không có chìa khóa hay vật phẩm tiến trình nào được di chuyển: chúng nằm đúng chỗ game đặt. Chọn “Spoiler đầy đủ” để xem mọi vị trí."
+}

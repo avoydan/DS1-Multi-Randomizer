@@ -1,0 +1,51 @@
+{
+  "title": "生成记录",
+  "empty": "随机化生成的世界会列在这里。",
+  "status": {
+    "generated": "已生成",
+    "applied": "已应用",
+    "restored": "已还原"
+  },
+  "regenerate": "重新生成文件",
+  "regenerateHint": "生成的文件已被清理。此操作会重新创建同一个世界。",
+  "applyPlay": "应用/游玩",
+  "restoreFirst": "请先还原原版游戏。",
+  "viewSettings": "查看设置",
+  "viewSpoiler": "查看剧透文件",
+  "delete": "从记录中删除",
+  "detailsTitle": {
+    "settings": "此世界的设置",
+    "spoiler": "剧透文件"
+  },
+  "diagnostics": "诊断信息",
+  "clear": "清空记录",
+  "removeOld": "移除旧记录",
+  "removeOldHint": "移除由旧生成配置生成的世界（当前已应用的除外）。",
+  "appVersion": "版本{{version}}",
+  "appVersionUnknown": "版本未知",
+  "buildHint": "生成此世界所用的程序版本和生成配置。",
+  "legacy": "旧配置",
+  "legacyHint": "此世界由旧的生成配置生成。其种子码仍然有效，可重现同一个世界。",
+  "retired": "已停用的配置",
+  "retiredHint": "此世界由已在1.0.0版本中停用的生成配置生成。它会保留在记录中，仍可应用或还原，但其种子码已无法再重现它。",
+  "regenerateRetired": "此世界的生成配置已在1.0.0版本中停用，因此无法再次创建。",
+  "deleteApplied": "此世界已应用到游戏。请先还原原版文件，再将其删除。",
+  "dialog": {
+    "cancel": "取消",
+    "safety": "此操作不会卸载程序，不会更改Dark Souls的存档，也不会更改已安装的游戏文件。共享数据（原版文件的副本、世界数据、设置）会保留。",
+    "clearTitle": "清空记录？",
+    "clearBody": "将移除{{count}}条记录。其诊断文件（生成的文件包、剧透文件、提示表和清单）也会一并移除。",
+    "clearConfirm": "移除{{count}}条记录",
+    "oldTitle": "移除旧记录？",
+    "oldBody": "将移除{{count}}条来自旧生成配置的记录及其诊断文件。当前配置的世界会保留。",
+    "oldConfirm": "移除{{count}}条记录",
+    "protected": "当前已应用的世界会保留（{{count}}条记录），因为游戏正在使用它，还原时可能需要它。",
+    "orphans": "生成失败或被中断后遗留的文件夹也会一并移除：{{count}}个。",
+    "deleteTitle": "从记录中删除此世界？",
+    "deleteBody": "将移除这条记录，以及这一个世界的诊断文件（文件包、剧透文件、提示表）。其他世界不受影响。",
+    "deleteConfirm": "从记录中删除",
+    "cleared": "已移除{{removed}}条记录。剩余{{kept}}条。",
+    "deleted": "世界已从记录中删除。",
+    "failed": "无法删除。没有做任何更改。"
+  }
+}

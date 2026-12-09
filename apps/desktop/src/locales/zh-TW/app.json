@@ -1,0 +1,236 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "隨機化Dark Souls Remastered的道具、敵人與霧門。"
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer無法啟動其引擎。請關閉應用程式後重新開啟；若問題持續發生，請重新下載應用程式。",
+    "details": "詳細資料"
+  },
+  "sections": {
+    "game": "遊戲"
+  },
+  "preset": {
+    "aria": "設定預設集",
+    "placeholder": "在此貼上DS1TR預設集，或匯出目前的設定。",
+    "export": "匯出目前設定",
+    "apply": "套用預設集",
+    "exported": "預設集已匯出。複製文字即可分享這些設定。",
+    "applied": "預設集已套用。請檢查設定，然後按一下「產生世界」。",
+    "resetDone": "設定已還原為預設值。",
+    "problemsLead": "無法套用此預設集。技術詳細資料（英文）："
+  },
+  "state": {
+    "vanilla": "遊戲為原版，可進行隨機化。",
+    "active": "已套用隨機化遊戲。若要產生新的世界，請先還原原版遊戲。",
+    "interrupted": "先前的變更被中斷。請按一下「還原原版遊戲」進行修復。",
+    "version-changed": "Dark Souls Remastered已更新。請先還原原版遊戲檔案，然後再試一次。",
+    "modified": "部分遊戲檔案已被其他工具變更。請先在Steam中驗證遊戲檔案。",
+    "invalid": "此資料夾不是Dark Souls Remastered的安裝資料夾。",
+    "no-snapshot": "正在檢查遊戲…",
+    "looking": "正在尋找遊戲…"
+  },
+  "phase": {
+    "generated": "可套用",
+    "applied": "隨機化遊戲",
+    "repair": "需要修復",
+    "blocked": "遊戲",
+    "working": "處理中",
+    "ready": "產生世界"
+  },
+  "progress": {
+    "checking": "正在檢查遊戲",
+    "combined": "正在隨機化道具與敵人",
+    "fog": "正在隨機化霧門與傳送",
+    "working": "處理中"
+  },
+  "work": {
+    "working": "處理中",
+    "applying": "正在套用隨機化遊戲",
+    "restoring": "正在還原原版遊戲",
+    "preparingFog": "正在準備霧門隨機化工具"
+  },
+  "progressAria": "進度",
+  "generationFailed": {
+    "title": "無法產生世界",
+    "exhausted": "道具、敵人與霧門隨機化在所有嘗試後，都找不到可行的配置。",
+    "hint": "每次嘗試都會使用新的種子。可以再試一次，或變更霧門設定或關鍵道具配置。",
+    "worldKept": "無法產生新的世界。目前已套用的遊戲維持不變。",
+    "retry": "再試一次"
+  },
+  "run": {
+    "randomize": "產生世界",
+    "chooseSettings": "請選擇設定，然後按一下「產生世界」。",
+    "readyTitle": "隨機化遊戲已準備好",
+    "seedAria": "種子碼",
+    "stale": "此世界產生之後，設定已被變更。「套用至遊戲」會安裝上方顯示的世界；「產生世界」則會產生新的世界。",
+    "apply": "套用至遊戲",
+    "randomizeAgain": "重新產生",
+    "restore": "還原原版遊戲",
+    "restoreShared": "還原並產生分享的世界",
+    "pendingRestore": "若要產生分享的世界，請先還原原版遊戲。還原完成後會自動產生。",
+    "pendingRepair": "若要產生分享的世界，請先修復遊戲。修復完成後會自動產生。",
+    "pendingBlocked": "遊戲準備就緒後，會立即產生分享的世界。"
+  },
+  "message": {
+    "gameChecked": "已檢查Dark Souls Remastered。",
+    "worldReady": "隨機化遊戲已準備好。",
+    "seedCopied": "已複製種子碼。",
+    "seedCopyFailed": "請選取種子碼，並以Ctrl+C複製。",
+    "planDone": "已產生管線計畫。尚未實作的規劃擴充功能仍維持停用。",
+    "failed": "發生錯誤。"
+  },
+  "outcome": {
+    "applied": {
+      "text": "隨機化遊戲已成功套用。",
+      "sub": "現在可以啟動Dark Souls Remastered了。"
+    },
+    "restored": {
+      "text": "原版遊戲已成功還原。",
+      "sub": "Dark Souls Remastered已恢復為原版檔案。"
+    }
+  },
+  "launch": {
+    "steam": "正在透過Steam啟動Dark Souls Remastered…",
+    "executable": "正在啟動Dark Souls Remastered…",
+    "failed": "無法啟動Dark Souls Remastered。請從Steam啟動。",
+    "noBridge": "請從Steam啟動Dark Souls Remastered。"
+  },
+  "spoiler": {
+    "SPOILER_NONE": "此世界沒有劇透檔案。",
+    "SPOILER_UNAVAILABLE": "劇透檔案已無法使用。請使用「重新產生檔案」再次建立。",
+    "unreadable": "無法讀取劇透檔案。"
+  },
+  "advanced": {
+    "title": "工具",
+    "preview": "預覽隨機化計畫",
+    "checkAgain": "重新檢查遊戲檔案",
+    "internalSeed": "內部主種子：{{seed}}，產生設定檔：{{profile}}",
+    "files_other": "檔案：{{path}}（{{count}}個檔案）",
+    "detailsAria": "詳細資料",
+    "nothing": "目前沒有可顯示的內容。"
+  },
+  "plan": {
+    "title": "管線預覽",
+    "behaviorsAria": "所選設定的作用",
+    "disabled": "已停用"
+  },
+  "legal": {
+    "eyebrow": "關於與法律",
+    "title": "以GPL-3.0-only授權的自由軟體",
+    "copyright": "著作權所有 © 2026 DS1 Multi Randomizer貢獻者。本程式不提供任何擔保。可依GNU GPL第3版的條款重新散布及修改本程式。每個發行版本皆附有對應的原始碼與完整的授權條款。",
+    "disclaimer": "此為非官方專案，與FromSoftware及Bandai Namco Entertainment無任何關聯。僅限搭配自己的遊戲安裝使用，且請以離線方式遊玩經過修改的遊戲資料。",
+    "readLicense": "閱讀GNU GPL v3授權條款"
+  },
+  "nav": {
+    "label": "導覽",
+    "game": "遊戲",
+    "transfer": "設定傳輸",
+    "settings": "應用程式設定",
+    "about": "關於",
+    "version": "版本{{version}}",
+    "saved": "已儲存設定",
+    "transferNote": "匯入／匯出"
+  },
+  "basic": {
+    "output": {
+      "warning": "此檔案可能透露重要道具、頭目與通道的位置。只有想知道結果時才開啟。"
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "已儲存設定",
+      "note": "目前的設定，可隨時還原、匯出或分享。",
+      "currentTitle": "目前設定",
+      "explain": "「遊戲」頁面中看到的設定即為目前設定。可在「設定傳輸」中將其匯出為文字，或在此回到建議設定。",
+      "reset": "還原建議設定",
+      "back": "返回遊戲",
+      "differenceTitle": "預設集還是種子碼？",
+      "presetTerm": "預設集",
+      "presetText": "只包含設定。套用預設集只會變更選項，不會產生任何世界；之後每次產生都會以新的隨機種子建立新的世界。",
+      "seedTerm": "種子碼",
+      "seedText": "對應唯一一個世界：設定與種子合在一起。載入種子碼會把其中的設定填入選項，並立即產生同一個世界。"
+    },
+    "transfer": {
+      "title": "設定傳輸",
+      "note": "以文字在電腦之間轉移設定，或透過種子碼分享與載入特定世界。",
+      "noSeed": "預設集不含種子，因此永遠無法重現特定世界。若要重現，請使用種子碼。",
+      "textTitle": "文字形式的設定"
+    },
+    "seed": {
+      "title": "種子碼",
+      "note": "分享特定世界，或重現一個世界。",
+      "currentTitle": "目前的世界",
+      "none": "尚未產生任何世界。產生之後，其種子碼會顯示在此。",
+      "loadTitle": "載入種子碼",
+      "loadExplain": "貼上代碼。其中的設定會填入「遊戲」頁面的選項，並自動產生世界（必要時會先還原原版遊戲）。",
+      "whatTitle": "種子碼包含什麼",
+      "whatText": "包含產生設定檔、主種子，以及決定世界內容的所有設定。不包含語言、目前開啟的分類分頁或遊戲資料夾。在相同的產生設定檔下，同一個代碼會產生同一個世界。"
+    },
+    "settings": {
+      "title": "應用程式設定",
+      "note": "語言與工具。",
+      "languageTitle": "語言",
+      "languageNote": "此應用程式的顯示語言。絕不會改變世界，也不屬於種子碼的一部分。",
+      "gameConveniencesTitle": "遊戲便利功能",
+      "gameConveniencesNote": "本機啟動器設定。不會影響世界產生或種子碼。",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "想在「git gud」這件事上得到一點幫助嗎？新角色一開始就會強得離譜，因此可以安心探索隨機化的世界，不必擔心戰力成長。此功能不會影響隨機化的世界或種子碼。",
+      "skillIssueOverrideNote": "Skill Issue Mode會覆寫取得的起始屬性、裝備與道具（額外加入頭蓋骨提燈、太陽蟲、三人屍術師的面具、額外的戒指，以及大量的恢復與輔助消耗品，皆於開局時一次性給予）。「起始職業屬性」、「起始裝備」與「起始武器類型」選項仍保留其已儲存的值。"
+    },
+    "about": {
+      "title": "關於",
+      "version": "版本{{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "設定分類",
+    "items": "道具",
+    "combat": "敵人與頭目",
+    "transitions": "通道與霧門",
+    "world": "世界與結果",
+    "keys": "關鍵道具與進度",
+    "extras": "額外選項"
+  },
+  "banner": {
+    "items": "隨機化道具及其位置與內容。",
+    "combat": "一般敵人、其位置上的替換對象，以及頭目房中的頭目。",
+    "transitions": "隨機化區域之間的通道、霧門及其相關規則。",
+    "world": "世界的一般規則，以及產生與預覽結果。",
+    "keys": "關鍵道具、進度條件與解鎖。",
+    "progress": "通關條件、需求與進度邏輯。",
+    "extras": "額外選項、便利功能與非標準修改。"
+  },
+  "panels": {
+    "advancedTitle": "進階選項",
+    "advancedNote": "額外的控制與詳細規則。",
+    "changed_other": "已變更{{count}}項",
+    "combatRegular": "一般敵人",
+    "combatBosses": "頭目",
+    "itemsWhat": "隨機化的內容",
+    "transitionsGates": "通道類型",
+    "worldOutput": "結果與規則",
+    "worldSummary": "目前的世界",
+    "keysKeys": "關鍵道具",
+    "keysProgress": "進度",
+    "extrasClassic": "經典選項",
+    "extrasGame": "遊玩相關",
+    "nothingHere": "目前沒有可設定的項目。"
+  },
+  "reveal": {
+    "masterOff": "開啟「{{setting}}」即可查看其選項。",
+    "blockedBy": "尚未顯示：{{reason}}",
+    "open": "開啟：{{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "提示",
+    "seedLabel": "種子碼：{{seed}}"
+  },
+  "history": {}
+}

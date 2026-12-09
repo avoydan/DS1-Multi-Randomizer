@@ -1,0 +1,104 @@
+{
+  "action": {
+    "view": "ヒントを表示",
+    "export": "ヒントをエクスポート",
+    "unavailable": "このワールドにはヒントのデータがありません。"
+  },
+  "levels": {
+    "low": {
+      "name": "ネタバレ少なめ",
+      "description": "最も重要な進行アイテム（鍵、王の器、王のソウル）のみで、それぞれがある大まかなエリアか場所の種類だけを示します。"
+    },
+    "progression": {
+      "name": "進行",
+      "description": "すべての進行アイテムと、それがある正確な場所の名前。"
+    },
+    "full": {
+      "name": "完全ネタバレ",
+      "description": "すべてのアイテムの配置：現在ある場所、元のゲームでの場所、アイテムの種類。"
+    }
+  },
+  "sections": {
+    "keys": "鍵アイテム",
+    "lord": "王の器と王のソウル",
+    "progression": "その他の進行アイテム",
+    "bossSouls": "ボスのソウル",
+    "other": "その他のアイテム"
+  },
+  "summary": {
+    "items": "アイテム",
+    "enemies": "敵",
+    "bosses": "ボス",
+    "fog": "霧ランダマイザー",
+    "keyPlacement": "鍵の配置",
+    "itemDifficulty": "アイテムの難易度",
+    "soulItems": "ソウルのアイテム",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "敵の配置アルゴリズム",
+    "gameLanguage": "霧のメッセージの言語",
+    "dlc": "DLCコンテンツ"
+  },
+  "on": "オン",
+  "off": "オフ",
+  "where": {
+    "world": {
+      "broad": "「{{area}}」内",
+      "exact": "「{{area}}」内、元のゲームで「{{former}}」がある入手箇所"
+    },
+    "boss": {
+      "broad": "ボスの報酬",
+      "exact": "元のゲームで「{{owner}}」を持つボスの報酬"
+    },
+    "gift": {
+      "broad": "NPCがくれる贈り物",
+      "exact": "元のゲームで「{{owner}}」にあたるNPCの贈り物"
+    },
+    "enemy": {
+      "broad": "敵のドロップ",
+      "exact": "元のゲームで「{{owner}}」を持つ敵のドロップ"
+    },
+    "shop": {
+      "broad": "ショップで販売",
+      "exact": "ショップ内、元のゲームの「{{owner}}」の位置"
+    }
+  },
+  "cleanGame": "元のゲームでは：{{place}}",
+  "note": {
+    "transposed": "「{{soul}}」から作られる武器。"
+  },
+  "empty": "このワールドには、一覧にできるアイテムの配置がありません。",
+  "export": {
+    "title": "DS1 Multi Randomizer：ヒントシート",
+    "seedCode": "シードコード",
+    "profile": "生成プロファイル",
+    "created": "ワールドの作成日時",
+    "level": "ネタバレレベル",
+    "language": "言語",
+    "settings": "ワールドの設定",
+    "footer": "DS1 Multi Randomizerで作成されました。このシートにはネタバレが含まれます。攻略ガイドではなく、ゲームには何も変更を加えません。"
+  },
+  "viewer": {
+    "title": "ヒントシート",
+    "close": "閉じる",
+    "loading": "ヒントシートを読み込んでいます…",
+    "unavailable": "このワールドのヒントシートは利用できません。ヒントシートが存在する前に作られたもので、そのデータが失われています。「ファイルを再生成」で、ワールドをもう一度作成してください。",
+    "spoilerWarning": "このシートにはネタバレが含まれます。レベルを切り替えても表示が変わるだけで、ワールドは変わりません。",
+    "level": "ネタバレレベル",
+    "search": "検索",
+    "searchPlaceholder": "アイテム、エリア、ボス、NPC",
+    "noMatch": "検索に一致するものがありません。",
+    "count_other": "{{count}}件のヒント",
+    "exportTitle": "エクスポート",
+    "exportLanguage": "エクスポートの言語",
+    "exportCurrent": "現在のアプリの言語（{{language}}）",
+    "exportHtml": "HTMLをエクスポート",
+    "exportTxt": "TXTをエクスポート",
+    "exportJson": "JSONをエクスポート",
+    "exported": "保存しました：{{name}}",
+    "exportFailed": "ファイルを保存できませんでした。",
+    "exportCancelled": "エクスポートをキャンセルしました。",
+    "exportNote": "エクスポートには、ここで選んだネタバレレベルが適用されます。HTMLはどのブラウザーでも開け、オフラインで動作します。",
+    "unhintable_other": "{{count}}件の配置を説明できなかったため、一覧に含まれていません。"
+  },
+  "noProgression": "この設定では、鍵などの進行アイテムは動かされておらず、ゲームが置いた場所にあります。すべての配置を見るには、「完全ネタバレ」を選んでください。"
+}

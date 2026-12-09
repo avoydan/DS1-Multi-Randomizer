@@ -1,0 +1,21 @@
+{
+  "fullPool": "フルプール：ゲーム内のすべての通常の敵。元のツールにあったボスとNPCのエントリーは、まだ利用できません。",
+  "reading": "元のゲームデータから敵のリストを読み取っています…",
+  "loadList": "敵のリストを読み込む",
+  "selected": "通常の敵{{total}}体のうち{{chosen}}体を選択中。サイズクラス0〜5別：{{sizes}}。",
+  "selectOne": "敵を少なくとも1体選択するか、カスタムプールをオフにしてください。",
+  "noFit_other": "「収まる場所のみ」では、通常の配置場所{{count}}か所に、十分に小さい選択済みの敵がおらず、そのままになります。",
+  "unknown_other": "選択されたID{{count}}件はこのゲームのデータにないため（{{ids}}）、生成は拒否されます。",
+  "removeThem": "取り除く",
+  "filterPlaceholder": "モデルまたはマップで絞り込み",
+  "filterLabel": "敵を絞り込み",
+  "all": "すべて",
+  "none": "なし",
+  "reset": "リセット",
+  "resetHint": "フルプールに戻す",
+  "groupLabel": "通常の敵",
+  "meta": "サイズ{{size}}・難易度{{difficulty}}・{{slots}}・{{maps}}",
+  "slots_other": "配置場所{{count}}か所",
+  "maps_other": "マップ{{count}}つ",
+  "noMatch": "絞り込みに一致する敵がいません。"
+}
