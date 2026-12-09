@@ -25,7 +25,7 @@
     "active": "Et randomiseret spil er anvendt. Gendan originalspillet, før der skabes et nyt.",
     "interrupted": "En tidligere ændring blev afbrudt. Klik på »Gendan originalspillet« for at reparere spillet.",
     "version-changed": "Dark Souls Remastered er blevet opdateret. Gendan de originale spilfiler, og prøv igen.",
-    "modified": "Nogle spilfiler er ændret af et andet værktøj. Verificér spilfilerne i Steam først.",
+    "modified": "Nogle spilfiler er ændret af et andet værktøj. Bekræft spilfilernes integritet i Steam først.",
     "invalid": "Mappen er ikke en installation af Dark Souls Remastered.",
     "no-snapshot": "Kontrollerer spillet…",
     "looking": "Leder efter spillet…"
@@ -119,7 +119,7 @@
   "legal": {
     "eyebrow": "OM OG JURIDISK",
     "title": "Fri software under GPL-3.0-only",
-    "copyright": "Copyright © 2026 DS1 Multi Randomizer contributors. Dette program leveres uden nogen form for garanti. Det kan videredistribueres og ændres under GNU GPL version 3. Den tilhørende kildekode og den fulde licens følger med hver udgave.",
+    "copyright": "Copyright © 2026 bidragydere til DS1 Multi Randomizer. Dette program leveres uden nogen form for garanti. Det kan videredistribueres og ændres under GNU GPL version 3. Den tilhørende kildekode og den fulde licens følger med hver udgave.",
     "disclaimer": "Dette uofficielle projekt er ikke tilknyttet FromSoftware eller Bandai Namco Entertainment. Brug det kun med din egen installation af spillet, og spil med ændrede spildata offline.",
     "readLicense": "Læs licensen GNU GPL v3"
   },
@@ -167,7 +167,7 @@
       "loadTitle": "Indlæs en seedkode",
       "loadExplain": "Indsæt en kode. Dens indstillinger overføres til valgene under »Dit spil«, og verdenen genereres automatisk (originalspillet gendannes først, når det er nødvendigt).",
       "whatTitle": "Hvad en seedkode indeholder",
-      "whatText": "Genereringsprofilen, master seed og alle indstillinger, der bestemmer en verden. Den indeholder ikke sproget, den åbne indstillingsfane eller spilmappen. Samme kode giver samme verden med samme genereringsprofil."
+      "whatText": "Genereringsprofilen, master seed og alle indstillinger, der bestemmer en verden. Den indeholder ikke appens sprog, den åbne indstillingsfane eller spilmappen. Samme kode giver samme verden med samme genereringsprofil."
     },
     "settings": {
       "title": "Appens indstillinger",
@@ -216,7 +216,7 @@
     "combatRegular": "Almindelige fjender",
     "combatBosses": "Bosser",
     "itemsWhat": "Hvad der skal randomiseres",
-    "transitionsGates": "Slags passager",
+    "transitionsGates": "Typer af passager",
     "worldOutput": "Resultat og regler",
     "worldSummary": "Nuværende verden",
     "keysKeys": "Nøglegenstande",

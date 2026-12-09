@@ -5,7 +5,7 @@
     "panelEmpty": "Pasa el cursor sobre el ? junto a una opción para ver una explicación breve, o haz clic en él para ver la completa.",
     "close": "Cerrar",
     "what": "¿Qué hace?",
-    "affects": "¿Qué afecta?",
+    "affects": "¿A qué afecta?",
     "limits": "Límites y dependencias",
     "example": "Ejemplo",
     "important": "Importante",
@@ -128,7 +128,7 @@
       },
       "lordSouls": {
         "short": "Mueve las cuatro Almas de Señor a otros puntos de recogida.",
-        "what": "Las cuatro Almas de Señor (Lecho del caos, Nito, Rey del Cementerio, Seath el Descamado y los Cuatro Reyes) entran en el reparto de llaves y pueden encontrarse en otro sitio. Son recompensas de jefe, así que los combates contra los jefes se quedan donde están.",
+        "what": "Las cuatro Almas de Señor (Lecho del caos, Nito, Seath el Descamado y los Cuatro Reyes) entran en el reparto de llaves y pueden encontrarse en otro sitio. Son recompensas de jefe, así que los combates contra los jefes se quedan donde están.",
         "affects": "Los puntos de recogida de las Almas de Señor y los objetos que están allí en su lugar.",
         "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con “Exigir Almas de Señor” del aleatorizador de niebla."
       },
@@ -210,7 +210,7 @@
       },
       "normalReplacement": {
         "short": "Qué reciben las posiciones de enemigo común.",
-        "what": "Decide qué recibe una posición de enemigo común que participa (consulta “Probabilidad de reemplazo”): solo enemigos comunes, solo jefes o cualquiera de los dos. Un jefe en una posición común recorre el mapa como un enemigo común (un jefe errante): no tiene barra de jefe, ni puerta de niebla, ni recompensa de combate, y solo suelta una parte de sus almas (“Almas de jefes errantes”). Los jefes que necesitan su propia arena (Lecho del caos, Descarga incesante, Gwyndolin, el Sol Oscuro, y Gwyn, Señor de la Ceniza) y los jefes de varios cuerpos nunca aparecen ahí.",
+        "what": "Decide qué recibe una posición de enemigo común que participa (consulta “Probabilidad de reemplazo”): solo enemigos comunes, solo jefes o cualquiera de los dos. Un jefe en una posición común recorre el mapa como un enemigo común (un jefe errante): no tiene barra de jefe, ni puerta de niebla, ni recompensa de combate, y solo suelta una parte de sus almas (“Almas de jefes errantes”). Los jefes que necesitan su propia arena (Lecho del caos; Descarga incesante; Gwyndolin, el Sol Oscuro; y Gwyn, Señor de la Ceniza) y los jefes de varios cuerpos nunca aparecen ahí.",
         "affects": "Las posiciones de enemigos comunes, incluidos los enemigos comunes grandes como los Titanite Demons y los Drakes. Las opciones de los jefes errantes dependen de esta.",
         "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”. Con “Solo jefes”, una posición se queda como está, y nunca recibe en su lugar un enemigo común, solo cuando un jefe no puede estar allí: la posición está protegida (algunos enemigos pasivos, con guion o fantasma), el enemigo es uno grande formado por varias partes (las hydras, los Gargoyles de Anor Londo, el Hellkite del puente, la Mass of Souls), “Tamaño de los reemplazos” está en “Solo donde caben” y no cabe ningún jefe, el Refugio de los no muertos norte con un modo de correspondencia de Refugio fácil, las reglas de correspondencia o “No reemplazar por el mismo tipo” no dejan ningún jefe, o el mapa cargaría más de unos 30 modelos distintos (los jefes que ya están en el mapa se reutilizan, así que rara vez importa). No hay límite en el número de jefes de un mapa, y el mismo jefe puede aparecer muchas veces.",
         "choices": {
@@ -453,7 +453,7 @@
       },
       "requireLordSouls": {
         "short": "El Horno de la Llama original se queda al final y necesita las Almas de Señor.",
-        "what": "Activada: las entradas del Horno de la Llama original no se aleatorizan, así que el Horno se queda al final del mundo. Desactivada: sus entradas también se aleatorizan. (En la lógica del mundo, la subida hasta Gwyn, Señor de la Ceniza, necesita la Vasija del Señor y las cuatro Almas de Señor: Lecho del caos, Nito, Rey del Cementerio, Seath el Descamado y los Cuatro Reyes.)",
+        "what": "Activada: las entradas del Horno de la Llama original no se aleatorizan, así que el Horno se queda al final del mundo. Desactivada: sus entradas también se aleatorizan. (En la lógica del mundo, la subida hasta Gwyn, Señor de la Ceniza, necesita la Vasija del Señor y las cuatro Almas de Señor: Lecho del caos, Nito, Seath el Descamado y los Cuatro Reyes.)",
         "affects": "El final del juego.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada. No tiene relación con “Colocación de Almas de Señor”."
       },

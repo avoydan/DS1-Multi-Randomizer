@@ -4,7 +4,7 @@
   "loadList": "Düşman listesini yükle",
   "selected": "Seçili: {{chosen}} / {{total}} normal düşman. Boyut sınıfına göre (0-5): {{sizes}}.",
   "selectOne": "En az bir düşman seçin ya da özel havuzu kapatın.",
-  "noFit_one": "“Yalnızca sığdığı yerde” ile {{count}} normal konum için yeterince küçük seçili düşman yok ve bu konumlar olduğu gibi kalacak.",
+  "noFit_one": "“Yalnızca sığdığı yerde” ile {{count}} normal konum için yeterince küçük seçili düşman yok ve bu konum olduğu gibi kalacak.",
   "noFit_other": "“Yalnızca sığdığı yerde” ile {{count}} normal konum için yeterince küçük seçili düşman yok ve bu konumlar olduğu gibi kalacak.",
   "unknown_one": "Seçili {{count}} kimlik ({{ids}}) bu oyunun verilerinde yok; oluşturma reddedilirdi.",
   "unknown_other": "Seçili {{count}} kimlik ({{ids}}) bu oyunun verilerinde yok; oluşturma reddedilirdi.",

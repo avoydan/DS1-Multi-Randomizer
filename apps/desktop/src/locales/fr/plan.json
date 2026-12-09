@@ -1,7 +1,7 @@
 {
   "engines": {
     "combined": "Objets et ennemis",
-    "fog": "Randomiseur de brume"
+    "fog": "Randomizer de brume"
   },
   "modes": {
     "source": "source",
@@ -24,7 +24,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Placement des ennemis",
     "enemiesAndBosses": "Ennemis et boss",
-    "fogRandomizer": "Randomiseur de brume"
+    "fogRandomizer": "Randomizer de brume"
   },
   "pools": {
     "worldItems": "objets à ramasser",

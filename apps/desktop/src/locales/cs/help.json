@@ -57,7 +57,7 @@
         "short": "Ponechá dar Lordvessel, dar Key to the Seal a zboží vázané na příběh tam, kde je hra umístila.",
         "what": "Dokud jsou zamíchané „Dary od NPC“ nebo „Obchody“, dva dary, na nichž závisí příběh (předmět Lordvessel od Gwynevere a předmět Key to the Seal), se nepřidají do fondu předmětů a zboží, které odemyká příběhová událost, zůstane na svém místě. Pevný seznam bezpečného zboží, například Humanity, se stále míchá.",
         "affects": "Jen fondy „Dary od NPC“ a „Obchody“.",
-        "limits": "Nedělá nic, když jsou „Dary od NPC“ i „Obchody“ vypnuté. Není to to, co udržuje klíče na mapě v bezpečí: to zajišťují pravidla pro nálezy na mapě a „Rozmístění klíčů“."
+        "limits": "Nedělá nic, když jsou „Dary od NPC“ i „Obchody“ vypnuté. Bezpečnost klíčů na mapě nezajišťuje tato možnost, ale pravidla pro nálezy na mapě a „Rozmístění klíčů“."
       },
       "npcGifts": {
         "short": "Přimíchá předměty, které vám dávají NPC, do fondu předmětů.",
@@ -110,7 +110,7 @@
       },
       "keyPlacement": {
         "short": "Rozhoduje, zda se přesouvají klíče, které odemykají cestu mapou.",
-        "what": "Klíče jsou předměty, které mapa potřebuje k postupu (například Basement Key, Master Key a Crest of Artorias). Režimy je přesunou na jiné nálezy na mapě a zkontrolují výsledek, aby každá oblast zůstala dosažitelná a bylo možné dojít do oblasti Firelink Altar.",
+        "what": "Klíče jsou předměty potřebné k postupu hrou (například Basement Key, Master Key a Crest of Artorias). Režimy je přesunou na jiné nálezy na mapě a zkontrolují výsledek, aby každá oblast zůstala dosažitelná a bylo možné dojít do oblasti Firelink Altar.",
         "affects": "Rozmístění klíčových předmětů. Navazují na něj „Obtížnost předmětů“, „Umístění předmětu Lordvessel“ a „Umístění předmětů Lord Soul“.",
         "limits": "Vyžaduje „Předměty ležící na mapě“. Při „Race Mode +“ je obtížnost vždy „Férová“. Při zapnuté „Randomizace průchodů a mlhy“ se „Race Mode +“ vytvoří jako „Race Mode“.",
         "choices": {
@@ -268,7 +268,7 @@
       },
       "customPool": {
         "short": "Omezuje, kteří nepřátelé smějí sloužit jako náhrady.",
-        "what": "Vyberte běžné nepřátele, které smí vzorkovač umístit. Nepřátelé, které nevyberete, se nikdy neodeberou ze svých míst; jen se nepoužijí jako náhrady jinde.",
+        "what": "Vyberte běžné nepřátele, kteří smějí být umístěni jako náhrady. Nepřátelé, které nevyberete, se nikdy neodeberou ze svých míst; jen se nepoužijí jako náhrady jinde.",
         "affects": "Okruh kandidátů na náhradu běžných nepřátel.",
         "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“. Zvolení vlastního výběru vypne „Nepřátelské NPC“."
       },
@@ -292,7 +292,7 @@
       },
       "bossChanceBoss": {
         "short": "Jak často podporovaná aréna bosse dostane místo bosse běžného nepřítele.",
-        "what": "Určuje šanci, že oprávněná aréna bosse dostane běžného nepřítele místo náhodného bosse.",
+        "what": "Určuje šanci, že vhodná aréna bosse dostane běžného nepřítele místo náhodného bosse.",
         "affects": "Jen podporované souboje Asylum Demon, Taurus Demon a Capra Demon. Ostatní arény bossů dál dostávají náhodné bossy.",
         "important": "I když se objeví běžný nepřítel, souboj stále funguje jako souboj s bossem, včetně příslušných mechanik arény.",
         "limits": "Vyžaduje režim nahrazení bossů, který povoluje bossy i běžné nepřátele („Nahrazení bossů“ nastaveno na „Bossové nebo běžní nepřátelé“).",
@@ -309,7 +309,7 @@
         "what": "Určuje šanci, že pozice běžného nepřítele dostane bosse místo jiného běžného nepřítele.",
         "affects": "Pozice běžných nepřátel.",
         "limits": "Vyžaduje režim, který dovoluje nahrazení běžných nepřátel bossy i běžnými nepřáteli („Čím nahradit běžné nepřátele“ nastaveno na „Bossy nebo běžnými nepřáteli“). Procento je šance, ne zaručený konečný podíl: velikost, obtížnost a limity modelů mohou některá nahrazení znemožnit.",
-        "example": "Při 10 % má každá oprávněná pozice běžného nepřítele 10 % šanci dostat bosse. Jinak se vybere běžný nepřítel."
+        "example": "Při 10 % má každá vhodná pozice běžného nepřítele 10 % šanci dostat bosse. Jinak se vybere běžný nepřítel."
       },
       "roamingSouls": {
         "short": "Kolik duší potulný boss dává.",
@@ -368,7 +368,7 @@
       },
       "gwyn": {
         "short": "Jak vzácně se Lord Gwyn objeví jako náhradní boss.",
-        "what": "Šance, že je Lord Gwyn při losování bosse jako náhrady zamítnut (také v oblasti Kiln): 85 % u „Vzácně (zamítnuto 85 %)“, 60 % u „Méně vzácně (zamítnuto 60 %)“. Na samotném Gwynovi se nic nemění, jen na tom, jak často je vybrán.",
+        "what": "Šance, že je Lord Gwyn při losování bosse jako náhrady zamítnut (také v oblasti Kiln): 85 % u „Vzácně (zamítnuto 85 %)“, 60 % u „Méně vzácně (zamítnuto 60 %)“. Samotný boss Lord Gwyn se nijak nemění, mění se jen to, jak často je vybrán.",
         "affects": "Losování bossů.",
         "limits": "Vyžaduje zapnutou možnost „Randomizace bossů“.",
         "choices": {
@@ -453,7 +453,7 @@
       },
       "requireLordSouls": {
         "short": "Kiln of the First Flame zůstává na konci a vyžaduje Lord Souls.",
-        "what": "Zapnuto: vchody do oblasti Kiln of the First Flame se nerandomizují, takže Kiln zůstává na konci světa. Vypnuto: jeho vchody se randomizují také. (V logice světa výstup k Lord Gwyn vyžaduje Lordvessel a čtyři Lord Souls: Bed of Chaos, Nito, Seath a Four Kings.)",
+        "what": "Zapnuto: vchody do oblasti Kiln of the First Flame se nerandomizují, takže Kiln zůstává na konci světa. Vypnuto: jeho vchody se randomizují také. (V logice světa výstup k bossovi Lord Gwyn vyžaduje Lordvessel a čtyři Lord Souls: Bed of Chaos, Nito, Seath a Four Kings.)",
         "affects": "Konec hry.",
         "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“. Nesouvisí s „Umístění předmětů Lord Soul“."
       },

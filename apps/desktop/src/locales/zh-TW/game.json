@@ -8,14 +8,14 @@
     "problem": "Dark Souls Remastered需要處理"
   },
   "problem": {
-    "notComplete": "此資料夾看起來不是完整的Dark Souls Remastered安裝。請在Steam中驗證遊戲檔案，或選擇其他資料夾。",
-    "notVerified": "無法驗證Dark Souls Remastered。若曾對其使用過其他隨機化工具，請在Steam中驗證遊戲檔案後再試一次。",
+    "notComplete": "此資料夾看起來不是完整的Dark Souls Remastered安裝。請在Steam中驗證遊戲檔案的完整性，或選擇其他資料夾。",
+    "notVerified": "無法驗證Dark Souls Remastered。若曾對其使用過其他隨機化工具，請在Steam中驗證遊戲檔案的完整性後再試一次。",
     "cannotCheck": "無法檢查Dark Souls Remastered。請重新啟動應用程式後再試一次。",
     "invalid": "此資料夾看起來不是Dark Souls Remastered。",
     "no-snapshot": "正在檢查Dark Souls Remastered。",
     "version-changed": "Dark Souls Remastered已更新。請先還原原版遊戲檔案，然後再試一次。",
     "interrupted": "先前對遊戲的變更被中斷。請使用「還原原版遊戲」進行修復。",
-    "modified": "部分遊戲檔案已被其他工具變更。請在Steam中驗證遊戲檔案，然後再試一次。"
+    "modified": "部分遊戲檔案已被其他工具變更。請在Steam中驗證遊戲檔案的完整性，然後再試一次。"
   },
   "useCopy": "使用{{path}}中的副本",
   "selectFolder": "選擇遊戲資料夾",

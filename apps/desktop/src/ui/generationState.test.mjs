@@ -111,7 +111,7 @@ test('structure: the run area uses these rules - Apply only in the "generated" p
 test('texts: the failure notice reads as specified in Polish and English, with the retry action', () => {
   const pl = locale('pl', 'app').generationFailed;
   assert.equal(pl.title, 'Nie udało się utworzyć świata');
-  assert.equal(pl.exhausted, 'Randomizer przejść i mgieł nie znalazł poprawnego układu po wszystkich próbach.');
+  assert.equal(pl.exhausted, 'Randomizer przedmiotów, wrogów i mgieł nie znalazł poprawnego układu po wszystkich próbach.');
   assert.equal(pl.retry, 'Spróbuj ponownie');
   assert.equal(pl.worldKept, 'Nie udało się utworzyć nowego świata. Obecnie zastosowana gra pozostała bez zmian.');
   const en = locale('en', 'app').generationFailed;

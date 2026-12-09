@@ -7,7 +7,7 @@
     "title": "Itinéraire du solveur",
     "close": "Fermer",
     "loading": "Chargement de l’itinéraire du solveur…",
-    "unavailable": "L’itinéraire du solveur n’est pas disponible pour ce monde. Il a été généré avant l’existence de l’itinéraire du solveur, son dossier de génération a disparu, ou le randomiseur de brume était désactivé. Utilisez « Recréer les fichiers » pour recréer le monde.",
+    "unavailable": "L’itinéraire du solveur n’est pas disponible pour ce monde. Il a été généré avant l’existence de l’itinéraire du solveur, son dossier de génération a disparu, ou le randomizer de brume était désactivé. Utilisez « Recréer les fichiers » pour recréer le monde.",
     "warning": "Cet itinéraire est un spoiler : il indique où mènent les portes de brume et où se trouvent les objets clés.",
     "intro": "Voici l’itinéraire exact que le solveur a utilisé pour accepter ce monde comme pouvant être terminé. Suivez-le dans le jeu : la première étape impossible à réaliser montre où le modèle du solveur diffère du vrai jeu.",
     "seedCode": "Code de seed",

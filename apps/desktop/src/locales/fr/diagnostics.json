@@ -15,7 +15,7 @@
     "created": "Monde généré",
     "world": "Monde",
     "lastGeneration": "Dernière randomisation",
-    "lastApply": "Dernière application",
+    "lastApply": "Dernière application au jeu",
     "lastRestore": "Dernière restauration",
     "resolvedFailure": "Échec antérieur (résolu par un succès ultérieur)",
     "code": "Code du motif",
@@ -29,7 +29,7 @@
     "masterSeed": "Seed maître",
     "runId": "ID d’exécution",
     "package": "Paquet généré (fichiers / taille / hash de la liste)",
-    "fog": "Randomiseur de brume",
+    "fog": "Randomizer de brume",
     "timings": "Durées des étapes",
     "events": "Événements du journal"
   },

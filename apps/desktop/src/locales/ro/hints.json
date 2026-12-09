@@ -55,11 +55,11 @@
     },
     "enemy": {
       "broad": "lăsat de un inamic",
-      "exact": "ca obiectul lăsat de un inamic, în locul în care se afla „{{owner}}” în jocul original"
+      "exact": "ca obiectul lăsat de un inamic în locul obiectului „{{owner}}” în jocul original"
     },
     "shop": {
       "broad": "vândut într-un magazin",
-      "exact": "într-un magazin, în poziția în care se afla obiectul „{{owner}}” în jocul original"
+      "exact": "într-un magazin, în locul în care se afla obiectul „{{owner}}” în jocul original"
     }
   },
   "cleanGame": "În jocul original: {{place}}",

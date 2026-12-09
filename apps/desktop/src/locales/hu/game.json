@@ -8,14 +8,14 @@
     "problem": "A Dark Souls Remastered figyelmet igényel"
   },
   "problem": {
-    "notComplete": "Ez a mappa nem tűnik teljes Dark Souls Remastered telepítésnek. Ellenőrizze a játékfájlokat a Steam kliensben, vagy válasszon másik mappát.",
-    "notVerified": "A Dark Souls Remastered ellenőrzése nem sikerült. Ha más randomizáló programokat használt rajta, ellenőrizze a játékfájlokat a Steam kliensben, majd próbálja újra.",
+    "notComplete": "Ez a mappa nem tűnik teljes Dark Souls Remastered telepítésnek. Ellenőrizze a játékfájlok épségét a Steam kliensben, vagy válasszon másik mappát.",
+    "notVerified": "A Dark Souls Remastered ellenőrzése nem sikerült. Ha más randomizáló programokat használt rajta, ellenőrizze a játékfájlok épségét a Steam kliensben, majd próbálja újra.",
     "cannotCheck": "Nem sikerült ellenőrizni a Dark Souls Remastered játékot. Indítsa újra a programot, majd próbálja újra.",
     "invalid": "Ez a mappa nem tűnik Dark Souls Remastered mappának.",
     "no-snapshot": "A Dark Souls Remastered ellenőrzése folyamatban van.",
     "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
     "interrupted": "A játék egy korábbi módosítása megszakadt. A javításhoz használja a „Visszaállítás az eredetire” gombot.",
-    "modified": "Néhány játékfájlt egy másik eszköz módosított. Ellenőrizze a játékfájlokat a Steam kliensben, majd próbálja újra."
+    "modified": "Néhány játékfájlt egy másik eszköz módosított. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd próbálja újra."
   },
   "useCopy": "A másolat használata itt: {{path}}",
   "selectFolder": "Játékmappa kiválasztása",

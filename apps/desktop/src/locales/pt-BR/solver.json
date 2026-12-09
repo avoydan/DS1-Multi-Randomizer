@@ -9,7 +9,7 @@
     "loading": "Carregando a rota do solucionador…",
     "unavailable": "A rota do solucionador não está disponível para este mundo. Ele foi criado antes de a rota do solucionador existir, a pasta de execução dele sumiu ou a névoa estava desativada. Use “Gerar arquivos de novo” para criar o mundo outra vez.",
     "warning": "Esta rota é um spoiler: ela mostra para onde os portões de névoa levam e onde estão os itens-chave.",
-    "intro": "Esta é a rota exata que o solucionador usou para aceitar este mundo como concluível. Siga-a no jogo; o primeiro passo que não puder ser feito mostra onde o modelo do solucionador difere do jogo real.",
+    "intro": "Esta é a rota exata que o solucionador usou para aceitar que este mundo pode ser concluído. Siga-a no jogo; o primeiro passo que não puder ser feito mostra onde o modelo do solucionador difere do jogo real.",
     "seedCode": "Código de seed",
     "profile": "Perfil de geração",
     "fogSeed": "Seed da névoa",

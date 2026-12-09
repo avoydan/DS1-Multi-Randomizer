@@ -165,9 +165,9 @@
       "currentTitle": "Mondo attuale",
       "none": "Non è ancora stato generato alcun mondo. Dopo averne generato uno, il suo codice seed apparirà qui.",
       "loadTitle": "Carica un codice seed",
-      "loadExplain": "Incolla un codice. Le sue impostazioni vengono inserite nelle opzioni del gioco e il mondo viene generato automaticamente (se serve, prima viene ripristinato il gioco originale).",
+      "loadExplain": "Incolla un codice. Le sue impostazioni vengono inserite nelle opzioni e il mondo viene generato automaticamente (se serve, prima viene ripristinato il gioco originale).",
       "whatTitle": "Cosa contiene un codice seed",
-      "whatText": "Il profilo di generazione, il seed principale e ogni impostazione che determina un mondo. Non contiene la lingua, la scheda di categoria aperta né la cartella del gioco. Lo stesso codice crea lo stesso mondo con lo stesso profilo di generazione."
+      "whatText": "Il profilo di generazione, il seed principale e ogni impostazione che determina un mondo. Non contiene la lingua dell’app, la scheda di categoria aperta né la cartella del gioco. Lo stesso codice crea lo stesso mondo con lo stesso profilo di generazione."
     },
     "settings": {
       "title": "Impostazioni app",

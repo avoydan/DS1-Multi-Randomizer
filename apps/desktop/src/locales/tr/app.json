@@ -11,7 +11,7 @@
     "game": "Oyununuz"
   },
   "preset": {
-    "aria": "Ayar ön ayarı",
+    "aria": "Ön ayar metni",
     "placeholder": "Buraya bir DS1TR ön ayarı yapıştırın ya da mevcut ayarları dışa aktarın.",
     "export": "Mevcut ayarları dışa aktar",
     "apply": "Ön ayarı içe aktar",
@@ -25,13 +25,13 @@
     "active": "Randomize edilmiş bir oyun uygulanmış durumda. Yenisini oluşturmadan önce orijinal oyunu geri yükleyin.",
     "interrupted": "Önceki bir değişiklik yarıda kaldı. Onarmak için “Orijinal oyunu geri yükle” düğmesine tıklayın.",
     "version-changed": "Dark Souls Remastered güncellendi. Orijinal oyun dosyalarını geri yükleyin, ardından yeniden deneyin.",
-    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Önce oyun dosyalarını Steam üzerinden doğrulayın.",
+    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Önce oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın.",
     "invalid": "Bu klasör bir Dark Souls Remastered kurulumu değil.",
     "no-snapshot": "Oyununuz kontrol ediliyor…",
     "looking": "Oyununuz aranıyor…"
   },
   "phase": {
-    "generated": "Oyuna uygulamaya hazır",
+    "generated": "Uygulanmaya hazır",
     "applied": "Randomize edilmiş oyun",
     "repair": "Onarım gerekli",
     "blocked": "Oyununuz",
@@ -63,9 +63,9 @@
     "chooseSettings": "Ayarlarınızı seçin, ardından “Dünya oluştur” düğmesine tıklayın.",
     "readyTitle": "Randomize edilmiş oyununuz hazır",
     "seedAria": "Seed kodu",
-    "stale": "Ayarlar, bu dünya oluşturulduktan sonra değiştirildi. “Oyuna uygula” yukarıda gösterilen dünyayı oyuna kurar; “Yeniden oluştur” yeni bir dünya oluşturur.",
+    "stale": "Ayarlar, bu dünya oluşturulduktan sonra değiştirildi. “Oyuna uygula” yukarıda gösterilen dünyayı oyuna kurar; “Yeni dünya oluştur” ise bir dünya daha oluşturur.",
     "apply": "Oyuna uygula",
-    "randomizeAgain": "Yeniden oluştur",
+    "randomizeAgain": "Yeni dünya oluştur",
     "restore": "Orijinal oyunu geri yükle",
     "restoreShared": "Geri yükle ve oluştur",
     "pendingRestore": "Paylaşılan dünyayı oluşturmak için önce orijinal oyunu geri yükleyin. Dünya bundan sonra otomatik olarak oluşturulur.",
@@ -167,7 +167,7 @@
       "loadTitle": "Seed kodu yükle",
       "loadExplain": "Bir kod yapıştırın. Kodun ayarları oyununuzun seçeneklerine aktarılır ve dünya otomatik olarak oluşturulur (gerekirse önce orijinal oyun geri yüklenir).",
       "whatTitle": "Seed kodunda neler bulunur",
-      "whatText": "Oluşturma profili, ana seed ve bir dünyayı belirleyen tüm ayarlar. Dilinizi, açık kategori sekmesini veya oyun klasörünüzü içermez. Aynı oluşturma profiliyle aynı kod, aynı dünyayı üretir."
+      "whatText": "Oluşturma profili, ana seed ve bir dünyayı belirleyen tüm ayarlar. Uygulamanın dilini, açık kategori sekmesini veya oyun klasörünüzü içermez. Aynı oluşturma profiliyle aynı kod, aynı dünyayı üretir."
     },
     "settings": {
       "title": "Uygulama ayarları",

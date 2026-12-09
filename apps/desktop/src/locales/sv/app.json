@@ -31,7 +31,7 @@
     "looking": "Letar efter spelet…"
   },
   "phase": {
-    "generated": "Redo att använda i spelet",
+    "generated": "Redo att använda",
     "applied": "Slumpat spel",
     "repair": "Reparation krävs",
     "blocked": "Ditt spel",
@@ -167,7 +167,7 @@
       "loadTitle": "Läs in en seedkod",
       "loadExplain": "Klistra in en kod. Dess inställningar läggs in bland alternativen i ”Ditt spel” och världen skapas automatiskt (originalspelet återställs först vid behov).",
       "whatTitle": "Vad en seedkod innehåller",
-      "whatText": "Genereringsprofilen, huvudseeden och alla inställningar som avgör en värld. Språket, den öppna kategorifliken och spelmappen ingår inte. Samma kod ger samma värld med samma genereringsprofil."
+      "whatText": "Genereringsprofilen, huvudseeden och alla inställningar som avgör en värld. Appens språk, den öppna kategorifliken och spelmappen ingår inte. Samma kod ger samma värld med samma genereringsprofil."
     },
     "settings": {
       "title": "Appens inställningar",
@@ -177,7 +177,7 @@
       "gameConveniencesTitle": "Spelbekvämligheter",
       "gameConveniencesNote": "Lokala inställningar för spelstarten. De påverkar inte hur världar skapas och ingår inte i seedkoder.",
       "skillIssueLabel": "Skill Issue Mode",
-      "skillIssueDescription": "Behöver du lite hjälp med hela ”git gud”-grejen? Nya karaktärer börjar absurt överstarka, så att slumpade världar kan utforskas utan att oroa sig för strid och progression. Det påverkar varken den slumpade världen eller seedkoden.",
+      "skillIssueDescription": "Behöver du lite hjälp med hela ”git gud”-grejen? Nya karaktärer börjar absurt överstarka, så att du kan utforska slumpade världar utan att oroa dig för strid och progression. Det påverkar varken den slumpade världen eller seedkoden.",
       "skillIssueOverrideNote": "Skill Issue Mode ersätter de startvärden, den utrustning och de föremål som delas ut (det lägger till Skull Lantern, Sunlight Maggot, masker från Pinwheel, extra ringar och högar med läkande och praktiska förbrukningsföremål, som ges en gång vid starten). Alternativen ”Klassernas startvärden”, ”Startutrustning” och ”Typer av startvapen” behåller sina sparade värden."
     },
     "about": {
@@ -231,7 +231,7 @@
     "open": "Öppna: {{tab}}"
   },
   "rightCard": {
-    "hintTitle": "Ledtråd",
+    "hintTitle": "Tips",
     "seedLabel": "Seedkod: {{seed}}"
   },
   "history": {}

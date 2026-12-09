@@ -234,7 +234,7 @@
       "label": "Bed of Chaos fără cădere"
     },
     "scaling": {
-      "label": "Putere după distanța de start"
+      "label": "Putere după distanța de la start"
     },
     "glitched": {
       "label": "Permite skip-uri și glitch-uri"

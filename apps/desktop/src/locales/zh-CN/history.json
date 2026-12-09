@@ -8,7 +8,7 @@
   },
   "regenerate": "重新生成文件",
   "regenerateHint": "生成的文件已被清理。此操作会重新创建同一个世界。",
-  "applyPlay": "应用/游玩",
+  "applyPlay": "应用到游戏",
   "restoreFirst": "请先还原原版游戏。",
   "viewSettings": "查看设置",
   "viewSpoiler": "查看剧透文件",

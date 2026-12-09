@@ -58,7 +58,7 @@
     "copy": "Kopiér diagnostik",
     "copied": "Diagnostikken er kopieret.",
     "copyFailed": "Markér teksten under »Tekniske detaljer«, og kopiér den med Ctrl+C.",
-    "refresh": "Opdater",
+    "refresh": "Opdatér",
     "healthy": "Alt ser fint ud.",
     "lastFailure": "Den seneste handling mislykkedes.",
     "forWorld": "Diagnostik for verden {{seed}}"

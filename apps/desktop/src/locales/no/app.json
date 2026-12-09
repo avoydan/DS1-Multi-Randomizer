@@ -25,7 +25,7 @@
     "active": "Et randomisert spill er aktivert. Gjenopprett originalspillet før et nytt lages.",
     "interrupted": "En tidligere endring ble avbrutt. Klikk «Gjenopprett originalspill» for å reparere spillet.",
     "version-changed": "Dark Souls Remastered ble oppdatert. Gjenopprett de originale spillfilene, og prøv deretter igjen.",
-    "modified": "Noen spillfiler ble endret av et annet verktøy. Verifiser spillfilene i Steam først.",
+    "modified": "Noen spillfiler ble endret av et annet verktøy. Sjekk etter feil i spillfilene i Steam først.",
     "invalid": "Denne mappen er ikke en installasjon av Dark Souls Remastered.",
     "no-snapshot": "Sjekker spillet…",
     "looking": "Leter etter spillet…"
@@ -135,7 +135,7 @@
   },
   "basic": {
     "output": {
-      "warning": "Filen kan avsløre hvor viktige gjenstander, bosser og overganger befinner seg. Åpne den bare hvis resultatet skal være kjent."
+      "warning": "Filen kan avsløre hvor viktige gjenstander, bosser og overganger befinner seg. Åpne den bare hvis du vil vite resultatet."
     }
   },
   "views": {
@@ -167,7 +167,7 @@
       "loadTitle": "Last inn en seedkode",
       "loadExplain": "Lim inn en kode. Innstillingene i den legges inn i valgene under «Ditt spill», og verdenen genereres automatisk (originalspillet gjenopprettes først når det trengs).",
       "whatTitle": "Hva en seedkode inneholder",
-      "whatText": "Genereringsprofilen, hovedseeden og alle innstillinger som bestemmer en verden. Den inneholder ikke språket, den åpne kategorifanen eller spillmappen. Den samme koden gir den samme verdenen med den samme genereringsprofilen."
+      "whatText": "Genereringsprofilen, hovedseeden og alle innstillinger som bestemmer en verden. Den inneholder ikke appspråket, den åpne kategorifanen eller spillmappen. Den samme koden gir den samme verdenen med den samme genereringsprofilen."
     },
     "settings": {
       "title": "Innstillinger",

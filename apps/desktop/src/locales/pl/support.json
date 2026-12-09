@@ -6,7 +6,7 @@
     "files": {
       "summary": "czytelne podsumowanie aplikacji, gry i Twojego ostatniego świata",
       "diagnostics": "te same informacje jako dane strukturalne (wersje, kod seeda, ustawienia, ponowienia, czasy)",
-      "generation": "manifest uruchomienia ze skrótami plików paczki, podsumowanie ostatnich operacji i kody przyczyn walidacji",
+      "generation": "manifest losowania ze skrótami plików paczki, podsumowanie ostatnich operacji i kody przyczyn walidacji",
       "logs": "najnowsze linie logu aplikacji, logu silnika i logu ostatniego losowania",
       "release": "informacje o kompilacji (wersja, commit, stan podpisu)"
     },

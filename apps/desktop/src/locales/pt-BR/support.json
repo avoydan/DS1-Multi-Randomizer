@@ -10,7 +10,7 @@
       "logs": "as linhas mais recentes do log do aplicativo, do log do backend e do log da última randomização",
       "release": "as informações da build (versão, commit, estado da assinatura)"
     },
-    "never": "O que nunca há nele: seus arquivos do Dark Souls Remastered ou qualquer arquivo gerado a partir deles, executáveis, certificados ou chaves, variáveis de ambiente, senhas, tokens, cookies, dados do navegador ou a pasta do seu jogo.",
+    "never": "O que nunca é incluído: seus arquivos do Dark Souls Remastered ou qualquer arquivo gerado a partir deles, executáveis, certificados ou chaves, variáveis de ambiente, senhas, tokens, cookies, dados do navegador ou a pasta do seu jogo.",
     "redaction": "Antes de salvar, o aplicativo removeu seu nome de usuário do Windows, o nome do seu computador, as pastas do seu perfil, os dados do aplicativo, a pasta temporária e a pasta do jogo (eles aparecem como <USER>, <HOST>, <USER_DATA>, <TEMP> e <GAME_DIR>), além de senhas, tokens, chaves, cookies, e-mails e endereços de rede. O código de seed e os hashes dos arquivos são mantidos de propósito. Confira os arquivos se quiser verificar.",
     "reproduce": "Para recriar o mesmo mundo: use “Carregar seed” com o código de seed do summary.txt. O perfil de geração e as versões estão no diagnostics.json."
   },

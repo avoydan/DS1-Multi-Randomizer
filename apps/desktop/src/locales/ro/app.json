@@ -168,7 +168,7 @@
       "loadTitle": "Încarcă un cod seed",
       "loadExplain": "Lipește un cod. Setările lui sunt puse în opțiunile jocului tău, iar lumea este generată automat (jocul original este restaurat mai întâi, dacă e nevoie).",
       "whatTitle": "Ce conține un cod seed",
-      "whatText": "Profilul de generare, seedul principal și fiecare setare care decide o lume. Nu conține limba, fila de categorie deschisă sau folderul jocului. Același cod creează aceeași lume cu același profil de generare."
+      "whatText": "Profilul de generare, seedul principal și fiecare setare care decide o lume. Nu conține limba aplicației, fila de categorie deschisă sau folderul jocului. Același cod creează aceeași lume cu același profil de generare."
     },
     "settings": {
       "title": "Setări aplicație",

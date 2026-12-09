@@ -212,7 +212,7 @@
         "short": "Hvad pladser for almindelige fjender får.",
         "what": "Afgør, hvad en almindelig fjendeplads, der deltager (se »Chance for erstatning«), får: kun almindelige fjender, kun bosser eller begge dele. En boss på en almindelig plads går rundt i spillet som en almindelig fjende (en strejfende boss): den har ingen bossbjælke, ingen tågeport og ingen belønning for mødet, og den dropper kun en del af sine souls (»Souls fra strejfende bosser«). Bosser, der kræver deres egen arena (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), og bosser med flere kroppe optræder aldrig der.",
         "affects": "Pladser for almindelige fjender, også store almindelige fjender som Titanite Demons og Drakes. Valgene for strejfende bosser afhænger af den.",
-        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«. Med »Kun bosser« bliver en plads, som den er, og får aldrig en almindelig fjende i stedet, kun når en boss ikke kan stå der: pladsen er beskyttet (nogle passive, scriptede eller spøgelsesfjender), fjenden er en stor fjende bestående af flere dele (hydras, Gargoyles i Anor Londo, bridge Hellkite, Mass of Souls), »Erstatningernes størrelse« er »Kun hvor de passer«, og ingen boss passer, Undead Asylum med en af tilstandene med »let Asylum«, tilpasningsreglerne eller »Ingen erstatning med samme type« efterlader ingen boss, eller området ville indlæse mere end ca. 30 forskellige modeller (bosser, der allerede er i området, genbruges, så det sjældent betyder noget). Der er ingen grænse for antallet af bosser i et område, og den samme boss kan optræde mange gange.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«. Med »Kun bosser« bliver en plads, som den er, og får aldrig en almindelig fjende i stedet, kun når en boss ikke kan stå der: pladsen er beskyttet (nogle passive, scriptede eller spøgelsesfjender), fjenden er en stor fjende bestående af flere dele (hydras, Gargoyles i Anor Londo, Hellkite på broen, Mass of Souls), »Erstatningernes størrelse« er »Kun hvor de passer«, og ingen boss passer, Undead Asylum med en af tilstandene med »let Asylum«, tilpasningsreglerne eller »Ingen erstatning med samme type« efterlader ingen boss, eller området ville indlæse mere end ca. 30 forskellige modeller (bosser, der allerede er i området, genbruges, så det sjældent betyder noget). Der er ingen grænse for antallet af bosser i et område, og den samme boss kan optræde mange gange.",
         "choices": {
           "none": "Pladser for almindelige fjender erstattes ikke, og det gør de store heller ikke (Titanite Demons, Drakes, Bounding Demons, hydras, Mass of Souls).",
           "normals": "Kun almindelige fjender deltager (den sædvanlige erstatning).",
@@ -222,7 +222,7 @@
       },
       "fit": {
         "short": "Om en erstatning må være større end den plads, den står på.",
-        "what": "»Kun hvor de passer« sætter aldrig en fjende på en plads, der er mindre end fjenden; med »Kun bosser« bliver en plads, der er for lille til alle bosser, som den er. »Overalt« tillader enhver størrelse med større risiko for, at fjender klipper ind i vægge eller sætter sig fast.",
+        "what": "»Kun hvor de passer« sætter aldrig en fjende på en plads, der er mindre end fjenden; med »Kun bosser« bliver en plads, der er for lille til alle bosser, som den er. »Overalt« tillader enhver størrelse med større risiko for, at fjender står delvist inde i vægge eller sætter sig fast.",
         "affects": "Hvilke erstatninger en plads kan få.",
         "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«.",
         "choices": {
@@ -350,7 +350,7 @@
         "example": "En Hollow bliver aldrig til en Hollow."
       },
       "pinwheel": {
-        "short": "Bossen Pinwheel bliver, og dens kloner erstattes.",
+        "short": "Bossen Pinwheel forbliver, og dens kloner erstattes.",
         "what": "Slået til: den egentlige Pinwheel i Catacombs erstattes ikke og bruges ikke som boss andre steder; dens fjorten kloner, der dør med ét slag, erstattes af almindelige fjender med normalt helbred. Slået fra: den egentlige Pinwheel erstattes som enhver boss, og dens kloner udelades.",
         "affects": "Kampen mod Pinwheel i Catacombs.",
         "limits": "Kræver, at »Almindelige fjender« er slået til."
@@ -479,8 +479,8 @@
       },
       "spoiler": {
         "short": "Gemmer en tekstfil med den fulde liste over, hvad der er randomiseret.",
-        "what": "Skriver en tekstfil med hver genstand, fjende, boss, gave, drop og butik, der er ændret, og hvor den var før og efter. Hintarket virker uden den. Filen kan læses i »Kørselshistorik«.",
-        "affects": "Kun om denne fil gemmes. Den afslører verdenen: åbn den kun, hvis man vil vide det.",
+        "what": "Skriver en tekstfil med hver genstand, fjende, boss, gave, drop og butik, der er ændret, og hvor den var før og efter. Hintarket virker uden den. Filen kan læses i »Historik«.",
+        "affects": "Kun om denne fil gemmes. Den afslører verdenen: åbn den kun, hvis du vil vide det.",
         "limits": "Den viser ikke tågerandomizerens forbindelser."
       }
     }

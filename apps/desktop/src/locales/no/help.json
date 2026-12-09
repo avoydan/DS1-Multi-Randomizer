@@ -73,7 +73,7 @@
       },
       "guaranteedDrops": {
         "short": "Gjør at fiender som har et dropp, alltid dropper en av gjenstandene i det.",
-        "what": "Gjenstandssjansene i hvert fiendedropp i spillet skaleres opp til til sammen 100 %, så en fiende med dropptabell aldri dropper ingenting.",
+        "what": "Gjenstandssjansene i hvert fiendedropp i spillet skaleres opp slik at de til sammen utgjør 100 %, så en fiende med dropptabell alltid dropper noe.",
         "affects": "Hver dropptabell for fiender, uansett om «Fiendedropp» er på. Det endrer ikke hvilke gjenstander som står i tabellene.",
         "limits": "Krever at «Gjenstandsrandomisering» er slått på."
       },
@@ -212,7 +212,7 @@
         "short": "Hva plassene til vanlige fiender får.",
         "what": "Bestemmer hva en plass med vanlig fiende som deltar (se «Erstatningssjanse») får: bare vanlige fiender, bare bosser eller begge deler. En boss på en vanlig plass går rundt i spillet som en vanlig fiende (en streifende boss): den har ingen bossbar, ingen tåkeport og ingen belønning for kampen, og den dropper bare en andel av souls sine («Souls fra streifende bosser»). Bosser som trenger sin egen arena (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) og bosser med flere kropper dukker aldri opp der.",
         "affects": "Plasser med vanlige fiender, også store vanlige fiender som Titanite Demons og Drakes. Alternativene for streifende bosser avhenger av den.",
-        "limits": "Brukes bare med plasseringsmetoden «Velg en erstatning for hver plass». Med «Bare bosser» blir en plass stående som den er, og får aldri en vanlig fiende i stedet, bare når en boss ikke kan stå der: plassen er beskyttet (noen passive, skriptede eller spøkelsesfiender), fienden er en stor en som består av flere deler (hydraene, Gargoyles i Anor Londo, Hellkite på broen, Mass of Souls), «Størrelse på erstatninger» er «Bare der de passer» og ingen boss passer, Undead Asylum med en av modusene «Sammenlignbar vanskelighetsgrad, lett Asylum» eller «Tilfeldig, lett Asylum», tilpasningsreglene eller «Ingen erstatning med samme type» etterlater ingen boss, eller kartet ville lastet mer enn omtrent 30 ulike modeller (bosser som allerede er på kartet, gjenbrukes, så dette spiller sjelden noen rolle). Det er ingen grense for antall bosser på et kart, og den samme bossen kan dukke opp mange ganger.",
+        "limits": "Brukes bare med plasseringsmetoden «Velg en erstatning for hver plass». Med «Bare bosser» blir en plass stående som den er, og får aldri en vanlig fiende i stedet, bare når en boss ikke kan stå der: plassen er beskyttet (noen passive, skriptede eller spøkelsesfiender), fienden er stor og består av flere deler (hydraene, Gargoyles i Anor Londo, Hellkite på broen, Mass of Souls), «Størrelse på erstatninger» er «Bare der de passer» og ingen boss passer, Undead Asylum med en av modusene «Sammenlignbar vanskelighetsgrad, lett Asylum» eller «Tilfeldig, lett Asylum», tilpasningsreglene eller «Ingen erstatning med samme type» etterlater ingen boss, eller kartet ville lastet mer enn omtrent 30 ulike modeller (bosser som allerede er på kartet, gjenbrukes, så dette spiller sjelden noen rolle). Det er ingen grense for antall bosser på et kart, og den samme bossen kan dukke opp mange ganger.",
         "choices": {
           "none": "Plasser med vanlige fiender erstattes ikke, og det gjelder heller ikke de store (Titanite Demons, Drakes, Bounding Demons, hydraer, Mass of Souls).",
           "normals": "Bare vanlige fiender deltar (den vanlige erstatningen).",
@@ -320,7 +320,7 @@
       },
       "roamingDead": {
         "short": "En streifende boss kommer ikke tilbake når den først er beseiret.",
-        "what": "På: en boss på en vanlig plass kommer ikke tilbake etter hvile eller når området tilbakestilles (spilt i spillet: den ble liggende død). Av: den kommer tilbake som en vanlig fiende (skrevet til spillets data; ennå ikke bekreftet i en gjennomspilling).",
+        "what": "På: en boss på en vanlig plass kommer ikke tilbake etter hvile eller når området tilbakestilles (testet i spillet: den ble liggende død). Av: den kommer tilbake som en vanlig fiende (skrevet til spillets data; ennå ikke bekreftet i en gjennomspilling).",
         "affects": "Om streifende bosser gjenoppstår.",
         "limits": "Krever «Erstatt vanlige fiender med» satt til «Bare bosser» eller «Bosser eller vanlige fiender»."
       },
@@ -480,7 +480,7 @@
       "spoiler": {
         "short": "Lagrer en tekstfil med hele listen over hva som ble randomisert.",
         "what": "Skriver en tekstfil med hver gjenstand, fiende, boss, gave, dropp og butikk som ble endret, og hvor den var før og etter. «Hintark» fungerer uten den. Filen kan leses i «Historikk over kjøringer».",
-        "affects": "Bare om denne filen lagres. Den avslører verdenen: åpne den bare hvis resultatet skal være kjent.",
+        "affects": "Bare om denne filen lagres. Den avslører verdenen: åpne den bare hvis du vil vite resultatet.",
         "limits": "Den viser ikke forbindelsene til tåkerandomiseringen."
       }
     }

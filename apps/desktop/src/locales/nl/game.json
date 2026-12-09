@@ -8,14 +8,14 @@
     "problem": "Dark Souls Remastered vraagt aandacht"
   },
   "problem": {
-    "notComplete": "Deze map lijkt geen complete installatie van Dark Souls Remastered te zijn. Verifieer de spelbestanden in Steam, of kies een andere map.",
-    "notVerified": "Dark Souls Remastered kon niet worden geverifieerd. Als er andere randomizers voor zijn gebruikt, verifieer dan de spelbestanden in Steam en probeer het opnieuw.",
+    "notComplete": "Deze map lijkt geen complete installatie van Dark Souls Remastered te zijn. Controleer de integriteit van de spelbestanden in Steam, of kies een andere map.",
+    "notVerified": "Dark Souls Remastered kon niet worden geverifieerd. Als er andere randomizers voor zijn gebruikt, controleer dan de integriteit van de spelbestanden in Steam en probeer het opnieuw.",
     "cannotCheck": "Dark Souls Remastered kon niet worden gecontroleerd. Start de app opnieuw en probeer het nog eens.",
     "invalid": "Deze map lijkt geen Dark Souls Remastered te bevatten.",
     "no-snapshot": "Dark Souls Remastered wordt gecontroleerd.",
     "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
     "interrupted": "Een eerdere wijziging aan het spel is onderbroken. Gebruik “Origineel spel herstellen” om dit te repareren.",
-    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Verifieer de spelbestanden in Steam en probeer het daarna opnieuw."
+    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Controleer de integriteit van de spelbestanden in Steam en probeer het daarna opnieuw."
   },
   "useCopy": "De kopie in {{path}} gebruiken",
   "selectFolder": "Spelmap selecteren",

@@ -440,8 +440,8 @@
         "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
       },
       "scaling": {
-        "short": "Puterea inamicilor și a bossilor urmează cât de departe este o zonă de start.",
-        "what": "Viața și daunele inamicilor și bossilor dintr-o zonă sunt ajustate după cât de departe ajunge zona de start, față de jocul original, astfel încât o zonă care vine mai devreme este mai ușoară, iar una care vine mai târziu este mai grea. Zonele care vin devreme în jocul original nu sunt făcute mai ușoare.",
+        "short": "Puterea inamicilor și a bossilor depinde de cât de departe de start se află o zonă.",
+        "what": "Viața și daunele inamicilor și bossilor dintr-o zonă sunt ajustate în funcție de cât de departe de start ajunge zona, comparativ cu jocul original, astfel încât o zonă care vine mai devreme este mai ușoară, iar una care vine mai târziu este mai grea. Zonele care vin devreme în jocul original nu sunt făcute mai ușoare.",
         "affects": "Puterea inamicilor și a bossilor în fiecare zonă.",
         "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată. Separată de „Scalarea puterii inamicilor” din randomizerul de inamici."
       },

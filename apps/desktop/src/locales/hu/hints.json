@@ -69,7 +69,7 @@
   "empty": "Ennek a világnak nincs felsorolható tárgyelhelyezése.",
   "export": {
     "title": "DS1 Multi Randomizer – Tipplap",
-    "seedCode": "Világkód",
+    "seedCode": "Seedkód",
     "profile": "Generálási profil",
     "created": "Világ létrehozva",
     "level": "Spoilerszint",

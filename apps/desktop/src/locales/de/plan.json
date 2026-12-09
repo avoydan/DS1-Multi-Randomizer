@@ -33,7 +33,7 @@
     "keys": {
       "vanilla": "bleiben, wo das Spiel sie platziert (Fortschrittsgegenstände sind geschützt)",
       "shuffled": "Gemischt (platziert durch eine sicherheitsgeprüfte Verteilung über den Weltgraphen: Jedes Gebiet bleibt erreichbar, und der Feuerband-Altar kann erreicht werden; Geschenke, Händler und Drops enthalten nie einen Schlüssel)",
-      "race": "Race Mode (die Schlüssel und Embers liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen; dieselbe Sicherheitsprüfung gilt)",
+      "race": "Race Mode (die Schlüssel und die Glut liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen; dieselbe Sicherheitsprüfung gilt)",
       "race-plus": "Race Mode + (wie Race Mode, aber eine Welt kann Skips und Glitches wie den Ziegendämon-Skip oder den Siegel-Skip erfordern, um abgeschlossen zu werden; ohne sie ist ein Softlock möglich)"
     },
     "vessel": {

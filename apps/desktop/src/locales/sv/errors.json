@@ -42,7 +42,7 @@
     "WORLD_DATA_RECONSTRUCTION_FAILED": "Dimslumpningens data kunde inte förberedas. Försök igen, eller verifiera spelfilernas integritet i Steam.",
     "WORLD_DATA_WRITE_FAILED": "Dimslumpningens data kunde inte sparas. Kontrollera att det finns ledigt diskutrymme och försök igen.",
     "STATE_ROOT_UNSAFE": "Appens datamapp och spelmappen måste vara åtskilda.",
-    "STATE_LOCKED": "En annan åtgärd för att använda, återställa eller kontrollera det här spelet pågår redan.",
+    "STATE_LOCKED": "En annan åtgärd för det här spelet pågår redan: att lägga in ett slumpat spel, återställa eller kontrollera.",
     "SNAPSHOT_EXISTS": "Spelets originalfiler har redan sparats för den här installationen.",
     "GAME_STATE_UNKNOWN": "Spelet har ändringar som appen inte har gjort. Återställ spelets originalfiler, eller verifiera spelfilernas integritet i Steam.",
     "LEGACY_ARTIFACTS_DETECTED": "Installationen innehåller säkerhetskopior eller tillfälliga filer som andra slumpverktyg har lämnat kvar; den är troligen inte ren. Verifiera spelfilernas integritet i Steam först.",

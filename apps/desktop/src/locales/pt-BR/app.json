@@ -167,7 +167,7 @@
       "loadTitle": "Carregar um código de seed",
       "loadExplain": "Cole um código. As configurações dele são colocadas nas opções de “Seu jogo”, e o mundo é gerado automaticamente (o jogo original é restaurado antes, quando necessário).",
       "whatTitle": "O que um código de seed contém",
-      "whatText": "O perfil de geração, a seed mestra e todas as configurações que definem um mundo. Ele não contém o idioma, a aba de categoria aberta nem a pasta do jogo. O mesmo código gera o mesmo mundo com o mesmo perfil de geração."
+      "whatText": "O perfil de geração, a seed mestra e todas as configurações que definem um mundo. Ele não contém o idioma do app, a aba de categoria aberta nem a pasta do jogo. O mesmo código gera o mesmo mundo com o mesmo perfil de geração."
     },
     "settings": {
       "title": "Preferências",

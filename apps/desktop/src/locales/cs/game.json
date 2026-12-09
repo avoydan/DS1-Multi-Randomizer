@@ -8,14 +8,14 @@
     "problem": "Hra Dark Souls Remastered vyžaduje pozornost"
   },
   "problem": {
-    "notComplete": "Tato složka nevypadá jako úplná instalace hry Dark Souls Remastered. Ověřte celistvost herních souborů v aplikaci Steam, nebo zvolte jinou složku.",
-    "notVerified": "Hru Dark Souls Remastered se nepodařilo ověřit. Pokud jste na ní používali jiné randomizéry, ověřte celistvost herních souborů v aplikaci Steam a zkuste to znovu.",
+    "notComplete": "Tato složka nevypadá jako úplná instalace hry Dark Souls Remastered. Ověřte integritu souborů hry v aplikaci Steam, nebo zvolte jinou složku.",
+    "notVerified": "Hru Dark Souls Remastered se nepodařilo ověřit. Pokud jste na ní používali jiné randomizéry, ověřte integritu souborů hry v aplikaci Steam a zkuste to znovu.",
     "cannotCheck": "Hru Dark Souls Remastered se nepodařilo zkontrolovat. Restartujte aplikaci a zkuste to znovu.",
     "invalid": "Tato složka nevypadá jako hra Dark Souls Remastered.",
     "no-snapshot": "Hra Dark Souls Remastered se právě kontroluje.",
     "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
     "interrupted": "Předchozí změna hry byla přerušena. Opravíte ji tlačítkem „Obnovit původní hru“.",
-    "modified": "Některé herní soubory změnil jiný nástroj. Ověřte celistvost herních souborů v aplikaci Steam a zkuste to znovu."
+    "modified": "Některé herní soubory změnil jiný nástroj. Ověřte integritu souborů hry v aplikaci Steam a zkuste to znovu."
   },
   "useCopy": "Použít kopii ve složce {{path}}",
   "selectFolder": "Vybrat složku hry",

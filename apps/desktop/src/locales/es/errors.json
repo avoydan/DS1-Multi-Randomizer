@@ -57,7 +57,7 @@
     "PRISTINE_COPY_DAMAGED": "Los archivos originales guardados del juego están dañados, así que no se cambió nada. Verifica la integridad de los archivos del juego en Steam.",
     "ACTIVATION_FAILED": "No se pudo aplicar el juego aleatorizado y se volvieron a poner los archivos originales.",
     "ACTIVATION_INTERRUPTED": "El proceso de aplicar al juego se interrumpió antes de poder deshacerse. Haz clic en “Restaurar juego original” para repararlo.",
-    "SNAPSHOT_STALE": "El juego se actualizó después de guardar sus archivos originales, así que restaurarlo podría estropearlo. Verifica la integridad de los archivos del juego en Steam.",
+    "SNAPSHOT_STALE": "El juego se actualizó después de guardar sus archivos originales, así que restaurarlo podría dañarlo. Verifica la integridad de los archivos del juego en Steam.",
     "RESTORE_INCOMPLETE": "No se pudieron restaurar algunos archivos del juego. Haz clic de nuevo en “Restaurar juego original”.",
     "CHECKSUM": "Este código de semilla no es válido o está dañado. Vuelve a copiarlo de la persona que lo compartió.",
     "MALFORMED": "Esto no es un código de semilla válido. Vuelve a copiarlo de la persona que lo compartió.",

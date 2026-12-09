@@ -17,7 +17,7 @@
     "apply": "Zastosuj preset",
     "exported": "Preset wyeksportowany. Skopiuj tekst, aby udostępnić te ustawienia.",
     "applied": "Preset zastosowany. Sprawdź ustawienia, a potem kliknij Generuj świat.",
-    "resetDone": "Przywrócono ustawienia domyślne.",
+    "resetDone": "Ustawienia zresetowane do wartości zalecanych.",
     "problemsLead": "Nie udało się zastosować presetu. Szczegóły techniczne (po angielsku):"
   },
   "state": {
@@ -25,7 +25,7 @@
     "active": "Zastosowano zrandomizowaną grę. Przywróć oryginalne pliki, zanim stworzysz nową.",
     "interrupted": "Poprzednia zmiana została przerwana. Kliknij „Przywróć oryginalne pliki”, aby ją naprawić.",
     "version-changed": "Dark Souls Remastered zostało zaktualizowane. Przywróć oryginalne pliki gry, a potem spróbuj ponownie.",
-    "modified": "Niektóre pliki gry zostały zmienione przez inne narzędzie. Najpierw zweryfikuj pliki gry w Steam.",
+    "modified": "Niektóre pliki gry zostały zmienione przez inne narzędzie. Najpierw sprawdź spójność plików gry w Steam.",
     "invalid": "Ten folder nie jest instalacją Dark Souls Remastered.",
     "no-snapshot": "Sprawdzanie Twojej gry...",
     "looking": "Szukanie Twojej gry..."
@@ -53,7 +53,7 @@
   "progressAria": "Postęp",
   "generationFailed": {
     "title": "Nie udało się utworzyć świata",
-    "exhausted": "Randomizer przejść i mgieł nie znalazł poprawnego układu po wszystkich próbach.",
+    "exhausted": "Randomizer przedmiotów, wrogów i mgieł nie znalazł poprawnego układu po wszystkich próbach.",
     "hint": "Każda próba używa nowego seeda. Możesz spróbować ponownie albo zmienić ustawienia mgieł lub rozmieszczenie kluczy.",
     "worldKept": "Nie udało się utworzyć nowego świata. Obecnie zastosowana gra pozostała bez zmian.",
     "retry": "Spróbuj ponownie"
@@ -144,43 +144,43 @@
     "game": {},
     "presets": {
       "title": "Zapisane ustawienia",
-      "note": "Twoje bieżące ustawienia, gotowe do przywrócenia, wyeksportowania lub udostępnienia.",
+      "note": "Twoje bieżące ustawienia, gotowe do zresetowania, wyeksportowania lub udostępnienia.",
       "currentTitle": "Bieżące ustawienia",
       "explain": "Ustawienia widoczne w widoku Twoja gra to bieżące ustawienia. Wyeksportuj je jako tekst w sekcji Transfer ustawień albo wróć tutaj do zalecanych ustawień.",
-      "reset": "Przywróć zalecane ustawienia",
+      "reset": "Zresetuj do zalecanych ustawień",
       "back": "Wróć do swojej gry",
-      "differenceTitle": "Preset czy Seed Code?",
+      "differenceTitle": "Preset czy kod seeda?",
       "presetTerm": "Preset",
-      "presetText": "Same ustawienia. Zastosowanie presetu zmienia tylko opcje i niczego nie tworzy; każde kolejne generowanie robi nowy świat z nowym losowym ziarnem.",
-      "seedTerm": "Seed Code",
-      "seedText": "Jeden dokładny świat: ustawienia i ziarno razem. Wczytanie Seed Code ustawia jego opcje i od razu generuje ten sam świat."
+      "presetText": "Same ustawienia. Zastosowanie presetu zmienia tylko opcje i niczego nie tworzy; każde kolejne generowanie robi nowy świat z nowym losowym seedem.",
+      "seedTerm": "Kod seeda",
+      "seedText": "Jeden dokładny świat: ustawienia i seed razem. Wczytanie kodu seeda ustawia zapisane w nim opcje i od razu generuje ten sam świat."
     },
     "transfer": {
       "title": "Transfer ustawień",
-      "note": "Przenoś ustawienia między komputerami jako tekst albo udostępniaj i wczytuj dokładny świat przez Seed Code.",
-      "noSeed": "Preset nigdy nie zawiera ziarna, więc nie odtwarza konkretnego świata. Do tego służy Seed Code.",
+      "note": "Przenoś ustawienia między komputerami jako tekst albo udostępniaj i wczytuj dokładny świat przez kod seeda.",
+      "noSeed": "Preset nigdy nie zawiera seeda, więc nie odtwarza konkretnego świata. Do tego służy kod seeda.",
       "textTitle": "Ustawienia jako tekst"
     },
     "seed": {
-      "title": "Seed Code",
+      "title": "Kod seeda",
       "note": "Udostępnij dokładny świat lub odtwórz go.",
       "currentTitle": "Bieżący świat",
-      "none": "Nie wygenerowano jeszcze żadnego świata. Po wygenerowaniu jego Seed Code pojawi się tutaj.",
-      "loadTitle": "Wczytaj Seed Code",
+      "none": "Nie wygenerowano jeszcze żadnego świata. Po wygenerowaniu jego kod seeda pojawi się tutaj.",
+      "loadTitle": "Wczytaj kod seeda",
       "loadExplain": "Wklej kod. Jego ustawienia trafiają do opcji Twojej gry, a świat jest generowany automatycznie (w razie potrzeby najpierw przywracana jest oryginalna gra).",
-      "whatTitle": "Co zawiera Seed Code",
-      "whatText": "Profil generowania, główne ziarno i każde ustawienie, które decyduje o świecie. Nie zawiera Twojego języka, otwartej zakładki kategorii ani folderu gry. Ten sam kod tworzy ten sam świat przy tym samym profilu generowania."
+      "whatTitle": "Co zawiera kod seeda",
+      "whatText": "Profil generowania, główny seed i każde ustawienie, które decyduje o świecie. Nie zawiera języka aplikacji, otwartej zakładki kategorii ani folderu gry. Ten sam kod tworzy ten sam świat przy tym samym profilu generowania."
     },
     "settings": {
       "title": "Ustawienia aplikacji",
       "note": "Język i narzędzia.",
       "languageTitle": "Język",
-      "languageNote": "Język tej aplikacji. Nigdy nie zmienia świata i nie jest częścią Seed Code.",
+      "languageNote": "Język tej aplikacji. Nigdy nie zmienia świata i nie jest częścią kodu seeda.",
       "gameConveniencesTitle": "Udogodnienia gry",
-      "gameConveniencesNote": "Lokalne ustawienia launchera. Nie wpływają na losowanie świata ani Seed Code.",
+      "gameConveniencesNote": "Lokalne ustawienia launchera. Nie wpływają na losowanie świata ani na kod seeda.",
       "skillIssueLabel": "Tryb Skill Issue",
-      "skillIssueDescription": "Potrzebujesz małej pomocy z całym tym „git gud”? Nowe postacie zaczynają absurdalnie mocne, żeby można było swobodnie eksplorować losowy świat bez przejmowania się rozwojem postaci w walce. Opcja nie wpływa na losowanie świata ani Seed Code.",
-      "skillIssueOverrideNote": "Tryb Skill Issue nadpisuje początkowe statystyki, wyposażenie i przedmioty postaci (dodaje Latarnię czaszki, Słonecznego Robaka, maski Pinwheel, dodatkowe pierścienie i zapasy zużywalnych przedmiotów leczących i pomocniczych, nadawane jednorazowo na starcie). Zapisane opcje „Statystyki klasy początkowej”, „Wyposażenie początkowe” i „Typy broni początkowej” pozostają bez zmian."
+      "skillIssueDescription": "Potrzebujesz małej pomocy z całym tym „git gud”? Nowe postacie zaczynają absurdalnie mocne, żeby można było swobodnie eksplorować losowy świat bez przejmowania się rozwojem postaci w walce. Opcja nie wpływa na losowanie świata ani na kod seeda.",
+      "skillIssueOverrideNote": "Tryb Skill Issue nadpisuje początkowe statystyki, wyposażenie i przedmioty postaci (dodaje Latarnię czaszki, Słonecznego Robaka, maski Pinwheel, dodatkowe pierścienie i zapasy zużywalnych przedmiotów leczących i pomocniczych, nadawane jednorazowo na starcie). Zapisane opcje „Statystyki klasy startowej”, „Wyposażenie startowe” i „Rodzaje broni startowej” pozostają bez zmian."
     },
     "about": {
       "title": "O programie",

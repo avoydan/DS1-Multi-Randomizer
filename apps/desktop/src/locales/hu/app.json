@@ -25,7 +25,7 @@
     "active": "Egy randomizált játék aktiválva van. Új létrehozása előtt állítsa vissza az eredeti játékot.",
     "interrupted": "Egy korábbi módosítás megszakadt. A javításhoz kattintson a „Visszaállítás az eredetire” gombra.",
     "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
-    "modified": "Néhány játékfájlt egy másik eszköz módosított. Először ellenőrizze a játékfájlokat a Steam kliensben.",
+    "modified": "Néhány játékfájlt egy másik eszköz módosított. Először ellenőrizze a játékfájlok épségét a Steam kliensben.",
     "invalid": "Ez a mappa nem Dark Souls Remastered telepítés.",
     "no-snapshot": "A játék ellenőrzése…",
     "looking": "A játék keresése…"
@@ -62,7 +62,7 @@
     "randomize": "Világ generálása",
     "chooseSettings": "Válassza ki a beállításokat, majd kattintson a „Világ generálása” gombra.",
     "readyTitle": "A randomizált játék kész",
-    "seedAria": "Világkód",
+    "seedAria": "Seedkód",
     "stale": "Ennek a világnak a létrehozása után a beállítások megváltoztak. Az „Aktiválás a játékban” a fent látható világot aktiválja, a „Generálás újra” pedig újat hoz létre.",
     "apply": "Aktiválás a játékban",
     "randomizeAgain": "Generálás újra",
@@ -75,8 +75,8 @@
   "message": {
     "gameChecked": "A Dark Souls Remastered ellenőrizve.",
     "worldReady": "A randomizált játék kész.",
-    "seedCopied": "Világkód másolva.",
-    "seedCopyFailed": "Jelölje ki a világkódot, és másolja a Ctrl+C billentyűkombinációval.",
+    "seedCopied": "Seedkód másolva.",
+    "seedCopyFailed": "Jelölje ki a seedkódot, és másolja a Ctrl+C billentyűkombinációval.",
     "planDone": "A folyamat terve elkészült. A tervezett bővítmények a megvalósításukig letiltva maradnak.",
     "failed": "Hiba történt."
   },
@@ -147,37 +147,37 @@
       "explain": "A „Játék” nézetben látható beállítások a jelenlegi beállítások. A „Beállítás átvitele” nézetben szövegként exportálhatók, az ajánlott beállításokhoz pedig itt lehet visszatérni.",
       "reset": "Visszatérés az ajánlott beállításokhoz",
       "back": "Vissza a játékhoz",
-      "differenceTitle": "Előbeállítás vagy világkód?",
+      "differenceTitle": "Előbeállítás vagy seedkód?",
       "presetTerm": "Előbeállítás",
       "presetText": "Csak beállítások. Egy előbeállítás alkalmazása csak az opciókat módosítja, semmit nem hoz létre; minden ezt követő generálás új világot készít, új, véletlenszerű seeddel.",
-      "seedTerm": "Világkód",
-      "seedText": "Egy pontosan meghatározott világ: a beállítások és a seed együtt. A világkód betöltése átveszi a beállításait az opciókba, és azonnal ugyanazt a világot generálja."
+      "seedTerm": "Seedkód",
+      "seedText": "Egy pontosan meghatározott világ: a beállítások és a seed együtt. A seedkód betöltése átveszi a beállításait az opciókba, és azonnal ugyanazt a világot generálja."
     },
     "transfer": {
       "title": "Beállítás átvitele",
-      "note": "A beállítások szövegként vihetők át számítógépek között, egy pontos világ pedig világkóddal osztható meg és tölthető be.",
-      "noSeed": "Az előbeállítás sosem tartalmaz seedet, ezért soha nem állít elő egy adott világot. Ehhez világkódot kell használni.",
+      "note": "A beállítások szövegként vihetők át számítógépek között, egy pontos világ pedig seedkóddal osztható meg és tölthető be.",
+      "noSeed": "Az előbeállítás sosem tartalmaz seedet, ezért soha nem állít elő egy adott világot. Ehhez seedkódot kell használni.",
       "textTitle": "Beállítások szövegként"
     },
     "seed": {
-      "title": "Világkód",
+      "title": "Seedkód",
       "note": "Egy pontos világ megosztása vagy újralétrehozása.",
       "currentTitle": "Jelenlegi világ",
-      "none": "Még nincs generált világ. Az első generálás után a világkódja itt jelenik meg.",
-      "loadTitle": "Világkód betöltése",
+      "none": "Még nincs generált világ. Az első generálás után a seedkódja itt jelenik meg.",
+      "loadTitle": "Seedkód betöltése",
       "loadExplain": "Illesszen be egy kódot. A kód beállításai átkerülnek a „Játék” nézet opcióiba, a világ pedig automatikusan generálódik (szükség esetén előbb az eredeti játék áll vissza).",
-      "whatTitle": "Mit tartalmaz a világkód",
-      "whatText": "A generálási profil, a fő seed és minden olyan beállítás, amely meghatároz egy világot. Nem tartalmazza a nyelvet, a megnyitott kategóriafület és a játék mappáját. Ugyanaz a kód ugyanazzal a generálási profillal ugyanazt a világot állítja elő."
+      "whatTitle": "Mit tartalmaz a seedkód",
+      "whatText": "A generálási profil, a fő seed és minden olyan beállítás, amely meghatároz egy világot. Nem tartalmazza a program nyelvét, a megnyitott kategóriafület és a játék mappáját. Ugyanaz a kód ugyanazzal a generálási profillal ugyanazt a világot állítja elő."
     },
     "settings": {
       "title": "Program opciói",
       "note": "Nyelv és eszközök.",
       "languageTitle": "Nyelv",
-      "languageNote": "A program nyelve. Sosem változtat meg egy világot, és nem része a világkódnak.",
+      "languageNote": "A program nyelve. Sosem változtat meg egy világot, és nem része a seedkódnak.",
       "gameConveniencesTitle": "Játékkényelmi funkciók",
-      "gameConveniencesNote": "Helyi indítóbeállítások. Nem befolyásolják a világ generálását, a világkódokat sem.",
+      "gameConveniencesNote": "Helyi indítóbeállítások. Nem befolyásolják a világ generálását, a seedkódokat sem.",
       "skillIssueLabel": "Skill Issue Mode",
-      "skillIssueDescription": "Kell egy kis segítség az egész „git gud” dologhoz? Az új karakterek abszurdan erősen indulnak, így a randomizált világok a harci fejlődés miatti aggodalom nélkül felfedezhetők. Ez nem befolyásolja a randomizált világot és a világkódot.",
+      "skillIssueDescription": "Kell egy kis segítség az egész „git gud” dologhoz? Az új karakterek abszurdan erősen indulnak, így a randomizált világok a harci fejlődés miatti aggodalom nélkül felfedezhetők. Ez nem befolyásolja a randomizált világot és a seedkódot.",
       "skillIssueOverrideNote": "A Skill Issue Mode felülírja a kapott kezdő statisztikákat, felszerelést és tárgyakat (a következőket adja hozzá: Skull Lantern, Sunlight Maggot, Pinwheel maszkok, extra gyűrűk, valamint gyógyító és segédfogyasztható tárgyak halmai; mindez egyszer, az elején jár). A „Kasztok kezdő statisztikái”, a „Kezdő felszerelés” és a „Kezdő fegyvertípusok” opció megőrzi a mentett értékét."
     },
     "about": {
@@ -232,7 +232,7 @@
   },
   "rightCard": {
     "hintTitle": "Tipp",
-    "seedLabel": "Világkód: {{seed}}"
+    "seedLabel": "Seedkód: {{seed}}"
   },
   "history": {}
 }

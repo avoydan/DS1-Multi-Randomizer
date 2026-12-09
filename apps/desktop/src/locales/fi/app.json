@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Multi Randomizer",
-    "tagline": "Satunnaista esineet, viholliset ja sumuportit: Dark Souls Remastered."
+    "tagline": "Satunnaista Dark Souls Remastered -pelin esineet, viholliset ja sumuportit."
   },
   "startupError": {
     "text": "DS1 Multi Randomizer ei saanut moottoriaan käynnistettyä. Sulje ohjelma ja avaa se uudelleen; jos ongelma toistuu, lataa ohjelma uudelleen.",
@@ -25,7 +25,7 @@
     "active": "Satunnaistettu peli on asennettu. Palauta alkuperäinen peli ennen uuden luomista.",
     "interrupted": "Aiempi muutos keskeytyi. Korjaa se napsauttamalla ”Palauta alkuperäinen peli”.",
     "version-changed": "Dark Souls Remastered päivitettiin. Palauta alkuperäiset pelitiedostot ja yritä sitten uudelleen.",
-    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Vahvista ensin pelitiedostojen eheys Steam-ohjelmassa.",
+    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Tarkista ensin pelitiedostojen eheys Steam-ohjelmassa.",
     "invalid": "Tämä kansio ei ole Dark Souls Remastered -asennus.",
     "no-snapshot": "Tarkistetaan peliä…",
     "looking": "Etsitään peliä…"
@@ -178,7 +178,7 @@
       "gameConveniencesNote": "Paikalliset käynnistimen asetukset. Ne eivät vaikuta maailman luontiin eivätkä siemenkoodeihin.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Tarvitseeko vähän apua koko ”git gud” -hommaan? Uudet hahmot aloittavat järjettömän ylivoimaisina, jotta satunnaistettuja maailmoja voi tutkia murehtimatta taistelun etenemisestä. Tämä ei vaikuta satunnaistettuun maailmaan eikä siemenkoodiin.",
-      "skillIssueOverrideNote": "Skill Issue Mode ohittaa saadut aloitusarvot, varusteet ja esineet (se lisää esineet Skull Lantern ja Sunlight Maggot, Pinwheel-naamiot, ylimääräisiä sormuksia sekä pinoittain parannus- ja apukulutustarvikkeita, jotka annetaan kerran alussa). Asetusten ”Luokkien aloitusarvot”, ”Aloitusvarusteet” ja ”Aloitusaseiden tyypit” tallennetut arvot säilyvät."
+      "skillIssueOverrideNote": "Skill Issue Mode ohittaa saadut aloitusarvot, varusteet ja esineet (se lisää esineet Skull Lantern ja Sunlight Maggot, Pinwheel-naamiot, ylimääräisiä sormuksia sekä pinoittain parantavia ja muita hyödyllisiä kulutustavaroita, jotka annetaan kerran alussa). Asetusten ”Luokkien aloitusarvot”, ”Aloitusvarusteet” ja ”Aloitusaseiden tyypit” tallennetut arvot säilyvät."
     },
     "about": {
       "title": "Tietoja",
@@ -201,7 +201,7 @@
   },
   "banner": {
     "items": "Esineiden satunnaistus, niiden sijoittelu ja sisältö.",
-    "combat": "Tavalliset viholliset, niiden paikkojen täyttäjät ja areenoiden pomot.",
+    "combat": "Tavalliset viholliset, niiden korvaajat ja areenoiden pomot.",
     "transitions": "Alueiden välisten siirtymien ja sumuporttien satunnaistus sekä niihin liittyvät säännöt.",
     "world": "Maailman yleiset säännöt sekä tuloksen luonti ja esikatselu.",
     "keys": "Avainesineet, etenemisen vaatimukset ja avaukset.",

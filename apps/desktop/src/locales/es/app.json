@@ -155,7 +155,7 @@
     },
     "transfer": {
       "title": "Transferir ajustes",
-      "note": "Pasa ajustes de un equipo a otro como texto, o comparte y carga un mundo exacto con un código de semilla.",
+      "note": "Pasa ajustes entre PC como texto, o comparte y carga un mundo exacto con un código de semilla.",
       "noSeed": "Un preajuste nunca contiene una semilla, así que nunca recrea un mundo concreto. Para eso usa un código de semilla.",
       "textTitle": "Ajustes como texto"
     },
@@ -167,7 +167,7 @@
       "loadTitle": "Cargar un código de semilla",
       "loadExplain": "Pega un código. Sus ajustes se ponen en las opciones de tu juego y el mundo se genera automáticamente (antes se restaura el juego original si hace falta).",
       "whatTitle": "Qué contiene un código de semilla",
-      "whatText": "El perfil de generación, la semilla maestra y todos los ajustes que determinan un mundo. No contiene tu idioma, la pestaña de categoría abierta ni la carpeta de tu juego. El mismo código crea el mismo mundo con el mismo perfil de generación."
+      "whatText": "El perfil de generación, la semilla maestra y todos los ajustes que determinan un mundo. No contiene el idioma de la app, la pestaña de categoría abierta ni la carpeta de tu juego. El mismo código crea el mismo mundo con el mismo perfil de generación."
     },
     "settings": {
       "title": "Preferencias",

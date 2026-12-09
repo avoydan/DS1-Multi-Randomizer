@@ -14,12 +14,14 @@ const seed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6
 const stateOf: Record<string, string> = { applied: 'active', repair: 'interrupted', blocked: 'version-changed' };
 // ?retired=1 shows the history entry of a retired generation profile (ds1tr-gen-v2).
 const retired = query.get('retired') === '1';
+// ?history=files shows a history entry whose generated files are still on disk (Apply to game, or Launch game for the applied one).
+const historyFiles = query.get('history') === 'files';
 const entry = { id: 'preview-1', createdAt: '2026-11-08T09:31:25.355Z', seedCode: seed, profile: retired ? 'ds1tr-gen-v2' : 'ds1tr-gen-v7', masterSeed: '1', status: phase === 'applied' ? 'applied' : 'generated', packagePath: 'C:\preview\package', hintsAvailable: true, settings: DEFAULT_GENERATION_SETTINGS };
 const answers: Record<string, unknown> = {
   '/health': { ok: true },
   '/capabilities': { internalQa: false },
   '/settings/load': { found: false, persisted: null, warning: null },
-  '/history/list': { entries: phase === 'applied' ? [entry] : [] },
+  '/history/list': { entries: phase === 'applied' ? [{ ...entry, packageExists: historyFiles }] : historyFiles ? [{ ...entry, packageExists: true }] : [] },
   '/game/detect': { installations: [{ gamePath: 'C:\Games\DARK SOULS REMASTERED', label: 'Steam', valid: true, problems: [] }] },
   '/installation/validate': { valid: true, problems: [] },
   '/game/state': { state: stateOf[phase] ?? 'vanilla', gamePath: 'C:\Games', snapshotId: 'preview', activePackage: null, problems: [] },

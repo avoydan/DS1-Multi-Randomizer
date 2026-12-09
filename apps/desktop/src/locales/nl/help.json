@@ -86,7 +86,7 @@
       "startingClass": {
         "short": "Geeft elke klasse de startstats van een andere klasse.",
         "what": "De startstats (level en attributen) van de klassen worden tussen de klassen geschud, zodat geen enkele klasse de eigen stats houdt.",
-        "affects": "De stats waarmee wordt begonnen bij het kiezen van een klasse. De uitrusting is een aparte optie.",
+        "affects": "De stats waarmee een gekozen klasse begint. De uitrusting is een aparte optie.",
         "limits": "Vereist dat “Items randomiseren” aan staat.",
         "example": "De Warrior kan beginnen met de attributen van de Sorcerer."
       },
@@ -212,7 +212,7 @@
         "short": "Wat plekken van gewone vijanden krijgen.",
         "what": "Bepaalt wat een plek van een gewone vijand die meedoet (zie “Vervangingskans”) krijgt: alleen gewone vijanden, alleen bosses, of beide. Een boss op een gewone plek loopt als een gewone vijand rond in de spelwereld (een rondzwervende boss): hij heeft geen bossbalk, geen mistpoort en geen beloning voor het gevecht, en laat slechts een deel van zijn souls vallen (“Souls van rondzwervende bosses”). Bosses die een eigen arena nodig hebben (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) en bosses met meerdere lichamen komen hier nooit voor.",
         "affects": "Plekken van gewone vijanden, ook grote gewone vijanden zoals de Titanite Demons en de Drakes. De opties voor rondzwervende bosses hangen hiervan af.",
-        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Bij “Alleen bosses” blijft een plek alleen zoals hij is, en krijgt hij nooit in plaats daarvan een gewone vijand, als er geen boss kan staan: de plek is beschermd (sommige passieve, gescripte of spookvijanden), de vijand is een grote vijand die uit meerdere delen bestaat (de hydra's, de Gargoyles van Anor Londo, de bridge Hellkite, de Mass of Souls), “Grootte van vervangers” staat op “Alleen waar ze passen” en er past geen boss, de Undead Asylum met “Vergelijkbare moeilijkheid, Asylum makkelijk” of “Willekeurig, Asylum makkelijk”, de afstemmingsregels of “Geen vervanging door dezelfde soort” laten geen boss over, of de kaart zou meer dan ongeveer 30 verschillende modellen laden (bosses die al in de kaart staan worden hergebruikt, dus dit komt zelden voor). Het aantal bosses per kaart is niet beperkt, en dezelfde boss kan vaak voorkomen.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Bij “Alleen bosses” blijft een plek alleen zoals hij is, en krijgt hij nooit in plaats daarvan een gewone vijand, als er geen boss kan staan: de plek is beschermd (sommige passieve, gescripte of spookvijanden), de vijand is een grote vijand die uit meerdere delen bestaat (de hydra's, de Gargoyles van Anor Londo, de Hellkite op de brug, de Mass of Souls), “Grootte van vervangers” staat op “Alleen waar ze passen” en er past geen boss, de Undead Asylum met “Vergelijkbare moeilijkheid, Asylum makkelijk” of “Willekeurig, Asylum makkelijk”, de afstemmingsregels of “Geen vervanging door dezelfde soort” laten geen boss over, of de kaart zou meer dan ongeveer 30 verschillende modellen laden (bosses die al in de kaart staan worden hergebruikt, dus dit komt zelden voor). Het aantal bosses per kaart is niet beperkt, en dezelfde boss kan vaak voorkomen.",
         "choices": {
           "none": "Plekken van gewone vijanden worden niet vervangen, en de grote ook niet (Titanite Demons, Drakes, Bounding Demons, hydra's, de Mass of Souls).",
           "normals": "Alleen gewone vijanden doen mee (de gebruikelijke vervanging).",
@@ -274,14 +274,14 @@
       },
       "bosses": {
         "short": "Vervangt bosses door andere bosses.",
-        "what": "Bosses worden vervangen volgens “Vervanging van bosses”. Sommige bossgevechten (de dragons, de bosses met meerdere lichamen) worden alleen als hele groepen uitgewisseld.",
+        "what": "Bosses worden vervangen volgens “Vervanging van bosses”. Sommige bossgevechten (de draken, de bosses met meerdere lichamen) worden alleen als hele groepen uitgewisseld.",
         "affects": "Elk bossgevecht.",
         "limits": "Vereist dat “Vijanden randomiseren” aan staat."
       },
       "bossReplacement": {
         "short": "Hoe bossarena's worden gevuld.",
         "what": "“Schudden tussen arena's” wisselt de bosses tussen de bossarena's uit. “Willekeurige bosses” laat elke arena van een boss met één lichaam een eigen vervanger trekken, zodat een boss meer dan eens kan voorkomen. De twee opties met gewone vijanden (“Gewone vijand in vroege gevechten” en “Bosses of gewone vijanden”) laten een gewone vijand het lichaam zijn van drie vroege gevechten (Asylum Demon, Taurus Demon, Capra Demon): het gevecht blijft dat van de boss (zijn gezondheidsbalk en naam, zijn mistpoort, wat het ontgrendelt en zijn beloningen) en de gewone vijand komt nooit terug.",
-        "affects": "Welke boss of vijand in elke bossarena verschijnt. De dragons, Seath, Priscilla, de Sanctuary Guardian, de Bell Gargoyles en de Centipede Demon behouden “Schudden tussen arena's”.",
+        "affects": "Welke boss of vijand in elke bossarena verschijnt. De draken, Seath, Priscilla, de Sanctuary Guardian, de Bell Gargoyles en de Centipede Demon behouden “Schudden tussen arena's”.",
         "limits": "Vereist “Bosses randomiseren” en de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Lord Gwyn volgt “Lord Gwyn als vervangende boss”.",
         "choices": {
           "classic": "Bosses worden tussen de arena's geschud, zoals in eerdere versies.",
@@ -369,7 +369,7 @@
       "gwyn": {
         "short": "Hoe zelden Lord Gwyn als vervangende boss opduikt.",
         "what": "De kans dat Lord Gwyn wordt afgewezen wanneer een boss als vervanger wordt getrokken (ook bij de Kiln): zeldzaam is 85%, minder zeldzaam is 60%. Het verandert niets aan Lord Gwyn zelf, alleen hoe vaak hij wordt gekozen.",
-        "affects": "Boss-trekkingen.",
+        "affects": "Het trekken van bosses.",
         "limits": "Vereist dat “Bosses randomiseren” aan staat.",
         "choices": {
           "strong": "Lord Gwyn wordt in 85% van de gevallen afgewezen.",
@@ -387,7 +387,7 @@
       },
       "traversable": {
         "short": "Gewone mistpoorten tussen gebieden leiden ergens anders heen.",
-        "what": "De mistpoorten waar tussen gebieden doorheen wordt gelopen (niet die bij bossarena's) worden gerandomiseerd: erdoorheen stappen kan naar een andere plek leiden.",
+        "what": "De mistpoorten tussen gebieden (niet die bij bossarena's) worden gerandomiseerd: erdoorheen stappen kan naar een andere plek leiden.",
         "affects": "Gewone mistpoorten.",
         "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
       },
@@ -399,7 +399,7 @@
       },
       "warps": {
         "short": "Warps tussen locaties leiden ergens anders heen.",
-        "what": "Bestaande warps tussen locaties (zoals het vervoer door de crow) worden gerandomiseerd. Als “Losgekoppelde mistpoorten” uit staat, worden warps gekoppeld zodat ze in beide richtingen bruikbaar zijn.",
+        "what": "Bestaande warps tussen locaties (zoals het vervoer door de kraai) worden gerandomiseerd. Als “Losgekoppelde mistpoorten” uit staat, worden warps gekoppeld zodat ze in beide richtingen bruikbaar zijn.",
         "affects": "Warps tussen locaties.",
         "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
       },
@@ -429,7 +429,7 @@
       },
       "disconnected": {
         "short": "Een poort door en weer terug leidt niet naar de oorspronkelijke plek.",
-        "what": "Normaal zijn de twee kanten van een mistpoort gekoppeld, zodat teruggaan naar de plek leidt waar het vandaan kwam. Met deze optie worden de twee kanten onafhankelijk gerandomiseerd, zodat een poort waar doorheen is gegaan bij het terugkeren ergens anders heen kan leiden.",
+        "what": "Normaal zijn de twee kanten van een mistpoort gekoppeld, zodat teruggaan door dezelfde poort weer naar de vorige plek leidt. Met deze optie worden de twee kanten onafhankelijk van elkaar gerandomiseerd, zodat een poort bij het teruggaan ergens anders heen kan leiden.",
         "affects": "Hoe mistpoorten met elkaar verbonden zijn.",
         "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
       },

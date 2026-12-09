@@ -99,6 +99,11 @@ Full sentences (`app.state.*`, notices, help texts) have no budget; they wrap. E
 - **Readiness**: "All randomizers ready" and its failure states describe the item, enemy and fog engines together. Never fall back to wording that names only the fog randomizer.
 - **Settings that never change the world** (language, launcher settings) must not read as if they change a Seed Code.
 - **The fog event messages language** is a game setting stored with the world and Seed Code, separate from the app language. Keep the distinction.
+- **Apply and Restore are file operations with verbs of their own.** *Apply to game* installs a generated world (the same label on the main button and on every history row: the history button does not launch the game; once the world is applied the button becomes *Launch game*). *Restore original game* puts the untouched files back. Neither verb may be used for a savegame, for resetting the settings or for undoing one option: the settings reset (*Reset to recommended settings*) uses a reset verb that is **not** the verb of *Restore* (semantic QA pass, section 13 of `docs/I18N.md`).
+- ***Generate again* always means a new world**; *Regenerate files* (history) recreates the same world. If one language word could mean both, add the word *new* or *same* to the label.
+- **A label quoted inside a sentence is the real label of that control**, as written in the same language (checked by `tools/i18n/quotes-check.mjs`). The sentence that tells people to verify the game files in Steam names the label of the Steam client in that language (Steam localizes it: *Verify integrity of game files* is not the label of every client).
+- **A Seed Code does not contain the language of the app**, but it does contain the language of the fog messages (a world setting). Never write a bare "the language".
+- **Retired means deliberately withdrawn and no longer supported**, not broken, expired, deleted or banned, and never the word used for *Older profile* (still valid).
 - Safety wording (offline play, verify files in Steam, restore before generating again) keeps its force: do not soften warnings and do not add promises.
 
 ## 8. Accessibility texts

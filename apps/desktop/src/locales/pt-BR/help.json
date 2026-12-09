@@ -42,7 +42,7 @@
     "items": {
       "enabled": {
         "short": "Move itens de lugar: o que fica no mapa e, se ativados, presentes, drops e o estoque das lojas.",
-        "what": "A chave geral de tudo o que envolve itens. Quando está desativada, nenhum item é movido e nenhuma das opções de itens faz efeito.",
+        "what": "O interruptor geral de tudo o que envolve itens. Quando está desativado, nenhum item é movido e nenhuma das opções de itens faz efeito.",
         "affects": "Itens do mapa, presentes de NPCs, drops de inimigos, lojas, classes e equipamentos iniciais, trajes de NPCs, posição das chaves e dificuldade dos itens.",
         "limits": "Só tem efeito junto com pelo menos uma das opções abaixo dela. A posição das chaves também exige “Itens espalhados pelo mapa”."
       },
@@ -171,9 +171,9 @@
     "enemies": {
       "enabled": {
         "short": "Substitui inimigos do mapa por outros inimigos e chefes.",
-        "what": "A chave geral de tudo o que envolve inimigos e chefes. Quando está desativada, nenhum inimigo ou chefe é alterado.",
+        "what": "O interruptor geral de tudo o que envolve inimigos e chefes. Quando está desativado, nenhum inimigo ou chefe é alterado.",
         "affects": "Inimigos comuns, chefes e todas as opções deles.",
-        "limits": "“Randomização de chefes” é uma chave separada, abaixo dela."
+        "limits": "“Randomização de chefes” é um interruptor separado, abaixo desta opção."
       },
       "regular": {
         "short": "Substitui inimigos comuns por outros inimigos.",
@@ -447,8 +447,8 @@
       },
       "glitched": {
         "short": "O mundo pode exigir skips e glitches para ser concluído.",
-        "what": "As conexões que o randomizador de névoa marca como “difíceis” (skips e glitches) contam como utilizáveis quando ele verifica se o mundo pode ser concluído, então um mundo pode ser concluível apenas com elas.",
-        "affects": "Como o randomizador de névoa decide que um mundo é concluível.",
+        "what": "As conexões que o randomizador de névoa marca como “difíceis” (skips e glitches) contam como utilizáveis quando ele verifica se o mundo pode ser concluído, então talvez só seja possível concluir um mundo com elas.",
+        "affects": "Como o randomizador de névoa decide que um mundo pode ser concluído.",
         "limits": "Exige ativar “Randomização de passagens e névoa”. Sem esta opção, nenhum skip é presumido."
       },
       "requireLordSouls": {
