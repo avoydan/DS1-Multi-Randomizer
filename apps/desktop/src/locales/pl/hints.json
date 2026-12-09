@@ -7,7 +7,7 @@
   "levels": {
     "low": {
       "name": "Mało spoilerów",
-      "description": "Tylko najważniejsze przedmioty postępu (klucze, Lordvessel, Lord Souls) i tylko ogólny obszar lub rodzaj miejsca, w którym leżą."
+      "description": "Tylko najważniejsze przedmioty postępu (klucze, Naczynie Władcy, Dusze władców) i tylko ogólny obszar lub rodzaj miejsca, w którym leżą."
     },
     "progression": {
       "name": "Progresja",
@@ -20,7 +20,7 @@
   },
   "sections": {
     "keys": "Przedmioty kluczowe",
-    "lord": "Lordvessel i Lord Souls",
+    "lord": "Naczynie Władcy i Dusze władców",
     "progression": "Pozostałe przedmioty postępu",
     "bossSouls": "Dusze bossów",
     "other": "Pozostałe przedmioty"

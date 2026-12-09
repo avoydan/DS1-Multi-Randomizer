@@ -21,8 +21,8 @@ The view (Basic or Advanced), the language and the help are interface state: the
 | `items.startingEquipment` | `items.randomizeStartingEquipment` | [true,false] | `false` | items |  | Advanced | Starting equipment | Wyposażenie startowe |
 | `items.startingItems` | `items.startingItems` | ["shield-1h","shield-2h","mixed-pool"] | `"shield-2h"` | items |  | Advanced | Starting weapon types | Rodzaje broni startowej |
 | `items.keyPlacement` | `items.keyPlacement` | ["vanilla","shuffled","race","race-plus"] | `"vanilla"` | keys |  | Advanced | Key placement | Rozmieszczenie kluczy |
-| `items.lordvessel` | `items.randomizeLordvessel` | [true,false] | `false` | keys |  | Advanced | Lordvessel placement | Rozmieszczenie Lordvessel |
-| `items.lordSouls` | `items.randomizeLordSouls` | [true,false] | `false` | keys |  | Advanced | Lord Soul placement | Rozmieszczenie Lord Souls |
+| `items.lordvessel` | `items.randomizeLordvessel` | [true,false] | `false` | keys |  | Advanced | Lordvessel placement | Rozmieszczenie Naczynia Władcy |
+| `items.lordSouls` | `items.randomizeLordSouls` | [true,false] | `false` | keys |  | Advanced | Lord Soul placement | Rozmieszczenie Dusz władców |
 | `items.difficulty` | `items.itemDifficulty` | ["fair","unfair","very-unfair"] | `"fair"` | keys |  | Advanced | Item difficulty | Trudność przedmiotów |
 | `items.soulItems` | `items.soulItems` | ["shuffled","replaced","transposed"] | `"shuffled"` | classic |  | Advanced | Soul items | Przedmioty-dusze |
 | `items.fashionSouls` | `items.fashionSouls` | [true,false] | `true` | classic |  | Advanced | Split armor sets | Rozdzielaj zestawy zbroi |
@@ -50,21 +50,21 @@ The view (Basic or Advanced), the language and the help are interface state: the
 | `enemies.bossReplacement` | `enemies.placement.bossReplacement` | ["classic","bosses","normals","both"] | `"classic"` | combat | arenaBosses | Advanced | Boss replacement | Zamiana bossów |
 | `enemies.bossChanceBoss` | `enemies.placement.bossChanceInBossSlots` | 0..100 (integer percent) | `90` | combat | arenaBosses | Advanced | Chance to replace a boss with a normal enemy | Szansa na zastąpienie bossa zwykłym wrogiem |
 | `enemies.uniqueBosses` | `enemies.placement.uniqueBosses` | [true,false] | `false` | combat | arenaBosses | Advanced | Use every boss once first | Najpierw użyj każdego bossa raz |
-| `enemies.gargoyle` | `enemies.secondGargoyle` | ["replace","keep","single-boss"] | `"replace"` | combat | arenaBosses | Advanced | Second Bell Gargoyle | Drugi Bell Gargoyle |
-| `enemies.gwyn` | `enemies.gwynNerf` | ["strong","medium","none"] | `"medium"` | combat | arenaBosses | Advanced | Lord Gwyn as a replacement boss | Lord Gwyn jako boss zamiennik |
+| `enemies.gargoyle` | `enemies.secondGargoyle` | ["replace","keep","single-boss"] | `"replace"` | combat | arenaBosses | Advanced | Second Bell Gargoyle | Drugi Gargulec dzwonu |
+| `enemies.gwyn` | `enemies.gwynNerf` | ["strong","medium","none"] | `"medium"` | combat | arenaBosses | Advanced | Lord Gwyn as a replacement boss | Gwyn, władca popiołów, jako boss zamiennik |
 | `fog.enabled` | `fog.enabled` | [true,false] | `true` | transitions |  | Basic (main) and Advanced | Transition and fog randomization | Losowanie przejść i mgieł |
 | `fog.traversable` | `fog.traversableFogs` | [true,false] | `true` | transitions |  | Advanced | Ordinary fog gates | Zwykłe bramy mgły |
 | `fog.bossFogs` | `fog.bossFogs` | [true,false] | `true` | transitions |  | Advanced | Boss fog gates | Bramy mgły bossów |
 | `fog.warps` | `fog.areaWarps` | [true,false] | `true` | transitions |  | Advanced | Warps between locations | Teleporty między lokacjami |
 | `fog.majorPvp` | `fog.majorPvpFogs` | [true,false] | `false` | transitions |  | Advanced | Major PvP fog gates | Główne bramy mgły PvP |
 | `fog.minorPvp` | `fog.minorPvpFogs` | [true,false] | `false` | transitions |  | Advanced | Minor PvP fog gates | Poboczne bramy mgły PvP |
-| `fog.lordvesselGates` | `fog.lordvesselGates` | [true,false] | `false` | transitions |  | Advanced | Golden Lordvessel fog gates | Złote bramy mgły Lordvessel |
+| `fog.lordvesselGates` | `fog.lordvesselGates` | [true,false] | `false` | transitions |  | Advanced | Golden Lordvessel fog gates | Złote bramy mgły Naczynia Władcy |
 | `fog.randomStart` | `fog.randomStart` | [true,false] | `false` | transitions |  | Advanced | Random start | Losowy start |
 | `fog.disconnected` | `fog.disconnectedFogs` | [true,false] | `false` | transitions |  | Advanced | Disconnected fog gates | Rozłączone bramy mgły |
-| `fog.noFall` | `fog.noFallBedOfChaos` | [true,false] | `false` | transitions |  | Advanced | No-Fall Bed of Chaos | Bed of Chaos bez upadku |
+| `fog.noFall` | `fog.noFallBedOfChaos` | [true,false] | `false` | transitions |  | Advanced | No-Fall Bed of Chaos | Łoże Chaosu bez upadku |
 | `fog.scaling` | `fog.scaling` | [true,false] | `true` | transitions |  | Advanced | Strength by distance from the start | Siła według odległości od startu |
 | `fog.glitched` | `fog.glitchedLogic` | [true,false] | `false` | transitions |  | Advanced | Allow skips and glitches | Dopuść skipy i glitche |
-| `fog.requireLordSouls` | `fog.requireLordSouls` | [true,false] | `true` | transitions |  | Advanced | Require Lord Souls | Wymagaj Lord Souls |
+| `fog.requireLordSouls` | `fog.requireLordSouls` | [true,false] | `true` | transitions |  | Advanced | Require Lord Souls | Wymagaj Dusz władców |
 | `fog.pacifist` | `fog.pacifistMode` | [true,false] | `false` | transitions |  | Advanced | Pacifist mode | Tryb pacyfisty |
 | `fog.gameLanguage` | `fog.language` | ["ENGLISH","FRENCH","GERMAN","ITALIAN","JAPANESE","KOREAN","NSPANISH","POLISH","PORTUGUESE","RUSSIAN","SCHINESE","SPANISH","TCHINESE"] | `"ENGLISH"` | transitions |  | Advanced | Language of fog messages | Język komunikatów mgieł |
 | `output.dlc` | `output.includeDlc` | [true,false] | `true` | other |  | Basic (world) and Advanced | Include DLC content | Uwzględnij zawartość DLC |

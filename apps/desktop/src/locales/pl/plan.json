@@ -11,8 +11,8 @@
     "items": "Przedmioty",
     "soulItems": "Przedmioty z dusz",
     "keyItems": "Przedmioty kluczowe",
-    "lordvessel": "Lordvessel",
-    "lordSouls": "Lord Souls",
+    "lordvessel": "Naczynie Władcy",
+    "lordSouls": "Dusze władców",
     "itemDifficulty": "Trudność przedmiotów",
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Rozmieszczenie wrogów",
@@ -32,17 +32,17 @@
     },
     "keys": {
       "vanilla": "zostają tam, gdzie umieszcza je gra (przedmioty postępu są chronione)",
-      "shuffled": "Przetasowane (rozmieszczone przez sprawdzane pod kątem bezpieczeństwa wypełnianie grafu świata: każdy obszar pozostaje osiągalny i można dojść do Firelink Altar; dary, sklepy i łupy nigdy nie zawierają klucza)",
+      "shuffled": "Przetasowane (rozmieszczone przez sprawdzane pod kątem bezpieczeństwa wypełnianie grafu świata: każdy obszar pozostaje osiągalny i można dojść do Ołtarza Firelink; dary, sklepy i łupy nigdy nie zawierają klucza)",
       "race": "Tryb wyścigu (klucze i żary leżą tylko w nagrodach za bossów, w skrzyniach i tam, gdzie zwykle są klucze; obowiązuje ta sama kontrola bezpieczeństwa)",
       "race-plus": "Tryb wyścigu + (jak Tryb wyścigu, ale ukończenie świata może wymagać skipów i glitchy, takich jak skip Capry czy skip Seal; bez nich możliwe jest zablokowanie gry)"
     },
     "vessel": {
-      "vanilla": "zostaje tam, gdzie umieszcza go gra (wręcza go Gwynevere)",
-      "shuffled": "przetasowany razem z kluczami (Gwynevere wręcza wtedy inny przedmiot z puli)"
+      "vanilla": "zostaje tam, gdzie umieszcza je gra (wręcza je Gwynevere)",
+      "shuffled": "przetasowane razem z kluczami (Gwynevere wręcza wtedy inny przedmiot z puli)"
     },
     "lordSouls": {
-      "vanilla": "zostają tam, gdzie umieszcza je gra (nagrody czterech Lordów)",
-      "shuffled": "przetasowane razem z kluczami (cztery nagrody trafiają do innych miejsc, a Lordowie upuszczają inne przedmioty)"
+      "vanilla": "zostają tam, gdzie umieszcza je gra (nagrody czterech władców)",
+      "shuffled": "przetasowane razem z kluczami (cztery nagrody trafiają do innych miejsc, a władcy upuszczają inne przedmioty)"
     },
     "difficulty": {
       "fair": "Uczciwy (przedmioty mają równe szanse znaleźć się gdziekolwiek)",

@@ -1,7 +1,9 @@
 import { DEFAULT_GENERATION_SETTINGS } from '@ds1tr/contracts';
+import { isAppLanguage, type AppLanguage, type LanguageSetting } from '../src/i18n/languages';
 const query = new URLSearchParams(window.location.search);
 const phase = query.get('phase') ?? 'applied';
-const lang = query.get('lang') === 'en' ? 'en' : 'pl';
+const requestedLanguage = query.get('lang');
+const lang: AppLanguage = isAppLanguage(requestedLanguage) ? requestedLanguage : 'pl';
 // ?components=missing | data-failed shows the global readiness status in its failure states.
 const components = query.get('components');
 // ?generate=fail makes every generation end as FOG_RETRIES_EXHAUSTED (the failure notice); ?generate=retry-fail makes the FIRST generation fail and the next succeed.
@@ -62,7 +64,7 @@ window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   rememberGamePath: async () => true,
   launchGame: async () => ({ ok: true, method: 'steam', message: '' }),
   language: async () => ({ setting: lang, resolved: lang }),
-  setLanguage: async (setting: 'auto' | 'en' | 'pl') => ({ setting, resolved: setting === 'auto' ? lang : setting }),
+  setLanguage: async (setting: LanguageSetting) => ({ setting, resolved: setting === 'auto' ? lang : setting }),
   gameConveniences: {
     skillIssueMode: async () => false, setSkillIssueMode: async () => false,
   },

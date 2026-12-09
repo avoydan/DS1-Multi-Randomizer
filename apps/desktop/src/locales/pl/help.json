@@ -51,11 +51,11 @@
         "what": "Zawartość przedmiotów rozmieszczonych na mapach (to, co podnosisz z ziemi, ze skrzyń i ze zwłok) jest tasowana między tymi miejscami, więc przedmiot znaleziony w danym miejscu zwykle nie jest tym, który umieszcza tam oryginalna gra.",
         "affects": "Każde znalezisko w świecie z wyjątkiem tych, od których zależy fabuła (te zostają, chyba że włączone jest rozmieszczenie kluczy). Nie zmienia tego, co dają NPC, co wypadają z wrogów ani co sprzedają sklepy: to mają osobne opcje.",
         "limits": "Rozmieszczenie kluczy, rozdzielanie zestawów zbroi i opcje dusz potrzebują tej opcji.",
-        "example": "Alluring Skulls, które leżą w Undead Parish, mogą zamiast tego znaleźć się w Duke's Archives."
+        "example": "Ponętne czaszki, które leżą w Parafii Nieumarłych, mogą zamiast tego znaleźć się w Archiwach książęcych."
       },
       "progressionLogic": {
-        "short": "Zostawia dar Lordvessel, dar Key to the Seal i towary sklepowe związane z fabułą tam, gdzie umieszcza je gra.",
-        "what": "Gdy tasowane są dary od NPC lub sklepy, dwa dary, od których zależy fabuła (Lordvessel od Gwynevere i Key to the Seal), nie trafiają do puli przedmiotów, a towary sklepowe odblokowywane zdarzeniem fabularnym zostają na miejscu. Ustalona lista bezpiecznych towarów, takich jak Humanity, jest nadal tasowana.",
+        "short": "Zostawia Naczynie Władcy i Klucz do pieczęci otrzymywane w darze oraz towary sklepowe związane z fabułą tam, gdzie umieszcza je gra.",
+        "what": "Gdy tasowane są dary od NPC lub sklepy, dwa dary, od których zależy fabuła (Naczynie Władcy od Gwynevere i Klucz do pieczęci), nie trafiają do puli przedmiotów, a towary sklepowe odblokowywane zdarzeniem fabularnym zostają na miejscu. Ustalona lista bezpiecznych towarów, takich jak Człowieczeństwo, jest nadal tasowana.",
         "affects": "Tylko pule darów od NPC i sklepów.",
         "limits": "Nic nie robi, gdy dary od NPC i sklepy są wyłączone. Nie to chroni klucze leżące w świecie: robią to zasady dla znalezisk w świecie i rozmieszczenie kluczy."
       },
@@ -63,7 +63,7 @@
         "short": "Dodaje przedmioty, które dają NPC, do puli przedmiotów.",
         "what": "Przedmioty wręczane przez NPC (około dwudziestu darów) trafiają do puli przedmiotów: NPC może dać inny przedmiot, a pierwotny dar może pojawić się gdzie indziej.",
         "affects": "Dary wręczane przez NPC w rozmowie lub w zdarzeniach.",
-        "limits": "Lordvessel i Key to the Seal zostają bez zmian, dopóki włączona jest opcja „Chroń dary i towary sklepowe ważne dla postępu”."
+        "limits": "Naczynie Władcy i Klucz do pieczęci zostają bez zmian, dopóki włączona jest opcja „Chroń dary i towary sklepowe ważne dla postępu”."
       },
       "enemyDrops": {
         "short": "Dodaje to, co wypadają wrogowie po śmierci, do puli przedmiotów.",
@@ -88,12 +88,12 @@
         "what": "Startowe statystyki (poziom i atrybuty) klas są tasowane między klasami, więc żadna klasa nie zachowuje własnych.",
         "affects": "Statystyki, z którymi zaczynasz po wybraniu klasy. Ich wyposażenie to osobna opcja.",
         "limits": "Wymaga włączonego losowania przedmiotów.",
-        "example": "Wojownik (Warrior) może zacząć z atrybutami Czarodzieja (Sorcerer)."
+        "example": "Wojownik (Warrior) może zacząć z atrybutami Czarodzieja."
       },
       "startingEquipment": {
         "short": "Daje każdej klasie losową startową broń i zbroję.",
-        "what": "Każda klasa dostaje inną broń (broń główną i przedmiot do lewej ręki; Hunter, Sorcerer, Pyromancer i Cleric także przedmiot specjalny) oraz cztery inne elementy zbroi. Broń dobierana jest tak, by klasa mogła jej używać przy swoich statystykach, a zbroje nie powtarzają się między klasami.",
-        "affects": "Startowy ekwipunek wszystkich klas (podnoszony w Undead Asylum).",
+        "what": "Każda klasa dostaje inną broń (broń główną i przedmiot do lewej ręki; Łowca, Czarodziej, Piromanta i Kapłan także przedmiot specjalny) oraz cztery inne elementy zbroi. Broń dobierana jest tak, by klasa mogła jej używać przy swoich statystykach, a zbroje nie powtarzają się między klasami.",
+        "affects": "Startowy ekwipunek wszystkich klas (podnoszony w Północnym Azylu Nieumarłych).",
         "limits": "Rodzaj broni zależy od opcji „Rodzaje broni startowej”. Działa z „Statystykami klasy startowej” i bez nich.",
         "example": "Wojownik może zacząć z inną bronią i inną zbroją niż zwykle."
       },
@@ -110,8 +110,8 @@
       },
       "keyPlacement": {
         "short": "Decyduje, czy klucze otwierające świat są przenoszone.",
-        "what": "Klucze to przedmioty potrzebne do postępu w świecie (na przykład Basement Key, Master Key, Crest of Artorias i klucze dzwonów). Tryby przenoszą je do innych znalezisk w świecie i sprawdzają wynik, aby każdy obszar pozostał osiągalny i można było dojść do Firelink Altar.",
-        "affects": "Rozmieszczenie przedmiotów kluczowych. Na nim opierają się trudność przedmiotów, rozmieszczenie Lordvessel i Lord Souls.",
+        "what": "Klucze to przedmioty potrzebne do postępu w świecie (na przykład Klucz do piwnicy, Główny klucz, Klejnot rodowy Artoriasa i klucze dzwonów). Tryby przenoszą je do innych znalezisk w świecie i sprawdzają wynik, aby każdy obszar pozostał osiągalny i można było dojść do Ołtarza Firelink.",
+        "affects": "Rozmieszczenie przedmiotów kluczowych. Na nim opierają się trudność przedmiotów, rozmieszczenie Naczynia Władcy i Dusz władców.",
         "limits": "Wymaga „Przedmiotów leżących w świecie”. Tryb wyścigu + jest zawsze Uczciwy. Przy włączonym randomizerze mgieł Tryb wyścigu + jest tworzony jako Tryb wyścigu.",
         "choices": {
           "vanilla": "Każdy klucz zostaje tam, gdzie umieszcza go gra.",
@@ -121,16 +121,16 @@
         }
       },
       "lordvessel": {
-        "short": "Przenosi Lordvessel do innego znaleziska.",
-        "what": "Lordvessel dołącza do tasowania kluczy: leży w innym miejscu świata, a Gwynevere wręcza zamiast niego inny przedmiot z puli. Firelink Altar nadal wymaga Lordvessel w ekwipunku.",
-        "affects": "Lordvessel i dar Gwynevere.",
+        "short": "Przenosi Naczynie Władcy do innego znaleziska.",
+        "what": "Naczynie Władcy dołącza do tasowania kluczy: leży w innym miejscu świata, a Gwynevere wręcza zamiast niego inny przedmiot z puli. Ołtarz Firelink nadal wymaga Naczynia Władcy w ekwipunku.",
+        "affects": "Naczynie Władcy i dar Gwynevere.",
         "limits": "Wymaga rozmieszczenia kluczy innego niż Oryginalne. Nie dotyczy złotych bram mgły randomizera mgieł."
       },
       "lordSouls": {
-        "short": "Przenosi cztery Lord Souls do innych znalezisk.",
-        "what": "Cztery Lord Souls (Bed of Chaos, Nito, Seath i Four Kings) dołączają do tasowania kluczy i można je znaleźć gdzie indziej. To nagrody za bossów, więc same walki z bossami zostają na miejscu.",
-        "affects": "Miejsca, w których leżą Lord Souls, i przedmioty, które leżą tam zamiast nich.",
-        "limits": "Wymaga rozmieszczenia kluczy innego niż Oryginalne. Nie dotyczy opcji „Wymagaj Lord Souls” w randomizerze mgieł."
+        "short": "Przenosi cztery Dusze władców do innych znalezisk.",
+        "what": "Cztery Dusze władców (Łoże Chaosu, Nito, Seath i Czterej Królowie) dołączają do tasowania kluczy i można je znaleźć gdzie indziej. To nagrody za bossów, więc same walki z bossami zostają na miejscu.",
+        "affects": "Miejsca, w których leżą Dusze władców, i przedmioty, które leżą tam zamiast nich.",
+        "limits": "Wymaga rozmieszczenia kluczy innego niż Oryginalne. Nie dotyczy opcji „Wymagaj Dusz władców” w randomizerze mgieł."
       },
       "difficulty": {
         "short": "Jak mocno dobre przedmioty są trzymane z dala od łatwych miejsc.",
@@ -145,12 +145,12 @@
       },
       "soulItems": {
         "short": "Co dzieje się z duszami i duszami bossów jako przedmiotami.",
-        "what": "Dusze, które można podnieść (Soul of a Lost Undead i inne), oraz dusze bossów też są przedmiotami. Zwykle są tasowane jak każdy inny przedmiot.",
+        "what": "Dusze, które można podnieść (Dusza zaginionego nieumarłego i inne), oraz dusze bossów też są przedmiotami. Zwykle są tasowane jak każdy inny przedmiot.",
         "affects": "Przedmioty-dusze w pulach, które włączyłeś (świat, dary, łupy).",
         "limits": "Wymaga co najmniej jednej z opcji: Przedmioty leżące w świecie, Dary od NPC, Łupy z wrogów.",
         "choices": {
           "shuffled": "Dusze są tasowane jak każdy inny przedmiot.",
-          "replaced": "Mniejsze dusze (od Soul of a Lost Undead do Soul of a Great Hero) przed tasowaniem zamieniają się w inne przedmioty jednorazowe.",
+          "replaced": "Mniejsze dusze (od Duszy zaginionego nieumarłego do Duszy wielkiego bohatera) przed tasowaniem zamieniają się w inne przedmioty jednorazowe.",
           "transposed": "Dusze bossów dołączają do puli, a każda ma 75% szans stać się bronią wykonaną z tej duszy."
         }
       },
@@ -159,11 +159,11 @@
         "what": "Włączone: każdy element zbroi jest tasowany osobno, więc jeden zestaw może być rozrzucony po wielu miejscach. Wyłączone: zwykłe zestawy zbroi znalezione w świecie są wymieniane jako kompletne zestawy między miejscami, w których leży zestaw.",
         "affects": "Zbroje znajdowane w świecie.",
         "limits": "Wymaga „Przedmiotów leżących w świecie”. Zmienia też sposób mieszania strojów NPC, gdy włączone są „Stroje NPC”.",
-        "example": "Wyłączone: Antiquated Dress, Gloves i Skirt, które leżą razem w Darkroot, zostają razem jako jeden zestaw w innym miejscu."
+        "example": "Wyłączone: Staroświecka Suknia, rękawice i spódnica, które leżą razem w Darkroot, zostają razem jako jeden zestaw w innym miejscu."
       },
       "laundromat": {
         "short": "NPC noszą elementy zbroi, które noszą inni NPC.",
-        "what": "Postacie NPC noszą elementy zbroi, które nosili już inni NPC, zamiast swoich zwykłych zestawów. Zmienia się tylko ich wygląd i statystyki zbroi. Przy wyłączonym rozdzielaniu zestawów zbroi każdy NPC nosi jeden kompletny zestaw; przy włączonym elementy są mieszane. Wrogie wersje zachowują swój wygląd.",
+        "what": "Postacie NPC noszą elementy zbroi, które nosili już inni NPC, zamiast swoich zwykłych zestawów. Zmienia się tylko ich wygląd i statystyki zbroi. Przy wyłączonym rozdzielaniu zestawów zbroi każdy NPC nosi jeden kompletny zestaw; przy włączonym elementy są mieszane. Wersje NPC, które stały się Pustymi, zachowują swój wygląd.",
         "affects": "Wygląd NPC. Nic, co można podnieść, się nie zmienia.",
         "limits": "Wymaga włączonego losowania przedmiotów."
       }
@@ -210,9 +210,9 @@
       },
       "normalReplacement": {
         "short": "Co dostają miejsca zwykłych wrogów.",
-        "what": "Decyduje, co dostaje miejsce zwykłego wroga, które bierze udział w zamianie (patrz Szansa zamiany): tylko zwykłych wrogów, tylko bossów albo jednych i drugich. Boss w miejscu zwykłego wroga wędruje po świecie jak zwykły wróg (wędrujący boss): nie ma paska zdrowia bossa, mgły ani nagrody za walkę i upuszcza tylko część swoich dusz (Dusze wędrujących bossów). Bossowie, którzy potrzebują własnej areny (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), i bossowie wielociałowi nigdy się tam nie pojawiają.",
+        "what": "Decyduje, co dostaje miejsce zwykłego wroga, które bierze udział w zamianie (patrz Szansa zamiany): tylko zwykłych wrogów, tylko bossów albo jednych i drugich. Boss w miejscu zwykłego wroga wędruje po świecie jak zwykły wróg (wędrujący boss): nie ma paska zdrowia bossa, mgły ani nagrody za walkę i upuszcza tylko część swoich dusz (Dusze wędrujących bossów). Bossowie, którzy potrzebują własnej areny (Łoże Chaosu, Nieustanne Wyładowanie, Gwyndolin Mroczne Słońce, Gwyn), i bossowie wielociałowi nigdy się tam nie pojawiają.",
         "affects": "Miejsca zwykłych wrogów, także dużych, takich jak Titanite Demony i Drake'i. Od tej opcji zależą opcje wędrujących bossów.",
-        "limits": "Używane tylko przy metodzie „Wybierz zamiennik dla każdego miejsca”. Przy „Tylko bossami” miejsce zostaje bez zmian, i nigdy nie dostaje zamiast bossa zwykłego wroga, tylko gdy boss nie może tam stanąć: miejsce jest chronione (niektórzy bierni, oskryptowani wrogowie i duchy), wróg jest duży i złożony z kilku części (hydry, gargulce z Anor Londo, Hellkite na moście, Mass of Souls), „Rozmiar zamienników” to „Tylko tam, gdzie pasują” i żaden boss się nie mieści, Undead Asylum przy trybie dopasowania z łatwym Asylum, reguły dopasowania lub „Bez zamiany na ten sam rodzaj” nie zostawiają bossa albo mapa wczytałaby więcej niż ok. 30 różnych modeli (bossowie, którzy już są w mapie, są używani ponownie, więc rzadko ma to znaczenie). Liczba bossów w mapie nie jest ograniczona, a ten sam boss może pojawić się wiele razy.",
+        "limits": "Używane tylko przy metodzie „Wybierz zamiennik dla każdego miejsca”. Przy „Tylko bossami” miejsce zostaje bez zmian, i nigdy nie dostaje zamiast bossa zwykłego wroga, tylko gdy boss nie może tam stanąć: miejsce jest chronione (niektórzy bierni, oskryptowani wrogowie i duchy), wróg jest duży i złożony z kilku części (hydry, gargulce z Anor Londo, Hellkite na moście, Mass of Souls), „Rozmiar zamienników” to „Tylko tam, gdzie pasują” i żaden boss się nie mieści, Północny Azyl Nieumarłych przy trybie dopasowania z łatwym Azylem, reguły dopasowania lub „Bez zamiany na ten sam rodzaj” nie zostawiają bossa albo mapa wczytałaby więcej niż ok. 30 różnych modeli (bossowie, którzy już są w mapie, są używani ponownie, więc rzadko ma to znaczenie). Liczba bossów w mapie nie jest ograniczona, a ten sam boss może pojawić się wiele razy.",
         "choices": {
           "none": "Miejsca zwykłych wrogów nie są zastępowane, także tych dużych (Titanite Demony, Drake'i, Bounding Demony, hydry, Mass of Souls).",
           "normals": "Biorą udział tylko zwykli wrogowie (zwykła zamiana).",
@@ -233,14 +233,14 @@
       },
       "difficultyMode": {
         "short": "Czy zamienniki mają podążać za trudnością miejsca.",
-        "what": "Krzywa trudności: zwykły wróg jest zastępowany przez wroga o porównywalnej trudności (jak bardzo może się różnić, ustala ścisłość). Losowo: dowolny wróg gdziekolwiek. Łatwy Asylum (dodatek do dwóch trybów powyżej): zwykłe miejsca w Undead Asylum dostają tylko najłatwiejszych kandydatów, a każda inna mapa działa według trybu, z którym go połączono. Bossowie nigdy nie są wśród najłatwiejszych kandydatów, więc przy „Tylko bossami” Undead Asylum zostaje bez zmian (i nie dostaje też zwykłych wrogów). DS1TR wylicza klasy trudności z obszarów i zdrowia wrogów, więc przybliżają one oryginalne.",
+        "what": "Krzywa trudności: zwykły wróg jest zastępowany przez wroga o porównywalnej trudności (jak bardzo może się różnić, ustala ścisłość). Losowo: dowolny wróg gdziekolwiek. Łatwy Azyl (dodatek do dwóch trybów powyżej): zwykłe miejsca w Północnym Azylu Nieumarłych dostają tylko najłatwiejszych kandydatów, a każda inna mapa działa według trybu, z którym go połączono. Bossowie nigdy nie są wśród najłatwiejszych kandydatów, więc przy „Tylko bossami” Azyl zostaje bez zmian (i nie dostaje też zwykłych wrogów). DS1TR wylicza klasy trudności z obszarów i zdrowia wrogów, więc przybliżają one oryginalne.",
         "affects": "Który wróg może stanąć gdzie.",
         "limits": "Używane tylko przy metodzie „Wybierz zamiennik dla każdego miejsca”.",
         "choices": {
-          "curve-easy-asylum": "Porównywalna trudność, a w Asylum tylko najłatwiejsi wrogowie.",
+          "curve-easy-asylum": "Porównywalna trudność, a w Azylu tylko najłatwiejsi wrogowie.",
           "curve": "Porównywalna trudność wszędzie.",
-          "random-easy-asylum": "Dowolny wróg gdziekolwiek, z tym że Asylum dostaje tylko najłatwiejszych.",
-          "random": "Dowolny wróg gdziekolwiek, także w Asylum."
+          "random-easy-asylum": "Dowolny wróg gdziekolwiek, z tym że Azyl dostaje tylko najłatwiejszych.",
+          "random": "Dowolny wróg gdziekolwiek, także w Azylu."
         }
       },
       "strictness": {
@@ -256,10 +256,10 @@
       },
       "typeReplacement": {
         "short": "Zastępuje wszystkich wrogów jednego rodzaju na mapie tym samym nowym rodzajem.",
-        "what": "Włączona: każdy wróg jednego rodzaju na mapie (każdy Hollow w Undead Parish) staje się tym samym nowym rodzajem, a dwa rodzaje na jednej mapie nigdy nie dostają tego samego zamiennika. Szansa zamiany dotyczy wtedy rodzaju. Gdy bossowie stoją w zwykłych miejscach, Włączona daje każdemu wrogowi jednego rodzaju tego samego bossa; wyjątek pozwala każdemu miejscu wylosować własnego bossa.",
+        "what": "Włączona: każdy wróg jednego rodzaju na mapie (każdy Pusty w Parafii Nieumarłych) staje się tym samym nowym rodzajem, a dwa rodzaje na jednej mapie nigdy nie dostają tego samego zamiennika. Szansa zamiany dotyczy wtedy rodzaju. Gdy bossowie stoją w zwykłych miejscach, Włączona daje każdemu wrogowi jednego rodzaju tego samego bossa; wyjątek pozwala każdemu miejscu wylosować własnego bossa.",
         "affects": "Jak jednolici wyglądają wrogowie na mapie.",
         "limits": "Używane tylko przy metodzie „Wybierz zamiennik dla każdego miejsca”.",
-        "example": "Wszyscy Hollowowie w Parish stają się Balder Knightami.",
+        "example": "Wszyscy Puści w Parafii stają się Balder Knightami.",
         "choices": {
           "enabled": "Wszyscy wrogowie jednego rodzaju na mapie dostają ten sam zamiennik.",
           "enabled-except-roaming-bosses": "Jak Włączona, ale każde miejsce, które dostaje wędrującego bossa, losuje własnego bossa.",
@@ -280,9 +280,9 @@
       },
       "bossReplacement": {
         "short": "Jak wypełniane są areny bossów.",
-        "what": "Klasyczne tasowanie wymienia bossów między arenami. Losowi bossowie pozwalają każdej arenie jednociałowego bossa wylosować własny zamiennik, więc boss może pojawić się więcej niż raz. Dwie opcje ze zwykłymi wrogami pozwalają zwykłemu wrogowi stanąć jako ciało bossa w trzech wczesnych walkach (Asylum Demon, Taurus Demon, Capra Demon): walka pozostaje walką bossa (jego pasek zdrowia i nazwa, jego mgła, to, co odblokowuje, i jego nagrody), a zwykły wróg nigdy nie wraca.",
-        "affects": "Który boss lub wróg pojawia się na każdej arenie bossa. Smoki, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyles i Centipede Demon zostają przy klasycznym tasowaniu.",
-        "limits": "Wymaga losowania bossów i metody „Wybierz zamiennik dla każdego miejsca”. Lord Gwyn podlega ustawieniu „Lord Gwyn jako boss zamiennik”.",
+        "what": "Klasyczne tasowanie wymienia bossów między arenami. Losowi bossowie pozwalają każdej arenie jednociałowego bossa wylosować własny zamiennik, więc boss może pojawić się więcej niż raz. Dwie opcje ze zwykłymi wrogami pozwalają zwykłemu wrogowi stanąć jako ciało bossa w trzech wczesnych walkach (Demon z Azylu, Demon taurus, Demon Capra): walka pozostaje walką bossa (jego pasek zdrowia i nazwa, jego mgła, to, co odblokowuje, i jego nagrody), a zwykły wróg nigdy nie wraca.",
+        "affects": "Który boss lub wróg pojawia się na każdej arenie bossa. Smoki, Seath, Priscilla, Strażnik sanktuarium, Gargulce dzwonu i Demon stonoga zostają przy klasycznym tasowaniu.",
+        "limits": "Wymaga losowania bossów i metody „Wybierz zamiennik dla każdego miejsca”. Gwyn podlega ustawieniu „Gwyn, władca popiołów, jako boss zamiennik”.",
         "choices": {
           "classic": "Bossowie są tasowani między arenami, jak we wcześniejszych wersjach.",
           "bosses": "Każda arena losuje własnego bossa; boss może pojawić się więcej niż raz.",
@@ -293,7 +293,7 @@
       "bossChanceBoss": {
         "short": "Jak często obsługiwana arena bossa dostaje zwykłego przeciwnika zamiast bossa.",
         "what": "Określa szansę, że na obsługiwanej arenie bossa pojawi się zwykły przeciwnik zamiast losowego bossa.",
-        "affects": "Dotyczy wyłącznie obsługiwanych walk z Asylum Demonem, Taurus Demonem i Capra Demonem. Pozostałe areny nadal otrzymują losowego bossa.",
+        "affects": "Dotyczy wyłącznie obsługiwanych walk z bossami: Demon z Azylu, Demon taurus i Demon Capra. Pozostałe areny nadal otrzymują losowego bossa.",
         "important": "Nawet jeśli pojawi się zwykły przeciwnik, walka nadal działa jako walka z bossem, z odpowiednimi mechanikami areny.",
         "limits": "Wymaga ustawienia „Zamiana bossów” na „Bossowie lub zwykli wrogowie”.",
         "example": "Przy 10% każda obsługiwana arena ma 10% szansy na zwykłego przeciwnika i 90% na losowego bossa."
@@ -347,28 +347,28 @@
         "what": "Zwykły wróg nigdy nie jest zastępowany wrogiem własnego rodzaju. Bossowie i tak nigdy nie są zastępowani tym samym bossem.",
         "affects": "Miejsca zwykłych wrogów.",
         "limits": "Wymaga włączonych zwykłych wrogów.",
-        "example": "Hollow nigdy nie zostaje Hollowem."
+        "example": "Pusty nigdy nie zostaje Pustym."
       },
       "pinwheel": {
         "short": "Boss Pinwheel zostaje, a jego klony są zastępowane.",
-        "what": "Włączone: główny Pinwheel w Catacombs nie jest zastępowany i nie jest używany jako boss gdzie indziej; jego czternaście klonów, które giną od jednego trafienia, zastępują zwykli wrogowie z normalnym zdrowiem. Wyłączone: główny Pinwheel jest zastępowany jak każdy boss, a jego klony są pomijane.",
-        "affects": "Walka z Pinwheel w Catacombs.",
+        "what": "Włączone: główny Pinwheel w Katakumbach nie jest zastępowany i nie jest używany jako boss gdzie indziej; jego czternaście klonów, które giną od jednego trafienia, zastępują zwykli wrogowie z normalnym zdrowiem. Wyłączone: główny Pinwheel jest zastępowany jak każdy boss, a jego klony są pomijane.",
+        "affects": "Walka z Pinwheel w Katakumbach.",
         "limits": "Wymaga włączonych zwykłych wrogów."
       },
       "gargoyle": {
-        "short": "Co dzieje się z drugim Bell Gargoyle.",
-        "what": "Drugi Bell Gargoyle dołącza do walki, gdy pierwszy ma 60% zdrowia.",
-        "affects": "Walka z Bell Gargoyles na dachu Undead Parish.",
+        "short": "Co dzieje się z drugim Gargulcem dzwonu.",
+        "what": "Drugi Gargulec dzwonu dołącza do walki, gdy pierwszy ma 60% zdrowia.",
+        "affects": "Walka z Gargulcami dzwonu na dachu Parafii Nieumarłych.",
         "limits": "Wymaga włączonego losowania bossów.",
         "choices": {
-          "replace": "Drugi Bell Gargoyle staje się niezależnie wylosowanym bossem.",
-          "keep": "Drugi Bell Gargoyle zostaje Bell Gargoyle.",
-          "single-boss": "Wcześniejsze zachowanie DS1TR: dodatkowy Gargoyle jest usuwany, więc walka ma jednego bossa."
+          "replace": "Drugi Gargulec dzwonu staje się niezależnie wylosowanym bossem.",
+          "keep": "Drugi Gargulec dzwonu zostaje Gargulcem dzwonu.",
+          "single-boss": "Wcześniejsze zachowanie DS1TR: dodatkowy Gargulec dzwonu jest usuwany, więc walka ma jednego bossa."
         }
       },
       "gwyn": {
-        "short": "Jak rzadko Lord Gwyn pojawia się jako boss zamiennik.",
-        "what": "Szansa, że Lord Gwyn zostanie odrzucony przy losowaniu bossa zamiennika (także w Kiln): Mocne 85%, Średnie 60%. Nie zmienia nic w samym Gwynie, tylko to, jak często jest wybierany.",
+        "short": "Jak rzadko Gwyn, władca popiołów, pojawia się jako boss zamiennik.",
+        "what": "Szansa, że Gwyn, władca popiołów, zostanie odrzucony przy losowaniu bossa zamiennika (także w Piecu Pierwszego Płomienia): Mocne 85%, Średnie 60%. Nie zmienia nic w samym Gwynie, tylko to, jak często jest wybierany.",
         "affects": "Losowania bossów.",
         "limits": "Wymaga włączonego losowania bossów.",
         "choices": {
@@ -405,7 +405,7 @@
       },
       "majorPvp": {
         "short": "Główne bramy mgły w miejscach, które randomizer mgieł oznacza jako PvP.",
-        "what": "W danych randomizera mgieł niektóre bramy mgły są oznaczone jako bramy PvP, a część z nich jako główne (na przykład między Firelink Shrine a Undead Burg). Wyłączone: te bramy zostają na miejscu i nie są mieszane; włączone: biorą udział w losowaniu jak inne bramy.",
+        "what": "W danych randomizera mgieł niektóre bramy mgły są oznaczone jako bramy PvP, a część z nich jako główne (na przykład między Kaplicą Firelink a Miastem Nieumarłych). Wyłączone: te bramy zostają na miejscu i nie są mieszane; włączone: biorą udział w losowaniu jak inne bramy.",
         "affects": "Bramy mgły oznaczone w danych randomizera mgieł jako główne PvP.",
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       },
@@ -416,14 +416,14 @@
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       },
       "lordvesselGates": {
-        "short": "Złote bramy mgły wymagające Lordvessel też są mieszane.",
-        "what": "Złote bramy mgły, które otwiera Lordvessel (na przykład w Tomb of the Giants, Demon Ruins i Duke's Archives). Wyłączone: zostają na miejscu i nadal wymagają Lordvessel. Włączone: biorą udział w losowaniu jak inne bramy.",
+        "short": "Złote bramy mgły wymagające Naczynia Władcy też są mieszane.",
+        "what": "Złote bramy mgły, które otwiera Naczynie Władcy (na przykład w Grobowcu Olbrzymów, Demonicznych ruinach i Archiwach książęcych). Wyłączone: zostają na miejscu i nadal wymagają Naczynia Władcy. Włączone: biorą udział w losowaniu jak inne bramy.",
         "affects": "Złote bramy mgły.",
-        "limits": "Wymaga włączonego losowania przejść i mgieł. Nie dotyczy rozmieszczenia Lordvessel."
+        "limits": "Wymaga włączonego losowania przejść i mgieł. Nie dotyczy rozmieszczenia Naczynia Władcy."
       },
       "randomStart": {
-        "short": "Nowa gra zaczyna się gdzie indziej niż w Undead Asylum.",
-        "what": "Nowa gra zaczyna się w jednym z szesnastu punktów startowych (na przykład Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) zamiast w Undead Asylum.",
+        "short": "Nowa gra zaczyna się gdzie indziej niż w Północnym Azylu Nieumarłych.",
+        "what": "Nowa gra zaczyna się w jednym z szesnastu punktów startowych (na przykład Kaplica Firelink, Parafia Nieumarłych, Ogród Darkroot, Anor Londo, Malowany Świat Ariamis) zamiast w Północnym Azylu Nieumarłych.",
         "affects": "Gdzie zaczyna się nowa gra.",
         "limits": "Wymaga włączonego losowania przejść i mgieł oraz losowania zwykłych bram mgły lub bram mgły bossów."
       },
@@ -434,9 +434,9 @@
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       },
       "noFall": {
-        "short": "Zmienia zdarzenia podłogi na arenie Bed of Chaos.",
-        "what": "Randomizer mgieł zastępuje dwa zdarzenia podłogi mapy Bed of Chaos własnymi wersjami, tak aby gracz nie spadał (nazwa opcji w randomizerze mgieł to No-Fall Bed of Chaos).",
-        "affects": "Arena Bed of Chaos.",
+        "short": "Zmienia zdarzenia podłogi na arenie Łoża Chaosu.",
+        "what": "Randomizer mgieł zastępuje dwa zdarzenia podłogi mapy Łoża Chaosu własnymi wersjami, tak aby gracz nie spadał (nazwa opcji w randomizerze mgieł to No-Fall Bed of Chaos).",
+        "affects": "Arena Łoża Chaosu.",
         "limits": "Wymaga włączonego losowania przejść i mgieł."
       },
       "scaling": {
@@ -452,10 +452,10 @@
         "limits": "Wymaga włączonego losowania przejść i mgieł. Bez tej opcji nie zakłada się żadnych skipów."
       },
       "requireLordSouls": {
-        "short": "Kiln of the First Flame zostaje na końcu i wymaga Lord Souls.",
-        "what": "Włączone: wejścia do Kiln of the First Flame nie są losowane, więc Kiln zostaje na końcu świata. Wyłączone: jego wejścia też są losowane. (W logice świata wejście do Lorda Gwyna wymaga Lordvessel i czterech Lord Souls: Bed of Chaos, Nito, Seath i Four Kings.)",
+        "short": "Piec Pierwszego Płomienia zostaje na końcu i wymaga Dusz władców.",
+        "what": "Włączone: wejścia do Pieca Pierwszego Płomienia nie są losowane, więc Piec zostaje na końcu świata. Wyłączone: jego wejścia też są losowane. (W logice świata wejście do Gwyna, władcy popiołów, wymaga Naczynia Władcy i czterech Dusz władców: Łoże Chaosu, Nito, Seath i Czterej Królowie.)",
         "affects": "Koniec gry.",
-        "limits": "Wymaga włączonego losowania przejść i mgieł. Nie dotyczy rozmieszczenia Lord Souls."
+        "limits": "Wymaga włączonego losowania przejść i mgieł. Nie dotyczy rozmieszczenia Dusz władców."
       },
       "pacifist": {
         "short": "Usuwa warunek „boss pokonany” z wyjścia z areny bossa.",
