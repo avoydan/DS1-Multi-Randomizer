@@ -106,7 +106,10 @@
     "preview": "Podgląd planu losowania",
     "checkAgain": "Sprawdź pliki gry ponownie",
     "internalSeed": "Wewnętrzny master seed: {{seed}} - profil generowania: {{profile}}",
-    "files": "Pliki: {{path}} ({{count}} plików)",
+    "files_one": "Pliki: {{path}} ({{count}} plik)",
+    "files_few": "Pliki: {{path}} ({{count}} pliki)",
+    "files_many": "Pliki: {{path}} ({{count}} plików)",
+    "files_other": "Pliki: {{path}} ({{count}} pliku)",
     "detailsAria": "Szczegóły",
     "nothing": "Na razie nie ma nic do pokazania."
   },

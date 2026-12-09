@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered gefunden",
+    "searching": "Dark Souls Remastered wird gesucht...",
+    "checking": "Dark Souls Remastered wird geprüft...",
+    "choose": "Es wurden mehrere Kopien von Dark Souls Remastered gefunden",
+    "missing": "Dark Souls Remastered wurde nicht automatisch gefunden.",
+    "problem": "Dark Souls Remastered erfordert Aufmerksamkeit"
+  },
+  "problem": {
+    "notComplete": "Dieser Ordner sieht nicht nach einer vollständigen Installation von Dark Souls Remastered aus. Die Spieldateien in Steam überprüfen oder einen anderen Ordner wählen.",
+    "notVerified": "Dark Souls Remastered konnte nicht verifiziert werden. Falls andere Randomizer darauf verwendet wurden, die Spieldateien in Steam überprüfen und erneut versuchen.",
+    "cannotCheck": "Dark Souls Remastered konnte nicht geprüft werden. Die App neu starten und erneut versuchen.",
+    "invalid": "Dieser Ordner sieht nicht nach Dark Souls Remastered aus.",
+    "no-snapshot": "Dark Souls Remastered wird geprüft.",
+    "version-changed": "Dark Souls Remastered wurde aktualisiert. Die Originaldateien des Spiels wiederherstellen, dann erneut versuchen.",
+    "interrupted": "Eine frühere Änderung am Spiel wurde unterbrochen. Zum Reparieren „Original wiederherstellen“ verwenden.",
+    "modified": "Einige Spieldateien wurden von einem anderen Tool geändert. Die Spieldateien in Steam überprüfen, dann erneut versuchen."
+  },
+  "useCopy": "Kopie in {{path}} verwenden",
+  "selectFolder": "Spielordner auswählen",
+  "changeFolder": "Spielordner ändern",
+  "folderPlaceholder": "Ordner von Dark Souls Remastered eingeben oder „Durchsuchen“ verwenden",
+  "folderLabel": "Ordner von Dark Souls Remastered",
+  "browse": "Durchsuchen",
+  "useFolder": "Diesen Ordner verwenden",
+  "components": {
+    "checking": "Randomizer werden geprüft...",
+    "preparing": "Randomizer werden vorbereitet...",
+    "ready": "Alle Randomizer bereit",
+    "readyNote": "Alle erforderlichen Komponenten sind verfügbar.",
+    "attention": "Randomizer erfordern Aufmerksamkeit",
+    "retry": "Wiederholen"
+  }
+}

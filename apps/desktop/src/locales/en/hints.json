@@ -35,7 +35,7 @@
     "soulItems": "Soul items",
     "laundromat": "Laundromat Mixup",
     "enemyAlgorithm": "Enemy placement algorithm",
-    "gameLanguage": "In-game text language",
+    "gameLanguage": "Language of fog messages",
     "dlc": "DLC content"
   },
   "on": "on",

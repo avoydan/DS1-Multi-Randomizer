@@ -106,7 +106,8 @@
     "preview": "Preview randomization plan",
     "checkAgain": "Check game files again",
     "internalSeed": "Internal master seed: {{seed}} - generation profile: {{profile}}",
-    "files": "Files: {{path}} ({{count}} files)",
+    "files_one": "Files: {{path}} ({{count}} file)",
+    "files_other": "Files: {{path}} ({{count}} files)",
     "detailsAria": "Details",
     "nothing": "Nothing to show yet."
   },

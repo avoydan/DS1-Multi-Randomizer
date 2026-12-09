@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "Gegenstände und Gegner", "fog": "Nebel-Randomizer" },
+  "modes": { "source": "Quellcode", "executable": "Programm", "missing": "fehlt" },
+  "details": {
+    "ready": "Gepackte Laufzeitdateien erkannt.",
+    "source": "Quellcode erkannt; die Adapter-Bridge ist in diesem Arbeitsbereich nicht bereit.",
+    "executable": "Ausführbare Datei erkannt; die Bridge ist in diesem Arbeitsbereich nicht bereit.",
+    "missing": "Engine-Dateien fehlen; die Desktop-Anwendung neu installieren."
+  },
+  "labels": {
+    "items": "Gegenstände",
+    "soulItems": "Seelen als Gegenstände",
+    "keyItems": "Schlüsselgegenstände",
+    "lordvessel": "Herrschergefäß",
+    "lordSouls": "Fürstenseelen",
+    "itemDifficulty": "Schwierigkeit der Gegenstände",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Gegnerplatzierung",
+    "enemiesAndBosses": "Gegner und Bosse",
+    "fogRandomizer": "Nebel-Randomizer"
+  },
+  "pools": { "worldItems": "Gegenstände der Spielwelt", "npcGifts": "NPC-Geschenke", "enemyDrops": "Gegner-Drops", "shops": "Händler" },
+  "values": {
+    "notRandomized": "nicht randomisiert",
+    "itemsShuffled": "gemischt: {{pools}}",
+    "itemsExtrasOnly": "nur die gewählten Extras (kein Gegenstands-Pool ist eingeschaltet)",
+    "souls": {
+      "noEffect": "ohne Wirkung (Gegenstände der Spielwelt, NPC-Geschenke oder Gegner-Drops einschalten)",
+      "shuffled": "Gemischt (die kleineren Seelen wandern mit den anderen Gegenständen; die Boss-Seelen bleiben bei ihren Bossen)",
+      "replaced": "Ersetzt (die kleineren Seelen werden zu anderen Verbrauchsgegenständen)",
+      "transposed": "Umgewandelt (die Boss-Seelen kommen in den Gegenstands-Pool; jede wird mit 75 % Wahrscheinlichkeit zu einer Waffe, die aus dieser Seele gefertigt ist)"
+    },
+    "keys": {
+      "vanilla": "bleiben, wo das Spiel sie platziert (Fortschrittsgegenstände sind geschützt)",
+      "shuffled": "Gemischt (platziert durch eine sicherheitsgeprüfte Verteilung über den Weltgraphen: Jedes Gebiet bleibt erreichbar, und der Feuerband-Altar kann erreicht werden; Geschenke, Händler und Drops enthalten nie einen Schlüssel)",
+      "race": "Race Mode (die Schlüssel und Embers liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen; dieselbe Sicherheitsprüfung gilt)",
+      "race-plus": "Race Mode + (wie Race Mode, aber eine Welt kann Skips und Glitches wie den Ziegendämon-Skip oder den Siegel-Skip erfordern, um abgeschlossen zu werden; ohne sie ist ein Softlock möglich)"
+    },
+    "vessel": {
+      "vanilla": "bleibt, wo das Spiel es platziert (von Gwynevere übergeben)",
+      "shuffled": "mit den Schlüsseln gemischt (Gwynevere überreicht dann einen anderen Gegenstand des Pools)"
+    },
+    "lordSouls": {
+      "vanilla": "bleiben, wo das Spiel sie platziert (die Belohnungen der vier Fürsten)",
+      "shuffled": "mit den Schlüsseln gemischt (die vier Belohnungen gehen an andere Fundorte, und die Fürsten lassen andere Gegenstände fallen)"
+    },
+    "difficulty": {
+      "fair": "Fair (Gegenstände haben die gleiche Chance, irgendwo platziert zu werden)",
+      "unfair": "Unfair (begehrte Gegenstände werden nicht offen sichtbar platziert)",
+      "very-unfair": "Sehr unfair (begehrte Gegenstände werden versteckt und liegen selten in frühen Gebieten)"
+    },
+    "laundromatOn": "ein (NPC-Charaktere tragen Rüstungsteile, die andere NPCs tragen; nur ihr Aussehen und ihre Rüstungswerte ändern sich)",
+    "placement": {
+      "sampling": "Sampling (jeder Platz wählt einen passenden Ersatz)",
+      "permutation": "Klassische Permutation (die vorhandenen Gegner werden gemischt)"
+    },
+    "on": "ein",
+    "off": "aus"
+  }
+}

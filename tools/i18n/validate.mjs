@@ -35,6 +35,16 @@ const BRAZILIAN_ONLY = /(?<![\p{L}])(arquivos?|telas?|salvar|usuários?|aplicati
 const EUROPEAN_ONLY = /(?<![\p{L}])(ficheiros?|ecrã|ecrãs|utilizadores?|descarregar|partilh\p{L}*|equipas?|rato|palavra-passe)(?![\p{L}])/iu;
 const ENGLISH_WORDS = /(?<![\p{L}])(the|this|that|your|with|from|you|are|will|and|not|have|has|can|could|please)(?![\p{L}])/giu;
 
+// Where text is short by design (docs/I18N_STYLE_GUIDE.md, section 6). Warnings, not errors: the layout sweep (tools/i18n/qa) has the last word.
+const WIDE_SCRIPTS = new Set(['han-simplified', 'han-traditional', 'japanese', 'hangul']);
+const BUDGETS = [
+  { match: /^app\.tabs\.(items|combat|transitions|world|keys|extras)$/u, chars: 20, wide: 9, word: 15, what: 'settings tab (six tabs on one line)' },
+  { match: /^app\.nav\.(game|saved|transfer|settings|about)$/u, chars: 18, wide: 8, word: 15, what: 'navigation entry' },
+  { match: /^app\.run\.(randomize|apply|randomizeAgain|restore|restoreShared)$/u, chars: 26, wide: 12, what: 'button' },
+  { match: /^app\.phase\./u, chars: 28, wide: 14, what: 'phase chip' },
+  { match: /^common\.chips\./u, chars: 14, wide: 6, word: 13, what: 'chip' },
+];
+
 /** Things that must reach the translation exactly as written (docs/I18N.md, "Never translated"). */
 export const protectedTokens = (text) => {
   const found = new Set();
@@ -44,7 +54,7 @@ export const protectedTokens = (text) => {
   add(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/gu);
   add(/https?:\/\/[^\s)'"<>]+/gu, (value) => value.replace(/[.,;:]+$/u, ''));
   add(/\b[\w-]+\.(?:exe|json|txt|md|dll|bnd|dcx|log|zip|bak|msgbnd|yml)\b/giu);
-  add(/\bCtrl\+[A-Z]\b/gu);
+  // Keyboard keys (Ctrl+C) are not protected: a translation uses the label printed on the keyboards of its language (German: Strg+C).
   for (const name of ['DS1 Multi Randomizer', 'Dark Souls Remastered', 'FogHost', 'DsrDataTool', 'FogMod', 'Steam', 'Windows', 'GitHub', 'Nexus Mods']) if (String(text).includes(name)) found.add(name);
   return [...found];
 };
@@ -143,6 +153,14 @@ export function validateLanguage(language, { englishFlat, localeFlat } = {}) {
       if (language === 'uk' && /[ыэъёЫЭЪЁ]/u.test(text)) error(key, 'Russian-only letters in Ukrainian text (ы э ъ ё)');
       if (language === 'pt-PT' && BRAZILIAN_ONLY.test(text)) error(key, `Brazilian vocabulary in pt-PT: ${text.match(BRAZILIAN_ONLY)[0]}`);
       if (language === 'pt-BR' && EUROPEAN_ONLY.test(text)) error(key, `European Portuguese vocabulary in pt-BR: ${text.match(EUROPEAN_ONLY)[0]}`);
+      // length budgets of the short places (tabs, navigation, buttons, chips): the longest single word matters too, compounds do not wrap
+      const budget = BUDGETS.find((entry) => entry.match.test(base));
+      if (budget) {
+        const limit = WIDE_SCRIPTS.has(meta.script) ? budget.wide : budget.chars;
+        if ([...text].length > limit) warn(key, `longer than the ${budget.what} budget: ${[...text].length} characters, budget ${limit}`);
+        const longestWord = Math.max(...text.split(/\s+/u).map((word) => [...word].length));
+        if (budget.word && !WIDE_SCRIPTS.has(meta.script) && meta.script !== 'thai' && longestWord > budget.word) warn(key, `a single word of ${longestWord} characters in a ${budget.what} (budget ${budget.word}): it cannot wrap`);
+      }
       // layout hint: much longer than English (CJK and Thai are compared by character count, so they are usually shorter)
       if (sourceText.length >= 24 && text.length > sourceText.length * 1.9 + 12) warn(key, `very long: ${text.length} characters against ${sourceText.length} in English`);
     }

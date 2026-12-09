@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Erklärung: {{name}}",
+    "panelTitle": "Über diese Option",
+    "panelEmpty": "Für eine kurze Erklärung auf das ? neben einer Option zeigen, für die vollständige darauf klicken.",
+    "close": "Schließen",
+    "what": "Was bewirkt das?",
+    "affects": "Was ist davon betroffen?",
+    "limits": "Einschränkungen und Abhängigkeiten",
+    "example": "Beispiel",
+    "important": "Wichtig",
+    "choices": "Auswahlmöglichkeiten",
+    "evidencePartial": "Beruht darauf, wie der Code des Nebel-Randomizers diese Option behandelt; die genaue Wirkung im Spiel wurde hier nicht beobachtet.",
+    "selected": "Ausgewählt",
+    "unavailable": "Nicht verfügbar",
+    "jumpToSetting": "Springen zu: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Zum Ändern dieser Option „Gegenstands-Randomisierung“ einschalten.",
+    "enemiesOff": "Zum Ändern dieser Option „Gegner-Randomisierung“ einschalten.",
+    "regularEnemiesOff": "Zum Ändern dieser Option „Normale Gegner“ einschalten.",
+    "bossesOff": "Zum Ändern dieser Option „Boss-Randomisierung“ einschalten.",
+    "fogOff": "Zum Ändern dieser Option „Übergangs- und Nebel-Randomisierung“ einschalten.",
+    "needsWorldItems": "Zum Ändern dieser Option „Gegenstände in der Spielwelt“ einschalten.",
+    "needsSoulPool": "Erfordert mindestens eines von: Gegenstände in der Spielwelt, NPC-Geschenke, Gegner-Drops.",
+    "needsStartingEquipment": "Zum Ändern dieser Option „Startausrüstung“ einschalten.",
+    "needsKeyPlacement": "Zum Ändern dieser Option eine andere „Schlüsselplatzierung“ als „Original“ wählen.",
+    "racePlusFair": "Race Mode + ist immer „Fair“.",
+    "samplingOnly": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet.",
+    "needsCurve": "Wird nur verwendet, wenn „Abgleich der Schwierigkeit“ auf eine der Varianten mit vergleichbarer Schwierigkeit steht.",
+    "needsRoamingMode": "„Normale Gegner ersetzen durch“ auf „Nur Bosse“ oder „Bosse oder normale Gegner“ stellen.",
+    "needsBothNormalMode": "„Normale Gegner ersetzen durch“ auf „Bosse oder normale Gegner“ stellen.",
+    "needsBossDraw": "„Boss-Ersetzung“ auf „Zufällige Bosse“ oder „Bosse oder normale Gegner“ stellen.",
+    "needsBossBothMode": "„Boss-Ersetzung“ auf „Bosse oder normale Gegner“ stellen.",
+    "needsNormalEnemiesMode": "„Normale Gegner ersetzen durch“ auf „Nur normale Gegner“ oder „Bosse oder normale Gegner“ stellen.",
+    "customPoolActive": "Nicht zusammen mit einem eigenen Gegner-Pool verfügbar.",
+    "dlcWithFog": "Der Nebel-Randomizer bezieht die DLC-Gebiete immer ein, daher bleibt dies eingeschaltet, solange er eingeschaltet ist.",
+    "warnKeysNeedWorldItems": "Die Schlüsselplatzierung benötigt „Gegenstände in der Spielwelt“: einschalten, sonst lässt sich die Welt nicht erzeugen.",
+    "warnRandomStart": "Ein zufälliger Start erfordert, dass normale Nebeltore oder Boss-Nebeltore randomisiert werden."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Verschiebt Gegenstände: was in der Spielwelt liegt und, falls eingeschaltet, Geschenke, Drops und das Sortiment der Händler.",
+        "what": "Der Hauptschalter für alles rund um Gegenstände. Ist er aus, wird kein Gegenstand verschoben, und keine der Gegenstandsoptionen bewirkt etwas.",
+        "affects": "Gegenstände in der Spielwelt, NPC-Geschenke, Gegner-Drops, Händler, Startklassen und Startausrüstung, NPC-Outfits, Schlüsselplatzierung und Schwierigkeit der Gegenstände.",
+        "limits": "Wirkt nur zusammen mit mindestens einer der Optionen darunter. Die Schlüsselplatzierung benötigt außerdem „Gegenstände in der Spielwelt“."
+      },
+      "worldItems": {
+        "short": "Mischt, was auf dem Boden, in Truhen und auf Leichen liegt.",
+        "what": "Der Inhalt der Fundorte, die in den Karten verteilt sind (Dinge, die vom Boden, aus Truhen und von Leichen aufgesammelt werden), wird zwischen diesen Orten gemischt. Der Gegenstand, der irgendwo gefunden wird, ist daher meist nicht der, den das Originalspiel dort hinlegt.",
+        "affects": "Jeder Fundort in der Spielwelt, außer denen, von denen die Story abhängt (diese bleiben, solange die Schlüsselplatzierung nicht aktiv ist). Was NPCs geben, was Gegner fallen lassen und was Händler verkaufen, ändert sich dadurch nicht: Dafür gibt es eigene Optionen.",
+        "limits": "Schlüsselplatzierung, „Rüstungssets aufteilen“ und die Seelen-Optionen benötigen diese Option.",
+        "example": "Die Köderschädel, die im Bezirk der Untoten liegen, können stattdessen im Archiv des Herzogs auftauchen."
+      },
+      "progressionLogic": {
+        "short": "Hält das Geschenk des Herrschergefäßes, das Geschenk des Siegelschlüssels und story-gebundene Händlerwaren dort, wo das Spiel sie platziert.",
+        "what": "Solange NPC-Geschenke oder Händlerwaren gemischt werden, kommen die beiden Geschenke, von denen die Story abhängt (das Herrschergefäß von Gwynevere und der Siegelschlüssel), nicht in den Gegenstands-Pool, und Händlerwaren, die ein Story-Ereignis freischaltet, bleiben, wo sie sind. Eine feste Liste unbedenklicher Waren, etwa Menschlichkeit, wird trotzdem gemischt.",
+        "affects": "Nur die Pools „NPC-Geschenke“ und „Händlerwaren“.",
+        "limits": "Bewirkt nichts, wenn „NPC-Geschenke“ und „Händlerwaren“ beide aus sind. Diese Option sorgt nicht dafür, dass Schlüssel in der Spielwelt sicher liegen: Das leisten die Regeln für Fundorte in der Spielwelt und die Schlüsselplatzierung."
+      },
+      "npcGifts": {
+        "short": "Mischt die Gegenstände, die NPCs geben, in den Gegenstands-Pool.",
+        "what": "Die Gegenstände, die NPCs überreichen (etwa zwanzig Geschenke), kommen in den Gegenstands-Pool: Ein NPC kann einen anderen Gegenstand geben, und das ursprüngliche Geschenk kann woanders auftauchen.",
+        "affects": "Geschenke, die NPCs in Gesprächen oder durch Ereignisse geben.",
+        "limits": "Das Herrschergefäß und der Siegelschlüssel bleiben, wie sie sind, solange „Fortschrittsgeschenke und -waren schützen“ eingeschaltet ist."
+      },
+      "enemyDrops": {
+        "short": "Mischt, was Gegner beim Tod fallen lassen, in den Gegenstands-Pool.",
+        "what": "Die Gegenstände, die Gegner fallen lassen können, kommen in den Gegenstands-Pool: Einen Gegner zu besiegen kann einen anderen Gegenstand ergeben, und der ursprüngliche Drop kann woanders auftauchen.",
+        "affects": "Gegenstands-Drops von Gegnern (nicht die Seelen, die sie geben).",
+        "limits": "Diese Option ändert nicht, wie wahrscheinlich ein Drop ist. Dafür gibt es „Garantierte Gegner-Drops“."
+      },
+      "guaranteedDrops": {
+        "short": "Lässt Gegner mit einem Drop immer einen seiner Gegenstände fallen.",
+        "what": "Die Gegenstandschancen jedes Gegner-Drops im Spiel werden auf insgesamt 100 % hochgerechnet, sodass ein Gegner mit Drop-Tabelle nie nichts fallen lässt.",
+        "affects": "Jede Drop-Tabelle der Gegner, unabhängig davon, ob „Gegner-Drops“ eingeschaltet ist. Welche Gegenstände in den Tabellen stehen, ändert sich nicht.",
+        "limits": "Erfordert eingeschaltete „Gegenstands-Randomisierung“."
+      },
+      "shops": {
+        "short": "Mischt das Sortiment der NPC-Händler in den Gegenstands-Pool.",
+        "what": "Die Waren und die Ausrüstung, die NPC-Händler verkaufen, kommen in den Gegenstands-Pool: Ein Händler kann anderes verkaufen, und was er verkauft hat, kann woanders auftauchen. Pfeile, Bolzen und Wurfgegenstände bleiben im Sortiment.",
+        "affects": "Inventare der Händler.",
+        "limits": "Waren, die durch Story-Ereignisse freigeschaltet werden, bleiben, solange „Fortschrittsgeschenke und -waren schützen“ eingeschaltet ist. Bei ausgeschalteten DLC-Inhalten bleiben die DLC-Händler unberührt."
+      },
+      "startingClass": {
+        "short": "Gibt jeder Klasse die Startwerte einer anderen Klasse.",
+        "what": "Die Startwerte (Level und Attribute) der Klassen werden zwischen den Klassen gemischt, sodass keine Klasse ihre eigenen behält.",
+        "affects": "Die Werte, mit denen das Spiel beim Wählen einer Klasse beginnt. Die Ausrüstung ist eine eigene Option.",
+        "limits": "Erfordert eingeschaltete „Gegenstands-Randomisierung“.",
+        "example": "Der Krieger kann mit den Attributen des Zauberers starten."
+      },
+      "startingEquipment": {
+        "short": "Gibt jeder Klasse zufällige Startwaffen und Startrüstungen.",
+        "what": "Jede Klasse erhält andere Waffen (eine Waffe für die Haupthand und einen Gegenstand für die linke Hand; Jäger, Zauberer, Pyromanten und Kleriker außerdem einen Spezialgegenstand) und vier andere Rüstungsteile. Die Waffen werden so gewählt, dass die Klasse sie mit ihren neuen Werten führen kann, und Rüstungen wiederholen sich nie zwischen Klassen.",
+        "affects": "Die Startausrüstung aller Klassen (im Nördlichen Asyl der Untoten aufgesammelt).",
+        "limits": "Die Art der Waffen hängt von „Arten der Startwaffen“ ab. Funktioniert mit oder ohne „Startwerte der Klassen“.",
+        "example": "Der Krieger kann mit anderen Waffen und anderen Rüstungen als den üblichen starten."
+      },
+      "startingItems": {
+        "short": "Legt fest, welche Waffen und Schilde die Startausrüstung enthalten darf.",
+        "what": "Wird nur verwendet, wenn „Startausrüstung“ eingeschaltet ist. Die Option bestimmt, wie anspruchsvoll die Haupthandwaffe sein darf (was die Klasse mit ihrer eigenen Stärke einhändig oder zweihändig führen kann) und ob die linke Hand einen Schild hält oder auch eine Waffe halten darf.",
+        "affects": "Die Waffen und Schilde, die für die Startausrüstung der Klassen gewählt werden.",
+        "limits": "Deaktiviert, bis „Startausrüstung“ eingeschaltet ist: Für sich allein ändert sie nichts.",
+        "choices": {
+          "shield-1h": "Haupthandwaffe, die mit der Stärke der Klasse einhändig geführt werden kann, und ein Schild in der linken Hand.",
+          "shield-2h": "Die Haupthandwaffe darf zwei Hände erfordern (bis zum 1,5-Fachen der Stärke der Klasse) und ein Schild in der linken Hand.",
+          "mixed-pool": "Wie oben, aber die linke Hand darf jede Waffe halten, die die Klasse führen kann, nicht nur einen Schild."
+        }
+      },
+      "keyPlacement": {
+        "short": "Legt fest, ob die Schlüssel, die die Welt öffnen, verschoben werden.",
+        "what": "Schlüssel sind die Gegenstände, die die Spielwelt zum Vorankommen braucht (zum Beispiel der Kellerschlüssel, der Generalschlüssel und das Artorias-Wappen). Die Modi verschieben sie an andere Fundorte in der Spielwelt und prüfen das Ergebnis, damit jedes Gebiet erreichbar bleibt und der Feuerband-Altar erreicht werden kann.",
+        "affects": "Die Platzierung der Schlüsselgegenstände. „Schwierigkeit der Gegenstände“, „Platzierung des Herrschergefäßes“ und „Platzierung der Fürstenseelen“ bauen darauf auf.",
+        "limits": "Erfordert „Gegenstände in der Spielwelt“. Race Mode + ist immer „Fair“. Bei eingeschaltetem Nebel-Randomizer wird Race Mode + wie Race Mode erzeugt.",
+        "choices": {
+          "vanilla": "Jeder Schlüssel bleibt, wo das Spiel ihn platziert.",
+          "shuffled": "Schlüssel wandern an andere Fundorte; eine Sicherheitsprüfung hält die Welt abschließbar.",
+          "race": "Wie „Gemischt“, aber Schlüssel und Embers liegen nur in Boss-Belohnungen, Truhen und an den Orten, wo Schlüssel normalerweise liegen. Gut für Races.",
+          "race-plus": "Wie Race Mode, aber die Welt kann Skips und Glitches erfordern (den Ziegendämon-Skip, den Siegel-Skip ...); ohne sie kann es zum Softlock kommen."
+        }
+      },
+      "lordvessel": {
+        "short": "Verschiebt das Herrschergefäß an einen anderen Fundort.",
+        "what": "Das Herrschergefäß wird Teil der Schlüsselmischung: Es liegt an einem anderen Fundort in der Spielwelt, und Gwynevere überreicht stattdessen einen anderen Gegenstand aus dem Pool. Der Feuerband-Altar erfordert weiterhin das Herrschergefäß im Inventar.",
+        "affects": "Das Herrschergefäß und das Geschenk von Gwynevere.",
+        "limits": "Erfordert eine andere Schlüsselplatzierung als „Original“. Hat nichts mit den goldenen Nebeltoren des Nebel-Randomizers zu tun."
+      },
+      "lordSouls": {
+        "short": "Verschiebt die vier Fürstenseelen an andere Fundorte.",
+        "what": "Die vier Fürstenseelen (Chaoswesen von Izalith, Grabesfürst Nito, Seath der Schuppenlose und die Vier Könige) werden Teil der Schlüsselmischung und können anderswo gefunden werden. Sie sind Boss-Belohnungen, daher bleiben die Bosskämpfe selbst, wo sie sind.",
+        "affects": "Die Fundorte der Fürstenseelen und die Gegenstände, die stattdessen dort liegen.",
+        "limits": "Erfordert eine andere Schlüsselplatzierung als „Original“. Hat nichts mit „Fürstenseelen erforderlich“ im Nebel-Randomizer zu tun."
+      },
+      "difficulty": {
+        "short": "Wie stark gute Gegenstände von leichten Orten ferngehalten werden.",
+        "what": "Die Option legt nur fest, welche der erlaubten Orte ein Gegenstand bevorzugt; sie kann nie eine Welt unabschließbar machen. „Fair“ legt Gegenstände mit gleicher Chance irgendwohin. „Unfair“ hält begehrte Gegenstände aus dem offenen Blickfeld heraus. „Sehr unfair“ versteckt sie und legt sie selten in frühe Gebiete. DS1TR bewertet Gegenstände und Orte nach eigenen Regeln anhand der Spieldaten, daher ist dies eine Annäherung an das Originalwerkzeug.",
+        "affects": "Wo Gegenstände in den eingeschalteten Pools platziert werden (Spielwelt, Geschenke, Drops, Händler).",
+        "limits": "Race Mode + ist immer „Fair“.",
+        "choices": {
+          "fair": "Gegenstände haben die gleiche Chance, irgendwo platziert zu werden.",
+          "unfair": "Begehrte Gegenstände werden nicht offen sichtbar platziert.",
+          "very-unfair": "Begehrte Gegenstände werden versteckt und liegen selten in frühen Gebieten."
+        }
+      },
+      "soulItems": {
+        "short": "Was mit Seelen und Boss-Seelen als Gegenständen geschieht.",
+        "what": "Seelen, die sich aufsammeln lassen (Seele (Verlorener Untoter) und so weiter), und Boss-Seelen sind ebenfalls Gegenstände. Normalerweise werden sie wie jeder andere Gegenstand gemischt.",
+        "affects": "Seelen als Gegenstände in den eingeschalteten Pools (Spielwelt, Geschenke, Drops).",
+        "limits": "Erfordert mindestens eines von: Gegenstände in der Spielwelt, NPC-Geschenke, Gegner-Drops.",
+        "choices": {
+          "shuffled": "Seelen werden wie jeder andere Gegenstand gemischt.",
+          "replaced": "Die kleineren Seelen (Seele (Verlorener Untoter) bis Seele (Bedeutender Held)) werden vor dem Mischen zu anderen Verbrauchsgegenständen.",
+          "transposed": "Boss-Seelen kommen in den Pool, und jede wird mit 75 % Wahrscheinlichkeit zu einer Waffe, die aus dieser Seele gefertigt ist."
+        }
+      },
+      "fashionSouls": {
+        "short": "Ein: Rüstungsteile werden einzeln gefunden. Aus: Ganze Rüstungssets bleiben zusammen.",
+        "what": "Eingeschaltet wird jedes Rüstungsteil einzeln gemischt, sodass ein Set über viele Orte verteilt sein kann. Ausgeschaltet werden die regulären Rüstungssets aus der Spielwelt als komplette Sets zwischen Orten getauscht, an denen ein Set liegt.",
+        "affects": "Rüstung, die in der Spielwelt gefunden wird.",
+        "limits": "Erfordert „Gegenstände in der Spielwelt“. Ändert außerdem, wie NPC-Outfits gemischt werden, wenn „NPC-Outfits“ eingeschaltet ist.",
+        "example": "Aus: Das Altertümliche Gewand samt Handschuhen und Rock, die gemeinsam im Finsterwurz-Garten liegen, bleiben als ein Set zusammen an einem anderen Ort."
+      },
+      "laundromat": {
+        "short": "NPCs tragen Rüstungsteile, die andere NPCs tragen.",
+        "what": "NPC-Charaktere tragen statt ihrer üblichen Sets Rüstungsteile, die schon andere NPCs tragen. Nur ihr Aussehen und ihre Rüstungswerte ändern sich. Ist „Rüstungssets aufteilen“ ausgeschaltet, trägt jeder NPC ein komplettes Set; eingeschaltet werden die Teile gemischt. Die Hülle-Varianten der NPCs behalten ihr Aussehen.",
+        "affects": "Das Aussehen der NPCs. Nichts, was sich aufsammeln lässt, ändert sich.",
+        "limits": "Erfordert eingeschaltete „Gegenstands-Randomisierung“."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Ersetzt Gegner in der Spielwelt durch andere Gegner und Bosse.",
+        "what": "Der Hauptschalter für alles rund um Gegner und Bosse. Ist er aus, wird kein Gegner und kein Boss geändert.",
+        "affects": "Normale Gegner, Bosse und alle ihre Optionen.",
+        "limits": "„Boss-Randomisierung“ ist ein eigener Schalter darunter."
+      },
+      "regular": {
+        "short": "Ersetzt normale Gegner durch andere Gegner.",
+        "what": "Normale Gegner (keine Bosse) werden gemäß der Platzierungsmethode und den Optionen darunter ersetzt.",
+        "affects": "Jeder normale Gegner im Spiel.",
+        "limits": "Erfordert eingeschaltete „Gegner-Randomisierung“."
+      },
+      "scaling": {
+        "short": "Wie stark ein ersetzter Gegner ist.",
+        "what": "Wird ein Gegner ersetzt, bestimmt dies, ob der neue Gegner seine eigene Gesundheit und seinen eigenen Schaden behält oder die des ersetzten Gegners übernimmt.",
+        "affects": "Gesundheits- und Schadensmultiplikatoren ersetzter Gegner.",
+        "limits": "Erfordert eingeschaltete „Gegner-Randomisierung“.",
+        "choices": {
+          "vanilla": "Der neue Gegner behält seine eigene Stärke, sodass ein starker Gegner in einem frühen Gebiet stehen kann.",
+          "area": "Der neue Gegner übernimmt die Stärke des Gegners, der zuvor dort stand.",
+          "progressive": "In dieser Version identisch mit „Nach Gebiet“ (die erzeugten Spieldateien sind Byte für Byte gleich)."
+        }
+      },
+      "algorithm": {
+        "short": "Wie Ersetzungen gewählt werden.",
+        "what": "„Für jeden Platz einen Ersatz wählen“: Jeder Gegnerplatz wählt unabhängig einen passenden Ersatz, was Ersetzungschance, Abgleich, Schwierigkeit, Ersetzung nach Gegnerart, eigenen Pool und die Boss-Optionen freischaltet; eine Gegnerart kann sich wiederholen. „Vorhandene Gegner mischen“: die klassische Methode; sie mischt die vorhandenen Gegner zwischen den Orten und behält dabei ihre Anzahl; sie reproduziert alte Seeds.",
+        "affects": "Alle Optionen der Gegner- und Boss-Abschnitte, die die Platzierungsmethode benötigen.",
+        "limits": "Beim Wechseln werden die davon abhängigen Optionen auf ihre üblichen Werte für diese Methode zurückgesetzt.",
+        "choices": {
+          "sampling-v1": "Jeder Platz wählt unabhängig einen passenden Ersatz (empfohlen). Schaltet die Optionen darunter frei.",
+          "permutation-v1": "Mischt die vorhandenen Gegner zwischen den Orten und behält ihre Anzahl. Reproduziert alte Seeds."
+        }
+      },
+      "replacementChance": {
+        "short": "Wie wahrscheinlich jeder Gegnerplatz überhaupt ersetzt wird.",
+        "what": "Die Chance, dass ein Platz eines normalen Gegners an der Ersetzung teilnimmt. Sie wird einmal pro Platz entschieden (einmal pro Gegnerart bei „Nach Gegnerart ersetzen“), noch vor allem anderen, und hängt nicht davon ab, was der Platz erhalten würde. 100 % bedeutet, dass jeder Platz teilnimmt; ob er sich dann ändert, hängt von den anderen Optionen ab (bei „Nur Bosse“ bleibt ein Platz nur dann, wie er ist, wenn dort kein Boss stehen kann). Die großen normalen Gegner (Titanite Demons, Drakes, Bounding Demons, die Hydras und die Mass of Souls) nehmen mit derselben Chance teil, jeweils als ein Platz samt allen ihren Teilen; bei 0 % ändert sich keiner von ihnen.",
+        "affects": "Wie viele normale Gegner wie im Originalspiel bleiben.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet. Die Grenze von 30 Gegnermodellen pro Karte verschlechtert sich dadurch nie."
+      },
+      "normalReplacement": {
+        "short": "Was Plätze normaler Gegner erhalten.",
+        "what": "Legt fest, was ein teilnehmender Platz eines normalen Gegners (siehe „Ersetzungschance“) erhält: nur normale Gegner, nur Bosse oder beides. Ein Boss auf einem normalen Platz läuft wie ein normaler Gegner durch die Spielwelt (ein umherziehender Boss): Er hat keine Boss-Lebensleiste, kein Nebeltor und keine Begegnungsbelohnung, und er lässt nur einen Teil seiner Seelen fallen („Seelen umherziehender Bosse“). Bosse, die eine eigene Arena brauchen (Chaoswesen von Izalith, Lavastrom-Dämon, Finstersonne Wendelin, Aschefürst Gwyn), und Bosse aus mehreren Körpern erscheinen dort nie.",
+        "affects": "Plätze normaler Gegner, einschließlich großer normaler Gegner wie der Titanite Demons und der Drakes. Die Optionen für umherziehende Bosse hängen davon ab.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet. Bei „Nur Bosse“ bleibt ein Platz nur dann, wie er ist, und erhält nie stattdessen einen normalen Gegner, wenn dort kein Boss stehen kann: der Platz ist geschützt (einige passive, geskriptete oder Geister-Gegner), der Gegner ist ein großer aus mehreren Teilen (die Hydras, die Gargoyles von Anor Londo, der Hellkite an der Brücke, die Mass of Souls), „Größe der Ersatzgegner“ steht auf „Nur wo sie passen“ und kein Boss passt, das Nördliche Asyl der Untoten bei einem Abgleichmodus mit leichtem Asyl, die Abgleichregeln oder „Kein Ersatz durch dieselbe Gegnerart“ lassen keinen Boss übrig, oder die Karte würde mehr als etwa 30 verschiedene Modelle laden (Bosse, die schon auf der Karte sind, werden wiederverwendet, daher spielt das selten eine Rolle). Die Anzahl der Bosse auf einer Karte ist nicht begrenzt, und derselbe Boss kann mehrfach erscheinen.",
+        "choices": {
+          "none": "Plätze normaler Gegner werden nicht ersetzt, ebenso wenig die großen (Titanite Demons, Drakes, Bounding Demons, Hydras, die Mass of Souls).",
+          "normals": "Nur normale Gegner nehmen teil (die übliche Ersetzung).",
+          "bosses": "Jeder zur Ersetzung ausgewählte normale Gegner erhält einen Boss, so viele, wie es Plätze gibt, derselbe Boss so oft, wie er gezogen wird. Ein Platz, der nicht sicher einen Boss aufnehmen kann, bleibt, wie er ist.",
+          "both": "Jeder teilnehmende Platz erhält mit der im Boss-Abschnitt festgelegten Chance einen Boss, sonst einen normalen Gegner. Bei 100 % wird jedem teilnehmenden Platz ein Boss angeboten; ein Platz, der keinen aufnehmen kann, behält den für ihn gewählten normalen Gegner."
+        }
+      },
+      "fit": {
+        "short": "Ob ein Ersatz größer sein darf als der Platz, an dem er steht.",
+        "what": "„Nur wo sie passen“ setzt nie einen Gegner an einen Platz, der kleiner ist als der Gegner; bei „Nur Bosse“ bleibt ein Platz, der für jeden Boss zu klein ist, wie er ist. „Überall“ erlaubt jede Größe, mit höherem Risiko, dass Gegner in Wänden stecken oder festhängen.",
+        "affects": "Welche Ersatzgegner ein Platz aufnehmen kann.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet.",
+        "choices": {
+          "fits": "Ein Ersatz ist nie größer als der Platz.",
+          "anywhere": "Jede Größe kann überall stehen.",
+          "anywhere-except-npcs": "Für normale Gegner dasselbe wie „Überall“ (es unterscheidet sich nur bei NPC-Plätzen, die nie ersetzt werden)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Ob Ersatzgegner der Schwierigkeit des Ortes folgen.",
+        "what": "Vergleichbare Schwierigkeit: Ein normaler Gegner wird durch einen von vergleichbarer Schwierigkeit ersetzt (wie weit sie abweichen darf, legt die Strenge fest). Zufällig: jeder Gegner überall. Leichtes Asyl (ein Zusatz zu den beiden genannten Modi): Die normalen Plätze des Nördlichen Asyls der Untoten erhalten nur die leichtesten Kandidaten, jede andere Karte folgt dem Modus, mit dem es kombiniert ist. Bosse gehören nie zu den leichtesten Kandidaten, daher bleibt das Asyl bei „Nur Bosse“ unverändert (und erhält auch keine normalen Gegner). DS1TR leitet die Schwierigkeitsklassen aus den Gebieten und der Gesundheit der Gegner ab, daher sind sie eine Annäherung an die originalen.",
+        "affects": "Welcher Gegner wo stehen kann.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet.",
+        "choices": {
+          "curve-easy-asylum": "Vergleichbare Schwierigkeit, und im Asyl nur die leichtesten Gegner.",
+          "curve": "Überall vergleichbare Schwierigkeit.",
+          "random-easy-asylum": "Überall jeder Gegner, nur das Asyl erhält ausschließlich die leichtesten.",
+          "random": "Überall jeder Gegner, auch im Asyl."
+        }
+      },
+      "strictness": {
+        "short": "Wie weit ein Ersatz von der ursprünglichen Schwierigkeit abweichen darf.",
+        "what": "Wird von den Modi mit vergleichbarer Schwierigkeit verwendet. „Streng“: meist dieselbe Schwierigkeitsklasse, härtere Gegner sind selten. „Etwas locker“: härtere Gegner erscheinen häufiger. „Sehr locker“: Jede Schwierigkeit kann überall erscheinen.",
+        "affects": "Gegnerschwierigkeit in jedem Gebiet.",
+        "limits": "Wird nur mit einem Modus mit vergleichbarer Schwierigkeit verwendet.",
+        "choices": {
+          "strict": "Meist dieselbe Schwierigkeit; härtere Gegner sind selten.",
+          "loose": "Härtere Gegner erscheinen häufiger.",
+          "very-loose": "Jede Schwierigkeit kann überall erscheinen."
+        }
+      },
+      "typeReplacement": {
+        "short": "Ersetzt alle Gegner einer Art auf einer Karte durch dieselbe neue Art.",
+        "what": "„Gleicher Ersatz je Gegnerart“: Jeder Gegner einer Art auf einer Karte (jede Hülle im Bezirk der Untoten) wird zur selben neuen Art, und zwei Arten auf einer Karte erhalten nie denselben Ersatz. Die Ersetzungschance gilt dann für die Gegnerart. Bei Bossen auf normalen Plätzen gibt „Gleicher Ersatz je Gegnerart“ jedem Gegner einer Art denselben Boss; die Ausnahme lässt jeden Platz seinen eigenen Boss ziehen.",
+        "affects": "Wie einheitlich die Gegner einer Karte aussehen.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet.",
+        "example": "Alle Hüllen im Bezirk der Untoten werden zu Balder Knights.",
+        "choices": {
+          "enabled": "Alle Gegner einer Art auf einer Karte erhalten denselben Ersatz.",
+          "enabled-except-roaming-bosses": "Wie „Gleicher Ersatz je Gegnerart“, aber jeder Platz, der einen umherziehenden Boss erhält, zieht seinen eigenen Boss.",
+          "disabled": "Jeder Platz wird unabhängig ersetzt."
+        }
+      },
+      "customPool": {
+        "short": "Begrenzt, welche Gegner als Ersatz verwendet werden dürfen.",
+        "what": "Die normalen Gegner wählen, die der Sampler platzieren darf. Nicht gewählte Gegner werden nie von ihren Plätzen entfernt; sie werden nur nicht als Ersatz anderswo verwendet.",
+        "affects": "Der Pool der Ersatzkandidaten für normale Gegner.",
+        "limits": "Wird nur mit der Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ verwendet. Ein eigener Pool schaltet „Feindliche NPCs“ aus."
+      },
+      "bosses": {
+        "short": "Ersetzt Bosse durch andere Bosse.",
+        "what": "Bosse werden gemäß „Boss-Ersetzung“ ersetzt. Einige Bosskämpfe (die Drachen, die Bosse aus mehreren Körpern) werden nur als ganze Gruppen getauscht.",
+        "affects": "Jeder Bosskampf.",
+        "limits": "Erfordert eingeschaltete „Gegner-Randomisierung“."
+      },
+      "bossReplacement": {
+        "short": "Wie Boss-Arenen gefüllt werden.",
+        "what": "„Zwischen den Arenen mischen“ tauscht die Bosse zwischen den Boss-Arenen. „Zufällige Bosse“ lässt jede Arena mit einem einzelnen Körper ihren eigenen Ersatz ziehen, sodass ein Boss mehr als einmal erscheinen kann. Die beiden Optionen mit normalen Gegnern lassen einen normalen Gegner als Körper von drei frühen Kämpfen einspringen (Asyl-Dämon, Taurus-Dämon, Ziegendämon): Der Kampf bleibt der des Bosses (seine Lebensleiste und sein Name, sein Nebeltor, was er freischaltet und seine Belohnungen), und der normale Gegner kehrt nie zurück.",
+        "affects": "Welcher Boss oder Gegner in jeder Boss-Arena erscheint. Die Drachen, Seath der Schuppenlose, Priscilla, der Mausoleumswächter, die Glocken-Gargoyles und der Tausendfußdämon behalten das klassische Mischen.",
+        "limits": "Erfordert „Boss-Randomisierung“ und die Platzierungsmethode „Für jeden Platz einen Ersatz wählen“. Aschefürst Gwyn folgt „Aschefürst Gwyn als Ersatz-Boss“.",
+        "choices": {
+          "classic": "Bosse werden zwischen den Arenen gemischt, wie in früheren Versionen.",
+          "bosses": "Jede Arena zieht ihren eigenen Boss; ein Boss kann mehrfach erscheinen.",
+          "normals": "Die drei frühen Kämpfe erhalten einen normalen Gegner als Körper; jeder andere Boss bleibt er selbst.",
+          "both": "Diese drei Kämpfe können einen normalen Gegner erhalten; jede andere Arena erhält einen zufälligen Boss."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Wie oft eine unterstützte Boss-Arena einen normalen Gegner statt eines Bosses erhält.",
+        "what": "Steuert die Chance, dass eine infrage kommende Boss-Arena einen normalen Gegner statt eines randomisierten Bosses erhält.",
+        "affects": "Nur die unterstützten Begegnungen mit Asyl-Dämon, Taurus-Dämon und Ziegendämon. Andere Boss-Arenen erhalten weiterhin randomisierte Bosse.",
+        "important": "Auch wenn ein normaler Gegner erscheint, funktioniert die Begegnung weiterhin als Bosskampf, einschließlich der relevanten Mechaniken der Arena.",
+        "limits": "Erfordert einen Boss-Ersetzungsmodus, der sowohl Bosse als auch normale Gegner erlaubt („Boss-Ersetzung“ auf „Bosse oder normale Gegner“).",
+        "example": "Bei 10 % hat jede unterstützte Boss-Arena eine Chance von 10 %, einen normalen Gegner zu erhalten, und eine Chance von 90 %, einen randomisierten Boss zu erhalten."
+      },
+      "uniqueBosses": {
+        "short": "Jeder Boss wird einmal verwendet, bevor ein Boss ein zweites Mal erscheint.",
+        "what": "Jeder Boss des Pools wird einmal platziert, bevor ein Boss erneut verwendet wird.",
+        "affects": "Die Bosse, die für Boss-Arenen gezogen werden.",
+        "limits": "Erfordert „Boss-Ersetzung“ auf „Zufällige Bosse“ oder „Bosse oder normale Gegner“."
+      },
+      "bossChanceNormal": {
+        "short": "Wie oft ein Platz eines normalen Gegners einen Boss statt eines normalen Gegners erhält.",
+        "what": "Steuert die Chance, dass ein Ort eines normalen Gegners einen Boss statt eines anderen normalen Gegners erhält.",
+        "affects": "Plätze normaler Gegner.",
+        "limits": "Erfordert den Modus, der erlaubt, dass normale Gegner entweder durch Bosse oder durch normale Gegner ersetzt werden („Normale Gegner ersetzen durch“ auf „Bosse oder normale Gegner“). Der Prozentwert ist eine Chance, kein garantiertes Endverhältnis: Größe, Schwierigkeit und Modellgrenzen können manche Ersetzungen verhindern.",
+        "example": "Bei 10 % hat jeder infrage kommende Ort eines normalen Gegners eine Chance von 10 %, einen Boss zu erhalten. Andernfalls wird ein normaler Gegner gewählt."
+      },
+      "roamingSouls": {
+        "short": "Wie viele Seelen ein umherziehender Boss gibt.",
+        "what": "Der Anteil der Seelen, die ein Boss in seiner eigenen Arena gibt und die er fallen lässt, wenn er auf dem Platz eines normalen Gegners steht.",
+        "affects": "Die Seelen, die umherziehende Bosse fallen lassen.",
+        "limits": "Erfordert „Normale Gegner ersetzen durch“ auf „Nur Bosse“ oder „Bosse oder normale Gegner“.",
+        "example": "50 %: Ein Boss, der in seiner Arena 10.000 Seelen gibt, gibt als umherziehender Boss 5.000."
+      },
+      "roamingDead": {
+        "short": "Ein umherziehender Boss kehrt nach seiner Niederlage nicht zurück.",
+        "what": "Ein: Ein Boss auf einem normalen Platz kehrt nach dem Rasten an einem Leuchtfeuer oder dem Zurücksetzen des Gebiets nicht zurück (im Spiel gespielt: Er blieb tot). Aus: Er kehrt wie ein normaler Gegner zurück (in die Spieldaten geschrieben; noch nicht in einem Durchlauf bestätigt).",
+        "affects": "Ob umherziehende Bosse wieder erscheinen.",
+        "limits": "Erfordert „Normale Gegner ersetzen durch“ auf „Nur Bosse“ oder „Bosse oder normale Gegner“."
+      },
+      "mimics": {
+        "short": "Aus: Mimics bleiben, wo sie sind, und werden nirgendwo sonst verwendet.",
+        "what": "Ein: Mimics werden wie andere Gegner ersetzt und können anderswo auftauchen. Aus: Die neun Mimic-Plätze behalten ihren Mimic, und kein Mimic wird anderswo platziert.",
+        "affects": "Die neun Mimic-Plätze.",
+        "limits": "Erfordert eingeschaltete „Normale Gegner“."
+      },
+      "hostileNpcs": {
+        "short": "Der Undead Merchant, Andre und Vamos können als Gegner erscheinen.",
+        "what": "Der Undead Merchant, Andre of Astora und Vamos können als feindliche Kämpfer anstelle normaler Gegner stehen. Die echten NPCs werden nie angetastet, und nichts, was sie verkaufen oder lehren, ändert sich.",
+        "affects": "Plätze normaler Gegner (höchstens zwölf feindliche NPCs pro Karte).",
+        "limits": "Erfordert die Platzierungsmethode „Für jeden Platz einen Ersatz wählen“ mit „Normale Gegner ersetzen durch“ auf „Nur normale Gegner“ oder „Bosse oder normale Gegner“. Nicht mit einem eigenen Gegner-Pool verfügbar."
+      },
+      "mosquitoes": {
+        "short": "Aus: Die sechs wiederkehrenden Mosquitoes im Sumpf bleiben an ihrem Platz.",
+        "what": "Ein: Die sechs wiederkehrenden Mosquitoes im Sumpf von Schandstadt werden wie andere Gegner ersetzt. Aus: Sie bleiben, wo sie sind, und werden nirgendwo sonst verwendet.",
+        "affects": "Nur diese sechs Mosquitoes.",
+        "limits": "Erfordert eingeschaltete „Normale Gegner“."
+      },
+      "sameEnemy": {
+        "short": "Kein normaler Gegner wird durch einen Gegner seiner eigenen Art ersetzt.",
+        "what": "Ein normaler Gegner wird nie durch einen Gegner seiner eigenen Art ersetzt. Bosse werden ohnehin nie durch denselben Boss ersetzt.",
+        "affects": "Plätze normaler Gegner.",
+        "limits": "Erfordert eingeschaltete „Normale Gegner“.",
+        "example": "Eine Hülle wird nie zu einer Hülle."
+      },
+      "pinwheel": {
+        "short": "Der Boss Feuerrad bleibt, seine Klone werden ersetzt.",
+        "what": "Ein: Das Haupt-Feuerrad in den Katakomben wird nicht ersetzt und nirgendwo sonst als Boss verwendet; seine vierzehn Klone, die nur einen Treffer aushalten, werden durch normale Gegner mit normaler Gesundheit ersetzt. Aus: Das Haupt-Feuerrad wird wie jeder Boss ersetzt, und seine Klone entfallen.",
+        "affects": "Der Kampf gegen Feuerrad in den Katakomben.",
+        "limits": "Erfordert eingeschaltete „Normale Gegner“."
+      },
+      "gargoyle": {
+        "short": "Was mit dem zweiten Glocken-Gargoyle geschieht.",
+        "what": "Der zweite Glocken-Gargoyle greift in den Kampf ein, wenn der erste bei 60 % Gesundheit ist.",
+        "affects": "Der Kampf gegen die Glocken-Gargoyles auf dem Dach des Bezirks der Untoten.",
+        "limits": "Erfordert eingeschaltete „Boss-Randomisierung“.",
+        "choices": {
+          "replace": "Der zweite Glocken-Gargoyle wird zu einem unabhängig gezogenen Boss.",
+          "keep": "Der zweite Glocken-Gargoyle bleibt ein Glocken-Gargoyle.",
+          "single-boss": "Das frühere DS1TR-Verhalten: Der zusätzliche Gargoyle wird entfernt, sodass der Kampf nur einen Boss hat."
+        }
+      },
+      "gwyn": {
+        "short": "Wie selten Aschefürst Gwyn als Ersatz-Boss auftaucht.",
+        "what": "Die Chance, dass Aschefürst Gwyn abgelehnt wird, wenn ein Boss als Ersatz gezogen wird (auch im Ofen der Ersten Flamme): „Selten“ 85 %, „Weniger selten“ 60 %. An Gwyn selbst ändert sich nichts, nur wie oft er gewählt wird.",
+        "affects": "Boss-Ziehungen.",
+        "limits": "Erfordert eingeschaltete „Boss-Randomisierung“.",
+        "choices": {
+          "strong": "Gwyn wird zu 85 % der Zeit abgelehnt.",
+          "medium": "Gwyn wird zu 60 % der Zeit abgelehnt.",
+          "none": "Gwyn wird nie abgelehnt."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mischt die Verbindungen zwischen Gebieten.",
+        "what": "Randomisiert, wohin welches Nebeltor, welcher Warp und welcher Übergang führt, sodass die Welt neu verbunden wird. Die Welt wird so erzeugt, dass sie weiterhin abgeschlossen werden kann.",
+        "affects": "Nebeltore, Warps und die Reihenfolge, in der Gebiete erreicht werden.",
+        "limits": "Bezieht immer die DLC-Gebiete ein, daher lassen sich DLC-Inhalte nicht ausschalten, solange dies eingeschaltet ist."
+      },
+      "traversable": {
+        "short": "Normale Nebeltore zwischen Gebieten führen woandershin.",
+        "what": "Die Nebeltore zwischen Gebieten (nicht die an Boss-Arenen) werden randomisiert: Das Durchschreiten eines Tores kann an einen anderen Ort führen.",
+        "affects": "Normale Nebeltore.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "bossFogs": {
+        "short": "Die Nebeltore von Boss-Arenen führen woandershin.",
+        "what": "Die Nebeltore am Eingang und Ausgang von Boss-Arenen werden randomisiert: Eine Boss-Arena kann von anderen Orten aus erreicht werden und zu anderen Orten führen.",
+        "affects": "Die Nebeltore von Bosskämpfen.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "warps": {
+        "short": "Warps zwischen Orten führen woandershin.",
+        "what": "Vorhandene Warps zwischen Orten (etwa die Flüge mit der Krähe) werden randomisiert. Ist „Entkoppelte Nebeltore“ ausgeschaltet, werden Warps gepaart, sodass sie in beide Richtungen genutzt werden können.",
+        "affects": "Warps zwischen Orten.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "majorPvp": {
+        "short": "Wichtige Nebeltore an Orten, die der Nebel-Randomizer als PvP markiert.",
+        "what": "In den Daten des Nebel-Randomizers sind einige Nebeltore als PvP-Tore markiert, einige davon als wichtige (zum Beispiel zwischen dem Feuerband-Schrein und der Stadt der Untoten). Aus: Diese Tore bleiben, wo sie sind, und werden nicht gemischt; ein: Sie nehmen wie andere Tore an der Randomisierung teil.",
+        "affects": "Nebeltore, die in den Daten des Nebel-Randomizers als wichtige PvP-Tore markiert sind.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "minorPvp": {
+        "short": "Nebensächliche Nebeltore an Orten, die der Nebel-Randomizer als PvP markiert.",
+        "what": "Die übrigen Nebeltore, die in den Daten des Nebel-Randomizers als PvP-Tore markiert sind. Aus: Sie bleiben, wo sie sind, und werden nicht gemischt; ein: Sie nehmen an der Randomisierung teil.",
+        "affects": "Nebeltore, die in den Daten des Nebel-Randomizers als nebensächliche PvP-Tore markiert sind.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "lordvesselGates": {
+        "short": "Die goldenen Nebeltore, die das Herrschergefäß erfordern, werden ebenfalls gemischt.",
+        "what": "Die goldenen Nebeltore, die das Herrschergefäß öffnet (zum Beispiel im Grabmal der Riesen, in den Dämonenruinen und im Archiv des Herzogs). Aus: Sie bleiben, wo sie sind, und erfordern weiterhin das Herrschergefäß. Ein: Sie nehmen wie andere Tore an der Randomisierung teil.",
+        "affects": "Die goldenen Nebeltore.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“. Hat nichts mit der Platzierung des Herrschergefäßes zu tun."
+      },
+      "randomStart": {
+        "short": "Ein neues Spiel beginnt an einem anderen Ort als im Asyl.",
+        "what": "Ein neues Spiel beginnt an einem von sechzehn Startpunkten (zum Beispiel Feuerband-Schrein, Bezirk der Untoten, Finsterwurz-Garten, Anor Londo, Gemalte Welt von Ariamis) statt im Nördlichen Asyl der Untoten.",
+        "affects": "Wo ein neues Spiel beginnt.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“ sowie randomisierte normale Nebeltore oder Boss-Nebeltore."
+      },
+      "disconnected": {
+        "short": "Der Weg durch ein Tor und zurück führt nicht an den Ausgangsort zurück.",
+        "what": "Normalerweise sind die beiden Seiten eines Nebeltors gepaart, sodass der Rückweg zum Ort führt, von dem der Weg kam. Mit dieser Option werden die beiden Seiten unabhängig voneinander randomisiert, sodass ein Tor, durch das der Weg kam, beim Umdrehen woandershin führen kann.",
+        "affects": "Wie Nebeltore verbunden sind.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "noFall": {
+        "short": "Ändert die Bodenereignisse der Arena des Chaoswesens von Izalith.",
+        "what": "Der Nebel-Randomizer ersetzt zwei Bodenereignisse der Karte des Chaoswesens von Izalith durch eigene Versionen, damit der Spielercharakter nicht fällt (der Name der Option im Nebel-Randomizer ist No-Fall Bed of Chaos).",
+        "affects": "Die Arena des Chaoswesens von Izalith.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "scaling": {
+        "short": "Die Stärke von Gegnern und Bossen folgt der Entfernung eines Gebiets vom Start.",
+        "what": "Gesundheit und Schaden von Gegnern und Bossen in einem Gebiet werden danach angepasst, wie weit dieses Gebiet im Vergleich zum Originalspiel vom Start entfernt liegt: Ein früheres Gebiet wird leichter, ein späteres schwerer. Gebiete, die im Originalspiel früh kommen, werden nicht leichter gemacht.",
+        "affects": "Die Stärke von Gegnern und Bossen in jedem Gebiet.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“. Unabhängig von „Skalierung der Gegnerstärke“ der Gegner-Randomisierung."
+      },
+      "glitched": {
+        "short": "Die Welt kann Skips und Glitches zum Abschließen erfordern.",
+        "what": "Verbindungen, die der Nebel-Randomizer als „schwer“ (Skips und Glitches) markiert, gelten bei der Prüfung, ob die Welt abgeschlossen werden kann, als nutzbar, sodass eine Welt eventuell nur mit ihnen abschließbar ist.",
+        "affects": "Wie der Nebel-Randomizer entscheidet, dass eine Welt abschließbar ist.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“. Ohne diese Option werden keine Skips vorausgesetzt."
+      },
+      "requireLordSouls": {
+        "short": "Der Ofen der Ersten Flamme bleibt am Ende und erfordert die Fürstenseelen.",
+        "what": "Ein: Die Eingänge des Ofens der Ersten Flamme werden nicht randomisiert, sodass der Ofen am Ende der Welt bleibt. Aus: Auch seine Eingänge werden randomisiert. (In der Logik der Welt erfordert der Aufstieg zu Aschefürst Gwyn das Herrschergefäß und die vier Fürstenseelen: Chaoswesen von Izalith, Grabesfürst Nito, Seath der Schuppenlose und die Vier Könige.)",
+        "affects": "Das Ende des Spiels.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“. Hat nichts mit der Platzierung der Fürstenseelen zu tun."
+      },
+      "pacifist": {
+        "short": "Entfernt die Bedingung „Boss besiegt“ für das Verlassen einer Boss-Arena.",
+        "what": "In den Warps, die der Nebel-Randomizer für die Ausgänge von Boss-Arenen erzeugt, werden die beiden Flags gelöscht, die das Verlassen an den Sieg über den Boss binden. Ziel der Option ist, das Verlassen einer Boss-Arena ohne Sieg im Kampf zu erlauben.",
+        "affects": "Ausgänge von Boss-Arenen.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      },
+      "gameLanguage": {
+        "short": "Der Sprachordner, in den die zusätzlichen Meldungen des Nebel-Randomizers geschrieben werden.",
+        "what": "Der Nebel-Randomizer fügt dem Spiel einige Ereignismeldungen hinzu. Sie werden in den hier gewählten Sprachordner geschrieben, daher die Sprache wählen, in der das Spiel läuft. Sie ist Teil der Welt und ihres Seed-Codes und unabhängig von der Sprache dieser App.",
+        "affects": "Nur die vom Nebel-Randomizer hinzugefügten Meldungen.",
+        "limits": "Erfordert eingeschaltete „Übergangs- und Nebel-Randomisierung“."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Bezieht DLC-Gebiete, -Gegner, -Bosse und -Gegenstände in die Randomisierung ein.",
+        "what": "Ein: Die Inhalte von Artorias of the Abyss nehmen an der Randomisierung teil. Aus: Seine Gebiete, Gegner, Bosse, Gegenstände, Händler und NPC-Geschenke werden ausgelassen; der DLC selbst bleibt genau so im Spiel, wie er ist, und wird nur nicht randomisiert.",
+        "affects": "Alles, was zur DLC-Karte gehört.",
+        "limits": "Kann nicht ausgeschaltet werden, solange der Nebel-Randomizer eingeschaltet ist: Er bezieht die DLC-Gebiete immer ein."
+      },
+      "spoiler": {
+        "short": "Speichert eine Textdatei mit der vollständigen Liste dessen, was randomisiert wurde.",
+        "what": "Schreibt eine Textdatei mit jedem geänderten Gegenstand, Gegner, Boss, Geschenk, Drop und Händler und dem Ort davor und danach. Das Hinweisblatt funktioniert auch ohne sie. Die Datei lässt sich im Verlauf lesen.",
+        "affects": "Nur, ob diese Datei gespeichert wird. Sie verrät die Welt: nur öffnen, wenn das Ergebnis bekannt sein soll.",
+        "limits": "Sie listet die Verbindungen des Nebel-Randomizers nicht auf."
+      }
+    }
+  }
+}

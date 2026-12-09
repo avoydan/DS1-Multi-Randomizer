@@ -77,15 +77,25 @@ Columns: the English name as our texts write it, then the official name per lang
 | Sunlight Maggot | Gusano de luz solar | Ver solaire | Sonnenlicht-Made | Larva del sole | Verme da luz solar | Słoneczny Robak | 太陽虫 | 태양충 | 太阳虫 | 太陽蟲 |
 | Skull Lantern | Calavera farol | Lanterne crâne | Schädellaterne | Lanterna del teschio | Candeeiro de caveira | Latarnia czaszki | 頭蓋ランタン | 해골 랜턴 | 头盖骨提灯 | 頭蓋骨提燈 |
 | Antiquated Dress | Vestido anticuado | Tunique surannée | Altertümliches Gewand | Abito antiquato | Vestido antiquado | Staroświecka Suknia | 古めかしいドレス | 고풍스러운 드레스 | 古典礼服 | 古典禮服 |
+| Antiquated Gloves | Guantes anticuados | Gants surannés | Altertümliche Handschuhe | Guanti antiquati | Manguitos antiquados | Staroświeckie Rękawice | 古めかしいロンググローブ | 고풍스러운 롱 글러브 | 古典长手套 | 古典長手套 |
+| Antiquated Skirt | Falda anticuada | Jupe surannée | Altertümlicher Rock | Gonna antiquata | Saia antiquada | Staroświecka Spódnica | 古めかしいスカート | 고풍스러운 스커트 | 古典裙子 | 古典裙子 |
+| Large Ember — *the UI says "ember(s)" for this kind of item: use the word the game uses for "ember" (the last word of the name)* | Brasa grande | Grande braise | Große Glut | Tizzone grande | Grande braseiro | Duży żar | 大きな種火 | 큰 불씨 | 大块余烬 | 大塊餘燼 |
+| Very Large Ember | Brasa muy grande | Très gr. braise | Riesen-Glut | Tizz. gigante | Enorme braseiro | Bardzo duży żar | とても大きな種火 | 매우 큰 불씨 | 特大块余烬 | 特大塊餘燼 |
 
 ### Starting classes
 
 | English (as our UI writes it) | es | fr | de | it | pt-BR | pl | ja | ko | zh-CN | zh-TW |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Warrior | Guerrero | Guerrier | Krieger | Guerriero | Guerreiro | Wojownik | 戦士 | 전사 | 战士 | 戰士 |
+| Knight | Caballero | Chevalier | Ritter | Cavaliere | Cavaleiro | Rycerz | 騎士 | 기사 | 骑士 | 騎士 |
+| Wanderer | Viajante | Aventurier | Vagabund | Viandante | Andarilho | Wędrowiec | 放浪者 | 방랑자 | 流浪者 | 流浪者 |
+| Thief | Ladrón | Voleur | Dieb | Ladro | Ladrão | Złodziej | 盗人 | 도적 | 小偷 | 小偷 |
+| Bandit | Bandido | Bandit | Bandit | Bandito | Bandido | Bandyta | 山賊 | 산적 | 山贼 | 山賊 |
 | Hunter | Cazador | Chasseur | Jäger | Cacciatore | Caçador | Łowca | 狩人 | 사냥꾼 | 猎人 | 獵人 |
 | Sorcerer | Hechicero | Sorcier | Zauberer | Stregone | Feiticeiro | Czarodziej | 魔術師 | 마술사 | 魔法师 | 魔法師 |
 | Pyromancer | Piromántico | Pyromancien | Pyromant | Piromante | Piromante | Piromanta | 呪術師 | 주술사 | 咒术师 | 咒術師 |
 | Cleric | Clérigo | Clerc | Kleriker | Chierico | Clérigo | Kapłan | 聖職者 | 성직자 | 圣职 | 聖職 |
+| Deprived | Marginado | Mendiant | Bettler | Discriminato | Despojado | Człowiek znikąd | 持たざるもの | 거지 | 一无所有 | 一無所有 |
 
 ### General vocabulary
 
@@ -104,6 +114,17 @@ Ordinary enemies are not named anywhere in the game's text, and neither are some
 Titanite Demon(s), Drake(s), Bounding Demon(s), hydra(s), Mass of Souls, Mimic(s), the bridge Hellkite, Gargoyles (plural of Bell Gargoyle in running text: use the official "Bell Gargoyle" name's wording for your language), Gwynevere (the character: only her Talisman has an official localized spelling, so keep "Gwynevere" unless the sentence is about that item), Hellkite.
 
 Do not invent "friendly" local names for them, and do not borrow fan translations.
+
+Also with no entry of their own: **Undead Merchant**, **Andre of Astora**, **Embers** as a word of the UI (see Large Ember above), **Balder Knight(s)**, **mosquitoes**, the **Pinwheel masks**, and the **fog gate** itself (the fog randomizer's own term, not a game term: describe it plainly in your language, e.g. a gate of fog, and keep that one description everywhere).
+
+Characters whose names the game spells in a non-Latin script (their Latin form is the same in every other language; the Polish game text only inflects them, "Priscilli", "Vamosa"). The names are in the game's item names ("Priscilla's Dagger", "Hammer of Vamos", "Balder Side Sword"):
+
+| English | ja | ko | zh-CN | zh-TW |
+|---|---|---|---|---|
+| Priscilla | プリシラ | 프리실라 | 普利希拉 | 普利希拉 |
+| Vamos | バモス | 바모스 | 巴摩斯 | 巴摩斯 |
+| Balder (Knight) | バルデル | 발데르 | 巴勒德尔 | 巴勒德爾 |
+| Gwynevere | keep Latin (the game's Talisman has no personal name in ja, ko, zh) | keep Latin | keep Latin | keep Latin |
 
 ## 4. Inflected languages and English names
 

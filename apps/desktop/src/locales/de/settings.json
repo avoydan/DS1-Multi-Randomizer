@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Gegenstands-Randomisierung"
+    },
+    "worldItems": {
+      "label": "Gegenstände in der Spielwelt"
+    },
+    "progressionLogic": {
+      "label": "Fortschrittsgeschenke und -waren schützen"
+    },
+    "npcGifts": {
+      "label": "NPC-Geschenke"
+    },
+    "enemyDrops": {
+      "label": "Gegner-Drops"
+    },
+    "guaranteedDrops": {
+      "label": "Garantierte Gegner-Drops"
+    },
+    "shops": {
+      "label": "Händlerwaren"
+    },
+    "startingClass": {
+      "label": "Startwerte der Klassen"
+    },
+    "startingEquipment": {
+      "label": "Startausrüstung"
+    },
+    "startingItems": {
+      "label": "Arten der Startwaffen",
+      "options": {
+        "shield-1h": "Schild und einhändige Waffe",
+        "shield-2h": "Schild und ein- oder zweihändige Waffe",
+        "mixed-pool": "Beliebige Waffe in der linken Hand"
+      }
+    },
+    "keyPlacement": {
+      "label": "Schlüsselplatzierung",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Gemischt",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Platzierung des Herrschergefäßes"
+    },
+    "lordSouls": {
+      "label": "Platzierung der Fürstenseelen"
+    },
+    "difficulty": {
+      "label": "Schwierigkeit der Gegenstände",
+      "options": {
+        "fair": "Fair",
+        "unfair": "Unfair",
+        "very-unfair": "Sehr unfair"
+      }
+    },
+    "soulItems": {
+      "label": "Seelen als Gegenstände",
+      "options": {
+        "shuffled": "Wie andere Gegenstände gemischt",
+        "replaced": "Kleinere Seelen werden zu anderen Gegenständen",
+        "transposed": "Boss-Seelen können zu Waffen werden"
+      }
+    },
+    "fashionSouls": {
+      "label": "Rüstungssets aufteilen"
+    },
+    "laundromat": {
+      "label": "NPC-Outfits"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Gegner-Randomisierung"
+    },
+    "regular": {
+      "label": "Normale Gegner"
+    },
+    "scaling": {
+      "label": "Skalierung der Gegnerstärke",
+      "options": {
+        "vanilla": "Eigene Stärke",
+        "area": "Nach Gebiet",
+        "progressive": "Progressiv"
+      }
+    },
+    "algorithm": {
+      "label": "Platzierungsmethode",
+      "options": {
+        "sampling-v1": "Für jeden Platz einen Ersatz wählen",
+        "permutation-v1": "Vorhandene Gegner mischen"
+      }
+    },
+    "replacementChance": {
+      "label": "Ersetzungschance"
+    },
+    "normalReplacement": {
+      "label": "Normale Gegner ersetzen durch",
+      "options": {
+        "none": "Nichts (sie bleiben)",
+        "normals": "Nur normale Gegner",
+        "bosses": "Nur Bosse",
+        "both": "Bosse oder normale Gegner"
+      }
+    },
+    "fit": {
+      "label": "Größe der Ersatzgegner",
+      "options": {
+        "fits": "Nur wo sie passen",
+        "anywhere": "Überall",
+        "anywhere-except-npcs": "Überall, außer an NPC-Plätzen"
+      }
+    },
+    "difficultyMode": {
+      "label": "Abgleich der Schwierigkeit",
+      "options": {
+        "curve-easy-asylum": "Vergleichbare Schwierigkeit, leichtes Asyl",
+        "curve": "Vergleichbare Schwierigkeit",
+        "random-easy-asylum": "Zufällig, leichtes Asyl",
+        "random": "Völlig zufällig"
+      }
+    },
+    "strictness": {
+      "label": "Strenge des Abgleichs",
+      "options": {
+        "strict": "Streng",
+        "loose": "Etwas locker",
+        "very-loose": "Sehr locker"
+      }
+    },
+    "typeReplacement": {
+      "label": "Nach Gegnerart ersetzen",
+      "options": {
+        "enabled": "Gleicher Ersatz je Gegnerart",
+        "enabled-except-roaming-bosses": "Gleich, außer umherziehende Bosse",
+        "disabled": "Jeder Platz einzeln"
+      }
+    },
+    "customPool": {
+      "label": "Eigener Gegner-Pool"
+    },
+    "bosses": {
+      "label": "Boss-Randomisierung"
+    },
+    "bossReplacement": {
+      "label": "Boss-Ersetzung",
+      "options": {
+        "classic": "Zwischen den Arenen mischen",
+        "bosses": "Zufällige Bosse",
+        "normals": "Normaler Gegner in frühen Kämpfen",
+        "both": "Bosse oder normale Gegner"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Chance auf normalen Gegner statt Boss"
+    },
+    "uniqueBosses": {
+      "label": "Jeden Boss zuerst einmal verwenden"
+    },
+    "bossChanceNormal": {
+      "label": "Chance auf Boss statt normalem Gegner"
+    },
+    "roamingSouls": {
+      "label": "Seelen umherziehender Bosse"
+    },
+    "roamingDead": {
+      "label": "Umherziehende Bosse bleiben tot"
+    },
+    "mimics": {
+      "label": "Mimics ersetzen"
+    },
+    "hostileNpcs": {
+      "label": "Feindliche NPCs"
+    },
+    "mosquitoes": {
+      "label": "Wiederkehrende Mosquitoes ersetzen"
+    },
+    "sameEnemy": {
+      "label": "Kein Ersatz durch dieselbe Gegnerart"
+    },
+    "pinwheel": {
+      "label": "Feuerrad behalten, Klone ersetzen"
+    },
+    "gargoyle": {
+      "label": "Zweiter Glocken-Gargoyle",
+      "options": {
+        "replace": "Durch anderen Boss ersetzen",
+        "keep": "Behalten",
+        "single-boss": "Entfernen (früheres DS1TR-Verhalten)"
+      }
+    },
+    "gwyn": {
+      "label": "Aschefürst Gwyn als Ersatz-Boss",
+      "options": {
+        "strong": "Selten (zu 85 % abgelehnt)",
+        "medium": "Weniger selten (zu 60 % abgelehnt)",
+        "none": "Keine Begrenzung"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Übergangs- und Nebel-Randomisierung"
+    },
+    "traversable": {
+      "label": "Normale Nebeltore"
+    },
+    "bossFogs": {
+      "label": "Boss-Nebeltore"
+    },
+    "warps": {
+      "label": "Warps zwischen Orten"
+    },
+    "majorPvp": {
+      "label": "Wichtige PvP-Nebeltore"
+    },
+    "minorPvp": {
+      "label": "Nebensächliche PvP-Nebeltore"
+    },
+    "lordvesselGates": {
+      "label": "Goldene Nebeltore des Herrschergefäßes"
+    },
+    "randomStart": {
+      "label": "Zufälliger Start"
+    },
+    "disconnected": {
+      "label": "Entkoppelte Nebeltore"
+    },
+    "noFall": {
+      "label": "Chaoswesen von Izalith ohne Absturz"
+    },
+    "scaling": {
+      "label": "Stärke nach Entfernung vom Start"
+    },
+    "glitched": {
+      "label": "Skips und Glitches erlauben"
+    },
+    "requireLordSouls": {
+      "label": "Fürstenseelen erforderlich"
+    },
+    "pacifist": {
+      "label": "Pazifistenmodus"
+    },
+    "gameLanguage": {
+      "label": "Sprache der Nebel-Meldungen",
+      "options": {
+        "ENGLISH": "Englisch",
+        "FRENCH": "Französisch",
+        "GERMAN": "Deutsch",
+        "ITALIAN": "Italienisch",
+        "JAPANESE": "Japanisch",
+        "KOREAN": "Koreanisch",
+        "NSPANISH": "Lateinamerikanisches Spanisch",
+        "POLISH": "Polnisch",
+        "PORTUGUESE": "Portugiesisch",
+        "RUSSIAN": "Russisch",
+        "SCHINESE": "Vereinfachtes Chinesisch",
+        "SPANISH": "Spanisch",
+        "TCHINESE": "Traditionelles Chinesisch"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "DLC-Inhalte einbeziehen"
+    },
+    "spoiler": {
+      "label": "Spoiler-Datei speichern"
+    }
+  }
+}
