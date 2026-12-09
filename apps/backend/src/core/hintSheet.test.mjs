@@ -182,3 +182,13 @@ test('a place reads naturally at both precisions', () => {
   assert.equal(describePlace({ acquisition: 'shop' }, translators.en, false), 'sold in a shop');
   assert.equal(describePlace({ acquisition: 'world-pickup', area: 'Depths' }, translators.pl, false), 'w obszarze Depths');
 });
+
+test('the export names its language in the language itself when the caller gives the name, and by code otherwise (any application language)', () => {
+  const named = buildHintText({ document: document(), level: 'full', language: 'de', languageName: 'Deutsch', translate: translators.en });
+  assert.match(named, /Language: Deutsch/u);
+  const html = buildHintHtml({ document: document(), level: 'full', language: 'zh-CN', languageName: '简体中文', translate: translators.en });
+  assert.match(html, /<dd>简体中文<\/dd>/u);
+  assert.match(html, /<html lang="zh-CN">/u);
+  const bare = buildHintText({ document: document(), level: 'full', language: 'en', translate: translators.en });
+  assert.match(bare, /Language: en/u);
+});

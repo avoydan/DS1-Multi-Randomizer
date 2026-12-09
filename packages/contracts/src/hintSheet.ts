@@ -208,6 +208,8 @@ export interface HintExportInput {
   document: HintDocument;
   level: HintLevel;
   language: HintExportLanguage;
+  /** The language written in its own name ("Deutsch"); the code is shown when it is not given. */
+  languageName?: string;
   translate: Translate;
   /** Filter text of the viewer; the exports always contain the whole level. */
 }
@@ -294,7 +296,7 @@ export function buildHintText(input: HintExportInput): string {
   lines.push(`${t('hints.export.profile')}: ${document.generationProfile}`);
   lines.push(`${t('hints.export.created')}: ${dateText(document.createdAt, language)}`);
   lines.push(`${t('hints.export.level')}: ${t(`hints.levels.${level}.name`)}`);
-  lines.push(`${t('hints.export.language')}: ${t(`hints.languages.${language}`)}`, '');
+  lines.push(`${t('hints.export.language')}: ${(input.languageName ?? language)}`, '');
   lines.push(t('hints.export.settings'), '-'.repeat(t('hints.export.settings').length));
   for (const line of summarizeWorld(document.settings)) { const text = summaryText(line, t); lines.push(`${text.label}: ${text.value}`); }
   lines.push('');
@@ -362,7 +364,7 @@ export function buildHintHtml(input: HintExportInput): string {
   out.push(`<dt>${e(t('hints.export.profile'))}</dt><dd><code>${e(document.generationProfile)}</code></dd>`);
   out.push(`<dt>${e(t('hints.export.created'))}</dt><dd>${e(dateText(document.createdAt, language))}</dd>`);
   out.push(`<dt>${e(t('hints.export.level'))}</dt><dd>${e(t(`hints.levels.${level}.name`))}</dd>`);
-  out.push(`<dt>${e(t('hints.export.language'))}</dt><dd>${e(t(`hints.languages.${language}`))}</dd>`);
+  out.push(`<dt>${e(t('hints.export.language'))}</dt><dd>${e((input.languageName ?? language))}</dd>`);
   out.push('</dl>');
   out.push(`<h2>${e(t('hints.export.settings'))}</h2>`, '<dl class="summary">');
   for (const line of summarizeWorld(document.settings)) { const text = summaryText(line, t); out.push(`<dt>${e(text.label)}</dt><dd>${e(text.value)}</dd>`); }

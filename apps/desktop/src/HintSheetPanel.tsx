@@ -59,7 +59,7 @@ export function HintSheetPanel({ entryId, exportFirst = false, onClose }: Props)
     if (!document) return;
     const language: HintExportLanguage = exportLanguage === 'current' ? currentLanguage() : exportLanguage;
     const exportTranslate: Translate = (key, params) => i18n.getFixedT(language)(key as never, params as never) as unknown as string;
-    const content = buildHintExport(format, { document, level, language, translate: exportTranslate });
+    const content = buildHintExport(format, { document, level, language, languageName: LANGUAGES.find((entry) => entry.code === language)?.endonym, translate: exportTranslate });
     try {
       const result = await window.desktop?.saveFile({ kind: format, defaultName: hintFileName(document.seedCode, level, format), content });
       if (result?.ok) setExportMessage(t('hints.viewer.exported', { name: result.name ?? '' }));
