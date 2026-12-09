@@ -15,7 +15,6 @@
     "placeholder": "Wklej tutaj preset DS1TR albo wyeksportuj bieżące ustawienia.",
     "export": "Eksportuj bieżące ustawienia",
     "apply": "Zastosuj preset",
-    "reset": "Przywróć ustawienia domyślne",
     "exported": "Preset wyeksportowany. Skopiuj tekst, aby udostępnić te ustawienia.",
     "applied": "Preset zastosowany. Sprawdź ustawienia, a potem kliknij Generuj świat.",
     "resetDone": "Przywrócono ustawienia domyślne.",
@@ -69,7 +68,6 @@
     "randomizeAgain": "Generuj ponownie",
     "restore": "Przywróć oryginalne pliki",
     "restoreShared": "Przywróć i utwórz nowy świat",
-    "copySeedShort": "Kopiuj seed {{seed}}",
     "pendingRestore": "Aby utworzyć udostępniony świat, najpierw przywróć oryginalne pliki gry. Zostanie on utworzony automatycznie.",
     "pendingRepair": "Aby utworzyć udostępniony świat, najpierw napraw grę. Zostanie on utworzony automatycznie.",
     "pendingBlocked": "Udostępniony świat zostanie utworzony, gdy tylko Twoja gra będzie gotowa."
@@ -140,9 +138,7 @@
     }
   },
   "views": {
-    "game": {
-      "note": "Losuj przedmioty, wrogów i przejścia w Dark Souls Remastered."
-    },
+    "game": {},
     "presets": {
       "title": "Zapisane ustawienia",
       "note": "Twoje bieżące ustawienia, gotowe do przywrócenia, wyeksportowania lub udostępnienia.",
@@ -239,11 +235,5 @@
     "hintTitle": "Wskazówka",
     "seedLabel": "Seed: {{seed}}"
   },
-  "compactGame": {
-    "show": "Folder gry",
-    "ready": "Gra gotowa"
-  },
-  "history": {
-    "title": "Historia losowań"
-  }
+  "history": {}
 }

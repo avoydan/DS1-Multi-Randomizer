@@ -93,7 +93,6 @@
     "noMatch": "Nothing matches the search.",
     "count_one": "{{count}} hint",
     "count_other": "{{count}} hints",
-    "world": "World",
     "exportTitle": "Export",
     "exportLanguage": "Language of the export",
     "exportCurrent": "Current app language ({{language}})",

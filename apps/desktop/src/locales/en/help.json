@@ -10,7 +10,6 @@
     "example": "Example",
     "important": "Important",
     "choices": "Choices",
-    "recommended": "Recommended",
     "evidencePartial": "Based on how the fog randomizer's own code treats this option; the exact effect in the game was not observed here.",
     "selected": "Selected",
     "unavailable": "Not available",

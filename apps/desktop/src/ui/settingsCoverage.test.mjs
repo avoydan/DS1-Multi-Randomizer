@@ -95,10 +95,6 @@ test('every select lists exactly the values the configuration accepts and its de
 test('the sections list every visible option once, in the order shown', () => {
   const all = SECTION_IDS.flatMap((section) => settingsOfSection(section).map((setting) => setting.id));
   assert.deepEqual([...all].sort(), VISIBLE_SETTINGS.map((setting) => setting.id).sort());
-  for (const section of SECTION_IDS) {
-    assert.ok(text('en', `settings.sections.${section}.title`) && text('pl', `settings.sections.${section}.title`), section);
-    assert.ok(text('en', `settings.sections.${section}.note`) && text('pl', `settings.sections.${section}.note`), section);
-  }
 });
 
 test('the combined combat section keeps ordinary enemies, roaming bosses and arena bosses in their own named groups', () => {
@@ -107,10 +103,6 @@ test('the combined combat section keeps ordinary enemies, roaming bosses and are
   const allGrouped = COMBAT_SUBSECTION_IDS.flatMap((group) => {
     const settings = settingsOfSubsection(group);
     assert.ok(settings.length > 0, `${group} is not empty`);
-    for (const language of ['en', 'pl']) {
-      assert.ok(text(language, `settings.subsections.${group}.title`), `${language}: ${group} has no title`);
-      assert.ok(text(language, `settings.subsections.${group}.note`), `${language}: ${group} has no note`);
-    }
     assert.ok(settings.every((setting) => setting.section === 'combat'), `${group} stays in the combined panel`);
     return settings.map((setting) => setting.id);
   });

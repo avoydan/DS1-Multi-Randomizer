@@ -15,7 +15,6 @@
     "placeholder": "Paste a DS1TR preset here, or export the current settings.",
     "export": "Export current settings",
     "apply": "Apply preset",
-    "reset": "Restore default settings",
     "exported": "Preset exported. Copy the text to share these settings.",
     "applied": "Preset applied. Review the settings, then click Generate world.",
     "resetDone": "Settings restored to the defaults.",
@@ -63,13 +62,12 @@
     "randomize": "Generate world",
     "chooseSettings": "Choose your settings, then click Generate world.",
     "readyTitle": "Your randomized game is ready",
-    "seedAria": "Seed code",
+    "seedAria": "Seed Code",
     "stale": "You changed the settings after this world was created. Apply installs the world shown above; Generate world creates a new one.",
     "apply": "Apply to game",
     "randomizeAgain": "Generate again",
     "restore": "Restore original game",
     "restoreShared": "Restore and create shared world",
-    "copySeedShort": "Copy seed {{seed}}",
     "pendingRestore": "To create the shared world, restore the original game first. It is created automatically afterwards.",
     "pendingRepair": "To create the shared world, repair the game first. It is created automatically afterwards.",
     "pendingBlocked": "The shared world is created as soon as your game is ready."
@@ -77,8 +75,8 @@
   "message": {
     "gameChecked": "Dark Souls Remastered checked.",
     "worldReady": "Your randomized game is ready.",
-    "seedCopied": "Seed code copied.",
-    "seedCopyFailed": "Select the seed code and copy it with Ctrl+C.",
+    "seedCopied": "Seed Code copied.",
+    "seedCopyFailed": "Select the Seed Code and copy it with Ctrl+C.",
     "planDone": "Pipeline plan generated. Planned extensions remain disabled until implemented.",
     "failed": "Something went wrong."
   },
@@ -140,9 +138,7 @@
     }
   },
   "views": {
-    "game": {
-      "note": "Randomize items, enemies and transitions in Dark Souls Remastered."
-    },
+    "game": {},
     "presets": {
       "title": "Saved settings",
       "note": "Your current settings, ready to restore, export or share.",
@@ -237,11 +233,5 @@
     "hintTitle": "Hint",
     "seedLabel": "Seed: {{seed}}"
   },
-  "compactGame": {
-    "show": "Game folder",
-    "ready": "Game ready"
-  },
-  "history": {
-    "title": "Run history"
-  }
+  "history": {}
 }

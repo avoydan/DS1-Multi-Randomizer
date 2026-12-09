@@ -90,7 +90,7 @@ test('Run history is collapsed by default, regenerating does not add history, an
 
 test('the user-facing wording says Fog, and no withdrawn brand mark is on any screen', async () => {
   const app = await read('App.tsx');
-  assert.equal(en('settings.sections.transitions.title'), 'Transitions and fog');
+  assert.equal(en('app.tabs.transitions'), 'Passages and fog');
   assert.equal(en('settings.fog.enabled.label'), 'Transition and fog randomization');
   assert.doesNotMatch(app, /World settings|WORLD<\/span>/u);
   assert.doesNotMatch(JSON.stringify(english.settings), /World settings/u);
