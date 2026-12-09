@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Explicar: {{name}}",
+    "panelTitle": "Sobre esta opção",
+    "panelEmpty": "Passe o mouse sobre o ? ao lado de uma opção para ver uma explicação curta, ou clique nele para ver a completa.",
+    "close": "Fechar",
+    "what": "O que isso faz?",
+    "affects": "O que isso afeta?",
+    "limits": "Limites e dependências",
+    "example": "Exemplo",
+    "important": "Importante",
+    "choices": "Escolhas",
+    "evidencePartial": "Baseado em como o código do próprio randomizador de névoa trata esta opção; o efeito exato no jogo não foi observado aqui.",
+    "selected": "Selecionada",
+    "unavailable": "Indisponível",
+    "jumpToSetting": "Ir para: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Ative “Randomização de itens” para alterar esta opção.",
+    "enemiesOff": "Ative “Randomização de inimigos” para alterar esta opção.",
+    "regularEnemiesOff": "Ative “Inimigos comuns” para alterar esta opção.",
+    "bossesOff": "Ative “Randomização de chefes” para alterar esta opção.",
+    "fogOff": "Ative “Randomização de passagens e névoa” para alterar esta opção.",
+    "needsWorldItems": "Ative “Itens espalhados pelo mapa” para alterar esta opção.",
+    "needsSoulPool": "Exige pelo menos uma destas: “Itens espalhados pelo mapa”, “Presentes de NPCs”, “Drops de inimigos”.",
+    "needsStartingEquipment": "Ative “Equipamento inicial” para alterar esta opção.",
+    "needsKeyPlacement": "Escolha uma “Posição das chaves” diferente de “Original” para alterar esta opção.",
+    "racePlusFair": "No Race Mode +, a dificuldade dos itens é sempre “Justa”.",
+    "samplingOnly": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”.",
+    "needsCurve": "Usada apenas quando “Correspondência de dificuldade” está em um dos modos “Dificuldade comparável”.",
+    "needsRoamingMode": "Defina “Substituir inimigos comuns por” como “Só chefes” ou “Chefes ou inimigos comuns”.",
+    "needsBothNormalMode": "Defina “Substituir inimigos comuns por” como “Chefes ou inimigos comuns”.",
+    "needsBossDraw": "Defina “Substituição de chefes” como “Chefes aleatórios” ou “Chefes ou inimigos comuns”.",
+    "needsBossBothMode": "Defina “Substituição de chefes” como “Chefes ou inimigos comuns”.",
+    "needsNormalEnemiesMode": "Defina “Substituir inimigos comuns por” como “Só inimigos comuns” ou “Chefes ou inimigos comuns”.",
+    "customPoolActive": "Indisponível junto com um pool de inimigos personalizado.",
+    "dlcWithFog": "O randomizador de névoa sempre inclui as áreas da DLC, então esta opção continua ativada enquanto ele estiver ativado.",
+    "warnKeysNeedWorldItems": "A “Posição das chaves” exige “Itens espalhados pelo mapa”: ative-a, ou o mundo não poderá ser criado.",
+    "warnRandomStart": "O início aleatório exige que “Portões de névoa comuns” ou “Portões de névoa de chefes” estejam ativados."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Move itens de lugar: o que fica no mapa e, se ativados, presentes, drops e o estoque das lojas.",
+        "what": "A chave geral de tudo o que envolve itens. Quando está desativada, nenhum item é movido e nenhuma das opções de itens faz efeito.",
+        "affects": "Itens do mapa, presentes de NPCs, drops de inimigos, lojas, classes e equipamentos iniciais, trajes de NPCs, posição das chaves e dificuldade dos itens.",
+        "limits": "Só tem efeito junto com pelo menos uma das opções abaixo dela. A posição das chaves também exige “Itens espalhados pelo mapa”."
+      },
+      "worldItems": {
+        "short": "Embaralha o que está no chão, em baús e em cadáveres.",
+        "what": "O conteúdo dos locais de item colocados nos mapas (coisas que se pegam no chão, em baús e em cadáveres) é embaralhado entre esses locais, então o item encontrado em um lugar normalmente não é o que o jogo original coloca ali.",
+        "affects": "Todos os locais de item do mapa, exceto aqueles dos quais a história depende (esses ficam como estão, a menos que “Posição das chaves” seja diferente de “Original”). Não muda o que os NPCs dão, o que os inimigos largam nem o que as lojas vendem: essas coisas têm opções próprias.",
+        "limits": "“Posição das chaves”, “Conjuntos de armadura separados” e as opções de almas exigem esta.",
+        "example": "As Caveiras de fascínio que ficam na Paróquia dos Mortos-vivos podem aparecer na Biblioteca do Duque."
+      },
+      "progressionLogic": {
+        "short": "Mantém o presente da Urna do Lorde, o presente da Chave do selo e as mercadorias ligadas à história onde o jogo as coloca.",
+        "what": "Enquanto “Presentes de NPCs” ou “Lojas” estiverem embaralhados, os dois presentes dos quais a história depende (a Urna do Lorde, dada por Gwynevere, e a Chave do selo) não entram no pool de itens, e as mercadorias que um evento da história libera ficam onde estão. Uma lista fixa de mercadorias seguras, como a Humanidade, continua sendo embaralhada.",
+        "affects": "Apenas os pools de presentes de NPCs e de lojas.",
+        "limits": "Não faz nada quando “Presentes de NPCs” e “Lojas” estão desativados. Não é isso que mantém seguras as chaves do mapa: quem faz isso são as regras dos locais de item do mapa e a “Posição das chaves”."
+      },
+      "npcGifts": {
+        "short": "Mistura ao pool de itens os itens que os NPCs dão.",
+        "what": "Os itens que os NPCs entregam (cerca de vinte presentes) entram no pool de itens: um NPC pode dar um item diferente, e o presente original pode aparecer em outro lugar.",
+        "affects": "Presentes dados por NPCs em conversas ou eventos.",
+        "limits": "A Urna do Lorde e a Chave do selo ficam como estão enquanto “Proteger presentes e mercadorias essenciais” estiver ativado."
+      },
+      "enemyDrops": {
+        "short": "Mistura ao pool de itens o que os inimigos largam ao morrer.",
+        "what": "Os itens que os inimigos podem largar entram no pool de itens: matar um inimigo pode dar um item diferente, e o drop original pode aparecer em outro lugar.",
+        "affects": "Itens largados pelos inimigos (não as almas que eles dão).",
+        "limits": "Esta opção não altera a chance de um drop. Para isso, use “Drops garantidos de inimigos”."
+      },
+      "guaranteedDrops": {
+        "short": "Faz os inimigos que têm drop sempre largarem um dos itens dele.",
+        "what": "As chances de item de cada drop de inimigo do jogo são aumentadas até somar 100%, então um inimigo com tabela de drops nunca larga nada.",
+        "affects": "Toda tabela de drops de inimigos, com “Drops de inimigos” ativado ou não. Não muda quais itens estão nas tabelas.",
+        "limits": "Exige ativar “Randomização de itens”."
+      },
+      "shops": {
+        "short": "Mistura ao pool de itens o estoque das lojas de NPCs.",
+        "what": "As mercadorias e os equipamentos vendidos pelos mercadores NPC entram no pool de itens: uma loja pode vender outras coisas, e o que ela vendia pode aparecer em outro lugar. Flechas, virotes e itens de arremesso continuam no estoque das lojas.",
+        "affects": "Os estoques dos mercadores.",
+        "limits": "As mercadorias liberadas por eventos da história ficam como estão enquanto “Proteger presentes e mercadorias essenciais” estiver ativado. Com “Incluir conteúdo da DLC” desativado, os mercadores da DLC não são alterados."
+      },
+      "startingClass": {
+        "short": "Dá a cada classe os atributos iniciais de outra classe.",
+        "what": "Os atributos iniciais (nível e atributos) das classes são embaralhados entre elas, de modo que nenhuma classe fica com os seus.",
+        "affects": "Os atributos com que se começa ao escolher uma classe. O equipamento delas é outra opção.",
+        "limits": "Exige ativar “Randomização de itens”.",
+        "example": "O Guerreiro pode começar com os atributos do Feiticeiro."
+      },
+      "startingEquipment": {
+        "short": "Dá a cada classe armas e armaduras iniciais aleatórias.",
+        "what": "Cada classe recebe outras armas (uma arma na mão principal e um item na mão esquerda; Caçadores, Feiticeiros, Piromantes e Clérigos também um item especial) e quatro outras peças de armadura. As armas são escolhidas para que a classe consiga usá-las com os atributos que acabou tendo, e a armadura nunca se repete entre as classes.",
+        "affects": "O equipamento inicial de todas as classes (pego no Asilo dos Mortos-vivos do Norte).",
+        "limits": "O tipo de arma depende de “Tipos de arma inicial”. Funciona com ou sem “Atributos iniciais das classes”.",
+        "example": "O Guerreiro pode começar com armas e armaduras diferentes das habituais."
+      },
+      "startingItems": {
+        "short": "Escolhe quais armas e escudos o equipamento inicial pode conter.",
+        "what": "Usada apenas com “Equipamento inicial” ativado. Define o quanto a arma da mão principal pode exigir (o que a classe consegue empunhar com uma ou duas mãos usando a própria Força) e se a mão esquerda segura um escudo ou pode segurar uma arma.",
+        "affects": "As armas e os escudos escolhidos para o equipamento inicial das classes.",
+        "limits": "Desativada até que “Equipamento inicial” esteja ativado: sozinha, não muda nada.",
+        "choices": {
+          "shield-1h": "Arma principal que pode ser usada com uma mão com a Força da classe, e um escudo na mão esquerda.",
+          "shield-2h": "A arma principal pode exigir duas mãos (até 1,5 vez a Força da classe) e um escudo na mão esquerda.",
+          "mixed-pool": "Como acima, mas a mão esquerda pode segurar qualquer arma que a classe consiga usar, não só um escudo."
+        }
+      },
+      "keyPlacement": {
+        "short": "Define se as chaves que abrem caminho no mapa são movidas.",
+        "what": "Chaves são os itens de que o mapa precisa para avançar (por exemplo, a Chave da seção inferior, a Chave-mestra e o Brasão de Artorias). Os modos as movem para outros locais de item do mapa e verificam o resultado, para que todas as áreas continuem alcançáveis e o Altar do Elo de Fogo possa ser alcançado.",
+        "affects": "A posição dos itens-chave. A dificuldade dos itens, a posição da Urna do Lorde e a das Almas de Lorde dependem dela.",
+        "limits": "Exige “Itens espalhados pelo mapa”. No Race Mode +, a dificuldade dos itens é sempre “Justa”. Com o randomizador de névoa ativado, o Race Mode + é gerado como Race Mode.",
+        "choices": {
+          "vanilla": "Todas as chaves ficam onde o jogo as coloca.",
+          "shuffled": "As chaves vão para outros locais de item; uma verificação de segurança mantém o mundo possível de concluir.",
+          "race": "Como “Embaralhadas”, mas chaves e braseiros ficam apenas em recompensas de chefes, em baús e nos lugares onde as chaves normalmente estão. Bom para corridas.",
+          "race-plus": "Como o Race Mode, mas o mundo pode exigir skips e glitches (o skip do Demônio-cabra, o skip do selo…); sem eles, é possível ficar preso."
+        }
+      },
+      "lordvessel": {
+        "short": "Move a Urna do Lorde para outro local de item.",
+        "what": "A Urna do Lorde entra no embaralhamento das chaves: ela fica em outro local de item do mapa, e Gwynevere entrega outro item do pool no lugar dela. O Altar do Elo de Fogo continua exigindo a Urna do Lorde no inventário.",
+        "affects": "A Urna do Lorde e o presente de Gwynevere.",
+        "limits": "Exige uma “Posição das chaves” diferente de “Original”. Sem relação com os portões de névoa dourados do randomizador de névoa."
+      },
+      "lordSouls": {
+        "short": "Move as quatro Almas de Lorde para outros locais de item.",
+        "what": "As quatro Almas de Lorde (as do Berço do Caos, de Nito, de Seath e dos Quatro Reis) entram no embaralhamento das chaves e podem ser encontradas em outro lugar. São recompensas de chefes, então as lutas contra os chefes continuam onde estão.",
+        "affects": "Os locais de item das Almas de Lorde e os itens que ficam ali no lugar delas.",
+        "limits": "Exige uma “Posição das chaves” diferente de “Original”. Sem relação com “Exigir Almas de Lorde” do randomizador de névoa."
+      },
+      "difficulty": {
+        "short": "O quanto os itens bons são mantidos longe de lugares fáceis.",
+        "what": "Só decide qual dos lugares permitidos um item prefere; nunca pode tornar um mundo impossível de concluir. “Justa” coloca os itens em qualquer lugar com a mesma chance. “Injusta” mantém os itens desejáveis longe da vista. “Muito injusta” os esconde e raramente os coloca nas áreas iniciais. O DS1TR avalia itens e lugares com regras próprias, a partir dos dados do jogo, então isto apenas aproxima a ferramenta original.",
+        "affects": "Onde os itens são colocados nos pools ativados (mapa, presentes, drops, lojas).",
+        "limits": "No Race Mode +, é sempre “Justa”.",
+        "choices": {
+          "fair": "Os itens têm a mesma chance de ficar em qualquer lugar.",
+          "unfair": "Os itens desejáveis não ficam à vista.",
+          "very-unfair": "Os itens desejáveis ficam escondidos e raramente aparecem nas áreas iniciais."
+        }
+      },
+      "soulItems": {
+        "short": "O que acontece com almas e almas de chefe como itens.",
+        "what": "As almas que podem ser pegas (Alma de Morto-Vivo perdido e outras) e as almas de chefe também são itens. Normalmente são embaralhadas como qualquer outro item.",
+        "affects": "Itens de alma nos pools ativados (mapa, presentes, drops).",
+        "limits": "Exige pelo menos uma destas: “Itens espalhados pelo mapa”, “Presentes de NPCs”, “Drops de inimigos”.",
+        "choices": {
+          "shuffled": "As almas são embaralhadas como qualquer outro item.",
+          "replaced": "As almas menores (da Alma de Morto-Vivo perdido à Alma de grande herói) viram outros consumíveis antes do embaralhamento.",
+          "transposed": "As almas de chefe entram no pool, e cada uma tem 75% de chance de virar uma arma feita dessa alma."
+        }
+      },
+      "fashionSouls": {
+        "short": "Ativado: as peças de armadura são encontradas separadas. Desativado: os conjuntos inteiros ficam juntos.",
+        "what": "Ativado, cada peça de armadura é embaralhada por conta própria, então um conjunto pode se espalhar por vários lugares. Desativado, os conjuntos de armadura comuns encontrados no mapa são trocados como conjuntos completos entre locais que guardam um conjunto.",
+        "affects": "Armaduras encontradas no mapa.",
+        "limits": "Exige “Itens espalhados pelo mapa”. Também muda como os trajes dos NPCs são misturados quando “Trajes de NPCs” está ativado.",
+        "example": "Desativado: o Vestido antiquado, os Manguitos antiquados e a Saia antiquada, que ficam juntos no Jardim da Raiz Negra, continuam juntos como um conjunto em outro lugar."
+      },
+      "laundromat": {
+        "short": "Os NPCs usam peças de armadura que outros NPCs usam.",
+        "what": "Os NPCs usam peças de armadura que outros NPCs já usam, em vez de seus conjuntos habituais. Mudam apenas a aparência e os atributos de armadura deles. Com “Conjuntos de armadura separados” desativado, cada NPC usa um conjunto completo; ativado, as peças são misturadas. As versões que viraram Vazios mantêm a aparência.",
+        "affects": "A aparência dos NPCs. Nada que se possa pegar muda.",
+        "limits": "Exige ativar “Randomização de itens”."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Substitui inimigos do mapa por outros inimigos e chefes.",
+        "what": "A chave geral de tudo o que envolve inimigos e chefes. Quando está desativada, nenhum inimigo ou chefe é alterado.",
+        "affects": "Inimigos comuns, chefes e todas as opções deles.",
+        "limits": "“Randomização de chefes” é uma chave separada, abaixo dela."
+      },
+      "regular": {
+        "short": "Substitui inimigos comuns por outros inimigos.",
+        "what": "Os inimigos comuns (que não são chefes) são substituídos de acordo com a forma de distribuição e as opções abaixo dela.",
+        "affects": "Todos os inimigos comuns do jogo.",
+        "limits": "Exige ativar “Randomização de inimigos”."
+      },
+      "scaling": {
+        "short": "O quanto um inimigo substituído é forte.",
+        "what": "Quando um inimigo é substituído, isto decide se o novo inimigo mantém a própria vida e o próprio dano ou assume os do inimigo que ele substituiu.",
+        "affects": "Multiplicadores de vida e de dano dos inimigos substituídos.",
+        "limits": "Exige ativar “Randomização de inimigos”.",
+        "choices": {
+          "vanilla": "O novo inimigo mantém a própria força, então um inimigo forte pode aparecer numa área inicial.",
+          "area": "O novo inimigo assume a força do inimigo que estava ali antes.",
+          "progressive": "Nesta versão, idêntica a “Por área” (os arquivos do jogo gerados são exatamente iguais, byte a byte)."
+        }
+      },
+      "algorithm": {
+        "short": "Como os substitutos são escolhidos.",
+        "what": "Escolher um substituto para cada ponto: cada ponto de inimigo escolhe de forma independente um substituto compatível, o que ativa a chance de substituição, a correspondência, a dificuldade, a substituição por tipo, o pool personalizado e as opções de chefes; um tipo pode se repetir. Embaralhar os inimigos existentes: a forma clássica, que embaralha entre os lugares os inimigos que já existem, mantendo as quantidades; reproduz seeds antigas.",
+        "affects": "Todas as opções das seções de inimigos e de chefes que dependem da forma de distribuição.",
+        "limits": "Alterá-lo devolve às opções que dependem dele os valores habituais para essa forma.",
+        "choices": {
+          "sampling-v1": "Cada ponto escolhe de forma independente um substituto compatível (recomendado). Ativa as opções abaixo.",
+          "permutation-v1": "Embaralha os inimigos existentes entre os lugares, mantendo as quantidades. Reproduz seeds antigas."
+        }
+      },
+      "replacementChance": {
+        "short": "A chance de cada ponto de inimigo ser substituído.",
+        "what": "A chance de um ponto de inimigo comum participar da substituição. Ela é decidida uma vez para cada ponto (uma vez para cada tipo com “Substituir por tipo”), antes de qualquer outra coisa, e não depende do que o ponto receberia. 100% significa que todos os pontos participam; se ele muda depois disso, depende das outras opções (com “Só chefes”, um ponto só fica como está quando um chefe não cabe ali). Os inimigos comuns grandes (Titanite Demons, Drakes, Bounding Demons, as hydras e a Mass of Souls) participam com a mesma chance, cada um como um único ponto junto com todas as suas partes; com 0%, nenhum deles muda.",
+        "affects": "Quantos inimigos comuns continuam como no jogo original.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”. O limite de 30 modelos de inimigo por mapa nunca piora."
+      },
+      "normalReplacement": {
+        "short": "O que os pontos de inimigo comum recebem.",
+        "what": "Define o que um ponto de inimigo comum que participa (veja “Chance de substituição”) recebe: só inimigos comuns, só chefes ou qualquer um dos dois. Um chefe em um ponto comum anda pelo mapa como um inimigo comum (um chefe errante): não tem barra de vida de chefe, nem portão de névoa, nem recompensa de encontro, e larga apenas uma parte de suas almas (“Almas de chefes errantes”). Chefes que precisam de uma arena própria (Berço do Caos, Alastramento Incessante, Gwyndolin Sol Negro, Gwyn) e chefes de vários corpos nunca aparecem ali.",
+        "affects": "Pontos de inimigo comum, incluindo inimigos comuns grandes como os Titanite Demons e os Drakes. As opções de chefes errantes dependem dela.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”. Com “Só chefes”, um ponto só fica como está, sem receber um inimigo comum no lugar, quando um chefe não cabe ali: o ponto é protegido (alguns inimigos passivos, roteirizados ou fantasmas), o inimigo é grande e feito de várias partes (as hydras, as Gárgulas de Anor Londo, o Hellkite da ponte, a Mass of Souls), “Tamanho dos substitutos” está em “Só onde couberem” e nenhum chefe cabe, o Asilo dos Mortos-vivos do Norte está com um modo de correspondência com Asilo fácil, as regras de correspondência ou “Sem substituição pelo mesmo tipo” não deixam nenhum chefe, ou o mapa carregaria mais de cerca de 30 modelos diferentes (os chefes que já estão no mapa são reaproveitados, então isso raramente importa). Não há limite para o número de chefes em um mapa, e o mesmo chefe pode aparecer muitas vezes.",
+        "choices": {
+          "none": "Os pontos de inimigo comum não são substituídos, nem os grandes (Titanite Demons, Drakes, Bounding Demons, hydras, a Mass of Souls).",
+          "normals": "Só inimigos comuns participam (a substituição habitual).",
+          "bosses": "Cada inimigo comum selecionado para substituição recebe um chefe, tantos quantos forem os pontos, o mesmo chefe quantas vezes ele for sorteado. Um ponto que não pode receber um chefe com segurança fica como está.",
+          "both": "Cada ponto que participa recebe um chefe com a chance definida na seção de chefes e, caso contrário, um inimigo comum. Com 100%, cada ponto que participa recebe a oferta de um chefe; um ponto que não pode receber um mantém o inimigo comum escolhido para ele."
+        }
+      },
+      "fit": {
+        "short": "Se um substituto pode ser maior que o ponto em que fica.",
+        "what": "“Só onde couberem” nunca coloca um inimigo em um ponto menor que ele; com “Só chefes”, um ponto pequeno demais para qualquer chefe fica como está. “Em qualquer lugar” permite qualquer tamanho, com maior risco de inimigos atravessarem paredes ou ficarem presos.",
+        "affects": "Quais substitutos um ponto pode receber.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”.",
+        "choices": {
+          "fits": "Um substituto nunca é maior que o ponto.",
+          "anywhere": "Qualquer tamanho pode ficar em qualquer lugar.",
+          "anywhere-except-npcs": "Para inimigos comuns, igual a “Em qualquer lugar” (só difere em pontos de NPC, que nunca são substituídos)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Se os substitutos seguem a dificuldade do lugar.",
+        "what": "Dificuldade comparável: um inimigo comum é substituído por outro de dificuldade comparável (o quanto ela pode diferir é definido por “Rigor da correspondência”). Aleatória: qualquer inimigo em qualquer lugar. Asilo fácil (um modificador dos dois modos acima): os pontos comuns do Asilo dos Mortos-vivos do Norte recebem apenas os candidatos mais fáceis; todos os outros mapas seguem o modo com que ele é combinado. Chefes nunca estão entre os candidatos mais fáceis, então com “Só chefes” o Asilo dos Mortos-vivos do Norte fica como está (e também não recebe inimigos comuns). O DS1TR deriva as classes de dificuldade das áreas e da vida dos inimigos, então elas apenas aproximam as originais.",
+        "affects": "Qual inimigo pode ficar em cada lugar.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”.",
+        "choices": {
+          "curve-easy-asylum": "Dificuldade comparável, e só os inimigos mais fáceis no Asilo.",
+          "curve": "Dificuldade comparável em todos os lugares.",
+          "random-easy-asylum": "Qualquer inimigo em qualquer lugar, exceto que o Asilo recebe só os mais fáceis.",
+          "random": "Qualquer inimigo em qualquer lugar, inclusive no Asilo."
+        }
+      },
+      "strictness": {
+        "short": "O quanto um substituto pode se afastar da dificuldade original.",
+        "what": "Usada pelos modos “Dificuldade comparável”. Rigoroso: quase sempre a mesma classe de dificuldade; inimigos mais difíceis são raros. Um pouco flexível: inimigos mais difíceis aparecem com mais frequência. Muito flexível: qualquer dificuldade pode aparecer em qualquer lugar.",
+        "affects": "A dificuldade dos inimigos em cada área.",
+        "limits": "Usada apenas com um modo “Dificuldade comparável”.",
+        "choices": {
+          "strict": "Quase sempre a mesma dificuldade; os mais difíceis são raros.",
+          "loose": "Inimigos mais difíceis aparecem com mais frequência.",
+          "very-loose": "Qualquer dificuldade pode aparecer em qualquer lugar."
+        }
+      },
+      "typeReplacement": {
+        "short": "Substitui todos os inimigos de um tipo em um mapa pelo mesmo novo tipo.",
+        "what": "Mesmo substituto para cada tipo: cada inimigo de um tipo em um mapa (cada Vazio da Paróquia dos Mortos-vivos) vira o mesmo novo tipo, e dois tipos no mesmo mapa nunca recebem o mesmo substituto. A chance de substituição passa então a valer para o tipo. Com chefes em pontos comuns, essa opção dá o mesmo chefe a cada inimigo de um tipo; a exceção deixa cada ponto sortear o próprio chefe.",
+        "affects": "O quanto os inimigos de um mapa parecem uniformes.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”.",
+        "example": "Todos os Vazios da Paróquia viram Balder Knights.",
+        "choices": {
+          "enabled": "Todos os inimigos de um tipo em um mapa recebem o mesmo substituto.",
+          "enabled-except-roaming-bosses": "Como “Mesmo substituto para cada tipo”, mas cada ponto que recebe um chefe errante sorteia o próprio chefe.",
+          "disabled": "Cada ponto é substituído de forma independente."
+        }
+      },
+      "customPool": {
+        "short": "Limita quais inimigos podem ser usados como substitutos.",
+        "what": "Escolha os inimigos comuns que o algoritmo pode colocar. Os inimigos não selecionados nunca são removidos de seus lugares; apenas não são usados como substitutos em outros.",
+        "affects": "O pool de candidatos a substituto para inimigos comuns.",
+        "limits": "Usada apenas com a forma de distribuição “Escolher um substituto para cada ponto”. Escolher um pool personalizado desativa “NPCs hostis”."
+      },
+      "bosses": {
+        "short": "Substitui chefes por outros chefes.",
+        "what": "Os chefes são substituídos de acordo com “Substituição de chefes”. Algumas lutas de chefe (os dragões, os chefes de vários corpos) são trocadas apenas como grupos inteiros.",
+        "affects": "Todas as lutas de chefe.",
+        "limits": "Exige ativar “Randomização de inimigos”."
+      },
+      "bossReplacement": {
+        "short": "Como as arenas de chefe são preenchidas.",
+        "what": "“Embaralhar entre arenas” troca os chefes entre as arenas de chefe. “Chefes aleatórios” deixa cada arena de chefe de corpo único sortear o próprio substituto, então um chefe pode aparecer mais de uma vez. As duas opções com inimigos comuns deixam um inimigo comum ocupar o corpo de três lutas iniciais (Demônio do Asilo, Demônio-touro, Demônio-cabra): a luta continua sendo a do chefe (a barra de vida e o nome, o portão de névoa, o que ela libera e as recompensas) e o inimigo comum nunca volta.",
+        "affects": "Qual chefe ou inimigo aparece em cada arena de chefe. Os dragões, Seath, Priscilla, o Guardião do Santuário, as Gárgulas do Sino e o Demônio-centopéia mantêm o embaralhamento clássico.",
+        "limits": "Exige “Randomização de chefes” e a forma de distribuição “Escolher um substituto para cada ponto”. Gwyn segue “Gwyn como chefe substituto”.",
+        "choices": {
+          "classic": "Os chefes são embaralhados entre as arenas, como nas versões anteriores.",
+          "bosses": "Cada arena sorteia o próprio chefe; um chefe pode aparecer mais de uma vez.",
+          "normals": "As três lutas iniciais recebem um inimigo comum como corpo; todos os outros chefes continuam sendo eles mesmos.",
+          "both": "Essas três lutas podem receber um inimigo comum; todas as outras arenas recebem um chefe aleatório."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Com que frequência uma arena de chefe compatível recebe um inimigo comum em vez de um chefe.",
+        "what": "Controla a chance de uma arena de chefe elegível receber um inimigo normal em vez de um chefe randomizado.",
+        "affects": "Apenas os encontros compatíveis com o Demônio do Asilo, o Demônio-touro e o Demônio-cabra. As outras arenas de chefe continuam recebendo chefes randomizados.",
+        "important": "Mesmo quando um inimigo normal aparece, o encontro continua funcionando como uma luta de chefe, incluindo as mecânicas relevantes da arena.",
+        "limits": "Exige que o modo de substituição de chefes permita chefes e inimigos normais (“Substituição de chefes” definida como “Chefes ou inimigos comuns”).",
+        "example": "Com 10%, cada arena de chefe compatível tem 10% de chance de receber um inimigo normal e 90% de chance de receber um chefe randomizado."
+      },
+      "uniqueBosses": {
+        "short": "Cada chefe é usado uma vez antes de qualquer chefe aparecer uma segunda vez.",
+        "what": "Cada chefe do pool é colocado uma vez antes de qualquer chefe ser usado de novo.",
+        "affects": "Os chefes sorteados para as arenas de chefe.",
+        "limits": "Exige “Substituição de chefes” definida como “Chefes aleatórios” ou “Chefes ou inimigos comuns”."
+      },
+      "bossChanceNormal": {
+        "short": "Com que frequência um ponto de inimigo comum recebe um chefe em vez de um inimigo comum.",
+        "what": "Controla a chance de um ponto de inimigo normal receber um chefe em vez de outro inimigo normal.",
+        "affects": "Pontos de inimigo comum.",
+        "limits": "Exige o modo que permite substituir inimigos normais por chefes ou por inimigos normais (“Substituir inimigos comuns por” definida como “Chefes ou inimigos comuns”). A porcentagem é uma chance, não uma proporção final garantida: tamanho, dificuldade e limites de modelos podem impedir algumas substituições.",
+        "example": "Com 10%, cada ponto de inimigo normal elegível tem 10% de chance de receber um chefe. Caso contrário, um inimigo normal é escolhido."
+      },
+      "roamingSouls": {
+        "short": "Quantas almas um chefe errante dá.",
+        "what": "A parte das almas que um chefe dá em sua própria arena e que ele larga quando está em um ponto de inimigo comum.",
+        "affects": "As almas largadas por chefes errantes.",
+        "limits": "Exige “Substituir inimigos comuns por” definida como “Só chefes” ou “Chefes ou inimigos comuns”.",
+        "example": "50%: um chefe que dá 10.000 almas em sua arena dá 5.000 como chefe errante."
+      },
+      "roamingDead": {
+        "short": "Um chefe errante não volta depois de derrotado.",
+        "what": "Ativado: um chefe em um ponto comum não volta depois de um descanso ou de a área reiniciar (testado no jogo: ele continuou morto). Desativado: ele volta como um inimigo comum (gravado nos dados do jogo; ainda não confirmado em uma partida).",
+        "affects": "Se os chefes errantes reaparecem.",
+        "limits": "Exige “Substituir inimigos comuns por” definida como “Só chefes” ou “Chefes ou inimigos comuns”."
+      },
+      "mimics": {
+        "short": "Desativado: os Mimics ficam onde estão e não são usados em outros lugares.",
+        "what": "Ativado, os Mimics são substituídos como os outros inimigos e podem aparecer em outros lugares. Desativado, os nove pontos de Mimic mantêm o Mimic e nenhum Mimic é colocado em outro lugar.",
+        "affects": "Os nove pontos de Mimic.",
+        "limits": "Exige ativar “Inimigos comuns”."
+      },
+      "hostileNpcs": {
+        "short": "O Undead Merchant, Andre e Vamos podem aparecer como inimigos.",
+        "what": "O Undead Merchant, Andre of Astora e Vamos podem ocupar o lugar de inimigos comuns como combatentes hostis. Os NPCs de verdade nunca são tocados, e nada do que eles vendem ou ensinam muda.",
+        "affects": "Pontos de inimigo comum (no máximo doze NPCs hostis por mapa).",
+        "limits": "Exige a forma de distribuição “Escolher um substituto para cada ponto” com “Substituir inimigos comuns por” definida como “Só inimigos comuns” ou “Chefes ou inimigos comuns”. Indisponível com um pool de inimigos personalizado."
+      },
+      "mosquitoes": {
+        "short": "Desativado: os seis mosquitos do pântano que renascem ficam onde estão.",
+        "what": "Ativado, os seis mosquitos que renascem no pântano da Cidade das Moléstias são substituídos como os outros inimigos. Desativado, eles ficam onde estão e não são usados em outros lugares.",
+        "affects": "Apenas esses seis mosquitos.",
+        "limits": "Exige ativar “Inimigos comuns”."
+      },
+      "sameEnemy": {
+        "short": "Nenhum inimigo comum é substituído por um inimigo do próprio tipo.",
+        "what": "Um inimigo comum nunca é substituído por um inimigo do próprio tipo. Chefes nunca são substituídos pelo mesmo chefe de qualquer forma.",
+        "affects": "Pontos de inimigo comum.",
+        "limits": "Exige ativar “Inimigos comuns”.",
+        "example": "Um Vazio nunca vira um Vazio."
+      },
+      "pinwheel": {
+        "short": "O chefe Catavento fica e seus clones são substituídos.",
+        "what": "Ativado: o Catavento principal das Catacumbas não é substituído nem usado como chefe em outro lugar; seus catorze clones de um golpe são substituídos por inimigos comuns com vida normal. Desativado: o Catavento principal é substituído como qualquer chefe e seus clones ficam de fora.",
+        "affects": "A luta contra o Catavento nas Catacumbas.",
+        "limits": "Exige ativar “Inimigos comuns”."
+      },
+      "gargoyle": {
+        "short": "O que acontece com a segunda Gárgula do Sino.",
+        "what": "A segunda Gárgula do Sino entra na luta quando a primeira está com 60% de vida.",
+        "affects": "A luta contra as Gárgulas do Sino no telhado da Paróquia dos Mortos-vivos.",
+        "limits": "Exige ativar “Randomização de chefes”.",
+        "choices": {
+          "replace": "A segunda Gárgula do Sino vira um chefe sorteado de forma independente.",
+          "keep": "A segunda Gárgula do Sino continua sendo uma Gárgula do Sino.",
+          "single-boss": "O comportamento antigo do DS1TR: a Gárgula extra é removida, então a luta tem um só chefe."
+        }
+      },
+      "gwyn": {
+        "short": "O quanto Gwyn é raro como chefe substituto.",
+        "what": "A chance de Gwyn, Lorde das Cinzas, ser rejeitado quando um chefe é sorteado como substituto (também na Fornalha da Primeira Chama): Raro 85%, Menos raro 60%. Isso não muda nada em Gwyn em si, apenas a frequência com que ele é escolhido.",
+        "affects": "Sorteios de chefe.",
+        "limits": "Exige ativar “Randomização de chefes”.",
+        "choices": {
+          "strong": "Gwyn é rejeitado em 85% das vezes.",
+          "medium": "Gwyn é rejeitado em 60% das vezes.",
+          "none": "Gwyn nunca é rejeitado."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mistura as conexões entre as áreas.",
+        "what": "Randomiza para onde cada portão de névoa, teletransporte e passagem leva, de modo que o mapa fica conectado de um jeito novo. O mundo é gerado de modo que ainda seja possível concluí-lo.",
+        "affects": "Portões de névoa, teletransportes e a ordem em que as áreas são alcançadas.",
+        "limits": "Sempre inclui as áreas da DLC, então o conteúdo da DLC não pode ser desativado enquanto esta opção estiver ativada."
+      },
+      "traversable": {
+        "short": "Os portões de névoa comuns entre áreas levam a outro lugar.",
+        "what": "Os portões de névoa que se atravessam entre áreas (não os das arenas de chefe) são randomizados: atravessar um pode levar a um lugar diferente.",
+        "affects": "Portões de névoa comuns.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "bossFogs": {
+        "short": "Os portões de névoa das arenas de chefe levam a outro lugar.",
+        "what": "Os portões de névoa na entrada e na saída das arenas de chefe são randomizados: uma arena de chefe pode ser alcançada a partir de outros lugares e levar a eles.",
+        "affects": "Os portões de névoa das lutas de chefe.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "warps": {
+        "short": "Os teletransportes entre lugares levam a outro lugar.",
+        "what": "Os teletransportes existentes entre lugares (como os transportes pelos corvos) são randomizados. Sem ativar “Portões de névoa desconectados”, os teletransportes são emparelhados para poderem ser usados nos dois sentidos.",
+        "affects": "Teletransportes entre lugares.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "majorPvp": {
+        "short": "Portões de névoa principais em lugares que o randomizador de névoa marca como PvP.",
+        "what": "Nos dados do randomizador de névoa, alguns portões de névoa são marcados como portões de PvP, e alguns deles como principais (por exemplo, entre o Santuário do Elo de Fogo e o Burgo dos Mortos-vivos). Desativado, esses portões ficam onde estão e não são misturados; ativado, eles participam da randomização como os outros portões.",
+        "affects": "Portões de névoa marcados como PvP principais nos dados do randomizador de névoa.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "minorPvp": {
+        "short": "Portões de névoa secundários em lugares que o randomizador de névoa marca como PvP.",
+        "what": "Os outros portões de névoa marcados como portões de PvP nos dados do randomizador de névoa. Desativado, eles ficam onde estão e não são misturados; ativado, participam da randomização.",
+        "affects": "Portões de névoa marcados como PvP secundários nos dados do randomizador de névoa.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "lordvesselGates": {
+        "short": "Os portões de névoa dourados que exigem a Urna do Lorde também são misturados.",
+        "what": "Os portões de névoa dourados que a Urna do Lorde abre (por exemplo, na Tumba dos Gigantes, nas Ruínas do Demônio e na Biblioteca do Duque). Desativado, eles ficam onde estão e continuam exigindo a Urna do Lorde. Ativado, participam da randomização como os outros portões.",
+        "affects": "Os portões de névoa dourados.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”. Sem relação com “Posição da Urna do Lorde”."
+      },
+      "randomStart": {
+        "short": "Um novo jogo começa em um lugar diferente do Asilo dos Mortos-vivos do Norte.",
+        "what": "Um novo jogo começa em um de dezesseis pontos de partida (por exemplo, o Santuário do Elo de Fogo, a Paróquia dos Mortos-vivos, o Jardim da Raiz Negra, Anor Londo, o Mundo da Pintura) em vez do Asilo dos Mortos-vivos do Norte.",
+        "affects": "Onde um novo jogo começa.",
+        "limits": "Exige ativar “Randomização de passagens e névoa” e que os portões de névoa comuns ou de chefes sejam randomizados."
+      },
+      "disconnected": {
+        "short": "Atravessar um portão e voltar não leva de volta ao lugar de onde se veio.",
+        "what": "Normalmente os dois lados de um portão de névoa são emparelhados, então voltar leva ao lugar de onde se veio. Com esta opção, os dois lados são randomizados de forma independente, então um portão pelo qual se passou pode levar a outro lugar ao se dar meia-volta.",
+        "affects": "Como os portões de névoa se conectam.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "noFall": {
+        "short": "Muda os eventos de chão da arena do Berço do Caos.",
+        "what": "O randomizador de névoa substitui dois eventos de chão do mapa do Berço do Caos por versões próprias, para que o jogador não caia (o nome da opção no randomizador de névoa é No-Fall Bed of Chaos).",
+        "affects": "A arena do Berço do Caos.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "scaling": {
+        "short": "A força de inimigos e chefes segue a distância da área até o início.",
+        "what": "A vida e o dano de inimigos e chefes de uma área são ajustados pela distância em que a área fica do início, em comparação com o jogo original: uma área que vem antes fica mais fácil e uma que vem depois fica mais difícil. As áreas que vêm cedo no jogo original não são facilitadas.",
+        "affects": "A força de inimigos e chefes em todas as áreas.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”. Separada de “Escala de força dos inimigos” do randomizador de inimigos."
+      },
+      "glitched": {
+        "short": "O mundo pode exigir skips e glitches para ser concluído.",
+        "what": "As conexões que o randomizador de névoa marca como “difíceis” (skips e glitches) contam como utilizáveis quando ele verifica se o mundo pode ser concluído, então um mundo pode ser concluível apenas com elas.",
+        "affects": "Como o randomizador de névoa decide que um mundo é concluível.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”. Sem esta opção, nenhum skip é presumido."
+      },
+      "requireLordSouls": {
+        "short": "A Fornalha da Primeira Chama fica no fim e exige as Almas de Lorde.",
+        "what": "Ativado: as entradas da Fornalha da Primeira Chama não são randomizadas, então a Fornalha fica no fim do mundo gerado. Desativado: as entradas dela também são randomizadas. (Na lógica do mundo gerado, a subida até Gwyn exige a Urna do Lorde e as quatro Almas de Lorde: as do Berço do Caos, de Nito, de Seath e dos Quatro Reis.)",
+        "affects": "O fim do jogo.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”. Sem relação com “Posição das Almas de Lorde”."
+      },
+      "pacifist": {
+        "short": "Remove a condição de “chefe derrotado” para sair de uma arena de chefe.",
+        "what": "Nos teletransportes que o randomizador de névoa cria para as saídas das arenas de chefe, as duas flags que ligam a saída à derrota do chefe são limpas. O objetivo da opção é permitir sair de uma arena de chefe sem vencer a luta.",
+        "affects": "As saídas das arenas de chefe.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      },
+      "gameLanguage": {
+        "short": "A pasta de idioma onde são gravadas as mensagens extras do randomizador de névoa.",
+        "what": "O randomizador de névoa adiciona algumas mensagens de evento ao jogo. Elas são gravadas na pasta de idioma escolhida aqui, então escolha o idioma em que o jogo roda. Faz parte do mundo e do código de seed dele, e é separado do idioma deste app.",
+        "affects": "Apenas as mensagens adicionadas pelo randomizador de névoa.",
+        "limits": "Exige ativar “Randomização de passagens e névoa”."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Inclui na randomização as áreas, os inimigos, os chefes e os itens da DLC.",
+        "what": "Ativado: o conteúdo de Artorias of the Abyss entra na randomização. Desativado: as áreas, os inimigos, os chefes, os itens, os mercadores e os presentes de NPCs dele ficam de fora; a DLC em si continua no jogo exatamente como está e apenas não é randomizada.",
+        "affects": "Tudo o que pertence ao mapa da DLC.",
+        "limits": "Não pode ser desativado enquanto o randomizador de névoa estiver ativado: ele sempre inclui as áreas da DLC."
+      },
+      "spoiler": {
+        "short": "Salva um arquivo de texto com a lista completa do que foi randomizado.",
+        "what": "Grava um arquivo de texto com cada item, inimigo, chefe, presente, drop e loja que foi alterado, e onde estava antes e depois. A Folha de dicas funciona sem ele. O arquivo pode ser lido no “Histórico de gerações”.",
+        "affects": "Apenas se este arquivo é salvo. Ele revela o mundo: abra-o só se quiser saber.",
+        "limits": "Ele não lista as conexões do randomizador de névoa."
+      }
+    }
+  }
+}

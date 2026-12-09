@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered trovato",
+    "searching": "Ricerca di Dark Souls Remastered…",
+    "checking": "Controllo di Dark Souls Remastered…",
+    "choose": "Sono state trovate più copie di Dark Souls Remastered",
+    "missing": "Non è stato possibile trovare Dark Souls Remastered automaticamente.",
+    "problem": "Dark Souls Remastered richiede attenzione"
+  },
+  "problem": {
+    "notComplete": "Questa cartella non sembra un’installazione completa di Dark Souls Remastered. Verifica l’integrità dei file di gioco su Steam oppure scegli un’altra cartella.",
+    "notVerified": "Non è stato possibile verificare Dark Souls Remastered. Se hai usato altri randomizer su di esso, verifica l’integrità dei file di gioco su Steam e riprova.",
+    "cannotCheck": "Non è stato possibile controllare Dark Souls Remastered. Riavvia l’app e riprova.",
+    "invalid": "Questa cartella non sembra Dark Souls Remastered.",
+    "no-snapshot": "Dark Souls Remastered è in fase di controllo.",
+    "version-changed": "Dark Souls Remastered è stato aggiornato. Ripristina i file originali del gioco, poi riprova.",
+    "interrupted": "Una modifica precedente al gioco è stata interrotta. Usa “Ripristina gioco originale” per riparare il gioco.",
+    "modified": "Alcuni file del gioco sono stati modificati da un altro strumento. Verifica l’integrità dei file di gioco su Steam, poi riprova."
+  },
+  "useCopy": "Usa la copia in {{path}}",
+  "selectFolder": "Seleziona la cartella del gioco",
+  "changeFolder": "Cambia la cartella del gioco",
+  "folderPlaceholder": "Digita la cartella di Dark Souls Remastered oppure usa Sfoglia",
+  "folderLabel": "Cartella di Dark Souls Remastered",
+  "browse": "Sfoglia",
+  "useFolder": "Usa questa cartella",
+  "components": {
+    "checking": "Controllo dei randomizer…",
+    "preparing": "Preparazione dei randomizer…",
+    "ready": "Tutti i randomizer sono pronti",
+    "readyNote": "Tutti i componenti necessari sono disponibili.",
+    "attention": "I randomizer richiedono attenzione",
+    "retry": "Riprova"
+  }
+}

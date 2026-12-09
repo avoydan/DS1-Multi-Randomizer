@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Explică: {{name}}",
+    "panelTitle": "Despre această opțiune",
+    "panelEmpty": "Mută cursorul peste ? de lângă o opțiune pentru o explicație scurtă sau fă clic pe el pentru cea completă.",
+    "close": "Închide",
+    "what": "Ce face?",
+    "affects": "Ce afectează?",
+    "limits": "Limite și dependențe",
+    "example": "Exemplu",
+    "important": "Important",
+    "choices": "Variante",
+    "evidencePartial": "Se bazează pe felul în care codul propriu al randomizerului de ceață tratează această opțiune; efectul exact în joc nu a fost observat aici.",
+    "selected": "Selectat",
+    "unavailable": "Indisponibilă",
+    "jumpToSetting": "Mergi la: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Activează „Randomizarea obiectelor” pentru a schimba această opțiune.",
+    "enemiesOff": "Activează „Randomizarea inamicilor” pentru a schimba această opțiune.",
+    "regularEnemiesOff": "Activează „Inamici obișnuiți” pentru a schimba această opțiune.",
+    "bossesOff": "Activează „Randomizarea bossilor” pentru a schimba această opțiune.",
+    "fogOff": "Activează „Randomizarea trecerilor și a ceții” pentru a schimba această opțiune.",
+    "needsWorldItems": "Activează „Obiecte de pe hartă” pentru a schimba această opțiune.",
+    "needsSoulPool": "Are nevoie de cel puțin una dintre: „Obiecte de pe hartă”, „Cadouri de la NPC-uri”, „Obiecte lăsate de inamici”.",
+    "needsStartingEquipment": "Activează „Echipament de start” pentru a schimba această opțiune.",
+    "needsKeyPlacement": "Setează „Plasarea cheilor” la altceva decât „Original” pentru a schimba această opțiune.",
+    "racePlusFair": "Race Mode + este mereu „Echitabil”.",
+    "samplingOnly": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”.",
+    "needsCurve": "Se folosește doar când „Potrivirea dificultății” este unul dintre modurile cu dificultate comparabilă.",
+    "needsRoamingMode": "Setează „Înlocuiește inamicii obișnuiți cu” la „Doar bossi” sau „Bossi sau inamici obișnuiți”.",
+    "needsBothNormalMode": "Setează „Înlocuiește inamicii obișnuiți cu” la „Bossi sau inamici obișnuiți”.",
+    "needsBossDraw": "Setează „Înlocuirea bossilor” la „Bossi aleatorii” sau „Bossi sau inamici obișnuiți”.",
+    "needsBossBothMode": "Setează „Înlocuirea bossilor” la „Bossi sau inamici obișnuiți”.",
+    "needsNormalEnemiesMode": "Setează „Înlocuiește inamicii obișnuiți cu” la „Doar inamici obișnuiți” sau „Bossi sau inamici obișnuiți”.",
+    "customPoolActive": "Nu este disponibilă împreună cu un grup personalizat de inamici.",
+    "dlcWithFog": "Randomizerul de ceață include întotdeauna zonele DLC, deci această opțiune rămâne activată cât timp el este activat.",
+    "warnKeysNeedWorldItems": "„Plasarea cheilor” are nevoie de „Obiecte de pe hartă”: activează această opțiune, altfel lumea nu poate fi creată.",
+    "warnRandomStart": "Un start aleatoriu cere ca „Porți de ceață obișnuite” sau „Porți de ceață de boss” să fie randomizate."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Mută obiecte: ce se află pe hartă și, dacă le activezi, cadouri, obiecte lăsate de inamici și stocul magazinelor.",
+        "what": "Comutatorul principal pentru tot ce ține de obiecte. Când este dezactivat, niciun obiect nu este mutat și nicio opțiune despre obiecte nu are efect.",
+        "affects": "Obiectele de pe hartă, cadourile de la NPC-uri, obiectele lăsate de inamici, magazinele, clasele și echipamentul de start, ținutele NPC, plasarea cheilor și dificultatea obiectelor.",
+        "limits": "Are efect doar împreună cu cel puțin una dintre opțiunile de sub el. „Plasarea cheilor” are nevoie și de „Obiecte de pe hartă”."
+      },
+      "worldItems": {
+        "short": "Amestecă ce se află pe jos, în cufere și pe cadavre.",
+        "what": "Conținutul obiectelor de pe hartă (lucrurile pe care le iei de pe jos, din cufere și de pe cadavre) este amestecat între aceste locuri, așa că obiectul pe care îl găsești undeva nu este, de regulă, cel pus acolo de jocul original.",
+        "affects": "Fiecare obiect de pe hartă, în afară de cele de care depinde povestea (acestea rămân pe loc când „Plasarea cheilor” este „Original”). Nu schimbă ce oferă NPC-urile, ce lasă inamicii sau ce vând magazinele: acestea au opțiunile lor.",
+        "limits": "„Plasarea cheilor”, „Seturi de armură împărțite” și opțiunile pentru souls au nevoie de această opțiune.",
+        "example": "Obiectele Alluring Skull din Undead Parish pot apărea în schimb în Duke's Archives."
+      },
+      "progressionLogic": {
+        "short": "Păstrează cadoul Lordvessel, cadoul Key to the Seal și bunurile din magazine legate de poveste acolo unde le pune jocul.",
+        "what": "Cât timp „Cadouri de la NPC-uri” sau „Magazine” sunt amestecate, cele două cadouri de care depinde povestea (Lordvessel de la Gwynevere și Key to the Seal) nu sunt adăugate în grupul de obiecte, iar bunurile din magazine pe care le deblochează un eveniment din poveste rămân pe loc. O listă fixă de bunuri sigure, cum ar fi Humanity, este totuși amestecată.",
+        "affects": "Doar grupurile „Cadouri de la NPC-uri” și „Magazine”.",
+        "limits": "Nu face nimic când „Cadouri de la NPC-uri” și „Magazine” sunt amândouă dezactivate. Nu aceasta păstrează în siguranță cheile de pe hartă: asta se face prin regulile pentru obiectele de pe hartă și prin „Plasarea cheilor”."
+      },
+      "npcGifts": {
+        "short": "Adaugă obiectele date de NPC-uri în grupul de obiecte amestecate.",
+        "what": "Obiectele pe care le oferă NPC-urile (aproximativ douăzeci de cadouri) intră în grupul de obiecte: un NPC poate oferi alt obiect, iar cadoul original poate apărea în altă parte.",
+        "affects": "Cadourile oferite de NPC-uri prin conversație sau evenimente.",
+        "limits": "Lordvessel și Key to the Seal rămân neschimbate cât timp „Protejează cadourile și bunurile de progres” este activat."
+      },
+      "enemyDrops": {
+        "short": "Adaugă în grupul de obiecte ce lasă inamicii când mor.",
+        "what": "Obiectele pe care le pot lăsa inamicii intră în grupul de obiecte: uciderea unui inamic poate aduce alt obiect, iar obiectul lăsat inițial poate apărea în altă parte.",
+        "affects": "Obiectele lăsate de inamici (nu și souls pe care le oferă).",
+        "limits": "Această opțiune nu schimbă cât de probabil este ca un obiect să fie lăsat. Pentru asta folosește „Obiecte garantate lăsate de inamici”."
+      },
+      "guaranteedDrops": {
+        "short": "Face ca inamicii care au un obiect de lăsat să lase mereu unul dintre obiectele lor.",
+        "what": "Șansele obiectelor din fiecare tabel de obiecte lăsate din joc sunt scalate până la un total de 100%, așa că un inamic cu tabel de obiecte nu lasă niciodată nimic.",
+        "affects": "Fiecare tabel de obiecte lăsate de inamici, indiferent dacă „Obiecte lăsate de inamici” este activat sau nu. Nu schimbă ce obiecte se află în tabele.",
+        "limits": "Are nevoie de „Randomizarea obiectelor” activată."
+      },
+      "shops": {
+        "short": "Adaugă stocul magazinelor NPC în grupul de obiecte.",
+        "what": "Bunurile și echipamentul vândute de comercianții NPC intră în grupul de obiecte: un magazin poate vinde alte lucruri, iar ce vindea poate apărea în altă parte. Săgețile, bolțurile și obiectele de aruncat rămân în stocul magazinelor.",
+        "affects": "Inventarele comercianților.",
+        "limits": "Bunurile deblocate de evenimente din poveste rămân pe loc cât timp „Protejează cadourile și bunurile de progres” este activat. Cu „Include conținutul DLC” dezactivat, comercianții din DLC sunt lăsați în pace."
+      },
+      "startingClass": {
+        "short": "Dă fiecărei clase statisticile de start ale altei clase.",
+        "what": "Statisticile de start (nivelul și atributele) ale claselor sunt amestecate între clase, astfel încât nicio clasă nu și le păstrează pe ale sale.",
+        "affects": "Statisticile cu care începi când alegi o clasă. Echipamentul lor este o opțiune separată.",
+        "limits": "Are nevoie de „Randomizarea obiectelor” activată.",
+        "example": "Clasa Warrior poate începe cu atributele clasei Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Dă fiecărei clase arme și armuri de start aleatorii.",
+        "what": "Fiecare clasă primește alte arme (o armă în mâna principală și un obiect în mâna stângă; clasele Hunter, Sorcerer, Pyromancer și Cleric primesc și un obiect special) și patru alte piese de armură. Armele sunt alese astfel încât clasa să le poată folosi cu statisticile pe care ajunge să le aibă, iar armurile nu se repetă între clase.",
+        "affects": "Echipamentul de start al tuturor claselor (se ia în Undead Asylum).",
+        "limits": "Tipul de arme depinde de „Tipuri de arme de start”. Funcționează cu sau fără „Statistici de start ale claselor”.",
+        "example": "Clasa Warrior poate începe cu alte arme și altă armură decât cele obișnuite."
+      },
+      "startingItems": {
+        "short": "Alege ce arme și scuturi pot intra în echipamentul de start.",
+        "what": "Se folosește doar când „Echipament de start” este activat. Decide cât de pretențioasă poate fi arma din mâna principală (ce poate mânui clasa cu o mână sau cu două mâini, cu forța ei) și dacă mâna stângă ține un scut sau poate ține o armă.",
+        "affects": "Armele și scuturile alese pentru echipamentul de start al claselor.",
+        "limits": "Indisponibilă până când „Echipament de start” este activat: de una singură nu schimbă nimic.",
+        "choices": {
+          "shield-1h": "Armă principală utilizabilă cu o mână cu forța clasei și scut în mâna stângă.",
+          "shield-2h": "Arma principală poate cere două mâini (până la 1,5 ori forța clasei) și scut în mâna stângă.",
+          "mixed-pool": "Ca mai sus, dar mâna stângă poate ține orice armă pe care clasa o poate folosi, nu doar un scut."
+        }
+      },
+      "keyPlacement": {
+        "short": "Decide dacă sunt mutate cheile care deschid drumul prin joc.",
+        "what": "Cheile sunt obiectele de care are nevoie jocul pentru a progresa (de exemplu Basement Key, Master Key și Crest of Artorias). Modurile le mută în locurile altor obiecte de pe hartă și verifică rezultatul, astfel încât fiecare zonă să rămână accesibilă, iar Firelink Altar să poată fi atins.",
+        "affects": "Plasarea obiectelor-cheie. „Dificultatea obiectelor”, „Plasarea Lordvessel” și „Plasarea Lord Souls” se bazează pe ea.",
+        "limits": "Are nevoie de „Obiecte de pe hartă”. Race Mode + este mereu „Echitabil”. Cu randomizerul de ceață activat, Race Mode + se face ca Race Mode.",
+        "choices": {
+          "vanilla": "Fiecare cheie rămâne unde o pune jocul.",
+          "shuffled": "Cheile se mută în alte locuri; o verificare de siguranță păstrează lumea finalizabilă.",
+          "race": "Ca „Amestecate”, dar cheile și obiectele Ember se află doar în recompensele de boss, în cufere și în locurile unde se află de obicei cheile. Bun pentru curse.",
+          "race-plus": "Ca Race Mode, dar lumea poate cere skip-uri și glitch-uri (skip-ul Capra, skip-ul Seal…); fără ele poți rămâne blocat."
+        }
+      },
+      "lordvessel": {
+        "short": "Mută Lordvessel în locul altui obiect.",
+        "what": "Lordvessel intră în amestecul cheilor: se află în locul altui obiect de pe hartă, iar Gwynevere oferă în schimb un alt obiect din grup. Firelink Altar are în continuare nevoie de Lordvessel în inventar.",
+        "affects": "Lordvessel și cadoul de la Gwynevere.",
+        "limits": "Are nevoie ca „Plasarea cheilor” să fie setată altfel decât pe „Original”. Nu are legătură cu porțile de ceață aurii ale randomizerului de ceață."
+      },
+      "lordSouls": {
+        "short": "Mută cele patru Lord Souls în locul altor obiecte.",
+        "what": "Cele patru Lord Souls (cele de la Bed of Chaos, Nito, Seath și Four Kings) intră în amestecul cheilor și pot fi găsite în altă parte. Sunt recompense de boss, așa că luptele cu bossii rămân pe loc.",
+        "affects": "Locurile unde se află Lord Souls și obiectele care ajung acolo în schimb.",
+        "limits": "Are nevoie ca „Plasarea cheilor” să fie setată altfel decât pe „Original”. Nu are legătură cu „Cere Lord Souls” din randomizerul de ceață."
+      },
+      "difficulty": {
+        "short": "Cât de strict sunt ținute obiectele bune departe de locurile ușoare.",
+        "what": "Decide doar care dintre locurile permise este preferat de un obiect; nu poate face niciodată o lume imposibil de terminat. „Echitabil” pune obiectele oriunde, cu șanse egale. „Nedrept” ține obiectele dorite departe de ochii oricui. „Foarte nedrept” le ascunde și le pune rar în zonele timpurii. DS1TR evaluează obiectele și locurile după reguli proprii, pornind de la datele jocului, așa că aceasta aproximează instrumentul original.",
+        "affects": "Unde sunt plasate obiectele din grupurile activate (hartă, cadouri, obiecte lăsate, magazine).",
+        "limits": "Race Mode + este mereu „Echitabil”.",
+        "choices": {
+          "fair": "Obiectele au șanse egale de a fi plasate oriunde.",
+          "unfair": "Obiectele dorite nu sunt plasate la vedere.",
+          "very-unfair": "Obiectele dorite sunt ascunse și rareori se află în zonele timpurii."
+        }
+      },
+      "soulItems": {
+        "short": "Ce se întâmplă cu souls și boss souls ca obiecte.",
+        "what": "Souls pe care le poți ridica (Soul of a Lost Undead și altele) și boss souls sunt tot obiecte. În mod normal sunt amestecate ca orice alt obiect.",
+        "affects": "Obiectele soul din grupurile activate (hartă, cadouri, obiecte lăsate).",
+        "limits": "Are nevoie de cel puțin una dintre: „Obiecte de pe hartă”, „Cadouri de la NPC-uri”, „Obiecte lăsate de inamici”.",
+        "choices": {
+          "shuffled": "Souls sunt amestecate ca orice alt obiect.",
+          "replaced": "Souls mai mici (de la Soul of a Lost Undead la Soul of a Great Hero) devin alte consumabile înainte de amestecare.",
+          "transposed": "Boss souls intră în grup, iar fiecare are 75% șanse să devină o armă făcută din acel soul."
+        }
+      },
+      "fashionSouls": {
+        "short": "Activat: piesele de armură se găsesc separat. Dezactivat: seturile întregi de armură rămân împreună.",
+        "what": "Activat, fiecare piesă de armură este amestecată separat, deci un set poate fi răspândit în multe locuri. Dezactivat, seturile obișnuite de armură găsite pe hartă sunt schimbate ca seturi complete între locurile care conțin un set.",
+        "affects": "Armura găsită pe hartă.",
+        "limits": "Are nevoie de „Obiecte de pe hartă”. Schimbă și felul în care sunt amestecate ținutele NPC când „Ținute NPC” este activat.",
+        "example": "Dezactivat: Antiquated Dress, Antiquated Gloves și Antiquated Skirt, care stau împreună în Darkroot, rămân un singur set în alt loc."
+      },
+      "laundromat": {
+        "short": "NPC-urile poartă piese de armură purtate de alte NPC-uri.",
+        "what": "Personajele NPC poartă piese de armură pe care le poartă deja alte NPC-uri, în loc de seturile lor obișnuite. Se schimbă doar aspectul și statisticile armurii lor. Cu „Seturi de armură împărțite” dezactivat, fiecare NPC poartă un set complet; activat, piesele sunt amestecate. Versiunile Hollow ale NPC-urilor își păstrează aspectul.",
+        "affects": "Aspectul NPC-urilor. Nimic din ce poți ridica nu se schimbă.",
+        "limits": "Are nevoie de „Randomizarea obiectelor” activată."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Înlocuiește inamicii din joc cu alți inamici și bossi.",
+        "what": "Comutatorul principal pentru tot ce ține de inamici și bossi. Când este dezactivat, niciun inamic și niciun boss nu este schimbat.",
+        "affects": "Inamicii obișnuiți, bossii și toate opțiunile lor.",
+        "limits": "„Randomizarea bossilor” este un comutator separat, de sub el."
+      },
+      "regular": {
+        "short": "Înlocuiește inamicii obișnuiți cu alți inamici.",
+        "what": "Inamicii obișnuiți (care nu sunt bossi) sunt înlocuiți conform metodei de plasare și opțiunilor de sub ea.",
+        "affects": "Fiecare inamic obișnuit din joc.",
+        "limits": "Are nevoie de „Randomizarea inamicilor” activată."
+      },
+      "scaling": {
+        "short": "Cât de puternic este un inamic înlocuit.",
+        "what": "Când un inamic este înlocuit, aceasta decide dacă noul inamic își păstrează propria viață și propriile daune sau le preia pe cele ale inamicului înlocuit.",
+        "affects": "Multiplicatorii de viață și de daune ai inamicilor înlocuiți.",
+        "limits": "Are nevoie de „Randomizarea inamicilor” activată.",
+        "choices": {
+          "vanilla": "Noul inamic își păstrează propria putere, deci un inamic puternic poate apărea într-o zonă timpurie.",
+          "area": "Noul inamic preia puterea inamicului care stătea acolo înainte.",
+          "progressive": "În această versiune este identică cu „După zonă” (fișierele de joc generate sunt identice octet cu octet)."
+        }
+      },
+      "algorithm": {
+        "short": "Cum sunt alese înlocuitorii.",
+        "what": "„Alege un înlocuitor pentru fiecare poziție”: fiecare poziție de inamic alege independent un înlocuitor compatibil, ceea ce activează șansa de înlocuire, potrivirea, dificultatea, înlocuirea după tip, grupul personalizat și opțiunile pentru bossi; un tip se poate repeta. „Amestecă inamicii existenți”: metoda clasică, amestecă între locuri inamicii care există, păstrându-le numărul; reproduce seedurile vechi.",
+        "affects": "Toate opțiunile din secțiunile pentru inamici și bossi care au nevoie de metoda de plasare.",
+        "limits": "Schimbarea ei readuce opțiunile care depind de ea la valorile lor obișnuite pentru acea metodă.",
+        "choices": {
+          "sampling-v1": "Fiecare poziție alege independent un înlocuitor compatibil (recomandat). Activează opțiunile de mai jos.",
+          "permutation-v1": "Amestecă inamicii existenți între locuri, păstrându-le numărul. Reproduce seedurile vechi."
+        }
+      },
+      "replacementChance": {
+        "short": "Cât de probabil este ca fiecare poziție de inamic să fie înlocuită.",
+        "what": "Șansa ca o poziție de inamic obișnuit să participe la înlocuire. Se stabilește o singură dată pentru fiecare poziție (o dată pentru fiecare tip, cu „Înlocuire după tip”), înaintea oricărui alt lucru, și nu depinde de ce ar primi poziția. 100% înseamnă că fiecare poziție participă; dacă se schimbă apoi depinde de celelalte opțiuni (cu „Doar bossi”, o poziție rămâne neschimbată doar când un boss nu poate sta acolo). Inamicii obișnuiți mari (Titanite Demons, Drakes, Bounding Demons, hydras și Mass of Souls) participă cu aceeași șansă, fiecare ca o singură poziție, împreună cu toate părțile sale; la 0% niciunul dintre ei nu se schimbă.",
+        "affects": "Câți inamici obișnuiți rămân ca în jocul original.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”. Limita de 30 de modele de inamici pe hartă nu se înrăutățește niciodată."
+      },
+      "normalReplacement": {
+        "short": "Ce primesc pozițiile inamicilor obișnuiți.",
+        "what": "Decide ce primește o poziție de inamic obișnuit care participă (vezi „Șansa de înlocuire”): doar inamici obișnuiți, doar bossi sau oricare dintre ei. Un boss pus într-o poziție obișnuită umblă prin joc ca un inamic obișnuit (un boss rătăcitor): nu are bară de viață de boss, nu are poartă de ceață și nu are recompensă pentru luptă, și lasă doar o parte din souls („Souls de la bossii rătăcitori”). Bossii care au nevoie de propria arenă (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) și bossii cu mai multe corpuri nu apar niciodată acolo.",
+        "affects": "Pozițiile inamicilor obișnuiți, inclusiv inamicii obișnuiți mari, cum ar fi Titanite Demons și Drakes. Opțiunile pentru bossii rătăcitori depind de ea.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”. Cu „Doar bossi”, o poziție rămâne neschimbată, și nu primește niciodată în schimb un inamic obișnuit, doar când un boss nu poate sta acolo: poziția este protejată (unii inamici pasivi, scriptați sau fantomă), inamicul este unul mare format din mai multe părți (hydras, Gargoyles din Anor Londo, Hellkite de pe pod, Mass of Souls), „Mărimea înlocuitorilor” este „Doar unde încap” și niciun boss nu încape, este vorba de Undead Asylum cu un mod de potrivire cu Asylum ușor, regulile de potrivire sau „Fără înlocuire cu același tip” nu lasă niciun boss, sau harta ar încărca mai mult de aproximativ 30 de modele diferite (bossii deja prezenți pe hartă sunt refolosiți, deci rar contează). Nu există nicio limită pentru numărul de bossi dintr-o hartă, iar același boss poate apărea de mai multe ori.",
+        "choices": {
+          "none": "Pozițiile inamicilor obișnuiți nu sunt înlocuite, nici cele ale inamicilor mari (Titanite Demons, Drakes, Bounding Demons, hydras, Mass of Souls).",
+          "normals": "Participă doar inamicii obișnuiți (înlocuirea obișnuită).",
+          "bosses": "Fiecare inamic obișnuit selectat pentru înlocuire primește un boss, câte unul pentru fiecare poziție, același boss de câte ori apare. O poziție care nu poate primi un boss în siguranță rămâne neschimbată.",
+          "both": "Fiecare poziție care participă primește un boss cu șansa setată în secțiunea bossilor, altfel un inamic obișnuit. La 100%, fiecărei poziții care participă i se oferă un boss; o poziție care nu poate primi unul păstrează inamicul obișnuit ales pentru ea."
+        }
+      },
+      "fit": {
+        "short": "Dacă un înlocuitor poate fi mai mare decât poziția în care stă.",
+        "what": "„Doar unde încap” nu pune niciodată un inamic într-o poziție mai mică decât inamicul; cu „Doar bossi”, o poziție prea mică pentru orice boss rămâne neschimbată. „Oriunde” permite orice mărime, cu un risc mai mare ca inamicii să intre în pereți sau să rămână blocați.",
+        "affects": "Ce înlocuitori poate primi o poziție.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”.",
+        "choices": {
+          "fits": "Un înlocuitor nu este niciodată mai mare decât poziția.",
+          "anywhere": "Orice mărime poate sta oriunde.",
+          "anywhere-except-npcs": "Pentru inamicii obișnuiți este la fel ca „Oriunde” (diferă doar pentru pozițiile NPC, care nu sunt niciodată înlocuite)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Dacă înlocuitorii urmează dificultatea locului.",
+        "what": "Curbă de dificultate: un inamic obișnuit este înlocuit cu unul de dificultate comparabilă (cât de mult poate diferi stabilește strictețea). Aleatoriu: orice inamic oriunde. Asylum ușor (un modificator al celor două moduri de mai sus): pozițiile obișnuite din Undead Asylum primesc doar cei mai ușori candidați, iar orice altă hartă urmează modul cu care este combinat. Bossii nu se numără niciodată printre cei mai ușori candidați, așa că cu „Doar bossi” Undead Asylum rămâne neschimbat (și nu primește nici inamici obișnuiți). DS1TR deduce clasele de dificultate din zonele și viața inamicilor, deci le aproximează pe cele originale.",
+        "affects": "Ce inamic poate sta unde.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”.",
+        "choices": {
+          "curve-easy-asylum": "Dificultate comparabilă și doar cei mai ușori inamici în Asylum.",
+          "curve": "Dificultate comparabilă peste tot.",
+          "random-easy-asylum": "Orice inamic oriunde, cu excepția faptului că Asylum primește doar pe cei mai ușori.",
+          "random": "Orice inamic oriunde, inclusiv în Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Cât de departe de dificultatea originală poate fi un înlocuitor.",
+        "what": "Folosită de modurile cu dificultate comparabilă. „Strictă”: în mare parte aceeași clasă de dificultate, inamicii mai grei sunt rari. „Puțin relaxată”: inamicii mai grei apar mai des. „Foarte relaxată”: orice dificultate poate apărea oriunde.",
+        "affects": "Dificultatea inamicilor în fiecare zonă.",
+        "limits": "Se folosește doar cu un mod cu dificultate comparabilă.",
+        "choices": {
+          "strict": "În mare parte aceeași dificultate; cei mai grei sunt rari.",
+          "loose": "Inamicii mai grei apar mai des.",
+          "very-loose": "Orice dificultate poate apărea oriunde."
+        }
+      },
+      "typeReplacement": {
+        "short": "Înlocuiește toți inamicii de un tip dintr-o hartă cu același tip nou.",
+        "what": "„Același înlocuitor pentru fiecare tip”: fiecare inamic de un tip dintr-o hartă (fiecare Hollow din Undead Parish) devine același tip nou, iar două tipuri dintr-o hartă nu primesc niciodată același înlocuitor. Șansa de înlocuire se aplică atunci tipului. Cu bossi în poziții obișnuite, aceeași opțiune dă fiecărui inamic de un tip același boss; „La fel, în afară de bossii rătăcitori” lasă fiecare poziție să-și tragă propriul boss.",
+        "affects": "Cât de uniform arată inamicii unei hărți.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”.",
+        "example": "Toți Hollows din Undead Parish devin Balder Knights.",
+        "choices": {
+          "enabled": "Toți inamicii de un tip dintr-o hartă primesc același înlocuitor.",
+          "enabled-except-roaming-bosses": "Ca „Același înlocuitor pentru fiecare tip”, dar fiecare poziție care primește un boss rătăcitor își trage propriul boss.",
+          "disabled": "Fiecare poziție este înlocuită independent."
+        }
+      },
+      "customPool": {
+        "short": "Limitează ce inamici pot fi folosiți ca înlocuitori.",
+        "what": "Alege inamicii obișnuiți pe care îi poate plasa selectorul. Inamicii pe care nu îi selectezi nu sunt niciodată scoși din locurile lor; doar nu sunt folosiți ca înlocuitori în altă parte.",
+        "affects": "Grupul de candidați de înlocuire pentru inamicii obișnuiți.",
+        "limits": "Se folosește doar cu metoda de plasare „Alege un înlocuitor pentru fiecare poziție”. Alegerea unui grup personalizat dezactivează „NPC-uri ostile”."
+      },
+      "bosses": {
+        "short": "Înlocuiește bossii cu alți bossi.",
+        "what": "Bossii sunt înlocuiți conform opțiunii „Înlocuirea bossilor”. Unele lupte cu bossi (dragonii, bossii cu mai multe corpuri) sunt schimbate doar ca grupuri întregi.",
+        "affects": "Fiecare luptă cu un boss.",
+        "limits": "Are nevoie de „Randomizarea inamicilor” activată."
+      },
+      "bossReplacement": {
+        "short": "Cum sunt umplute arenele bossilor.",
+        "what": "„Amestec între arene” schimbă bossii între arenele de boss. „Bossi aleatorii” lasă fiecare arenă de boss cu un singur corp să-și tragă propriul înlocuitor, deci un boss poate apărea de mai multe ori. Cele două opțiuni cu inamici obișnuiți lasă un inamic obișnuit să ia locul corpului a trei lupte timpurii (Asylum Demon, Taurus Demon, Capra Demon): lupta rămâne a bossului (bara lui de viață și numele, poarta lui de ceață, ce deblochează și recompensele), iar inamicul obișnuit nu se mai întoarce.",
+        "affects": "Ce boss sau inamic apare în fiecare arenă de boss. Dragonii, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyles și Centipede Demon păstrează amestecul clasic.",
+        "limits": "Are nevoie de „Randomizarea bossilor” și de metoda de plasare „Alege un înlocuitor pentru fiecare poziție”. Lord Gwyn urmează „Lord Gwyn ca boss înlocuitor”.",
+        "choices": {
+          "classic": "Bossii sunt amestecați între arene, ca în versiunile anterioare.",
+          "bosses": "Fiecare arenă își trage propriul boss; un boss poate apărea de mai multe ori.",
+          "normals": "Cele trei lupte timpurii primesc un inamic obișnuit în locul corpului; fiecare alt boss rămâne el însuși.",
+          "both": "Acele trei lupte pot primi un inamic obișnuit; orice altă arenă primește un boss aleatoriu."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Cât de des o arenă de boss compatibilă primește un inamic obișnuit în loc de boss.",
+        "what": "Controlează șansa ca o arenă de boss eligibilă să primească un inamic obișnuit în loc de un boss randomizat.",
+        "affects": "Doar luptele compatibile cu Asylum Demon, Taurus Demon și Capra Demon. Celelalte arene de boss primesc în continuare bossi randomizați.",
+        "important": "Chiar și când apare un inamic obișnuit, lupta funcționează în continuare ca o luptă cu un boss, inclusiv mecanicile relevante ale arenei.",
+        "limits": "Cere ca modul de înlocuire a bossilor să permită atât bossi, cât și inamici obișnuiți („Înlocuirea bossilor” setată la „Bossi sau inamici obișnuiți”).",
+        "example": "La 10%, fiecare arenă de boss compatibilă are 10% șanse să primească un inamic obișnuit și 90% șanse să primească un boss randomizat."
+      },
+      "uniqueBosses": {
+        "short": "Fiecare boss este folosit o dată înainte ca vreun boss să apară a doua oară.",
+        "what": "Fiecare boss din grup este plasat o dată înainte ca vreun boss să fie folosit din nou.",
+        "affects": "Bossii extrași pentru arenele de boss.",
+        "limits": "Are nevoie ca „Înlocuirea bossilor” să fie setată la „Bossi aleatorii” sau „Bossi sau inamici obișnuiți”."
+      },
+      "bossChanceNormal": {
+        "short": "Cât de des o poziție de inamic obișnuit primește un boss în loc de un inamic obișnuit.",
+        "what": "Controlează șansa ca o poziție de inamic obișnuit să primească un boss în loc de alt inamic obișnuit.",
+        "affects": "Pozițiile inamicilor obișnuiți.",
+        "limits": "Cere modul care permite ca inamicii obișnuiți să fie înlocuiți fie cu bossi, fie cu inamici obișnuiți („Înlocuiește inamicii obișnuiți cu” setat la „Bossi sau inamici obișnuiți”). Procentul este o șansă, nu o proporție finală garantată: mărimea, dificultatea și limitele de modele pot împiedica unele înlocuiri.",
+        "example": "La 10%, fiecare poziție eligibilă de inamic obișnuit are 10% șanse să primească un boss. Altfel, este ales un inamic obișnuit."
+      },
+      "roamingSouls": {
+        "short": "Câte souls oferă un boss rătăcitor.",
+        "what": "Partea din souls pe care o oferă un boss în propria arenă și pe care o lasă când stă într-o poziție de inamic obișnuit.",
+        "affects": "Souls lăsate de bossii rătăcitori.",
+        "limits": "Are nevoie ca „Înlocuiește inamicii obișnuiți cu” să fie setat la „Doar bossi” sau „Bossi sau inamici obișnuiți”.",
+        "example": "50%: un boss care oferă 10.000 de souls în arena lui oferă 5.000 de souls ca boss rătăcitor."
+      },
+      "roamingDead": {
+        "short": "Un boss rătăcitor nu se mai întoarce după ce este învins.",
+        "what": "Activat: un boss dintr-o poziție obișnuită nu se mai întoarce după ce te odihnești sau zona se resetează (încercat în joc: a rămas mort). Dezactivat: se întoarce ca un inamic obișnuit (scris în datele jocului; încă neconfirmat într-o rulare completă a jocului).",
+        "affects": "Dacă bossii rătăcitori reapar.",
+        "limits": "Are nevoie ca „Înlocuiește inamicii obișnuiți cu” să fie setat la „Doar bossi” sau „Bossi sau inamici obișnuiți”."
+      },
+      "mimics": {
+        "short": "Dezactivat: Mimics rămân unde sunt și nu sunt folosiți în altă parte.",
+        "what": "Activat, Mimics sunt înlocuiți ca ceilalți inamici și pot apărea în altă parte. Dezactivat, cele nouă poziții cu Mimic rămân neschimbate și niciun Mimic nu este plasat în altă parte.",
+        "affects": "Cele nouă poziții cu Mimic.",
+        "limits": "Are nevoie de „Inamici obișnuiți” activat."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre și Vamos pot apărea ca inamici.",
+        "what": "Undead Merchant, Andre of Astora și Vamos pot lua locul inamicilor obișnuiți ca luptători ostili. NPC-urile reale nu sunt atinse niciodată și nimic din ce vând sau predau nu se schimbă.",
+        "affects": "Pozițiile inamicilor obișnuiți (cel mult doisprezece NPC-uri ostile pe hartă).",
+        "limits": "Are nevoie de metoda de plasare „Alege un înlocuitor pentru fiecare poziție”, cu „Înlocuiește inamicii obișnuiți cu” setat la „Doar inamici obișnuiți” sau „Bossi sau inamici obișnuiți”. Nu este disponibilă cu un grup personalizat de inamici."
+      },
+      "mosquitoes": {
+        "short": "Dezactivat: cei șase țânțari de mlaștină care reapar rămân pe loc.",
+        "what": "Activat, cei șase țânțari care reapar din mlaștina din Blighttown sunt înlocuiți ca ceilalți inamici. Dezactivat, rămân unde sunt și nu sunt folosiți în altă parte.",
+        "affects": "Doar acești șase țânțari.",
+        "limits": "Are nevoie de „Inamici obișnuiți” activat."
+      },
+      "sameEnemy": {
+        "short": "Niciun inamic obișnuit nu este înlocuit cu un inamic de același tip.",
+        "what": "Un inamic obișnuit nu este niciodată înlocuit cu un inamic de același tip. Bossii nu sunt oricum niciodată înlocuiți cu același boss.",
+        "affects": "Pozițiile inamicilor obișnuiți.",
+        "limits": "Are nevoie de „Inamici obișnuiți” activat.",
+        "example": "Un Hollow nu devine niciodată Hollow."
+      },
+      "pinwheel": {
+        "short": "Bossul Pinwheel rămâne, iar clonele lui sunt înlocuite.",
+        "what": "Activat: Pinwheel principal din Catacombs nu este înlocuit și nu este folosit ca boss în altă parte; cele paisprezece clone ale sale, care mor dintr-o lovitură, sunt înlocuite cu inamici obișnuiți cu viața lor normală. Dezactivat: Pinwheel principal este înlocuit ca orice boss, iar clonele sale sunt lăsate deoparte.",
+        "affects": "Lupta cu Pinwheel din Catacombs.",
+        "limits": "Are nevoie de „Inamici obișnuiți” activat."
+      },
+      "gargoyle": {
+        "short": "Ce se întâmplă cu al doilea Bell Gargoyle.",
+        "what": "Al doilea Bell Gargoyle se alătură luptei când primul are 60% din viață.",
+        "affects": "Lupta cu Bell Gargoyles de pe acoperișul din Undead Parish.",
+        "limits": "Are nevoie de „Randomizarea bossilor” activată.",
+        "choices": {
+          "replace": "Al doilea Bell Gargoyle devine un boss tras independent.",
+          "keep": "Al doilea Bell Gargoyle rămâne Bell Gargoyle.",
+          "single-boss": "Comportamentul anterior DS1TR: Gargoyle suplimentar este eliminat, deci lupta are un singur boss."
+        }
+      },
+      "gwyn": {
+        "short": "Cât de rar apare Lord Gwyn ca boss înlocuitor.",
+        "what": "Șansa ca Lord Gwyn să fie respins când este tras un boss de înlocuire (și în Kiln): „Rar (respins în 85%)” sau „Mai puțin rar (respins în 60%)”. Nu schimbă nimic la Gwyn însuși, doar cât de des este ales.",
+        "affects": "Tragerile de bossi.",
+        "limits": "Are nevoie de „Randomizarea bossilor” activată.",
+        "choices": {
+          "strong": "Gwyn este respins în 85% din cazuri.",
+          "medium": "Gwyn este respins în 60% din cazuri.",
+          "none": "Gwyn nu este niciodată respins."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Amestecă legăturile dintre zone.",
+        "what": "Randomizează unde duce fiecare poartă de ceață, teleportare și trecere, astfel încât jocul să fie conectat într-un mod nou. Lumea este generată astfel încât să poată fi în continuare terminată.",
+        "affects": "Porțile de ceață, teleportările și ordinea în care sunt atinse zonele.",
+        "limits": "Include întotdeauna zonele DLC, deci „Include conținutul DLC” nu poate fi dezactivat cât timp această opțiune este activată."
+      },
+      "traversable": {
+        "short": "Porțile de ceață obișnuite dintre zone duc în altă parte.",
+        "what": "Porțile de ceață prin care treci între zone (nu cele de la arenele de boss) sunt randomizate: trecerea printr-una poate duce într-un loc diferit.",
+        "affects": "Porțile de ceață obișnuite.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "bossFogs": {
+        "short": "Porțile de ceață ale arenelor de boss duc în altă parte.",
+        "what": "Porțile de ceață de la intrarea și ieșirea arenelor de boss sunt randomizate: o arenă de boss poate fi atinsă din alte locuri și poate duce în alte locuri.",
+        "affects": "Porțile de ceață ale luptelor cu bossi.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "warps": {
+        "short": "Teleportările între locații duc în altă parte.",
+        "what": "Teleportările existente între locații (cum ar fi zborurile cu corbul) sunt randomizate. Cu „Porți de ceață deconectate” dezactivat, teleportările sunt împerecheate astfel încât să poată fi folosite în ambele sensuri.",
+        "affects": "Teleportările între locații.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "majorPvp": {
+        "short": "Porți de ceață majore în locuri pe care randomizerul de ceață le marchează ca PvP.",
+        "what": "În datele randomizerului de ceață, unele porți de ceață sunt etichetate ca porți PvP, iar unele dintre ele ca majore (de exemplu între Firelink Shrine și Undead Burg). Dezactivat, aceste porți rămân pe loc și nu sunt amestecate; activat, participă la randomizare ca celelalte porți.",
+        "affects": "Porțile de ceață etichetate ca PvP majore în datele randomizerului de ceață.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "minorPvp": {
+        "short": "Porți de ceață minore în locuri pe care randomizerul de ceață le marchează ca PvP.",
+        "what": "Celelalte porți de ceață etichetate ca porți PvP în datele randomizerului de ceață. Dezactivat, rămân pe loc și nu sunt amestecate; activat, participă la randomizare.",
+        "affects": "Porțile de ceață etichetate ca PvP minore în datele randomizerului de ceață.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "lordvesselGates": {
+        "short": "Porțile de ceață aurii care cer Lordvessel sunt amestecate și ele.",
+        "what": "Porțile de ceață aurii pe care le deschide Lordvessel (de exemplu în Tomb of the Giants, Demon Ruins și Duke's Archives). Dezactivat, rămân pe loc și au în continuare nevoie de Lordvessel. Activat, participă la randomizare ca celelalte porți.",
+        "affects": "Porțile de ceață aurii.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată. Nu are legătură cu „Plasarea Lordvessel”."
+      },
+      "randomStart": {
+        "short": "Un joc nou începe în altă parte decât în Undead Asylum.",
+        "what": "Un joc nou începe la unul dintre șaisprezece puncte de start (de exemplu Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) în loc de Undead Asylum.",
+        "affects": "Unde începe un joc nou.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată și de „Porți de ceață obișnuite” sau „Porți de ceață de boss” randomizate."
+      },
+      "disconnected": {
+        "short": "Trecerea printr-o poartă și întoarcerea nu te readuc de unde ai plecat.",
+        "what": "În mod normal cele două părți ale unei porți de ceață sunt împerecheate, așa că întoarcerea duce în locul din care ai venit. Cu această opțiune cele două părți sunt randomizate independent, deci o poartă prin care ai venit poate duce în altă parte când te întorci.",
+        "affects": "Cum se conectează porțile de ceață.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "noFall": {
+        "short": "Schimbă evenimentele de pe podea din arena Bed of Chaos.",
+        "what": "Randomizerul de ceață înlocuiește două evenimente de podea din harta Bed of Chaos cu versiunile sale, astfel încât jucătorul să nu cadă (numele opțiunii în randomizerul de ceață este No-Fall Bed of Chaos).",
+        "affects": "Arena Bed of Chaos.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "scaling": {
+        "short": "Puterea inamicilor și a bossilor urmează cât de departe este o zonă de start.",
+        "what": "Viața și daunele inamicilor și bossilor dintr-o zonă sunt ajustate după cât de departe ajunge zona de start, față de jocul original, astfel încât o zonă care vine mai devreme este mai ușoară, iar una care vine mai târziu este mai grea. Zonele care vin devreme în jocul original nu sunt făcute mai ușoare.",
+        "affects": "Puterea inamicilor și a bossilor în fiecare zonă.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată. Separată de „Scalarea puterii inamicilor” din randomizerul de inamici."
+      },
+      "glitched": {
+        "short": "Lumea poate cere skip-uri și glitch-uri pentru a fi terminată.",
+        "what": "Legăturile pe care randomizerul de ceață le marchează ca „hard” (skip-uri și glitch-uri) sunt considerate utilizabile când verifică dacă lumea poate fi terminată, deci o lume poate fi finalizabilă doar cu ele.",
+        "affects": "Cum hotărăște randomizerul de ceață că o lume este finalizabilă.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată. Fără ea, nu se presupune niciun skip."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame rămâne la final și cere Lord Souls.",
+        "what": "Activat: intrările în Kiln of the First Flame nu sunt randomizate, deci Kiln rămâne la finalul lumii. Dezactivat: intrările lui sunt randomizate și ele. (În logica lumii, urcarea la Lord Gwyn cere Lordvessel și cele patru Lord Souls: cele de la Bed of Chaos, Nito, Seath și Four Kings.)",
+        "affects": "Finalul jocului.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată. Nu are legătură cu „Plasarea Lord Souls”."
+      },
+      "pacifist": {
+        "short": "Elimină condiția „boss învins” de la ieșirea dintr-o arenă de boss.",
+        "what": "În teleportările pe care randomizerul de ceață le creează pentru ieșirile din arenele de boss, cele două flaguri care leagă plecarea de înfrângerea bossului sunt șterse. Scopul opțiunii este să permită părăsirea unei arene de boss fără a câștiga lupta.",
+        "affects": "Ieșirile din arenele de boss.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      },
+      "gameLanguage": {
+        "short": "Folderul de limbă în care sunt scrise mesajele suplimentare ale randomizerului de ceață.",
+        "what": "Randomizerul de ceață adaugă în joc unele mesaje de eveniment. Ele sunt scrise în folderul de limbă pe care îl alegi aici, așa că alege limba în care rulează jocul. Face parte din lume și din codul ei seed și este separată de limba acestei aplicații.",
+        "affects": "Doar mesajele adăugate de randomizerul de ceață.",
+        "limits": "Are nevoie de „Randomizarea trecerilor și a ceții” activată."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Include în randomizare zonele, inamicii, bossii și obiectele din DLC.",
+        "what": "Activat: conținutul Artorias of the Abyss participă la randomizare. Dezactivat: zonele, inamicii, bossii, obiectele, comercianții și cadourile NPC ale acestuia sunt lăsate deoparte; DLC-ul în sine rămâne în joc exact cum este și doar nu este randomizat.",
+        "affects": "Tot ce aparține hărții DLC.",
+        "limits": "Nu poate fi dezactivat cât timp randomizerul de ceață este activat: el include întotdeauna zonele DLC."
+      },
+      "spoiler": {
+        "short": "Salvează un fișier text cu lista completă a ceea ce a fost randomizat.",
+        "what": "Scrie un fișier text cu fiecare obiect, inamic, boss, cadou, obiect lăsat și magazin care a fost schimbat, plus unde se afla înainte și după. Funcția „Fișă de indicii” merge și fără el. Poți citi fișierul în „Istoric generări”.",
+        "affects": "Doar dacă acest fișier este salvat. Dezvăluie lumea: deschide-l doar dacă vrei să afli.",
+        "limits": "Nu listează legăturile randomizerului de ceață."
+      }
+    }
+  }
+}

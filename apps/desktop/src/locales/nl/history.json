@@ -1,0 +1,51 @@
+{
+  "title": "Geschiedenis",
+  "empty": "Jouw gerandomiseerde werelden worden hier vermeld.",
+  "status": {
+    "generated": "Gegenereerd",
+    "applied": "Toegepast",
+    "restored": "Hersteld"
+  },
+  "regenerate": "Bestanden opnieuw aanmaken",
+  "regenerateHint": "De gegenereerde bestanden zijn opgeruimd. Hiermee wordt dezelfde wereld opnieuw gemaakt.",
+  "applyPlay": "Toepassen / Spelen",
+  "restoreFirst": "Herstel eerst het originele spel.",
+  "viewSettings": "Instellingen bekijken",
+  "viewSpoiler": "Spoilerbestand bekijken",
+  "delete": "Uit geschiedenis verwijderen",
+  "detailsTitle": {
+    "settings": "Instellingen van deze wereld",
+    "spoiler": "Spoilerbestand"
+  },
+  "diagnostics": "Diagnostiek",
+  "clear": "Geschiedenis wissen",
+  "removeOld": "Oude werelden verwijderen",
+  "removeOldHint": "Verwijdert werelden die met oudere generatieprofielen zijn gemaakt (behalve de wereld die is toegepast).",
+  "appVersion": "versie {{version}}",
+  "appVersionUnknown": "versie onbekend",
+  "buildHint": "De applicatieversie en het generatieprofiel waarmee deze wereld is gemaakt.",
+  "legacy": "Ouder profiel",
+  "legacyHint": "Deze wereld is met een ouder generatieprofiel gemaakt. De Seedcode ervan is nog geldig en maakt dezelfde wereld opnieuw.",
+  "retired": "Uitgefaseerd profiel",
+  "retiredHint": "Deze wereld is gemaakt met een generatieprofiel dat in versie 1.0.0 is uitgefaseerd. De wereld blijft in de geschiedenis staan en kan nog worden toegepast, en daarna kan het originele spel nog worden hersteld, maar de Seedcode ervan kan deze wereld niet meer opnieuw maken.",
+  "regenerateRetired": "Het generatieprofiel van deze wereld is in versie 1.0.0 uitgefaseerd, dus de wereld kan niet opnieuw worden gemaakt.",
+  "deleteApplied": "Deze wereld is op het spel toegepast. Herstel eerst de originele bestanden en verwijder de wereld daarna.",
+  "dialog": {
+    "cancel": "Annuleren",
+    "safety": "Hiermee wordt de applicatie niet verwijderd, worden Dark Souls-savegames niet gewijzigd en worden de geïnstalleerde spelbestanden niet gewijzigd. Gedeelde gegevens (de kopie van de originele bestanden, wereldgegevens, instellingen) blijven staan.",
+    "clearTitle": "Geschiedenis wissen?",
+    "clearBody": "Te verwijderen geschiedenisitems: {{count}}. Hun diagnosebestanden gaan mee (gegenereerde pakketten, spoilerbestand, hints en manifest).",
+    "clearConfirm": "Items verwijderen: {{count}}",
+    "oldTitle": "Oude werelden verwijderen?",
+    "oldBody": "Te verwijderen items van oudere generatieprofielen: {{count}}, met hun diagnosebestanden. Werelden van het huidige profiel blijven staan.",
+    "oldConfirm": "Items verwijderen: {{count}}",
+    "protected": "De toegepaste wereld blijft behouden (items: {{count}}), omdat het spel die nu gebruikt en “Origineel spel herstellen” die mogelijk nodig heeft.",
+    "orphans": "Mappen die zijn achtergebleven na mislukte of onderbroken generaties worden ook verwijderd: {{count}}.",
+    "deleteTitle": "Deze wereld uit de geschiedenis verwijderen?",
+    "deleteBody": "Dit item en de diagnosebestanden van deze ene wereld (pakket, spoilerbestand, hints) worden verwijderd. Andere werelden blijven ongemoeid.",
+    "deleteConfirm": "Uit geschiedenis verwijderen",
+    "cleared": "Items verwijderd: {{removed}}. Resterend: {{kept}}.",
+    "deleted": "Wereld uit de geschiedenis verwijderd.",
+    "failed": "Verwijderen mislukt. Er is niets gewijzigd."
+  }
+}

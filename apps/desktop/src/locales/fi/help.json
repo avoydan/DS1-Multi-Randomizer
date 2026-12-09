@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Selitä: {{name}}",
+    "panelTitle": "Tietoja tästä asetuksesta",
+    "panelEmpty": "Lyhyt selitys näkyy, kun osoitin viedään asetuksen vieressä olevan ?-merkin päälle; koko selitys avautuu merkkiä napsauttamalla.",
+    "close": "Sulje",
+    "what": "Mitä se tekee?",
+    "affects": "Mihin se vaikuttaa?",
+    "limits": "Rajoitukset ja riippuvuudet",
+    "example": "Esimerkki",
+    "important": "Tärkeää",
+    "choices": "Valinnat",
+    "evidencePartial": "Perustuu siihen, miten sumun satunnaistimen oma koodi käsittelee tätä asetusta; tarkkaa vaikutusta pelissä ei tässä havaittu.",
+    "selected": "Valittu",
+    "unavailable": "Ei käytettävissä",
+    "jumpToSetting": "Siirry: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Kytke päälle ”Esineiden satunnaistus”, jotta tätä asetusta voi muuttaa.",
+    "enemiesOff": "Kytke päälle ”Vihollisten satunnaistus”, jotta tätä asetusta voi muuttaa.",
+    "regularEnemiesOff": "Kytke päälle ”Tavalliset viholliset”, jotta tätä asetusta voi muuttaa.",
+    "bossesOff": "Kytke päälle ”Pomojen satunnaistus”, jotta tätä asetusta voi muuttaa.",
+    "fogOff": "Kytke päälle ”Siirtymien ja sumun satunnaistus”, jotta tätä asetusta voi muuttaa.",
+    "needsWorldItems": "Kytke päälle ”Kartalta löytyvät esineet”, jotta tätä asetusta voi muuttaa.",
+    "needsSoulPool": "Vaatii vähintään yhden näistä: ”Kartalta löytyvät esineet”, ”NPC-lahjat”, ”Vihollisten pudotukset”.",
+    "needsStartingEquipment": "Kytke päälle ”Aloitusvarusteet”, jotta tätä asetusta voi muuttaa.",
+    "needsKeyPlacement": "Valitse asetukselle ”Avainten sijoittelu” jokin muu arvo kuin ”Alkuperäinen”, jotta tätä asetusta voi muuttaa.",
+    "racePlusFair": "Race Mode + on aina tasolla ”Reilu”.",
+    "samplingOnly": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”.",
+    "needsCurve": "Käytössä vain, kun ”Vaikeustason sovitus” on ”Vastaava vaikeus” tai ”Vastaava vaikeus, helppo Asylum”.",
+    "needsRoamingMode": "Aseta ”Tavallisten vihollisten korvaaja” arvoon ”Vain pomot” tai ”Pomot tai tavalliset viholliset”.",
+    "needsBothNormalMode": "Aseta ”Tavallisten vihollisten korvaaja” arvoon ”Pomot tai tavalliset viholliset”.",
+    "needsBossDraw": "Aseta ”Pomojen korvaus” arvoon ”Satunnaiset pomot” tai ”Pomot tai tavalliset viholliset”.",
+    "needsBossBothMode": "Aseta ”Pomojen korvaus” arvoon ”Pomot tai tavalliset viholliset”.",
+    "needsNormalEnemiesMode": "Aseta ”Tavallisten vihollisten korvaaja” arvoon ”Vain tavalliset viholliset” tai ”Pomot tai tavalliset viholliset”.",
+    "customPoolActive": "Ei käytettävissä, kun ”Oma vihollisjoukko” on käytössä.",
+    "dlcWithFog": "Sumun satunnaistin sisällyttää DLC-alueet aina, joten tämä pysyy päällä, kun ”Siirtymien ja sumun satunnaistus” on päällä.",
+    "warnKeysNeedWorldItems": "”Avainten sijoittelu” vaatii asetuksen ”Kartalta löytyvät esineet”: kytke se päälle, tai maailmaa ei voi luoda.",
+    "warnRandomStart": "Satunnainen aloitus vaatii, että ”Tavalliset sumuportit” tai ”Pomojen sumuportit” on kytketty päälle."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Siirtelee esineitä: kartalta löytyviä sekä, jos ne kytketään päälle, lahjoja, pudotuksia ja kauppojen valikoimaa.",
+        "what": "Kaikkien esineitä koskevien asetusten pääkytkin. Kun se on pois päältä, mitään esinettä ei siirretä eikä yksikään esineasetus tee mitään.",
+        "affects": "Kartalta löytyvät esineet, NPC-lahjat, vihollisten pudotukset, kaupat, aloitusluokat ja -varusteet, NPC-hahmojen asut, avainten sijoittelu ja esineiden vaikeustaso.",
+        "limits": "Vaikuttaa vain yhdessä vähintään yhden sen alla olevan asetuksen kanssa. ”Avainten sijoittelu” vaatii lisäksi asetuksen ”Kartalta löytyvät esineet”."
+      },
+      "worldItems": {
+        "short": "Sekoittaa maassa, arkuissa ja ruumiissa olevat esineet.",
+        "what": "Kartoille sijoitettujen esineiden löytöpaikkojen sisältö (maasta, arkuista ja ruumiista poimittavat esineet) sekoitetaan näiden paikkojen kesken, joten jostain löytyvä esine ei yleensä ole se, jonka alkuperäinen peli siihen asettaa.",
+        "affects": "Jokainen kartan löytöpaikka paitsi ne, joista tarina riippuu (ne pysyvät ennallaan, ellei ”Avainten sijoittelu” ole jokin muu kuin ”Alkuperäinen”). Ei muuta sitä, mitä NPC-hahmot antavat, mitä viholliset pudottavat tai mitä kaupat myyvät: niillä on omat asetuksensa.",
+        "limits": "”Avainten sijoittelu”, ”Hajotetut panssarisetit” ja ”Sielu-esineet” vaativat tämän.",
+        "example": "Alluring Skull -esineet, jotka ovat alueella Undead Parish, voivat löytyä sen sijaan alueelta Duke's Archives."
+      },
+      "progressionLogic": {
+        "short": "Pitää Lordvessel-lahjan, Key to the Seal -lahjan ja tarinaan sidotut kauppatavarat siellä, minne peli ne asettaa.",
+        "what": "Kun ”NPC-lahjat” tai ”Kaupat” sekoitetaan, kahta tarinalle olennaista lahjaa (Gwynevere-hahmolta saatava Lordvessel ja Key to the Seal) ei lisätä esinejoukkoon, ja kauppatavarat, jotka jokin tarinatapahtuma avaa, pysyvät paikallaan. Kiinteä luettelo turvallisista tavaroista, kuten Humanity, sekoitetaan silti.",
+        "affects": "Vain asetusten ”NPC-lahjat” ja ”Kaupat” esinejoukkoihin.",
+        "limits": "Ei tee mitään, kun sekä ”NPC-lahjat” että ”Kaupat” ovat pois päältä. Tämä ei suojaa kartalla olevia avaimia: sen tekevät kartan löytöpaikkojen säännöt ja ”Avainten sijoittelu”."
+      },
+      "npcGifts": {
+        "short": "Sekoittaa NPC-hahmojen antamat esineet esinejoukkoon.",
+        "what": "NPC-hahmojen antamat esineet (noin kaksikymmentä lahjaa) liittyvät esinejoukkoon: NPC voi antaa toisen esineen, ja alkuperäinen lahja voi löytyä jostain muualta.",
+        "affects": "NPC-hahmojen keskustelussa tai tapahtumissa antamat lahjat.",
+        "limits": "Lordvessel ja Key to the Seal pysyvät ennallaan, kun ”Suojaa etenemislahjat ja kauppatavarat” on päällä."
+      },
+      "enemyDrops": {
+        "short": "Sekoittaa sen, mitä viholliset pudottavat kuollessaan, esinejoukkoon.",
+        "what": "Esineet, joita viholliset voivat pudottaa, liittyvät esinejoukkoon: vihollisen tappaminen voi antaa toisen esineen, ja alkuperäinen pudotus voi löytyä jostain muualta.",
+        "affects": "Vihollisten esinepudotukset (ei niiden antamat sielut).",
+        "limits": "Tämä asetus ei muuta pudotuksen todennäköisyyttä. Käytä siihen asetusta ”Vihollisten varmat pudotukset”."
+      },
+      "guaranteedDrops": {
+        "short": "Saa viholliset, joilla on pudotus, pudottamaan aina jonkin sen esineistä.",
+        "what": "Pelin jokaisen vihollispudotuksen esineiden todennäköisyydet skaalataan niin, että yhteissumma on 100 %, joten vihollinen, jolla on pudotustaulukko, ei koskaan pudota tyhjää.",
+        "affects": "Jokainen vihollisten pudotustaulukko riippumatta siitä, onko ”Vihollisten pudotukset” päällä. Ei muuta sitä, mitä esineitä taulukoissa on.",
+        "limits": "Vaatii, että ”Esineiden satunnaistus” on päällä."
+      },
+      "shops": {
+        "short": "Sekoittaa NPC-kauppojen valikoiman esinejoukkoon.",
+        "what": "NPC-kauppiaiden myymät tavarat ja varusteet liittyvät esinejoukkoon: kauppa voi myydä muita asioita, ja sen myymä tavara voi löytyä jostain muualta. Nuolet, varsinuolet ja heitettävät esineet pysyvät kaupan valikoimassa.",
+        "affects": "Kauppiaiden valikoimat.",
+        "limits": "Tarinatapahtumien avaamat tavarat pysyvät paikallaan, kun ”Suojaa etenemislahjat ja kauppatavarat” on päällä. Kun ”Sisällytä DLC-sisältö” on pois päältä, DLC-kauppiaisiin ei kosketa."
+      },
+      "startingClass": {
+        "short": "Antaa jokaiselle luokalle toisen luokan aloitusarvot.",
+        "what": "Luokkien aloitusarvot (taso ja ominaisuudet) sekoitetaan luokkien kesken, joten mikään luokka ei säilytä omiaan.",
+        "affects": "Arvot, joilla pelaaminen alkaa luokkaa valittaessa. Luokkien varusteet ovat oma asetuksensa.",
+        "limits": "Vaatii, että ”Esineiden satunnaistus” on päällä.",
+        "example": "Warrior-luokka voi aloittaa Sorcerer-luokan ominaisuuksilla."
+      },
+      "startingEquipment": {
+        "short": "Antaa jokaiselle luokalle satunnaiset aloitusaseet ja -panssarit.",
+        "what": "Jokainen luokka saa toiset aseet (pääkäden aseen ja vasemman käden esineen; Hunter-, Sorcerer-, Pyromancer- ja Cleric-luokat myös erikoisesineen) ja neljä muuta panssarin osaa. Aseet valitaan niin, että luokka voi käyttää niitä lopullisilla arvoillaan, eikä panssaria toisteta luokkien kesken.",
+        "affects": "Kaikkien luokkien aloitusvarusteet (poimitaan alueella Undead Asylum).",
+        "limits": "Aseiden laji riippuu asetuksesta ”Aloitusaseiden tyypit”. Toimii sekä asetuksen ”Luokkien aloitusarvot” kanssa että ilman sitä.",
+        "example": "Warrior-luokka voi aloittaa muilla aseilla ja muilla panssareilla kuin tavallisesti."
+      },
+      "startingItems": {
+        "short": "Valitsee, mitä aseita ja kilpiä aloitusvarusteet saavat sisältää.",
+        "what": "Käytössä vain, kun ”Aloitusvarusteet” on päällä. Päättää, kuinka vaativa pääkäden ase saa olla (mitä luokka voi käyttää yhdellä tai kahdella kädellä omalla Strength-arvollaan) ja onko vasemmassa kädessä kilpi vai voiko siinä olla ase.",
+        "affects": "Luokkien aloitusvarusteiksi valitut aseet ja kilvet.",
+        "limits": "Ei käytettävissä, ennen kuin ”Aloitusvarusteet” on päällä: yksinään se ei muuta mitään.",
+        "choices": {
+          "shield-1h": "Pääase, jota voi käyttää yhdellä kädellä luokan Strength-arvolla, ja kilpi vasemmassa kädessä.",
+          "shield-2h": "Pääase voi vaatia kaksi kättä (enintään 1,5-kertainen luokan Strength-arvo) ja kilpi vasemmassa kädessä.",
+          "mixed-pool": "Kuten yllä, mutta vasemmassa kädessä voi olla mikä tahansa ase, jota luokka voi käyttää, ei vain kilpi."
+        }
+      },
+      "keyPlacement": {
+        "short": "Päättää, siirretäänkö pelimaailman avaavat avaimet.",
+        "what": "Avaimet ovat esineitä, joita pelimaailma tarvitsee etenemiseen (esimerkiksi Basement Key, Master Key ja Crest of Artorias). Tilat siirtävät ne muihin kartan löytöpaikkoihin ja tarkistavat tuloksen niin, että jokainen alue pysyy saavutettavana ja Firelink Altar on tavoitettavissa.",
+        "affects": "Avainesineiden sijoittelu. ”Esineiden vaikeustaso”, ”Lordvessel-sijoittelu” ja ”Lord Soul -sijoittelu” perustuvat siihen.",
+        "limits": "Vaatii asetuksen ”Kartalta löytyvät esineet”. Race Mode + on aina tasolla ”Reilu”. Kun sumun satunnaistin on päällä, Race Mode + tehdään kuten Race Mode.",
+        "choices": {
+          "vanilla": "Jokainen avain pysyy siellä, minne peli sen asettaa.",
+          "shuffled": "Avaimet siirtyvät muihin löytöpaikkoihin; turvatarkistus pitää maailman läpäistävänä.",
+          "race": "Kuten ”Sekoitettu”, mutta avaimet ja Ember-esineet sijaitsevat vain pomopalkinnoissa, arkuissa ja paikoissa, joissa avaimet normaalisti ovat. Sopii kilpailuihin.",
+          "race-plus": "Kuten Race Mode, mutta maailma voi vaatia ohituksia ja glitchejä (Capra skip, Seal skip…); ilman niitä voi jäädä jumiin."
+        }
+      },
+      "lordvessel": {
+        "short": "Siirtää Lordvessel-esineen toiseen löytöpaikkaan.",
+        "what": "Lordvessel liittyy avainten sekoitukseen: se sijaitsee toisessa kartan löytöpaikassa, ja Gwynevere antaa sen sijaan jonkin toisen esineen esinejoukosta. Firelink Altar vaatii edelleen, että Lordvessel on pelaajan inventaariossa.",
+        "affects": "Lordvessel ja Gwynevere-hahmon lahja.",
+        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun satunnaistimen kultaisiin sumuportteihin."
+      },
+      "lordSouls": {
+        "short": "Siirtää neljä Lord Soul -esinettä toisiin löytöpaikkoihin.",
+        "what": "Neljä Lord Soul -esinettä (Bed of Chaos, Nito, Seath ja Four Kings) liittyvät avainten sekoitukseen ja voivat löytyä muualta. Ne ovat pomopalkintoja, joten itse pomotaistelut pysyvät paikallaan.",
+        "affects": "Lord Soul -esineiden löytöpaikat ja niissä sen sijaan olevat esineet.",
+        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun satunnaistimen asetukseen ”Vaadi Lord Soul -esineet”."
+      },
+      "difficulty": {
+        "short": "Kuinka voimakkaasti hyvät esineet pidetään poissa helpoista paikoista.",
+        "what": "Se päättää vain, mitä sallituista paikoista esine suosii; se ei voi koskaan tehdä maailmasta läpäisemätöntä. ”Reilu” sijoittaa esineet minne tahansa yhtä suurella todennäköisyydellä. ”Epäreilu” pitää halutut esineet poissa näkyviltä. ”Erittäin epäreilu” piilottaa ne ja sijoittaa ne harvoin alkualueille. DS1TR arvioi esineet ja paikat omilla säännöillään pelidatasta, joten tämä on likimääräinen vastine alkuperäiselle työkalulle.",
+        "affects": "Mihin esineet sijoitetaan päälle kytketyissä esinejoukoissa (kartta, lahjat, pudotukset, kaupat).",
+        "limits": "Race Mode + on aina tasolla ”Reilu”.",
+        "choices": {
+          "fair": "Esineet sijoitetaan minne tahansa yhtä suurella todennäköisyydellä.",
+          "unfair": "Halutut esineet eivät ole näkyvillä.",
+          "very-unfair": "Halutut esineet piilotetaan, ja ne ovat harvoin alkualueilla."
+        }
+      },
+      "soulItems": {
+        "short": "Mitä sieluille ja pomojen sieluille tapahtuu esineinä.",
+        "what": "Poimittavat sielut (Soul of a Lost Undead ja niin edelleen) ja pomojen sielut ovat myös esineitä. Normaalisti ne sekoitetaan kuten muutkin esineet.",
+        "affects": "Sielu-esineet päälle kytketyissä esinejoukoissa (kartta, lahjat, pudotukset).",
+        "limits": "Vaatii vähintään yhden näistä: ”Kartalta löytyvät esineet”, ”NPC-lahjat”, ”Vihollisten pudotukset”.",
+        "choices": {
+          "shuffled": "Sielut sekoitetaan kuten muutkin esineet.",
+          "replaced": "Pienemmät sielut (Soul of a Lost Undead – Soul of a Great Hero) muuttuvat ennen sekoitusta muiksi kulutustavaroiksi.",
+          "transposed": "Pomojen sielut liittyvät esinejoukkoon, ja kunkin todennäköisyys muuttua kyseisestä sielusta tehdyksi aseeksi on 75 %."
+        }
+      },
+      "fashionSouls": {
+        "short": "Päällä: panssarin osat löytyvät erikseen. Pois: kokonaiset panssarisetit pysyvät yhdessä.",
+        "what": "Päällä jokainen panssarin osa sekoitetaan erikseen, joten yksi setti voi jakautua monelle paikalle. Pois päältä kartalta löytyvät tavalliset panssarisetit vaihdetaan kokonaisina seteinä paikkojen kesken, joissa on setti.",
+        "affects": "Kartalta löytyvät panssarit.",
+        "limits": "Vaatii asetuksen ”Kartalta löytyvät esineet”. Muuttaa myös sitä, miten NPC-hahmojen asut sekoitetaan, kun ”NPC-hahmojen asut” on päällä.",
+        "example": "Pois: Antiquated Dress, Antiquated Gloves ja Antiquated Skirt, jotka ovat yhdessä alueella Darkroot, pysyvät yhdessä yhtenä settinä toisessa paikassa."
+      },
+      "laundromat": {
+        "short": "NPC-hahmot käyttävät panssarin osia, joita muut NPC-hahmot käyttävät.",
+        "what": "NPC-hahmot pukeutuvat panssarin osiin, joita muut NPC-hahmot jo käyttävät, tavallisten settiensä sijaan. Vain niiden ulkonäkö ja panssariarvot muuttuvat. Kun ”Hajotetut panssarisetit” on pois päältä, kukin NPC käyttää yhtä kokonaista settiä; päällä ollessaan osat sekoitetaan. Hollow-versiot säilyttävät ulkonäkönsä.",
+        "affects": "NPC-hahmojen ulkonäkö. Mikään poimittava ei muutu.",
+        "limits": "Vaatii, että ”Esineiden satunnaistus” on päällä."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Korvaa kartalla olevat viholliset toisilla vihollisilla ja pomoilla.",
+        "what": "Kaikkien vihollisia ja pomoja koskevien asetusten pääkytkin. Kun se on pois päältä, mitään vihollista tai pomoa ei muuteta.",
+        "affects": "Tavalliset viholliset, pomot ja kaikki niiden asetukset.",
+        "limits": "”Pomojen satunnaistus” on erillinen kytkin sen alla."
+      },
+      "regular": {
+        "short": "Korvaa tavalliset viholliset toisilla vihollisilla.",
+        "what": "Tavalliset (ei-pomo) viholliset korvataan sijoitustavan ja sen alla olevien asetusten mukaan.",
+        "affects": "Jokainen pelin tavallinen vihollinen.",
+        "limits": "Vaatii, että ”Vihollisten satunnaistus” on päällä."
+      },
+      "scaling": {
+        "short": "Kuinka vahva korvattu vihollinen on.",
+        "what": "Kun vihollinen korvataan, tämä päättää, säilyttääkö uusi vihollinen omat elämäpisteensä ja vahinkonsa vai saako se korvaamansa vihollisen arvot.",
+        "affects": "Korvattujen vihollisten elämäpisteiden ja vahingon kertoimet.",
+        "limits": "Vaatii, että ”Vihollisten satunnaistus” on päällä.",
+        "choices": {
+          "vanilla": "Uusi vihollinen säilyttää oman vahvuutensa, joten vahva vihollinen voi seistä alkualueella.",
+          "area": "Uusi vihollinen saa aiemmin siinä olleen vihollisen vahvuuden.",
+          "progressive": "Tässä versiossa sama kuin ”Alueen mukaan” (luodut pelitiedostot ovat tavu tavulta samat)."
+        }
+      },
+      "algorithm": {
+        "short": "Miten korvaajat valitaan.",
+        "what": "”Valitse korvaaja jokaiselle paikalle”: jokainen vihollispaikka valitsee itsenäisesti yhteensopivan korvaajan, mikä ottaa käyttöön asetukset ”Korvauksen todennäköisyys”, ”Vaikeustason sovitus”, ”Sovituksen tiukkuus”, ”Korvaus tyypin mukaan”, ”Oma vihollisjoukko” ja pomoasetukset; sama tyyppi voi toistua. ”Sekoita olemassa olevat viholliset”: klassinen tapa, joka sekoittaa olemassa olevat viholliset paikkojen kesken säilyttäen niiden lukumäärät; se toistaa vanhat siemenet.",
+        "affects": "Kaikki vihollis- ja pomo-osioiden asetukset, jotka riippuvat tästä sijoitustavasta.",
+        "limits": "Sen vaihtaminen asettaa siitä riippuvat asetukset takaisin kyseisen tavan tavallisiin arvoihin.",
+        "choices": {
+          "sampling-v1": "Jokainen paikka valitsee itsenäisesti yhteensopivan korvaajan (suositus). Ottaa käyttöön alla olevat asetukset.",
+          "permutation-v1": "Sekoittaa olemassa olevat viholliset paikkojen kesken säilyttäen niiden lukumäärät. Toistaa vanhat siemenet."
+        }
+      },
+      "replacementChance": {
+        "short": "Kuinka todennäköisesti kukin vihollispaikka ylipäätään korvataan.",
+        "what": "Todennäköisyys, että tavallinen vihollispaikka osallistuu korvaukseen. Se ratkaistaan kerran kutakin paikkaa kohti (kerran kutakin tyyppiä kohti, kun ”Korvaus tyypin mukaan” on käytössä) ennen mitään muuta, eikä se riipu siitä, mitä paikka saisi. Arvo 100 % tarkoittaa, että jokainen paikka osallistuu; muuttuuko se sitten, riippuu muista asetuksista (kun valittuna on ”Vain pomot”, paikka pysyy ennallaan vain silloin, kun pomo ei voi seistä siinä). Suuret tavalliset viholliset (Titanite Demon -viholliset, Drake-viholliset, Bounding Demon -viholliset, hydrat ja Mass of Souls) osallistuvat samalla todennäköisyydellä, kukin yhtenä paikkana kaikkine osineen; kun arvo on 0 %, mikään niistä ei muutu.",
+        "affects": "Kuinka moni tavallinen vihollinen pysyy sellaisena kuin alkuperäisessä pelissä.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”. Kartan 30 vihollismallin raja ei koskaan huonone."
+      },
+      "normalReplacement": {
+        "short": "Mitä tavalliset vihollispaikat saavat.",
+        "what": "Päättää, mitä osallistuva tavallinen vihollispaikka (ks. ”Korvauksen todennäköisyys”) saa: vain tavallisia vihollisia, vain pomoja tai jompaakumpaa. Tavallisella paikalla oleva pomo kulkee kartalla kuin tavallinen vihollinen (vaeltava pomo): sillä ei ole pomopalkkia, sumuporttia eikä taistelun palkintoa, ja se pudottaa vain osan sieluistaan (”Vaeltavien pomojen sielut”). Pomot, jotka tarvitsevat oman areenansa (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), ja monirunkoiset pomot eivät koskaan esiinny tällä tavalla.",
+        "affects": "Tavalliset vihollispaikat, myös suuret tavalliset viholliset kuten Titanite Demon -viholliset ja Drake-viholliset. Vaeltavien pomojen asetukset riippuvat tästä.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”. Kun valittuna on ”Vain pomot”, paikka pysyy ennallaan eikä saa tilalleen tavallista vihollista vain silloin, kun pomo ei voi seistä siinä: paikka on suojattu (jotkin passiiviset, skriptatut tai aaveviholliset), vihollinen on suuri ja koostuu useista osista (hydrat, Anor Londo -alueen Gargoyle-viholliset, sillan Hellkite, Mass of Souls), ”Korvaajien koko” on ”Vain jos mahtuu” eikä mikään pomo mahdu, Undead Asylum silloin, kun ”Vaikeustason sovitus” on ”Vastaava vaikeus, helppo Asylum” tai ”Satunnainen, helppo Asylum”, sovitussäännöt tai ”Ei korvausta samalla tyypillä” eivät jätä yhtään pomoa, tai kartta lataisi yli noin 30 eri mallia (kartalla jo olevat pomot käytetään uudelleen, joten tällä on harvoin merkitystä). Kartalla olevien pomojen määrällä ei ole rajaa, ja sama pomo voi esiintyä monta kertaa.",
+        "choices": {
+          "none": "Tavallisia vihollispaikkoja ei korvata, eikä suuriakaan (Titanite Demon -viholliset, Drake-viholliset, Bounding Demon -viholliset, hydrat, Mass of Souls).",
+          "normals": "Vain tavalliset viholliset osallistuvat (tavallinen korvaus).",
+          "bosses": "Jokainen korvattavaksi valittu tavallinen vihollinen saa pomon, niin monta kuin paikkoja on, sama pomo niin usein kuin se osuu kohdalle. Paikka, joka ei voi turvallisesti ottaa pomoa, pysyy ennallaan.",
+          "both": "Jokainen osallistuva paikka saa pomon pomo-osiossa asetetulla todennäköisyydellä, muuten tavallisen vihollisen. Arvolla 100 % jokaiselle osallistuvalle paikalle tarjotaan pomoa; paikka, joka ei voi ottaa sellaista, säilyttää sille valitun tavallisen vihollisen."
+        }
+      },
+      "fit": {
+        "short": "Saako korvaaja olla suurempi kuin paikka, jossa se seisoo.",
+        "what": "”Vain jos mahtuu” ei koskaan sijoita vihollista itseään pienempään paikkaan; kun valittuna on ”Vain pomot”, paikka, joka on liian pieni kaikille pomoille, pysyy ennallaan. ”Mihin tahansa” sallii minkä tahansa koon, jolloin vihollisten uppoamisen seiniin tai jumittumisen riski on suurempi.",
+        "affects": "Mitä korvaajia paikka voi ottaa.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”.",
+        "choices": {
+          "fits": "Korvaaja ei ole koskaan paikkaa suurempi.",
+          "anywhere": "Mikä tahansa koko voi seistä missä tahansa.",
+          "anywhere-except-npcs": "Tavallisilla vihollisilla sama kuin ”Mihin tahansa” (eroaa vain NPC-paikoissa, joita ei koskaan korvata)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Seuraavatko korvaajat paikan vaikeustasoa.",
+        "what": "”Vastaava vaikeus”: tavallinen vihollinen korvataan vaikeudeltaan vastaavalla (kuinka paljon se voi poiketa, määrää ”Sovituksen tiukkuus”). ”Täysin satunnainen”: mikä tahansa vihollinen missä tahansa. Helppo Asylum (kahden edellisen tilan muunnos, valinnoissa ”Vastaava vaikeus, helppo Asylum” ja ”Satunnainen, helppo Asylum”): Undead Asylum -alueen tavalliset paikat saavat vain helpoimmat ehdokkaat, kaikki muut kartat noudattavat tilaa, johon se on yhdistetty. Pomot eivät koskaan kuulu helpoimpiin ehdokkaisiin, joten kun valittuna on ”Vain pomot”, Undead Asylum pysyy ennallaan (eikä saa tavallisiakaan vihollisia). DS1TR johtaa vaikeusluokat vihollisten alueista ja elämäpisteistä, joten ne vastaavat alkuperäisiä vain likimain.",
+        "affects": "Mikä vihollinen voi seistä missä.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”.",
+        "choices": {
+          "curve-easy-asylum": "Vastaava vaikeus, ja Asylum-alueella vain helpoimmat viholliset.",
+          "curve": "Vastaava vaikeus kaikkialla.",
+          "random-easy-asylum": "Mikä tahansa vihollinen missä tahansa, paitsi että Asylum saa vain helpoimmat.",
+          "random": "Mikä tahansa vihollinen missä tahansa, myös Asylum-alueella."
+        }
+      },
+      "strictness": {
+        "short": "Kuinka kauas alkuperäisestä vaikeudesta korvaaja saa olla.",
+        "what": "Vastaavan vaikeuden tilat käyttävät tätä. ”Tiukka”: enimmäkseen sama vaikeusluokka, vaikeampia vihollisia on harvoin. ”Hieman väljä”: vaikeampia vihollisia esiintyy useammin. ”Hyvin väljä”: mikä tahansa vaikeus voi esiintyä missä tahansa.",
+        "affects": "Vihollisten vaikeus kullakin alueella.",
+        "limits": "Käytössä vain vastaavan vaikeuden tilassa (”Vastaava vaikeus” tai ”Vastaava vaikeus, helppo Asylum”).",
+        "choices": {
+          "strict": "Enimmäkseen sama vaikeus; vaikeampia on harvoin.",
+          "loose": "Vaikeampia vihollisia esiintyy useammin.",
+          "very-loose": "Mikä tahansa vaikeus voi esiintyä missä tahansa."
+        }
+      },
+      "typeReplacement": {
+        "short": "Korvaa kaikki yhden tyypin viholliset kartalla samalla uudella tyypillä.",
+        "what": "”Sama korvaaja kullekin tyypille”: jokainen yhden tyypin vihollinen kartalla (jokainen Hollow alueella Undead Parish) muuttuu samaksi uudeksi tyypiksi, eikä kaksi tyyppiä samalla kartalla koskaan saa samaa korvaajaa. Korvauksen todennäköisyys koskee tällöin tyyppiä. Kun tavallisilla paikoilla on pomoja, tämä tila antaa jokaiselle yhden tyypin viholliselle saman pomon; ”Sama, paitsi vaeltavat pomot” antaa jokaisen paikan arpoa oman pomonsa.",
+        "affects": "Kuinka yhtenäisiltä kartan viholliset näyttävät.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”.",
+        "example": "Kaikki Hollow-viholliset alueella Undead Parish muuttuvat Balder Knight -vihollisiksi.",
+        "choices": {
+          "enabled": "Kaikki yhden tyypin viholliset kartalla saavat saman korvaajan.",
+          "enabled-except-roaming-bosses": "Kuten ”Sama korvaaja kullekin tyypille”, mutta jokainen paikka, joka saa vaeltavan pomon, arpoo oman pomonsa.",
+          "disabled": "Jokainen paikka korvataan itsenäisesti."
+        }
+      },
+      "customPool": {
+        "short": "Rajoittaa, mitä vihollisia saa käyttää korvaajina.",
+        "what": "Valitse tavalliset viholliset, joita arvonta saa sijoittaa. Valitsemattomia vihollisia ei koskaan poisteta paikoiltaan; niitä ei vain käytetä korvaajina muualla.",
+        "affects": "Tavallisten vihollisten korvausehdokkaiden joukko.",
+        "limits": "Käytössä vain sijoitustavalla ”Valitse korvaaja jokaiselle paikalle”. Oman vihollisjoukon valinta kytkee asetuksen ”Vihamieliset NPC-hahmot” pois päältä."
+      },
+      "bosses": {
+        "short": "Korvaa pomot toisilla pomoilla.",
+        "what": "Pomot korvataan asetuksen ”Pomojen korvaus” mukaan. Jotkin pomotaistelut (lohikäärmeet, monirunkoiset pomot) vaihdetaan vain kokonaisina ryhminä.",
+        "affects": "Jokainen pomotaistelu.",
+        "limits": "Vaatii, että ”Vihollisten satunnaistus” on päällä."
+      },
+      "bossReplacement": {
+        "short": "Miten pomoareenat täytetään.",
+        "what": "”Sekoita areenoiden kesken” vaihtaa pomoja pomoareenoiden välillä. ”Satunnaiset pomot” antaa jokaisen yksirunkoisen pomoareenan arpoa oman korvaajansa, joten pomo voi esiintyä useammin kuin kerran. Kaksi tavallisia vihollisia sisältävää vaihtoehtoa (”Tavallinen vihollinen alkutaisteluissa” ja ”Pomot tai tavalliset viholliset”) antavat tavallisen vihollisen toimia kolmen alkutaistelun (Asylum Demon, Taurus Demon, Capra Demon) kehona: taistelu pysyy pomon omana (sen elämäpalkki ja nimi, sumuportti, se mitä taistelu avaa ja palkinnot), eikä tavallinen vihollinen koskaan ilmesty uudelleen.",
+        "affects": "Mikä pomo tai vihollinen esiintyy kussakin pomoareenassa. Lohikäärmeet, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyle -viholliset ja Centipede Demon pysyvät klassisessa sekoituksessa.",
+        "limits": "Vaatii asetuksen ”Pomojen satunnaistus” ja sijoitustavan ”Valitse korvaaja jokaiselle paikalle”. Lord Gwyn noudattaa asetusta ”Lord Gwyn korvaavana pomona”.",
+        "choices": {
+          "classic": "Pomot sekoitetaan areenoiden kesken kuten aiemmissa versioissa.",
+          "bosses": "Jokainen areena arpoo oman pomonsa; pomo voi esiintyä useammin kuin kerran.",
+          "normals": "Kolme alkutaistelua saa kehokseen tavallisen vihollisen; kaikki muut pomot pysyvät omina itseinään.",
+          "both": "Nämä kolme taistelua voivat saada tavallisen vihollisen; jokainen muu areena saa satunnaisen pomon."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Kuinka usein tuettu pomoareena saa pomon sijaan tavallisen vihollisen.",
+        "what": "Säätää todennäköisyyttä, että kelvollinen pomoareena saa satunnaistetun pomon sijaan tavallisen vihollisen.",
+        "affects": "Vain tuetut Asylum Demon-, Taurus Demon- ja Capra Demon -kohtaamiset. Muut pomoareenat saavat edelleen satunnaistettuja pomoja.",
+        "important": "Vaikka tavallinen vihollinen ilmestyisi, kohtaaminen toimii silti pomotaisteluna, areenan olennaiset mekaniikat mukaan lukien.",
+        "limits": "Vaatii, että pomojen korvaustila sallii sekä pomot että tavalliset viholliset (”Pomojen korvaus” asetettu arvoon ”Pomot tai tavalliset viholliset”).",
+        "example": "Arvolla 10 % kukin tuettu pomoareena saa tavallisen vihollisen todennäköisyydellä 10 % ja satunnaistetun pomon todennäköisyydellä 90 %."
+      },
+      "uniqueBosses": {
+        "short": "Jokainen pomo käytetään kerran, ennen kuin mikään pomo esiintyy toisen kerran.",
+        "what": "Joukon jokainen pomo sijoitetaan kerran, ennen kuin mitään pomoa käytetään uudelleen.",
+        "affects": "Pomoareenoille arvotut pomot.",
+        "limits": "Vaatii, että ”Pomojen korvaus” on ”Satunnaiset pomot” tai ”Pomot tai tavalliset viholliset”."
+      },
+      "bossChanceNormal": {
+        "short": "Kuinka usein tavallinen vihollispaikka saa tavallisen vihollisen sijaan pomon.",
+        "what": "Säätää todennäköisyyttä, että tavallisen vihollisen paikka saa toisen tavallisen vihollisen sijaan pomon.",
+        "affects": "Tavalliset vihollispaikat.",
+        "limits": "Vaatii tilan, joka sallii tavallisten vihollisten korvaamisen joko pomoilla tai tavallisilla vihollisilla (”Tavallisten vihollisten korvaaja” asetettu arvoon ”Pomot tai tavalliset viholliset”). Prosenttiluku on todennäköisyys, ei taattu lopullinen osuus: koko-, vaikeus- ja mallirajoitukset voivat estää joitakin korvauksia.",
+        "example": "Arvolla 10 % kukin kelvollinen tavallisen vihollisen paikka saa pomon todennäköisyydellä 10 %. Muuten valitaan tavallinen vihollinen."
+      },
+      "roamingSouls": {
+        "short": "Kuinka monta sielua vaeltava pomo antaa.",
+        "what": "Osuus sieluista, jotka pomo antaa omalla areenallaan ja jotka se pudottaa seisoessaan tavallisella vihollispaikalla.",
+        "affects": "Vaeltavien pomojen pudottamat sielut.",
+        "limits": "Vaatii, että ”Tavallisten vihollisten korvaaja” on ”Vain pomot” tai ”Pomot tai tavalliset viholliset”.",
+        "example": "50 %: pomo, joka antaa areenallaan 10 000 sielua, antaa vaeltavana pomona 5 000."
+      },
+      "roamingDead": {
+        "short": "Vaeltava pomo ei palaa, kun se on kukistettu.",
+        "what": "Päällä: tavallisella paikalla oleva pomo ei palaa levon tai alueen nollautumisen jälkeen (pelattu pelissä: se pysyi kuolleena). Pois päältä: se palaa kuten tavallinen vihollinen (kirjoitettu pelin dataan; ei vielä vahvistettu läpipeluussa).",
+        "affects": "Heräävätkö vaeltavat pomot uudelleen.",
+        "limits": "Vaatii, että ”Tavallisten vihollisten korvaaja” on ”Vain pomot” tai ”Pomot tai tavalliset viholliset”."
+      },
+      "mimics": {
+        "short": "Pois: Mimic-viholliset pysyvät paikoillaan, eikä niitä käytetä muualla.",
+        "what": "Päällä Mimic-viholliset korvataan kuten muut viholliset ja ne voivat ilmestyä muualle. Pois päältä yhdeksän Mimic-paikkaa säilyttää Mimic-vihollisensa, eikä Mimic-vihollisia sijoiteta minnekään muualle.",
+        "affects": "Yhdeksän Mimic-paikkaa.",
+        "limits": "Vaatii, että ”Tavalliset viholliset” on päällä."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre ja Vamos voivat ilmestyä vihollisina.",
+        "what": "Undead Merchant, Andre of Astora ja Vamos voivat seistä tavallisten vihollisten paikalla vihamielisinä taistelijoina. Oikeisiin NPC-hahmoihin ei koskaan kosketa, eikä mikään niiden myymä tai opettama muutu.",
+        "affects": "Tavalliset vihollispaikat (enintään kaksitoista vihamielistä NPC-hahmoa kartalla).",
+        "limits": "Vaatii sijoitustavan ”Valitse korvaaja jokaiselle paikalle”, kun ”Tavallisten vihollisten korvaaja” on ”Vain tavalliset viholliset” tai ”Pomot tai tavalliset viholliset”. Ei käytettävissä, kun ”Oma vihollisjoukko” on käytössä."
+      },
+      "mosquitoes": {
+        "short": "Pois: kuusi uudelleen ilmestyvää suon hyttystä pysyvät paikoillaan.",
+        "what": "Päällä Blighttown-alueen suon kuusi uudelleen ilmestyvää hyttystä korvataan kuten muut viholliset. Pois päältä ne pysyvät paikoillaan, eikä niitä käytetä muualla.",
+        "affects": "Vain nämä kuusi hyttystä.",
+        "limits": "Vaatii, että ”Tavalliset viholliset” on päällä."
+      },
+      "sameEnemy": {
+        "short": "Mitään tavallista vihollista ei korvata oman tyyppisellään vihollisella.",
+        "what": "Tavallista vihollista ei koskaan korvata oman tyyppisellään vihollisella. Pomoja ei muutenkaan koskaan korvata samalla pomolla.",
+        "affects": "Tavalliset vihollispaikat.",
+        "limits": "Vaatii, että ”Tavalliset viholliset” on päällä.",
+        "example": "Hollow-vihollinen ei koskaan muutu Hollow-viholliseksi."
+      },
+      "pinwheel": {
+        "short": "Pinwheel-pomo pysyy ja sen kloonit korvataan.",
+        "what": "Päällä: Catacombs-alueen varsinaista Pinwheel-pomoa ei korvata eikä sitä käytetä pomona muualla; sen neljätoista yhden iskun kloonia korvataan tavallisilla vihollisilla, joilla on normaalit elämäpisteet. Pois päältä: varsinainen Pinwheel-pomo korvataan kuten mikä tahansa pomo ja sen kloonit jätetään pois.",
+        "affects": "Pinwheel-taistelu Catacombs-alueella.",
+        "limits": "Vaatii, että ”Tavalliset viholliset” on päällä."
+      },
+      "gargoyle": {
+        "short": "Mitä toiselle Bell Gargoyle -viholliselle tapahtuu.",
+        "what": "Toinen Bell Gargoyle liittyy taisteluun, kun ensimmäisellä on 60 % elämäpisteistä jäljellä.",
+        "affects": "Bell Gargoyle -taistelu alueen Undead Parish katolla.",
+        "limits": "Vaatii, että ”Pomojen satunnaistus” on päällä.",
+        "choices": {
+          "replace": "Toinen Bell Gargoyle muuttuu erikseen arvotuksi pomoksi.",
+          "keep": "Toinen Bell Gargoyle säilyy Bell Gargoyle -vihollisena.",
+          "single-boss": "Aiempi DS1TR-toiminta: ylimääräinen Gargoyle poistetaan, joten taistelussa on yksi pomo."
+        }
+      },
+      "gwyn": {
+        "short": "Kuinka harvoin Lord Gwyn ilmestyy korvaavaksi pomoksi.",
+        "what": "Todennäköisyys, että Lord Gwyn hylätään, kun korvaava pomo arvotaan (myös Kiln of the First Flame -alueella): ”Harvinainen” 85 %, ”Vähemmän harvinainen” 60 %. Se ei muuta mitään itse Lord Gwyn -pomossa, vain sitä, kuinka usein hänet valitaan.",
+        "affects": "Pomojen arvonnat.",
+        "limits": "Vaatii, että ”Pomojen satunnaistus” on päällä.",
+        "choices": {
+          "strong": "Lord Gwyn hylätään todennäköisyydellä 85 %.",
+          "medium": "Lord Gwyn hylätään todennäköisyydellä 60 %.",
+          "none": "Lord Gwyn ei koskaan joudu hylätyksi."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Sekoittaa alueiden väliset yhteydet.",
+        "what": "Satunnaistaa, mihin kukin sumuportti, teleportti ja siirtymä johtaa, joten pelimaailma yhdistyy uudella tavalla. Maailma luodaan niin, että se voidaan edelleen läpäistä.",
+        "affects": "Sumuportit, teleportit ja alueiden saavuttamisjärjestys.",
+        "limits": "Sisällyttää DLC-alueet aina, joten ”Sisällytä DLC-sisältö” ei voi kytkeä pois päältä sen ollessa päällä."
+      },
+      "traversable": {
+        "short": "Alueiden väliset tavalliset sumuportit johtavat muualle.",
+        "what": "Alueiden välillä läpikäveltävät sumuportit (ei pomoareenoiden portit) satunnaistetaan: portin läpi astuminen voi johtaa eri paikkaan.",
+        "affects": "Tavalliset sumuportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "bossFogs": {
+        "short": "Pomoareenoiden sumuportit johtavat muualle.",
+        "what": "Pomoareenoiden sisään- ja uloskäynnin sumuportit satunnaistetaan: pomoareenalle voi päästä muualta ja sieltä voi päästä muualle.",
+        "affects": "Pomotaisteluiden sumuportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "warps": {
+        "short": "Sijaintien väliset teleportit johtavat muualle.",
+        "what": "Sijaintien väliset olemassa olevat teleportit (kuten variskuljetukset) satunnaistetaan. Kun ”Irralliset sumuportit” on pois päältä, teleportit pariutetaan niin, että niitä voi käyttää molempiin suuntiin.",
+        "affects": "Sijaintien väliset teleportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "majorPvp": {
+        "short": "Tärkeät sumuportit paikoissa, jotka sumun satunnaistin merkitsee PvP-paikoiksi.",
+        "what": "Sumun satunnaistimen datassa jotkin sumuportit on merkitty PvP-porteiksi ja osa niistä tärkeiksi (esimerkiksi Firelink Shrine- ja Undead Burg -alueiden välillä). Pois päältä nämä portit pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen kuten muutkin portit.",
+        "affects": "Sumun satunnaistimen datassa tärkeiksi PvP-porteiksi merkityt sumuportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "minorPvp": {
+        "short": "Vähäisemmät sumuportit paikoissa, jotka sumun satunnaistin merkitsee PvP-paikoiksi.",
+        "what": "Muut sumun satunnaistimen datassa PvP-porteiksi merkityt sumuportit. Pois päältä ne pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen.",
+        "affects": "Sumun satunnaistimen datassa vähäisemmiksi PvP-porteiksi merkityt sumuportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "lordvesselGates": {
+        "short": "Myös kultaiset sumuportit, jotka vaativat Lordvessel-esineen, sekoitetaan.",
+        "what": "Kultaiset sumuportit, jotka Lordvessel avaa (esimerkiksi alueilla Tomb of the Giants, Demon Ruins ja Duke's Archives). Pois päältä ne pysyvät paikoillaan ja vaativat edelleen Lordvessel-esineen. Päällä ne osallistuvat satunnaistukseen kuten muutkin portit.",
+        "affects": "Kultaiset sumuportit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Ei liity asetukseen ”Lordvessel-sijoittelu”."
+      },
+      "randomStart": {
+        "short": "Uusi peli alkaa muualla kuin alueella Undead Asylum.",
+        "what": "Uusi peli alkaa yhdestä kuudestatoista aloituspisteestä (esimerkiksi Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) alueen Undead Asylum sijaan.",
+        "affects": "Missä uusi peli alkaa.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä ja että ”Tavalliset sumuportit” tai ”Pomojen sumuportit” on kytketty päälle."
+      },
+      "disconnected": {
+        "short": "Portin läpi kulkeminen ja takaisin kääntyminen ei vie takaisin lähtöpaikkaan.",
+        "what": "Normaalisti sumuportin kaksi puolta on pariutettu, joten takaisin meno vie sinne, mistä tultiin. Tällä asetuksella kaksi puolta satunnaistetaan itsenäisesti, joten portti, jonka läpi on tultu, voi käännyttäessä johtaa muualle.",
+        "affects": "Miten sumuportit yhdistyvät.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "noFall": {
+        "short": "Muuttaa Bed of Chaos -areenan lattiatapahtumia.",
+        "what": "Sumun satunnaistin korvaa Bed of Chaos -kartan kaksi lattiatapahtumaa omilla versioillaan, joten pelaaja ei putoa (asetuksen nimi sumun satunnaistimessa on ”No-Fall Bed of Chaos”).",
+        "affects": "Bed of Chaos -areena.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "scaling": {
+        "short": "Vihollisten ja pomojen vahvuus seuraa sitä, kuinka kaukana alue on alusta.",
+        "what": "Alueen vihollisten ja pomojen elämäpisteet ja vahinko säädetään sen mukaan, kuinka kauas alkupisteestä alue päätyy alkuperäiseen peliin verrattuna, joten aiemmin tuleva alue on helpompi ja myöhemmin tuleva vaikeampi. Alueita, jotka tulevat alkuperäisessä pelissä varhain, ei tehdä helpommiksi.",
+        "affects": "Vihollisten ja pomojen vahvuus jokaisella alueella.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Erillinen vihollisten satunnaistimen asetuksesta ”Vihollisten vahvuuden skaalaus”."
+      },
+      "glitched": {
+        "short": "Maailman läpäisy voi vaatia ohituksia ja glitchejä.",
+        "what": "Yhteydet, jotka sumun satunnaistin merkitsee ”vaikeiksi” (ohitukset ja glitchit), lasketaan käyttökelpoisiksi, kun se tarkistaa maailman läpäistävyyden, joten maailma voi olla läpäistävissä vain niiden avulla.",
+        "affects": "Miten sumun satunnaistin päättää, että maailma on läpäistävissä.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Ilman tätä ohituksia ei oleteta."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame pysyy lopussa ja vaatii Lord Soul -esineet.",
+        "what": "Päällä: Kiln of the First Flame -alueen sisäänkäyntejä ei satunnaisteta, joten se pysyy maailman lopussa. Pois päältä: sen sisäänkäynnit satunnaistetaan myös. (Maailman logiikassa Lord Gwyn -pomon luo nouseminen vaatii Lordvessel-esineen ja neljä Lord Soul -esinettä: Bed of Chaos, Nito, Seath ja Four Kings.)",
+        "affects": "Pelin loppu.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Ei liity asetukseen ”Lord Soul -sijoittelu”."
+      },
+      "pacifist": {
+        "short": "Poistaa pomoareenalta poistumisen ehdon ”pomo kukistettu”.",
+        "what": "Teleporteista, jotka sumun satunnaistin luo pomoareenoiden uloskäynneille, poistetaan kaksi lippua, jotka sitovat poistumisen pomon kukistamiseen. Asetuksen tarkoitus on sallia pomoareenalta poistuminen voittamatta taistelua.",
+        "affects": "Pomoareenoiden uloskäynnit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      },
+      "gameLanguage": {
+        "short": "Kielikansio, johon sumun satunnaistimen lisäviestit kirjoitetaan.",
+        "what": "Sumun satunnaistin lisää peliin joitakin tapahtumaviestejä. Ne kirjoitetaan tässä valittuun kielikansioon, joten valitse kieli, jolla peli pyörii. Se kuuluu maailmaan ja sen siemenkoodiin, ja on erillinen tämän ohjelman kielestä.",
+        "affects": "Vain sumun satunnaistimen lisäämät viestit.",
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Sisällyttää DLC-alueet, viholliset, pomot ja esineet satunnaistukseen.",
+        "what": "Päällä: Artorias of the Abyss -sisältö osallistuu satunnaistukseen. Pois päältä: sen alueet, viholliset, pomot, esineet, kauppiaat ja NPC-lahjat jätetään pois; itse DLC pysyy pelissä täsmälleen sellaisenaan, sitä ei vain satunnaisteta.",
+        "affects": "Kaikki, mikä kuuluu DLC-karttaan.",
+        "limits": "Ei voi kytkeä pois päältä, kun ”Siirtymien ja sumun satunnaistus” on päällä: se sisällyttää DLC-alueet aina."
+      },
+      "spoiler": {
+        "short": "Tallentaa tekstitiedoston, jossa on täydellinen luettelo satunnaistetusta.",
+        "what": "Kirjoittaa tekstitiedoston, jossa on jokainen muutettu esine, vihollinen, pomo, lahja, pudotus ja kauppa sekä se, missä se oli ennen ja jälkeen. ”Vihjelista” toimii ilman sitä. Tiedoston voi lukea kohdassa ”Luontihistoria”.",
+        "affects": "Vain sitä, tallennetaanko tämä tiedosto. Se paljastaa maailman: avaa se vain, jos tulos kiinnostaa.",
+        "limits": "Se ei luettele sumun satunnaistimen yhteyksiä."
+      }
+    }
+  }
+}

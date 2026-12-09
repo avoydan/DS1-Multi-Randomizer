@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Jazyk",
+    "auto": "Automaticky"
+  },
+  "cancel": "Zrušit",
+  "close": "Zavřít",
+  "launchGame": "Spustit hru",
+  "copySeed": "Kopírovat kód",
+  "copied": "Zkopírováno",
+  "moreActions": "Další akce",
+  "loadSeed": "Načíst kód",
+  "chips": {
+    "items": "Předměty",
+    "enemies": "Nepřátelé",
+    "bosses": "Bossové",
+    "fog": "Mlha",
+    "dlc": "DLC"
+  }
+}

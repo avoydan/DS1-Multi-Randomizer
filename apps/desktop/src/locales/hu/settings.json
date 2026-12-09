@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Tárgyak randomizálása"
+    },
+    "worldItems": {
+      "label": "Heverő tárgyak"
+    },
+    "progressionLogic": {
+      "label": "Haladási ajándékok és boltáruk védelme"
+    },
+    "npcGifts": {
+      "label": "NPC-ajándékok"
+    },
+    "enemyDrops": {
+      "label": "Ellenségek zsákmánya"
+    },
+    "guaranteedDrops": {
+      "label": "Ellenségek garantált zsákmánya"
+    },
+    "shops": {
+      "label": "Boltok"
+    },
+    "startingClass": {
+      "label": "Kasztok kezdő statisztikái"
+    },
+    "startingEquipment": {
+      "label": "Kezdő felszerelés"
+    },
+    "startingItems": {
+      "label": "Kezdő fegyvertípusok",
+      "options": {
+        "shield-1h": "Pajzs és egykezes fegyver",
+        "shield-2h": "Pajzs és egy- vagy kétkezes fegyver",
+        "mixed-pool": "Bármilyen fegyver a bal kézben"
+      }
+    },
+    "keyPlacement": {
+      "label": "Kulcsok elhelyezése",
+      "options": {
+        "vanilla": "Eredeti",
+        "shuffled": "Összekevert",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Lordvessel elhelyezése"
+    },
+    "lordSouls": {
+      "label": "Lord Soul elhelyezése"
+    },
+    "difficulty": {
+      "label": "Tárgyak nehézsége",
+      "options": {
+        "fair": "Igazságos",
+        "unfair": "Igazságtalan",
+        "very-unfair": "Nagyon igazságtalan"
+      }
+    },
+    "soulItems": {
+      "label": "Lélektárgyak",
+      "options": {
+        "shuffled": "Összekeverve, mint a többi tárgy",
+        "replaced": "A kisebb lelkek más tárgyakká válnak",
+        "transposed": "A főnöklelkekből fegyver lehet"
+      }
+    },
+    "fashionSouls": {
+      "label": "Páncélszettek szétválasztása"
+    },
+    "laundromat": {
+      "label": "NPC-öltözékek"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Ellenségek randomizálása"
+    },
+    "regular": {
+      "label": "Normál ellenségek"
+    },
+    "scaling": {
+      "label": "Ellenségek erősségének skálázása",
+      "options": {
+        "vanilla": "Saját erő",
+        "area": "Területenként",
+        "progressive": "Fokozatos"
+      }
+    },
+    "algorithm": {
+      "label": "Elhelyezési módszer",
+      "options": {
+        "sampling-v1": "Csere kiválasztása minden pozícióhoz",
+        "permutation-v1": "A meglévő ellenségek összekeverése"
+      }
+    },
+    "replacementChance": {
+      "label": "Csere esélye"
+    },
+    "normalReplacement": {
+      "label": "Normál ellenségek helyére kerül",
+      "options": {
+        "none": "Semmi (maradnak)",
+        "normals": "Csak normál ellenségek",
+        "bosses": "Csak főnökök",
+        "both": "Főnökök vagy normál ellenségek"
+      }
+    },
+    "fit": {
+      "label": "Cserék mérete",
+      "options": {
+        "fits": "Csak ahol elférnek",
+        "anywhere": "Bárhol",
+        "anywhere-except-npcs": "Bárhol, az NPC-pozíciók kivételével"
+      }
+    },
+    "difficultyMode": {
+      "label": "Nehézség illesztése",
+      "options": {
+        "curve-easy-asylum": "Hasonló nehézség, könnyű Asylum",
+        "curve": "Hasonló nehézség",
+        "random-easy-asylum": "Véletlenszerű, könnyű Asylum",
+        "random": "Teljesen véletlenszerű"
+      }
+    },
+    "strictness": {
+      "label": "Illesztés szigorúsága",
+      "options": {
+        "strict": "Szigorú",
+        "loose": "Kissé laza",
+        "very-loose": "Nagyon laza"
+      }
+    },
+    "typeReplacement": {
+      "label": "Csere fajta szerint",
+      "options": {
+        "enabled": "Azonos csere minden fajtának",
+        "enabled-except-roaming-bosses": "Azonos, a kóborló főnökök kivételével",
+        "disabled": "Minden pozíció külön"
+      }
+    },
+    "customPool": {
+      "label": "Egyéni ellenségkészlet"
+    },
+    "bosses": {
+      "label": "Főnökök randomizálása"
+    },
+    "bossReplacement": {
+      "label": "Főnökök cseréje",
+      "options": {
+        "classic": "Keverés az arénák között",
+        "bosses": "Véletlenszerű főnökök",
+        "normals": "Normál ellenség a korai harcokban",
+        "both": "Főnökök vagy normál ellenségek"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Normál ellenség esélye főnök helyén"
+    },
+    "uniqueBosses": {
+      "label": "Először minden főnök egyszer"
+    },
+    "bossChanceNormal": {
+      "label": "Főnök esélye normál ellenség helyén"
+    },
+    "roamingSouls": {
+      "label": "Kóborló főnökök lelkei"
+    },
+    "roamingDead": {
+      "label": "A kóborló főnökök halottak maradnak"
+    },
+    "mimics": {
+      "label": "Mimic ellenségek cseréje"
+    },
+    "hostileNpcs": {
+      "label": "Ellenséges NPC-k"
+    },
+    "mosquitoes": {
+      "label": "Újraéledő szúnyogok cseréje"
+    },
+    "sameEnemy": {
+      "label": "Azonos fajtájú csere tiltása"
+    },
+    "pinwheel": {
+      "label": "Pinwheel marad, a klónjai cserélődnek"
+    },
+    "gargoyle": {
+      "label": "Második Bell Gargoyle",
+      "options": {
+        "replace": "Csere másik főnökre",
+        "keep": "Marad",
+        "single-boss": "Eltávolítás (a korábbi DS1TR viselkedése)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn mint cserefőnök",
+      "options": {
+        "strong": "Ritka (85%-ban elvetve)",
+        "medium": "Kevésbé ritka (60%-ban elvetve)",
+        "none": "Nincs korlát"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Átjárók és ködkapuk randomizálása"
+    },
+    "traversable": {
+      "label": "Normál ködkapuk"
+    },
+    "bossFogs": {
+      "label": "Főnökharcok ködkapui"
+    },
+    "warps": {
+      "label": "Teleportok a helyszínek között"
+    },
+    "majorPvp": {
+      "label": "Jelentős PvP ködkapuk"
+    },
+    "minorPvp": {
+      "label": "Kisebb PvP ködkapuk"
+    },
+    "lordvesselGates": {
+      "label": "Arany ködkapuk (Lordvessel)"
+    },
+    "randomStart": {
+      "label": "Véletlenszerű kezdés"
+    },
+    "disconnected": {
+      "label": "Szétválasztott ködkapuk"
+    },
+    "noFall": {
+      "label": "Esés nélküli Bed of Chaos"
+    },
+    "scaling": {
+      "label": "Erősség a kezdőponttól való távolság szerint"
+    },
+    "glitched": {
+      "label": "Átugrások és glitchek engedélyezése"
+    },
+    "requireLordSouls": {
+      "label": "Lord Soul megkövetelése"
+    },
+    "pacifist": {
+      "label": "Pacifista mód"
+    },
+    "gameLanguage": {
+      "label": "Ködkapu-üzenetek nyelve",
+      "options": {
+        "ENGLISH": "Angol",
+        "FRENCH": "Francia",
+        "GERMAN": "Német",
+        "ITALIAN": "Olasz",
+        "JAPANESE": "Japán",
+        "KOREAN": "Koreai",
+        "NSPANISH": "Latin-amerikai spanyol",
+        "POLISH": "Lengyel",
+        "PORTUGUESE": "Portugál",
+        "RUSSIAN": "Orosz",
+        "SCHINESE": "Egyszerűsített kínai",
+        "SPANISH": "Spanyol",
+        "TCHINESE": "Hagyományos kínai"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "DLC-tartalom bevonása"
+    },
+    "spoiler": {
+      "label": "Spoilerfájl mentése"
+    }
+  }
+}

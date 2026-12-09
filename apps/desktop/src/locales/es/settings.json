@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Aleatorización de objetos"
+    },
+    "worldItems": {
+      "label": "Objetos del mapa"
+    },
+    "progressionLogic": {
+      "label": "Proteger regalos y artículos de tienda de progreso"
+    },
+    "npcGifts": {
+      "label": "Regalos de NPC"
+    },
+    "enemyDrops": {
+      "label": "Botín de enemigos"
+    },
+    "guaranteedDrops": {
+      "label": "Botín garantizado de enemigos"
+    },
+    "shops": {
+      "label": "Tiendas"
+    },
+    "startingClass": {
+      "label": "Estadísticas de clase inicial"
+    },
+    "startingEquipment": {
+      "label": "Equipo inicial"
+    },
+    "startingItems": {
+      "label": "Tipos de arma iniciales",
+      "options": {
+        "shield-1h": "Escudo y arma de una mano",
+        "shield-2h": "Escudo y arma de una o dos manos",
+        "mixed-pool": "Cualquier arma en la mano izquierda"
+      }
+    },
+    "keyPlacement": {
+      "label": "Colocación de llaves",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Mezclada",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Colocación de la Vasija del Señor"
+    },
+    "lordSouls": {
+      "label": "Colocación de Almas de Señor"
+    },
+    "difficulty": {
+      "label": "Dificultad de objetos",
+      "options": {
+        "fair": "Justa",
+        "unfair": "Injusta",
+        "very-unfair": "Muy injusta"
+      }
+    },
+    "soulItems": {
+      "label": "Almas como objetos",
+      "options": {
+        "shuffled": "Mezcladas como otros objetos",
+        "replaced": "Las almas menores se convierten en otros objetos",
+        "transposed": "Las almas de jefe pueden convertirse en armas"
+      }
+    },
+    "fashionSouls": {
+      "label": "Separar conjuntos de armadura"
+    },
+    "laundromat": {
+      "label": "Atuendos de NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Aleatorización de enemigos"
+    },
+    "regular": {
+      "label": "Enemigos comunes"
+    },
+    "scaling": {
+      "label": "Escalado de la fuerza de enemigos",
+      "options": {
+        "vanilla": "Fuerza propia",
+        "area": "Por zona",
+        "progressive": "Progresivo"
+      }
+    },
+    "algorithm": {
+      "label": "Sistema de colocación",
+      "options": {
+        "sampling-v1": "Elegir un reemplazo para cada posición",
+        "permutation-v1": "Mezclar los enemigos existentes"
+      }
+    },
+    "replacementChance": {
+      "label": "Probabilidad de reemplazo"
+    },
+    "normalReplacement": {
+      "label": "Reemplazar enemigos comunes por",
+      "options": {
+        "none": "Nada (se quedan)",
+        "normals": "Solo enemigos comunes",
+        "bosses": "Solo jefes",
+        "both": "Jefes o enemigos comunes"
+      }
+    },
+    "fit": {
+      "label": "Tamaño de los reemplazos",
+      "options": {
+        "fits": "Solo donde caben",
+        "anywhere": "En cualquier lugar",
+        "anywhere-except-npcs": "En cualquier lugar, salvo posiciones de NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Correspondencia de dificultad",
+      "options": {
+        "curve-easy-asylum": "Dificultad comparable, Refugio fácil",
+        "curve": "Dificultad comparable",
+        "random-easy-asylum": "Aleatoria, Refugio fácil",
+        "random": "Totalmente aleatoria"
+      }
+    },
+    "strictness": {
+      "label": "Rigor de la correspondencia",
+      "options": {
+        "strict": "Estricta",
+        "loose": "Algo flexible",
+        "very-loose": "Muy flexible"
+      }
+    },
+    "typeReplacement": {
+      "label": "Reemplazo por tipo",
+      "options": {
+        "enabled": "Mismo reemplazo para cada tipo",
+        "enabled-except-roaming-bosses": "Igual, salvo jefes errantes",
+        "disabled": "Cada posición por separado"
+      }
+    },
+    "customPool": {
+      "label": "Conjunto personalizado de enemigos"
+    },
+    "bosses": {
+      "label": "Aleatorización de jefes"
+    },
+    "bossReplacement": {
+      "label": "Reemplazo de jefes",
+      "options": {
+        "classic": "Mezclar entre arenas",
+        "bosses": "Jefes aleatorios",
+        "normals": "Enemigo común en los primeros combates",
+        "both": "Jefes o enemigos comunes"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Probabilidad de reemplazar un jefe por un enemigo común"
+    },
+    "uniqueBosses": {
+      "label": "Usar primero cada jefe una vez"
+    },
+    "bossChanceNormal": {
+      "label": "Probabilidad de reemplazar un enemigo común por un jefe"
+    },
+    "roamingSouls": {
+      "label": "Almas de jefes errantes"
+    },
+    "roamingDead": {
+      "label": "Los jefes errantes no reaparecen"
+    },
+    "mimics": {
+      "label": "Reemplazar Mimics"
+    },
+    "hostileNpcs": {
+      "label": "NPC hostiles"
+    },
+    "mosquitoes": {
+      "label": "Reemplazar mosquitos que reaparecen"
+    },
+    "sameEnemy": {
+      "label": "No reemplazar por el mismo tipo"
+    },
+    "pinwheel": {
+      "label": "Mantener a Remolino, reemplazar a sus clones"
+    },
+    "gargoyle": {
+      "label": "Segunda Gárgola del campanario",
+      "options": {
+        "replace": "Reemplazar por otro jefe",
+        "keep": "Mantener",
+        "single-boss": "Quitar (comportamiento anterior de DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Gwyn como jefe de reemplazo",
+      "options": {
+        "strong": "Raro (se rechaza el 85 %)",
+        "medium": "Menos raro (se rechaza el 60 %)",
+        "none": "Sin límite"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Aleatorización de conexiones y niebla"
+    },
+    "traversable": {
+      "label": "Puertas de niebla comunes"
+    },
+    "bossFogs": {
+      "label": "Puertas de niebla de jefes"
+    },
+    "warps": {
+      "label": "Teletransportes entre ubicaciones"
+    },
+    "majorPvp": {
+      "label": "Puertas de niebla PvP principales"
+    },
+    "minorPvp": {
+      "label": "Puertas de niebla PvP secundarias"
+    },
+    "lordvesselGates": {
+      "label": "Puertas de niebla doradas de la Vasija del Señor"
+    },
+    "randomStart": {
+      "label": "Inicio aleatorio"
+    },
+    "disconnected": {
+      "label": "Puertas de niebla desconectadas"
+    },
+    "noFall": {
+      "label": "Lecho del caos sin caídas"
+    },
+    "scaling": {
+      "label": "Fuerza según la distancia al inicio"
+    },
+    "glitched": {
+      "label": "Permitir skips y glitches"
+    },
+    "requireLordSouls": {
+      "label": "Exigir Almas de Señor"
+    },
+    "pacifist": {
+      "label": "Modo pacifista"
+    },
+    "gameLanguage": {
+      "label": "Idioma de los mensajes de niebla",
+      "options": {
+        "ENGLISH": "Inglés",
+        "FRENCH": "Francés",
+        "GERMAN": "Alemán",
+        "ITALIAN": "Italiano",
+        "JAPANESE": "Japonés",
+        "KOREAN": "Coreano",
+        "NSPANISH": "Español (Latinoamérica)",
+        "POLISH": "Polaco",
+        "PORTUGUESE": "Portugués",
+        "RUSSIAN": "Ruso",
+        "SCHINESE": "Chino simplificado",
+        "SPANISH": "Español (España)",
+        "TCHINESE": "Chino tradicional"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Incluir contenido del DLC"
+    },
+    "spoiler": {
+      "label": "Guardar el archivo de spoilers"
+    }
+  }
+}

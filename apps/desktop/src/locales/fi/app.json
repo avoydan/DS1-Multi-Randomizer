@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Satunnaista esineet, viholliset ja sumuportit: Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer ei saanut moottoriaan käynnistettyä. Sulje ohjelma ja avaa se uudelleen; jos ongelma toistuu, lataa ohjelma uudelleen.",
+    "details": "Tiedot"
+  },
+  "sections": {
+    "game": "Peli"
+  },
+  "preset": {
+    "aria": "Asetusten esiasetus",
+    "placeholder": "Liitä tähän DS1TR-esiasetus tai vie nykyiset asetukset.",
+    "export": "Vie nykyiset asetukset",
+    "apply": "Ota esiasetus käyttöön",
+    "exported": "Esiasetus viety. Jaa nämä asetukset kopioimalla teksti.",
+    "applied": "Esiasetus otettu käyttöön. Tarkista asetukset ja napsauta sitten ”Luo maailma”.",
+    "resetDone": "Asetukset nollattu oletusarvoihin.",
+    "problemsLead": "Esiasetusta ei voitu ottaa käyttöön. Tekniset tiedot (englanniksi):"
+  },
+  "state": {
+    "vanilla": "Peli on alkuperäinen ja valmis satunnaistettavaksi.",
+    "active": "Satunnaistettu peli on asennettu. Palauta alkuperäinen peli ennen uuden luomista.",
+    "interrupted": "Aiempi muutos keskeytyi. Korjaa se napsauttamalla ”Palauta alkuperäinen peli”.",
+    "version-changed": "Dark Souls Remastered päivitettiin. Palauta alkuperäiset pelitiedostot ja yritä sitten uudelleen.",
+    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Vahvista ensin pelitiedostojen eheys Steam-ohjelmassa.",
+    "invalid": "Tämä kansio ei ole Dark Souls Remastered -asennus.",
+    "no-snapshot": "Tarkistetaan peliä…",
+    "looking": "Etsitään peliä…"
+  },
+  "phase": {
+    "generated": "Valmis asennettavaksi",
+    "applied": "Satunnaistettu peli",
+    "repair": "Korjaus tarvitaan",
+    "blocked": "Peli",
+    "working": "Käynnissä",
+    "ready": "Luo maailma"
+  },
+  "progress": {
+    "checking": "Tarkistetaan peliä",
+    "combined": "Satunnaistetaan esineitä ja vihollisia",
+    "fog": "Satunnaistetaan sumuportteja ja teleportteja",
+    "working": "Käynnissä"
+  },
+  "work": {
+    "working": "Käynnissä",
+    "applying": "Asennetaan satunnaistettua peliä",
+    "restoring": "Palautetaan alkuperäistä peliä",
+    "preparingFog": "Valmistellaan sumun satunnaistinta"
+  },
+  "progressAria": "Edistyminen",
+  "generationFailed": {
+    "title": "Maailmaa ei voitu luoda",
+    "exhausted": "Esineiden, vihollisten ja sumun satunnaistimet eivät löytäneet toimivaa asettelua millään yrityksellä.",
+    "hint": "Jokainen yritys käyttää uutta siementä. Yritä uudelleen tai muuta sumuasetuksia tai asetusta ”Avainten sijoittelu”.",
+    "worldKept": "Uutta maailmaa ei voitu luoda. Tällä hetkellä asennettu peli jäi ennalleen.",
+    "retry": "Yritä uudelleen"
+  },
+  "run": {
+    "randomize": "Luo maailma",
+    "chooseSettings": "Valitse asetukset ja napsauta sitten ”Luo maailma”.",
+    "readyTitle": "Satunnaistettu peli on valmis",
+    "seedAria": "Siemenkoodi",
+    "stale": "Asetuksia on muutettu tämän maailman luomisen jälkeen. ”Asenna peliin” asentaa yllä näkyvän maailman; ”Luo uudelleen” luo uuden.",
+    "apply": "Asenna peliin",
+    "randomizeAgain": "Luo uudelleen",
+    "restore": "Palauta alkuperäinen peli",
+    "restoreShared": "Palauta ja luo maailma",
+    "pendingRestore": "Jaetun maailman luomiseksi alkuperäinen peli on ensin palautettava. Maailma luodaan sen jälkeen automaattisesti.",
+    "pendingRepair": "Jaetun maailman luomiseksi peli on ensin korjattava. Maailma luodaan sen jälkeen automaattisesti.",
+    "pendingBlocked": "Jaettu maailma luodaan heti, kun peli on valmis."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered tarkistettu.",
+    "worldReady": "Satunnaistettu peli on valmis.",
+    "seedCopied": "Siemenkoodi kopioitu.",
+    "seedCopyFailed": "Valitse siemenkoodi ja kopioi se näppäinyhdistelmällä Ctrl+C.",
+    "planDone": "Prosessin suunnitelma luotu. Suunnitellut laajennukset pysyvät pois käytöstä, kunnes ne on toteutettu.",
+    "failed": "Jokin meni pieleen."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Satunnaistettu peli asennettu onnistuneesti.",
+      "sub": "Dark Souls Remastered voidaan nyt käynnistää."
+    },
+    "restored": {
+      "text": "Alkuperäinen peli palautettu onnistuneesti.",
+      "sub": "Dark Souls Remastered käyttää taas alkuperäisiä tiedostojaan."
+    }
+  },
+  "launch": {
+    "steam": "Käynnistetään Dark Souls Remastered Steam-ohjelman kautta…",
+    "executable": "Käynnistetään Dark Souls Remastered…",
+    "failed": "Dark Souls Remastered -peliä ei voitu käynnistää. Käynnistä se Steam-ohjelmasta.",
+    "noBridge": "Käynnistä Dark Souls Remastered Steam-ohjelmasta."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Tällä maailmalla ei ole spoilertiedostoa.",
+    "SPOILER_UNAVAILABLE": "Spoilertiedosto ei ole enää saatavilla. Luo se uudelleen painikkeella ”Luo tiedostot uudelleen”.",
+    "unreadable": "Spoilertiedostoa ei voitu lukea."
+  },
+  "advanced": {
+    "title": "Työkalut",
+    "preview": "Esikatsele satunnaistuksen suunnitelmaa",
+    "checkAgain": "Tarkista pelitiedostot uudelleen",
+    "internalSeed": "Sisäinen pääsiemen: {{seed}} - luontiprofiili: {{profile}}",
+    "files_one": "Tiedostot: {{path}} ({{count}} tiedosto)",
+    "files_other": "Tiedostot: {{path}} ({{count}} tiedostoa)",
+    "detailsAria": "Tiedot",
+    "nothing": "Ei vielä mitään näytettävää."
+  },
+  "plan": {
+    "title": "Prosessin esikatselu",
+    "behaviorsAria": "Valittujen asetusten vaikutukset",
+    "disabled": "pois käytöstä"
+  },
+  "legal": {
+    "eyebrow": "TIETOJA JA LAKIASIAT",
+    "title": "Vapaa ohjelmisto lisenssillä GPL-3.0-only",
+    "copyright": "Copyright © 2026 DS1 Multi Randomizer -projektin tekijät. Tälle ohjelmalle ei anneta minkäänlaista takuuta. Sitä saa levittää edelleen ja muokata GNU GPL -lisenssin version 3 ehdoilla. Vastaava lähdekoodi ja täysi lisenssiteksti seuraavat jokaista julkaisua.",
+    "disclaimer": "Tällä epävirallisella projektilla ei ole yhteyttä yhtiöihin FromSoftware tai Bandai Namco Entertainment. Käytä vain omaan pelikopioon ja pelaa muokatulla pelidatalla vain offline-tilassa.",
+    "readLicense": "Lue GNU GPL v3 -lisenssi"
+  },
+  "nav": {
+    "label": "Navigointi",
+    "game": "Peli",
+    "transfer": "Asetusten siirto",
+    "settings": "Ohjelman asetukset",
+    "about": "Tietoja",
+    "version": "Versio {{version}}",
+    "saved": "Omat asetukset",
+    "transferNote": "Tuonti / vienti"
+  },
+  "basic": {
+    "output": {
+      "warning": "Tiedosto voi paljastaa tärkeiden esineiden, pomojen ja siirtymien sijainnit. Avaa se vain, jos tulos kiinnostaa."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Omat asetukset",
+      "note": "Nykyiset asetukset, joita voi nollata, viedä ja jakaa.",
+      "currentTitle": "Nykyiset asetukset",
+      "explain": "Näkymän ”Peli” asetukset ovat nykyiset asetukset. Vie ne tekstinä näkymässä ”Asetusten siirto” tai nollaa suositeltuihin asetuksiin täällä.",
+      "reset": "Nollaa suositeltuihin asetuksiin",
+      "back": "Takaisin peliin",
+      "differenceTitle": "Esiasetus vai siemenkoodi?",
+      "presetTerm": "Esiasetus",
+      "presetText": "Vain asetukset. Esiasetuksen käyttöönotto muuttaa valintoja eikä luo mitään; jokainen sen jälkeinen luonti tekee uuden maailman uudella satunnaisella siemenellä.",
+      "seedTerm": "Siemenkoodi",
+      "seedText": "Yksi tarkka maailma: asetukset ja siemen yhdessä. Siemenkoodin lataaminen asettaa sen asetukset valintoihin ja luo saman maailman heti."
+    },
+    "transfer": {
+      "title": "Asetusten siirto",
+      "note": "Siirrä asetukset tietokoneiden välillä tekstinä tai jaa ja lataa tarkka maailma siemenkoodilla.",
+      "noSeed": "Esiasetus ei sisällä koskaan siementä, joten se ei koskaan luo uudelleen tiettyä maailmaa. Käytä siihen siemenkoodia.",
+      "textTitle": "Asetukset tekstinä"
+    },
+    "seed": {
+      "title": "Siemenkoodi",
+      "note": "Jaa tarkka maailma tai luo sellainen uudelleen.",
+      "currentTitle": "Nykyinen maailma",
+      "none": "Maailmaa ei ole vielä luotu. Kun maailma on luotu, sen siemenkoodi näkyy tässä.",
+      "loadTitle": "Lataa siemenkoodi",
+      "loadExplain": "Liitä koodi. Sen asetukset asetetaan näkymän ”Peli” valintoihin ja maailma luodaan automaattisesti (alkuperäinen peli palautetaan ensin tarvittaessa).",
+      "whatTitle": "Mitä siemenkoodi sisältää",
+      "whatText": "Siemenkoodi sisältää luontiprofiilin, pääsiemenen ja jokaisen maailman ratkaisevan asetuksen. Siinä ei ole ohjelman kieltä, avoinna olevaa asetusvälilehteä eikä pelikansiota. Sama koodi tekee saman maailman samalla luontiprofiililla."
+    },
+    "settings": {
+      "title": "Ohjelman asetukset",
+      "note": "Kieli ja työkalut.",
+      "languageTitle": "Kieli",
+      "languageNote": "Ohjelman kieli. Se ei koskaan muuta maailmaa eikä kuulu siemenkoodiin.",
+      "gameConveniencesTitle": "Pelin apuasetukset",
+      "gameConveniencesNote": "Paikalliset käynnistimen asetukset. Ne eivät vaikuta maailman luontiin eivätkä siemenkoodeihin.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Tarvitseeko vähän apua koko ”git gud” -hommaan? Uudet hahmot aloittavat järjettömän ylivoimaisina, jotta satunnaistettuja maailmoja voi tutkia murehtimatta taistelun etenemisestä. Tämä ei vaikuta satunnaistettuun maailmaan eikä siemenkoodiin.",
+      "skillIssueOverrideNote": "Skill Issue Mode ohittaa saadut aloitusarvot, varusteet ja esineet (se lisää esineet Skull Lantern ja Sunlight Maggot, Pinwheel-naamiot, ylimääräisiä sormuksia sekä pinoittain parannus- ja apukulutustarvikkeita, jotka annetaan kerran alussa). Asetusten ”Luokkien aloitusarvot”, ”Aloitusvarusteet” ja ”Aloitusaseiden tyypit” tallennetut arvot säilyvät."
+    },
+    "about": {
+      "title": "Tietoja",
+      "version": "Versio {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Asetusluokat",
+    "items": "Esineet",
+    "combat": "Viholliset ja pomot",
+    "transitions": "Siirtymät ja sumu",
+    "world": "Maailma ja tulos",
+    "keys": "Avaimet ja edistys",
+    "extras": "Lisävalinnat"
+  },
+  "banner": {
+    "items": "Esineiden satunnaistus, niiden sijoittelu ja sisältö.",
+    "combat": "Tavalliset viholliset, niiden paikkojen täyttäjät ja areenoiden pomot.",
+    "transitions": "Alueiden välisten siirtymien ja sumuporttien satunnaistus sekä niihin liittyvät säännöt.",
+    "world": "Maailman yleiset säännöt sekä tuloksen luonti ja esikatselu.",
+    "keys": "Avainesineet, etenemisen vaatimukset ja avaukset.",
+    "progress": "Läpäisyehdot, vaatimukset ja etenemislogiikka.",
+    "extras": "Lisävalinnat, apuasetukset ja epästandardit muutokset."
+  },
+  "panels": {
+    "advancedTitle": "Tarkemmat asetukset",
+    "advancedNote": "Lisää hallintaa ja yksityiskohtaisia sääntöjä.",
+    "changed_one": "{{count}} muutettu",
+    "changed_other": "{{count}} muutettua",
+    "combatRegular": "Tavalliset viholliset",
+    "combatBosses": "Pomot",
+    "itemsWhat": "Satunnaistettavat asiat",
+    "transitionsGates": "Siirtymien lajit",
+    "worldOutput": "Tulos ja säännöt",
+    "worldSummary": "Nykyinen maailma",
+    "keysKeys": "Avainesineet",
+    "keysProgress": "Edistys",
+    "extrasClassic": "Klassiset valinnat",
+    "extrasGame": "Pelaaminen",
+    "nothingHere": "Täällä ei ole nyt mitään asetettavaa."
+  },
+  "reveal": {
+    "masterOff": "Sen valinnat näkyvät, kun ”{{setting}}” on päällä.",
+    "blockedBy": "Ei vielä näkyvissä: {{reason}}",
+    "open": "Avaa: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Vihje",
+    "seedLabel": "Siemen: {{seed}}"
+  },
+  "history": {}
+}

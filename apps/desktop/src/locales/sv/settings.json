@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Slumpning av föremål"
+    },
+    "worldItems": {
+      "label": "Föremål i spelvärlden"
+    },
+    "progressionLogic": {
+      "label": "Skydda progressionsgåvor och butiksvaror"
+    },
+    "npcGifts": {
+      "label": "NPC-gåvor"
+    },
+    "enemyDrops": {
+      "label": "Fiendedroppar"
+    },
+    "guaranteedDrops": {
+      "label": "Garanterade fiendedroppar"
+    },
+    "shops": {
+      "label": "Butiker"
+    },
+    "startingClass": {
+      "label": "Klassernas startvärden"
+    },
+    "startingEquipment": {
+      "label": "Startutrustning"
+    },
+    "startingItems": {
+      "label": "Typer av startvapen",
+      "options": {
+        "shield-1h": "Sköld och enhandsvapen",
+        "shield-2h": "Sköld och en- eller tvåhandsvapen",
+        "mixed-pool": "Valfritt vapen i vänster hand"
+      }
+    },
+    "keyPlacement": {
+      "label": "Nyckelplacering",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Blandad",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Placering av Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Placering av Lord Soul"
+    },
+    "difficulty": {
+      "label": "Föremålens svårighetsgrad",
+      "options": {
+        "fair": "Rättvis",
+        "unfair": "Orättvis",
+        "very-unfair": "Mycket orättvis"
+      }
+    },
+    "soulItems": {
+      "label": "Souls som föremål",
+      "options": {
+        "shuffled": "Blandas som andra föremål",
+        "replaced": "Mindre souls blir andra föremål",
+        "transposed": "Boss souls kan bli vapen"
+      }
+    },
+    "fashionSouls": {
+      "label": "Dela upp rustningsset"
+    },
+    "laundromat": {
+      "label": "NPC-utstyrsel"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Slumpning av fiender"
+    },
+    "regular": {
+      "label": "Vanliga fiender"
+    },
+    "scaling": {
+      "label": "Skalning av fienders styrka",
+      "options": {
+        "vanilla": "Egen styrka",
+        "area": "Per område",
+        "progressive": "Progressiv"
+      }
+    },
+    "algorithm": {
+      "label": "Placeringsmetod",
+      "options": {
+        "sampling-v1": "Välj ersättare för varje position",
+        "permutation-v1": "Blanda befintliga fiender"
+      }
+    },
+    "replacementChance": {
+      "label": "Ersättningschans"
+    },
+    "normalReplacement": {
+      "label": "Ersätt vanliga fiender med",
+      "options": {
+        "none": "Ingenting (de stannar)",
+        "normals": "Bara vanliga fiender",
+        "bosses": "Bara bossar",
+        "both": "Bossar eller vanliga fiender"
+      }
+    },
+    "fit": {
+      "label": "Ersättarnas storlek",
+      "options": {
+        "fits": "Bara där de ryms",
+        "anywhere": "Var som helst",
+        "anywhere-except-npcs": "Var som helst utom NPC-positioner"
+      }
+    },
+    "difficultyMode": {
+      "label": "Svårighetsanpassning",
+      "options": {
+        "curve-easy-asylum": "Jämförbar svårighet, lätt Asylum",
+        "curve": "Jämförbar svårighet",
+        "random-easy-asylum": "Slumpmässig, lätt Asylum",
+        "random": "Helt slumpmässig"
+      }
+    },
+    "strictness": {
+      "label": "Strikthet i matchningen",
+      "options": {
+        "strict": "Strikt",
+        "loose": "Lite lös",
+        "very-loose": "Mycket lös"
+      }
+    },
+    "typeReplacement": {
+      "label": "Ersätt per typ",
+      "options": {
+        "enabled": "Samma ersättare för varje typ",
+        "enabled-except-roaming-bosses": "Samma, utom vandrande bossar",
+        "disabled": "Varje position för sig"
+      }
+    },
+    "customPool": {
+      "label": "Egen fiendepool"
+    },
+    "bosses": {
+      "label": "Slumpning av bossar"
+    },
+    "bossReplacement": {
+      "label": "Ersättning av bossar",
+      "options": {
+        "classic": "Blanda mellan arenor",
+        "bosses": "Slumpade bossar",
+        "normals": "Vanlig fiende i tidiga strider",
+        "both": "Bossar eller vanliga fiender"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Chans att ersätta en boss med en vanlig fiende"
+    },
+    "uniqueBosses": {
+      "label": "Använd varje boss en gång först"
+    },
+    "bossChanceNormal": {
+      "label": "Chans att ersätta en vanlig fiende med en boss"
+    },
+    "roamingSouls": {
+      "label": "Souls från vandrande bossar"
+    },
+    "roamingDead": {
+      "label": "Vandrande bossar förblir döda"
+    },
+    "mimics": {
+      "label": "Ersätt Mimics"
+    },
+    "hostileNpcs": {
+      "label": "Fientliga NPC:er"
+    },
+    "mosquitoes": {
+      "label": "Ersätt myggor som återuppstår"
+    },
+    "sameEnemy": {
+      "label": "Ingen ersättning av samma typ"
+    },
+    "pinwheel": {
+      "label": "Behåll Pinwheel, ersätt klonerna"
+    },
+    "gargoyle": {
+      "label": "Andra Bell Gargoyle",
+      "options": {
+        "replace": "Ersätt med en annan boss",
+        "keep": "Behåll",
+        "single-boss": "Ta bort (tidigare DS1TR-beteende)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn som ersättningsboss",
+      "options": {
+        "strong": "Sällsynt (avvisas 85 %)",
+        "medium": "Mindre sällsynt (avvisas 60 %)",
+        "none": "Ingen begränsning"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Slumpning av övergångar och dimma"
+    },
+    "traversable": {
+      "label": "Vanliga dimportar"
+    },
+    "bossFogs": {
+      "label": "Bossarenornas dimportar"
+    },
+    "warps": {
+      "label": "Teleportar mellan platser"
+    },
+    "majorPvp": {
+      "label": "Större PvP-dimportar"
+    },
+    "minorPvp": {
+      "label": "Mindre PvP-dimportar"
+    },
+    "lordvesselGates": {
+      "label": "Gyllene dimportar för Lordvessel"
+    },
+    "randomStart": {
+      "label": "Slumpmässig start"
+    },
+    "disconnected": {
+      "label": "Oparade dimportar"
+    },
+    "noFall": {
+      "label": "Bed of Chaos utan fall"
+    },
+    "scaling": {
+      "label": "Styrka efter avstånd från starten"
+    },
+    "glitched": {
+      "label": "Tillåt skippar och glitchar"
+    },
+    "requireLordSouls": {
+      "label": "Kräv Lord Souls"
+    },
+    "pacifist": {
+      "label": "Pacifistläge"
+    },
+    "gameLanguage": {
+      "label": "Språk för dimmeddelanden",
+      "options": {
+        "ENGLISH": "Engelska",
+        "FRENCH": "Franska",
+        "GERMAN": "Tyska",
+        "ITALIAN": "Italienska",
+        "JAPANESE": "Japanska",
+        "KOREAN": "Koreanska",
+        "NSPANISH": "Latinamerikansk spanska",
+        "POLISH": "Polska",
+        "PORTUGUESE": "Portugisiska",
+        "RUSSIAN": "Ryska",
+        "SCHINESE": "Förenklad kinesiska",
+        "SPANISH": "Spanska",
+        "TCHINESE": "Traditionell kinesiska"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Ta med DLC-innehåll"
+    },
+    "spoiler": {
+      "label": "Spara spoilerfilen"
+    }
+  }
+}

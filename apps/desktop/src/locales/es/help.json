@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Explicar: {{name}}",
+    "panelTitle": "Acerca de esta opción",
+    "panelEmpty": "Pasa el cursor sobre el ? junto a una opción para ver una explicación breve, o haz clic en él para ver la completa.",
+    "close": "Cerrar",
+    "what": "¿Qué hace?",
+    "affects": "¿Qué afecta?",
+    "limits": "Límites y dependencias",
+    "example": "Ejemplo",
+    "important": "Importante",
+    "choices": "Valores posibles",
+    "evidencePartial": "Basado en cómo trata esta opción el propio código del aleatorizador de niebla; el efecto exacto en el juego no se observó aquí.",
+    "selected": "Seleccionado",
+    "unavailable": "No disponible",
+    "jumpToSetting": "Ir a: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Activa “Aleatorización de objetos” para cambiar esta opción.",
+    "enemiesOff": "Activa “Aleatorización de enemigos” para cambiar esta opción.",
+    "regularEnemiesOff": "Activa “Enemigos comunes” para cambiar esta opción.",
+    "bossesOff": "Activa “Aleatorización de jefes” para cambiar esta opción.",
+    "fogOff": "Activa “Aleatorización de conexiones y niebla” para cambiar esta opción.",
+    "needsWorldItems": "Activa “Objetos del mapa” para cambiar esta opción.",
+    "needsSoulPool": "Necesita al menos una de estas opciones: “Objetos del mapa”, “Regalos de NPC”, “Botín de enemigos”.",
+    "needsStartingEquipment": "Activa “Equipo inicial” para cambiar esta opción.",
+    "needsKeyPlacement": "Elige una “Colocación de llaves” distinta de “Original” para cambiar esta opción.",
+    "racePlusFair": "“Race Mode +” siempre es “Justa”.",
+    "samplingOnly": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”.",
+    "needsCurve": "Solo se usa cuando “Correspondencia de dificultad” está en uno de los modos de dificultad comparable.",
+    "needsRoamingMode": "Pon “Reemplazar enemigos comunes por” en “Solo jefes” o en “Jefes o enemigos comunes”.",
+    "needsBothNormalMode": "Pon “Reemplazar enemigos comunes por” en “Jefes o enemigos comunes”.",
+    "needsBossDraw": "Pon “Reemplazo de jefes” en “Jefes aleatorios” o en “Jefes o enemigos comunes”.",
+    "needsBossBothMode": "Pon “Reemplazo de jefes” en “Jefes o enemigos comunes”.",
+    "needsNormalEnemiesMode": "Pon “Reemplazar enemigos comunes por” en “Solo enemigos comunes” o en “Jefes o enemigos comunes”.",
+    "customPoolActive": "No está disponible junto con un conjunto personalizado de enemigos.",
+    "dlcWithFog": "El aleatorizador de niebla siempre incluye las zonas del DLC, así que esta opción se mantiene activada mientras el aleatorizador de niebla lo esté.",
+    "warnKeysNeedWorldItems": "“Colocación de llaves” necesita “Objetos del mapa”: actívala o no se podrá crear el mundo.",
+    "warnRandomStart": "Un inicio aleatorio necesita que se aleatoricen las puertas de niebla comunes o las de jefes."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Mueve objetos de sitio: lo que hay en el mapa y, si los activas, regalos, botín y mercancía de las tiendas.",
+        "what": "El interruptor general de todas las opciones de objetos. Si está desactivado, no se mueve ningún objeto y ninguna opción de objetos hace nada.",
+        "affects": "Objetos del mapa, regalos de NPC, botín de enemigos, tiendas, clases y equipo iniciales, atuendos de NPC, colocación de llaves y dificultad de objetos.",
+        "limits": "Solo tiene efecto junto con al menos una de las opciones que están debajo. “Colocación de llaves” también necesita “Objetos del mapa”."
+      },
+      "worldItems": {
+        "short": "Mezcla lo que hay en el suelo, en cofres y en cadáveres.",
+        "what": "El contenido de los puntos de recogida de objetos repartidos por los mapas (lo que recoges del suelo, de cofres y de cadáveres) se mezcla entre esos lugares, así que el objeto que encuentras en un sitio normalmente no es el que el juego original pone ahí.",
+        "affects": "Todos los puntos de recogida del mapa, salvo aquellos de los que depende la historia (esos se quedan donde están, salvo con una “Colocación de llaves” distinta de “Original”). No cambia lo que dan los NPC, lo que sueltan los enemigos ni lo que venden las tiendas: eso tiene sus propias opciones.",
+        "limits": "“Colocación de llaves”, “Separar conjuntos de armadura” y las opciones de almas necesitan esta opción.",
+        "example": "Las Calaveras seductoras que hay en la Parroquia de los no muertos pueden aparecer, en cambio, en los Archivos del Duque."
+      },
+      "progressionLogic": {
+        "short": "Mantiene donde los pone el juego el regalo de la Vasija del Señor, el de la Llave del sello y los artículos de tienda ligados a la historia.",
+        "what": "Mientras “Regalos de NPC” o “Tiendas” se mezclan, los dos regalos de los que depende la historia (la Vasija del Señor de Gwynevere y la Llave del sello) no se añaden al conjunto de objetos, y los artículos de tienda que desbloquea un evento de la historia se quedan donde están. Una lista fija de artículos seguros, como la Humanidad, sí se sigue mezclando.",
+        "affects": "Solo los conjuntos de “Regalos de NPC” y “Tiendas”.",
+        "limits": "No hace nada si “Regalos de NPC” y “Tiendas” están desactivados. No es lo que mantiene seguras las llaves del mapa: eso lo hacen las reglas de los objetos del mapa y “Colocación de llaves”."
+      },
+      "npcGifts": {
+        "short": "Mezcla en el conjunto de objetos los que te dan los NPC.",
+        "what": "Los objetos que entregan los NPC (unos veinte regalos) se suman al conjunto de objetos: un NPC puede dar un objeto distinto y el regalo original puede aparecer en otro sitio.",
+        "affects": "Los regalos que dan los NPC mediante conversaciones o eventos.",
+        "limits": "La Vasija del Señor y la Llave del sello se quedan como están mientras “Proteger regalos y artículos de tienda de progreso” esté activada."
+      },
+      "enemyDrops": {
+        "short": "Mezcla en el conjunto de objetos lo que sueltan los enemigos al morir.",
+        "what": "Los objetos que pueden soltar los enemigos se suman al conjunto de objetos: matar a un enemigo puede dar un objeto distinto y el botín original puede aparecer en otro sitio.",
+        "affects": "El botín de objetos de los enemigos (no las almas que dan).",
+        "limits": "Esta opción no cambia la probabilidad de que se suelte algo. Para eso usa “Botín garantizado de enemigos”."
+      },
+      "guaranteedDrops": {
+        "short": "Hace que los enemigos que tienen botín siempre suelten uno de sus objetos.",
+        "what": "Las probabilidades de objeto de todos los botines de enemigos del juego se escalan hasta sumar un 100 %, así que un enemigo con tabla de botín nunca se queda sin soltar nada.",
+        "affects": "Todas las tablas de botín de enemigos, esté o no activada “Botín de enemigos”. No cambia qué objetos hay en las tablas.",
+        "limits": "Necesita “Aleatorización de objetos” activada."
+      },
+      "shops": {
+        "short": "Mezcla en el conjunto de objetos la mercancía de las tiendas de NPC.",
+        "what": "Los artículos y el equipo que venden los mercaderes NPC se suman al conjunto de objetos: una tienda puede vender otras cosas y lo que vendía puede aparecer en otro sitio. Las flechas, los virotes y los objetos arrojadizos se quedan como mercancía de tienda.",
+        "affects": "Los inventarios de los mercaderes.",
+        "limits": "Los artículos que desbloquean eventos de la historia se quedan donde están mientras “Proteger regalos y artículos de tienda de progreso” esté activada. Con “Incluir contenido del DLC” desactivada, los mercaderes del DLC no se tocan."
+      },
+      "startingClass": {
+        "short": "Da a cada clase las estadísticas iniciales de otra clase.",
+        "what": "Las estadísticas iniciales (nivel y atributos) de las clases se mezclan entre ellas, de modo que ninguna conserva las suyas.",
+        "affects": "Las estadísticas con las que empiezas al elegir una clase. Su equipo es otra opción aparte.",
+        "limits": "Necesita “Aleatorización de objetos” activada.",
+        "example": "El Guerrero puede empezar con los atributos del Hechicero."
+      },
+      "startingEquipment": {
+        "short": "Da a cada clase armas y armadura iniciales aleatorias.",
+        "what": "Cada clase recibe otras armas (un arma para la mano principal y un objeto para la mano izquierda; los Cazadores, Hechiceros, Pirománticos y Clérigos también un objeto especial) y otras cuatro piezas de armadura. Las armas se eligen para que la clase pueda usarlas con las estadísticas que acaba teniendo, y la armadura nunca se repite entre clases.",
+        "affects": "El equipo inicial de todas las clases (se recoge en el Refugio de los no muertos norte).",
+        "limits": "El tipo de armas depende de “Tipos de arma iniciales”. Funciona con o sin “Estadísticas de clase inicial”.",
+        "example": "El Guerrero puede empezar con otras armas y otra armadura distintas de las habituales."
+      },
+      "startingItems": {
+        "short": "Elige qué armas y escudos puede contener el equipo inicial.",
+        "what": "Solo se usa cuando “Equipo inicial” está activado. Decide lo exigente que puede ser el arma de la mano principal (lo que la clase puede manejar a una mano o a dos con su propia Fuerza) y si la mano izquierda lleva un escudo o puede llevar un arma.",
+        "affects": "Las armas y los escudos elegidos para el equipo inicial de las clases.",
+        "limits": "Está desactivada hasta que “Equipo inicial” esté activado: por sí sola no cambia nada.",
+        "choices": {
+          "shield-1h": "Arma principal que se puede usar a una mano con la Fuerza de la clase, y un escudo en la mano izquierda.",
+          "shield-2h": "El arma principal puede requerir las dos manos (hasta 1,5 veces la Fuerza de la clase), y un escudo en la mano izquierda.",
+          "mixed-pool": "Igual que la anterior, pero la mano izquierda puede llevar cualquier arma que la clase pueda usar, no solo un escudo."
+        }
+      },
+      "keyPlacement": {
+        "short": "Decide si se mueven las llaves que abren el mundo.",
+        "what": "Las llaves son los objetos que el mundo necesita para avanzar (por ejemplo, la Llave del sótano, la Llave maestra y el Emblema de Artorias). Los modos las mueven a otros puntos de recogida del mapa y comprueban el resultado para que todas las zonas sigan siendo accesibles y se pueda llegar al Altar del Enlace del Fuego.",
+        "affects": "La colocación de los objetos clave. “Dificultad de objetos”, “Colocación de la Vasija del Señor” y “Colocación de Almas de Señor” se apoyan en ella.",
+        "limits": "Necesita “Objetos del mapa”. “Race Mode +” siempre es “Justa”. Con el aleatorizador de niebla activado, “Race Mode +” se genera como “Race Mode”.",
+        "choices": {
+          "vanilla": "Todas las llaves se quedan donde las pone el juego.",
+          "shuffled": "Las llaves pasan a otros puntos de recogida; una comprobación de seguridad mantiene el mundo completable.",
+          "race": "Como “Mezclada”, pero las llaves y las brasas solo están en recompensas de jefe, cofres y los lugares donde normalmente están las llaves. Buena para carreras.",
+          "race-plus": "Como “Race Mode”, pero el mundo puede requerir skips y glitches (el Capra skip, el Seal skip…); sin ellos puedes quedarte bloqueado."
+        }
+      },
+      "lordvessel": {
+        "short": "Mueve la Vasija del Señor a otro punto de recogida.",
+        "what": "La Vasija del Señor entra en el reparto de llaves: está en otro punto de recogida del mapa y Gwynevere entrega en su lugar otro objeto del conjunto. El Altar del Enlace del Fuego sigue necesitando la Vasija del Señor en tu inventario.",
+        "affects": "La Vasija del Señor y el regalo de Gwynevere.",
+        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con las puertas de niebla doradas del aleatorizador de niebla."
+      },
+      "lordSouls": {
+        "short": "Mueve las cuatro Almas de Señor a otros puntos de recogida.",
+        "what": "Las cuatro Almas de Señor (Lecho del caos, Nito, Rey del Cementerio, Seath el Descamado y los Cuatro Reyes) entran en el reparto de llaves y pueden encontrarse en otro sitio. Son recompensas de jefe, así que los combates contra los jefes se quedan donde están.",
+        "affects": "Los puntos de recogida de las Almas de Señor y los objetos que están allí en su lugar.",
+        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con “Exigir Almas de Señor” del aleatorizador de niebla."
+      },
+      "difficulty": {
+        "short": "Cuánto se mantienen los buenos objetos fuera de los lugares fáciles.",
+        "what": "Solo decide cuál de los lugares permitidos prefiere un objeto; nunca puede hacer imposible terminar un mundo. “Justa” coloca los objetos en cualquier sitio con la misma probabilidad. “Injusta” mantiene los objetos deseables fuera de la vista. “Muy injusta” los oculta y rara vez los pone en las primeras zonas. DS1TR valora objetos y lugares con sus propias reglas a partir de los datos del juego, así que esto es una aproximación a la herramienta original.",
+        "affects": "Dónde se colocan los objetos de los conjuntos que has activado (mapa, regalos, botín, tiendas).",
+        "limits": "“Race Mode +” siempre es “Justa”.",
+        "choices": {
+          "fair": "Los objetos tienen la misma probabilidad de colocarse en cualquier sitio.",
+          "unfair": "Los objetos deseables no se colocan a la vista.",
+          "very-unfair": "Los objetos deseables se ocultan y rara vez están en las primeras zonas."
+        }
+      },
+      "soulItems": {
+        "short": "Qué pasa con las almas y las almas de jefe como objetos.",
+        "what": "Las almas que se pueden recoger (Alma de no muerto perdido y otras) y las almas de jefe también son objetos. Normalmente se mezclan como cualquier otro objeto.",
+        "affects": "Las almas como objetos de los conjuntos que has activado (mapa, regalos, botín).",
+        "limits": "Necesita al menos una de estas opciones: “Objetos del mapa”, “Regalos de NPC”, “Botín de enemigos”.",
+        "choices": {
+          "shuffled": "Las almas se mezclan como cualquier otro objeto.",
+          "replaced": "Las almas menores (del Alma de no muerto perdido al Alma de gran héroe) se convierten en otros consumibles antes de mezclar.",
+          "transposed": "Las almas de jefe entran en el conjunto y cada una tiene un 75 % de probabilidad de convertirse en un arma hecha con esa alma."
+        }
+      },
+      "fashionSouls": {
+        "short": "Activada: las piezas de armadura se encuentran por separado. Desactivada: los conjuntos completos se mantienen juntos.",
+        "what": "Activada, cada pieza de armadura se mezcla por su cuenta, así que un conjunto puede quedar repartido por muchos lugares. Desactivada, los conjuntos de armadura normales que hay en el mapa se intercambian como conjuntos completos entre los lugares que contienen un conjunto.",
+        "affects": "La armadura que se encuentra en el mapa.",
+        "limits": "Necesita “Objetos del mapa”. También cambia cómo se mezclan los atuendos de NPC cuando “Atuendos de NPC” está activada.",
+        "example": "Desactivada: el Vestido anticuado, los Guantes anticuados y la Falda anticuada, que están juntos en el Jardín Tenebroso, se quedan juntos como un conjunto en otro lugar."
+      },
+      "laundromat": {
+        "short": "Los NPC llevan piezas de armadura que usan otros NPC.",
+        "what": "Los personajes NPC llevan piezas de armadura que otros NPC ya usan, en lugar de sus conjuntos habituales. Solo cambian su aspecto y las estadísticas de su armadura. Con “Separar conjuntos de armadura” desactivada, cada NPC lleva un conjunto completo; activada, las piezas se mezclan. Las versiones huecas de los NPC conservan su aspecto.",
+        "affects": "El aspecto de los NPC. No cambia nada de lo que puedes recoger.",
+        "limits": "Necesita “Aleatorización de objetos” activada."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Sustituye enemigos del mapa por otros enemigos y jefes.",
+        "what": "El interruptor general de todas las opciones de enemigos y jefes. Si está desactivado, no se cambia ningún enemigo ni ningún jefe.",
+        "affects": "Enemigos comunes, jefes y todas sus opciones.",
+        "limits": "“Aleatorización de jefes” es otro interruptor, que está debajo de este."
+      },
+      "regular": {
+        "short": "Sustituye enemigos comunes por otros enemigos.",
+        "what": "Los enemigos comunes (los que no son jefes) se reemplazan según el sistema de colocación y las opciones que están debajo.",
+        "affects": "Todos los enemigos comunes del juego.",
+        "limits": "Necesita “Aleatorización de enemigos” activada."
+      },
+      "scaling": {
+        "short": "Cuánta fuerza tiene un enemigo reemplazado.",
+        "what": "Cuando se reemplaza un enemigo, esto decide si el enemigo nuevo conserva su propia vida y su propio daño o toma los del enemigo al que sustituye.",
+        "affects": "Los multiplicadores de vida y de daño de los enemigos reemplazados.",
+        "limits": "Necesita “Aleatorización de enemigos” activada.",
+        "choices": {
+          "vanilla": "El enemigo nuevo conserva su propia fuerza, así que un enemigo fuerte puede aparecer en una zona temprana.",
+          "area": "El enemigo nuevo toma la fuerza del enemigo que estaba allí antes.",
+          "progressive": "En esta versión es idéntico a “Por zona” (los archivos de juego generados son iguales byte por byte)."
+        }
+      },
+      "algorithm": {
+        "short": "Cómo se eligen los reemplazos.",
+        "what": "“Elegir un reemplazo para cada posición”: cada posición de enemigo elige por su cuenta un reemplazo compatible, lo que activa la probabilidad de reemplazo, la correspondencia, la dificultad, el reemplazo por tipo, el conjunto personalizado y las opciones de jefes; un tipo puede repetirse. “Mezclar los enemigos existentes”: el sistema clásico, mezcla entre lugares los enemigos que existen conservando su número; reproduce semillas antiguas.",
+        "affects": "Todas las opciones de las secciones de enemigos y jefes que necesitan este sistema de colocación.",
+        "limits": "Al cambiarlo, las opciones que dependen de él vuelven a sus valores habituales para ese sistema.",
+        "choices": {
+          "sampling-v1": "Cada posición elige por su cuenta un reemplazo compatible (recomendado). Activa las opciones de abajo.",
+          "permutation-v1": "Mezcla los enemigos existentes entre lugares conservando su número. Reproduce semillas antiguas."
+        }
+      },
+      "replacementChance": {
+        "short": "Con qué probabilidad se reemplaza cada posición de enemigo.",
+        "what": "La probabilidad de que una posición de enemigo común participe en el reemplazo. Se decide una vez por cada posición (una vez por cada tipo con “Reemplazo por tipo”), antes que nada, y no depende de lo que recibiría la posición. 100 % significa que toda posición participa; que luego cambie o no depende de las demás opciones (con “Solo jefes”, una posición se queda como está solo cuando un jefe no puede estar allí). Los enemigos comunes grandes (Titanite Demons, Drakes, Bounding Demons, las hydras y la Mass of Souls) participan con la misma probabilidad, cada uno como una sola posición junto con todas sus partes; con 0 % ninguno cambia.",
+        "affects": "Cuántos enemigos comunes se quedan como en el juego original.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”. El límite de 30 modelos de enemigo por mapa nunca empeora."
+      },
+      "normalReplacement": {
+        "short": "Qué reciben las posiciones de enemigo común.",
+        "what": "Decide qué recibe una posición de enemigo común que participa (consulta “Probabilidad de reemplazo”): solo enemigos comunes, solo jefes o cualquiera de los dos. Un jefe en una posición común recorre el mapa como un enemigo común (un jefe errante): no tiene barra de jefe, ni puerta de niebla, ni recompensa de combate, y solo suelta una parte de sus almas (“Almas de jefes errantes”). Los jefes que necesitan su propia arena (Lecho del caos, Descarga incesante, Gwyndolin, el Sol Oscuro, y Gwyn, Señor de la Ceniza) y los jefes de varios cuerpos nunca aparecen ahí.",
+        "affects": "Las posiciones de enemigos comunes, incluidos los enemigos comunes grandes como los Titanite Demons y los Drakes. Las opciones de los jefes errantes dependen de esta.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”. Con “Solo jefes”, una posición se queda como está, y nunca recibe en su lugar un enemigo común, solo cuando un jefe no puede estar allí: la posición está protegida (algunos enemigos pasivos, con guion o fantasma), el enemigo es uno grande formado por varias partes (las hydras, los Gargoyles de Anor Londo, el Hellkite del puente, la Mass of Souls), “Tamaño de los reemplazos” está en “Solo donde caben” y no cabe ningún jefe, el Refugio de los no muertos norte con un modo de correspondencia de Refugio fácil, las reglas de correspondencia o “No reemplazar por el mismo tipo” no dejan ningún jefe, o el mapa cargaría más de unos 30 modelos distintos (los jefes que ya están en el mapa se reutilizan, así que rara vez importa). No hay límite en el número de jefes de un mapa, y el mismo jefe puede aparecer muchas veces.",
+        "choices": {
+          "none": "Las posiciones de enemigo común no se reemplazan, ni tampoco las grandes (Titanite Demons, Drakes, Bounding Demons, hydras, la Mass of Souls).",
+          "normals": "Solo participan los enemigos comunes (el reemplazo habitual).",
+          "bosses": "Cada enemigo común seleccionado para el reemplazo recibe un jefe, tantos como posiciones haya, y el mismo jefe tantas veces como le toque. Una posición que no puede recibir un jefe de forma segura se queda como está.",
+          "both": "Cada posición que participa recibe un jefe con la probabilidad definida en la sección de jefes y, si no, un enemigo común. Con 100 %, a toda posición que participa se le ofrece un jefe; una posición que no puede recibirlo conserva el enemigo común elegido para ella."
+        }
+      },
+      "fit": {
+        "short": "Si un reemplazo puede ser más grande que la posición en la que está.",
+        "what": "“Solo donde caben” nunca pone un enemigo en una posición más pequeña que el propio enemigo; con “Solo jefes”, una posición demasiado pequeña para cualquier jefe se queda como está. “En cualquier lugar” permite cualquier tamaño, con más riesgo de que los enemigos atraviesen las paredes o se queden atascados.",
+        "affects": "Qué reemplazos puede recibir una posición.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”.",
+        "choices": {
+          "fits": "Un reemplazo nunca es más grande que la posición.",
+          "anywhere": "Cualquier tamaño puede estar en cualquier sitio.",
+          "anywhere-except-npcs": "Para los enemigos comunes es igual que “En cualquier lugar” (solo se diferencia en las posiciones de NPC, que nunca se reemplazan)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Si los reemplazos siguen la dificultad del lugar.",
+        "what": "Dificultad comparable: un enemigo común se reemplaza por otro de dificultad comparable (cuánto puede diferir lo define el rigor de la correspondencia). Aleatoria: cualquier enemigo en cualquier sitio. Refugio fácil (un modificador de los dos modos anteriores): las posiciones comunes del Refugio de los no muertos norte reciben solo los candidatos más fáciles, y todos los demás mapas siguen el modo con el que se combina. Los jefes nunca están entre los candidatos más fáciles, así que con “Solo jefes” el Refugio de los no muertos norte se queda como está (y tampoco recibe enemigos comunes). DS1TR deriva las clases de dificultad de las zonas y de la vida de los enemigos, así que son una aproximación a las originales.",
+        "affects": "Qué enemigo puede estar en cada sitio.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”.",
+        "choices": {
+          "curve-easy-asylum": "Dificultad comparable, y solo los enemigos más fáciles en el Refugio de los no muertos norte.",
+          "curve": "Dificultad comparable en todas partes.",
+          "random-easy-asylum": "Cualquier enemigo en cualquier sitio, salvo que el Refugio de los no muertos norte recibe solo los más fáciles.",
+          "random": "Cualquier enemigo en cualquier sitio, también en el Refugio de los no muertos norte."
+        }
+      },
+      "strictness": {
+        "short": "Cuánto puede alejarse un reemplazo de la dificultad original.",
+        "what": "Lo usan los modos de dificultad comparable. Estricta: casi siempre la misma clase de dificultad, los enemigos más difíciles son raros. Algo flexible: los enemigos más difíciles aparecen con más frecuencia. Muy flexible: cualquier dificultad puede aparecer en cualquier sitio.",
+        "affects": "La dificultad de los enemigos en cada zona.",
+        "limits": "Solo se usa con un modo de dificultad comparable.",
+        "choices": {
+          "strict": "Casi siempre la misma dificultad; las más difíciles son raras.",
+          "loose": "Los enemigos más difíciles aparecen con más frecuencia.",
+          "very-loose": "Cualquier dificultad puede aparecer en cualquier sitio."
+        }
+      },
+      "typeReplacement": {
+        "short": "Reemplaza todos los enemigos de un tipo de un mapa por el mismo tipo nuevo.",
+        "what": "Con “Mismo reemplazo para cada tipo”, todos los enemigos de un tipo en un mapa (todos los huecos de la Parroquia de los no muertos) se convierten en el mismo tipo nuevo, y dos tipos de un mismo mapa nunca reciben el mismo reemplazo. La probabilidad de reemplazo se aplica entonces al tipo. Con jefes en posiciones comunes, “Mismo reemplazo para cada tipo” da a todos los enemigos de un tipo el mismo jefe; la opción “Igual, salvo jefes errantes” deja que cada posición saque su propio jefe.",
+        "affects": "Lo uniformes que se ven los enemigos de un mapa.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”.",
+        "example": "Todos los huecos de la Parroquia se convierten en Balder Knights.",
+        "choices": {
+          "enabled": "Todos los enemigos de un tipo en un mapa reciben el mismo reemplazo.",
+          "enabled-except-roaming-bosses": "Como “Mismo reemplazo para cada tipo”, pero cada posición que recibe un jefe errante saca su propio jefe.",
+          "disabled": "Cada posición se reemplaza por separado."
+        }
+      },
+      "customPool": {
+        "short": "Limita qué enemigos pueden usarse como reemplazo.",
+        "what": "Elige los enemigos comunes que puede colocar el algoritmo de muestreo. Los enemigos que no selecciones nunca se quitan de su sitio; simplemente no se usan como reemplazo en otros lugares.",
+        "affects": "El conjunto de candidatos de reemplazo para los enemigos comunes.",
+        "limits": "Solo se usa con el sistema de colocación “Elegir un reemplazo para cada posición”. Elegir un conjunto personalizado desactiva “NPC hostiles”."
+      },
+      "bosses": {
+        "short": "Sustituye jefes por otros jefes.",
+        "what": "Los jefes se reemplazan según “Reemplazo de jefes”. Algunos combates contra jefes (los dragones, los jefes de varios cuerpos) solo se intercambian como grupos completos.",
+        "affects": "Todos los combates contra jefes.",
+        "limits": "Necesita “Aleatorización de enemigos” activada."
+      },
+      "bossReplacement": {
+        "short": "Cómo se llenan las arenas de jefe.",
+        "what": "“Mezclar entre arenas” intercambia los jefes entre las arenas de jefe. “Jefes aleatorios” deja que cada arena de un jefe de un solo cuerpo saque su propio reemplazo, así que un jefe puede aparecer más de una vez. Las dos opciones con enemigos comunes dejan que un enemigo común haga de cuerpo en tres combates iniciales (Demonio del Refugio, Demonio de Tauro, Demonio de Aries): el combate sigue siendo el del jefe (su barra de vida y su nombre, su puerta de niebla, lo que desbloquea y sus recompensas) y el enemigo común nunca vuelve.",
+        "affects": "Qué jefe o enemigo aparece en cada arena de jefe. Los dragones, Seath el Descamado, Priscilla, el Guardián del Santuario, las Gárgolas del campanario y el Demonio ciempiés mantienen la mezcla clásica.",
+        "limits": "Necesita “Aleatorización de jefes” y el sistema de colocación “Elegir un reemplazo para cada posición”. Gwyn, Señor de la Ceniza, sigue la opción “Gwyn como jefe de reemplazo”.",
+        "choices": {
+          "classic": "Los jefes se mezclan entre las arenas, como en versiones anteriores.",
+          "bosses": "Cada arena saca su propio jefe; un jefe puede aparecer más de una vez.",
+          "normals": "Los tres primeros combates reciben un enemigo común como cuerpo; todos los demás jefes siguen siendo ellos mismos.",
+          "both": "Esos tres combates pueden recibir un enemigo común; todas las demás arenas reciben un jefe aleatorio."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Con qué frecuencia una arena de jefe compatible recibe un enemigo común en lugar de un jefe.",
+        "what": "Controla la probabilidad de que una arena de jefe elegible reciba un enemigo común en lugar de un jefe aleatorizado.",
+        "affects": "Solo los combates compatibles contra el Demonio del Refugio, el Demonio de Tauro y el Demonio de Aries. Las demás arenas de jefe siguen recibiendo jefes aleatorizados.",
+        "important": "Aunque aparezca un enemigo común, el combate sigue funcionando como un combate de jefe, incluidas las mecánicas relevantes de la arena.",
+        "limits": "Requiere que el modo de reemplazo de jefes permita tanto jefes como enemigos comunes (“Reemplazo de jefes” en “Jefes o enemigos comunes”).",
+        "example": "Con 10 %, cada arena de jefe compatible tiene un 10 % de probabilidad de recibir un enemigo común y un 90 % de recibir un jefe aleatorizado."
+      },
+      "uniqueBosses": {
+        "short": "Cada jefe se usa una vez antes de que cualquier jefe aparezca por segunda vez.",
+        "what": "Cada jefe del conjunto se coloca una vez antes de volver a usar ninguno.",
+        "affects": "Los jefes sacados para las arenas de jefe.",
+        "limits": "Necesita “Reemplazo de jefes” en “Jefes aleatorios” o en “Jefes o enemigos comunes”."
+      },
+      "bossChanceNormal": {
+        "short": "Con qué frecuencia una posición de enemigo común recibe un jefe en lugar de un enemigo común.",
+        "what": "Controla la probabilidad de que una posición de enemigo común reciba un jefe en lugar de otro enemigo común.",
+        "affects": "Las posiciones de enemigos comunes.",
+        "limits": "Requiere el modo que permite reemplazar los enemigos comunes por jefes o por enemigos comunes (“Reemplazar enemigos comunes por” en “Jefes o enemigos comunes”). El porcentaje es una probabilidad, no una proporción final garantizada: el tamaño, la dificultad y los límites de modelos pueden impedir algunos reemplazos.",
+        "example": "Con 10 %, cada posición de enemigo común elegible tiene un 10 % de probabilidad de recibir un jefe. Si no, se elige un enemigo común."
+      },
+      "roamingSouls": {
+        "short": "Cuántas almas da un jefe errante.",
+        "what": "La parte de las almas que un jefe da en su propia arena y que suelta cuando está en una posición de enemigo común.",
+        "affects": "Las almas que sueltan los jefes errantes.",
+        "limits": "Necesita “Reemplazar enemigos comunes por” en “Solo jefes” o en “Jefes o enemigos comunes”.",
+        "example": "50 %: un jefe que da 10.000 almas en su arena da 5000 como jefe errante."
+      },
+      "roamingDead": {
+        "short": "Un jefe errante derrotado no vuelve.",
+        "what": "Activada: un jefe en una posición común no vuelve tras descansar en una hoguera ni cuando la zona se reinicia (probado en el juego: se quedó muerto). Desactivada: vuelve como un enemigo común (escrito en los datos del juego; todavía sin confirmar en una partida).",
+        "affects": "Si los jefes errantes reaparecen.",
+        "limits": "Necesita “Reemplazar enemigos comunes por” en “Solo jefes” o en “Jefes o enemigos comunes”."
+      },
+      "mimics": {
+        "short": "Desactivada: los Mimics se quedan donde están y no se usan en otro sitio.",
+        "what": "Activada, los Mimics se reemplazan como los demás enemigos y pueden aparecer en otro sitio. Desactivada, las nueve posiciones de Mimic conservan su Mimic y no se coloca ningún Mimic en ningún otro lugar.",
+        "affects": "Las nueve posiciones de Mimic.",
+        "limits": "Necesita “Enemigos comunes” activada."
+      },
+      "hostileNpcs": {
+        "short": "El Undead Merchant, Andre y Vamos pueden aparecer como enemigos.",
+        "what": "El Undead Merchant, Andre of Astora y Vamos pueden ocupar el lugar de enemigos comunes como combatientes hostiles. Los NPC reales nunca se tocan y no cambia nada de lo que venden o enseñan.",
+        "affects": "Las posiciones de enemigos comunes (como máximo doce NPC hostiles por mapa).",
+        "limits": "Necesita el sistema de colocación “Elegir un reemplazo para cada posición” con “Reemplazar enemigos comunes por” en “Solo enemigos comunes” o en “Jefes o enemigos comunes”. No está disponible con un conjunto personalizado de enemigos."
+      },
+      "mosquitoes": {
+        "short": "Desactivada: los seis mosquitos del pantano que reaparecen se quedan en su sitio.",
+        "what": "Activada, los seis mosquitos que reaparecen en el pantano de la Ciudad Infestada se reemplazan como los demás enemigos. Desactivada, se quedan donde están y no se usan en otro sitio.",
+        "affects": "Solo esos seis mosquitos.",
+        "limits": "Necesita “Enemigos comunes” activada."
+      },
+      "sameEnemy": {
+        "short": "Ningún enemigo común se reemplaza por un enemigo de su mismo tipo.",
+        "what": "Un enemigo común nunca se reemplaza por un enemigo de su mismo tipo. De todos modos, los jefes nunca se reemplazan por el mismo jefe.",
+        "affects": "Las posiciones de enemigos comunes.",
+        "limits": "Necesita “Enemigos comunes” activada.",
+        "example": "Un hueco nunca se convierte en un hueco."
+      },
+      "pinwheel": {
+        "short": "El jefe Remolino se queda y sus clones se reemplazan.",
+        "what": "Activada: el Remolino principal de las Catacumbas no se reemplaza y no se usa como jefe en otro sitio; sus catorce clones de un solo golpe se reemplazan por enemigos comunes con su vida normal. Desactivada: el Remolino principal se reemplaza como cualquier jefe y sus clones se dejan fuera.",
+        "affects": "El combate contra Remolino en las Catacumbas.",
+        "limits": "Necesita “Enemigos comunes” activada."
+      },
+      "gargoyle": {
+        "short": "Qué pasa con la segunda Gárgola del campanario.",
+        "what": "La segunda Gárgola del campanario se une al combate cuando la primera está al 60 % de vida.",
+        "affects": "El combate contra las Gárgolas del campanario en el tejado de la Parroquia de los no muertos.",
+        "limits": "Necesita “Aleatorización de jefes” activada.",
+        "choices": {
+          "replace": "La segunda Gárgola del campanario se convierte en un jefe sacado por separado.",
+          "keep": "La segunda Gárgola del campanario sigue siendo una Gárgola del campanario.",
+          "single-boss": "El comportamiento anterior de DS1TR: se quita la Gárgola extra, así que el combate tiene un solo jefe."
+        }
+      },
+      "gwyn": {
+        "short": "Con qué rareza aparece Gwyn como jefe de reemplazo.",
+        "what": "La probabilidad de que Gwyn, Señor de la Ceniza, sea rechazado cuando se saca un jefe como reemplazo (también en el Horno de la Llama original): raro, 85 %; menos raro, 60 %. No cambia nada del propio Gwyn, solo la frecuencia con la que se elige.",
+        "affects": "Los sorteos de jefes.",
+        "limits": "Necesita “Aleatorización de jefes” activada.",
+        "choices": {
+          "strong": "Gwyn se rechaza el 85 % de las veces.",
+          "medium": "Gwyn se rechaza el 60 % de las veces.",
+          "none": "Gwyn nunca se rechaza."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mezcla las conexiones entre zonas.",
+        "what": "Aleatoriza adónde lleva cada puerta de niebla, teletransporte y conexión, de modo que el mundo queda conectado de otra manera. El mundo se genera de forma que aún se pueda completar.",
+        "affects": "Las puertas de niebla, los teletransportes y el orden en que se alcanzan las zonas.",
+        "limits": "Incluye siempre las zonas del DLC, así que “Incluir contenido del DLC” no se puede desactivar mientras esta opción esté activada."
+      },
+      "traversable": {
+        "short": "Las puertas de niebla comunes entre zonas llevan a otro sitio.",
+        "what": "Las puertas de niebla que atraviesas entre zonas (no las de las arenas de jefe) se aleatorizan: al cruzar una puedes llegar a un lugar distinto.",
+        "affects": "Las puertas de niebla comunes.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "bossFogs": {
+        "short": "Las puertas de niebla de las arenas de jefe llevan a otro sitio.",
+        "what": "Las puertas de niebla de la entrada y la salida de las arenas de jefe se aleatorizan: a una arena de jefe se puede llegar desde otros lugares y puede llevar a otros lugares.",
+        "affects": "Las puertas de niebla de los combates contra jefes.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "warps": {
+        "short": "Los teletransportes entre ubicaciones llevan a otro sitio.",
+        "what": "Los teletransportes que ya existen entre ubicaciones (como los transportes de los cuervos) se aleatorizan. Con “Puertas de niebla desconectadas” desactivada, los teletransportes se emparejan para poder usarse en ambos sentidos.",
+        "affects": "Los teletransportes entre ubicaciones.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "majorPvp": {
+        "short": "Puertas de niebla principales en lugares que el aleatorizador de niebla marca como PvP.",
+        "what": "En los datos del aleatorizador de niebla algunas puertas de niebla están etiquetadas como puertas PvP, y algunas de ellas como principales (por ejemplo, entre el Santuario del Enlace del Fuego y el Burgo de los no muertos). Desactivada, esas puertas se quedan donde están y no se mezclan; activada, participan en la aleatorización como las demás puertas.",
+        "affects": "Las puertas de niebla etiquetadas como PvP principales en los datos del aleatorizador de niebla.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "minorPvp": {
+        "short": "Puertas de niebla secundarias en lugares que el aleatorizador de niebla marca como PvP.",
+        "what": "Las demás puertas de niebla etiquetadas como puertas PvP en los datos del aleatorizador de niebla. Desactivada, se quedan donde están y no se mezclan; activada, participan en la aleatorización.",
+        "affects": "Las puertas de niebla etiquetadas como PvP secundarias en los datos del aleatorizador de niebla.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "lordvesselGates": {
+        "short": "También se mezclan las puertas de niebla doradas que necesitan la Vasija del Señor.",
+        "what": "Las puertas de niebla doradas que abre la Vasija del Señor (por ejemplo, en la Tumba de los gigantes, las Ruinas de los demonios y los Archivos del Duque). Desactivada, se quedan donde están y siguen necesitando la Vasija del Señor. Activada, participan en la aleatorización como las demás puertas.",
+        "affects": "Las puertas de niebla doradas.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. No tiene relación con “Colocación de la Vasija del Señor”."
+      },
+      "randomStart": {
+        "short": "Una partida nueva empieza en un lugar distinto del Refugio de los no muertos norte.",
+        "what": "Una partida nueva empieza en uno de dieciséis puntos de inicio (por ejemplo, el Santuario del Enlace del Fuego, la Parroquia de los no muertos, el Jardín Tenebroso, Anor Londo, el Mundo pintado de Ariamis) en lugar del Refugio de los no muertos norte.",
+        "affects": "Dónde empieza una partida nueva.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada, y las puertas de niebla comunes o las de jefes aleatorizadas."
+      },
+      "disconnected": {
+        "short": "Cruzar una puerta y volver no te lleva de regreso a donde estabas.",
+        "what": "Normalmente los dos lados de una puerta de niebla están emparejados, así que volver lleva al lugar de donde venías. Con esta opción los dos lados se aleatorizan por separado, de modo que una puerta por la que llegaste puede llevar a otro sitio cuando das la vuelta.",
+        "affects": "Cómo se conectan las puertas de niebla.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "noFall": {
+        "short": "Cambia los eventos del suelo de la arena del Lecho del caos.",
+        "what": "El aleatorizador de niebla sustituye dos eventos del suelo del mapa del Lecho del caos por versiones propias, de modo que el jugador no cae (en el aleatorizador de niebla la opción se llama “No-Fall Bed of Chaos”).",
+        "affects": "La arena del Lecho del caos.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "scaling": {
+        "short": "La fuerza de enemigos y jefes sigue la distancia de una zona al inicio.",
+        "what": "La vida y el daño de los enemigos y jefes de una zona se ajustan según lo lejos del inicio que acaba esa zona en comparación con el juego original, de modo que una zona que llega antes es más fácil y una que llega después es más difícil. Las zonas que llegan pronto en el juego original no se vuelven más fáciles.",
+        "affects": "La fuerza de enemigos y jefes en todas las zonas.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. Es independiente de “Escalado de la fuerza de enemigos” del aleatorizador de enemigos."
+      },
+      "glitched": {
+        "short": "Puede que haga falta usar skips y glitches para completar el mundo.",
+        "what": "Las conexiones que el aleatorizador de niebla marca como “difíciles” (skips y glitches) cuentan como utilizables cuando comprueba que el mundo se puede completar, de modo que un mundo puede ser completable solo con ellas.",
+        "affects": "Cómo decide el aleatorizador de niebla que un mundo es completable.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. Sin ella no se supone ningún skip."
+      },
+      "requireLordSouls": {
+        "short": "El Horno de la Llama original se queda al final y necesita las Almas de Señor.",
+        "what": "Activada: las entradas del Horno de la Llama original no se aleatorizan, así que el Horno se queda al final del mundo. Desactivada: sus entradas también se aleatorizan. (En la lógica del mundo, la subida hasta Gwyn, Señor de la Ceniza, necesita la Vasija del Señor y las cuatro Almas de Señor: Lecho del caos, Nito, Rey del Cementerio, Seath el Descamado y los Cuatro Reyes.)",
+        "affects": "El final del juego.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. No tiene relación con “Colocación de Almas de Señor”."
+      },
+      "pacifist": {
+        "short": "Quita la condición de “jefe derrotado” para salir de una arena de jefe.",
+        "what": "En los teletransportes que el aleatorizador de niebla crea para las salidas de las arenas de jefe se borran los dos indicadores de evento que ligan la salida a derrotar al jefe. El objetivo de la opción es permitir salir de una arena de jefe sin ganar el combate.",
+        "affects": "Las salidas de las arenas de jefe.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      },
+      "gameLanguage": {
+        "short": "La carpeta de idioma en la que se escriben los mensajes adicionales del aleatorizador de niebla.",
+        "what": "El aleatorizador de niebla añade algunos mensajes de evento al juego. Se escriben en la carpeta de idioma que elijas aquí, así que elige el idioma en el que ejecutas el juego. Forma parte del mundo y de su código de semilla, y es independiente del idioma de esta app.",
+        "affects": "Solo los mensajes que añade el aleatorizador de niebla.",
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Incluye en la aleatorización las zonas, enemigos, jefes y objetos del DLC.",
+        "what": "Activada: el contenido de Artorias of the Abyss participa en la aleatorización. Desactivada: sus zonas, enemigos, jefes, objetos, mercaderes y regalos de NPC se dejan fuera; el DLC en sí se queda en tu juego exactamente como está y simplemente no se aleatoriza.",
+        "affects": "Cada elemento que pertenece al mapa del DLC.",
+        "limits": "No se puede desactivar mientras el aleatorizador de niebla esté activado: siempre incluye las zonas del DLC."
+      },
+      "spoiler": {
+        "short": "Guarda un archivo de texto con la lista completa de lo que se aleatorizó.",
+        "what": "Escribe un archivo de texto con todos los objetos, enemigos, jefes, regalos, botines y tiendas que se cambiaron, y dónde estaban antes y después. La “Hoja de pistas” funciona sin él. Puedes leer el archivo en el “Historial de mundos”.",
+        "affects": "Solo si se guarda este archivo. Revela el mundo: ábrelo solo si quieres saberlo.",
+        "limits": "No incluye las conexiones del aleatorizador de niebla."
+      }
+    }
+  }
+}

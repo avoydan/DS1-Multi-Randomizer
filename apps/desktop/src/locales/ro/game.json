@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered a fost găsit",
+    "searching": "Se caută Dark Souls Remastered…",
+    "checking": "Se verifică Dark Souls Remastered…",
+    "choose": "S-au găsit mai multe copii ale jocului Dark Souls Remastered",
+    "missing": "Dark Souls Remastered nu a putut fi găsit automat.",
+    "problem": "Dark Souls Remastered necesită atenție"
+  },
+  "problem": {
+    "notComplete": "Acest folder nu pare o instalare completă a jocului Dark Souls Remastered. Verifică integritatea fișierelor jocului în Steam sau alege alt folder.",
+    "notVerified": "Dark Souls Remastered nu a putut fi verificat. Dacă ai folosit alte randomizere pe el, verifică integritatea fișierelor jocului în Steam și încearcă din nou.",
+    "cannotCheck": "Dark Souls Remastered nu a putut fi verificat. Repornește aplicația și încearcă din nou.",
+    "invalid": "Acest folder nu pare să conțină Dark Souls Remastered.",
+    "no-snapshot": "Dark Souls Remastered este în curs de verificare.",
+    "version-changed": "Dark Souls Remastered a fost actualizat. Restaurează fișierele originale ale jocului, apoi încearcă din nou.",
+    "interrupted": "O modificare anterioară a jocului a fost întreruptă. Folosește „Restaurează jocul original” pentru a o repara.",
+    "modified": "Unele fișiere ale jocului au fost modificate de alt instrument. Verifică integritatea fișierelor jocului în Steam, apoi încearcă din nou."
+  },
+  "useCopy": "Folosește copia din {{path}}",
+  "selectFolder": "Selectează folderul jocului",
+  "changeFolder": "Schimbă folderul jocului",
+  "folderPlaceholder": "Scrie folderul Dark Souls Remastered sau folosește „Răsfoiește”",
+  "folderLabel": "Folderul Dark Souls Remastered",
+  "browse": "Răsfoiește",
+  "useFolder": "Folosește acest folder",
+  "components": {
+    "checking": "Se verifică randomizerele…",
+    "preparing": "Se pregătesc randomizerele…",
+    "ready": "Toate randomizerele sunt gata",
+    "readyNote": "Toate componentele necesare sunt disponibile.",
+    "attention": "Randomizerele necesită atenție",
+    "retry": "Reîncearcă"
+  }
+}

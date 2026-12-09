@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Archive d’assistance",
+    "what": "Cette archive a été créée par DS1 Multi Randomizer pour qu’on puisse vous aider à résoudre un problème. Rien n’a été envoyé nulle part : vous avez choisi où l’enregistrer et vous décidez qui la reçoit. Ouvrez d’abord summary.txt.",
+    "contents": "Ce qu’elle contient :",
+    "files": {
+      "summary": "un résumé lisible de l’application, du jeu et de votre dernier monde",
+      "diagnostics": "les mêmes informations sous forme de données structurées (versions, code de seed, réglages, nouvelles tentatives, durées)",
+      "generation": "le manifeste de génération avec les hashs des fichiers du paquet, un résumé des dernières opérations et les codes de motif de validation",
+      "logs": "les dernières lignes du journal de l’application, du journal du backend et du journal de la dernière randomisation",
+      "release": "les informations de build (version, commit, état de la signature)"
+    },
+    "never": "Ce qu’elle ne contient jamais : vos fichiers de Dark Souls Remastered et tout fichier généré à partir d’eux, les exécutables, les certificats et les clés, les variables d’environnement, les mots de passe, les jetons, les cookies, les données de navigateur, et le dossier de votre jeu.",
+    "redaction": "Avant l’enregistrement, l’application a supprimé votre nom d’utilisateur Windows, le nom de votre ordinateur, les dossiers de votre profil, les données de l’application, le dossier temporaire et le dossier du jeu (ils apparaissent sous la forme <USER>, <HOST>, <USER_DATA>, <TEMP> et <GAME_DIR>), ainsi que les mots de passe, jetons, clés, cookies, adresses e-mail et adresses réseau. Le code de seed et les hashs des fichiers sont conservés volontairement. Parcourez les fichiers si vous voulez vérifier.",
+    "reproduce": "Pour recréer le même monde : utilisez « Charger un code » avec le code de seed indiqué dans summary.txt. Le profil de génération et les versions figurent dans diagnostics.json."
+  },
+  "ui": {
+    "export": "Exporter l’archive d’assistance",
+    "exporting": "Préparation de l’archive d’assistance…",
+    "saved": "Enregistré : {{name}} ({{count}} fichiers, {{size}})",
+    "cancelled": "Export annulé.",
+    "failed": "L’archive d’assistance n’a pas pu être créée.",
+    "note": "Un ZIP avec un résumé, des diagnostics structurés, les dernières lignes de journal et le manifeste de votre dernier monde. Aucun fichier du jeu, aucun dossier personnel ; les secrets sont supprimés avant l’enregistrement."
+  }
+}

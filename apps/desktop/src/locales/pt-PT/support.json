@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Pacote de suporte",
+    "what": "Este pacote ZIP foi criado pelo DS1 Multi Randomizer para que alguém possa ajudar com um problema. Nada foi enviado para lado nenhum: escolheu onde guardá-lo e decide quem o recebe. Abra primeiro o ficheiro summary.txt.",
+    "contents": "O que contém:",
+    "files": {
+      "summary": "um resumo legível da aplicação, do jogo e do seu último mundo",
+      "diagnostics": "as mesmas informações como dados estruturados (versões, código de semente, definições, novas tentativas, tempos)",
+      "generation": "o manifesto da execução com os hashes dos ficheiros do pacote, um resumo das últimas operações e os códigos de motivo da validação",
+      "logs": "as linhas mais recentes do registo da aplicação, do registo do motor e do registo da última aleatorização",
+      "release": "as informações da compilação (versão, commit, estado da assinatura)"
+    },
+    "never": "O que nunca contém: os seus ficheiros do Dark Souls Remastered ou qualquer ficheiro gerado a partir deles, executáveis, certificados ou chaves, variáveis de ambiente, palavras-passe, tokens, cookies, dados do navegador ou a pasta do seu jogo.",
+    "redaction": "Antes de guardar, a aplicação removeu o seu nome de utilizador do Windows, o nome do seu computador, as pastas do seu perfil, os dados da aplicação, a pasta temporária e a pasta do jogo (aparecem como <USER>, <HOST>, <USER_DATA>, <TEMP> e <GAME_DIR>), bem como palavras-passe, tokens, chaves, cookies, endereços de e-mail e de rede. O código de semente e os hashes dos ficheiros são mantidos de propósito. Consulte os ficheiros se quiser confirmar.",
+    "reproduce": "Para recriar o mesmo mundo: use «Carregar semente» com o código de semente de summary.txt. O perfil de geração e as versões estão em diagnostics.json."
+  },
+  "ui": {
+    "export": "Exportar pacote de suporte",
+    "exporting": "A preparar o pacote de suporte…",
+    "saved": "Guardado: {{name}} ({{count}} ficheiros, {{size}})",
+    "cancelled": "Exportação cancelada.",
+    "failed": "Não foi possível criar o pacote de suporte.",
+    "note": "Um ZIP com um resumo, diagnósticos estruturados, as linhas de registo mais recentes e o manifesto do seu último mundo. Sem ficheiros do jogo nem pastas pessoais; os segredos são removidos antes de guardar."
+  }
+}

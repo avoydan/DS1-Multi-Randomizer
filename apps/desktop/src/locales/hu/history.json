@@ -1,0 +1,51 @@
+{
+  "title": "Előzmények",
+  "empty": "A randomizált világok itt jelennek meg.",
+  "status": {
+    "generated": "Generálva",
+    "applied": "Aktiválva",
+    "restored": "Visszaállítva"
+  },
+  "regenerate": "Fájlok újragenerálása",
+  "regenerateHint": "A generált fájlok törölve lettek. Ez újra létrehozza ugyanazt a világot.",
+  "applyPlay": "Aktiválás / játék",
+  "restoreFirst": "Előbb állítsa vissza az eredeti játékot.",
+  "viewSettings": "Beállítások megtekintése",
+  "viewSpoiler": "Spoilerfájl megtekintése",
+  "delete": "Törlés az előzményekből",
+  "detailsTitle": {
+    "settings": "A világ beállításai",
+    "spoiler": "Spoilerfájl"
+  },
+  "diagnostics": "Diagnosztika",
+  "clear": "Előzmények törlése",
+  "removeOld": "Régi világok eltávolítása",
+  "removeOldHint": "Eltávolítja a régebbi generálási profilokkal készült világokat (az aktivált kivételével).",
+  "appVersion": "{{version}} verzió",
+  "appVersionUnknown": "ismeretlen verzió",
+  "buildHint": "A program verziója és a generálási profil, amellyel ez a világ készült.",
+  "legacy": "Régebbi profil",
+  "legacyHint": "Ez a világ régebbi generálási profillal készült. A világkódja továbbra is érvényes, és ugyanezt a világot állítja elő újra.",
+  "retired": "Megszűnt profil",
+  "retiredHint": "Ez a világ olyan generálási profillal készült, amely az 1.0.0 verzióban megszűnt. Az előzmények között marad, továbbra is aktiválható és visszaállítható, de a világkódja már nem tudja újra létrehozni.",
+  "regenerateRetired": "Ennek a világnak a generálási profilja az 1.0.0 verzióban megszűnt, ezért nem hozható létre újra.",
+  "deleteApplied": "Ez a világ aktiválva van a játékban. Előbb állítsa vissza az eredeti fájlokat, utána törölhető.",
+  "dialog": {
+    "cancel": "Mégse",
+    "safety": "Ez nem távolítja el a programot, nem változtatja meg a Dark Souls mentéseket, és nem módosítja a telepített játékfájlokat. A közös adatok (az eredeti fájlok másolata, a világadatok, a beállítások) megmaradnak.",
+    "clearTitle": "Törli az előzményeket?",
+    "clearBody": "Eltávolítandó előzménybejegyzések: {{count}}. A hozzájuk tartozó diagnosztikai fájlok is törlődnek (a generált csomagok, a spoiler, a tippek és a jegyzék).",
+    "clearConfirm": "Bejegyzések eltávolítása: {{count}}",
+    "oldTitle": "Eltávolítja a régi világokat?",
+    "oldBody": "Eltávolítandó bejegyzések régebbi generálási profilokból: {{count}}, a diagnosztikai fájlokkal együtt. A jelenlegi profil világai megmaradnak.",
+    "oldConfirm": "Bejegyzések eltávolítása: {{count}}",
+    "protected": "Az aktivált világ megmarad (bejegyzések: {{count}}), mert a játék jelenleg ezt használja, és a visszaállításhoz szükség lehet rá.",
+    "orphans": "A sikertelen vagy megszakadt generálásokból maradt mappák szintén törlődnek: {{count}}.",
+    "deleteTitle": "Törli ezt a világot az előzményekből?",
+    "deleteBody": "Ez a bejegyzés és a világ diagnosztikai fájljai (csomag, spoiler, tippek) eltávolításra kerülnek. A többi világot ez nem érinti.",
+    "deleteConfirm": "Törlés az előzményekből",
+    "cleared": "Eltávolított bejegyzések: {{removed}}. Megmaradt: {{kept}}.",
+    "deleted": "A világ törölve az előzményekből.",
+    "failed": "A törlés nem sikerült. Semmi sem változott."
+  }
+}

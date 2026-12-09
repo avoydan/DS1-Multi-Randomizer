@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Gjenstander og fiender",
+    "fog": "Tåkerandomisering"
+  },
+  "modes": {
+    "source": "kilde",
+    "executable": "program",
+    "missing": "mangler"
+  },
+  "details": {
+    "ready": "Medfølgende kjøretidsfiler er funnet.",
+    "source": "Kilden er funnet; adapterbroen er ikke klar i dette arbeidsområdet.",
+    "executable": "Programfilen er funnet; broen er ikke klar i dette arbeidsområdet.",
+    "missing": "Motorfiler mangler; installer skrivebordsappen på nytt."
+  },
+  "labels": {
+    "items": "Gjenstander",
+    "soulItems": "Soul-gjenstander",
+    "keyItems": "Nøkkelgjenstander",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Vanskelighetsgrad for gjenstander",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Fiendeplassering",
+    "enemiesAndBosses": "Fiender og bosser",
+    "fogRandomizer": "Tåkerandomisering"
+  },
+  "pools": {
+    "worldItems": "gjenstander i spillet",
+    "npcGifts": "NPC-gaver",
+    "enemyDrops": "fiendedropp",
+    "shops": "butikker"
+  },
+  "values": {
+    "notRandomized": "ikke randomisert",
+    "itemsShuffled": "omstokket: {{pools}}",
+    "itemsExtrasOnly": "bare de valgte ekstrafunksjonene (ingen gjenstandspool er slått på)",
+    "souls": {
+      "noEffect": "ingen effekt (slå på «Gjenstander som ligger rundt om i spillet», «NPC-gaver» eller «Fiendedropp»)",
+      "shuffled": "Omstokket (de mindre souls flyttes sammen med de andre gjenstandene; boss-souls blir hos bossene sine)",
+      "replaced": "Erstattet (de mindre souls blir til andre forbruksvarer)",
+      "transposed": "Transponert (boss-souls kommer med i gjenstandspoolen; hver har 75 % sjanse for å bli til et våpen laget av den soulen)"
+    },
+    "keys": {
+      "vanilla": "blir der spillet plasserer dem (progresjonsgjenstander er beskyttet)",
+      "shuffled": "Omstokket (plassert med en sikkerhetskontrollert fylling over områdegrafen: hvert område forblir tilgjengelig og Firelink Altar kan nås; gaver, butikker og dropp inneholder aldri en nøkkel)",
+      "race": "Race Mode (nøklene og Embers ligger bare i bossbelønninger, kister og på stedene der nøkler vanligvis ligger; den samme sikkerhetskontrollen gjelder)",
+      "race-plus": "Race Mode + (som Race Mode, men en verden kan kreve skip og glitcher, som Capra skip eller Seal skip, for å fullføres; uten dem kan spilleren bli sittende fast)"
+    },
+    "vessel": {
+      "vanilla": "blir der spillet plasserer det (gis av Gwynevere)",
+      "shuffled": "omstokket med nøklene (Gwynevere gir da en annen gjenstand fra poolen)"
+    },
+    "lordSouls": {
+      "vanilla": "blir der spillet plasserer dem (belønningene fra de fire Lords)",
+      "shuffled": "omstokket med nøklene (de fire belønningene havner på andre funnsteder, og Lords gir andre gjenstander)"
+    },
+    "difficulty": {
+      "fair": "Rettferdig (gjenstander har lik sjanse for å bli plassert hvor som helst)",
+      "unfair": "Urettferdig (ettertraktede gjenstander plasseres ikke åpenlyst synlig)",
+      "very-unfair": "Svært urettferdig (ettertraktede gjenstander skjules og ligger sjelden i tidlige områder)"
+    },
+    "laundromatOn": "på (NPC-karakterer bruker rustningsdeler som andre NPC-er har; bare utseendet og rustningsverdiene endres)",
+    "placement": {
+      "sampling": "Utvalg (hver plass velger en kompatibel erstatning)",
+      "permutation": "Klassisk permutasjon (de eksisterende fiendene stokkes om)"
+    },
+    "on": "på",
+    "off": "av"
+  }
+}

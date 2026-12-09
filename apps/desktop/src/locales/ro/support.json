@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Pachet de suport",
+    "what": "Această arhivă a fost creată de DS1 Multi Randomizer pentru ca cineva să te poată ajuta cu o problemă. Nimic nu a fost trimis nicăieri: tu ai ales unde să o salvezi și tu decizi cine o primește. Deschide mai întâi summary.txt.",
+    "contents": "Ce conține:",
+    "files": {
+      "summary": "un rezumat lizibil al aplicației, al jocului și al ultimei tale lumi",
+      "diagnostics": "aceleași informații ca date structurate (versiuni, cod seed, setări, reîncercări, durate)",
+      "generation": "manifestul rulării, cu hash-urile fișierelor pachetului, un rezumat al ultimelor operațiuni și codurile motivelor de validare",
+      "logs": "cele mai noi linii din jurnalul aplicației, din jurnalul motorului și din jurnalul ultimei randomizări",
+      "release": "informațiile despre build (versiune, commit, starea semnăturii)"
+    },
+    "never": "Ce nu conține niciodată: fișierele tale Dark Souls Remastered sau orice fișier generat din ele, executabile, certificate sau chei, variabile de mediu, parole, token-uri, cookie-uri, datele browserului sau folderul jocului tău.",
+    "redaction": "Înainte de salvare, aplicația a eliminat numele tău de utilizator Windows, numele calculatorului, folderele profilului tău, datele aplicației, folderul temporar și folderul jocului (apar ca <USER>, <HOST>, <USER_DATA>, <TEMP> și <GAME_DIR>), precum și parole, token-uri, chei, cookie-uri, adrese de e-mail și adrese de rețea. Codul seed și hash-urile fișierelor sunt păstrate intenționat. Parcurge fișierele dacă vrei să verifici.",
+    "reproduce": "Pentru a recrea aceeași lume: folosește „Încarcă seed” cu codul seed din summary.txt. Profilul de generare și versiunile se află în diagnostics.json."
+  },
+  "ui": {
+    "export": "Exportă pachetul de suport",
+    "exporting": "Se pregătește pachetul de suport…",
+    "saved": "Salvat: {{name}} (fișiere: {{count}}, {{size}})",
+    "cancelled": "Export anulat.",
+    "failed": "Pachetul de suport nu a putut fi creat.",
+    "note": "Un ZIP cu un rezumat, diagnosticare structurată, cele mai noi linii de jurnal și manifestul ultimei tale lumi. Fără fișiere de joc și fără foldere personale; datele secrete sunt eliminate înainte de salvare."
+  }
+}

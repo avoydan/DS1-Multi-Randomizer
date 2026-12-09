@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Ver dicas",
+    "export": "Exportar dicas",
+    "unavailable": "Não há dados de dicas para este mundo."
+  },
+  "levels": {
+    "low": {
+      "name": "Poucos spoilers",
+      "description": "Apenas os itens de progressão mais importantes (chaves, a Urna do Lorde, as Almas de Lorde) e somente a área geral ou o tipo de lugar onde cada um fica."
+    },
+    "progression": {
+      "name": "Progressão",
+      "description": "Todos os itens de progressão, com o lugar exato, pelo nome, onde cada um fica."
+    },
+    "full": {
+      "name": "Spoilers completos",
+      "description": "Todas as posições de itens: onde cada um fica agora, onde ficava no jogo original e que tipo de item é."
+    }
+  },
+  "sections": {
+    "keys": "Itens-chave",
+    "lord": "Urna do Lorde e Almas de Lorde",
+    "progression": "Outros itens de progressão",
+    "bossSouls": "Almas de chefe",
+    "other": "Outros itens"
+  },
+  "summary": {
+    "items": "Itens",
+    "enemies": "Inimigos",
+    "bosses": "Chefes",
+    "fog": "Randomizador de névoa",
+    "keyPlacement": "Posição das chaves",
+    "itemDifficulty": "Dificuldade dos itens",
+    "soulItems": "Itens de alma",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritmo de distribuição de inimigos",
+    "gameLanguage": "Idioma das mensagens da névoa",
+    "dlc": "Conteúdo da DLC"
+  },
+  "on": "ativado",
+  "off": "desativado",
+  "where": {
+    "world": {
+      "broad": "em “{{area}}”",
+      "exact": "“{{area}}”, no local de item onde “{{former}}” fica no jogo original"
+    },
+    "boss": {
+      "broad": "como recompensa de chefe",
+      "exact": "como a recompensa de chefe que contém “{{owner}}” no jogo original"
+    },
+    "gift": {
+      "broad": "dado por um NPC",
+      "exact": "como o presente de NPC que é “{{owner}}” no jogo original"
+    },
+    "enemy": {
+      "broad": "largado por um inimigo",
+      "exact": "como o drop de inimigo que contém “{{owner}}” no jogo original"
+    },
+    "shop": {
+      "broad": "vendido em uma loja",
+      "exact": "em uma loja, no lugar de “{{owner}}” no jogo original"
+    }
+  },
+  "cleanGame": "No jogo original: {{place}}",
+  "note": {
+    "transposed": "Uma arma feita de “{{soul}}”."
+  },
+  "empty": "Este mundo não tem nenhuma posição de item para listar.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Folha de dicas",
+    "seedCode": "Código de seed",
+    "profile": "Perfil de geração",
+    "created": "Mundo criado",
+    "level": "Nível de spoiler",
+    "language": "Idioma",
+    "settings": "Configurações do mundo",
+    "footer": "Feita pelo DS1 Multi Randomizer. Esta folha contém spoilers. Ela não é um guia e não altera nada no jogo."
+  },
+  "viewer": {
+    "title": "Folha de dicas",
+    "close": "Fechar",
+    "loading": "Carregando a folha de dicas…",
+    "unavailable": "A folha de dicas não está disponível para este mundo. Ele foi criado antes de a folha de dicas existir e os dados dela sumiram. Use “Gerar arquivos de novo” para criar o mundo outra vez.",
+    "spoilerWarning": "Esta folha contém spoilers. Trocar o nível só muda o que é mostrado; o mundo não muda.",
+    "level": "Nível de spoiler",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Item, área, chefe ou NPC",
+    "noMatch": "Nada corresponde à pesquisa.",
+    "count_one": "{{count}} dica",
+    "count_other": "{{count}} dicas",
+    "exportTitle": "Exportar",
+    "exportLanguage": "Idioma da exportação",
+    "exportCurrent": "Idioma atual do app ({{language}})",
+    "exportHtml": "Exportar HTML",
+    "exportTxt": "Exportar TXT",
+    "exportJson": "Exportar JSON",
+    "exported": "Salvo: {{name}}",
+    "exportFailed": "Não foi possível salvar o arquivo.",
+    "exportCancelled": "Exportação cancelada.",
+    "exportNote": "A exportação tem o nível de spoiler escolhido aqui. O HTML abre em qualquer navegador e funciona offline.",
+    "unhintable_one": "{{count}} posição de item não pôde ser descrita e não está listada.",
+    "unhintable_other": "{{count}} posições de item não puderam ser descritas e não estão listadas."
+  },
+  "noProgression": "Com estas configurações, nenhuma chave nem outro item de progressão foi movido: eles ficam onde o jogo os coloca. Escolha “Spoilers completos” para ver todas as posições."
+}

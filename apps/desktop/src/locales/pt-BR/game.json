@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered encontrado",
+    "searching": "Procurando o Dark Souls Remastered…",
+    "checking": "Verificando o Dark Souls Remastered…",
+    "choose": "Foi encontrada mais de uma cópia do Dark Souls Remastered",
+    "missing": "Não foi possível encontrar o Dark Souls Remastered automaticamente.",
+    "problem": "O Dark Souls Remastered precisa de atenção"
+  },
+  "problem": {
+    "notComplete": "Esta pasta não parece uma instalação completa do Dark Souls Remastered. Verifique a integridade dos arquivos do jogo na Steam ou escolha outra pasta.",
+    "notVerified": "Não foi possível verificar o Dark Souls Remastered. Se outros randomizadores foram usados nele, verifique a integridade dos arquivos do jogo na Steam e tente de novo.",
+    "cannotCheck": "Não foi possível verificar o Dark Souls Remastered. Reinicie o app e tente de novo.",
+    "invalid": "Esta pasta não parece ser do Dark Souls Remastered.",
+    "no-snapshot": "O Dark Souls Remastered está sendo verificado.",
+    "version-changed": "O Dark Souls Remastered foi atualizado. Restaure os arquivos originais do jogo e tente de novo.",
+    "interrupted": "Uma alteração anterior no jogo foi interrompida. Use “Restaurar o jogo original” para repará-lo.",
+    "modified": "Alguns arquivos do jogo foram alterados por outra ferramenta. Verifique a integridade dos arquivos do jogo na Steam e tente de novo."
+  },
+  "useCopy": "Usar a cópia em {{path}}",
+  "selectFolder": "Selecionar pasta do jogo",
+  "changeFolder": "Alterar pasta do jogo",
+  "folderPlaceholder": "Digite a pasta do Dark Souls Remastered ou use “Procurar”",
+  "folderLabel": "Pasta do Dark Souls Remastered",
+  "browse": "Procurar",
+  "useFolder": "Usar esta pasta",
+  "components": {
+    "checking": "Verificando os randomizadores…",
+    "preparing": "Preparando os randomizadores…",
+    "ready": "Todos os randomizadores prontos",
+    "readyNote": "Todos os componentes necessários estão disponíveis.",
+    "attention": "Os randomizadores precisam de atenção",
+    "retry": "Tentar de novo"
+  }
+}

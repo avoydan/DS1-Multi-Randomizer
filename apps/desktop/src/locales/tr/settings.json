@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Eşya randomizasyonu"
+    },
+    "worldItems": {
+      "label": "Haritada duran eşyalar"
+    },
+    "progressionLogic": {
+      "label": "İlerleme hediyelerini ve dükkân mallarını koru"
+    },
+    "npcGifts": {
+      "label": "NPC hediyeleri"
+    },
+    "enemyDrops": {
+      "label": "Düşman ganimetleri"
+    },
+    "guaranteedDrops": {
+      "label": "Garantili düşman ganimetleri"
+    },
+    "shops": {
+      "label": "Dükkânlar"
+    },
+    "startingClass": {
+      "label": "Başlangıç sınıfı değerleri"
+    },
+    "startingEquipment": {
+      "label": "Başlangıç ekipmanı"
+    },
+    "startingItems": {
+      "label": "Başlangıç silah türleri",
+      "options": {
+        "shield-1h": "Kalkan ve tek elli silah",
+        "shield-2h": "Kalkan ve tek veya iki elli silah",
+        "mixed-pool": "Sol elde herhangi bir silah"
+      }
+    },
+    "keyPlacement": {
+      "label": "Anahtar yerleşimi",
+      "options": {
+        "vanilla": "Orijinal",
+        "shuffled": "Karıştırılmış",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Lordvessel yerleşimi"
+    },
+    "lordSouls": {
+      "label": "Lord Soul yerleşimi"
+    },
+    "difficulty": {
+      "label": "Eşya zorluğu",
+      "options": {
+        "fair": "Adil",
+        "unfair": "Adaletsiz",
+        "very-unfair": "Çok adaletsiz"
+      }
+    },
+    "soulItems": {
+      "label": "Soul eşyaları",
+      "options": {
+        "shuffled": "Diğer eşyalar gibi karıştırılır",
+        "replaced": "Küçük soul eşyaları başka eşyaya dönüşür",
+        "transposed": "Boss soul eşyaları silaha dönüşebilir"
+      }
+    },
+    "fashionSouls": {
+      "label": "Zırh setlerini böl"
+    },
+    "laundromat": {
+      "label": "NPC kıyafetleri"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Düşman randomizasyonu"
+    },
+    "regular": {
+      "label": "Normal düşmanlar"
+    },
+    "scaling": {
+      "label": "Düşman güç ölçeklemesi",
+      "options": {
+        "vanilla": "Kendi gücü",
+        "area": "Bölgeye göre",
+        "progressive": "Aşamalı"
+      }
+    },
+    "algorithm": {
+      "label": "Yerleştirme yöntemi",
+      "options": {
+        "sampling-v1": "Her konum için yeni düşman seç",
+        "permutation-v1": "Mevcut düşmanları karıştır"
+      }
+    },
+    "replacementChance": {
+      "label": "Değiştirilme olasılığı"
+    },
+    "normalReplacement": {
+      "label": "Normal düşmanların yerine gelen",
+      "options": {
+        "none": "Hiçbiri (yerinde kalırlar)",
+        "normals": "Yalnızca normal düşmanlar",
+        "bosses": "Yalnızca bosslar",
+        "both": "Bosslar veya normal düşmanlar"
+      }
+    },
+    "fit": {
+      "label": "Yeni düşmanların boyutu",
+      "options": {
+        "fits": "Yalnızca sığdığı yerde",
+        "anywhere": "Her yerde",
+        "anywhere-except-npcs": "Her yerde, NPC konumları hariç"
+      }
+    },
+    "difficultyMode": {
+      "label": "Zorluk eşleştirme",
+      "options": {
+        "curve-easy-asylum": "Benzer zorluk, kolay Asylum",
+        "curve": "Benzer zorluk",
+        "random-easy-asylum": "Rastgele, kolay Asylum",
+        "random": "Tamamen rastgele"
+      }
+    },
+    "strictness": {
+      "label": "Eşleştirme sıkılığı",
+      "options": {
+        "strict": "Sıkı",
+        "loose": "Biraz gevşek",
+        "very-loose": "Çok gevşek"
+      }
+    },
+    "typeReplacement": {
+      "label": "Türe göre değiştir",
+      "options": {
+        "enabled": "Her tür için aynı yeni düşman",
+        "enabled-except-roaming-bosses": "Aynı, dolaşan bosslar hariç",
+        "disabled": "Her konum ayrı"
+      }
+    },
+    "customPool": {
+      "label": "Özel düşman havuzu"
+    },
+    "bosses": {
+      "label": "Boss randomizasyonu"
+    },
+    "bossReplacement": {
+      "label": "Boss değişimi",
+      "options": {
+        "classic": "Arenalar arasında karıştır",
+        "bosses": "Rastgele bosslar",
+        "normals": "İlk dövüşlerde normal düşman",
+        "both": "Bosslar veya normal düşmanlar"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Boss yerine normal düşman gelme olasılığı"
+    },
+    "uniqueBosses": {
+      "label": "Önce her bossu bir kez kullan"
+    },
+    "bossChanceNormal": {
+      "label": "Normal düşman yerine boss gelme olasılığı"
+    },
+    "roamingSouls": {
+      "label": "Dolaşan boss soul miktarı"
+    },
+    "roamingDead": {
+      "label": "Dolaşan bosslar ölü kalır"
+    },
+    "mimics": {
+      "label": "Mimic düşmanlarını değiştir"
+    },
+    "hostileNpcs": {
+      "label": "Düşman NPC'ler"
+    },
+    "mosquitoes": {
+      "label": "Yeniden doğan sivrisinekleri değiştir"
+    },
+    "sameEnemy": {
+      "label": "Aynı türle değiştirmeyi engelle"
+    },
+    "pinwheel": {
+      "label": "Pinwheel kalsın, klonları değişsin"
+    },
+    "gargoyle": {
+      "label": "İkinci Bell Gargoyle",
+      "options": {
+        "replace": "Başka bir bossla değiştir",
+        "keep": "Koru",
+        "single-boss": "Kaldır (eski DS1TR davranışı)"
+      }
+    },
+    "gwyn": {
+      "label": "Yerine gelen boss olarak Lord Gwyn",
+      "options": {
+        "strong": "Nadir (%85 reddedilir)",
+        "medium": "Daha az nadir (%60 reddedilir)",
+        "none": "Sınır yok"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Geçiş ve sis randomizasyonu"
+    },
+    "traversable": {
+      "label": "Normal sis kapıları"
+    },
+    "bossFogs": {
+      "label": "Boss sis kapıları"
+    },
+    "warps": {
+      "label": "Bölgeler arası ışınlanmalar"
+    },
+    "majorPvp": {
+      "label": "Büyük PvP sis kapıları"
+    },
+    "minorPvp": {
+      "label": "Küçük PvP sis kapıları"
+    },
+    "lordvesselGates": {
+      "label": "Altın Lordvessel sis kapıları"
+    },
+    "randomStart": {
+      "label": "Rastgele başlangıç"
+    },
+    "disconnected": {
+      "label": "Bağlantısız sis kapıları"
+    },
+    "noFall": {
+      "label": "Düşüşsüz Bed of Chaos"
+    },
+    "scaling": {
+      "label": "Başlangıca uzaklığa göre güç"
+    },
+    "glitched": {
+      "label": "Skip ve glitch kullanımına izin ver"
+    },
+    "requireLordSouls": {
+      "label": "Lord Soul gereksinimi"
+    },
+    "pacifist": {
+      "label": "Pasifist mod"
+    },
+    "gameLanguage": {
+      "label": "Sis mesajlarının dili",
+      "options": {
+        "ENGLISH": "İngilizce",
+        "FRENCH": "Fransızca",
+        "GERMAN": "Almanca",
+        "ITALIAN": "İtalyanca",
+        "JAPANESE": "Japonca",
+        "KOREAN": "Korece",
+        "NSPANISH": "Latin Amerika İspanyolcası",
+        "POLISH": "Lehçe",
+        "PORTUGUESE": "Portekizce",
+        "RUSSIAN": "Rusça",
+        "SCHINESE": "Basitleştirilmiş Çince",
+        "SPANISH": "İspanyolca",
+        "TCHINESE": "Geleneksel Çince"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "DLC içeriğini dahil et"
+    },
+    "spoiler": {
+      "label": "Spoiler dosyasını kaydet"
+    }
+  }
+}

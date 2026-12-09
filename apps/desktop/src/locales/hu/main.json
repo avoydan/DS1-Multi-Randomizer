@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Válassza ki a Dark Souls Remastered mappát",
+  "saveFileTitle": "Fájl mentése",
+  "startupFailedTitle": "Az asztali program indítása sikertelen",
+  "backendTimeout": "A háttérszolgáltatás indítása időtúllépés miatt megszakadt. Ellenőrizze a csomagolt futtatókörnyezeti fájlokat.",
+  "backendCannotStart": "A háttérszolgáltatás nem indítható: {{reason}}",
+  "backendExited": "A háttérszolgáltatás kilépett a következő kóddal: {{code}}."
+}

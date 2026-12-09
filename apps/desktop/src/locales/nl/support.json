@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Supportpakket",
+    "what": "Dit archief is gemaakt door DS1 Multi Randomizer zodat iemand kan helpen bij een probleem. Er is niets verzonden: je hebt zelf gekozen waar het is opgeslagen en jij beslist wie het ontvangt. Open eerst summary.txt.",
+    "contents": "Wat erin zit:",
+    "files": {
+      "summary": "een leesbare samenvatting van de applicatie, het spel en je laatste wereld",
+      "diagnostics": "dezelfde informatie als gestructureerde gegevens (versies, Seedcode, instellingen, nieuwe pogingen, tijden)",
+      "generation": "het runmanifest met de hashes van de pakketbestanden, een samenvatting van de laatste bewerkingen en de redencodes van de validatie",
+      "logs": "de nieuwste regels van het applicatielogboek, het backendlogboek en het logboek van de laatste randomisatie",
+      "release": "de buildinformatie (versie, commit, status van de handtekening)"
+    },
+    "never": "Wat er nooit in zit: je Dark Souls Remastered-bestanden of bestanden die daaruit zijn gegenereerd, uitvoerbare bestanden, certificaten of sleutels, omgevingsvariabelen, wachtwoorden, tokens, cookies, browsergegevens of de map van je spel.",
+    "redaction": "Voordat het pakket werd opgeslagen, heeft de applicatie je Windows-gebruikersnaam, de naam van je computer, de mappen van je profiel, de applicatiegegevens, de tijdelijke map en de spelmap verwijderd (ze staan er als <USER>, <HOST>, <USER_DATA>, <TEMP> en <GAME_DIR>), evenals wachtwoorden, tokens, sleutels, cookies, e-mailadressen en netwerkadressen. De Seedcode en de bestandshashes blijven bewust staan. Bekijk de bestanden als je dit wilt controleren.",
+    "reproduce": "Om dezelfde wereld opnieuw te maken: gebruik “Seed laden” met de Seedcode in summary.txt. Het generatieprofiel en de versies staan in diagnostics.json."
+  },
+  "ui": {
+    "export": "Supportpakket exporteren",
+    "exporting": "Het supportpakket wordt voorbereid…",
+    "saved": "Opgeslagen: {{name}} (bestanden: {{count}}, {{size}})",
+    "cancelled": "Exporteren geannuleerd.",
+    "failed": "Het supportpakket kon niet worden gemaakt.",
+    "note": "Een ZIP met een samenvatting, gestructureerde diagnostiek, de nieuwste logregels en het manifest van je laatste wereld. Geen spelbestanden, geen persoonlijke mappen; geheimen worden vóór het opslaan verwijderd."
+  }
+}

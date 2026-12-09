@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Langue",
+    "auto": "Automatique"
+  },
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "launchGame": "Lancer le jeu",
+  "copySeed": "Copier le code",
+  "copied": "Copié",
+  "moreActions": "Plus d’actions",
+  "loadSeed": "Charger un code",
+  "chips": {
+    "items": "Objets",
+    "enemies": "Ennemis",
+    "bosses": "Boss",
+    "fog": "Brume",
+    "dlc": "DLC"
+  }
+}

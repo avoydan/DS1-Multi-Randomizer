@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered hittades",
+    "searching": "Letar efter Dark Souls Remastered…",
+    "checking": "Kontrollerar Dark Souls Remastered…",
+    "choose": "Flera kopior av Dark Souls Remastered hittades",
+    "missing": "Dark Souls Remastered hittades inte automatiskt.",
+    "problem": "Dark Souls Remastered kräver uppmärksamhet"
+  },
+  "problem": {
+    "notComplete": "Mappen verkar inte vara en komplett installation av Dark Souls Remastered. Verifiera spelfilernas integritet i Steam eller välj en annan mapp.",
+    "notVerified": "Dark Souls Remastered kunde inte verifieras. Om andra slumpverktyg har använts på spelet: verifiera spelfilernas integritet i Steam och försök igen.",
+    "cannotCheck": "Dark Souls Remastered kunde inte kontrolleras. Starta om appen och försök igen.",
+    "invalid": "Mappen verkar inte vara Dark Souls Remastered.",
+    "no-snapshot": "Dark Souls Remastered kontrolleras.",
+    "version-changed": "Dark Souls Remastered har uppdaterats. Återställ spelets originalfiler och försök sedan igen.",
+    "interrupted": "En tidigare ändring av spelet avbröts. Använd ”Återställ originalspelet” för att reparera det.",
+    "modified": "Vissa spelfiler har ändrats av ett annat verktyg. Verifiera spelfilernas integritet i Steam och försök sedan igen."
+  },
+  "useCopy": "Använd kopian i {{path}}",
+  "selectFolder": "Välj spelmapp",
+  "changeFolder": "Byt spelmapp",
+  "folderPlaceholder": "Skriv in mappen för Dark Souls Remastered, eller använd ”Bläddra”",
+  "folderLabel": "Mapp för Dark Souls Remastered",
+  "browse": "Bläddra",
+  "useFolder": "Använd den här mappen",
+  "components": {
+    "checking": "Kontrollerar slumpverktygen…",
+    "preparing": "Förbereder slumpverktygen…",
+    "ready": "Alla slumpverktyg är redo",
+    "readyNote": "Alla nödvändiga komponenter finns.",
+    "attention": "Slumpverktygen kräver uppmärksamhet",
+    "retry": "Försök igen"
+  }
+}

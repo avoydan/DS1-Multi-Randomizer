@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Tárgyak és ellenségek",
+    "fog": "Ködkapu-randomizáló"
+  },
+  "modes": {
+    "source": "forrás",
+    "executable": "program",
+    "missing": "hiányzik"
+  },
+  "details": {
+    "ready": "A csomagolt futtatófájlok megtalálva.",
+    "source": "A forrás megtalálva; az adapterhíd ebben a munkaterületben még nem áll készen.",
+    "executable": "A végrehajtható fájl megtalálva; a híd ebben a munkaterületben még nem áll készen.",
+    "missing": "A motorfájlok hiányoznak; telepítse újra az asztali programot."
+  },
+  "labels": {
+    "items": "Tárgyak",
+    "soulItems": "Lélektárgyak",
+    "keyItems": "Kulcstárgyak",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Soul tárgyak",
+    "itemDifficulty": "Tárgyak nehézsége",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Ellenségek elhelyezése",
+    "enemiesAndBosses": "Ellenségek és főnökök",
+    "fogRandomizer": "Ködkapu-randomizáló"
+  },
+  "pools": {
+    "worldItems": "heverő tárgyak",
+    "npcGifts": "NPC-ajándékok",
+    "enemyDrops": "ellenségek zsákmánya",
+    "shops": "boltok"
+  },
+  "values": {
+    "notRandomized": "nincs randomizálva",
+    "itemsShuffled": "összekeverve: {{pools}}",
+    "itemsExtrasOnly": "csak a kiválasztott extrák (egyik tárgykészlet sincs bekapcsolva)",
+    "souls": {
+      "noEffect": "nincs hatása (kapcsolja be a heverő tárgyakat, az NPC-ajándékokat vagy az ellenségek zsákmányát)",
+      "shuffled": "Összekeverve (a kisebb lelkek a többi tárggyal együtt mozognak; a főnöklelkek a főnökeiknél maradnak)",
+      "replaced": "Lecserélve (a kisebb lelkek más fogyóeszközökké válnak)",
+      "transposed": "Átültetve (a főnöklelkek bekerülnek a tárgykészletbe; mindegyik 75% eséllyel az adott lélekből készült fegyverré válik)"
+    },
+    "keys": {
+      "vanilla": "ott maradnak, ahová a játék teszi őket (a haladási tárgyak védettek)",
+      "shuffled": "Összekeverve (biztonsági ellenőrzéssel végzett kitöltés a világgráf felett: minden terület elérhető marad, és a Firelink Altar elérhető; ajándékok, boltok és zsákmányok sosem tartalmaznak kulcsot)",
+      "race": "Race Mode (a kulcsok és a parazsak csak főnökjutalmakban, ládákban és azokon a helyeken vannak, ahol a kulcsok általában; ugyanaz a biztonsági ellenőrzés érvényes)",
+      "race-plus": "Race Mode + (mint a Race Mode, de a világ teljesítéséhez átugrások és glitchek, például a Capra-ugrás vagy a Seal-ugrás kellhetnek; nélkülük elakadás lehetséges)"
+    },
+    "vessel": {
+      "vanilla": "ott marad, ahová a játék teszi (Gwynevere adja)",
+      "shuffled": "a kulcsokkal együtt összekeverve (Gwynevere ekkor a készlet egy másik tárgyát adja át)"
+    },
+    "lordSouls": {
+      "vanilla": "ott maradnak, ahová a játék teszi őket (a négy Lord jutalmai)",
+      "shuffled": "a kulcsokkal együtt összekeverve (a négy jutalom más felvehető tárgyak helyére kerül, a négy Lord pedig más tárgyakat ejt)"
+    },
+    "difficulty": {
+      "fair": "Igazságos (a tárgyak egyenlő eséllyel kerülnek bárhová)",
+      "unfair": "Igazságtalan (a kívánatos tárgyak nem kerülnek szem elé)",
+      "very-unfair": "Nagyon igazságtalan (a kívánatos tárgyak rejtve vannak, és ritkán a korai területeken)"
+    },
+    "laundromatOn": "be (az NPC-karakterek más NPC-k páncéldarabjait viselik; csak a megjelenésük és a páncélstatisztikáik változnak)",
+    "placement": {
+      "sampling": "Mintavételezés (minden pozíció kompatibilis cserét választ)",
+      "permutation": "Klasszikus permutáció (a meglévő ellenségek összekeverése)"
+    },
+    "on": "be",
+    "off": "ki"
+  }
+}

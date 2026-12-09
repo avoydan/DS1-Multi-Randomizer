@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Rota do solver",
+    "unavailable": "Não há rota do solver para este mundo. Foi criado antes de a rota do solver existir ou não tem grafo de névoa. Use «Regenerar ficheiros» para a criar."
+  },
+  "viewer": {
+    "title": "Rota do solver",
+    "close": "Fechar",
+    "loading": "A carregar a rota do solver…",
+    "unavailable": "A rota do solver não está disponível para este mundo. Foi criado antes de a rota do solver existir, a respetiva pasta de execução já não existe ou a névoa estava desativada. Use «Regenerar ficheiros» para criar o mundo novamente.",
+    "warning": "Esta rota é um spoiler: indica para onde levam as portas de névoa e os objetos-chave.",
+    "intro": "Esta é a rota exata que o solver usou para aceitar este mundo como possível de concluir. Siga-a no jogo; o primeiro passo que não for possível mostra onde o modelo do solver difere do jogo real.",
+    "seedCode": "Código de semente",
+    "profile": "Perfil de geração",
+    "fogSeed": "Semente da névoa",
+    "attempt": "Tentativa",
+    "attemptValue": "Névoa {{fog}}, combinado {{combined}}",
+    "claim": "Afirmação do solver",
+    "claimValue": "{{reached}} de {{total}} zonas alcançadas; destino da rota: «{{target}}»",
+    "route": "Rota",
+    "tree": "Árvore de prova completa",
+    "showTree": "Mostrar a árvore de prova completa",
+    "copy": "Copiar rota",
+    "copied": "Rota copiada.",
+    "copyFailed": "Não foi possível copiar a rota."
+  }
+}

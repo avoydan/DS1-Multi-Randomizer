@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Obiecte și inamici",
+    "fog": "Randomizer de ceață"
+  },
+  "modes": {
+    "source": "sursă",
+    "executable": "program",
+    "missing": "lipsește"
+  },
+  "details": {
+    "ready": "S-au detectat fișierele de execuție ale pachetului.",
+    "source": "S-a detectat sursa; puntea adaptorului nu este gata în acest spațiu de lucru.",
+    "executable": "S-a detectat executabilul; puntea nu este gata în acest spațiu de lucru.",
+    "missing": "Lipsesc fișierele motorului; reinstalează aplicația desktop."
+  },
+  "labels": {
+    "items": "Obiecte",
+    "soulItems": "Obiecte de tip soul",
+    "keyItems": "Obiecte-cheie",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Dificultatea obiectelor",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Plasarea inamicilor",
+    "enemiesAndBosses": "Inamici și bossi",
+    "fogRandomizer": "Randomizer de ceață"
+  },
+  "pools": {
+    "worldItems": "obiecte de pe hartă",
+    "npcGifts": "cadouri de la NPC-uri",
+    "enemyDrops": "obiecte lăsate de inamici",
+    "shops": "magazine"
+  },
+  "values": {
+    "notRandomized": "nerandomizat",
+    "itemsShuffled": "amestecate: {{pools}}",
+    "itemsExtrasOnly": "doar extra selectate (niciun grup de obiecte nu este activat)",
+    "souls": {
+      "noEffect": "fără efect (activează „Obiecte de pe hartă”, „Cadouri de la NPC-uri” sau „Obiecte lăsate de inamici”)",
+      "shuffled": "Amestecate (souls mai mici se mută odată cu celelalte obiecte; boss souls rămân la bossii lor)",
+      "replaced": "Înlocuite (souls mai mici devin alte consumabile)",
+      "transposed": "Transpuse (boss souls intră în grupul de obiecte; fiecare are 75% șanse să devină o armă făcută din acel soul)"
+    },
+    "keys": {
+      "vanilla": "rămân unde le pune jocul (obiectele de progres sunt protejate)",
+      "shuffled": "Amestecate (plasate printr-o umplere verificată pentru siguranță peste graful hărții: fiecare zonă rămâne accesibilă, iar Firelink Altar poate fi atins; cadourile, magazinele și obiectele lăsate nu conțin niciodată o cheie)",
+      "race": "Race Mode (cheile și obiectele Ember se află doar în recompensele de boss, în cufere și în locurile unde se află de obicei cheile; se aplică aceeași verificare de siguranță)",
+      "race-plus": "Race Mode + (ca Race Mode, dar o lume poate cere skip-uri și glitch-uri, cum ar fi skip-ul Capra sau skip-ul Seal, pentru a fi terminată; fără ele este posibil un softlock)"
+    },
+    "vessel": {
+      "vanilla": "rămâne unde îl pune jocul (oferit de Gwynevere)",
+      "shuffled": "amestecat cu cheile (Gwynevere oferă atunci un alt obiect din grup)"
+    },
+    "lordSouls": {
+      "vanilla": "rămân unde le pune jocul (recompensele celor patru Lords)",
+      "shuffled": "amestecate cu cheile (cele patru recompense ajung în alte locuri, iar Lords lasă alte obiecte)"
+    },
+    "difficulty": {
+      "fair": "Echitabil (obiectele au șanse egale de a fi plasate oriunde)",
+      "unfair": "Nedrept (obiectele dorite nu sunt plasate la vedere)",
+      "very-unfair": "Foarte nedrept (obiectele dorite sunt ascunse și rareori se află în zonele timpurii)"
+    },
+    "laundromatOn": "activat (personajele NPC poartă piese de armură purtate de alte NPC-uri; se schimbă doar aspectul și statisticile armurii)",
+    "placement": {
+      "sampling": "Selecție (fiecare poziție alege un înlocuitor compatibil)",
+      "permutation": "Permutare clasică (inamicii existenți sunt amestecați)"
+    },
+    "on": "activat",
+    "off": "dezactivat"
+  }
+}

@@ -130,7 +130,8 @@ export function validateLanguage(language, { englishFlat, localeFlat } = {}) {
       const sourceText = source.forms.get(form) ?? source.forms.get('other') ?? source.forms.get('') ?? '';
       if (typeof text !== 'string') { error(key, 'value is not a string'); continue; }
       if (text.trim() === '') { error(key, 'empty text'); continue; }
-      if (/\[(PL|EN|TODO|TBD|XX)\]|\bTODO\b|\bTBD\b|lorem ipsum/iu.test(text)) error(key, 'leftover marker (TODO / [XX] / lorem ipsum)');
+      // TODO / TBD only as upper-case words: "todo" and "método" are ordinary Portuguese and Spanish words
+      if (/\[(PL|EN|TODO|TBD|XX)\]|lorem ipsum/iu.test(text) || /(?<!\p{L})(TODO|TBD)(?!\p{L})/u.test(text)) error(key, 'leftover marker (TODO / [XX] / lorem ipsum)');
       if (/�/u.test(text)) error(key, 'contains U+FFFD (broken encoding)');
       if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(text)) error(key, 'contains a control character');
       if (/(^\s|\s$)/u.test(text) !== /(^\s|\s$)/u.test(sourceText)) warn(key, 'leading/trailing space differs from English');

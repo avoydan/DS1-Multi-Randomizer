@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered encontrado",
+    "searching": "Buscando Dark Souls Remastered…",
+    "checking": "Comprobando Dark Souls Remastered…",
+    "choose": "Se encontró más de una copia de Dark Souls Remastered",
+    "missing": "No se pudo encontrar Dark Souls Remastered automáticamente.",
+    "problem": "Dark Souls Remastered requiere atención"
+  },
+  "problem": {
+    "notComplete": "Esta carpeta no parece una instalación completa de Dark Souls Remastered. Verifica la integridad de los archivos del juego en Steam o elige otra carpeta.",
+    "notVerified": "No se pudo verificar Dark Souls Remastered. Si se usaron otros aleatorizadores en el juego, verifica la integridad de los archivos del juego en Steam y vuelve a intentarlo.",
+    "cannotCheck": "No se pudo comprobar Dark Souls Remastered. Reinicia la app e inténtalo de nuevo.",
+    "invalid": "Esta carpeta no parece ser Dark Souls Remastered.",
+    "no-snapshot": "Se está comprobando Dark Souls Remastered.",
+    "version-changed": "Dark Souls Remastered se actualizó. Restaura los archivos originales del juego y vuelve a intentarlo.",
+    "interrupted": "Un cambio anterior en el juego se interrumpió. Usa “Restaurar juego original” para repararlo.",
+    "modified": "Otra herramienta cambió algunos archivos del juego. Verifica la integridad de los archivos del juego en Steam y vuelve a intentarlo."
+  },
+  "useCopy": "Usar la copia de {{path}}",
+  "selectFolder": "Seleccionar carpeta del juego",
+  "changeFolder": "Cambiar carpeta del juego",
+  "folderPlaceholder": "Escribe la carpeta de Dark Souls Remastered o usa “Examinar”",
+  "folderLabel": "Carpeta de Dark Souls Remastered",
+  "browse": "Examinar",
+  "useFolder": "Usar esta carpeta",
+  "components": {
+    "checking": "Comprobando los aleatorizadores…",
+    "preparing": "Preparando los aleatorizadores…",
+    "ready": "Todos los aleatorizadores listos",
+    "readyNote": "Todos los componentes necesarios están disponibles.",
+    "attention": "Los aleatorizadores necesitan atención",
+    "retry": "Reintentar"
+  }
+}

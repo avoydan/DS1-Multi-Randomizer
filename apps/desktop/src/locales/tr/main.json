@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Dark Souls Remastered klasörünü seçin",
+  "saveFileTitle": "Dosyayı kaydet",
+  "startupFailedTitle": "Masaüstü uygulaması başlatılamadı",
+  "backendTimeout": "Arka uç başlatma zaman aşımına uğradı. Paketlenmiş çalışma zamanı dosyalarını kontrol edin.",
+  "backendCannotStart": "Arka uç başlatılamıyor: {{reason}}",
+  "backendExited": "Arka uç {{code}} koduyla kapandı."
+}

@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Idioma",
+    "auto": "Automático"
+  },
+  "cancel": "Cancelar",
+  "close": "Fechar",
+  "launchGame": "Iniciar jogo",
+  "copySeed": "Copiar semente",
+  "copied": "Copiado",
+  "moreActions": "Mais ações",
+  "loadSeed": "Carregar semente",
+  "chips": {
+    "items": "Objetos",
+    "enemies": "Inimigos",
+    "bosses": "Bosses",
+    "fog": "Névoa",
+    "dlc": "DLC"
+  }
+}

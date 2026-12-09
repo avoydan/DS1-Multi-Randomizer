@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Lingua",
+    "auto": "Automatica"
+  },
+  "cancel": "Annulla",
+  "close": "Chiudi",
+  "launchGame": "Avvia il gioco",
+  "copySeed": "Copia seed",
+  "copied": "Copiato",
+  "moreActions": "Altre azioni",
+  "loadSeed": "Carica seed",
+  "chips": {
+    "items": "Oggetti",
+    "enemies": "Nemici",
+    "bosses": "Boss",
+    "fog": "Nebbia",
+    "dlc": "DLC"
+  }
+}

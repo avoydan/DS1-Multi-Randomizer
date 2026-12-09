@@ -1,0 +1,51 @@
+{
+  "title": "Historie světů",
+  "empty": "Zde se zobrazí vaše randomizované světy.",
+  "status": {
+    "generated": "Vygenerováno",
+    "applied": "Použito",
+    "restored": "Obnoveno"
+  },
+  "regenerate": "Znovu vytvořit soubory",
+  "regenerateHint": "Vygenerované soubory byly vyčištěny. Tímto se vytvoří stejný svět znovu.",
+  "applyPlay": "Použít ve hře",
+  "restoreFirst": "Nejprve obnovte původní hru.",
+  "viewSettings": "Zobrazit nastavení",
+  "viewSpoiler": "Zobrazit soubor se spoilery",
+  "delete": "Odstranit z historie",
+  "detailsTitle": {
+    "settings": "Nastavení tohoto světa",
+    "spoiler": "Soubor se spoilery"
+  },
+  "diagnostics": "Diagnostika",
+  "clear": "Vymazat historii",
+  "removeOld": "Odstranit staré světy",
+  "removeOldHint": "Odstraní světy vytvořené staršími profily generování (kromě právě použitého).",
+  "appVersion": "verze {{version}}",
+  "appVersionUnknown": "verze neznámá",
+  "buildHint": "Verze aplikace a profil generování, se kterými tento svět vznikl.",
+  "legacy": "Starší profil",
+  "legacyHint": "Tento svět vznikl podle staršího profilu generování. Jeho kód seedu stále platí a vytvoří stejný svět.",
+  "retired": "Vyřazený profil",
+  "retiredHint": "Tento svět vznikl podle profilu generování, který byl ve verzi 1.0.0 vyřazen. Zůstává v historii a stále jej lze použít ve hře či obnovit původní hru, ale jeho kód seedu jej už znovu vytvořit nedokáže.",
+  "regenerateRetired": "Profil generování tohoto světa byl ve verzi 1.0.0 vyřazen, proto jej nelze vytvořit znovu.",
+  "deleteApplied": "Tento svět je použit ve hře. Nejprve obnovte původní soubory, poté jej odstraňte.",
+  "dialog": {
+    "cancel": "Zrušit",
+    "safety": "Tímto se neodinstaluje aplikace, nezmění se vaše uložené pozice Dark Souls ani nainstalované herní soubory. Sdílená data (kopie původních souborů, data světa, nastavení) zůstanou zachována.",
+    "clearTitle": "Vymazat historii?",
+    "clearBody": "Záznamy k odstranění: {{count}}. Odstraní se i jejich diagnostické soubory (vygenerované balíčky, soubory se spoilery, tipy a manifest).",
+    "clearConfirm": "Odstranit záznamy: {{count}}",
+    "oldTitle": "Odstranit staré světy?",
+    "oldBody": "Záznamy ze starších profilů generování k odstranění: {{count}}, včetně jejich diagnostických souborů. Světy aktuálního profilu zůstanou.",
+    "oldConfirm": "Odstranit záznamy: {{count}}",
+    "protected": "Použitý svět zůstane zachován (záznamy: {{count}}), protože ho hra právě používá a může ho potřebovat obnovení původní hry.",
+    "orphans": "Odstraní se také složky zbylé po neúspěšných nebo přerušených generováních: {{count}}.",
+    "deleteTitle": "Odstranit tento svět z historie?",
+    "deleteBody": "Odstraní se tento záznam a diagnostické soubory tohoto jednoho světa (balíček, soubor se spoilery, tipy). Ostatních světů se to nedotkne.",
+    "deleteConfirm": "Odstranit z historie",
+    "cleared": "Odstraněno záznamů: {{removed}}. Zbývá: {{kept}}.",
+    "deleted": "Svět byl odstraněn z historie.",
+    "failed": "Odstranění se nezdařilo. Nic nebylo změněno."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer – Diagnosztika",
+  "section": {
+    "summary": "Összefoglaló",
+    "technical": "Technikai részletek"
+  },
+  "field": {
+    "application": "Program",
+    "installMode": "Telepítés",
+    "signing": "Aláírás",
+    "game": "Játék",
+    "snapshot": "Eredeti fájlok elmentve",
+    "seedCode": "Világkód",
+    "worldStatus": "A világ állapota",
+    "created": "Világ létrehozva",
+    "world": "Világ",
+    "lastGeneration": "Utolsó randomizálás",
+    "lastApply": "Utolsó aktiválás",
+    "lastRestore": "Utolsó visszaállítás",
+    "resolvedFailure": "Korábbi hiba (egy későbbi siker megoldotta)",
+    "code": "Okkód",
+    "stage": "Szakasz",
+    "operationId": "Művelet azonosítója",
+    "versions": "Verziók",
+    "profile": "Generálási profil",
+    "engines": "Motorok",
+    "commit": "Build commit",
+    "platform": "Rendszer",
+    "masterSeed": "Fő seed",
+    "runId": "Futtatás azonosítója",
+    "package": "Generált csomag (fájlok / méret / listahash)",
+    "fog": "Ködkapu-randomizáló",
+    "timings": "Szakaszidők",
+    "events": "Naplóesemények"
+  },
+  "fogFirstAttempt": "elfogadva az első próbálkozásra",
+  "fogRetried": "A ködkapu-generálás {{attempts}} próbálkozás után sikerült (elutasítva és újrapróbálva: kombinált {{combined}}, ködkapu {{fog}})",
+  "operation": {
+    "none": "még nincs",
+    "running": "fut",
+    "ok": "sikeres",
+    "failed": "sikertelen"
+  },
+  "installMode": {
+    "installed": "telepítve",
+    "portable": "hordozható",
+    "development": "fejlesztői build",
+    "unknown": "ismeretlen"
+  },
+  "signing": {
+    "signed": "aláírt",
+    "unsigned": "aláíratlan (fejlesztői build)",
+    "unknown": "ismeretlen"
+  },
+  "gameState": {
+    "vanilla": "eredeti, randomizálásra kész",
+    "active": "randomizált játék aktiválva",
+    "interrupted": "egy módosítás megszakadt (javítás szükséges)",
+    "version-changed": "frissült az eredeti fájljainak mentése óta",
+    "modified": "másik eszköz módosította",
+    "invalid": "nem Dark Souls Remastered mappa",
+    "no-snapshot": "még nincs ellenőrizve",
+    "unknown": "nincs ellenőrizve"
+  },
+  "worldStatus": {
+    "generated": "generálva",
+    "applied": "aktiválva",
+    "restored": "visszaállítva"
+  },
+  "yes": "igen",
+  "no": "nem",
+  "noWorld": "még nincs világ",
+  "panel": {
+    "title": "Diagnosztika és támogatás",
+    "intro": "Összefoglaló erről a telepítésről, a játékról és az utolsó világról, hibakereséshez. Nem tartalmaz mappaneveket és személyes adatokat.",
+    "loading": "Diagnosztika összegyűjtése…",
+    "failed": "A diagnosztikát nem sikerült összegyűjteni.",
+    "technicalToggle": "Technikai részletek",
+    "copy": "Diagnosztika másolása",
+    "copied": "Diagnosztika átmásolva.",
+    "copyFailed": "Jelölje ki a „Technikai részletek” alatti szöveget, és másolja a Ctrl+C billentyűkombinációval.",
+    "refresh": "Frissítés",
+    "healthy": "Minden rendben látszik.",
+    "lastFailure": "Az utolsó művelet sikertelen volt.",
+    "forWorld": "Diagnosztika a világhoz: {{seed}}"
+  }
+}

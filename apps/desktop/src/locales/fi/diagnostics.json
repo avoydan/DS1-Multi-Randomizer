@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnostiikka",
+  "section": {
+    "summary": "Yhteenveto",
+    "technical": "Tekniset tiedot"
+  },
+  "field": {
+    "application": "Ohjelma",
+    "installMode": "Asennustapa",
+    "signing": "Allekirjoitus",
+    "game": "Peli",
+    "snapshot": "Alkuperäiset tiedostot tallennettu",
+    "seedCode": "Siemenkoodi",
+    "worldStatus": "Maailman tila",
+    "created": "Maailma luotu",
+    "world": "Maailma",
+    "lastGeneration": "Viimeisin luonti",
+    "lastApply": "Viimeisin asennus",
+    "lastRestore": "Viimeisin palautus",
+    "resolvedFailure": "Aiempi virhe (korjaantunut myöhemmällä onnistumisella)",
+    "code": "Syykoodi",
+    "stage": "Vaihe",
+    "operationId": "Toiminnon tunnus",
+    "versions": "Versiot",
+    "profile": "Luontiprofiili",
+    "engines": "Moottorit",
+    "commit": "Koontiversion commit",
+    "platform": "Järjestelmä",
+    "masterSeed": "Pääsiemen",
+    "runId": "Ajon tunnus",
+    "package": "Luotu paketti (tiedostot / koko / luettelon tiiviste)",
+    "fog": "Sumun satunnaistin",
+    "timings": "Vaiheiden ajat",
+    "events": "Lokitapahtumat"
+  },
+  "fogFirstAttempt": "hyväksytty ensimmäisellä yrityksellä",
+  "fogRetried": "Sumun luonti onnistui {{attempts}} yrityksen jälkeen (hylätty ja yritetty uudelleen: yhdistetty {{combined}}, sumu {{fog}})",
+  "operation": {
+    "none": "ei vielä",
+    "running": "käynnissä",
+    "ok": "onnistui",
+    "failed": "epäonnistui"
+  },
+  "installMode": {
+    "installed": "asennettu versio",
+    "portable": "kannettava versio",
+    "development": "kehitysversio",
+    "unknown": "tuntematon"
+  },
+  "signing": {
+    "signed": "allekirjoitettu",
+    "unsigned": "allekirjoittamaton (kehitysversio)",
+    "unknown": "tuntematon"
+  },
+  "gameState": {
+    "vanilla": "alkuperäinen, valmis satunnaistettavaksi",
+    "active": "satunnaistettu peli asennettu",
+    "interrupted": "muutos keskeytyi (korjaus tarvitaan)",
+    "version-changed": "päivitetty alkuperäisten tiedostojen tallentamisen jälkeen",
+    "modified": "toisen työkalun muuttama",
+    "invalid": "ei Dark Souls Remastered -kansio",
+    "no-snapshot": "ei vielä tarkistettu",
+    "unknown": "ei tarkistettu"
+  },
+  "worldStatus": {
+    "generated": "luotu",
+    "applied": "asennettu peliin",
+    "restored": "palautettu"
+  },
+  "yes": "kyllä",
+  "no": "ei",
+  "noWorld": "ei vielä maailmaa",
+  "panel": {
+    "title": "Diagnostiikka ja tuki",
+    "intro": "Yhteenveto tästä asennuksesta, pelistä ja viimeisimmästä maailmasta ongelman etsimistä varten. Se ei sisällä kansioiden nimiä eikä henkilötietoja.",
+    "loading": "Kerätään diagnostiikkatietoja…",
+    "failed": "Diagnostiikkatietoja ei voitu kerätä.",
+    "technicalToggle": "Tekniset tiedot",
+    "copy": "Kopioi diagnostiikka",
+    "copied": "Diagnostiikka kopioitu.",
+    "copyFailed": "Valitse teksti kohdasta ”Tekniset tiedot” ja kopioi se näppäinyhdistelmällä Ctrl+C.",
+    "refresh": "Päivitä",
+    "healthy": "Kaikki näyttää olevan kunnossa.",
+    "lastFailure": "Viimeisin toiminto epäonnistui.",
+    "forWorld": "Maailman {{seed}} diagnostiikka"
+  }
+}

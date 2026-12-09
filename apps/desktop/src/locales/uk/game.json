@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered знайдено",
+    "searching": "Пошук Dark Souls Remastered…",
+    "checking": "Перевірка Dark Souls Remastered…",
+    "choose": "Знайдено кілька копій Dark Souls Remastered",
+    "missing": "Не вдалося автоматично знайти Dark Souls Remastered.",
+    "problem": "Dark Souls Remastered потребує уваги"
+  },
+  "problem": {
+    "notComplete": "Ця папка не схожа на повну інсталяцію Dark Souls Remastered. Перевірте цілісність файлів гри в Steam або виберіть іншу папку.",
+    "notVerified": "Не вдалося перевірити Dark Souls Remastered. Якщо для неї використовували інші рандомізатори, перевірте цілісність файлів гри в Steam і повторіть спробу.",
+    "cannotCheck": "Не вдалося перевірити Dark Souls Remastered. Перезапустіть застосунок і повторіть спробу.",
+    "invalid": "Ця папка не схожа на Dark Souls Remastered.",
+    "no-snapshot": "Dark Souls Remastered перевіряється.",
+    "version-changed": "Dark Souls Remastered було оновлено. Відновіть оригінальні файли гри, а тоді повторіть спробу.",
+    "interrupted": "Попередню зміну гри було перервано. Скористайтеся «Відновити оригінальну гру», щоб це виправити.",
+    "modified": "Деякі файли гри змінив інший інструмент. Перевірте цілісність файлів гри в Steam, а тоді повторіть спробу."
+  },
+  "useCopy": "Використати копію в {{path}}",
+  "selectFolder": "Вибрати папку гри",
+  "changeFolder": "Змінити папку гри",
+  "folderPlaceholder": "Введіть папку Dark Souls Remastered або скористайтеся «Огляд»",
+  "folderLabel": "Папка Dark Souls Remastered",
+  "browse": "Огляд",
+  "useFolder": "Використати цю папку",
+  "components": {
+    "checking": "Перевірка рандомізаторів…",
+    "preparing": "Підготовка рандомізаторів…",
+    "ready": "Усі рандомізатори готові",
+    "readyNote": "Усі потрібні компоненти доступні.",
+    "attention": "Рандомізаторам потрібна увага",
+    "retry": "Повторити"
+  }
+}

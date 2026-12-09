@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer – Diagnostika",
+  "section": {
+    "summary": "Shrnutí",
+    "technical": "Technické podrobnosti"
+  },
+  "field": {
+    "application": "Aplikace",
+    "installMode": "Instalace",
+    "signing": "Podpis",
+    "game": "Hra",
+    "snapshot": "Původní soubory uloženy",
+    "seedCode": "Kód seedu",
+    "worldStatus": "Stav světa",
+    "created": "Svět vytvořen",
+    "world": "Svět",
+    "lastGeneration": "Poslední randomizace",
+    "lastApply": "Poslední použití ve hře",
+    "lastRestore": "Poslední obnovení",
+    "resolvedFailure": "Dřívější selhání (vyřešeno pozdějším úspěchem)",
+    "code": "Kód důvodu",
+    "stage": "Fáze",
+    "operationId": "ID operace",
+    "versions": "Verze",
+    "profile": "Profil generování",
+    "engines": "Enginy",
+    "commit": "Commit sestavení",
+    "platform": "Systém",
+    "masterSeed": "Hlavní seed",
+    "runId": "ID běhu",
+    "package": "Vygenerovaný balíček (soubory / velikost / hash seznamu)",
+    "fog": "Randomizér mlhy",
+    "timings": "Časy fází",
+    "events": "Události protokolu"
+  },
+  "fogFirstAttempt": "přijato na první pokus",
+  "fogRetried": "Generování mlhy uspělo po {{attempts}} pokusech (zamítnuto a zopakováno: předměty a nepřátelé {{combined}}, mlha {{fog}})",
+  "operation": {
+    "none": "zatím neproběhlo",
+    "running": "probíhá",
+    "ok": "úspěšně dokončeno",
+    "failed": "selhalo"
+  },
+  "installMode": {
+    "installed": "nainstalovaná",
+    "portable": "přenosná",
+    "development": "vývojové sestavení",
+    "unknown": "neznámá"
+  },
+  "signing": {
+    "signed": "podepsáno",
+    "unsigned": "nepodepsáno (vývojové sestavení)",
+    "unknown": "neznámo"
+  },
+  "gameState": {
+    "vanilla": "původní, připravená k randomizaci",
+    "active": "použita randomizovaná hra",
+    "interrupted": "změna byla přerušena (nutná oprava)",
+    "version-changed": "aktualizovaná od uložení původních souborů",
+    "modified": "změněná jiným nástrojem",
+    "invalid": "není složka hry Dark Souls Remastered",
+    "no-snapshot": "zatím nezkontrolováno",
+    "unknown": "nezkontrolováno"
+  },
+  "worldStatus": {
+    "generated": "vygenerováno",
+    "applied": "použito",
+    "restored": "obnoveno"
+  },
+  "yes": "ano",
+  "no": "ne",
+  "noWorld": "zatím žádný svět",
+  "panel": {
+    "title": "Diagnostika a podpora",
+    "intro": "Shrnutí této instalace, hry a vašeho posledního světa, které pomáhá najít problém. Neobsahuje názvy složek ani osobní údaje.",
+    "loading": "Shromažďuje se diagnostika…",
+    "failed": "Diagnostiku se nepodařilo shromáždit.",
+    "technicalToggle": "Technické podrobnosti",
+    "copy": "Kopírovat diagnostiku",
+    "copied": "Diagnostika zkopírována.",
+    "copyFailed": "Označte text pod položkou „Technické podrobnosti“ a zkopírujte ho pomocí Ctrl+C.",
+    "refresh": "Znovu načíst",
+    "healthy": "Vše vypadá v pořádku.",
+    "lastFailure": "Poslední operace selhala.",
+    "forWorld": "Diagnostika světa {{seed}}"
+  }
+}

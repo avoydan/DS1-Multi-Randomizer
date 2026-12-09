@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Itinéraire du solveur",
+    "unavailable": "Aucun itinéraire du solveur pour ce monde. Il a été généré avant l’existence de l’itinéraire du solveur, ou il n’a pas de graphe de brume. Utilisez « Recréer les fichiers » pour le créer."
+  },
+  "viewer": {
+    "title": "Itinéraire du solveur",
+    "close": "Fermer",
+    "loading": "Chargement de l’itinéraire du solveur…",
+    "unavailable": "L’itinéraire du solveur n’est pas disponible pour ce monde. Il a été généré avant l’existence de l’itinéraire du solveur, son dossier de génération a disparu, ou le randomiseur de brume était désactivé. Utilisez « Recréer les fichiers » pour recréer le monde.",
+    "warning": "Cet itinéraire est un spoiler : il indique où mènent les portes de brume et où se trouvent les objets clés.",
+    "intro": "Voici l’itinéraire exact que le solveur a utilisé pour accepter ce monde comme pouvant être terminé. Suivez-le dans le jeu : la première étape impossible à réaliser montre où le modèle du solveur diffère du vrai jeu.",
+    "seedCode": "Code de seed",
+    "profile": "Profil de génération",
+    "fogSeed": "Seed de brume",
+    "attempt": "Tentative",
+    "attemptValue": "Brume {{fog}}, objets et ennemis {{combined}}",
+    "claim": "Affirmation du solveur",
+    "claimValue": "Zones atteintes : {{reached}} sur {{total}} ; cible de l’itinéraire : {{target}}",
+    "route": "Itinéraire",
+    "tree": "Arbre de preuve complet",
+    "showTree": "Afficher l’arbre de preuve complet",
+    "copy": "Copier l’itinéraire",
+    "copied": "Itinéraire copié.",
+    "copyFailed": "Impossible de copier l’itinéraire."
+  }
+}

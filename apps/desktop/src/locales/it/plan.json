@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Oggetti e nemici",
+    "fog": "Randomizer della nebbia"
+  },
+  "modes": {
+    "source": "sorgente",
+    "executable": "programma",
+    "missing": "mancante"
+  },
+  "details": {
+    "ready": "File di runtime inclusi nel pacchetto rilevati.",
+    "source": "Sorgente rilevato; il bridge dell’adapter non è pronto in questo workspace.",
+    "executable": "Eseguibile rilevato; il bridge non è pronto in questo workspace.",
+    "missing": "Mancano i file del motore; reinstalla l’applicazione desktop."
+  },
+  "labels": {
+    "items": "Oggetti",
+    "soulItems": "Anime come oggetti",
+    "keyItems": "Oggetti chiave",
+    "lordvessel": "Ricettacolo dei Lord",
+    "lordSouls": "Anime di lord",
+    "itemDifficulty": "Difficoltà degli oggetti",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Posizionamento dei nemici",
+    "enemiesAndBosses": "Nemici e boss",
+    "fogRandomizer": "Randomizer della nebbia"
+  },
+  "pools": {
+    "worldItems": "oggetti sparsi per le mappe",
+    "npcGifts": "doni degli NPC",
+    "enemyDrops": "drop dei nemici",
+    "shops": "negozi"
+  },
+  "values": {
+    "notRandomized": "non randomizzato",
+    "itemsShuffled": "mescolati: {{pools}}",
+    "itemsExtrasOnly": "solo gli extra selezionati (nessun pool di oggetti è attivo)",
+    "souls": {
+      "noEffect": "nessun effetto (attiva “Oggetti sparsi per le mappe”, “Doni degli NPC” o “Drop dei nemici”)",
+      "shuffled": "Mescolate (le anime minori si muovono con gli altri oggetti; le anime dei boss restano con i loro boss)",
+      "replaced": "Sostituite (le anime minori diventano altri consumabili)",
+      "transposed": "Trasposte (le anime dei boss entrano nel pool di oggetti; ognuna ha il 75% di probabilità di diventare un’arma ricavata da quell’anima)"
+    },
+    "keys": {
+      "vanilla": "restano dove le mette il gioco (gli oggetti di progressione sono protetti)",
+      "shuffled": "Mescolate (collocate da un riempimento con controllo di sicurezza sul grafo delle aree: ogni area resta raggiungibile e l’Altare del Legame del Fuoco può essere raggiunto; doni, negozi e drop non contengono mai una chiave)",
+      "race": "Race Mode (le chiavi e i tizzoni si trovano solo nelle ricompense dei boss, nei forzieri e nei punti in cui normalmente ci sono le chiavi; vale lo stesso controllo di sicurezza)",
+      "race-plus": "Race Mode + (come Race Mode, ma un mondo può richiedere skip e glitch come lo skip del Demone Capra o lo skip del sigillo per essere completato; senza di essi si può rimanere bloccati)"
+    },
+    "vessel": {
+      "vanilla": "resta dove lo mette il gioco (consegnato da Gwynevere)",
+      "shuffled": "mescolato con le chiavi (Gwynevere consegna poi un altro oggetto del pool)"
+    },
+    "lordSouls": {
+      "vanilla": "restano dove le mette il gioco (le ricompense dei quattro Lord)",
+      "shuffled": "mescolate con le chiavi (le quattro ricompense vanno in altri punti di raccolta e i Lord lasciano altri oggetti)"
+    },
+    "difficulty": {
+      "fair": "Equa (gli oggetti hanno la stessa probabilità di essere collocati ovunque)",
+      "unfair": "Ingiusta (gli oggetti desiderabili non vengono collocati in bella vista)",
+      "very-unfair": "Molto ingiusta (gli oggetti desiderabili sono nascosti e di rado nelle prime aree)"
+    },
+    "laundromatOn": "attivo (i personaggi NPC indossano pezzi d’armatura indossati da altri NPC; cambiano solo l’aspetto e le statistiche dell’armatura)",
+    "placement": {
+      "sampling": "Campionamento (ogni posizione sceglie un sostituto compatibile)",
+      "permutation": "Permutazione classica (i nemici esistenti vengono mescolati)"
+    },
+    "on": "attivo",
+    "off": "disattivo"
+  }
+}

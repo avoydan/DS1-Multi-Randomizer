@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Dil",
+    "auto": "Otomatik"
+  },
+  "cancel": "İptal",
+  "close": "Kapat",
+  "launchGame": "Oyunu başlat",
+  "copySeed": "Seed kodunu kopyala",
+  "copied": "Kopyalandı",
+  "moreActions": "Diğer eylemler",
+  "loadSeed": "Seed kodunu yükle",
+  "chips": {
+    "items": "Eşyalar",
+    "enemies": "Düşmanlar",
+    "bosses": "Bosslar",
+    "fog": "Sis",
+    "dlc": "DLC"
+  }
+}

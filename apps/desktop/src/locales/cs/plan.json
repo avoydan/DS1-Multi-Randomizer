@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Předměty a nepřátelé",
+    "fog": "Randomizér mlhy"
+  },
+  "modes": {
+    "source": "zdroj",
+    "executable": "program",
+    "missing": "chybí"
+  },
+  "details": {
+    "ready": "Zabalené soubory běhového prostředí nalezeny.",
+    "source": "Nalezen zdrojový kód; propojení adaptéru zatím není v tomto pracovním prostoru připraveno.",
+    "executable": "Nalezen spustitelný soubor; propojení zatím není v tomto pracovním prostoru připraveno.",
+    "missing": "Chybí soubory enginů; přeinstalujte desktopovou aplikaci."
+  },
+  "labels": {
+    "items": "Předměty",
+    "soulItems": "Duše jako předměty",
+    "keyItems": "Klíčové předměty",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Obtížnost předmětů",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Rozmístění nepřátel",
+    "enemiesAndBosses": "Nepřátelé a bossové",
+    "fogRandomizer": "Randomizér mlhy"
+  },
+  "pools": {
+    "worldItems": "předměty na mapě",
+    "npcGifts": "dary od NPC",
+    "enemyDrops": "kořist z nepřátel",
+    "shops": "obchody"
+  },
+  "values": {
+    "notRandomized": "není randomizováno",
+    "itemsShuffled": "zamíchány: {{pools}}",
+    "itemsExtrasOnly": "jen vybrané doplňky (žádný fond předmětů není zapnutý)",
+    "souls": {
+      "noEffect": "bez účinku (zapněte „Předměty ležící na mapě“, „Dary od NPC“ nebo „Kořist z nepřátel“)",
+      "shuffled": "Zamíchané (menší duše se přesouvají s ostatními předměty; duše bossů zůstávají u svých bossů)",
+      "replaced": "Nahrazené (menší duše se změní na jiné spotřební předměty)",
+      "transposed": "Přeměněné (duše bossů se přidají do fondu předmětů; každá se s pravděpodobností 75 % změní na zbraň vyrobenou z této duše)"
+    },
+    "keys": {
+      "vanilla": "zůstávají tam, kde je hra umístila (předměty nutné k postupu jsou chráněny)",
+      "shuffled": "Zamíchané (umístěné bezpečnostně kontrolovaným doplněním podle grafu mapy: každá oblast zůstane dosažitelná, včetně oblasti Firelink Altar; dary, obchody a kořist nikdy neobsahují klíč)",
+      "race": "Race Mode (klíče a Embers leží jen v odměnách za bossy, v truhlách a na místech, kde jsou běžně klíče; platí stejná bezpečnostní kontrola)",
+      "race-plus": "Race Mode + (jako Race Mode, ale k dokončení světa mohou být potřeba skipy a glitche, například „Capra skip“ nebo „Seal skip“; bez nich je možné se zaseknout, tzv. softlock)"
+    },
+    "vessel": {
+      "vanilla": "zůstává tam, kde ho hra umístila (dává ho Gwynevere)",
+      "shuffled": "zamíchaný s klíči (Gwynevere pak předá jiný předmět z fondu)"
+    },
+    "lordSouls": {
+      "vanilla": "zůstávají tam, kde je hra umístila (odměny za čtyři Lordy)",
+      "shuffled": "zamíchané s klíči (čtyři odměny se přesunou na jiné nálezy a Lordové upustí jiné předměty)"
+    },
+    "difficulty": {
+      "fair": "Férová (předměty mají stejnou šanci být umístěny kdekoli)",
+      "unfair": "Nefér (žádané předměty nejsou umístěny na očích)",
+      "very-unfair": "Velmi nefér (žádané předměty jsou ukryté a málokdy leží v raných oblastech)"
+    },
+    "laundromatOn": "zapnuto (postavy NPC nosí kusy brnění, které nosí jiné NPC; mění se jen jejich vzhled a hodnoty brnění)",
+    "placement": {
+      "sampling": "Vzorkování (každá pozice si vybere kompatibilní náhradu)",
+      "permutation": "Klasická permutace (stávající nepřátelé se zamíchají)"
+    },
+    "on": "zapnuto",
+    "off": "vypnuto"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Løsningsrute",
+    "unavailable": "Ingen løsningsrute for denne verdenen. Den ble laget før løsningsruten fantes, eller den har ingen tåkegraf. Bruk «Generer filer på nytt» for å opprette den."
+  },
+  "viewer": {
+    "title": "Løsningsrute",
+    "close": "Lukk",
+    "loading": "Laster løsningsruten…",
+    "unavailable": "Løsningsruten er ikke tilgjengelig for denne verdenen. Den ble laget før løsningsruten fantes, kjøremappen er borte, eller tåkerandomiseringen var slått av. Bruk «Generer filer på nytt» for å opprette verdenen igjen.",
+    "warning": "Denne ruten er en spoiler: den viser hvor tåkeporter og nøkkelgjenstander fører.",
+    "intro": "Dette er den nøyaktige ruten løseren brukte for å godta denne verdenen som mulig å fullføre. Følg den i spillet; det første trinnet som ikke kan gjennomføres, viser hvor løserens modell avviker fra det virkelige spillet.",
+    "seedCode": "Seedkode",
+    "profile": "Genereringsprofil",
+    "fogSeed": "Tåkeseed",
+    "attempt": "Forsøk",
+    "attemptValue": "Tåke {{fog}}, kombinert {{combined}}",
+    "claim": "Løserens påstand",
+    "claimValue": "{{reached}} av {{total}} områder nådd; rutemål: {{target}}",
+    "route": "Rute",
+    "tree": "Hele bevistreet",
+    "showTree": "Vis hele bevistreet",
+    "copy": "Kopier rute",
+    "copied": "Ruten er kopiert.",
+    "copyFailed": "Kunne ikke kopiere ruten."
+  }
+}

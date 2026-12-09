@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Vælg mappen til Dark Souls Remastered",
+  "saveFileTitle": "Gem fil",
+  "startupFailedTitle": "Opstart af skrivebordsappen mislykkedes",
+  "backendTimeout": "Opstarten af backend fik timeout. Kontrollér filerne i den pakkede runtime.",
+  "backendCannotStart": "Backend kan ikke startes: {{reason}}",
+  "backendExited": "Backend blev afsluttet med kode {{code}}."
+}

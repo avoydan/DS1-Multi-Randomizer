@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Expliquer : {{name}}",
+    "panelTitle": "À propos de cette option",
+    "panelEmpty": "Survolez le ? à côté d’une option pour une courte explication, ou cliquez dessus pour l’explication complète.",
+    "close": "Fermer",
+    "what": "À quoi ça sert ?",
+    "affects": "Qu’est-ce que ça modifie ?",
+    "limits": "Limites et dépendances",
+    "example": "Exemple",
+    "important": "Important",
+    "choices": "Choix",
+    "evidencePartial": "D’après la façon dont le code du randomiseur de brume traite cette option ; l’effet exact en jeu n’a pas été observé ici.",
+    "selected": "Sélectionné",
+    "unavailable": "Indisponible",
+    "jumpToSetting": "Aller à : {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Activez « Randomisation des objets » pour modifier cette option.",
+    "enemiesOff": "Activez « Randomisation des ennemis » pour modifier cette option.",
+    "regularEnemiesOff": "Activez « Ennemis ordinaires » pour modifier cette option.",
+    "bossesOff": "Activez « Randomisation des boss » pour modifier cette option.",
+    "fogOff": "Activez « Randomisation des passages et de la brume » pour modifier cette option.",
+    "needsWorldItems": "Activez « Objets à ramasser dans les zones » pour modifier cette option.",
+    "needsSoulPool": "Nécessite au moins l’une de ces options : « Objets à ramasser dans les zones », « Cadeaux des PNJ », « Butin des ennemis ».",
+    "needsStartingEquipment": "Activez « Équipement de départ » pour modifier cette option.",
+    "needsKeyPlacement": "Réglez « Placement des clés » sur autre chose que « Original » pour modifier cette option.",
+    "racePlusFair": "« Race Mode + » est toujours « Équitable ».",
+    "samplingOnly": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ».",
+    "needsCurve": "Utilisée uniquement lorsque « Correspondance de difficulté » est réglée sur « Difficulté comparable » ou « Difficulté comparable, Refuge facile ».",
+    "needsRoamingMode": "Réglez « Remplacer les ennemis ordinaires par » sur « Uniquement des boss » ou « Des boss ou des ennemis ordinaires ».",
+    "needsBothNormalMode": "Réglez « Remplacer les ennemis ordinaires par » sur « Des boss ou des ennemis ordinaires ».",
+    "needsBossDraw": "Réglez « Remplacement des boss » sur « Boss aléatoires » ou « Des boss ou des ennemis ordinaires ».",
+    "needsBossBothMode": "Réglez « Remplacement des boss » sur « Des boss ou des ennemis ordinaires ».",
+    "needsNormalEnemiesMode": "Réglez « Remplacer les ennemis ordinaires par » sur « Uniquement des ennemis ordinaires » ou « Des boss ou des ennemis ordinaires ».",
+    "customPoolActive": "Indisponible avec un pool d’ennemis personnalisé.",
+    "dlcWithFog": "Le randomiseur de brume inclut toujours les zones du DLC : cette option reste donc activée tant qu’il est activé.",
+    "warnKeysNeedWorldItems": "« Placement des clés » nécessite « Objets à ramasser dans les zones » : activez-le, sinon le monde ne peut pas être généré.",
+    "warnRandomStart": "« Départ aléatoire » nécessite d’activer « Portes de brume ordinaires » ou « Portes de brume des boss »."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Déplace des objets : ce qui se trouve dans les zones et, si vous les activez, les cadeaux, le butin et le stock des boutiques.",
+        "what": "L’interrupteur général de tout ce qui concerne les objets. Désactivé, aucun objet n’est déplacé et aucune option d’objets n’a d’effet.",
+        "affects": "Les objets des zones, les cadeaux des PNJ, le butin des ennemis, les boutiques, les classes et l’équipement de départ, les tenues des PNJ, le placement des clés et la difficulté des objets.",
+        "limits": "N’a d’effet qu’avec au moins l’une des options situées en dessous. « Placement des clés » nécessite aussi « Objets à ramasser dans les zones »."
+      },
+      "worldItems": {
+        "short": "Mélange ce qui se trouve par terre, dans les coffres et sur les cadavres.",
+        "what": "Le contenu des objets à ramasser placés dans les cartes (ce que l’on ramasse par terre, dans les coffres et sur les cadavres) est mélangé entre ces emplacements : l’objet que vous trouvez quelque part n’est donc généralement pas celui que le jeu d’origine y place.",
+        "affects": "Tous les objets à ramasser du jeu, sauf ceux dont l’histoire dépend (ils restent en place tant que « Placement des clés » est sur « Original »). Cela ne change ni ce que donnent les PNJ, ni le butin des ennemis, ni ce que vendent les boutiques : ces éléments ont leurs propres options.",
+        "limits": "« Placement des clés », « Pièces d’armure séparées » et les options d’âmes ont besoin de cette option.",
+        "example": "Les Crânes élégants qui se trouvent dans la Paroisse des Mort-vivants peuvent se retrouver dans les Archives du Duc."
+      },
+      "progressionLogic": {
+        "short": "Garde le cadeau du Calice royal, celui de la Clé du sceau et les marchandises liées à l’histoire là où le jeu les place.",
+        "what": "Lorsque « Cadeaux des PNJ » ou « Boutiques » est activé, les deux cadeaux dont l’histoire dépend (le Calice royal de Gwynevere et la Clé du sceau) ne sont pas ajoutés au pool d’objets, et les marchandises qu’un événement de l’histoire débloque restent en place. Une liste fixe de marchandises sans risque, comme l’Humanité, est tout de même mélangée.",
+        "affects": "Uniquement les pools « Cadeaux des PNJ » et « Boutiques ».",
+        "limits": "Sans effet lorsque « Cadeaux des PNJ » et « Boutiques » sont tous deux désactivés. Ce n’est pas cette option qui protège les clés présentes dans le jeu : ce sont les règles des objets à ramasser et « Placement des clés »."
+      },
+      "npcGifts": {
+        "short": "Ajoute au pool d’objets les objets que les PNJ vous donnent.",
+        "what": "Les objets que les PNJ remettent (une vingtaine de cadeaux) rejoignent le pool d’objets : un PNJ peut donner un autre objet, et le cadeau d’origine peut se retrouver ailleurs.",
+        "affects": "Les cadeaux faits par les PNJ lors d’une conversation ou d’un événement.",
+        "limits": "Le Calice royal et la Clé du sceau restent en place tant que « Protéger les cadeaux et marchandises de progression » est activé."
+      },
+      "enemyDrops": {
+        "short": "Ajoute au pool d’objets ce que les ennemis lâchent à leur mort.",
+        "what": "Les objets que les ennemis peuvent lâcher rejoignent le pool d’objets : tuer un ennemi peut donner un autre objet, et le butin d’origine peut se retrouver ailleurs.",
+        "affects": "Les objets lâchés par les ennemis (pas les âmes qu’ils donnent).",
+        "limits": "Cette option ne change pas la probabilité d’un butin. Utilisez « Butin garanti des ennemis » pour cela."
+      },
+      "guaranteedDrops": {
+        "short": "Fait lâcher à coup sûr un de ses objets aux ennemis qui ont un butin.",
+        "what": "Les chances d’objets de chaque butin du jeu sont portées à un total de 100 %, si bien qu’un ennemi doté d’une table de butin ne lâche jamais rien.",
+        "affects": "Chaque table de butin d’ennemi, que « Butin des ennemis » soit activé ou non. Cela ne change pas les objets contenus dans les tables.",
+        "limits": "Nécessite d’activer « Randomisation des objets »."
+      },
+      "shops": {
+        "short": "Ajoute au pool d’objets le stock des boutiques des PNJ.",
+        "what": "Les marchandises et équipements vendus par les marchands PNJ rejoignent le pool d’objets : une boutique peut vendre autre chose, et ce qu’elle vendait peut se retrouver ailleurs. Les flèches, les carreaux et les objets de jet restent en stock chez les marchands.",
+        "affects": "L’inventaire des marchands.",
+        "limits": "Les marchandises débloquées par des événements de l’histoire restent en place tant que « Protéger les cadeaux et marchandises de progression » est activé. Si « Inclure le contenu DLC » est désactivé, les marchands du DLC sont laissés tels quels."
+      },
+      "startingClass": {
+        "short": "Donne à chaque classe les caractéristiques de départ d’une autre classe.",
+        "what": "Les caractéristiques de départ (niveau et attributs) des classes sont mélangées entre les classes : aucune classe ne garde les siennes.",
+        "affects": "Les caractéristiques avec lesquelles vous commencez quand vous choisissez une classe. Leur équipement est une option distincte.",
+        "limits": "Nécessite d’activer « Randomisation des objets ».",
+        "example": "Le Guerrier peut commencer avec les attributs du Sorcier."
+      },
+      "startingEquipment": {
+        "short": "Donne à chaque classe des armes et armures de départ aléatoires.",
+        "what": "Chaque classe reçoit d’autres armes (une arme en main droite et un objet en main gauche ; les Chasseurs, les Sorciers, les Pyromanciens et les Clercs reçoivent aussi un objet spécial) et quatre autres pièces d’armure. Les armes sont choisies pour que la classe puisse les utiliser avec les caractéristiques qu’elle obtient, et une armure n’est jamais répétée d’une classe à l’autre.",
+        "affects": "L’équipement de départ de toutes les classes (récupéré dans le Refuge Nord des Mort-vivants).",
+        "limits": "Le type d’armes dépend de « Types d’armes de départ ». Fonctionne avec ou sans « Caractéristiques des classes de départ ».",
+        "example": "Le Guerrier peut commencer avec d’autres armes et d’autres armures que d’habitude."
+      },
+      "startingItems": {
+        "short": "Choisit les armes et boucliers que l’équipement de départ peut contenir.",
+        "what": "Utilisée uniquement lorsque « Équipement de départ » est activé. Elle détermine l’exigence maximale de l’arme en main droite (ce que la classe peut manier à une main ou à deux mains avec sa propre Force) et si la main gauche tient un bouclier ou peut aussi tenir une arme.",
+        "affects": "Les armes et boucliers choisis pour l’équipement de départ des classes.",
+        "limits": "Désactivée tant que « Équipement de départ » n’est pas activé : seule, elle ne change rien.",
+        "choices": {
+          "shield-1h": "Arme principale utilisable à une main avec la Force de la classe, et un bouclier en main gauche.",
+          "shield-2h": "L’arme principale peut demander deux mains (jusqu’à 1,5 fois la Force de la classe) et un bouclier en main gauche.",
+          "mixed-pool": "Comme ci-dessus, mais la main gauche peut tenir n’importe quelle arme que la classe peut utiliser, pas seulement un bouclier."
+        }
+      },
+      "keyPlacement": {
+        "short": "Détermine si les clés qui ouvrent le jeu sont déplacées.",
+        "what": "Les clés sont les objets dont le jeu a besoin pour progresser (par exemple la Clé de la cave, le Passe partout et l’Emblème d’Artorias). Les modes les déplacent vers d’autres emplacements d’objets à ramasser et vérifient le résultat pour que chaque zone reste accessible et que l’Autel de Lige-feu reste atteignable.",
+        "affects": "Le placement des objets clés. « Difficulté des objets », « Placement du Calice royal » et « Placement des Âmes du Seigneur » s’appuient dessus.",
+        "limits": "Nécessite d’activer « Objets à ramasser dans les zones ». « Race Mode + » est toujours « Équitable ». Avec le randomiseur de brume activé, « Race Mode + » est généré comme « Race Mode ».",
+        "choices": {
+          "vanilla": "Chaque clé reste là où le jeu la place.",
+          "shuffled": "Les clés passent à d’autres emplacements ; un contrôle de sécurité garantit que le jeu reste terminable.",
+          "race": "Comme « Mélangé », mais les clés et les braises ne se trouvent que dans des récompenses de boss, des coffres et aux endroits où se trouvent normalement les clés. Idéal pour les courses.",
+          "race-plus": "Comme « Race Mode », mais le jeu peut exiger des skips et des glitches (le skip du Démon Capra, le skip du sceau…) ; sans eux, vous pouvez rester bloqué."
+        }
+      },
+      "lordvessel": {
+        "short": "Déplace le Calice royal vers un autre emplacement.",
+        "what": "Le Calice royal rejoint le mélange des clés : il se trouve à un autre emplacement du jeu, et Gwynevere remet à la place un autre objet du pool. L’Autel de Lige-feu a toujours besoin du Calice royal dans votre inventaire.",
+        "affects": "Le Calice royal et le cadeau de Gwynevere.",
+        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec les portes de brume dorées du randomiseur de brume."
+      },
+      "lordSouls": {
+        "short": "Déplace les quatre Âmes du Seigneur vers d’autres emplacements.",
+        "what": "Les quatre Âmes du Seigneur (Foyer du Chaos, Nito, Seath et les Quatre Rois) rejoignent le mélange des clés et peuvent se trouver ailleurs. Ce sont des récompenses de boss : les combats de boss eux-mêmes restent en place.",
+        "affects": "Les emplacements des Âmes du Seigneur et les objets qui s’y trouvent à la place.",
+        "limits": "Nécessite de régler « Placement des clés » sur autre chose que « Original ». Sans rapport avec « Exiger les Âmes du Seigneur » du randomiseur de brume."
+      },
+      "difficulty": {
+        "short": "À quel point les bons objets sont tenus à l’écart des endroits faciles.",
+        "what": "Elle détermine seulement lequel des emplacements autorisés un objet préfère ; elle ne peut jamais rendre un monde impossible à terminer. « Équitable » place les objets n’importe où avec la même chance. « Injuste » tient les objets désirables hors de vue. « Très injuste » les cache et les place rarement dans les premières zones. DS1TR évalue les objets et les emplacements selon ses propres règles à partir des données du jeu : c’est donc une approximation de l’outil d’origine.",
+        "affects": "L’emplacement des objets dans les pools que vous avez activés (objets à ramasser, cadeaux, butins, boutiques).",
+        "limits": "« Race Mode + » est toujours « Équitable ».",
+        "choices": {
+          "fair": "Les objets ont la même chance d’être placés n’importe où.",
+          "unfair": "Les objets désirables ne sont pas placés bien en vue.",
+          "very-unfair": "Les objets désirables sont cachés et se trouvent rarement dans les premières zones."
+        }
+      },
+      "soulItems": {
+        "short": "Ce qu’il advient des âmes et des âmes de boss en tant qu’objets.",
+        "what": "Les âmes que l’on peut ramasser (Âme d’un Mort-vivant perdu, etc.) et les âmes de boss sont aussi des objets. Normalement, elles sont mélangées comme n’importe quel autre objet.",
+        "affects": "Les âmes dans les pools que vous avez activés (objets à ramasser, cadeaux, butins).",
+        "limits": "Nécessite au moins l’une de ces options : « Objets à ramasser dans les zones », « Cadeaux des PNJ », « Butin des ennemis ».",
+        "choices": {
+          "shuffled": "Les âmes sont mélangées comme n’importe quel autre objet.",
+          "replaced": "Les petites âmes, de l’Âme d’un Mort-vivant perdu à la Grande Âme (Héros), deviennent d’autres consommables avant le mélange.",
+          "transposed": "Les âmes de boss rejoignent le pool, et chacune a 75 % de chances de devenir une arme forgée à partir de cette âme."
+        }
+      },
+      "fashionSouls": {
+        "short": "Activé : les pièces d’armure se trouvent séparément. Désactivé : les ensembles d’armure restent complets.",
+        "what": "Activé, chaque pièce d’armure est mélangée séparément, si bien qu’un même ensemble peut être éparpillé en de nombreux endroits. Désactivé, les ensembles d’armure ordinaires trouvés dans le jeu sont échangés comme ensembles complets entre les emplacements qui contiennent un ensemble.",
+        "affects": "Les armures trouvées dans le jeu.",
+        "limits": "Nécessite d’activer « Objets à ramasser dans les zones ». Modifie aussi la façon dont les tenues des PNJ sont mélangées lorsque « Tenues des PNJ » est activé.",
+        "example": "Désactivé : la Tunique surannée, les Gants surannés et la Jupe surannée, qui se trouvent ensemble dans le Jardin de Noiresouche, restent ensemble en un seul ensemble à un autre endroit."
+      },
+      "laundromat": {
+        "short": "Les PNJ portent des pièces d’armure que d’autres PNJ portent.",
+        "what": "Les personnages PNJ portent des pièces d’armure que d’autres PNJ portent déjà, à la place de leurs ensembles habituels. Seuls leur apparence et leurs statistiques d’armure changent. Avec « Pièces d’armure séparées » désactivé, chaque PNJ porte un ensemble complet ; activé, les pièces sont mélangées. Les versions transformées en Carcasses gardent leur apparence.",
+        "affects": "L’apparence des PNJ. Rien de ce que vous pouvez ramasser ne change.",
+        "limits": "Nécessite d’activer « Randomisation des objets »."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Remplace les ennemis du jeu par d’autres ennemis et boss.",
+        "what": "L’interrupteur général de tout ce qui concerne les ennemis et les boss. Désactivé, aucun ennemi ni aucun boss n’est modifié.",
+        "affects": "Les ennemis ordinaires, les boss et toutes leurs options.",
+        "limits": "« Randomisation des boss » est un interrupteur distinct, situé en dessous."
+      },
+      "regular": {
+        "short": "Remplace les ennemis ordinaires par d’autres ennemis.",
+        "what": "Les ennemis ordinaires (hors boss) sont remplacés selon « Méthode de placement » et les options situées en dessous.",
+        "affects": "Chaque ennemi ordinaire du jeu.",
+        "limits": "Nécessite d’activer « Randomisation des ennemis »."
+      },
+      "scaling": {
+        "short": "La force d’un ennemi remplaçant.",
+        "what": "Quand un ennemi est remplacé, cette option détermine si le nouvel ennemi garde ses propres points de vie et dégâts ou reprend ceux de l’ennemi qu’il remplace.",
+        "affects": "Les multiplicateurs de points de vie et de dégâts des ennemis remplacés.",
+        "limits": "Nécessite d’activer « Randomisation des ennemis ».",
+        "choices": {
+          "vanilla": "Le nouvel ennemi garde sa propre force : un ennemi puissant peut donc se retrouver dans une zone du début.",
+          "area": "Le nouvel ennemi prend la force de l’ennemi qui se trouvait là avant.",
+          "progressive": "Dans cette version, identique à « Par zone » (les fichiers de jeu générés sont identiques octet pour octet)."
+        }
+      },
+      "algorithm": {
+        "short": "Comment les remplaçants sont choisis.",
+        "what": "« Choisir un remplaçant pour chaque emplacement » : chaque emplacement d’ennemi choisit indépendamment un remplaçant compatible, ce qui active « Chance de remplacement », « Correspondance de difficulté », « Remplacement par type », « Pool d’ennemis personnalisé » et les options de boss ; un type peut se répéter. « Mélanger les ennemis existants » : la méthode classique, qui mélange les ennemis existants entre les emplacements en conservant leur nombre ; elle reproduit les anciennes seeds.",
+        "affects": "Toutes les options des sections ennemis et boss qui dépendent de la méthode de placement.",
+        "limits": "La changer remet les options qui en dépendent à leurs valeurs habituelles pour cette méthode.",
+        "choices": {
+          "sampling-v1": "Chaque emplacement choisit indépendamment un remplaçant compatible (recommandé). Active les options situées en dessous.",
+          "permutation-v1": "Mélange les ennemis existants entre les emplacements en conservant leur nombre. Reproduit les anciennes seeds."
+        }
+      },
+      "replacementChance": {
+        "short": "La probabilité que chaque emplacement d’ennemi soit remplacé.",
+        "what": "La chance qu’un emplacement d’ennemi ordinaire participe au remplacement. Elle est tirée une seule fois pour chaque emplacement (une fois pour chaque type avec « Remplacement par type »), avant tout le reste, et ne dépend pas de ce que l’emplacement recevrait. 100 % signifie que chaque emplacement participe ; qu’il change ensuite dépend des autres options (avec « Uniquement des boss », un emplacement reste tel quel seulement si aucun boss ne peut y tenir). Les gros ennemis ordinaires (Titanite Demons, Drakes, Bounding Demons, hydras et Mass of Souls) participent avec la même chance, chacun comme un seul emplacement avec toutes ses parties ; à 0 %, aucun d’eux ne change.",
+        "affects": "Le nombre d’ennemis ordinaires qui restent comme dans le jeu d’origine.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ». La limite de 30 modèles d’ennemis par carte n’est jamais aggravée."
+      },
+      "normalReplacement": {
+        "short": "Ce que reçoivent les emplacements d’ennemis ordinaires.",
+        "what": "Détermine ce que reçoit un emplacement d’ennemi ordinaire qui participe (voir « Chance de remplacement ») : seulement des ennemis ordinaires, seulement des boss, ou l’un ou l’autre. Un boss placé dans un emplacement ordinaire parcourt le jeu comme un ennemi ordinaire (un boss errant) : il n’a ni barre de boss, ni porte de brume, ni récompense de rencontre, et il ne lâche qu’une partie de ses âmes (« Âmes des boss errants »). Les boss qui ont besoin de leur propre arène (Foyer du Chaos, Décharge incessante, Gwendolin le Soleil noir, Gwen, Seigneur des Cendres) et les boss à plusieurs corps n’y apparaissent jamais.",
+        "affects": "Les emplacements d’ennemis ordinaires, y compris les gros ennemis ordinaires tels que les Titanite Demons et les Drakes. Les options des boss errants en dépendent.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ». Avec « Uniquement des boss », un emplacement reste tel quel, sans jamais recevoir un ennemi ordinaire à la place, seulement si aucun boss ne peut y tenir : l’emplacement est protégé (certains ennemis passifs, scriptés ou fantômes), l’ennemi est un gros ennemi composé de plusieurs parties (les hydras, les Gargouilles d’Anor Londo, le Hellkite du pont, la Mass of Souls), « Taille des remplaçants » est réglée sur « Seulement s’ils tiennent » et aucun boss n’y tient, c’est le Refuge Nord des Mort-vivants avec « Difficulté comparable, Refuge facile » ou « Aléatoire, Refuge facile », les règles de correspondance ou « Pas de remplacement par le même type » ne laissent aucun boss, ou la carte chargerait plus d’environ 30 modèles différents (les boss déjà présents dans la carte sont réutilisés, donc cela compte rarement). Il n’y a pas de limite au nombre de boss dans une carte, et le même boss peut apparaître plusieurs fois.",
+        "choices": {
+          "none": "Les emplacements d’ennemis ordinaires ne sont pas remplacés, pas plus que les gros ennemis (Titanite Demons, Drakes, Bounding Demons, hydras, Mass of Souls).",
+          "normals": "Seuls des ennemis ordinaires participent (le remplacement habituel).",
+          "bosses": "Chaque ennemi ordinaire choisi pour le remplacement reçoit un boss, autant qu’il y a d’emplacements, le même boss aussi souvent qu’il est tiré. Un emplacement qui ne peut pas recevoir un boss en toute sécurité reste tel quel.",
+          "both": "Chaque emplacement qui participe reçoit un boss avec la chance définie dans la section des boss, sinon un ennemi ordinaire. À 100 %, chaque emplacement qui participe se voit proposer un boss ; un emplacement qui ne peut pas en recevoir un garde l’ennemi ordinaire choisi pour lui."
+        }
+      },
+      "fit": {
+        "short": "Si un remplaçant peut être plus grand que l’emplacement où il se trouve.",
+        "what": "« Seulement s’ils tiennent » ne met jamais un ennemi dans un emplacement plus petit que lui ; avec « Uniquement des boss », un emplacement trop petit pour tous les boss reste tel quel. « N’importe où » autorise toutes les tailles, avec un risque plus élevé que des ennemis traversent les murs ou restent coincés.",
+        "affects": "Les remplaçants qu’un emplacement peut recevoir.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ».",
+        "choices": {
+          "fits": "Un remplaçant n’est jamais plus grand que l’emplacement.",
+          "anywhere": "Toutes les tailles peuvent se trouver n’importe où.",
+          "anywhere-except-npcs": "Pour les ennemis ordinaires, identique à « N’importe où » (ne diffère que pour les emplacements de PNJ, qui ne sont jamais remplacés)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Si les remplaçants suivent la difficulté du lieu.",
+        "what": "« Difficulté comparable » : un ennemi ordinaire est remplacé par un ennemi de difficulté comparable (l’écart toléré dépend de « Rigueur de la correspondance »). « Entièrement aléatoire » : n’importe quel ennemi n’importe où. Les modes avec Refuge facile (un modificateur des deux modes ci-dessus) : les emplacements ordinaires du Refuge Nord des Mort-vivants ne reçoivent que les candidats les plus faciles, toutes les autres cartes suivent le mode auquel il est combiné. Les boss ne font jamais partie des candidats les plus faciles : avec « Uniquement des boss », le Refuge Nord des Mort-vivants reste donc tel quel (et ne reçoit pas non plus d’ennemis ordinaires). DS1TR déduit les classes de difficulté des zones et des points de vie des ennemis : ce sont donc des approximations des classes d’origine.",
+        "affects": "Quel ennemi peut se trouver où.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ».",
+        "choices": {
+          "curve-easy-asylum": "Difficulté comparable, et seulement les ennemis les plus faciles dans le Refuge Nord des Mort-vivants.",
+          "curve": "Difficulté comparable partout.",
+          "random-easy-asylum": "N’importe quel ennemi n’importe où, sauf que le Refuge Nord des Mort-vivants ne reçoit que les plus faciles.",
+          "random": "N’importe quel ennemi n’importe où, y compris dans le Refuge Nord des Mort-vivants."
+        }
+      },
+      "strictness": {
+        "short": "L’écart de difficulté toléré entre un remplaçant et l’original.",
+        "what": "Utilisée par les modes de difficulté comparable. « Stricte » : surtout la même classe de difficulté, les ennemis plus difficiles sont rares. « Un peu souple » : les ennemis plus difficiles apparaissent plus souvent. « Très souple » : n’importe quelle difficulté peut apparaître n’importe où.",
+        "affects": "La difficulté des ennemis dans chaque zone.",
+        "limits": "Utilisée uniquement avec un mode de difficulté comparable.",
+        "choices": {
+          "strict": "Surtout la même difficulté ; les plus difficiles sont rares.",
+          "loose": "Les ennemis plus difficiles apparaissent plus souvent.",
+          "very-loose": "N’importe quelle difficulté peut apparaître n’importe où."
+        }
+      },
+      "typeReplacement": {
+        "short": "Remplace tous les ennemis d’un même type d’une carte par le même nouveau type.",
+        "what": "« Même remplaçant pour chaque type » : tous les ennemis d’un même type dans une carte (chaque Carcasse de la Paroisse des Mort-vivants) deviennent le même nouveau type, et deux types d’une même carte n’obtiennent jamais le même remplaçant. La « Chance de remplacement » s’applique alors au type. Avec des boss dans des emplacements ordinaires, cette option donne le même boss à tous les ennemis d’un type ; l’exception (« Idem, sauf boss errants ») laisse chaque emplacement tirer son propre boss.",
+        "affects": "L’uniformité des ennemis d’une carte.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ».",
+        "example": "Toutes les Carcasses de la Paroisse des Mort-vivants deviennent des Balder Knights.",
+        "choices": {
+          "enabled": "Tous les ennemis d’un même type dans une carte reçoivent le même remplaçant.",
+          "enabled-except-roaming-bosses": "Comme « Même remplaçant pour chaque type », mais chaque emplacement qui reçoit un boss errant tire son propre boss.",
+          "disabled": "Chaque emplacement est remplacé indépendamment."
+        }
+      },
+      "customPool": {
+        "short": "Limite les ennemis qui peuvent servir de remplaçants.",
+        "what": "Choisissez les ennemis ordinaires que l’échantillonneur peut placer. Les ennemis que vous ne sélectionnez pas ne sont jamais retirés de leurs emplacements ; ils ne sont simplement pas utilisés comme remplaçants ailleurs.",
+        "affects": "Le pool de remplaçants candidats pour les ennemis ordinaires.",
+        "limits": "Utilisée uniquement avec la méthode de placement « Choisir un remplaçant pour chaque emplacement ». Choisir un pool personnalisé désactive « PNJ hostiles »."
+      },
+      "bosses": {
+        "short": "Remplace des boss par d’autres boss.",
+        "what": "Les boss sont remplacés selon « Remplacement des boss ». Certains combats de boss (les dragons, les boss à plusieurs corps) ne sont échangés que par groupes entiers.",
+        "affects": "Chaque combat de boss.",
+        "limits": "Nécessite d’activer « Randomisation des ennemis »."
+      },
+      "bossReplacement": {
+        "short": "Comment les arènes de boss sont remplies.",
+        "what": "« Mélange entre les arènes » échange les boss entre les arènes de boss. « Boss aléatoires » laisse chaque arène de boss à corps unique tirer son propre remplaçant : un boss peut donc apparaître plusieurs fois. Les deux options avec des ennemis ordinaires (« Ennemi ordinaire dans les premiers combats » et « Des boss ou des ennemis ordinaires ») permettent à un ennemi ordinaire de servir de corps à trois combats du début (Démon du Refuge, Démon taureau, Démon Capra) : le combat reste celui du boss (sa barre de vie et son nom, sa porte de brume, ce qu’il débloque et ses récompenses) et l’ennemi ordinaire ne revient jamais.",
+        "affects": "Quel boss ou quel ennemi apparaît dans chaque arène de boss. Les dragons, Seath, Priscilla, le Gardien du sanctuaire, les Gargouilles de la Cloche et le Démon mille-pattes gardent le mélange classique.",
+        "limits": "Nécessite d’activer « Randomisation des boss » et de choisir la méthode de placement « Choisir un remplaçant pour chaque emplacement ». Gwen, Seigneur des Cendres, suit « Gwen comme boss de remplacement ».",
+        "choices": {
+          "classic": "Les boss sont mélangés entre les arènes, comme dans les versions précédentes.",
+          "bosses": "Chaque arène tire son propre boss ; un boss peut apparaître plusieurs fois.",
+          "normals": "Les trois combats du début reçoivent un ennemi ordinaire comme corps ; tous les autres boss restent eux-mêmes.",
+          "both": "Ces trois combats peuvent recevoir un ennemi ordinaire ; toutes les autres arènes reçoivent un boss aléatoire."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "À quelle fréquence une arène de boss prise en charge reçoit un ennemi ordinaire au lieu d’un boss.",
+        "what": "Contrôle la chance qu’une arène de boss éligible reçoive un ennemi ordinaire au lieu d’un boss randomisé.",
+        "affects": "Uniquement les combats pris en charge contre le Démon du Refuge, le Démon taureau et le Démon Capra. Les autres arènes de boss reçoivent toujours des boss randomisés.",
+        "important": "Même lorsqu’un ennemi ordinaire apparaît, la rencontre fonctionne toujours comme un combat de boss, y compris les mécaniques propres à l’arène.",
+        "limits": "Nécessite un mode de remplacement des boss qui autorise à la fois les boss et les ennemis ordinaires (« Remplacement des boss » réglé sur « Des boss ou des ennemis ordinaires »).",
+        "example": "À 10 %, chaque arène de boss prise en charge a 10 % de chances de recevoir un ennemi ordinaire et 90 % de chances de recevoir un boss randomisé."
+      },
+      "uniqueBosses": {
+        "short": "Chaque boss est utilisé une fois avant qu’un boss n’apparaisse une seconde fois.",
+        "what": "Chaque boss du pool est placé une fois avant qu’un boss soit réutilisé.",
+        "affects": "Les boss tirés pour les arènes de boss.",
+        "limits": "Nécessite que « Remplacement des boss » soit réglé sur « Boss aléatoires » ou « Des boss ou des ennemis ordinaires »."
+      },
+      "bossChanceNormal": {
+        "short": "À quelle fréquence un emplacement d’ennemi ordinaire reçoit un boss au lieu d’un ennemi ordinaire.",
+        "what": "Contrôle la chance qu’un emplacement d’ennemi ordinaire reçoive un boss au lieu d’un autre ennemi ordinaire.",
+        "affects": "Les emplacements d’ennemis ordinaires.",
+        "limits": "Nécessite le mode qui permet de remplacer les ennemis ordinaires par des boss ou des ennemis ordinaires (« Remplacer les ennemis ordinaires par » réglé sur « Des boss ou des ennemis ordinaires »). Le pourcentage est une chance, pas une proportion finale garantie : la taille, la difficulté et les limites de modèles peuvent empêcher certains remplacements.",
+        "example": "À 10 %, chaque emplacement d’ennemi ordinaire éligible a 10 % de chances de recevoir un boss. Sinon, un ennemi ordinaire est choisi."
+      },
+      "roamingSouls": {
+        "short": "Combien d’âmes donne un boss errant.",
+        "what": "La part des âmes qu’un boss donne dans sa propre arène qu’il lâche lorsqu’il se trouve dans un emplacement d’ennemi ordinaire.",
+        "affects": "Les âmes lâchées par les boss errants.",
+        "limits": "Nécessite que « Remplacer les ennemis ordinaires par » soit réglé sur « Uniquement des boss » ou « Des boss ou des ennemis ordinaires ».",
+        "example": "50 % : un boss qui donne 10 000 âmes dans son arène en donne 5 000 en tant que boss errant."
+      },
+      "roamingDead": {
+        "short": "Un boss errant ne revient pas une fois vaincu.",
+        "what": "Activé : un boss dans un emplacement ordinaire ne revient pas après un repos ou une réinitialisation de la zone (testé en jeu : il est resté mort). Désactivé : il revient comme un ennemi ordinaire (écrit dans les données du jeu ; pas encore confirmé lors d’une partie complète).",
+        "affects": "Si les boss errants réapparaissent.",
+        "limits": "Nécessite que « Remplacer les ennemis ordinaires par » soit réglé sur « Uniquement des boss » ou « Des boss ou des ennemis ordinaires »."
+      },
+      "mimics": {
+        "short": "Désactivé : les Mimics restent en place et ne sont pas utilisés ailleurs.",
+        "what": "Activé, les Mimics sont remplacés comme les autres ennemis et peuvent apparaître ailleurs. Désactivé, les neuf emplacements de Mimic gardent leur Mimic et aucun Mimic n’est placé ailleurs.",
+        "affects": "Les neuf emplacements de Mimic.",
+        "limits": "Nécessite d’activer « Ennemis ordinaires »."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre of Astora et Vamos peuvent apparaître comme ennemis.",
+        "what": "Undead Merchant, Andre of Astora et Vamos peuvent prendre la place d’ennemis ordinaires en tant que combattants hostiles. Les vrais PNJ ne sont jamais touchés et rien de ce qu’ils vendent ou enseignent ne change.",
+        "affects": "Les emplacements d’ennemis ordinaires (au plus douze PNJ hostiles par carte).",
+        "limits": "Nécessite la méthode de placement « Choisir un remplaçant pour chaque emplacement », avec « Remplacer les ennemis ordinaires par » réglé sur « Uniquement des ennemis ordinaires » ou « Des boss ou des ennemis ordinaires ». Indisponible avec un pool d’ennemis personnalisé."
+      },
+      "mosquitoes": {
+        "short": "Désactivé : les six mosquitoes du marais qui réapparaissent restent en place.",
+        "what": "Activé, les six mosquitoes qui réapparaissent dans le marais du Hameau du crépuscule sont remplacés comme les autres ennemis. Désactivé, ils restent en place et ne sont pas utilisés ailleurs.",
+        "affects": "Uniquement ces six mosquitoes.",
+        "limits": "Nécessite d’activer « Ennemis ordinaires »."
+      },
+      "sameEnemy": {
+        "short": "Aucun ennemi ordinaire n’est remplacé par un ennemi de son propre type.",
+        "what": "Un ennemi ordinaire n’est jamais remplacé par un ennemi de son propre type. Les boss ne sont de toute façon jamais remplacés par le même boss.",
+        "affects": "Les emplacements d’ennemis ordinaires.",
+        "limits": "Nécessite d’activer « Ennemis ordinaires ».",
+        "example": "Une Carcasse ne devient jamais une Carcasse."
+      },
+      "pinwheel": {
+        "short": "Le boss Virevent reste en place et ses clones sont remplacés.",
+        "what": "Activé : le Virevent principal des Catacombes n’est pas remplacé et n’est pas utilisé comme boss ailleurs ; ses quatorze clones à un coup sont remplacés par des ennemis ordinaires dotés de leurs points de vie normaux. Désactivé : le Virevent principal est remplacé comme n’importe quel boss et ses clones sont laissés de côté.",
+        "affects": "Le combat contre Virevent dans les Catacombes.",
+        "limits": "Nécessite d’activer « Ennemis ordinaires »."
+      },
+      "gargoyle": {
+        "short": "Ce qu’il advient de la seconde Gargouille de la Cloche.",
+        "what": "La seconde Gargouille de la Cloche rejoint le combat lorsque la première est à 60 % de ses points de vie.",
+        "affects": "Le combat contre les Gargouilles de la Cloche sur le toit de la Paroisse des Mort-vivants.",
+        "limits": "Nécessite d’activer « Randomisation des boss ».",
+        "choices": {
+          "replace": "La seconde Gargouille de la Cloche devient un boss tiré indépendamment.",
+          "keep": "La seconde Gargouille de la Cloche reste une Gargouille de la Cloche.",
+          "single-boss": "Le comportement de l’ancien DS1TR : la Gargouille supplémentaire est supprimée, le combat n’a donc qu’un seul boss."
+        }
+      },
+      "gwyn": {
+        "short": "La rareté de l’apparition de Gwen, Seigneur des Cendres, comme boss de remplacement.",
+        "what": "La chance que Gwen soit rejeté quand un boss est tiré comme remplaçant (aussi au Kiln de la Première Flamme) : option Rare 85 %, option Moins rare 60 %. Cela ne change rien à Gwen lui-même, seulement la fréquence à laquelle il est choisi.",
+        "affects": "Les tirages de boss.",
+        "limits": "Nécessite d’activer « Randomisation des boss ».",
+        "choices": {
+          "strong": "Gwen est rejeté dans 85 % des cas.",
+          "medium": "Gwen est rejeté dans 60 % des cas.",
+          "none": "Gwen n’est jamais rejeté."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mélange les liaisons entre les zones.",
+        "what": "Randomise l’endroit où mène chaque porte de brume, téléportation et passage, de sorte que le jeu est relié d’une manière nouvelle. Le monde est généré de façon à pouvoir toujours être terminé.",
+        "affects": "Les portes de brume, les téléportations et l’ordre dans lequel on atteint les zones.",
+        "limits": "Inclut toujours les zones du DLC : « Inclure le contenu DLC » ne peut donc pas être désactivé tant que cette option est activée."
+      },
+      "traversable": {
+        "short": "Les portes de brume ordinaires entre les zones mènent ailleurs.",
+        "what": "Les portes de brume que l’on franchit entre les zones (pas celles des arènes de boss) sont randomisées : en en franchissant une, on peut arriver dans un autre lieu.",
+        "affects": "Les portes de brume ordinaires.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "bossFogs": {
+        "short": "Les portes de brume des arènes de boss mènent ailleurs.",
+        "what": "Les portes de brume à l’entrée et à la sortie des arènes de boss sont randomisées : une arène de boss peut être atteinte depuis d’autres lieux et mener vers d’autres lieux.",
+        "affects": "Les portes de brume des combats de boss.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "warps": {
+        "short": "Les téléportations entre lieux mènent ailleurs.",
+        "what": "Les téléportations existantes entre lieux (comme les transports par corbeau) sont randomisées. Avec « Portes de brume déconnectées » désactivé, les téléportations sont appariées pour pouvoir être empruntées dans les deux sens.",
+        "affects": "Les téléportations entre lieux.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "majorPvp": {
+        "short": "Portes de brume majeures dans les lieux que le randomiseur de brume marque comme PvP.",
+        "what": "Dans les données du randomiseur de brume, certaines portes de brume sont étiquetées comme portes PvP, et certaines d’entre elles comme majeures (par exemple entre le Sanctuaire de Lige-feu et le Village des Mort-vivants). Désactivé, ces portes restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation comme les autres portes.",
+        "affects": "Les portes de brume étiquetées PvP majeures dans les données du randomiseur de brume.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "minorPvp": {
+        "short": "Portes de brume mineures dans les lieux que le randomiseur de brume marque comme PvP.",
+        "what": "Les autres portes de brume étiquetées comme portes PvP dans les données du randomiseur de brume. Désactivé, elles restent en place et ne sont pas mélangées ; activé, elles participent à la randomisation.",
+        "affects": "Les portes de brume étiquetées PvP mineures dans les données du randomiseur de brume.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "lordvesselGates": {
+        "short": "Les portes de brume dorées qui exigent le Calice royal sont mélangées aussi.",
+        "what": "Les portes de brume dorées que le Calice royal ouvre (par exemple dans le Tombeau des Géants, les Ruines démoniaques et les Archives du Duc). Désactivé, elles restent en place et exigent toujours le Calice royal. Activé, elles participent à la randomisation comme les autres portes.",
+        "affects": "Les portes de brume dorées.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Sans rapport avec « Placement du Calice royal »."
+      },
+      "randomStart": {
+        "short": "Une nouvelle partie commence ailleurs qu’au Refuge Nord des Mort-vivants.",
+        "what": "Une nouvelle partie commence à l’un des seize points de départ (par exemple le Sanctuaire de Lige-feu, la Paroisse des Mort-vivants, le Jardin de Noiresouche, Anor Londo, le Monde d’Ariamis) au lieu du Refuge Nord des Mort-vivants.",
+        "affects": "L’endroit où commence une nouvelle partie.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume », ainsi que « Portes de brume ordinaires » ou « Portes de brume des boss »."
+      },
+      "disconnected": {
+        "short": "Franchir une porte puis revenir ne vous ramène pas où vous étiez.",
+        "what": "Normalement, les deux côtés d’une porte de brume sont appariés : revenir en arrière mène donc au lieu d’où l’on vient. Avec cette option, les deux côtés sont randomisés indépendamment : une porte que vous avez franchie peut mener ailleurs quand vous faites demi-tour.",
+        "affects": "La façon dont les portes de brume sont reliées.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "noFall": {
+        "short": "Modifie les événements de sol de l’arène du Foyer du Chaos.",
+        "what": "Le randomiseur de brume remplace deux événements de sol de la carte du Foyer du Chaos par ses propres versions, pour que le joueur ne tombe pas (le nom de l’option dans le randomiseur de brume est No-Fall Bed of Chaos).",
+        "affects": "L’arène du Foyer du Chaos.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "scaling": {
+        "short": "La force des ennemis et des boss suit l’éloignement d’une zone par rapport au départ.",
+        "what": "Les points de vie et les dégâts des ennemis et des boss d’une zone sont ajustés selon la distance à laquelle cette zone se retrouve du départ par rapport au jeu d’origine : une zone qui arrive plus tôt est plus facile, une zone qui arrive plus tard est plus difficile. Les zones qui arrivent tôt dans le jeu d’origine ne sont pas rendues plus faciles.",
+        "affects": "La force des ennemis et des boss dans chaque zone.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Distinct de « Mise à l’échelle de la force des ennemis » du randomiseur d’ennemis."
+      },
+      "glitched": {
+        "short": "Le monde peut exiger des skips et des glitches pour être terminé.",
+        "what": "Les liaisons que le randomiseur de brume marque comme difficiles (skips et glitches) comptent comme utilisables quand il vérifie que le monde peut être terminé : un monde peut donc n’être terminable qu’avec eux.",
+        "affects": "La façon dont le randomiseur de brume décide qu’un monde peut être terminé.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Sans cette option, aucun skip n’est supposé."
+      },
+      "requireLordSouls": {
+        "short": "Le Kiln de la Première Flamme reste à la fin et exige les Âmes du Seigneur.",
+        "what": "Activé : les entrées du Kiln de la Première Flamme ne sont pas randomisées, le Kiln reste donc à la fin du jeu. Désactivé : ses entrées sont randomisées aussi. (Dans la logique du jeu, la montée vers Gwen, Seigneur des Cendres, exige le Calice royal et les quatre Âmes du Seigneur : Foyer du Chaos, Nito, Seath et les Quatre Rois.)",
+        "affects": "La fin du jeu.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume ». Sans rapport avec « Placement des Âmes du Seigneur »."
+      },
+      "pacifist": {
+        "short": "Supprime la condition de boss vaincu pour quitter une arène de boss.",
+        "what": "Dans les téléportations que le randomiseur de brume crée pour les sorties des arènes de boss, les deux drapeaux qui lient la sortie à la défaite du boss sont effacés. Le but de l’option est de permettre de quitter une arène de boss sans gagner le combat.",
+        "affects": "Les sorties des arènes de boss.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      },
+      "gameLanguage": {
+        "short": "Le dossier de langue où sont écrits les messages supplémentaires du randomiseur de brume.",
+        "what": "Le randomiseur de brume ajoute quelques messages d’événement au jeu. Ils sont écrits dans le dossier de langue que vous choisissez ici : choisissez donc la langue dans laquelle votre jeu s’exécute. Elle fait partie du monde et de son code de seed, et reste distincte de la langue de cette application.",
+        "affects": "Uniquement les messages ajoutés par le randomiseur de brume.",
+        "limits": "Nécessite d’activer « Randomisation des passages et de la brume »."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Inclut dans la randomisation les zones, ennemis, boss et objets du DLC.",
+        "what": "Activé : le contenu d’Artorias of the Abyss participe à la randomisation. Désactivé : ses zones, ennemis, boss, objets, marchands et cadeaux de PNJ sont laissés de côté ; le DLC lui-même reste dans votre jeu exactement tel quel et n’est simplement pas randomisé.",
+        "affects": "Tout ce qui appartient à la carte du DLC.",
+        "limits": "Ne peut pas être désactivée tant que le randomiseur de brume est activé : il inclut toujours les zones du DLC."
+      },
+      "spoiler": {
+        "short": "Enregistre un fichier texte avec la liste complète de ce qui a été randomisé.",
+        "what": "Écrit un fichier texte avec chaque objet, ennemi, boss, cadeau, butin et boutique modifié, et l’endroit où il se trouvait avant et après. La « Fiche d’indices » fonctionne sans lui. Vous pouvez lire le fichier dans l’« Historique des générations ».",
+        "affects": "Uniquement l’enregistrement de ce fichier. Il révèle le monde : ouvrez-le uniquement si vous voulez savoir.",
+        "limits": "Il ne liste pas les liaisons du randomiseur de brume."
+      }
+    }
+  }
+}

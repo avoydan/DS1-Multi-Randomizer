@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomisering af genstande"
+    },
+    "worldItems": {
+      "label": "Genstande rundt om i spillet"
+    },
+    "progressionLogic": {
+      "label": "Beskyt fremdriftsgaver og butiksvarer"
+    },
+    "npcGifts": {
+      "label": "NPC-gaver"
+    },
+    "enemyDrops": {
+      "label": "Drops fra fjender"
+    },
+    "guaranteedDrops": {
+      "label": "Garanterede drops fra fjender"
+    },
+    "shops": {
+      "label": "Butikker"
+    },
+    "startingClass": {
+      "label": "Klassernes startstats"
+    },
+    "startingEquipment": {
+      "label": "Startudstyr"
+    },
+    "startingItems": {
+      "label": "Typer af startvåben",
+      "options": {
+        "shield-1h": "Skjold og enhåndsvåben",
+        "shield-2h": "Skjold og en- eller tohåndsvåben",
+        "mixed-pool": "Vilkårligt våben i venstre hånd"
+      }
+    },
+    "keyPlacement": {
+      "label": "Nøgleplacering",
+      "options": {
+        "vanilla": "Uændret",
+        "shuffled": "Blandet",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Placering af Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Placering af Lord Souls"
+    },
+    "difficulty": {
+      "label": "Genstandenes sværhedsgrad",
+      "options": {
+        "fair": "Retfærdig",
+        "unfair": "Uretfærdig",
+        "very-unfair": "Meget uretfærdig"
+      }
+    },
+    "soulItems": {
+      "label": "Soul-genstande",
+      "options": {
+        "shuffled": "Blandet som andre genstande",
+        "replaced": "Mindre souls bliver til andre genstande",
+        "transposed": "Boss souls kan blive til våben"
+      }
+    },
+    "fashionSouls": {
+      "label": "Opdelte rustningssæt"
+    },
+    "laundromat": {
+      "label": "NPC-påklædning"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomisering af fjender"
+    },
+    "regular": {
+      "label": "Almindelige fjender"
+    },
+    "scaling": {
+      "label": "Skalering af fjendernes styrke",
+      "options": {
+        "vanilla": "Egen styrke",
+        "area": "Efter område",
+        "progressive": "Progressiv"
+      }
+    },
+    "algorithm": {
+      "label": "Placeringsmetode",
+      "options": {
+        "sampling-v1": "Vælg en erstatning til hver plads",
+        "permutation-v1": "Bland eksisterende fjender"
+      }
+    },
+    "replacementChance": {
+      "label": "Chance for erstatning"
+    },
+    "normalReplacement": {
+      "label": "Almindelige fjender erstattes med",
+      "options": {
+        "none": "Intet (de bliver)",
+        "normals": "Kun almindelige fjender",
+        "bosses": "Kun bosser",
+        "both": "Bosser eller almindelige fjender"
+      }
+    },
+    "fit": {
+      "label": "Erstatningernes størrelse",
+      "options": {
+        "fits": "Kun hvor de passer",
+        "anywhere": "Overalt",
+        "anywhere-except-npcs": "Overalt, undtagen NPC-pladser"
+      }
+    },
+    "difficultyMode": {
+      "label": "Tilpasning af sværhedsgrad",
+      "options": {
+        "curve-easy-asylum": "Sammenlignelig sværhedsgrad, let Asylum",
+        "curve": "Sammenlignelig sværhedsgrad",
+        "random-easy-asylum": "Tilfældig, let Asylum",
+        "random": "Helt tilfældig"
+      }
+    },
+    "strictness": {
+      "label": "Tilpasningens strenghed",
+      "options": {
+        "strict": "Streng",
+        "loose": "Lidt løs",
+        "very-loose": "Meget løs"
+      }
+    },
+    "typeReplacement": {
+      "label": "Erstat efter type",
+      "options": {
+        "enabled": "Samme erstatning for hver type",
+        "enabled-except-roaming-bosses": "Samme, undtagen strejfende bosser",
+        "disabled": "Hver plads for sig"
+      }
+    },
+    "customPool": {
+      "label": "Brugerdefineret fjendepulje"
+    },
+    "bosses": {
+      "label": "Randomisering af bosser"
+    },
+    "bossReplacement": {
+      "label": "Erstatning af bosser",
+      "options": {
+        "classic": "Bland mellem arenaer",
+        "bosses": "Tilfældige bosser",
+        "normals": "Almindelig fjende i tidlige kampe",
+        "both": "Bosser eller almindelige fjender"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Chance for at erstatte en boss med en almindelig fjende"
+    },
+    "uniqueBosses": {
+      "label": "Brug hver boss én gang først"
+    },
+    "bossChanceNormal": {
+      "label": "Chance for at erstatte en almindelig fjende med en boss"
+    },
+    "roamingSouls": {
+      "label": "Souls fra strejfende bosser"
+    },
+    "roamingDead": {
+      "label": "Strejfende bosser forbliver døde"
+    },
+    "mimics": {
+      "label": "Erstat Mimics"
+    },
+    "hostileNpcs": {
+      "label": "Fjendtlige NPC'er"
+    },
+    "mosquitoes": {
+      "label": "Erstat myg, der genopstår"
+    },
+    "sameEnemy": {
+      "label": "Ingen erstatning med samme type"
+    },
+    "pinwheel": {
+      "label": "Behold Pinwheel, erstat klonerne"
+    },
+    "gargoyle": {
+      "label": "Anden Bell Gargoyle",
+      "options": {
+        "replace": "Erstat med en anden boss",
+        "keep": "Behold",
+        "single-boss": "Fjern (tidligere DS1TR-adfærd)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn som erstatningsboss",
+      "options": {
+        "strong": "Sjælden (afvist i 85 % af tilfældene)",
+        "medium": "Mindre sjælden (afvist i 60 % af tilfældene)",
+        "none": "Ingen begrænsning"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomisering af passager og tåge"
+    },
+    "traversable": {
+      "label": "Almindelige tågeporte"
+    },
+    "bossFogs": {
+      "label": "Tågeporte til bossarenaer"
+    },
+    "warps": {
+      "label": "Teleportering mellem steder"
+    },
+    "majorPvp": {
+      "label": "Større PvP-tågeporte"
+    },
+    "minorPvp": {
+      "label": "Mindre PvP-tågeporte"
+    },
+    "lordvesselGates": {
+      "label": "Gyldne tågeporte til Lordvessel"
+    },
+    "randomStart": {
+      "label": "Tilfældigt startpunkt"
+    },
+    "disconnected": {
+      "label": "Afkoblede tågeporte"
+    },
+    "noFall": {
+      "label": "Bed of Chaos uden fald"
+    },
+    "scaling": {
+      "label": "Styrke efter afstand fra start"
+    },
+    "glitched": {
+      "label": "Tillad skips og glitches"
+    },
+    "requireLordSouls": {
+      "label": "Kræv Lord Souls"
+    },
+    "pacifist": {
+      "label": "Pacifistisk tilstand"
+    },
+    "gameLanguage": {
+      "label": "Sprog for tågerandomizerens beskeder",
+      "options": {
+        "ENGLISH": "Engelsk",
+        "FRENCH": "Fransk",
+        "GERMAN": "Tysk",
+        "ITALIAN": "Italiensk",
+        "JAPANESE": "Japansk",
+        "KOREAN": "Koreansk",
+        "NSPANISH": "Latinamerikansk spansk",
+        "POLISH": "Polsk",
+        "PORTUGUESE": "Portugisisk",
+        "RUSSIAN": "Russisk",
+        "SCHINESE": "Forenklet kinesisk",
+        "SPANISH": "Spansk",
+        "TCHINESE": "Traditionelt kinesisk"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Medtag DLC-indhold"
+    },
+    "spoiler": {
+      "label": "Gem spoilerfilen"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered löytyi",
+    "searching": "Etsitään Dark Souls Remastered -peliä…",
+    "checking": "Tarkistetaan Dark Souls Remastered -peliä…",
+    "choose": "Löytyi useampi Dark Souls Remastered -kopio",
+    "missing": "Dark Souls Remastered -peliä ei löytynyt automaattisesti.",
+    "problem": "Dark Souls Remastered vaatii huomiota"
+  },
+  "problem": {
+    "notComplete": "Tämä kansio ei näytä täydelliseltä Dark Souls Remastered -asennukselta. Vahvista pelitiedostojen eheys Steam-ohjelmassa tai valitse toinen kansio.",
+    "notVerified": "Dark Souls Remastered -peliä ei voitu varmentaa. Jos pelissä on käytetty muita satunnaistimia, vahvista pelitiedostojen eheys Steam-ohjelmassa ja yritä uudelleen.",
+    "cannotCheck": "Dark Souls Remastered -peliä ei voitu tarkistaa. Käynnistä ohjelma uudelleen ja yritä sitten uudestaan.",
+    "invalid": "Tämä kansio ei näytä Dark Souls Remastered -pelin kansiolta.",
+    "no-snapshot": "Dark Souls Remastered -peliä tarkistetaan.",
+    "version-changed": "Dark Souls Remastered päivitettiin. Palauta alkuperäiset pelitiedostot ja yritä sitten uudelleen.",
+    "interrupted": "Aiempi pelin muutos keskeytyi. Korjaa se toiminnolla ”Palauta alkuperäinen peli”.",
+    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Vahvista pelitiedostojen eheys Steam-ohjelmassa ja yritä sitten uudelleen."
+  },
+  "useCopy": "Käytä kopiota: {{path}}",
+  "selectFolder": "Valitse pelikansio",
+  "changeFolder": "Vaihda pelikansio",
+  "folderPlaceholder": "Kirjoita Dark Souls Remastered -kansio tai käytä painiketta ”Selaa”",
+  "folderLabel": "Dark Souls Remastered -kansio",
+  "browse": "Selaa",
+  "useFolder": "Käytä tätä kansiota",
+  "components": {
+    "checking": "Tarkistetaan satunnaistimia…",
+    "preparing": "Valmistellaan satunnaistimia…",
+    "ready": "Kaikki satunnaistimet valmiina",
+    "readyNote": "Kaikki tarvittavat osat ovat käytettävissä.",
+    "attention": "Satunnaistimet vaativat huomiota",
+    "retry": "Yritä uudelleen"
+  }
+}

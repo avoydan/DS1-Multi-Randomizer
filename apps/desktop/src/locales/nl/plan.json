@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "Items en vijanden", "fog": "Mistrandomizer" },
+  "modes": { "source": "bron", "executable": "programma", "missing": "ontbreekt" },
+  "details": {
+    "ready": "Meegeleverde runtimebestanden gedetecteerd.",
+    "source": "Bron gedetecteerd; de adapterbrug is niet klaar in deze werkruimte.",
+    "executable": "Uitvoerbaar bestand gedetecteerd; de brug is niet klaar in deze werkruimte.",
+    "missing": "Enginebestanden ontbreken; installeer de desktoptoepassing opnieuw."
+  },
+  "labels": {
+    "items": "Items",
+    "soulItems": "Soul-items",
+    "keyItems": "Sleutelitems",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Moeilijkheid van items",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Plaatsing van vijanden",
+    "enemiesAndBosses": "Vijanden en bosses",
+    "fogRandomizer": "Mistrandomizer"
+  },
+  "pools": { "worldItems": "items in de spelwereld", "npcGifts": "geschenken van NPC's", "enemyDrops": "drops van vijanden", "shops": "winkels" },
+  "values": {
+    "notRandomized": "niet gerandomiseerd",
+    "itemsShuffled": "geschud: {{pools}}",
+    "itemsExtrasOnly": "alleen de geselecteerde extra's (geen itempool staat aan)",
+    "souls": {
+      "noEffect": "geen effect (schakel “Items in de spelwereld”, “Geschenken van NPC's” of “Drops van vijanden” in)",
+      "shuffled": "Geschud zoals andere items (de kleinere souls bewegen mee met de andere items; de boss souls blijven bij hun bosses)",
+      "replaced": "Kleinere souls worden andere items (de kleinere souls worden andere verbruiksitems)",
+      "transposed": "Boss souls kunnen wapens worden (de boss souls komen in de itempool; elk heeft 75% kans om een wapen te worden dat van die soul is gemaakt)"
+    },
+    "keys": {
+      "vanilla": "blijven waar het spel ze neerlegt (voortgangsitems zijn beschermd)",
+      "shuffled": "Geschud (geplaatst door een op veiligheid gecontroleerde vulling over de gebiedsgraaf: elk gebied blijft bereikbaar en het Firelink Altar kan worden bereikt; geschenken, winkels en drops bevatten nooit een sleutel)",
+      "race": "Race Mode (de sleutels en embers liggen alleen in bossbeloningen, kisten en op de vindplaatsen waar sleutels normaal liggen; dezelfde veiligheidscontrole geldt)",
+      "race-plus": "Race Mode + (zoals Race Mode, maar een wereld kan skips en glitches zoals de Capra-skip of de Seal-skip vereisen om te worden uitgespeeld; zonder die is een softlock mogelijk)"
+    },
+    "vessel": {
+      "vanilla": "blijft waar het spel hem neerlegt (gegeven door Gwynevere)",
+      "shuffled": "geschud met de sleutels (Gwynevere geeft dan een ander item uit de pool)"
+    },
+    "lordSouls": {
+      "vanilla": "blijven waar het spel ze neerlegt (de beloningen van de vier Lords)",
+      "shuffled": "geschud met de sleutels (de vier beloningen gaan naar andere vindplaatsen en de Lords laten andere items vallen)"
+    },
+    "difficulty": {
+      "fair": "Eerlijk (items hebben overal evenveel kans te worden geplaatst)",
+      "unfair": "Oneerlijk (gewilde items worden niet in het zicht geplaatst)",
+      "very-unfair": "Zeer oneerlijk (gewilde items worden verborgen en liggen zelden in vroege gebieden)"
+    },
+    "laundromatOn": "aan (NPC-personages dragen pantseronderdelen die andere NPC's dragen; alleen hun uiterlijk en pantserstats veranderen)",
+    "placement": {
+      "sampling": "Voor elke plek een vervanger kiezen (elke plek kiest een passende vervanger)",
+      "permutation": "Bestaande vijanden schudden (de klassieke methode: de bestaande vijanden worden geschud)"
+    },
+    "on": "aan",
+    "off": "uit"
+  }
+}

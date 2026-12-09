@@ -1,0 +1,51 @@
+{
+  "title": "Historique des générations",
+  "empty": "Vos mondes randomisés seront listés ici.",
+  "status": {
+    "generated": "Généré",
+    "applied": "Appliqué",
+    "restored": "Restauré"
+  },
+  "regenerate": "Recréer les fichiers",
+  "regenerateHint": "Les fichiers générés ont été nettoyés. Cela recrée le même monde.",
+  "applyPlay": "Appliquer / Jouer",
+  "restoreFirst": "Restaurez d’abord le jeu d’origine.",
+  "viewSettings": "Voir les réglages",
+  "viewSpoiler": "Voir le fichier de spoilers",
+  "delete": "Supprimer de l’historique",
+  "detailsTitle": {
+    "settings": "Réglages de ce monde",
+    "spoiler": "Fichier de spoilers"
+  },
+  "diagnostics": "Diagnostic",
+  "clear": "Vider l’historique",
+  "removeOld": "Supprimer les anciennes générations",
+  "removeOldHint": "Supprime les mondes créés par d’anciens profils de génération (sauf celui qui est appliqué).",
+  "appVersion": "version {{version}}",
+  "appVersionUnknown": "version inconnue",
+  "buildHint": "La version de l’application et le profil de génération avec lesquels ce monde a été généré.",
+  "legacy": "Ancien profil",
+  "legacyHint": "Ce monde a été généré par un ancien profil de génération. Son code de seed reste valide et recrée le même monde.",
+  "retired": "Profil retiré",
+  "retiredHint": "Ce monde a été généré par un profil de génération retiré dans la version 1.0.0. Il reste dans votre historique et peut toujours être appliqué ou restauré, mais son code de seed ne permet plus de le recréer.",
+  "regenerateRetired": "Le profil de génération de ce monde a été retiré dans la version 1.0.0 : il ne peut plus être recréé.",
+  "deleteApplied": "Ce monde est appliqué au jeu. Restaurez d’abord les fichiers d’origine, puis supprimez-le.",
+  "dialog": {
+    "cancel": "Annuler",
+    "safety": "Cela ne désinstalle pas l’application, ne modifie pas vos sauvegardes de Dark Souls et ne touche pas aux fichiers du jeu installés. Les données partagées (la copie des fichiers d’origine, les données de monde, les réglages) sont conservées.",
+    "clearTitle": "Vider l’historique ?",
+    "clearBody": "Entrées d’historique à supprimer : {{count}}. Leurs fichiers de diagnostic disparaissent avec elles (paquets générés, spoilers, indices et manifeste).",
+    "clearConfirm": "Supprimer les entrées : {{count}}",
+    "oldTitle": "Supprimer les anciennes générations ?",
+    "oldBody": "Entrées d’anciens profils de génération à supprimer : {{count}}, avec leurs fichiers de diagnostic. Les mondes du profil actuel sont conservés.",
+    "oldConfirm": "Supprimer les entrées : {{count}}",
+    "protected": "Le monde appliqué est conservé (entrées : {{count}}), car le jeu l’utilise actuellement et la restauration peut en avoir besoin.",
+    "orphans": "Les dossiers laissés par des générations échouées ou interrompues seront aussi supprimés : {{count}}.",
+    "deleteTitle": "Supprimer ce monde de l’historique ?",
+    "deleteBody": "Cette entrée et les fichiers de diagnostic de ce seul monde (paquet, spoilers, indices) seront supprimés. Les autres mondes ne sont pas touchés.",
+    "deleteConfirm": "Supprimer de l’historique",
+    "cleared": "Entrées supprimées : {{removed}}. Restantes : {{kept}}.",
+    "deleted": "Monde supprimé de l’historique.",
+    "failed": "Suppression impossible. Rien n’a été modifié."
+  }
+}

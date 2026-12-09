@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Språk",
+    "auto": "Automatisk"
+  },
+  "cancel": "Avbryt",
+  "close": "Lukk",
+  "launchGame": "Start spillet",
+  "copySeed": "Kopier seedkode",
+  "copied": "Kopiert",
+  "moreActions": "Flere handlinger",
+  "loadSeed": "Last inn seedkode",
+  "chips": {
+    "items": "Gjenstander",
+    "enemies": "Fiender",
+    "bosses": "Bosser",
+    "fog": "Tåke",
+    "dlc": "DLC"
+  }
+}

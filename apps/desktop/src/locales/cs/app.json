@@ -1,0 +1,240 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Randomizace předmětů, nepřátel a mlhových bran pro Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "Aplikace DS1 Multi Randomizer nedokázala spustit své jádro. Zavřete aplikaci a znovu ji otevřete; pokud se to opakuje, stáhněte aplikaci znovu.",
+    "details": "Podrobnosti"
+  },
+  "sections": {
+    "game": "Vaše hra"
+  },
+  "preset": {
+    "aria": "Předvolba nastavení",
+    "placeholder": "Sem vložte předvolbu DS1TR, nebo exportujte aktuální nastavení.",
+    "export": "Exportovat aktuální nastavení",
+    "apply": "Uplatnit předvolbu",
+    "exported": "Předvolba byla exportována. Zkopírujte text a sdílejte tato nastavení.",
+    "applied": "Předvolba byla uplatněna. Zkontrolujte nastavení a klikněte na „Vygenerovat svět“.",
+    "resetDone": "Nastavení bylo vráceno na výchozí hodnoty.",
+    "problemsLead": "Předvolbu se nepodařilo uplatnit. Technické podrobnosti (anglicky):"
+  },
+  "state": {
+    "vanilla": "Vaše hra je původní a připravená k randomizaci.",
+    "active": "Randomizovaná hra je použita. Před vytvořením nového světa nejprve obnovte původní hru.",
+    "interrupted": "Předchozí změna byla přerušena. Opravíte ji kliknutím na „Obnovit původní hru“.",
+    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
+    "modified": "Některé herní soubory změnil jiný nástroj. Nejprve ověřte celistvost herních souborů v aplikaci Steam.",
+    "invalid": "Tato složka není instalací hry Dark Souls Remastered.",
+    "no-snapshot": "Kontrola vaší hry…",
+    "looking": "Hledání vaší hry…"
+  },
+  "phase": {
+    "generated": "Připraveno k použití ve hře",
+    "applied": "Randomizovaná hra",
+    "repair": "Nutná oprava",
+    "blocked": "Vaše hra",
+    "working": "Probíhá zpracování",
+    "ready": "Vygenerovat svět"
+  },
+  "progress": {
+    "checking": "Kontrola vaší hry",
+    "combined": "Randomizace předmětů a nepřátel",
+    "fog": "Randomizace mlhových bran a teleportů",
+    "working": "Probíhá zpracování"
+  },
+  "work": {
+    "working": "Probíhá zpracování",
+    "applying": "Použití randomizované hry",
+    "restoring": "Obnovení původní hry",
+    "preparingFog": "Příprava randomizéru mlhy"
+  },
+  "progressAria": "Průběh",
+  "generationFailed": {
+    "title": "Svět se nepodařilo vytvořit",
+    "exhausted": "Randomizér předmětů, nepřátel a mlhy po všech pokusech nenašel funkční rozložení.",
+    "hint": "Každý pokus používá nový seed. Můžete to zkusit znovu, nebo změnit nastavení mlhy či možnost „Rozmístění klíčů“.",
+    "worldKept": "Nový svět se nepodařilo vytvořit. Právě použitá hra zůstala beze změny.",
+    "retry": "Zkusit znovu"
+  },
+  "run": {
+    "randomize": "Vygenerovat svět",
+    "chooseSettings": "Zvolte nastavení a klikněte na „Vygenerovat svět“.",
+    "readyTitle": "Vaše randomizovaná hra je připravena",
+    "seedAria": "Kód seedu",
+    "stale": "Nastavení bylo změněno po vytvoření tohoto světa. „Použít ve hře“ nainstaluje svět zobrazený výše; „Vygenerovat znovu“ vytvoří nový.",
+    "apply": "Použít ve hře",
+    "randomizeAgain": "Vygenerovat znovu",
+    "restore": "Obnovit původní hru",
+    "restoreShared": "Obnovit a vytvořit svět",
+    "pendingRestore": "Chcete-li vytvořit sdílený svět, nejprve obnovte původní hru. Poté se vytvoří automaticky.",
+    "pendingRepair": "Chcete-li vytvořit sdílený svět, nejprve opravte hru. Poté se vytvoří automaticky.",
+    "pendingBlocked": "Sdílený svět se vytvoří, jakmile bude vaše hra připravena."
+  },
+  "message": {
+    "gameChecked": "Hra Dark Souls Remastered byla zkontrolována.",
+    "worldReady": "Vaše randomizovaná hra je připravena.",
+    "seedCopied": "Kód seedu zkopírován.",
+    "seedCopyFailed": "Označte kód seedu a zkopírujte ho pomocí Ctrl+C.",
+    "planDone": "Plán postupu byl vytvořen. Plánovaná rozšíření zůstávají vypnutá, dokud nebudou implementována.",
+    "failed": "Něco se pokazilo."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Randomizovaná hra byla úspěšně použita.",
+      "sub": "Nyní můžete spustit hru Dark Souls Remastered."
+    },
+    "restored": {
+      "text": "Původní hra byla úspěšně obnovena.",
+      "sub": "Hra Dark Souls Remastered je zpět u svých původních souborů."
+    }
+  },
+  "launch": {
+    "steam": "Spouštění hry Dark Souls Remastered přes Steam…",
+    "executable": "Spouštění hry Dark Souls Remastered…",
+    "failed": "Hru Dark Souls Remastered se nepodařilo spustit. Spusťte ji prosím z aplikace Steam.",
+    "noBridge": "Spusťte hru Dark Souls Remastered z aplikace Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Tento svět nemá žádný soubor se spoilery.",
+    "SPOILER_UNAVAILABLE": "Soubor se spoilery už není k dispozici. Vytvoříte jej znovu pomocí „Znovu vytvořit soubory“.",
+    "unreadable": "Soubor se spoilery se nepodařilo přečíst."
+  },
+  "advanced": {
+    "title": "Nástroje",
+    "preview": "Náhled plánu randomizace",
+    "checkAgain": "Znovu zkontrolovat herní soubory",
+    "internalSeed": "Interní hlavní seed: {{seed}} – profil generování: {{profile}}",
+    "files_one": "Soubory: {{path}} ({{count}} soubor)",
+    "files_few": "Soubory: {{path}} ({{count}} soubory)",
+    "files_other": "Soubory: {{path}} ({{count}} souborů)",
+    "detailsAria": "Podrobnosti",
+    "nothing": "Zatím není co zobrazit."
+  },
+  "plan": {
+    "title": "Náhled postupu zpracování",
+    "behaviorsAria": "Co vybraná nastavení dělají",
+    "disabled": "vypnuto"
+  },
+  "legal": {
+    "eyebrow": "O APLIKACI A PRÁVNÍ INFORMACE",
+    "title": "Svobodný software pod licencí GPL-3.0-only",
+    "copyright": "Copyright © 2026 přispěvatelé DS1 Multi Randomizer. Tento program je poskytován bez jakékoli záruky. Můžete jej šířit a upravovat podle licence GNU GPL verze 3. Odpovídající zdrojový kód a úplné znění licence jsou součástí každého vydání.",
+    "disclaimer": "Tento neoficiální projekt nijak nesouvisí se společnostmi FromSoftware ani Bandai Namco Entertainment. Používejte jej jen s vlastní instalací hry a upravená herní data hrajte pouze offline.",
+    "readLicense": "Přečíst licenci GNU GPL v3"
+  },
+  "nav": {
+    "label": "Navigace",
+    "game": "Vaše hra",
+    "transfer": "Přenos nastavení",
+    "settings": "Nastavení aplikace",
+    "about": "O aplikaci",
+    "version": "Verze {{version}}",
+    "saved": "Uložená nastavení",
+    "transferNote": "Import / export"
+  },
+  "basic": {
+    "output": {
+      "warning": "Soubor může prozradit umístění důležitých předmětů, bossů a průchodů. Otevřete jej jen tehdy, chcete-li znát výsledek."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Uložená nastavení",
+      "note": "Vaše aktuální nastavení, připravené k vrácení do výchozího stavu, exportu nebo sdílení.",
+      "currentTitle": "Aktuální nastavení",
+      "explain": "Aktuální nastavení jsou ta, která vidíte v části „Vaše hra“. Exportujte je jako text v části „Přenos nastavení“, nebo se zde vraťte k doporučenému nastavení.",
+      "reset": "Vrátit doporučená nastavení",
+      "back": "Zpět k vaší hře",
+      "differenceTitle": "Předvolba, nebo kód seedu?",
+      "presetTerm": "Předvolba",
+      "presetText": "Pouze nastavení. Uplatnění předvolby změní možnosti a nic nevytvoří; každé další generování vytvoří nový svět s novým náhodným seedem.",
+      "seedTerm": "Kód seedu",
+      "seedText": "Jeden přesný svět: nastavení a seed dohromady. Načtení kódu seedu přenese jeho nastavení do možností a okamžitě vygeneruje tentýž svět."
+    },
+    "transfer": {
+      "title": "Přenos nastavení",
+      "note": "Přenášejte nastavení mezi počítači jako text, nebo sdílejte a načítejte přesný svět pomocí kódu seedu.",
+      "noSeed": "Předvolba nikdy neobsahuje seed, a proto nikdy nevytvoří konkrétní svět. K tomu použijte kód seedu.",
+      "textTitle": "Nastavení jako text"
+    },
+    "seed": {
+      "title": "Kód seedu",
+      "note": "Sdílejte přesný svět nebo jej znovu vytvořte.",
+      "currentTitle": "Aktuální svět",
+      "none": "Zatím nebyl vygenerován žádný svět. Po vygenerování se zde zobrazí jeho kód seedu.",
+      "loadTitle": "Načíst kód seedu",
+      "loadExplain": "Vložte kód. Jeho nastavení se přenese do možností a svět se vygeneruje automaticky (v případě potřeby se nejprve obnoví původní hra).",
+      "whatTitle": "Co obsahuje kód seedu",
+      "whatText": "Profil generování, hlavní seed a každé nastavení, které určuje svět. Neobsahuje váš jazyk, otevřenou kartu kategorie ani složku vaší hry. Stejný kód vytvoří stejný svět se stejným profilem generování."
+    },
+    "settings": {
+      "title": "Nastavení aplikace",
+      "note": "Jazyk a nástroje.",
+      "languageTitle": "Jazyk",
+      "languageNote": "Jazyk této aplikace. Nikdy nemění svět a není součástí kódu seedu.",
+      "gameConveniencesTitle": "Herní pomůcky",
+      "gameConveniencesNote": "Místní nastavení spouštěče. Neovlivňují generování světa ani kódy seedu.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Potřebujete s tím celým „git gud“ trochu pomoci? Nové postavy začínají absurdně silné, takže můžete prozkoumávat randomizované světy, aniž byste se museli starat o postup v boji. Nemá to vliv na randomizovaný svět ani na kód seedu.",
+      "skillIssueOverrideNote": "Skill Issue Mode přepíše počáteční atributy, vybavení a předměty, které dostanete (přidá předměty Skull Lantern a Sunlight Maggot, masky Pinwheel, další prsteny a zásoby léčivých a užitkových spotřebních předmětů, udělené jednorázově na začátku). Možnosti „Počáteční atributy tříd“, „Počáteční vybavení“ a „Typy počátečních zbraní“ si ponechají své uložené hodnoty."
+    },
+    "about": {
+      "title": "O aplikaci",
+      "version": "Verze {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Kategorie nastavení",
+    "items": "Předměty",
+    "combat": "Nepřátelé a bossové",
+    "transitions": "Průchody a mlha",
+    "world": "Svět a výsledek",
+    "keys": "Klíče a postup",
+    "extras": "Doplňky"
+  },
+  "banner": {
+    "items": "Randomizace předmětů, jejich rozmístění a obsahu.",
+    "combat": "Běžní nepřátelé, čím se jejich pozice vyplní, a bossové v arénách.",
+    "transitions": "Randomizace průchodů mezi oblastmi, mlhových bran a pravidel, která k nim patří.",
+    "world": "Obecná pravidla světa, generování a náhled výsledku.",
+    "keys": "Klíčové předměty, požadavky pro postup a odemykání.",
+    "progress": "Podmínky dokončení, požadavky a logika postupu.",
+    "extras": "Doplňkové možnosti, pomůcky a nestandardní úpravy."
+  },
+  "panels": {
+    "advancedTitle": "Pokročilé možnosti",
+    "advancedNote": "Další kontrola a podrobná pravidla.",
+    "changed_one": "Změněno: {{count}}",
+    "changed_few": "Změněno: {{count}}",
+    "changed_other": "Změněno: {{count}}",
+    "combatRegular": "Běžní nepřátelé",
+    "combatBosses": "Bossové",
+    "itemsWhat": "Co randomizovat",
+    "transitionsGates": "Druhy průchodů",
+    "worldOutput": "Výsledek a pravidla",
+    "worldSummary": "Váš aktuální svět",
+    "keysKeys": "Klíčové předměty",
+    "keysProgress": "Postup",
+    "extrasClassic": "Klasické možnosti",
+    "extrasGame": "Hraní hry",
+    "nothingHere": "Zde teď není co nastavovat."
+  },
+  "reveal": {
+    "masterOff": "Zapněte „{{setting}}“, aby se zobrazily související možnosti.",
+    "blockedBy": "Zatím se nezobrazuje: {{reason}}",
+    "open": "Otevřít: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Nápověda",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

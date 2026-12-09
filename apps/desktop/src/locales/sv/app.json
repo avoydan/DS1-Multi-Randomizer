@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Slumpa föremål, fiender och dimportar i Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer kunde inte starta sin motor. Stäng och öppna appen igen. Om det fortsätter, ladda ner appen på nytt.",
+    "details": "Detaljer"
+  },
+  "sections": {
+    "game": "Ditt spel"
+  },
+  "preset": {
+    "aria": "Förinställning för inställningarna",
+    "placeholder": "Klistra in en DS1TR-förinställning här, eller exportera de aktuella inställningarna.",
+    "export": "Exportera aktuella inställningar",
+    "apply": "Tillämpa förinställning",
+    "exported": "Förinställningen har exporterats. Kopiera texten för att dela inställningarna.",
+    "applied": "Förinställningen har tillämpats. Granska inställningarna och klicka sedan på ”Skapa värld”.",
+    "resetDone": "Inställningarna har återgått till standardvärdena.",
+    "problemsLead": "Förinställningen kunde inte tillämpas. Tekniska detaljer (på engelska):"
+  },
+  "state": {
+    "vanilla": "Spelet är i originalskick och redo att slumpas.",
+    "active": "Ett slumpat spel används. Återställ originalspelet innan du skapar ett nytt.",
+    "interrupted": "En tidigare ändring avbröts. Klicka på ”Återställ originalspelet” för att reparera.",
+    "version-changed": "Dark Souls Remastered har uppdaterats. Återställ spelets originalfiler och försök sedan igen.",
+    "modified": "Vissa spelfiler har ändrats av ett annat verktyg. Verifiera spelfilernas integritet i Steam först.",
+    "invalid": "Mappen är ingen installation av Dark Souls Remastered.",
+    "no-snapshot": "Kontrollerar spelet…",
+    "looking": "Letar efter spelet…"
+  },
+  "phase": {
+    "generated": "Redo att använda i spelet",
+    "applied": "Slumpat spel",
+    "repair": "Reparation krävs",
+    "blocked": "Ditt spel",
+    "working": "Arbetar",
+    "ready": "Skapa värld"
+  },
+  "progress": {
+    "checking": "Kontrollerar spelet",
+    "combined": "Slumpar föremål och fiender",
+    "fog": "Slumpar dimportar och teleportar",
+    "working": "Arbetar"
+  },
+  "work": {
+    "working": "Arbetar",
+    "applying": "Lägger in det slumpade spelet",
+    "restoring": "Återställer originalspelet",
+    "preparingFog": "Förbereder dimslumpningen"
+  },
+  "progressAria": "Förlopp",
+  "generationFailed": {
+    "title": "Världen kunde inte skapas",
+    "exhausted": "Slumpverktygen för föremål, fiender och dimma hittade ingen fungerande layout efter alla försök.",
+    "hint": "Varje försök använder en ny seed. Försök igen, eller ändra inställningarna för dimma eller för nyckelplacering.",
+    "worldKept": "Den nya världen kunde inte skapas. Spelet som används just nu har lämnats oförändrat.",
+    "retry": "Försök igen"
+  },
+  "run": {
+    "randomize": "Skapa värld",
+    "chooseSettings": "Välj inställningar och klicka sedan på ”Skapa värld”.",
+    "readyTitle": "Ditt slumpade spel är klart",
+    "seedAria": "Seedkod",
+    "stale": "Inställningarna har ändrats efter att den här världen skapades. ”Använd i spelet” lägger in världen som visas ovan; ”Skapa ny värld” skapar en ny.",
+    "apply": "Använd i spelet",
+    "randomizeAgain": "Skapa ny värld",
+    "restore": "Återställ originalspelet",
+    "restoreShared": "Återställ, skapa delad värld",
+    "pendingRestore": "För att skapa den delade världen måste originalspelet först återställas. Den skapas automatiskt efteråt.",
+    "pendingRepair": "För att skapa den delade världen måste spelet först repareras. Den skapas automatiskt efteråt.",
+    "pendingBlocked": "Den delade världen skapas så snart spelet är redo."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered har kontrollerats.",
+    "worldReady": "Ditt slumpade spel är klart.",
+    "seedCopied": "Seedkoden har kopierats.",
+    "seedCopyFailed": "Markera seedkoden och kopiera den med Ctrl+C.",
+    "planDone": "Planen för pipelinen har skapats. Planerade tillägg förblir avstängda tills de är implementerade.",
+    "failed": "Något gick fel."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Det slumpade spelet har lagts in.",
+      "sub": "Dark Souls Remastered kan nu startas."
+    },
+    "restored": {
+      "text": "Originalspelet har återställts.",
+      "sub": "Dark Souls Remastered har återgått till sina originalfiler."
+    }
+  },
+  "launch": {
+    "steam": "Startar Dark Souls Remastered via Steam…",
+    "executable": "Startar Dark Souls Remastered…",
+    "failed": "Dark Souls Remastered kunde inte startas. Starta spelet från Steam.",
+    "noBridge": "Starta Dark Souls Remastered från Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Den här världen har ingen spoilerfil.",
+    "SPOILER_UNAVAILABLE": "Spoilerfilen finns inte längre kvar. Använd ”Skapa filerna på nytt” för att skapa den igen.",
+    "unreadable": "Spoilerfilen gick inte att läsa."
+  },
+  "advanced": {
+    "title": "Verktyg",
+    "preview": "Förhandsgranska slumpningsplanen",
+    "checkAgain": "Kontrollera spelfilerna igen",
+    "internalSeed": "Intern huvudseed: {{seed}} – genereringsprofil: {{profile}}",
+    "files_one": "Filer: {{path}} ({{count}} fil)",
+    "files_other": "Filer: {{path}} ({{count}} filer)",
+    "detailsAria": "Detaljer",
+    "nothing": "Inget att visa ännu."
+  },
+  "plan": {
+    "title": "Förhandsgranskning av pipelinen",
+    "behaviorsAria": "Vad de valda inställningarna gör",
+    "disabled": "avstängd"
+  },
+  "legal": {
+    "eyebrow": "OM & JURIDIK",
+    "title": "Fri programvara under GPL-3.0-only",
+    "copyright": "Copyright © 2026 medverkande i DS1 Multi Randomizer. Programmet levereras helt utan garanti. Det får spridas vidare och ändras enligt GNU GPL version 3. Motsvarande källkod och hela licenstexten följer med varje utgåva.",
+    "disclaimer": "Det här inofficiella projektet har ingen koppling till FromSoftware eller Bandai Namco Entertainment. Använd det bara tillsammans med en egen installation av spelet, och spela med ändrad speldata endast offline.",
+    "readLicense": "Läs licensen GNU GPL v3"
+  },
+  "nav": {
+    "label": "Navigering",
+    "game": "Ditt spel",
+    "transfer": "Dela inställningar",
+    "settings": "Appens inställningar",
+    "about": "Om appen",
+    "version": "Version {{version}}",
+    "saved": "Mina inställningar",
+    "transferNote": "Import / export"
+  },
+  "basic": {
+    "output": {
+      "warning": "Filen kan avslöja var viktiga föremål, bossar och övergångar finns. Öppna den bara om du vill veta resultatet."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Mina inställningar",
+      "note": "De aktuella inställningarna, redo att exporteras, delas eller sättas tillbaka till de rekommenderade.",
+      "currentTitle": "Aktuella inställningar",
+      "explain": "Inställningarna under ”Ditt spel” är de aktuella inställningarna. Exportera dem som text under ”Dela inställningar” eller återgå till de rekommenderade inställningarna här.",
+      "reset": "Återgå till rekommenderade inställningar",
+      "back": "Tillbaka till ditt spel",
+      "differenceTitle": "Förinställning eller seedkod?",
+      "presetTerm": "Förinställning",
+      "presetText": "Bara inställningar. Att tillämpa en förinställning ändrar alternativen men skapar ingenting; varje gång en värld skapas därefter blir det en ny värld med en ny slumpmässig seed.",
+      "seedTerm": "Seedkod",
+      "seedText": "En exakt värld: inställningarna och seeden tillsammans. När en seedkod läses in hamnar dess inställningar bland alternativen, och samma värld skapas direkt."
+    },
+    "transfer": {
+      "title": "Dela inställningar",
+      "note": "Flytta inställningar mellan datorer som text, eller dela och läs in en exakt värld med en seedkod.",
+      "noSeed": "En förinställning innehåller aldrig någon seed och återskapar därför aldrig en viss värld. Använd en seedkod för det.",
+      "textTitle": "Inställningar som text"
+    },
+    "seed": {
+      "title": "Seedkod",
+      "note": "Dela en exakt värld eller återskapa en.",
+      "currentTitle": "Aktuell värld",
+      "none": "Ingen värld har skapats ännu. När en värld har skapats visas dess seedkod här.",
+      "loadTitle": "Läs in en seedkod",
+      "loadExplain": "Klistra in en kod. Dess inställningar läggs in bland alternativen i ”Ditt spel” och världen skapas automatiskt (originalspelet återställs först vid behov).",
+      "whatTitle": "Vad en seedkod innehåller",
+      "whatText": "Genereringsprofilen, huvudseeden och alla inställningar som avgör en värld. Språket, den öppna kategorifliken och spelmappen ingår inte. Samma kod ger samma värld med samma genereringsprofil."
+    },
+    "settings": {
+      "title": "Appens inställningar",
+      "note": "Språk och verktyg.",
+      "languageTitle": "Språk",
+      "languageNote": "Appens språk. Det påverkar aldrig en värld och ingår inte i någon seedkod.",
+      "gameConveniencesTitle": "Spelbekvämligheter",
+      "gameConveniencesNote": "Lokala inställningar för spelstarten. De påverkar inte hur världar skapas och ingår inte i seedkoder.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Behöver du lite hjälp med hela ”git gud”-grejen? Nya karaktärer börjar absurt överstarka, så att slumpade världar kan utforskas utan att oroa sig för strid och progression. Det påverkar varken den slumpade världen eller seedkoden.",
+      "skillIssueOverrideNote": "Skill Issue Mode ersätter de startvärden, den utrustning och de föremål som delas ut (det lägger till Skull Lantern, Sunlight Maggot, masker från Pinwheel, extra ringar och högar med läkande och praktiska förbrukningsföremål, som ges en gång vid starten). Alternativen ”Klassernas startvärden”, ”Startutrustning” och ”Typer av startvapen” behåller sina sparade värden."
+    },
+    "about": {
+      "title": "Om appen",
+      "version": "Version {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Inställningskategorier",
+    "items": "Föremål",
+    "combat": "Fiender och bossar",
+    "transitions": "Övergångar och dimma",
+    "world": "Värld och resultat",
+    "keys": "Nycklar och framsteg",
+    "extras": "Extra"
+  },
+  "banner": {
+    "items": "Slumpning av föremål, deras placering och innehåll.",
+    "combat": "Vanliga fiender, vad som fyller deras platser och bossarna i arenorna.",
+    "transitions": "Slumpning av övergångarna mellan områden, dimportar och reglerna som hör till dem.",
+    "world": "Allmänna regler för världen samt skapande och förhandsgranskning av resultatet.",
+    "keys": "Nyckelföremål, krav för att komma vidare och upplåsningar.",
+    "progress": "Villkor för att klara spelet, krav och progressionslogiken.",
+    "extras": "Extra alternativ, bekvämligheter och ovanliga ändringar."
+  },
+  "panels": {
+    "advancedTitle": "Avancerade alternativ",
+    "advancedNote": "Extra kontroll och detaljerade regler.",
+    "changed_one": "{{count}} ändrad",
+    "changed_other": "{{count}} ändrade",
+    "combatRegular": "Vanliga fiender",
+    "combatBosses": "Bossar",
+    "itemsWhat": "Vad som ska slumpas",
+    "transitionsGates": "Typer av övergångar",
+    "worldOutput": "Resultat och regler",
+    "worldSummary": "Aktuell värld",
+    "keysKeys": "Nyckelföremål",
+    "keysProgress": "Framsteg",
+    "extrasClassic": "Klassiska alternativ",
+    "extrasGame": "Att spela spelet",
+    "nothingHere": "Inget att ställa in här just nu."
+  },
+  "reveal": {
+    "masterOff": "Slå på ”{{setting}}” för att se dess alternativ.",
+    "blockedBy": "Visas inte ännu: {{reason}}",
+    "open": "Öppna: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Ledtråd",
+    "seedLabel": "Seedkod: {{seed}}"
+  },
+  "history": {}
+}

@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Рандомізація предметів"
+    },
+    "worldItems": {
+      "label": "Предмети на локаціях"
+    },
+    "progressionLogic": {
+      "label": "Захищати сюжетні подарунки й товари"
+    },
+    "npcGifts": {
+      "label": "Подарунки від NPC"
+    },
+    "enemyDrops": {
+      "label": "Здобич з ворогів"
+    },
+    "guaranteedDrops": {
+      "label": "Гарантована здобич з ворогів"
+    },
+    "shops": {
+      "label": "Крамниці"
+    },
+    "startingClass": {
+      "label": "Стартові характеристики класів"
+    },
+    "startingEquipment": {
+      "label": "Стартове спорядження"
+    },
+    "startingItems": {
+      "label": "Типи стартової зброї",
+      "options": {
+        "shield-1h": "Щит і одноручна зброя",
+        "shield-2h": "Щит і одно- або дворучна зброя",
+        "mixed-pool": "Будь-яка зброя в лівій руці"
+      }
+    },
+    "keyPlacement": {
+      "label": "Розміщення ключів",
+      "options": {
+        "vanilla": "Оригінальне",
+        "shuffled": "Перемішане",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Розміщення Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Розміщення Lord Soul"
+    },
+    "difficulty": {
+      "label": "Складність пошуку предметів",
+      "options": {
+        "fair": "Чесно",
+        "unfair": "Нечесно",
+        "very-unfair": "Дуже нечесно"
+      }
+    },
+    "soulItems": {
+      "label": "Предмети-душі",
+      "options": {
+        "shuffled": "Перемішуються як інші предмети",
+        "replaced": "Менші душі стають іншими предметами",
+        "transposed": "Душі босів можуть стати зброєю"
+      }
+    },
+    "fashionSouls": {
+      "label": "Розділяти комплекти броні"
+    },
+    "laundromat": {
+      "label": "Вбрання NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Рандомізація ворогів"
+    },
+    "regular": {
+      "label": "Звичайні вороги"
+    },
+    "scaling": {
+      "label": "Масштабування сили ворогів",
+      "options": {
+        "vanilla": "Власна сила",
+        "area": "За зоною",
+        "progressive": "Прогресивне"
+      }
+    },
+    "algorithm": {
+      "label": "Спосіб розстановки",
+      "options": {
+        "sampling-v1": "Вибір заміни для кожної позиції",
+        "permutation-v1": "Перемішування наявних ворогів"
+      }
+    },
+    "replacementChance": {
+      "label": "Шанс заміни"
+    },
+    "normalReplacement": {
+      "label": "Чим замінювати звичайних ворогів",
+      "options": {
+        "none": "Нічим (залишаються)",
+        "normals": "Лише звичайними ворогами",
+        "bosses": "Лише босами",
+        "both": "Босами або звичайними ворогами"
+      }
+    },
+    "fit": {
+      "label": "Розмір замін",
+      "options": {
+        "fits": "Лише там, де вміщаються",
+        "anywhere": "Будь-де",
+        "anywhere-except-npcs": "Будь-де, крім позицій NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Підбір за складністю",
+      "options": {
+        "curve-easy-asylum": "Схожа складність, легкий Asylum",
+        "curve": "Схожа складність",
+        "random-easy-asylum": "Випадково, легкий Asylum",
+        "random": "Повністю випадково"
+      }
+    },
+    "strictness": {
+      "label": "Суворість підбору",
+      "options": {
+        "strict": "Суворо",
+        "loose": "Трохи вільно",
+        "very-loose": "Дуже вільно"
+      }
+    },
+    "typeReplacement": {
+      "label": "Заміна за видом",
+      "options": {
+        "enabled": "Однакова заміна для кожного виду",
+        "enabled-except-roaming-bosses": "Те саме, крім блукаючих босів",
+        "disabled": "Кожна позиція окремо"
+      }
+    },
+    "customPool": {
+      "label": "Власний пул ворогів"
+    },
+    "bosses": {
+      "label": "Рандомізація босів"
+    },
+    "bossReplacement": {
+      "label": "Заміна босів",
+      "options": {
+        "classic": "Перемішування між аренами",
+        "bosses": "Випадкові боси",
+        "normals": "Звичайний ворог у ранніх боях",
+        "both": "Боси або звичайні вороги"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Шанс замінити боса звичайним ворогом"
+    },
+    "uniqueBosses": {
+      "label": "Спершу використати кожного боса по разу"
+    },
+    "bossChanceNormal": {
+      "label": "Шанс замінити звичайного ворога босом"
+    },
+    "roamingSouls": {
+      "label": "Душі блукаючих босів"
+    },
+    "roamingDead": {
+      "label": "Блукаючі боси не відроджуються"
+    },
+    "mimics": {
+      "label": "Замінювати Mimic"
+    },
+    "hostileNpcs": {
+      "label": "Ворожі NPC"
+    },
+    "mosquitoes": {
+      "label": "Замінювати Mosquito, що відроджуються"
+    },
+    "sameEnemy": {
+      "label": "Без заміни на той самий вид"
+    },
+    "pinwheel": {
+      "label": "Залишити Pinwheel, замінити його клонів"
+    },
+    "gargoyle": {
+      "label": "Другий Bell Gargoyle",
+      "options": {
+        "replace": "Замінити іншим босом",
+        "keep": "Залишити",
+        "single-boss": "Прибрати (як у ранніх версіях DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn як бос-замінник",
+      "options": {
+        "strong": "Рідко (відхиляється в 85 %)",
+        "medium": "Менш рідко (відхиляється в 60 %)",
+        "none": "Без обмежень"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Рандомізація проходів і туману"
+    },
+    "traversable": {
+      "label": "Звичайні туманні брами"
+    },
+    "bossFogs": {
+      "label": "Туманні брами босів"
+    },
+    "warps": {
+      "label": "Телепорти між локаціями"
+    },
+    "majorPvp": {
+      "label": "Основні туманні брами PvP"
+    },
+    "minorPvp": {
+      "label": "Другорядні туманні брами PvP"
+    },
+    "lordvesselGates": {
+      "label": "Золоті туманні брами Lordvessel"
+    },
+    "randomStart": {
+      "label": "Випадковий старт"
+    },
+    "disconnected": {
+      "label": "Роз'єднані туманні брами"
+    },
+    "noFall": {
+      "label": "Bed of Chaos без падіння"
+    },
+    "scaling": {
+      "label": "Сила залежно від відстані до старту"
+    },
+    "glitched": {
+      "label": "Дозволити скіпи й глітчі"
+    },
+    "requireLordSouls": {
+      "label": "Вимагати Lord Souls"
+    },
+    "pacifist": {
+      "label": "Режим пацифіста"
+    },
+    "gameLanguage": {
+      "label": "Мова повідомлень рандомізатора туману",
+      "options": {
+        "ENGLISH": "Англійська",
+        "FRENCH": "Французька",
+        "GERMAN": "Німецька",
+        "ITALIAN": "Італійська",
+        "JAPANESE": "Японська",
+        "KOREAN": "Корейська",
+        "NSPANISH": "Латиноамериканська іспанська",
+        "POLISH": "Польська",
+        "PORTUGUESE": "Португальська",
+        "RUSSIAN": "Російська",
+        "SCHINESE": "Спрощена китайська",
+        "SPANISH": "Іспанська",
+        "TCHINESE": "Традиційна китайська"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Включати вміст DLC"
+    },
+    "spoiler": {
+      "label": "Зберегти файл спойлерів"
+    }
+  }
+}

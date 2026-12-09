@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Valitse Dark Souls Remastered -kansio",
+  "saveFileTitle": "Tallenna tiedosto",
+  "startupFailedTitle": "Työpöytäohjelman käynnistys epäonnistui",
+  "backendTimeout": "Taustajärjestelmän käynnistys aikakatkaistiin. Tarkista pakatut ajonaikaiset tiedostot.",
+  "backendCannotStart": "Taustajärjestelmää ei voi käynnistää: {{reason}}",
+  "backendExited": "Taustajärjestelmä päättyi koodilla {{code}}."
+}

@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Gjenstandsrandomisering"
+    },
+    "worldItems": {
+      "label": "Gjenstander som ligger rundt om i spillet"
+    },
+    "progressionLogic": {
+      "label": "Beskytt progresjonsgaver og butikkvarer"
+    },
+    "npcGifts": {
+      "label": "NPC-gaver"
+    },
+    "enemyDrops": {
+      "label": "Fiendedropp"
+    },
+    "guaranteedDrops": {
+      "label": "Garantert fiendedropp"
+    },
+    "shops": {
+      "label": "Butikker"
+    },
+    "startingClass": {
+      "label": "Startverdier for klasser"
+    },
+    "startingEquipment": {
+      "label": "Startutstyr"
+    },
+    "startingItems": {
+      "label": "Våpentyper ved start",
+      "options": {
+        "shield-1h": "Skjold og enhåndsvåpen",
+        "shield-2h": "Skjold og en- eller tohåndsvåpen",
+        "mixed-pool": "Hvilket som helst våpen i venstre hånd"
+      }
+    },
+    "keyPlacement": {
+      "label": "Nøkkelplassering",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Omstokket",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Plassering av Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Plassering av Lord Soul"
+    },
+    "difficulty": {
+      "label": "Vanskelighetsgrad for gjenstander",
+      "options": {
+        "fair": "Rettferdig",
+        "unfair": "Urettferdig",
+        "very-unfair": "Svært urettferdig"
+      }
+    },
+    "soulItems": {
+      "label": "Soul-gjenstander",
+      "options": {
+        "shuffled": "Stokkes om som andre gjenstander",
+        "replaced": "Mindre souls blir til andre gjenstander",
+        "transposed": "Boss-souls kan bli til våpen"
+      }
+    },
+    "fashionSouls": {
+      "label": "Del opp rustningssett"
+    },
+    "laundromat": {
+      "label": "NPC-antrekk"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Fienderandomisering"
+    },
+    "regular": {
+      "label": "Vanlige fiender"
+    },
+    "scaling": {
+      "label": "Skalering av fiendestyrke",
+      "options": {
+        "vanilla": "Egen styrke",
+        "area": "Etter område",
+        "progressive": "Progressiv"
+      }
+    },
+    "algorithm": {
+      "label": "Plasseringsmetode",
+      "options": {
+        "sampling-v1": "Velg en erstatning for hver plass",
+        "permutation-v1": "Stokk om eksisterende fiender"
+      }
+    },
+    "replacementChance": {
+      "label": "Erstatningssjanse"
+    },
+    "normalReplacement": {
+      "label": "Erstatt vanlige fiender med",
+      "options": {
+        "none": "Ingenting (de blir stående)",
+        "normals": "Bare vanlige fiender",
+        "bosses": "Bare bosser",
+        "both": "Bosser eller vanlige fiender"
+      }
+    },
+    "fit": {
+      "label": "Størrelse på erstatninger",
+      "options": {
+        "fits": "Bare der de passer",
+        "anywhere": "Overalt",
+        "anywhere-except-npcs": "Overalt, unntatt NPC-plasser"
+      }
+    },
+    "difficultyMode": {
+      "label": "Tilpasning av vanskelighetsgrad",
+      "options": {
+        "curve-easy-asylum": "Sammenlignbar vanskelighetsgrad, lett Asylum",
+        "curve": "Sammenlignbar vanskelighetsgrad",
+        "random-easy-asylum": "Tilfeldig, lett Asylum",
+        "random": "Helt tilfeldig"
+      }
+    },
+    "strictness": {
+      "label": "Strenghet i tilpasningen",
+      "options": {
+        "strict": "Streng",
+        "loose": "Litt løs",
+        "very-loose": "Veldig løs"
+      }
+    },
+    "typeReplacement": {
+      "label": "Erstatt etter type",
+      "options": {
+        "enabled": "Samme erstatning for hver type",
+        "enabled-except-roaming-bosses": "Samme, unntatt streifende bosser",
+        "disabled": "Hver plass for seg"
+      }
+    },
+    "customPool": {
+      "label": "Egendefinert fiendepool"
+    },
+    "bosses": {
+      "label": "Bossrandomisering"
+    },
+    "bossReplacement": {
+      "label": "Erstatning av bosser",
+      "options": {
+        "classic": "Stokk om mellom arenaer",
+        "bosses": "Tilfeldige bosser",
+        "normals": "Vanlig fiende i tidlige kamper",
+        "both": "Bosser eller vanlige fiender"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Sjanse for å erstatte boss med vanlig fiende"
+    },
+    "uniqueBosses": {
+      "label": "Bruk hver boss én gang først"
+    },
+    "bossChanceNormal": {
+      "label": "Sjanse for å erstatte vanlig fiende med boss"
+    },
+    "roamingSouls": {
+      "label": "Souls fra streifende bosser"
+    },
+    "roamingDead": {
+      "label": "Streifende bosser forblir døde"
+    },
+    "mimics": {
+      "label": "Erstatt Mimics"
+    },
+    "hostileNpcs": {
+      "label": "Fiendtlige NPC-er"
+    },
+    "mosquitoes": {
+      "label": "Erstatt mygg som gjenoppstår"
+    },
+    "sameEnemy": {
+      "label": "Ingen erstatning med samme type"
+    },
+    "pinwheel": {
+      "label": "Behold Pinwheel, erstatt klonene"
+    },
+    "gargoyle": {
+      "label": "Den andre Bell Gargoyle",
+      "options": {
+        "replace": "Erstatt med en annen boss",
+        "keep": "Behold",
+        "single-boss": "Fjern (tidligere DS1TR-oppførsel)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn som erstatningsboss",
+      "options": {
+        "strong": "Sjelden (avvist 85 %)",
+        "medium": "Mindre sjelden (avvist 60 %)",
+        "none": "Ingen grense"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Overgangs- og tåkerandomisering"
+    },
+    "traversable": {
+      "label": "Vanlige tåkeporter"
+    },
+    "bossFogs": {
+      "label": "Tåkeporter til bosser"
+    },
+    "warps": {
+      "label": "Teleporteringer mellom steder"
+    },
+    "majorPvp": {
+      "label": "Store PvP-tåkeporter"
+    },
+    "minorPvp": {
+      "label": "Små PvP-tåkeporter"
+    },
+    "lordvesselGates": {
+      "label": "Gylne Lordvessel-tåkeporter"
+    },
+    "randomStart": {
+      "label": "Tilfeldig start"
+    },
+    "disconnected": {
+      "label": "Frakoblede tåkeporter"
+    },
+    "noFall": {
+      "label": "Bed of Chaos uten fall"
+    },
+    "scaling": {
+      "label": "Styrke etter avstand fra start"
+    },
+    "glitched": {
+      "label": "Tillat skip og glitcher"
+    },
+    "requireLordSouls": {
+      "label": "Krev Lord Souls"
+    },
+    "pacifist": {
+      "label": "Pasifistmodus"
+    },
+    "gameLanguage": {
+      "label": "Språk for tåkemeldinger",
+      "options": {
+        "ENGLISH": "Engelsk",
+        "FRENCH": "Fransk",
+        "GERMAN": "Tysk",
+        "ITALIAN": "Italiensk",
+        "JAPANESE": "Japansk",
+        "KOREAN": "Koreansk",
+        "NSPANISH": "Latinamerikansk spansk",
+        "POLISH": "Polsk",
+        "PORTUGUESE": "Portugisisk",
+        "RUSSIAN": "Russisk",
+        "SCHINESE": "Forenklet kinesisk",
+        "SPANISH": "Spansk",
+        "TCHINESE": "Tradisjonell kinesisk"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Ta med DLC-innhold"
+    },
+    "spoiler": {
+      "label": "Lagre spoilerfilen"
+    }
+  }
+}

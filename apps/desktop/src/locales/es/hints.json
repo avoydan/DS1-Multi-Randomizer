@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Ver pistas",
+    "export": "Exportar pistas",
+    "unavailable": "No hay datos de pistas para este mundo."
+  },
+  "levels": {
+    "low": {
+      "name": "Pocos spoilers",
+      "description": "Solo los objetos de progreso más importantes (llaves, la Vasija del Señor, las Almas de Señor) y solo la zona general o el tipo de lugar donde está cada uno."
+    },
+    "progression": {
+      "name": "Progreso",
+      "description": "Todos los objetos de progreso, con el nombre exacto del lugar donde están."
+    },
+    "full": {
+      "name": "Spoilers completos",
+      "description": "Todas las colocaciones de objetos: dónde están ahora, dónde estaban en el juego original y de qué tipo de objeto se trata."
+    }
+  },
+  "sections": {
+    "keys": "Objetos clave",
+    "lord": "Vasija del Señor y Almas de Señor",
+    "progression": "Otros objetos de progreso",
+    "bossSouls": "Almas de jefe",
+    "other": "Otros objetos"
+  },
+  "summary": {
+    "items": "Objetos",
+    "enemies": "Enemigos",
+    "bosses": "Jefes",
+    "fog": "Aleatorizador de niebla",
+    "keyPlacement": "Colocación de llaves",
+    "itemDifficulty": "Dificultad de objetos",
+    "soulItems": "Almas como objetos",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritmo de colocación de enemigos",
+    "gameLanguage": "Idioma de los mensajes de niebla",
+    "dlc": "Contenido del DLC"
+  },
+  "on": "activado",
+  "off": "desactivado",
+  "where": {
+    "world": {
+      "broad": "en “{{area}}”",
+      "exact": "“{{area}}”, en el punto de recogida donde está “{{former}}” en el juego original"
+    },
+    "boss": {
+      "broad": "como recompensa de jefe",
+      "exact": "como la recompensa de jefe que contiene “{{owner}}” en el juego original"
+    },
+    "gift": {
+      "broad": "entregado por un NPC",
+      "exact": "como el regalo de NPC que es “{{owner}}” en el juego original"
+    },
+    "enemy": {
+      "broad": "soltado por un enemigo",
+      "exact": "como el botín de enemigo que contiene “{{owner}}” en el juego original"
+    },
+    "shop": {
+      "broad": "a la venta en una tienda",
+      "exact": "en una tienda, en el lugar de “{{owner}}” en el juego original"
+    }
+  },
+  "cleanGame": "Juego original: {{place}}",
+  "note": {
+    "transposed": "Un arma hecha con “{{soul}}”."
+  },
+  "empty": "Este mundo no tiene colocaciones de objetos que mostrar.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Hoja de pistas",
+    "seedCode": "Código de semilla",
+    "profile": "Perfil de generación",
+    "created": "Mundo creado",
+    "level": "Nivel de spoilers",
+    "language": "Idioma",
+    "settings": "Ajustes del mundo",
+    "footer": "Creado por DS1 Multi Randomizer. Esta hoja contiene spoilers. No es una guía y no cambia nada en el juego."
+  },
+  "viewer": {
+    "title": "Hoja de pistas",
+    "close": "Cerrar",
+    "loading": "Cargando la hoja de pistas…",
+    "unavailable": "La hoja de pistas no está disponible para este mundo: se creó antes de que existiera la hoja de pistas y sus datos ya no están. Usa “Regenerar archivos” para volver a crear el mundo.",
+    "spoilerWarning": "Esta hoja contiene spoilers. Cambiar el nivel solo modifica lo que se muestra; el mundo no cambia.",
+    "level": "Nivel de spoilers",
+    "search": "Buscar",
+    "searchPlaceholder": "Objeto, zona, jefe o NPC",
+    "noMatch": "Nada coincide con la búsqueda.",
+    "count_one": "{{count}} pista",
+    "count_other": "{{count}} pistas",
+    "exportTitle": "Exportar",
+    "exportLanguage": "Idioma de la exportación",
+    "exportCurrent": "Idioma actual de la app ({{language}})",
+    "exportHtml": "Exportar HTML",
+    "exportTxt": "Exportar TXT",
+    "exportJson": "Exportar JSON",
+    "exported": "Guardado: {{name}}",
+    "exportFailed": "No se pudo guardar el archivo.",
+    "exportCancelled": "Exportación cancelada.",
+    "exportNote": "La exportación tiene el nivel de spoilers elegido aquí. El HTML se abre en cualquier navegador y funciona sin conexión.",
+    "unhintable_one": "{{count}} colocación no se pudo describir y no aparece en la lista.",
+    "unhintable_other": "{{count}} colocaciones no se pudieron describir y no aparecen en la lista."
+  },
+  "noProgression": "Con estos ajustes no se movió ninguna llave ni otro objeto de progreso: están donde los pone el juego. Elige “Spoilers completos” para ver todas las colocaciones."
+}
