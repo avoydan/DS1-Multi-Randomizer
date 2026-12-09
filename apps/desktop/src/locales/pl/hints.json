@@ -18,10 +18,6 @@
       "description": "Każde rozmieszczenie przedmiotu: gdzie leży teraz, gdzie leżał w czystej grze i jakiego jest rodzaju."
     }
   },
-  "languages": {
-    "en": "English",
-    "pl": "Polski"
-  },
   "sections": {
     "keys": "Przedmioty kluczowe",
     "lord": "Lordvessel i Lord Souls",

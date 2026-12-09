@@ -80,7 +80,10 @@ const dynamicRegexes = [...dynamicPatterns.keys()].map((pattern) => new RegExp(p
 const isUsed = (base) => usedLiteral.has(base)
   || [...usedLiteral].some((used) => base.startsWith(`${used}.`)) // an object-valued lookup (returnObjects, a whole group)
   || dynamicRegexes.some((regex) => regex.test(base));
-const unused = [...enBases].filter((key) => !isUsed(key));
+// the `main` area belongs to the Electron main process: its keys are used as say('key') / mainMessage(language, 'key') in apps/desktop/electron
+const mainProcessSource = sourceFiles.filter((file) => file.startsWith(path.join(desktop, 'electron')) && !file.endsWith('.generated.ts')).map((file) => readFileSync(file, 'utf8')).join('\n');
+const usedByMainProcess = (key) => key.startsWith('main.') && new RegExp(`\\b(?:say|mainMessage)\\([^)]*'${key.slice('main.'.length)}'`, 'u').test(mainProcessSource);
+const unused = [...enBases].filter((key) => !isUsed(key) && !usedByMainProcess(key));
 
 // ---- 3. hard-coded user-facing text ----------------------------------------------------------------------------------------------------
 const hardcoded = [];

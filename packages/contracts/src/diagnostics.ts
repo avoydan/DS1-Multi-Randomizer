@@ -173,7 +173,7 @@ export function buildDiagnosticsText(diagnostics: Diagnostics, t: Translate, opt
   return out.join('\n');
 }
 
-export interface SupportBundleTextInput { diagnostics: Diagnostics; language: 'en' | 'pl' }
+export interface SupportBundleTextInput { diagnostics: Diagnostics; language: string }
 
 /** `summary.txt` of a support bundle: the diagnostics text in the reader's language. */
 export function buildSupportSummary(input: SupportBundleTextInput, t: Translate, options: DiagnosticsTextOptions = {}): string {

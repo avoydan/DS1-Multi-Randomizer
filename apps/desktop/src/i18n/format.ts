@@ -1,10 +1,10 @@
-import type { AppLanguage } from './index';
+import { intlLocaleOf, type AppLanguage } from './languages';
 
 /**
  * Presentation formatting in the current app language. These helpers are for display only: Seed Codes, hashes, versions, ids and enum
  * values are never formatted, and none of this is an input of generation.
  */
-const localeOf = (language: AppLanguage): string => (language === 'pl' ? 'pl-PL' : 'en-GB');
+const localeOf = (language: AppLanguage): string => intlLocaleOf(language);
 
 export function formatDateTime(iso: string, language: AppLanguage): string {
   const date = new Date(iso);

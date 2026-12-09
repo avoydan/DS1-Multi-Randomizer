@@ -40,6 +40,11 @@ export const LANGUAGES = [
 
 export type AppLanguage = (typeof LANGUAGES)[number]['code'];
 export const LANGUAGE_CODES: readonly AppLanguage[] = LANGUAGES.map((language) => language.code);
+/** What the person chooses: Automatic (follow the operating system) or one language. Automatic is stored as no value. */
+export type LanguageSetting = 'auto' | AppLanguage;
+
+/** The locale area (file) of the Electron main process texts; it is compiled into electron/mainMessages.generated.ts, not bundled in the renderer. */
+export const MAIN_PROCESS_AREAS: readonly string[] = ['main'];
 
 /** The locale areas (files) that are NOT part of the product a person normally sees: the internal test-world panel (docs/I18N.md, "Developer-only text"). */
 export const DEVELOPER_ONLY_AREAS: readonly string[] = ['smoke'];

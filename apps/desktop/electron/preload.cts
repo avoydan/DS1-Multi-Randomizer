@@ -1,11 +1,12 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import type { AppLanguage, LanguageSetting } from './language.js';
 
 contextBridge.exposeInMainWorld('desktop', {
   selectGameDirectory: (): Promise<string | null> => ipcRenderer.invoke('dialog:select-game-directory'),
   rememberGamePath: (gamePath: string): Promise<boolean> => ipcRenderer.invoke('game:remember-path', gamePath),
   launchGame: (gamePath: string): Promise<{ ok: boolean; method: 'steam' | 'executable' | 'none'; message: string; technical?: string }> => ipcRenderer.invoke('game:launch', gamePath),
-  language: (): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }> => ipcRenderer.invoke('language:get'),
-  setLanguage: (setting: 'auto' | 'en' | 'pl'): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }> => ipcRenderer.invoke('language:set', setting),
+  language: (): Promise<{ setting: LanguageSetting; resolved: AppLanguage }> => ipcRenderer.invoke('language:get'),
+  setLanguage: (setting: LanguageSetting): Promise<{ setting: LanguageSetting; resolved: AppLanguage }> => ipcRenderer.invoke('language:set', setting),
   gameConveniences: {
     skillIssueMode: (): Promise<boolean> => ipcRenderer.invoke('game-conveniences:get-skill-issue-mode'),
     setSkillIssueMode: (enabled: boolean): Promise<boolean> => ipcRenderer.invoke('game-conveniences:set-skill-issue-mode', enabled === true),

@@ -1,4 +1,6 @@
 
+import type { AppLanguage, LanguageSetting } from './i18n/languages';
+
 export {};
 
 declare global {
@@ -10,8 +12,8 @@ declare global {
       selectGameDirectory(): Promise<string | null>;
       rememberGamePath(gamePath: string): Promise<boolean>;
       launchGame(gamePath: string): Promise<{ ok: boolean; method: 'steam' | 'executable' | 'none'; message: string; technical?: string }>;
-      language(): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }>;
-      setLanguage(setting: 'auto' | 'en' | 'pl'): Promise<{ setting: 'auto' | 'en' | 'pl'; resolved: 'en' | 'pl' }>;
+      language(): Promise<{ setting: LanguageSetting; resolved: AppLanguage }>;
+      setLanguage(setting: LanguageSetting): Promise<{ setting: LanguageSetting; resolved: AppLanguage }>;
       gameConveniences: {
         skillIssueMode(): Promise<boolean>;
         setSkillIssueMode(enabled: boolean): Promise<boolean>;

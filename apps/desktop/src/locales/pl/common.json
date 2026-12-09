@@ -1,9 +1,7 @@
 {
   "language": {
     "label": "Język",
-    "auto": "Automatycznie",
-    "english": "English",
-    "polish": "Polski"
+    "auto": "Automatycznie"
   },
   "cancel": "Anuluj",
   "close": "Zamknij",
