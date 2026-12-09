@@ -14,7 +14,9 @@ import {
   requiredPluralForms,
 } from './lib.mjs';
 
-const ALLOW_UNCHANGED = new Set(JSON.parse(readFileSync(fileURLToPath(new URL('./allow-unchanged.json', import.meta.url)), 'utf8')).keys);
+const ALLOWED = JSON.parse(readFileSync(fileURLToPath(new URL('./allow-unchanged.json', import.meta.url)), 'utf8'));
+const ALLOW_UNCHANGED_EVERYWHERE = new Set(ALLOWED.keys);
+const allowsUnchanged = (language, key) => ALLOW_UNCHANGED_EVERYWHERE.has(key) || (ALLOWED.languages?.[language] ?? []).includes(key);
 
 const SCRIPTS = {
   'han-simplified': /\p{Script=Han}/u,
@@ -136,7 +138,7 @@ export function validateLanguage(language, { englishFlat, localeFlat } = {}) {
       if (/\{[^{}]+\}(?!\})|(?<!\{)\{\{[^{}]*$|%[sd]/u.test(text.replace(/\{\{[^{}]*\}\}/gu, ''))) error(key, 'a stray brace or printf placeholder: use {{name}} only');
       for (const token of protectedTokens(sourceText)) if (!text.includes(token)) error(key, `protected text was changed or dropped: ${token}`);
       const meaningful = stripTokens(sourceText).replace(/[^\p{L}]/gu, '');
-      if (meaningful.length >= 12 && text === sourceText && language !== 'en' && !ALLOW_UNCHANGED.has(base)) error(key, 'identical to the English text (untranslated)');
+      if (meaningful.length >= 12 && text === sourceText && language !== 'en' && !allowsUnchanged(language, base)) error(key, 'identical to the English text (untranslated)');
       if (language !== 'en' && meaningful.length >= 40) {
         const words = new Set((stripTokens(text).match(ENGLISH_WORDS) ?? []).map((word) => word.toLowerCase()));
         if (words.size >= 3 && !['en'].includes(language)) warn(key, `looks partly English (${[...words].join(', ')})`);

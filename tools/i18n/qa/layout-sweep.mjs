@@ -133,6 +133,34 @@ try {
         await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
       }
 
+      // popups at the window edges: tooltips of the left-most, right-most and lowest help buttons in view, and the run menu with the page scrolled to the bottom
+      entry.edges = {};
+      for (const scrollTo of ['top', 'bottom']) {
+        await evaluate(`window.scrollTo(0, ${scrollTo === 'top' ? '0' : 'document.documentElement.scrollHeight'})`);
+        await sleep(300);
+        for (const edge of ['left', 'right', 'bottom']) {
+          const target = await evaluate(`(() => { const list = [...document.querySelectorAll('.help-button')].map((b) => ({ r: b.getBoundingClientRect() })).filter((x) => x.r.top > 140 && x.r.bottom < innerHeight - 4 && x.r.width > 0); if (!list.length) return null; const edge = ${JSON.stringify(edge)}; list.sort((a, b) => edge === 'left' ? a.r.left - b.r.left : edge === 'right' ? b.r.right - a.r.right : b.r.bottom - a.r.bottom); const r = list[0].r; return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+          if (!target) continue;
+          await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y });
+          await sleep(300);
+          const tip = await evaluate(`window.__qa.popup('.help-tip:not([style*="display: none"])')`);
+          entry.edges[`${scrollTo}-${edge}`] = tip;
+          if (tip && (!tip.inside || tip.docW > tip.clientW)) fail(`${where} popup`, `tooltip at the ${edge} edge (page at ${scrollTo}) leaves the window ${JSON.stringify(tip)}`);
+          await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+        }
+        const opened = await evaluate(`(() => { const b = document.querySelector('.run-card [aria-haspopup=menu]'); if (!b) return false; b.scrollIntoView({ block: 'end' }); b.click(); return true; })()`);
+        if (opened) {
+          await sleep(350);
+          const menu = await evaluate(`window.__qa.popup('.menu')`);
+          entry.edges[`${scrollTo}-menu`] = menu;
+          if (menu && (!menu.inside || menu.docW > menu.clientW)) fail(`${where} popup`, `run menu (page at ${scrollTo}) leaves the window ${JSON.stringify(menu)}`);
+          if (shots.has(lang) && width === 1266 && scrollTo === 'bottom') await shoot(`${lang}-popup-menu-bottom-${width}.png`);
+          await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
+          await sleep(150);
+        }
+      }
+      await evaluate(`window.scrollTo(0, 0)`);
+
       if (tabsAt.includes(width)) {
         entry.tabs = {};
         for (const tab of TABS) {
