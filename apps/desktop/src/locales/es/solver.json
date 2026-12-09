@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Ruta del solucionador",
+    "unavailable": "Este mundo no tiene ruta del solucionador: se creó antes de que existiera esa ruta o no tiene grafo de niebla. Usa “Regenerar archivos” para crearla."
+  },
+  "viewer": {
+    "title": "Ruta del solucionador",
+    "close": "Cerrar",
+    "loading": "Cargando la ruta del solucionador…",
+    "unavailable": "La ruta del solucionador no está disponible para este mundo: se creó antes de que existiera esa ruta, su carpeta de ejecución ya no está o la niebla estaba desactivada. Usa “Regenerar archivos” para volver a crear el mundo.",
+    "warning": "Esta ruta es un spoiler: indica adónde llevan las puertas de niebla y los objetos clave.",
+    "intro": "Esta es la ruta exacta que usó el solucionador para aceptar este mundo como completable. Síguela en el juego: el primer paso que no se pueda realizar muestra dónde el modelo del solucionador difiere del juego real.",
+    "seedCode": "Código de semilla",
+    "profile": "Perfil de generación",
+    "fogSeed": "Semilla de niebla",
+    "attempt": "Intento",
+    "attemptValue": "Niebla {{fog}}, objetos y enemigos {{combined}}",
+    "claim": "Afirmación del solucionador",
+    "claimValue": "Zonas alcanzadas: {{reached}} de {{total}}; destino de la ruta: {{target}}",
+    "route": "Ruta",
+    "tree": "Árbol de prueba completo",
+    "showTree": "Mostrar el árbol de prueba completo",
+    "copy": "Copiar ruta",
+    "copied": "Ruta copiada.",
+    "copyFailed": "No se pudo copiar la ruta."
+  }
+}

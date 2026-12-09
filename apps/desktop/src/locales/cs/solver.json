@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Trasa řešiče",
+    "unavailable": "Pro tento svět není trasa řešiče k dispozici. Svět vznikl dříve, než trasa řešiče existovala, nebo nemá graf mlhy. Vytvoříte ji pomocí „Znovu vytvořit soubory“."
+  },
+  "viewer": {
+    "title": "Trasa řešiče",
+    "close": "Zavřít",
+    "loading": "Načítání trasy řešiče…",
+    "unavailable": "Trasa řešiče není pro tento svět k dispozici. Svět vznikl dříve, než trasa řešiče existovala, jeho složka běhu už neexistuje, nebo byla mlha vypnutá. Svět vytvoříte znovu pomocí „Znovu vytvořit soubory“.",
+    "warning": "Tato trasa je spoiler: prozrazuje, kam vedou mlhové brány a klíčové předměty.",
+    "intro": "Toto je přesná trasa, podle které řešič uznal tento svět za dokončitelný. Projděte ji ve hře; první krok, který nelze provést, ukáže, v čem se model řešiče liší od skutečné hry.",
+    "seedCode": "Kód seedu",
+    "profile": "Profil generování",
+    "fogSeed": "Seed mlhy",
+    "attempt": "Pokus",
+    "attemptValue": "Mlha {{fog}}, předměty a nepřátelé {{combined}}",
+    "claim": "Tvrzení řešiče",
+    "claimValue": "Dosaženo oblastí: {{reached}} z {{total}}; cíl trasy: {{target}}",
+    "route": "Trasa",
+    "tree": "Úplný strom důkazu",
+    "showTree": "Zobrazit úplný strom důkazu",
+    "copy": "Kopírovat trasu",
+    "copied": "Trasa zkopírována.",
+    "copyFailed": "Trasu se nepodařilo zkopírovat."
+  }
+}

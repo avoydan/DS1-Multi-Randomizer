@@ -90,6 +90,11 @@ test('the main process messages exist for the languages that have a main.json, w
   assert.equal(mainMessage('en', 'backendCannotStart', { reason: 'ENOENT' }), 'Cannot start backend: ENOENT');
 });
 
+test('all 24 languages have a main-process table (native dialogs and startup errors are translated everywhere)', () => {
+  assert.deepEqual(LANGUAGE_CODES.filter((code) => !(code in MAIN_MESSAGE_TABLES)), []);
+  assert.equal(Object.keys(MAIN_MESSAGE_TABLES).length, 24);
+});
+
 test('a language without a main-process table shows the English text (never nothing)', () => {
   const missing = LANGUAGE_CODES.find((code) => !(code in MAIN_MESSAGE_TABLES));
   if (missing) assert.equal(mainMessage(missing, 'saveFileTitle'), MAIN_MESSAGE_TABLES.en.saveFileTitle);

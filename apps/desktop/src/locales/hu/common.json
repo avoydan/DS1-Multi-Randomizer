@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Nyelv",
+    "auto": "Automatikus"
+  },
+  "cancel": "Mégse",
+  "close": "Bezárás",
+  "launchGame": "Játék indítása",
+  "copySeed": "Világkód másolása",
+  "copied": "Másolva",
+  "moreActions": "További műveletek",
+  "loadSeed": "Világkód betöltése",
+  "chips": {
+    "items": "Tárgyak",
+    "enemies": "Ellenségek",
+    "bosses": "Főnökök",
+    "fog": "Köd",
+    "dlc": "DLC"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer – Supportpaket",
+    "what": "Det här arkivet skapades av DS1 Multi Randomizer så att någon kan hjälpa till med ett problem. Ingenting har skickats någonstans: du valde var det skulle sparas och du bestämmer vem som får det. Öppna summary.txt först.",
+    "contents": "Det här finns i paketet:",
+    "files": {
+      "summary": "en läsbar sammanfattning av appen, spelet och den senaste världen",
+      "diagnostics": "samma information som strukturerade data (versioner, seedkod, inställningar, nya försök, tider)",
+      "generation": "körningsmanifestet med paketfilernas hashvärden, en sammanfattning av de senaste åtgärderna och orsakskoderna från valideringen",
+      "logs": "de senaste raderna i appens logg, i backend-loggen och i loggen från den senaste slumpningen",
+      "release": "bygginformationen (version, commit, signaturstatus)"
+    },
+    "never": "Det som aldrig ingår: filer från Dark Souls Remastered eller filer som skapats från dem, körbara filer, certifikat och nycklar, miljövariabler, lösenord, tokens, cookies, webbläsardata och spelmappen.",
+    "redaction": "Innan paketet sparades tog appen bort Windows-användarnamnet, datorns namn, mapparna i användarprofilen, programdata, den tillfälliga mappen och spelmappen (de visas som <USER>, <HOST>, <USER_DATA>, <TEMP> och <GAME_DIR>), samt lösenord, tokens, nycklar, cookies, e-postadresser och nätverksadresser. Seedkoden och filernas hashvärden behålls med flit. Gå igenom filerna om du vill kontrollera det.",
+    "reproduce": "För att skapa samma värld igen: använd ”Läs in seedkod” med seedkoden i summary.txt. Genereringsprofilen och versionerna finns i diagnostics.json."
+  },
+  "ui": {
+    "export": "Exportera supportpaket",
+    "exporting": "Förbereder supportpaketet…",
+    "saved": "Sparad: {{name}} (filer: {{count}}, {{size}})",
+    "cancelled": "Exporten avbröts.",
+    "failed": "Supportpaketet kunde inte skapas.",
+    "note": "En ZIP-fil med en sammanfattning, strukturerad diagnostik, de senaste loggraderna och manifestet för den senaste världen. Inga spelfiler och inga personliga mappar; hemligheter tas bort före sparandet."
+  }
+}

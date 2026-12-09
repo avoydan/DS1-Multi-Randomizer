@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "İpuçlarını görüntüle",
+    "export": "İpuçlarını dışa aktar",
+    "unavailable": "Bu dünya için ipucu verisi yok."
+  },
+  "levels": {
+    "low": {
+      "name": "Az spoiler",
+      "description": "Yalnızca en önemli ilerleme eşyaları (anahtarlar, Lordvessel, Lord Soul eşyaları) ve her birinin yalnızca genel bölgesi ya da yer türü."
+    },
+    "progression": {
+      "name": "İlerleme",
+      "description": "Her ilerleme eşyası ve bulunduğu yerin tam adı."
+    },
+    "full": {
+      "name": "Tam spoiler",
+      "description": "Her eşya yerleşimi: şu anda nerede durduğu, orijinal oyunda nerede durduğu ve eşyanın türü."
+    }
+  },
+  "sections": {
+    "keys": "Anahtar eşyalar",
+    "lord": "Lordvessel ve Lord Soul eşyaları",
+    "progression": "Diğer ilerleme eşyaları",
+    "bossSouls": "Boss soul eşyaları",
+    "other": "Diğer eşyalar"
+  },
+  "summary": {
+    "items": "Eşyalar",
+    "enemies": "Düşmanlar",
+    "bosses": "Bosslar",
+    "fog": "Sis randomizer",
+    "keyPlacement": "Anahtar yerleşimi",
+    "itemDifficulty": "Eşya zorluğu",
+    "soulItems": "Soul eşyaları",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Düşman yerleştirme yöntemi",
+    "gameLanguage": "Sis mesajlarının dili",
+    "dlc": "DLC içeriği"
+  },
+  "on": "açık",
+  "off": "kapalı",
+  "where": {
+    "world": {
+      "broad": "“{{area}}” bölgesinde",
+      "exact": "“{{area}}” bölgesinde, orijinal oyunda “{{former}}” eşyasının bulunduğu toplama noktasında"
+    },
+    "boss": {
+      "broad": "bir boss ödülü olarak",
+      "exact": "orijinal oyunda “{{owner}}” eşyasını içeren boss ödülü olarak"
+    },
+    "gift": {
+      "broad": "bir NPC hediyesi olarak",
+      "exact": "orijinal oyunda “{{owner}}” eşyası olan NPC hediyesi olarak"
+    },
+    "enemy": {
+      "broad": "bir düşmanın ganimeti olarak",
+      "exact": "orijinal oyunda “{{owner}}” eşyasını içeren düşman ganimeti olarak"
+    },
+    "shop": {
+      "broad": "bir dükkânda satışta",
+      "exact": "bir dükkânda, orijinal oyunda “{{owner}}” eşyasının yerinde"
+    }
+  },
+  "cleanGame": "Orijinal oyunda: {{place}}",
+  "note": {
+    "transposed": "“{{soul}}” eşyasından yapılmış bir silah."
+  },
+  "empty": "Bu dünyada listelenecek eşya yerleşimi yok.",
+  "export": {
+    "title": "DS1 Multi Randomizer - İpucu sayfası",
+    "seedCode": "Seed kodu",
+    "profile": "Oluşturma profili",
+    "created": "Oluşturulma tarihi",
+    "level": "Spoiler düzeyi",
+    "language": "Dil",
+    "settings": "Dünya ayarları",
+    "footer": "DS1 Multi Randomizer tarafından hazırlandı. Bu sayfa spoiler içerir. Bir rehber değildir ve oyunda hiçbir şeyi değiştirmez."
+  },
+  "viewer": {
+    "title": "İpucu sayfası",
+    "close": "Kapat",
+    "loading": "İpucu sayfası yükleniyor…",
+    "unavailable": "Bu dünya için ipucu sayfası mevcut değil. Dünya, ipucu sayfası var olmadan önce oluşturulmuş ve verileri artık yok. Dünyayı yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
+    "spoilerWarning": "Bu sayfa spoiler içerir. Düzeyi değiştirmek yalnızca gösterileni değiştirir; dünya değişmez.",
+    "level": "Spoiler düzeyi",
+    "search": "Ara",
+    "searchPlaceholder": "Eşya, bölge, boss veya NPC",
+    "noMatch": "Aramayla eşleşen bir şey yok.",
+    "count_one": "{{count}} ipucu",
+    "count_other": "{{count}} ipucu",
+    "exportTitle": "Dışa aktar",
+    "exportLanguage": "Dışa aktarma dili",
+    "exportCurrent": "Mevcut uygulama dili ({{language}})",
+    "exportHtml": "HTML dışa aktar",
+    "exportTxt": "TXT dışa aktar",
+    "exportJson": "JSON dışa aktar",
+    "exported": "Kaydedildi: {{name}}",
+    "exportFailed": "Dosya kaydedilemedi.",
+    "exportCancelled": "Dışa aktarma iptal edildi.",
+    "exportNote": "Dışa aktarılan dosya, burada seçtiğiniz spoiler düzeyini içerir. HTML dosyası herhangi bir tarayıcıda açılır ve çevrimdışı çalışır.",
+    "unhintable_one": "{{count}} yerleşim açıklanamadı ve listelenmedi.",
+    "unhintable_other": "{{count}} yerleşim açıklanamadı ve listelenmedi."
+  },
+  "noProgression": "Bu ayarlarla hiçbir anahtar veya başka ilerleme eşyası taşınmadı: hepsi oyunun koyduğu yerde duruyor. Her yerleşimi görmek için “Tam spoiler” düzeyini seçin."
+}

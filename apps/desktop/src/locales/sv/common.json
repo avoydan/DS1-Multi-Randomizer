@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Språk",
+    "auto": "Automatiskt"
+  },
+  "cancel": "Avbryt",
+  "close": "Stäng",
+  "launchGame": "Starta spelet",
+  "copySeed": "Kopiera seedkod",
+  "copied": "Kopierad",
+  "moreActions": "Fler åtgärder",
+  "loadSeed": "Läs in seedkod",
+  "chips": {
+    "items": "Föremål",
+    "enemies": "Fiender",
+    "bosses": "Bossar",
+    "fog": "Dimma",
+    "dlc": "DLC"
+  }
+}

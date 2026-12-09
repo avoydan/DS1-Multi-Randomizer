@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnosticare",
+  "section": {
+    "summary": "Rezumat",
+    "technical": "Detalii tehnice"
+  },
+  "field": {
+    "application": "Aplicație",
+    "installMode": "Instalare",
+    "signing": "Semnătură",
+    "game": "Joc",
+    "snapshot": "Fișiere originale salvate",
+    "seedCode": "Cod seed",
+    "worldStatus": "Starea lumii",
+    "created": "Lume creată",
+    "world": "Lume",
+    "lastGeneration": "Ultima randomizare",
+    "lastApply": "Ultima aplicare",
+    "lastRestore": "Ultima restaurare",
+    "resolvedFailure": "Eșec anterior (rezolvat de un succes ulterior)",
+    "code": "Cod motiv",
+    "stage": "Etapă",
+    "operationId": "ID operațiune",
+    "versions": "Versiuni",
+    "profile": "Profil de generare",
+    "engines": "Motoare",
+    "commit": "Commit build",
+    "platform": "Sistem",
+    "masterSeed": "Seed principal",
+    "runId": "ID rulare",
+    "package": "Pachet generat (fișiere / mărime / hash listă)",
+    "fog": "Randomizer de ceață",
+    "timings": "Durate etape",
+    "events": "Evenimente jurnal"
+  },
+  "fogFirstAttempt": "acceptat din prima încercare",
+  "fogRetried": "Generarea pentru ceață a reușit; încercări: {{attempts}} (respinse și reluate: combinat {{combined}}, ceață {{fog}})",
+  "operation": {
+    "none": "încă nimic",
+    "running": "rulează",
+    "ok": "reușită",
+    "failed": "eșuată"
+  },
+  "installMode": {
+    "installed": "instalată",
+    "portable": "portabilă",
+    "development": "build de dezvoltare",
+    "unknown": "necunoscută"
+  },
+  "signing": {
+    "signed": "semnată",
+    "unsigned": "nesemnată (build de dezvoltare)",
+    "unknown": "necunoscută"
+  },
+  "gameState": {
+    "vanilla": "original, gata de randomizat",
+    "active": "joc randomizat aplicat",
+    "interrupted": "o modificare a fost întreruptă (este nevoie de reparare)",
+    "version-changed": "actualizat de când au fost salvate fișierele lui originale",
+    "modified": "modificat de alt instrument",
+    "invalid": "nu este un folder Dark Souls Remastered",
+    "no-snapshot": "încă neverificat",
+    "unknown": "neverificat"
+  },
+  "worldStatus": {
+    "generated": "generată",
+    "applied": "aplicată",
+    "restored": "restaurată"
+  },
+  "yes": "da",
+  "no": "nu",
+  "noWorld": "încă nicio lume",
+  "panel": {
+    "title": "Diagnosticare și suport",
+    "intro": "Un rezumat al acestei instalări, al jocului și al ultimei tale lumi, pentru găsirea unei probleme. Nu conține nume de foldere și nici date personale.",
+    "loading": "Se colectează diagnosticarea…",
+    "failed": "Diagnosticarea nu a putut fi colectată.",
+    "technicalToggle": "Detalii tehnice",
+    "copy": "Copiază diagnosticarea",
+    "copied": "Diagnosticare copiată.",
+    "copyFailed": "Selectează textul de sub „Detalii tehnice” și copiază-l cu Ctrl+C.",
+    "refresh": "Reîmprospătează",
+    "healthy": "Totul pare în regulă.",
+    "lastFailure": "Ultima operațiune a eșuat.",
+    "forWorld": "Diagnosticare pentru lumea {{seed}}"
+  }
+}

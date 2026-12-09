@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Mostra indizi",
+    "export": "Esporta indizi",
+    "unavailable": "Nessun dato sugli indizi per questo mondo."
+  },
+  "levels": {
+    "low": {
+      "name": "Pochi spoiler",
+      "description": "Solo gli oggetti di progressione più importanti (chiavi, Ricettacolo dei Lord, Anime di lord), e solo l’area generale o il tipo di luogo in cui si trova ciascuno."
+    },
+    "progression": {
+      "name": "Progressione",
+      "description": "Ogni oggetto di progressione, con il nome esatto del luogo in cui si trova."
+    },
+    "full": {
+      "name": "Spoiler completi",
+      "description": "Ogni posizionamento di oggetto: dove si trova ora, dove si trovava nel gioco originale e di che tipo di oggetto si tratta."
+    }
+  },
+  "sections": {
+    "keys": "Oggetti chiave",
+    "lord": "Ricettacolo dei Lord e Anime di lord",
+    "progression": "Altri oggetti di progressione",
+    "bossSouls": "Anime dei boss",
+    "other": "Altri oggetti"
+  },
+  "summary": {
+    "items": "Oggetti",
+    "enemies": "Nemici",
+    "bosses": "Boss",
+    "fog": "Randomizer della nebbia",
+    "keyPlacement": "Posizionamento delle chiavi",
+    "itemDifficulty": "Difficoltà degli oggetti",
+    "soulItems": "Anime come oggetti",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritmo di posizionamento dei nemici",
+    "gameLanguage": "Lingua dei messaggi della nebbia",
+    "dlc": "Contenuti DLC"
+  },
+  "on": "attivo",
+  "off": "disattivo",
+  "where": {
+    "world": {
+      "broad": "in {{area}}",
+      "exact": "{{area}}, nel punto di raccolta in cui nel gioco originale si trova “{{former}}”"
+    },
+    "boss": {
+      "broad": "come ricompensa di un boss",
+      "exact": "come ricompensa di un boss che nel gioco originale contiene “{{owner}}”"
+    },
+    "gift": {
+      "broad": "consegnato da un NPC",
+      "exact": "come dono di un NPC che nel gioco originale è “{{owner}}”"
+    },
+    "enemy": {
+      "broad": "lasciato cadere da un nemico",
+      "exact": "come drop di un nemico che nel gioco originale contiene “{{owner}}”"
+    },
+    "shop": {
+      "broad": "venduto in un negozio",
+      "exact": "in un negozio, al posto di “{{owner}}” nel gioco originale"
+    }
+  },
+  "cleanGame": "Nel gioco originale: {{place}}",
+  "note": {
+    "transposed": "Un’arma ricavata da “{{soul}}”."
+  },
+  "empty": "Questo mondo non ha posizionamenti di oggetti da elencare.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Foglio degli indizi",
+    "seedCode": "Codice seed",
+    "profile": "Profilo di generazione",
+    "created": "Mondo creato",
+    "level": "Livello di spoiler",
+    "language": "Lingua",
+    "settings": "Impostazioni del mondo",
+    "footer": "Creato da DS1 Multi Randomizer. Questo foglio contiene spoiler. Non è una guida e non cambia nulla nel gioco."
+  },
+  "viewer": {
+    "title": "Foglio degli indizi",
+    "close": "Chiudi",
+    "loading": "Caricamento del foglio degli indizi…",
+    "unavailable": "Il foglio degli indizi non è disponibile per questo mondo. È stato creato prima che esistesse il foglio degli indizi e i suoi dati non ci sono più. Usa “Rigenera i file” per creare di nuovo il mondo.",
+    "spoilerWarning": "Questo foglio contiene spoiler. Cambiare livello modifica solo ciò che viene mostrato; il mondo non cambia.",
+    "level": "Livello di spoiler",
+    "search": "Cerca",
+    "searchPlaceholder": "Oggetto, area, boss o NPC",
+    "noMatch": "Nessun risultato per la ricerca.",
+    "count_one": "{{count}} indizio",
+    "count_other": "{{count}} indizi",
+    "exportTitle": "Esporta",
+    "exportLanguage": "Lingua dell’esportazione",
+    "exportCurrent": "Lingua attuale dell’app ({{language}})",
+    "exportHtml": "Esporta HTML",
+    "exportTxt": "Esporta TXT",
+    "exportJson": "Esporta JSON",
+    "exported": "Salvato: {{name}}",
+    "exportFailed": "Non è stato possibile salvare il file.",
+    "exportCancelled": "Esportazione annullata.",
+    "exportNote": "L’esportazione ha il livello di spoiler scelto qui. L’HTML si apre in qualsiasi browser e funziona offline.",
+    "unhintable_one": "{{count}} posizionamento non ha potuto essere descritto e non è elencato.",
+    "unhintable_other": "{{count}} posizionamenti non hanno potuto essere descritti e non sono elencati."
+  },
+  "noProgression": "Con queste impostazioni nessuna chiave né altro oggetto di progressione è stato spostato: si trovano dove li mette il gioco. Scegli “Spoiler completi” per vedere ogni posizionamento."
+}

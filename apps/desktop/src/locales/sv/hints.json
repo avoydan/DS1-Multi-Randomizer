@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Visa ledtrådar",
+    "export": "Exportera ledtrådar",
+    "unavailable": "Inga ledtrådsdata för den här världen."
+  },
+  "levels": {
+    "low": {
+      "name": "Få spoilers",
+      "description": "Bara de viktigaste progressionsföremålen (nycklar, Lordvessel, Lord Souls), och bara det ungefärliga området eller typen av plats där vart och ett finns."
+    },
+    "progression": {
+      "name": "Progression",
+      "description": "Varje progressionsföremål, med den exakta namngivna platsen där det finns."
+    },
+    "full": {
+      "name": "Fullständiga spoilers",
+      "description": "Varje föremålsplacering: var föremålet finns nu, var det fanns i originalspelet och vilken sorts föremål det är."
+    }
+  },
+  "sections": {
+    "keys": "Nyckelföremål",
+    "lord": "Lordvessel och Lord Souls",
+    "progression": "Övriga progressionsföremål",
+    "bossSouls": "Boss souls",
+    "other": "Övriga föremål"
+  },
+  "summary": {
+    "items": "Föremål",
+    "enemies": "Fiender",
+    "bosses": "Bossar",
+    "fog": "Dimslumpning",
+    "keyPlacement": "Nyckelplacering",
+    "itemDifficulty": "Föremålens svårighetsgrad",
+    "soulItems": "Souls som föremål",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritm för fiendeplacering",
+    "gameLanguage": "Språk för dimmeddelanden",
+    "dlc": "DLC-innehåll"
+  },
+  "on": "på",
+  "off": "av",
+  "where": {
+    "world": {
+      "broad": "i ”{{area}}”",
+      "exact": "”{{area}}”, på fyndplatsen där ”{{former}}” ligger i originalspelet"
+    },
+    "boss": {
+      "broad": "som bossbelöning",
+      "exact": "som den bossbelöning som innehåller ”{{owner}}” i originalspelet"
+    },
+    "gift": {
+      "broad": "ges av en NPC",
+      "exact": "som den NPC-gåva som är ”{{owner}}” i originalspelet"
+    },
+    "enemy": {
+      "broad": "släpps av en fiende",
+      "exact": "som den fiendedropp som innehåller ”{{owner}}” i originalspelet"
+    },
+    "shop": {
+      "broad": "säljs i en butik",
+      "exact": "i en butik, i stället för ”{{owner}}” i originalspelet"
+    }
+  },
+  "cleanGame": "I originalspelet: {{place}}",
+  "note": {
+    "transposed": "Ett vapen som tillverkats av ”{{soul}}”."
+  },
+  "empty": "Den här världen har inga föremålsplaceringar att lista.",
+  "export": {
+    "title": "DS1 Multi Randomizer – Ledtrådsblad",
+    "seedCode": "Seedkod",
+    "profile": "Genereringsprofil",
+    "created": "Världen skapades",
+    "level": "Spoilernivå",
+    "language": "Språk",
+    "settings": "Världens inställningar",
+    "footer": "Skapat av DS1 Multi Randomizer. Bladet innehåller spoilers. Det är ingen guide och ändrar ingenting i spelet."
+  },
+  "viewer": {
+    "title": "Ledtrådsblad",
+    "close": "Stäng",
+    "loading": "Läser in ledtrådsbladet…",
+    "unavailable": "Ledtrådsbladet är inte tillgängligt för den här världen. Den skapades innan ledtrådsbladet fanns och dess data är borta. Använd ”Skapa filerna på nytt” för att skapa världen igen.",
+    "spoilerWarning": "Det här bladet innehåller spoilers. Att byta nivå ändrar bara vad som visas; världen ändras inte.",
+    "level": "Spoilernivå",
+    "search": "Sök",
+    "searchPlaceholder": "Föremål, område, boss eller NPC",
+    "noMatch": "Inget matchar sökningen.",
+    "count_one": "{{count}} ledtråd",
+    "count_other": "{{count}} ledtrådar",
+    "exportTitle": "Exportera",
+    "exportLanguage": "Exportens språk",
+    "exportCurrent": "Appens nuvarande språk ({{language}})",
+    "exportHtml": "Exportera HTML",
+    "exportTxt": "Exportera TXT",
+    "exportJson": "Exportera JSON",
+    "exported": "Sparad: {{name}}",
+    "exportFailed": "Filen kunde inte sparas.",
+    "exportCancelled": "Exporten avbröts.",
+    "exportNote": "Exporten har den spoilernivå som valts här. HTML öppnas i vilken webbläsare som helst och fungerar offline.",
+    "unhintable_one": "{{count}} placering kunde inte beskrivas och visas inte.",
+    "unhintable_other": "{{count}} placeringar kunde inte beskrivas och visas inte."
+  },
+  "noProgression": "Med de här inställningarna har inga nycklar eller andra progressionsföremål flyttats: de ligger där spelet placerar dem. Välj ”Fullständiga spoilers” för att se alla placeringar."
+}

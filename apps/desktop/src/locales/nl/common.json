@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Taal",
+    "auto": "Automatisch"
+  },
+  "cancel": "Annuleren",
+  "close": "Sluiten",
+  "launchGame": "Spel starten",
+  "copySeed": "Seed kopiëren",
+  "copied": "Gekopieerd",
+  "moreActions": "Meer acties",
+  "loadSeed": "Seed laden",
+  "chips": {
+    "items": "Items",
+    "enemies": "Vijanden",
+    "bosses": "Bosses",
+    "fog": "Mist",
+    "dlc": "DLC"
+  }
+}

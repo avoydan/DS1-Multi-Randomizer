@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnostic",
+  "section": {
+    "summary": "Résumé",
+    "technical": "Détails techniques"
+  },
+  "field": {
+    "application": "Application",
+    "installMode": "Mode d’installation",
+    "signing": "Signature",
+    "game": "Jeu",
+    "snapshot": "Fichiers d’origine sauvegardés",
+    "seedCode": "Code de seed",
+    "worldStatus": "État du monde",
+    "created": "Monde généré",
+    "world": "Monde",
+    "lastGeneration": "Dernière randomisation",
+    "lastApply": "Dernière application",
+    "lastRestore": "Dernière restauration",
+    "resolvedFailure": "Échec antérieur (résolu par un succès ultérieur)",
+    "code": "Code du motif",
+    "stage": "Étape",
+    "operationId": "ID d’opération",
+    "versions": "Versions",
+    "profile": "Profil de génération",
+    "engines": "Moteurs",
+    "commit": "Commit du build",
+    "platform": "Système",
+    "masterSeed": "Seed maître",
+    "runId": "ID d’exécution",
+    "package": "Paquet généré (fichiers / taille / hash de la liste)",
+    "fog": "Randomiseur de brume",
+    "timings": "Durées des étapes",
+    "events": "Événements du journal"
+  },
+  "fogFirstAttempt": "accepté dès la première tentative",
+  "fogRetried": "Génération de brume réussie après {{attempts}} tentatives (rejetées puis relancées : objets et ennemis {{combined}}, brume {{fog}})",
+  "operation": {
+    "none": "aucune pour l’instant",
+    "running": "en cours",
+    "ok": "réussie",
+    "failed": "échouée"
+  },
+  "installMode": {
+    "installed": "installé",
+    "portable": "portable",
+    "development": "build de développement",
+    "unknown": "inconnu"
+  },
+  "signing": {
+    "signed": "signé",
+    "unsigned": "non signé (build de développement)",
+    "unknown": "inconnu"
+  },
+  "gameState": {
+    "vanilla": "d’origine, prêt à être randomisé",
+    "active": "jeu randomisé appliqué",
+    "interrupted": "une modification a été interrompue (réparation nécessaire)",
+    "version-changed": "mis à jour depuis la sauvegarde de ses fichiers d’origine",
+    "modified": "modifié par un autre outil",
+    "invalid": "ce n’est pas un dossier de Dark Souls Remastered",
+    "no-snapshot": "pas encore vérifié",
+    "unknown": "non vérifié"
+  },
+  "worldStatus": {
+    "generated": "généré",
+    "applied": "appliqué",
+    "restored": "restauré"
+  },
+  "yes": "oui",
+  "no": "non",
+  "noWorld": "aucun monde pour l’instant",
+  "panel": {
+    "title": "Diagnostic et assistance",
+    "intro": "Un résumé de cette installation, du jeu et de votre dernier monde, pour repérer un problème. Il ne contient aucun nom de dossier ni aucune donnée personnelle.",
+    "loading": "Collecte du diagnostic…",
+    "failed": "Le diagnostic n’a pas pu être collecté.",
+    "technicalToggle": "Détails techniques",
+    "copy": "Copier le diagnostic",
+    "copied": "Diagnostic copié.",
+    "copyFailed": "Sélectionnez le texte sous « Détails techniques » et copiez-le avec Ctrl+C.",
+    "refresh": "Actualiser",
+    "healthy": "Tout semble en ordre.",
+    "lastFailure": "La dernière opération a échoué.",
+    "forWorld": "Diagnostic du monde {{seed}}"
+  }
+}

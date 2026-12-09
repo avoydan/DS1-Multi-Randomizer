@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Selecteer de map van Dark Souls Remastered",
+  "saveFileTitle": "Bestand opslaan",
+  "startupFailedTitle": "Opstarten van de desktop-app mislukt",
+  "backendTimeout": "Het starten van de backend duurde te lang. Controleer de meegeleverde runtimebestanden.",
+  "backendCannotStart": "De backend kan niet worden gestart: {{reason}}",
+  "backendExited": "De backend is gestopt met code {{code}}."
+}

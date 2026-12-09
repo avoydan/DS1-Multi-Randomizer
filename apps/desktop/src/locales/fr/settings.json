@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomisation des objets"
+    },
+    "worldItems": {
+      "label": "Objets à ramasser dans les zones"
+    },
+    "progressionLogic": {
+      "label": "Protéger les cadeaux et marchandises de progression"
+    },
+    "npcGifts": {
+      "label": "Cadeaux des PNJ"
+    },
+    "enemyDrops": {
+      "label": "Butin des ennemis"
+    },
+    "guaranteedDrops": {
+      "label": "Butin garanti des ennemis"
+    },
+    "shops": {
+      "label": "Boutiques"
+    },
+    "startingClass": {
+      "label": "Caractéristiques des classes de départ"
+    },
+    "startingEquipment": {
+      "label": "Équipement de départ"
+    },
+    "startingItems": {
+      "label": "Types d’armes de départ",
+      "options": {
+        "shield-1h": "Bouclier et arme à une main",
+        "shield-2h": "Bouclier et arme à une ou deux mains",
+        "mixed-pool": "N’importe quelle arme en main gauche"
+      }
+    },
+    "keyPlacement": {
+      "label": "Placement des clés",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Mélangé",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Placement du Calice royal"
+    },
+    "lordSouls": {
+      "label": "Placement des Âmes du Seigneur"
+    },
+    "difficulty": {
+      "label": "Difficulté des objets",
+      "options": {
+        "fair": "Équitable",
+        "unfair": "Injuste",
+        "very-unfair": "Très injuste"
+      }
+    },
+    "soulItems": {
+      "label": "Âmes comme objets",
+      "options": {
+        "shuffled": "Mélangées comme les autres objets",
+        "replaced": "Les petites âmes deviennent d’autres objets",
+        "transposed": "Les âmes de boss peuvent devenir des armes"
+      }
+    },
+    "fashionSouls": {
+      "label": "Pièces d’armure séparées"
+    },
+    "laundromat": {
+      "label": "Tenues des PNJ"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomisation des ennemis"
+    },
+    "regular": {
+      "label": "Ennemis ordinaires"
+    },
+    "scaling": {
+      "label": "Mise à l’échelle de la force des ennemis",
+      "options": {
+        "vanilla": "Force propre",
+        "area": "Par zone",
+        "progressive": "Progressive"
+      }
+    },
+    "algorithm": {
+      "label": "Méthode de placement",
+      "options": {
+        "sampling-v1": "Choisir un remplaçant pour chaque emplacement",
+        "permutation-v1": "Mélanger les ennemis existants"
+      }
+    },
+    "replacementChance": {
+      "label": "Chance de remplacement"
+    },
+    "normalReplacement": {
+      "label": "Remplacer les ennemis ordinaires par",
+      "options": {
+        "none": "Rien (ils restent)",
+        "normals": "Uniquement des ennemis ordinaires",
+        "bosses": "Uniquement des boss",
+        "both": "Des boss ou des ennemis ordinaires"
+      }
+    },
+    "fit": {
+      "label": "Taille des remplaçants",
+      "options": {
+        "fits": "Seulement s’ils tiennent",
+        "anywhere": "N’importe où",
+        "anywhere-except-npcs": "N’importe où, sauf emplacements de PNJ"
+      }
+    },
+    "difficultyMode": {
+      "label": "Correspondance de difficulté",
+      "options": {
+        "curve-easy-asylum": "Difficulté comparable, Refuge facile",
+        "curve": "Difficulté comparable",
+        "random-easy-asylum": "Aléatoire, Refuge facile",
+        "random": "Entièrement aléatoire"
+      }
+    },
+    "strictness": {
+      "label": "Rigueur de la correspondance",
+      "options": {
+        "strict": "Stricte",
+        "loose": "Un peu souple",
+        "very-loose": "Très souple"
+      }
+    },
+    "typeReplacement": {
+      "label": "Remplacement par type",
+      "options": {
+        "enabled": "Même remplaçant pour chaque type",
+        "enabled-except-roaming-bosses": "Idem, sauf boss errants",
+        "disabled": "Chaque emplacement séparément"
+      }
+    },
+    "customPool": {
+      "label": "Pool d’ennemis personnalisé"
+    },
+    "bosses": {
+      "label": "Randomisation des boss"
+    },
+    "bossReplacement": {
+      "label": "Remplacement des boss",
+      "options": {
+        "classic": "Mélange entre les arènes",
+        "bosses": "Boss aléatoires",
+        "normals": "Ennemi ordinaire dans les premiers combats",
+        "both": "Des boss ou des ennemis ordinaires"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Chance de remplacer un boss par un ennemi ordinaire"
+    },
+    "uniqueBosses": {
+      "label": "Utiliser chaque boss une fois d’abord"
+    },
+    "bossChanceNormal": {
+      "label": "Chance de remplacer un ennemi ordinaire par un boss"
+    },
+    "roamingSouls": {
+      "label": "Âmes des boss errants"
+    },
+    "roamingDead": {
+      "label": "Les boss errants restent morts"
+    },
+    "mimics": {
+      "label": "Remplacer les Mimics"
+    },
+    "hostileNpcs": {
+      "label": "PNJ hostiles"
+    },
+    "mosquitoes": {
+      "label": "Remplacer les mosquitoes qui réapparaissent"
+    },
+    "sameEnemy": {
+      "label": "Pas de remplacement par le même type"
+    },
+    "pinwheel": {
+      "label": "Garder Virevent, remplacer ses clones"
+    },
+    "gargoyle": {
+      "label": "Seconde Gargouille de la Cloche",
+      "options": {
+        "replace": "Remplacer par un autre boss",
+        "keep": "Conserver",
+        "single-boss": "Supprimer (comportement de l’ancien DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Gwen comme boss de remplacement",
+      "options": {
+        "strong": "Rare (rejeté dans 85 % des cas)",
+        "medium": "Moins rare (rejeté dans 60 % des cas)",
+        "none": "Sans limite"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomisation des passages et de la brume"
+    },
+    "traversable": {
+      "label": "Portes de brume ordinaires"
+    },
+    "bossFogs": {
+      "label": "Portes de brume des boss"
+    },
+    "warps": {
+      "label": "Téléportations entre lieux"
+    },
+    "majorPvp": {
+      "label": "Portes de brume PvP majeures"
+    },
+    "minorPvp": {
+      "label": "Portes de brume PvP mineures"
+    },
+    "lordvesselGates": {
+      "label": "Portes de brume dorées du Calice royal"
+    },
+    "randomStart": {
+      "label": "Départ aléatoire"
+    },
+    "disconnected": {
+      "label": "Portes de brume déconnectées"
+    },
+    "noFall": {
+      "label": "Foyer du Chaos sans chute"
+    },
+    "scaling": {
+      "label": "Force selon la distance au départ"
+    },
+    "glitched": {
+      "label": "Autoriser les skips et les glitches"
+    },
+    "requireLordSouls": {
+      "label": "Exiger les Âmes du Seigneur"
+    },
+    "pacifist": {
+      "label": "Mode pacifiste"
+    },
+    "gameLanguage": {
+      "label": "Langue des messages de brume",
+      "options": {
+        "ENGLISH": "Anglais",
+        "FRENCH": "Français",
+        "GERMAN": "Allemand",
+        "ITALIAN": "Italien",
+        "JAPANESE": "Japonais",
+        "KOREAN": "Coréen",
+        "NSPANISH": "Espagnol latino-américain",
+        "POLISH": "Polonais",
+        "PORTUGUESE": "Portugais",
+        "RUSSIAN": "Russe",
+        "SCHINESE": "Chinois simplifié",
+        "SPANISH": "Espagnol",
+        "TCHINESE": "Chinois traditionnel"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Inclure le contenu DLC"
+    },
+    "spoiler": {
+      "label": "Enregistrer le fichier de spoilers"
+    }
+  }
+}

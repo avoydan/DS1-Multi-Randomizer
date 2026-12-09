@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Voir les indices",
+    "export": "Exporter les indices",
+    "unavailable": "Aucune donnée d’indices pour ce monde."
+  },
+  "levels": {
+    "low": {
+      "name": "Peu de spoilers",
+      "description": "Seulement les objets de progression les plus importants (clés, Calice royal, Âmes du Seigneur), et seulement la zone ou le type de lieu approximatif où se trouve chacun."
+    },
+    "progression": {
+      "name": "Progression",
+      "description": "Chaque objet de progression, avec le lieu précis et nommé où il se trouve."
+    },
+    "full": {
+      "name": "Spoilers complets",
+      "description": "Chaque placement d’objet : où il se trouve maintenant, où il se trouvait dans le jeu d’origine, et de quel type d’objet il s’agit."
+    }
+  },
+  "sections": {
+    "keys": "Objets clés",
+    "lord": "Calice royal et Âmes du Seigneur",
+    "progression": "Autres objets de progression",
+    "bossSouls": "Âmes de boss",
+    "other": "Autres objets"
+  },
+  "summary": {
+    "items": "Objets",
+    "enemies": "Ennemis",
+    "bosses": "Boss",
+    "fog": "Randomiseur de brume",
+    "keyPlacement": "Placement des clés",
+    "itemDifficulty": "Difficulté des objets",
+    "soulItems": "Âmes comme objets",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algorithme de placement des ennemis",
+    "gameLanguage": "Langue des messages de brume",
+    "dlc": "Contenu DLC"
+  },
+  "on": "activé",
+  "off": "désactivé",
+  "where": {
+    "world": {
+      "broad": "dans la zone « {{area}} »",
+      "exact": "dans la zone « {{area}} », à l’emplacement où se trouve l’objet « {{former}} » dans le jeu d’origine"
+    },
+    "boss": {
+      "broad": "comme récompense de boss",
+      "exact": "comme la récompense de boss qui contient « {{owner}} » dans le jeu d’origine"
+    },
+    "gift": {
+      "broad": "donné par un PNJ",
+      "exact": "comme le cadeau de PNJ qui est « {{owner}} » dans le jeu d’origine"
+    },
+    "enemy": {
+      "broad": "lâché par un ennemi",
+      "exact": "comme le butin d’ennemi qui contient « {{owner}} » dans le jeu d’origine"
+    },
+    "shop": {
+      "broad": "vendu dans une boutique",
+      "exact": "dans une boutique, à la place de « {{owner}} » dans le jeu d’origine"
+    }
+  },
+  "cleanGame": "Dans le jeu d’origine : {{place}}",
+  "note": {
+    "transposed": "Une arme forgée à partir de « {{soul}} »."
+  },
+  "empty": "Ce monde n’a aucun placement d’objet à lister.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Fiche d’indices",
+    "seedCode": "Code de seed",
+    "profile": "Profil de génération",
+    "created": "Monde généré",
+    "level": "Niveau de spoilers",
+    "language": "Langue",
+    "settings": "Réglages du monde",
+    "footer": "Créé par DS1 Multi Randomizer. Cette fiche contient des spoilers. Ce n’est pas un guide et elle ne modifie rien dans le jeu."
+  },
+  "viewer": {
+    "title": "Fiche d’indices",
+    "close": "Fermer",
+    "loading": "Chargement de la fiche d’indices…",
+    "unavailable": "La fiche d’indices n’est pas disponible pour ce monde. Il a été généré avant l’existence de la fiche d’indices et ses données ont disparu. Utilisez « Recréer les fichiers » pour recréer le monde.",
+    "spoilerWarning": "Cette fiche contient des spoilers. Changer de niveau ne modifie que l’affichage ; le monde ne change pas.",
+    "level": "Niveau de spoilers",
+    "search": "Rechercher",
+    "searchPlaceholder": "Objet, zone, boss ou PNJ",
+    "noMatch": "Aucun résultat pour cette recherche.",
+    "count_one": "{{count}} indice",
+    "count_other": "{{count}} indices",
+    "exportTitle": "Exporter",
+    "exportLanguage": "Langue de l’export",
+    "exportCurrent": "Langue actuelle de l’application ({{language}})",
+    "exportHtml": "Exporter en HTML",
+    "exportTxt": "Exporter en TXT",
+    "exportJson": "Exporter en JSON",
+    "exported": "Enregistré : {{name}}",
+    "exportFailed": "Le fichier n’a pas pu être enregistré.",
+    "exportCancelled": "Export annulé.",
+    "exportNote": "L’export reprend le niveau de spoilers choisi ici. Le HTML s’ouvre dans n’importe quel navigateur et fonctionne hors ligne.",
+    "unhintable_one": "{{count}} placement n’a pas pu être décrit et n’est pas listé.",
+    "unhintable_other": "{{count}} placements n’ont pas pu être décrits et ne sont pas listés."
+  },
+  "noProgression": "Avec ces réglages, aucune clé ni aucun autre objet de progression n’a été déplacé : ils se trouvent là où le jeu les met. Choisissez « Spoilers complets » pour voir chaque placement."
+}

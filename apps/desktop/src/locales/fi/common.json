@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Kieli",
+    "auto": "Automaattinen"
+  },
+  "cancel": "Peruuta",
+  "close": "Sulje",
+  "launchGame": "Käynnistä peli",
+  "copySeed": "Kopioi siemenkoodi",
+  "copied": "Kopioitu",
+  "moreActions": "Lisää toimintoja",
+  "loadSeed": "Lataa siemenkoodi",
+  "chips": {
+    "items": "Esineet",
+    "enemies": "Viholliset",
+    "bosses": "Pomot",
+    "fog": "Sumu",
+    "dlc": "DLC"
+  }
+}

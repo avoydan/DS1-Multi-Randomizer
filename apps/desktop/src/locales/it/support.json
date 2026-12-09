@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Pacchetto di supporto",
+    "what": "Questo archivio è stato creato da DS1 Multi Randomizer affinché qualcuno possa aiutare a risolvere un problema. Non è stato inviato nulla da nessuna parte: hai scelto tu dove salvarlo e decidi tu chi lo riceve. Apri prima summary.txt.",
+    "contents": "Cosa contiene:",
+    "files": {
+      "summary": "un riepilogo leggibile dell’applicazione, del gioco e dell’ultimo mondo",
+      "diagnostics": "le stesse informazioni come dati strutturati (versioni, codice seed, impostazioni, nuovi tentativi, tempi)",
+      "generation": "il manifest dell’esecuzione con gli hash dei file del pacchetto, un riepilogo delle ultime operazioni e i codici dei motivi di validazione",
+      "logs": "le righe più recenti del log dell’applicazione, del log del backend e del log dell’ultima randomizzazione",
+      "release": "le informazioni sulla build (versione, commit, stato della firma)"
+    },
+    "never": "Cosa non contiene mai: i file di Dark Souls Remastered o qualsiasi file generato da essi, eseguibili, certificati o chiavi, variabili d’ambiente, password, token, cookie, dati del browser o la cartella del gioco.",
+    "redaction": "Prima del salvataggio, l’applicazione ha rimosso il nome utente di Windows, il nome del computer, le cartelle del profilo, i dati dell’applicazione, la cartella temporanea e la cartella del gioco (compaiono come <USER>, <HOST>, <USER_DATA>, <TEMP> e <GAME_DIR>), oltre a password, token, chiavi, cookie, e-mail e indirizzi di rete. Il codice seed e gli hash dei file vengono mantenuti di proposito. Controlla i file se vuoi verificare.",
+    "reproduce": "Per ricreare lo stesso mondo: usa “Carica seed” con il codice seed in summary.txt. Il profilo di generazione e le versioni sono in diagnostics.json."
+  },
+  "ui": {
+    "export": "Esporta pacchetto di supporto",
+    "exporting": "Preparazione del pacchetto di supporto…",
+    "saved": "Salvato: {{name}} ({{count}} file, {{size}})",
+    "cancelled": "Esportazione annullata.",
+    "failed": "Non è stato possibile creare il pacchetto di supporto.",
+    "note": "Uno ZIP con un riepilogo, la diagnostica strutturata, le righe di log più recenti e il manifest dell’ultimo mondo. Nessun file del gioco, nessuna cartella personale; i dati riservati vengono rimossi prima del salvataggio."
+  }
+}

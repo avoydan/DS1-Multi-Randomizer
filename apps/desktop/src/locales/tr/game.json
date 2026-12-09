@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered bulundu",
+    "searching": "Dark Souls Remastered aranıyor…",
+    "checking": "Dark Souls Remastered kontrol ediliyor…",
+    "choose": "Birden fazla Dark Souls Remastered kopyası bulundu",
+    "missing": "Dark Souls Remastered otomatik olarak bulunamadı.",
+    "problem": "Dark Souls Remastered dikkat gerektiriyor"
+  },
+  "problem": {
+    "notComplete": "Bu klasör eksiksiz bir Dark Souls Remastered kurulumuna benzemiyor. Oyun dosyalarını Steam üzerinden doğrulayın ya da başka bir klasör seçin.",
+    "notVerified": "Dark Souls Remastered doğrulanamadı. Üzerinde başka randomizer araçları kullandıysanız oyun dosyalarını Steam üzerinden doğrulayıp yeniden deneyin.",
+    "cannotCheck": "Dark Souls Remastered kontrol edilemedi. Uygulamayı yeniden başlatıp tekrar deneyin.",
+    "invalid": "Bu klasör bir Dark Souls Remastered kurulumuna benzemiyor.",
+    "no-snapshot": "Dark Souls Remastered kontrol ediliyor.",
+    "version-changed": "Dark Souls Remastered güncellendi. Orijinal oyun dosyalarını geri yükleyin, ardından yeniden deneyin.",
+    "interrupted": "Oyunda yapılan önceki bir değişiklik yarıda kaldı. Onarmak için “Orijinal oyunu geri yükle” düğmesini kullanın.",
+    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Oyun dosyalarını Steam üzerinden doğrulayın, ardından yeniden deneyin."
+  },
+  "useCopy": "Şuradaki kopyayı kullan: {{path}}",
+  "selectFolder": "Oyun klasörünü seç",
+  "changeFolder": "Oyun klasörünü değiştir",
+  "folderPlaceholder": "Dark Souls Remastered klasörünü yazın ya da “Gözat” düğmesini kullanın",
+  "folderLabel": "Dark Souls Remastered klasörü",
+  "browse": "Gözat",
+  "useFolder": "Bu klasörü kullan",
+  "components": {
+    "checking": "Randomizer bileşenleri kontrol ediliyor…",
+    "preparing": "Randomizer bileşenleri hazırlanıyor…",
+    "ready": "Tüm randomizer bileşenleri hazır",
+    "readyNote": "Gerekli tüm bileşenler mevcut.",
+    "attention": "Randomizer bileşenleri dikkat gerektiriyor",
+    "retry": "Yeniden dene"
+  }
+}

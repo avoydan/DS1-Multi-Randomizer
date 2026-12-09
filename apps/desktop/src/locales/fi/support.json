@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Tukipaketti",
+    "what": "Tämän arkiston teki DS1 Multi Randomizer, jotta joku voi auttaa ongelman kanssa. Mitään ei lähetetty minnekään: tallennuspaikka ja arkiston vastaanottaja valitaan itse. Avaa ensin summary.txt.",
+    "contents": "Sisältö:",
+    "files": {
+      "summary": "luettava yhteenveto ohjelmasta, pelistä ja viimeisimmästä maailmasta",
+      "diagnostics": "samat tiedot rakenteisena datana (versiot, siemenkoodi, asetukset, uudelleenyritykset, ajat)",
+      "generation": "ajon manifesti pakettitiedostojen tiivisteineen, yhteenveto viimeisimmistä toiminnoista ja validoinnin syykoodit",
+      "logs": "ohjelman lokin, taustajärjestelmän lokin ja viimeisimmän satunnaistuksen lokin uusimmat rivit",
+      "release": "koontitiedot (versio, commit, allekirjoituksen tila)"
+    },
+    "never": "Mitä siinä ei koskaan ole: Dark Souls Remastered -pelitiedostoja tai niistä luotuja tiedostoja, suoritettavia tiedostoja, varmenteita tai avaimia, ympäristömuuttujia, salasanoja, tunnuksia, evästeitä, selaindataa tai pelikansiota.",
+    "redaction": "Ennen tallennusta ohjelma poisti Windows-käyttäjänimen, tietokoneen nimen, profiilin kansiot, ohjelman datan, väliaikaiskansion ja pelikansion (ne näkyvät muodossa <USER>, <HOST>, <USER_DATA>, <TEMP> ja <GAME_DIR>) sekä salasanat, tunnukset, avaimet, evästeet, sähköpostiosoitteet ja verkko-osoitteet. Siemenkoodi ja tiedostojen tiivisteet säilytetään tarkoituksella. Tiedostot voi tarkistaa selaamalla ne läpi.",
+    "reproduce": "Saman maailman luomiseksi: käytä toimintoa ”Lataa siemenkoodi” ja tiedoston summary.txt siemenkoodia. Luontiprofiili ja versiot ovat tiedostossa diagnostics.json."
+  },
+  "ui": {
+    "export": "Vie tukipaketti",
+    "exporting": "Valmistellaan tukipakettia…",
+    "saved": "Tallennettu: {{name}} (tiedostoja: {{count}}, {{size}})",
+    "cancelled": "Vienti peruttu.",
+    "failed": "Tukipakettia ei voitu tehdä.",
+    "note": "ZIP-tiedosto, jossa on yhteenveto, rakenteista diagnostiikkaa, uusimmat lokirivit ja viimeisimmän maailman manifesti. Ei pelitiedostoja eikä henkilökohtaisia kansioita; salaiset tiedot poistetaan ennen tallennusta."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Esineet ja viholliset",
+    "fog": "Sumun satunnaistin"
+  },
+  "modes": {
+    "source": "lähdekoodi",
+    "executable": "ohjelma",
+    "missing": "puuttuu"
+  },
+  "details": {
+    "ready": "Pakatut ajonaikaiset tiedostot havaittu.",
+    "source": "Lähdekoodi havaittu; sovitinsilta ei ole valmis tässä työtilassa.",
+    "executable": "Suoritettava tiedosto havaittu; silta ei ole valmis tässä työtilassa.",
+    "missing": "Moottoritiedostot puuttuvat; asenna työpöytäohjelma uudelleen."
+  },
+  "labels": {
+    "items": "Esineet",
+    "soulItems": "Sielu-esineet",
+    "keyItems": "Avainesineet",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Soul -esineet",
+    "itemDifficulty": "Esineiden vaikeustaso",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Vihollisten sijoittelu",
+    "enemiesAndBosses": "Viholliset ja pomot",
+    "fogRandomizer": "Sumun satunnaistin"
+  },
+  "pools": {
+    "worldItems": "kartan esineet",
+    "npcGifts": "NPC-lahjat",
+    "enemyDrops": "vihollisten pudotukset",
+    "shops": "kaupat"
+  },
+  "values": {
+    "notRandomized": "ei satunnaistettu",
+    "itemsShuffled": "sekoitettu: {{pools}}",
+    "itemsExtrasOnly": "vain valitut lisät (mikään esinejoukko ei ole päällä)",
+    "souls": {
+      "noEffect": "ei vaikutusta (kytke päälle ”Kartalta löytyvät esineet”, ”NPC-lahjat” tai ”Vihollisten pudotukset”)",
+      "shuffled": "Sekoitettu (pienemmät sielut liikkuvat muiden esineiden mukana; pomojen sielut pysyvät pomoillaan)",
+      "replaced": "Korvattu (pienemmät sielut muuttuvat muiksi kulutustavaroiksi)",
+      "transposed": "Muunnettu (pomojen sielut liittyvät esinejoukkoon; kunkin todennäköisyys muuttua kyseisestä sielusta tehdyksi aseeksi on 75 %)"
+    },
+    "keys": {
+      "vanilla": "pysyvät siellä, minne peli ne asettaa (etenemisesineet on suojattu)",
+      "shuffled": "Sekoitettu (sijoitetaan turvatarkistetulla täytöllä alueverkon yli: jokainen alue pysyy saavutettavana ja Firelink Altar on tavoitettavissa; lahjat, kaupat ja pudotukset eivät koskaan sisällä avainta)",
+      "race": "Race Mode (avaimet ja Ember-esineet sijaitsevat vain pomopalkinnoissa, arkuissa ja paikoissa, joissa avaimet normaalisti ovat; sama turvatarkistus pätee)",
+      "race-plus": "Race Mode + (kuten Race Mode, mutta maailman läpäisy voi vaatia ohituksia ja glitchejä, kuten Capra skip tai Seal skip; ilman niitä on mahdollista jäädä jumiin)"
+    },
+    "vessel": {
+      "vanilla": "pysyy siellä, minne peli sen asettaa (Gwynevere antaa sen)",
+      "shuffled": "sekoitetaan avainten kanssa (Gwynevere antaa silloin toisen esineen esinejoukosta)"
+    },
+    "lordSouls": {
+      "vanilla": "pysyvät siellä, minne peli ne asettaa (neljän Lord-pomon palkinnot)",
+      "shuffled": "sekoitetaan avainten kanssa (neljä palkintoa siirtyy muihin löytöpaikkoihin, ja Lord-pomot pudottavat muita esineitä)"
+    },
+    "difficulty": {
+      "fair": "Reilu (esineet sijoitetaan minne tahansa yhtä suurella todennäköisyydellä)",
+      "unfair": "Epäreilu (halutut esineet eivät ole näkyvillä)",
+      "very-unfair": "Erittäin epäreilu (halutut esineet piilotetaan, ja ne ovat harvoin alkualueilla)"
+    },
+    "laundromatOn": "päällä (NPC-hahmot käyttävät panssarin osia, joita muut NPC-hahmot käyttävät; vain niiden ulkonäkö ja panssariarvot muuttuvat)",
+    "placement": {
+      "sampling": "Arvonta (jokainen paikka valitsee yhteensopivan korvaajan)",
+      "permutation": "Klassinen permutaatio (olemassa olevat viholliset sekoitetaan)"
+    },
+    "on": "päällä",
+    "off": "pois"
+  }
+}

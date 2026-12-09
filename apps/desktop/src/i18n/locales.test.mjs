@@ -39,6 +39,19 @@ test('no locale folder exists that is not a product language (a stray ru or ar f
   assert.deepEqual(languageFolders().filter((code) => !codes.includes(code)), []);
 });
 
+test('all 24 product languages ship: every one has a folder, covers 100% of the English keys (plural forms by its own rules) and has no extra key', () => {
+  assert.deepEqual(codes.filter((code) => !languageFolders().includes(code)), [], 'a product language has no locale folder');
+  assert.equal(codes.length, 24);
+  const reachable = (code) => {
+    const target = flatten(loadFlat(code));
+    const source = flatten(loadFlat('en'));
+    const baseKeys = (flat) => new Set(Object.keys(flat).map(base));
+    const wanted = [...baseKeys(source)].filter((key) => FULL_DEVELOPER_TEXT_LANGUAGES.includes(code) || !key.startsWith('smoke.'));
+    return { missing: wanted.filter((key) => !baseKeys(target).has(key)), extra: [...baseKeys(target)].filter((key) => !baseKeys(source).has(key)) };
+  };
+  for (const code of codes.filter((entry) => entry !== 'en')) assert.deepEqual(reachable(code), { missing: [], extra: [] }, `${code} coverage`);
+});
+
 test('English is complete in itself: no empty text, no marker, every text a string', () => {
   for (const [key, text] of Object.entries(enFlat)) {
     assert.ok(typeof text === 'string' && text.trim() !== '', `en:${key} is empty`);

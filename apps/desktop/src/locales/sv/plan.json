@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Föremål och fiender",
+    "fog": "Dimslumpning"
+  },
+  "modes": {
+    "source": "källkod",
+    "executable": "program",
+    "missing": "saknas"
+  },
+  "details": {
+    "ready": "Paketerade körtidsfiler hittades.",
+    "source": "Källkod hittades; adapterbryggan är inte redo i den här arbetsytan.",
+    "executable": "Körbar fil hittades; bryggan är inte redo i den här arbetsytan.",
+    "missing": "Motorfiler saknas; installera skrivbordsappen på nytt."
+  },
+  "labels": {
+    "items": "Föremål",
+    "soulItems": "Souls som föremål",
+    "keyItems": "Nyckelföremål",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Föremålens svårighetsgrad",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Fiendeplacering",
+    "enemiesAndBosses": "Fiender och bossar",
+    "fogRandomizer": "Dimslumpning"
+  },
+  "pools": {
+    "worldItems": "föremål i spelvärlden",
+    "npcGifts": "NPC-gåvor",
+    "enemyDrops": "fiendedroppar",
+    "shops": "butiker"
+  },
+  "values": {
+    "notRandomized": "inte slumpade",
+    "itemsShuffled": "blandas: {{pools}}",
+    "itemsExtrasOnly": "bara de valda extrafunktionerna (ingen föremålspool är på)",
+    "souls": {
+      "noEffect": "ingen effekt (slå på ”Föremål i spelvärlden”, ”NPC-gåvor” eller ”Fiendedroppar”)",
+      "shuffled": "Blandade (de mindre souls flyttas med de andra föremålen; boss souls stannar hos sina bossar)",
+      "replaced": "Ersatta (de mindre souls blir andra förbrukningsföremål)",
+      "transposed": "Omvandlade (boss souls går in i föremålspoolen; var och en har 75 % chans att bli ett vapen tillverkat av den soul)"
+    },
+    "keys": {
+      "vanilla": "stannar där spelet placerar dem (progressionsföremål skyddas)",
+      "shuffled": "Blandad (placeras med en säkerhetskontrollerad fyllning över spelvärldens graf: varje område förblir nåbart och Firelink Altar kan nås; gåvor, butiker och droppar innehåller aldrig en nyckel)",
+      "race": "Race Mode (nycklar och Embers ligger bara i bossbelöningar, kistor och på de platser där nycklar normalt finns; samma säkerhetskontroll gäller)",
+      "race-plus": "Race Mode + (som Race Mode, men en värld kan kräva skippar och glitchar, till exempel Capra skip eller Seal skip, för att gå att slutföra; utan dem finns risk att fastna för gott)"
+    },
+    "vessel": {
+      "vanilla": "stannar där spelet placerar den (ges av Gwynevere)",
+      "shuffled": "blandas med nycklarna (Gwynevere ger då ett annat föremål ur poolen)"
+    },
+    "lordSouls": {
+      "vanilla": "stannar där spelet placerar dem (belöningarna för de fyra Lords)",
+      "shuffled": "blandas med nycklarna (de fyra belöningarna hamnar på andra fyndplatser, och Lords släpper andra föremål)"
+    },
+    "difficulty": {
+      "fair": "Rättvis (föremål har lika stor chans att placeras var som helst)",
+      "unfair": "Orättvis (eftertraktade föremål placeras inte öppet synligt)",
+      "very-unfair": "Mycket orättvis (eftertraktade föremål göms och finns sällan i tidiga områden)"
+    },
+    "laundromatOn": "på (NPC-karaktärer bär rustningsdelar som andra NPC:er bär; bara utseendet och rustningsvärdena ändras)",
+    "placement": {
+      "sampling": "Urval (varje position väljer en kompatibel ersättare)",
+      "permutation": "Klassisk permutation (de befintliga fienderna blandas)"
+    },
+    "on": "på",
+    "off": "av"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Historial de mundos",
+  "empty": "Aquí aparecerán tus mundos aleatorizados.",
+  "status": {
+    "generated": "Generado",
+    "applied": "Aplicado",
+    "restored": "Restaurado"
+  },
+  "regenerate": "Regenerar archivos",
+  "regenerateHint": "Los archivos generados se eliminaron. Esto vuelve a crear el mismo mundo.",
+  "applyPlay": "Aplicar / Jugar",
+  "restoreFirst": "Restaura primero el juego original.",
+  "viewSettings": "Ver ajustes",
+  "viewSpoiler": "Ver archivo de spoilers",
+  "delete": "Eliminar del historial",
+  "detailsTitle": {
+    "settings": "Ajustes de este mundo",
+    "spoiler": "Archivo de spoilers"
+  },
+  "diagnostics": "Diagnóstico",
+  "clear": "Vaciar historial",
+  "removeOld": "Quitar mundos antiguos",
+  "removeOldHint": "Quita los mundos creados con perfiles de generación anteriores (excepto el que está aplicado).",
+  "appVersion": "versión {{version}}",
+  "appVersionUnknown": "versión desconocida",
+  "buildHint": "La versión de la aplicación y el perfil de generación con los que se creó este mundo.",
+  "legacy": "Perfil anterior",
+  "legacyHint": "Este mundo se creó con un perfil de generación anterior. Su código de semilla sigue siendo válido y recrea el mismo mundo.",
+  "retired": "Perfil retirado",
+  "retiredHint": "Este mundo se creó con un perfil de generación que se retiró en la versión 1.0.0. Sigue en tu historial y todavía se puede aplicar o restaurar, pero su código de semilla ya no puede recrearlo.",
+  "regenerateRetired": "El perfil de generación de este mundo se retiró en la versión 1.0.0, así que no se puede volver a crear.",
+  "deleteApplied": "Este mundo está aplicado al juego. Restaura primero los archivos originales y después elimínalo.",
+  "dialog": {
+    "cancel": "Cancelar",
+    "safety": "Esto no desinstala la aplicación, no modifica tus partidas guardadas de Dark Souls y no cambia los archivos del juego instalados. Los datos compartidos (la copia de los archivos originales, los datos del mundo y los ajustes) se conservan.",
+    "clearTitle": "¿Vaciar el historial?",
+    "clearBody": "Entradas del historial que se eliminarán: {{count}}. Sus archivos de diagnóstico se eliminan con ellas (paquetes generados, archivo de spoilers, pistas y manifiesto).",
+    "clearConfirm": "Eliminar entradas: {{count}}",
+    "oldTitle": "¿Quitar los mundos antiguos?",
+    "oldBody": "Entradas de perfiles de generación anteriores que se eliminarán: {{count}}, junto con sus archivos de diagnóstico. Los mundos del perfil actual se conservan.",
+    "oldConfirm": "Eliminar entradas: {{count}}",
+    "protected": "Se conserva el mundo aplicado (entradas: {{count}}), porque el juego lo usa ahora y restaurar el juego puede necesitarlo.",
+    "orphans": "También se eliminarán las carpetas que dejaron las generaciones fallidas o interrumpidas: {{count}}.",
+    "deleteTitle": "¿Eliminar este mundo del historial?",
+    "deleteBody": "Se eliminarán esta entrada y los archivos de diagnóstico de este único mundo (paquete, archivo de spoilers, pistas). Los demás mundos no se tocan.",
+    "deleteConfirm": "Eliminar del historial",
+    "cleared": "Entradas eliminadas: {{removed}}. Restantes: {{kept}}.",
+    "deleted": "Mundo eliminado del historial.",
+    "failed": "No se pudo eliminar. No se cambió nada."
+  }
+}

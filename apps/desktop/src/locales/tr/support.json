@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Destek paketi",
+    "what": "Bu arşiv, birinin bir soruna yardımcı olabilmesi için DS1 Multi Randomizer tarafından oluşturuldu. Hiçbir yere hiçbir şey gönderilmedi: nereye kaydedileceğini siz seçtiniz ve kime ulaşacağına siz karar verirsiniz. Önce summary.txt dosyasını açın.",
+    "contents": "İçindekiler:",
+    "files": {
+      "summary": "uygulamanın, oyunun ve son dünyanızın okunabilir bir özeti",
+      "diagnostics": "aynı bilgilerin yapılandırılmış veri olarak hâli (sürümler, Seed kodu, ayarlar, yeniden denemeler, süreler)",
+      "generation": "paket dosyalarının hash değerleriyle birlikte oluşturma manifestosu, son işlemlerin bir özeti ve doğrulama neden kodları",
+      "logs": "uygulama günlüğünün, arka uç günlüğünün ve son randomizasyonun günlüğünün en yeni satırları",
+      "release": "derleme bilgileri (sürüm, commit, imza durumu)"
+    },
+    "never": "İçinde asla bulunmayanlar: Dark Souls Remastered dosyalarınız veya onlardan oluşturulan herhangi bir dosya, çalıştırılabilir dosyalar, sertifikalar veya anahtarlar, ortam değişkenleri, parolalar, belirteçler, çerezler, tarayıcı verileri ya da oyununuzun klasörü.",
+    "redaction": "Kaydetmeden önce uygulama Windows kullanıcı adınızı, bilgisayar adınızı, profilinizin klasörlerini, uygulama verilerini, geçici klasörü ve oyun klasörünü kaldırdı (bunlar <USER>, <HOST>, <USER_DATA>, <TEMP> ve <GAME_DIR> olarak görünür); ayrıca parolaları, belirteçleri, anahtarları, çerezleri, e-posta ve ağ adreslerini de kaldırdı. Seed kodu ve dosya hash değerleri bilerek bırakılır. İsterseniz dosyalara göz atarak kontrol edebilirsiniz.",
+    "reproduce": "Aynı dünyayı yeniden oluşturmak için: summary.txt dosyasındaki Seed kodu ile “Seed kodunu yükle” düğmesini kullanın. Oluşturma profili ve sürümler diagnostics.json dosyasındadır."
+  },
+  "ui": {
+    "export": "Destek paketini dışa aktar",
+    "exporting": "Destek paketi hazırlanıyor…",
+    "saved": "Kaydedildi: {{name}} ({{count}} dosya, {{size}})",
+    "cancelled": "Dışa aktarma iptal edildi.",
+    "failed": "Destek paketi oluşturulamadı.",
+    "note": "Özet, yapılandırılmış tanılama bilgileri, en yeni günlük satırları ve son dünyanızın manifestosunu içeren bir ZIP. Oyun dosyası ve kişisel klasör yok; gizli bilgiler kaydetmeden önce kaldırılır."
+  }
+}

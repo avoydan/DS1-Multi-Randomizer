@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomizace předmětů"
+    },
+    "worldItems": {
+      "label": "Předměty ležící na mapě"
+    },
+    "progressionLogic": {
+      "label": "Chránit dary a zboží nutné k postupu"
+    },
+    "npcGifts": {
+      "label": "Dary od NPC"
+    },
+    "enemyDrops": {
+      "label": "Kořist z nepřátel"
+    },
+    "guaranteedDrops": {
+      "label": "Zaručená kořist z nepřátel"
+    },
+    "shops": {
+      "label": "Obchody"
+    },
+    "startingClass": {
+      "label": "Počáteční atributy tříd"
+    },
+    "startingEquipment": {
+      "label": "Počáteční vybavení"
+    },
+    "startingItems": {
+      "label": "Typy počátečních zbraní",
+      "options": {
+        "shield-1h": "Štít a jednoruční zbraň",
+        "shield-2h": "Štít a jedno- nebo obouruční zbraň",
+        "mixed-pool": "Libovolná zbraň v levé ruce"
+      }
+    },
+    "keyPlacement": {
+      "label": "Rozmístění klíčů",
+      "options": {
+        "vanilla": "Původní",
+        "shuffled": "Zamíchané",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Umístění předmětu Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Umístění předmětů Lord Soul"
+    },
+    "difficulty": {
+      "label": "Obtížnost předmětů",
+      "options": {
+        "fair": "Férová",
+        "unfair": "Nefér",
+        "very-unfair": "Velmi nefér"
+      }
+    },
+    "soulItems": {
+      "label": "Duše jako předměty",
+      "options": {
+        "shuffled": "Zamíchané jako ostatní předměty",
+        "replaced": "Menší duše se změní na jiné předměty",
+        "transposed": "Duše bossů se mohou změnit na zbraně"
+      }
+    },
+    "fashionSouls": {
+      "label": "Rozdělené sady brnění"
+    },
+    "laundromat": {
+      "label": "Oblečení NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomizace nepřátel"
+    },
+    "regular": {
+      "label": "Běžní nepřátelé"
+    },
+    "scaling": {
+      "label": "Škálování síly nepřátel",
+      "options": {
+        "vanilla": "Vlastní síla",
+        "area": "Podle oblasti",
+        "progressive": "Postupné"
+      }
+    },
+    "algorithm": {
+      "label": "Způsob rozmístění",
+      "options": {
+        "sampling-v1": "Vybrat náhradu pro každou pozici",
+        "permutation-v1": "Zamíchat stávající nepřátele"
+      }
+    },
+    "replacementChance": {
+      "label": "Šance na nahrazení"
+    },
+    "normalReplacement": {
+      "label": "Čím nahradit běžné nepřátele",
+      "options": {
+        "none": "Ničím (zůstanou)",
+        "normals": "Jen běžnými nepřáteli",
+        "bosses": "Jen bossy",
+        "both": "Bossy nebo běžnými nepřáteli"
+      }
+    },
+    "fit": {
+      "label": "Velikost náhrad",
+      "options": {
+        "fits": "Jen tam, kde se vejdou",
+        "anywhere": "Kdekoli",
+        "anywhere-except-npcs": "Kdekoli kromě pozic NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Přizpůsobení obtížnosti",
+      "options": {
+        "curve-easy-asylum": "Srovnatelná obtížnost, lehké Asylum",
+        "curve": "Srovnatelná obtížnost",
+        "random-easy-asylum": "Náhodně, lehké Asylum",
+        "random": "Zcela náhodně"
+      }
+    },
+    "strictness": {
+      "label": "Přísnost přizpůsobení",
+      "options": {
+        "strict": "Přísně",
+        "loose": "Mírně volně",
+        "very-loose": "Velmi volně"
+      }
+    },
+    "typeReplacement": {
+      "label": "Nahrazení podle druhu",
+      "options": {
+        "enabled": "Stejná náhrada pro každý druh",
+        "enabled-except-roaming-bosses": "Stejná, kromě potulných bossů",
+        "disabled": "Každá pozice zvlášť"
+      }
+    },
+    "customPool": {
+      "label": "Vlastní výběr nepřátel"
+    },
+    "bosses": {
+      "label": "Randomizace bossů"
+    },
+    "bossReplacement": {
+      "label": "Nahrazení bossů",
+      "options": {
+        "classic": "Zamíchání mezi arénami",
+        "bosses": "Náhodní bossové",
+        "normals": "Běžný nepřítel v raných soubojích",
+        "both": "Bossové nebo běžní nepřátelé"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Šance nahradit bosse běžným nepřítelem"
+    },
+    "uniqueBosses": {
+      "label": "Nejdřív použít každého bosse jednou"
+    },
+    "bossChanceNormal": {
+      "label": "Šance nahradit běžného nepřítele bossem"
+    },
+    "roamingSouls": {
+      "label": "Duše potulného bosse"
+    },
+    "roamingDead": {
+      "label": "Potulní bossové zůstanou mrtví"
+    },
+    "mimics": {
+      "label": "Nahrazovat nepřátele typu Mimic"
+    },
+    "hostileNpcs": {
+      "label": "Nepřátelské NPC"
+    },
+    "mosquitoes": {
+      "label": "Nahrazovat znovu se objevující komáry"
+    },
+    "sameEnemy": {
+      "label": "Bez nahrazení stejným druhem"
+    },
+    "pinwheel": {
+      "label": "Ponechat bosse Pinwheel, nahradit klony"
+    },
+    "gargoyle": {
+      "label": "Druhý Bell Gargoyle",
+      "options": {
+        "replace": "Nahradit jiným bossem",
+        "keep": "Ponechat",
+        "single-boss": "Odstranit (chování dřívějších DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn jako náhradní boss",
+      "options": {
+        "strong": "Vzácně (zamítnuto 85 %)",
+        "medium": "Méně vzácně (zamítnuto 60 %)",
+        "none": "Bez omezení"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomizace průchodů a mlhy"
+    },
+    "traversable": {
+      "label": "Běžné mlhové brány"
+    },
+    "bossFogs": {
+      "label": "Mlhové brány bossů"
+    },
+    "warps": {
+      "label": "Teleporty mezi lokacemi"
+    },
+    "majorPvp": {
+      "label": "Hlavní PvP mlhové brány"
+    },
+    "minorPvp": {
+      "label": "Vedlejší PvP mlhové brány"
+    },
+    "lordvesselGates": {
+      "label": "Zlaté mlhové brány (Lordvessel)"
+    },
+    "randomStart": {
+      "label": "Náhodný začátek"
+    },
+    "disconnected": {
+      "label": "Nepropojené mlhové brány"
+    },
+    "noFall": {
+      "label": "Bed of Chaos bez pádu"
+    },
+    "scaling": {
+      "label": "Síla podle vzdálenosti od začátku"
+    },
+    "glitched": {
+      "label": "Povolit skipy a glitche"
+    },
+    "requireLordSouls": {
+      "label": "Vyžadovat předměty Lord Soul"
+    },
+    "pacifist": {
+      "label": "Pacifistický režim"
+    },
+    "gameLanguage": {
+      "label": "Jazyk zpráv randomizéru mlhy",
+      "options": {
+        "ENGLISH": "Angličtina",
+        "FRENCH": "Francouzština",
+        "GERMAN": "Němčina",
+        "ITALIAN": "Italština",
+        "JAPANESE": "Japonština",
+        "KOREAN": "Korejština",
+        "NSPANISH": "Latinskoamerická španělština",
+        "POLISH": "Polština",
+        "PORTUGUESE": "Portugalština",
+        "RUSSIAN": "Ruština",
+        "SCHINESE": "Zjednodušená čínština",
+        "SPANISH": "Španělština",
+        "TCHINESE": "Tradiční čínština"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Zahrnout obsah DLC"
+    },
+    "spoiler": {
+      "label": "Uložit soubor se spoilery"
+    }
+  }
+}

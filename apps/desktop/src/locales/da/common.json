@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Sprog",
+    "auto": "Automatisk"
+  },
+  "cancel": "Annuller",
+  "close": "Luk",
+  "launchGame": "Start spillet",
+  "copySeed": "Kopiér seed",
+  "copied": "Kopieret",
+  "moreActions": "Flere handlinger",
+  "loadSeed": "Indlæs seed",
+  "chips": {
+    "items": "Genstande",
+    "enemies": "Fjender",
+    "bosses": "Bosser",
+    "fog": "Tåge",
+    "dlc": "DLC"
+  }
+}

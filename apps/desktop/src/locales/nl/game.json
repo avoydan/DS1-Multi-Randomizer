@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered gevonden",
+    "searching": "Zoeken naar Dark Souls Remastered…",
+    "checking": "Dark Souls Remastered wordt gecontroleerd…",
+    "choose": "Er zijn meerdere kopieën van Dark Souls Remastered gevonden",
+    "missing": "Dark Souls Remastered is niet automatisch gevonden.",
+    "problem": "Dark Souls Remastered vraagt aandacht"
+  },
+  "problem": {
+    "notComplete": "Deze map lijkt geen complete installatie van Dark Souls Remastered te zijn. Verifieer de spelbestanden in Steam, of kies een andere map.",
+    "notVerified": "Dark Souls Remastered kon niet worden geverifieerd. Als er andere randomizers voor zijn gebruikt, verifieer dan de spelbestanden in Steam en probeer het opnieuw.",
+    "cannotCheck": "Dark Souls Remastered kon niet worden gecontroleerd. Start de app opnieuw en probeer het nog eens.",
+    "invalid": "Deze map lijkt geen Dark Souls Remastered te bevatten.",
+    "no-snapshot": "Dark Souls Remastered wordt gecontroleerd.",
+    "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
+    "interrupted": "Een eerdere wijziging aan het spel is onderbroken. Gebruik “Origineel spel herstellen” om dit te repareren.",
+    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Verifieer de spelbestanden in Steam en probeer het daarna opnieuw."
+  },
+  "useCopy": "De kopie in {{path}} gebruiken",
+  "selectFolder": "Spelmap selecteren",
+  "changeFolder": "Spelmap wijzigen",
+  "folderPlaceholder": "Typ de map van Dark Souls Remastered, of gebruik “Bladeren”",
+  "folderLabel": "Map van Dark Souls Remastered",
+  "browse": "Bladeren",
+  "useFolder": "Deze map gebruiken",
+  "components": {
+    "checking": "De randomizers worden gecontroleerd…",
+    "preparing": "De randomizers worden voorbereid…",
+    "ready": "Alle randomizers gereed",
+    "readyNote": "Alle benodigde onderdelen zijn beschikbaar.",
+    "attention": "Randomizers vragen aandacht",
+    "retry": "Opnieuw proberen"
+  }
+}

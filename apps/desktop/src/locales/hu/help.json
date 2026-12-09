@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Magyarázat: {{name}}",
+    "panelTitle": "Az opcióról",
+    "panelEmpty": "Vigye az egérmutatót egy opció melletti ? jelre a rövid magyarázatért, vagy kattintson rá a teljes magyarázatért.",
+    "close": "Bezárás",
+    "what": "Mit csinál?",
+    "affects": "Mire hat?",
+    "limits": "Korlátok és függőségek",
+    "example": "Példa",
+    "important": "Fontos",
+    "choices": "Választható értékek",
+    "evidencePartial": "A ködkapu-randomizáló saját kódjának az opcióra vonatkozó kezelésén alapul; a pontos hatást a játékban itt nem figyelték meg.",
+    "selected": "Kiválasztva",
+    "unavailable": "Nem érhető el",
+    "jumpToSetting": "Ugrás ide: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Az opció módosításához kapcsolja be a „Tárgyak randomizálása” opciót.",
+    "enemiesOff": "Az opció módosításához kapcsolja be az „Ellenségek randomizálása” opciót.",
+    "regularEnemiesOff": "Az opció módosításához kapcsolja be a „Normál ellenségek” opciót.",
+    "bossesOff": "Az opció módosításához kapcsolja be a „Főnökök randomizálása” opciót.",
+    "fogOff": "Az opció módosításához kapcsolja be az „Átjárók és ködkapuk randomizálása” opciót.",
+    "needsWorldItems": "Az opció módosításához kapcsolja be a „Heverő tárgyak” opciót.",
+    "needsSoulPool": "Legalább az egyik szükséges: „Heverő tárgyak”, „NPC-ajándékok”, „Ellenségek zsákmánya”.",
+    "needsStartingEquipment": "Az opció módosításához kapcsolja be a „Kezdő felszerelés” opciót.",
+    "needsKeyPlacement": "Az opció módosításához a „Kulcsok elhelyezése” beállításnál az „Eredeti” helyett másik értéket kell választani.",
+    "racePlusFair": "A „Race Mode +” mindig „Igazságos”.",
+    "samplingOnly": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható.",
+    "needsCurve": "Csak akkor használatos, ha a „Nehézség illesztése” értéke „Hasonló nehézség” vagy „Hasonló nehézség, könnyű Asylum”.",
+    "needsRoamingMode": "Állítsa a „Normál ellenségek helyére kerül” beállítást „Csak főnökök” vagy „Főnökök vagy normál ellenségek” értékre.",
+    "needsBothNormalMode": "Állítsa a „Normál ellenségek helyére kerül” beállítást „Főnökök vagy normál ellenségek” értékre.",
+    "needsBossDraw": "Állítsa a „Főnökök cseréje” beállítást „Véletlenszerű főnökök” vagy „Főnökök vagy normál ellenségek” értékre.",
+    "needsBossBothMode": "Állítsa a „Főnökök cseréje” beállítást „Főnökök vagy normál ellenségek” értékre.",
+    "needsNormalEnemiesMode": "Állítsa a „Normál ellenségek helyére kerül” beállítást „Csak normál ellenségek” vagy „Főnökök vagy normál ellenségek” értékre.",
+    "customPoolActive": "Egyéni ellenségkészlettel együtt nem érhető el.",
+    "dlcWithFog": "A ködkapu-randomizáló mindig tartalmazza a DLC-területeket, ezért ez bekapcsolva marad, amíg az be van kapcsolva.",
+    "warnKeysNeedWorldItems": "A „Kulcsok elhelyezése” beállításhoz a „Heverő tárgyak” opcióra van szükség: kapcsolja be, különben a világ nem hozható létre.",
+    "warnRandomStart": "A véletlenszerű kezdéshez a „Normál ködkapuk” vagy a „Főnökharcok ködkapui” randomizálására van szükség."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Áthelyezi a tárgyakat: a heverő tárgyakat, és ha be vannak kapcsolva, az ajándékokat, a zsákmányt és a boltok készletét.",
+        "what": "A tárgyakkal kapcsolatos mindenre vonatkozó főkapcsoló. Kikapcsolva egyetlen tárgy sem kerül máshová, és a tárgyopciók egyike sem csinál semmit.",
+        "affects": "Heverő tárgyak, NPC-ajándékok, ellenségek zsákmánya, boltok, a kasztok kezdő statisztikái és felszerelése, NPC-öltözékek, a kulcsok elhelyezése és a tárgyak nehézsége.",
+        "limits": "Csak akkor van hatása, ha az alatta lévő opciók közül legalább egy be van kapcsolva. A kulcsok elhelyezéséhez a „Heverő tárgyak” is szükséges."
+      },
+      "worldItems": {
+        "short": "Összekeveri, ami a földön, ládákban és holttesteken található.",
+        "what": "A térképeken elhelyezett felvehető tárgyak (a földről, ládákból és holttestekről felvehető dolgok) tartalma összekeveredik e helyek között, így az a tárgy, amelyet egy helyen találni lehet, általában nem az, amelyet az eredeti játék oda tett.",
+        "affects": "Minden felvehető tárgy, kivéve azokat, amelyektől a történet függ (ezek a helyükön maradnak, kivéve ha a „Kulcsok elhelyezése” értéke nem „Eredeti”). Nem változtatja meg, mit adnak az NPC-k, mit ejtenek az ellenségek vagy mit árulnak a boltok: ezeknek saját opciójuk van.",
+        "limits": "A „Kulcsok elhelyezése”, a „Páncélszettek szétválasztása” és a „Lélektárgyak” ezt az opciót igényli.",
+        "example": "Az Undead Parish területén heverő Alluring Skull tárgyak helyette a Duke's Archives területén is felbukkanhatnak."
+      },
+      "progressionLogic": {
+        "short": "A Lordvessel ajándékot, a Key to the Seal ajándékot és a történethez kötött boltárukat ott tartja, ahová a játék teszi.",
+        "what": "Amíg az „NPC-ajándékok” vagy a „Boltok” keverése be van kapcsolva, a két ajándék, amelytől a történet függ (a Lordvessel, amelyet Gwynevere ad, és a Key to the Seal), nem kerül a tárgykészletbe, és azok az áruk, amelyeket egy történeti esemény old fel, a helyükön maradnak. A biztonságos áruk rögzített listája, például a Humanity, továbbra is összekeveredik.",
+        "affects": "Csak az „NPC-ajándékok” és a „Boltok” készlete.",
+        "limits": "Nem csinál semmit, ha az „NPC-ajándékok” és a „Boltok” egyaránt ki van kapcsolva. Nem ez tartja biztonságban a heverő kulcsokat: azt a heverő tárgyakra vonatkozó szabályok és a „Kulcsok elhelyezése” végzi."
+      },
+      "npcGifts": {
+        "short": "Az NPC-k által adott tárgyakat a tárgykészletbe keveri.",
+        "what": "Az NPC-k által átadott tárgyak (körülbelül húsz ajándék) bekerülnek a tárgykészletbe: egy NPC más tárgyat adhat, az eredeti ajándék pedig máshol bukkanhat fel.",
+        "affects": "Az NPC-k által beszélgetés vagy események során adott ajándékok.",
+        "limits": "A Lordvessel és a Key to the Seal változatlan marad, amíg a „Haladási ajándékok és boltáruk védelme” be van kapcsolva."
+      },
+      "enemyDrops": {
+        "short": "Az ellenségek halálukkor ejtett tárgyait a tárgykészletbe keveri.",
+        "what": "Az ellenségek által ejthető tárgyak bekerülnek a tárgykészletbe: egy ellenség legyőzése más tárgyat adhat, az eredeti zsákmány pedig máshol bukkanhat fel.",
+        "affects": "Az ellenségek tárgyzsákmánya (nem a tőlük kapott lelkek).",
+        "limits": "Ez az opció nem változtatja meg a zsákmány esélyét. Ahhoz az „Ellenségek garantált zsákmánya” használható."
+      },
+      "guaranteedDrops": {
+        "short": "Azok az ellenségek, amelyeknek van zsákmányuk, mindig ejtenek egyet annak tárgyai közül.",
+        "what": "A játék minden ellenségi zsákmányának tárgyesélyei összesen 100%-ra vannak felskálázva, így a zsákmánytáblával rendelkező ellenség sosem ejt semmit.",
+        "affects": "Minden ellenségi zsákmánytábla, függetlenül attól, hogy az „Ellenségek zsákmánya” be van-e kapcsolva. Nem változtatja meg, hogy mely tárgyak vannak a táblákban.",
+        "limits": "A „Tárgyak randomizálása” bekapcsolását igényli."
+      },
+      "shops": {
+        "short": "Az NPC-boltok készletét a tárgykészletbe keveri.",
+        "what": "Az NPC-kereskedők által árult áruk és felszerelések bekerülnek a tárgykészletbe: egy bolt más dolgokat árulhat, amit pedig eddig árult, az máshol bukkanhat fel. A nyilak, a számszeríjnyilak és a dobható tárgyak boltkészletként megmaradnak.",
+        "affects": "A kereskedők készletei.",
+        "limits": "A történeti események által feloldott áruk a helyükön maradnak, amíg a „Haladási ajándékok és boltáruk védelme” be van kapcsolva. Ha a „DLC-tartalom bevonása” ki van kapcsolva, a DLC-kereskedőket nem érinti."
+      },
+      "startingClass": {
+        "short": "Minden kasztnak egy másik kaszt kezdő statisztikáit adja.",
+        "what": "A kasztok kezdő statisztikái (szint és attribútumok) összekeverednek a kasztok között, így egyik kaszt sem tartja meg a sajátját.",
+        "affects": "Azok a statisztikák, amelyekkel egy kaszt választásakor indul a karakter. A felszerelésük külön opció.",
+        "limits": "A „Tárgyak randomizálása” bekapcsolását igényli.",
+        "example": "A Warrior a Sorcerer attribútumaival indulhat."
+      },
+      "startingEquipment": {
+        "short": "Minden kasztnak véletlenszerű kezdő fegyvereket és páncélt ad.",
+        "what": "Minden kaszt más fegyvereket kap (egy jobb kézbe való fegyvert és egy bal kézbe való tárgyat; a Hunter, a Sorcerer, a Pyromancer és a Cleric kasztok egy különleges tárgyat is), valamint négy másik páncéldarabot. A fegyvereket úgy választja ki, hogy a kaszt a kapott statisztikáival használni tudja őket, a páncélok pedig nem ismétlődnek a kasztok között.",
+        "affects": "Az összes kaszt kezdő felszerelése (az Undead Asylum területén vehető fel).",
+        "limits": "A fegyverek fajtája a „Kezdő fegyvertípusok” opciótól függ. A „Kasztok kezdő statisztikái” opcióval és anélkül is működik.",
+        "example": "A Warrior a szokásostól eltérő fegyverekkel és páncéllal indulhat."
+      },
+      "startingItems": {
+        "short": "Kiválasztja, milyen fegyvereket és pajzsokat tartalmazhat a kezdő felszerelés.",
+        "what": "Csak akkor használatos, ha a „Kezdő felszerelés” be van kapcsolva. Eldönti, mennyire lehet igényes a jobb kézbe való fegyver (mit tud a kaszt egy vagy két kézzel forgatni a saját Strength értékével), és hogy a bal kézben pajzs van-e, vagy fegyver is lehet.",
+        "affects": "A kasztok kezdő felszereléséhez kiválasztott fegyverek és pajzsok.",
+        "limits": "Letiltva, amíg a „Kezdő felszerelés” be nincs kapcsolva: önmagában nem változtat semmit.",
+        "choices": {
+          "shield-1h": "A jobb kézbe való fegyver a kaszt Strength értékével egy kézzel használható, a bal kézben pedig pajzs van.",
+          "shield-2h": "A jobb kézbe való fegyver két kezet is igényelhet (legfeljebb a kaszt Strength értékének 1,5-szeresét), a bal kézben pedig pajzs van.",
+          "mixed-pool": "Mint fent, de a bal kézben bármilyen, a kaszt által használható fegyver lehet, nem csak pajzs."
+        }
+      },
+      "keyPlacement": {
+        "short": "Eldönti, áthelyezi-e a játék területeit megnyitó kulcsokat.",
+        "what": "A kulcsok azok a tárgyak, amelyekre a játék előrehaladásához szükség van (például a Basement Key, a Master Key és a Crest of Artorias). A módok más felvehető tárgyak helyére viszik át őket, és ellenőrzik az eredményt, hogy minden terület elérhető maradjon, és a Firelink Altar is elérhető legyen.",
+        "affects": "A kulcstárgyak elhelyezése. A „Tárgyak nehézsége”, a „Lordvessel elhelyezése” és a „Lord Soul elhelyezése” erre épül.",
+        "limits": "A „Heverő tárgyak” bekapcsolását igényli. A „Race Mode +” mindig „Igazságos”. Ha az „Átjárók és ködkapuk randomizálása” be van kapcsolva, a „Race Mode +” a „Race Mode” szerint készül.",
+        "choices": {
+          "vanilla": "Minden kulcs ott marad, ahová a játék teszi.",
+          "shuffled": "A kulcsok más felvehető tárgyak helyére kerülnek; egy biztonsági ellenőrzés gondoskodik arról, hogy a világ teljesíthető maradjon.",
+          "race": "Mint az „Összekevert”, de a kulcsok és a parazsak csak főnökjutalmakban, ládákban és azokon a helyeken találhatók, ahol a kulcsok általában. Versenyekhez jó.",
+          "race-plus": "Mint a „Race Mode”, de a világ teljesítéséhez átugrások és glitchek kellhetnek (a Capra-ugrás, a Seal-ugrás…); nélkülük elakadhat a játékos."
+        }
+      },
+      "lordvessel": {
+        "short": "A Lordvessel áthelyezése másik felvehető tárgy helyére.",
+        "what": "A Lordvessel bekerül a kulcsok keverésébe: egy másik felvehető tárgy helyén található, Gwynevere pedig helyette a készlet egy másik tárgyát adja át. A Firelink Altar továbbra is megköveteli, hogy a Lordvessel a leltárban legyen.",
+        "affects": "A Lordvessel és Gwynevere ajándéka.",
+        "limits": "A „Kulcsok elhelyezése” beállításnál az „Eredeti” helyett másik érték szükséges. Nincs kapcsolatban a ködkapu-randomizáló arany ködkapuival."
+      },
+      "lordSouls": {
+        "short": "A négy Lord Soul áthelyezése más felvehető tárgyak helyére.",
+        "what": "A négy Lord Soul (Bed of Chaos, Nito, Seath és a Four Kings) bekerül a kulcsok keverésébe, és máshol is megtalálható. Főnökjutalmak, ezért maguk a főnökharcok a helyükön maradnak.",
+        "affects": "A Lord Soul tárgyak helyei és a helyettük ott heverő tárgyak.",
+        "limits": "A „Kulcsok elhelyezése” beállításnál az „Eredeti” helyett másik érték szükséges. Nincs kapcsolatban a ködkapu-randomizáló „Lord Soul megkövetelése” opciójával."
+      },
+      "difficulty": {
+        "short": "Mennyire szorulnak ki a jó tárgyak a könnyű helyekről.",
+        "what": "Csak azt dönti el, hogy az engedélyezett helyek közül melyiket részesíti előnyben egy tárgy; sosem tehet egy világot teljesíthetetlenné. Az „Igazságos” a tárgyakat egyenlő eséllyel teszi bárhová. Az „Igazságtalan” a kívánatos tárgyakat távol tartja a szem elől. A „Nagyon igazságtalan” elrejti őket, és ritkán teszi a korai területekre. A DS1TR a tárgyakat és a helyeket a játékadatokból, saját szabályai szerint értékeli, ezért ez az eredeti eszköz közelítése.",
+        "affects": "Hová kerülnek a tárgyak a bekapcsolt készletekben (heverő tárgyak, ajándékok, zsákmány, boltok).",
+        "limits": "A „Race Mode +” mindig „Igazságos”.",
+        "choices": {
+          "fair": "A tárgyak egyenlő eséllyel kerülnek bárhová.",
+          "unfair": "A kívánatos tárgyak nem kerülnek szem elé.",
+          "very-unfair": "A kívánatos tárgyak el vannak rejtve, és ritkán találhatók a korai területeken."
+        }
+      },
+      "soulItems": {
+        "short": "Mi történik a lelkekkel és a főnöklelkekkel mint tárgyakkal.",
+        "what": "A felvehető lelkek (Soul of a Lost Undead és hasonlók) és a főnöklelkek szintén tárgyak. Normál esetben bármely más tárgyhoz hasonlóan összekeverednek.",
+        "affects": "A lélektárgyak a bekapcsolt készletekben (heverő tárgyak, ajándékok, zsákmány).",
+        "limits": "Legalább az egyik szükséges: „Heverő tárgyak”, „NPC-ajándékok”, „Ellenségek zsákmánya”.",
+        "choices": {
+          "shuffled": "A lelkek bármely más tárgyhoz hasonlóan összekeverednek.",
+          "replaced": "A kisebb lelkek (Soul of a Lost Undead – Soul of a Great Hero) keverés előtt más fogyóeszközökké válnak.",
+          "transposed": "A főnöklelkek bekerülnek a készletbe, és mindegyik 75% eséllyel az adott lélekből készült fegyverré válik."
+        }
+      },
+      "fashionSouls": {
+        "short": "Bekapcsolva: a páncéldarabok külön találhatók. Kikapcsolva: a teljes páncélszettek együtt maradnak.",
+        "what": "Bekapcsolva minden páncéldarab külön keveredik, így egy szett több helyre is szétszóródhat. Kikapcsolva a területeken talált szokásos páncélszettek teljes szettként cserélődnek azok között a helyek között, amelyek szettet tartalmaznak.",
+        "affects": "A területeken talált páncélok.",
+        "limits": "A „Heverő tárgyak” bekapcsolását igényli. Azt is megváltoztatja, hogyan keverednek az NPC-öltözékek, ha az „NPC-öltözékek” be van kapcsolva.",
+        "example": "Kikapcsolva: az Antiquated Dress, az Antiquated Gloves és az Antiquated Skirt, amelyek a Darkroot Garden területén együtt találhatók, egy szettként együtt maradnak egy másik helyen."
+      },
+      "laundromat": {
+        "short": "Az NPC-k más NPC-k páncéldarabjait viselik.",
+        "what": "Az NPC-karakterek a szokásos szettjeik helyett olyan páncéldarabokat viselnek, amelyeket már más NPC-k hordanak. Csak a megjelenésük és a páncélstatisztikáik változnak. Ha a „Páncélszettek szétválasztása” ki van kapcsolva, minden NPC egy teljes szettet visel; bekapcsolva a darabok keverednek. A Hollow változatok megtartják a kinézetüket.",
+        "affects": "Az NPC-k kinézete. Semmi, ami felvehető, nem változik.",
+        "limits": "A „Tárgyak randomizálása” bekapcsolását igényli."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "A játék ellenségeit más ellenségekre és főnökökre cseréli.",
+        "what": "Az ellenségekkel és főnökökkel kapcsolatos mindenre vonatkozó főkapcsoló. Kikapcsolva egyetlen ellenség vagy főnök sem változik.",
+        "affects": "A normál ellenségek, a főnökök és az összes opciójuk.",
+        "limits": "A „Főnökök randomizálása” külön kapcsoló alatta."
+      },
+      "regular": {
+        "short": "A normál ellenségeket más ellenségekre cseréli.",
+        "what": "A normál (nem főnök) ellenségek cseréje az elhelyezési módszer és az alatta lévő opciók szerint történik.",
+        "affects": "A játék minden normál ellensége.",
+        "limits": "Az „Ellenségek randomizálása” bekapcsolását igényli."
+      },
+      "scaling": {
+        "short": "Mennyire erős egy lecserélt ellenség.",
+        "what": "Egy ellenség cseréjekor ez dönti el, hogy az új ellenség megtartja-e a saját életerejét és sebzését, vagy a lecserélt ellenségét veszi át.",
+        "affects": "A lecserélt ellenségek életerő- és sebzésszorzói.",
+        "limits": "Az „Ellenségek randomizálása” bekapcsolását igényli.",
+        "choices": {
+          "vanilla": "Az új ellenség megtartja a saját erejét, így egy erős ellenség is állhat egy korai területen.",
+          "area": "Az új ellenség átveszi az előtte ott álló ellenség erejét.",
+          "progressive": "Ebben a verzióban megegyezik a „Területenként” értékkel (a generált játékfájlok bájtról bájtra azonosak)."
+        }
+      },
+      "algorithm": {
+        "short": "Hogyan választódnak ki a cserék.",
+        "what": "„Csere kiválasztása minden pozícióhoz”: minden ellenségpozíció függetlenül választ egy kompatibilis cserét, ami bekapcsolja a csere esélyét, az illesztést, a nehézséget, a fajta szerinti cserét, az egyéni készletet és a főnökopciókat; egy fajta ismétlődhet. „A meglévő ellenségek összekeverése”: a klasszikus módszer, a létező ellenségeket keveri a helyek között a számuk megtartásával; a régi seedekkel készült világokat reprodukálja.",
+        "affects": "Az ellenség- és főnökszakasz összes opciója, amelyhez az elhelyezési módszer szükséges.",
+        "limits": "Megváltoztatása a tőle függő opciókat az adott módszerhez szokásos értékükre állítja.",
+        "choices": {
+          "sampling-v1": "Minden pozíció függetlenül választ egy kompatibilis cserét (ajánlott). Bekapcsolja az alatta lévő opciókat.",
+          "permutation-v1": "A meglévő ellenségeket keveri a helyek között a számuk megtartásával. A régi seedekkel készült világokat reprodukálja."
+        }
+      },
+      "replacementChance": {
+        "short": "Mekkora eséllyel cserélődik egyáltalán egy ellenségpozíció.",
+        "what": "Annak az esélye, hogy egy normál ellenségpozíció részt vesz a cserében. Pozíciónként egyszer dől el (a „Csere fajta szerint” esetén fajtánként egyszer), bármi más előtt, és nem függ attól, mit kapna a pozíció. A 100% azt jelenti, hogy minden pozíció részt vesz; hogy ezután megváltozik-e, a többi opciótól függ (a „Csak főnökök” esetén egy pozíció csak akkor marad úgy, ahogy van, ha oda nem állhat főnök). A nagy normál ellenségek (Titanite Demon, Drake, Bounding Demon, hydra és Mass of Souls) ugyanezzel az eséllyel vesznek részt, mindegyik egy pozícióként, az összes részével együtt; 0%-nál egyik sem változik.",
+        "affects": "Hány normál ellenség marad olyan, mint az eredeti játékban.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható. A térképenkénti 30 ellenségmodell korlátja nem romlik tovább."
+      },
+      "normalReplacement": {
+        "short": "Mit kapnak a normál ellenségpozíciók.",
+        "what": "Eldönti, mit kap egy részt vevő normál ellenségpozíció (lásd „Csere esélye”): csak normál ellenséget, csak főnököt, vagy bármelyiket. A normál pozícióban álló főnök úgy bolyong a játék területein, mint egy normál ellenség (kóborló főnök): nincs főnök-életerőcsíkja, ködkapuja és találkozási jutalma, és a lelkeinek csak egy részét ejti („Kóborló főnökök lelkei”). Azok a főnökök, amelyeknek saját arénára van szükségük (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), valamint a több testű főnökök itt sosem jelennek meg.",
+        "affects": "A normál ellenségpozíciók, beleértve a nagy normál ellenségeket, például a Titanite Demon és a Drake ellenségeket. A kóborló főnökök opciói ettől függnek.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható. A „Csak főnökök” értéknél egy pozíció csak akkor marad úgy, ahogy van – és nem kap helyette normál ellenséget –, ha oda nem állhat főnök: a pozíció védett (néhány passzív, szkriptelt vagy szellemellenség), az ellenség több részből álló nagy ellenség (a hydra, az Anor Londo Gargoyle ellenségek, a híd Hellkite ellensége és a Mass of Souls), a „Cserék mérete” értéke „Csak ahol elférnek”, és egyetlen főnök sem fér el, az Undead Asylum a „Hasonló nehézség, könnyű Asylum” vagy a „Véletlenszerű, könnyű Asylum” illesztési móddal, az illesztési szabályok vagy az „Azonos fajtájú csere tiltása” nem hagy főnököt, vagy a térkép körülbelül 30-nál több különböző modellt töltene be (a térképen már meglévő főnököket újrahasznosítja, ezért ez ritkán számít). A főnökök számának nincs korlátja egy térképen, és ugyanaz a főnök többször is megjelenhet.",
+        "choices": {
+          "none": "A normál ellenségpozíciók nem cserélődnek, és a nagyok sem (Titanite Demon, Drake, Bounding Demon, hydra, Mass of Souls).",
+          "normals": "Csak normál ellenségek vesznek részt (a szokásos csere).",
+          "bosses": "Minden cserére kiválasztott normál ellenség főnököt kap, annyit, ahány pozíció van, ugyanazt a főnököt annyiszor, ahányszor kijön. Az a pozíció, amely nem fogadhat biztonságosan főnököt, úgy marad, ahogy van.",
+          "both": "Minden részt vevő pozíció a főnökszakaszban beállított eséllyel főnököt kap, egyébként normál ellenséget. 100%-nál minden részt vevő pozíciónak főnököt kínál; az a pozíció, amely nem fogadhat főnököt, megtartja a hozzá kiválasztott normál ellenséget."
+        }
+      },
+      "fit": {
+        "short": "Lehet-e egy csere nagyobb annál a pozíciónál, amelyben áll.",
+        "what": "A „Csak ahol elférnek” sosem tesz ellenséget az ellenségnél kisebb pozícióba; a „Csak főnökök” esetén az a pozíció, amely minden főnöknek túl kicsi, úgy marad, ahogy van. A „Bárhol” bármilyen méretet engedélyez, nagyobb kockázattal, hogy az ellenségek beleállnak a falakba vagy elakadnak.",
+        "affects": "Mely cseréket fogadhat egy pozíció.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható.",
+        "choices": {
+          "fits": "A csere sosem nagyobb a pozíciónál.",
+          "anywhere": "Bármilyen méret bárhol állhat.",
+          "anywhere-except-npcs": "Normál ellenségeknél megegyezik a „Bárhol” értékkel (csak az NPC-pozícióknál tér el, amelyek sosem cserélődnek)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Követik-e a cserék a hely nehézségét.",
+        "what": "„Hasonló nehézség”: egy normál ellenséget hasonló nehézségű ellenség vált fel (hogy mennyire térhet el, azt az „Illesztés szigorúsága” állítja be). „Teljesen véletlenszerű”: bármely ellenség bárhol. A „Hasonló nehézség, könnyű Asylum” és a „Véletlenszerű, könnyű Asylum” (a fenti két mód módosítói): az Undead Asylum normál pozíciói csak a legkönnyebb jelölteket kapják, minden más térkép azt a módot követi, amellyel kombinálva van. A főnökök sosem tartoznak a legkönnyebb jelöltek közé, ezért a „Csak főnökök” esetén az Undead Asylum úgy marad, ahogy van (és normál ellenséget sem kap). A DS1TR a nehézségi osztályokat az ellenségek területeiből és életerejéből vezeti le, ezért azok az eredetiek közelítései.",
+        "affects": "Melyik ellenség hol állhat.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható.",
+        "choices": {
+          "curve-easy-asylum": "Hasonló nehézség, az Asylum területén pedig csak a legkönnyebb ellenségek.",
+          "curve": "Hasonló nehézség mindenhol.",
+          "random-easy-asylum": "Bármely ellenség bárhol, kivéve hogy az Asylum csak a legkönnyebbeket kapja.",
+          "random": "Bármely ellenség bárhol, az Asylum területén is."
+        }
+      },
+      "strictness": {
+        "short": "Mennyire térhet el egy csere az eredeti nehézségtől.",
+        "what": "A „Hasonló nehézség” és a „Hasonló nehézség, könnyű Asylum” mód használja. „Szigorú”: többnyire azonos nehézségi osztály, a nehezebb ellenségek ritkák. „Kissé laza”: a nehezebb ellenségek gyakrabban jelennek meg. „Nagyon laza”: bármilyen nehézség megjelenhet bárhol.",
+        "affects": "Az ellenségek nehézsége minden területen.",
+        "limits": "Csak a „Hasonló nehézség” vagy a „Hasonló nehézség, könnyű Asylum” móddal használható.",
+        "choices": {
+          "strict": "Többnyire azonos nehézség; a nehezebbek ritkák.",
+          "loose": "A nehezebb ellenségek gyakrabban jelennek meg.",
+          "very-loose": "Bármilyen nehézség megjelenhet bárhol."
+        }
+      },
+      "typeReplacement": {
+        "short": "Egy térkép egy fajtába tartozó összes ellenségét ugyanazzal az új fajtával cseréli.",
+        "what": "„Azonos csere minden fajtának”: egy térkép egy fajtába tartozó minden ellensége (az Undead Parish minden Hollow ellensége) ugyanazzá az új fajtává válik, és egy térképen két fajta sosem kap azonos cserét. A csere esélye ilyenkor a fajtára vonatkozik. Ha normál pozíciókban főnökök állnak, ez az érték egy fajta minden ellenségének ugyanazt a főnököt adja; a kivétel („Azonos, a kóborló főnökök kivételével”) minden pozíciónak lehetővé teszi, hogy saját főnököt húzzon.",
+        "affects": "Mennyire egységesek egy térkép ellenségei.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható.",
+        "example": "Az Undead Parish összes Hollow ellensége Balder Knight lesz.",
+        "choices": {
+          "enabled": "Egy térkép egy fajtába tartozó összes ellensége ugyanazt a cserét kapja.",
+          "enabled-except-roaming-bosses": "Mint az „Azonos csere minden fajtának”, de minden pozíció, amely kóborló főnököt kap, saját főnököt húz.",
+          "disabled": "Minden pozíció függetlenül cserélődik."
+        }
+      },
+      "customPool": {
+        "short": "Korlátozza, mely ellenségek használhatók cserének.",
+        "what": "Kiválasztható, mely normál ellenségeket helyezheti el a mintavételező. A ki nem választott ellenségek sosem kerülnek le a helyükről; csak máshol nem használatosak cserének.",
+        "affects": "A normál ellenségek cserejelöltjeinek készlete.",
+        "limits": "Csak a „Csere kiválasztása minden pozícióhoz” elhelyezési módszerrel használható. Egyéni készlet választása kikapcsolja az „Ellenséges NPC-k” opciót."
+      },
+      "bosses": {
+        "short": "A főnököket más főnökökre cseréli.",
+        "what": "A főnökök cseréje a „Főnökök cseréje” szerint történik. Egyes főnökharcok (a sárkányok, a több testű főnökök) csak teljes csoportként cserélődnek.",
+        "affects": "Minden főnökharc.",
+        "limits": "Az „Ellenségek randomizálása” bekapcsolását igényli."
+      },
+      "bossReplacement": {
+        "short": "Hogyan töltődnek fel a főnökarénák.",
+        "what": "A „Keverés az arénák között” a főnököket cseréli ki a főnökarénák között. A „Véletlenszerű főnökök” minden egytestű főnökaréna számára lehetővé teszi, hogy saját cserét húzzon, így egy főnök többször is megjelenhet. A két, normál ellenséget is tartalmazó érték („Normál ellenség a korai harcokban” és „Főnökök vagy normál ellenségek”) lehetővé teszi, hogy egy normál ellenség álljon három korai harc testeként (Asylum Demon, Taurus Demon, Capra Demon): a harc a főnöké marad (az életerőcsíkja és a neve, a ködkapuja, amit megnyit, és a jutalmai), a normál ellenség pedig soha nem tér vissza.",
+        "affects": "Melyik főnök vagy ellenség jelenik meg az egyes főnökarénákban. A sárkányok, Seath, Priscilla, a Sanctuary Guardian, a Bell Gargoyle és a Centipede Demon a klasszikus keverést tartják meg.",
+        "limits": "A „Főnökök randomizálása” és a „Csere kiválasztása minden pozícióhoz” elhelyezési módszer szükséges. Lord Gwyn a „Lord Gwyn mint cserefőnök” beállítást követi.",
+        "choices": {
+          "classic": "A főnökök összekeverednek az arénák között, mint a korábbi verziókban.",
+          "bosses": "Minden aréna saját főnököt húz; egy főnök többször is megjelenhet.",
+          "normals": "A három korai harc normál ellenséget kap testként; minden más főnök a sajátja marad.",
+          "both": "Ez a három harc kaphat normál ellenséget; minden más aréna véletlenszerű főnököt kap."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Milyen gyakran kap egy támogatott főnökaréna főnök helyett normál ellenséget.",
+        "what": "Azt az esélyt szabályozza, hogy egy erre alkalmas főnökaréna randomizált főnök helyett normál ellenséget kap.",
+        "affects": "Csak a támogatott Asylum Demon, Taurus Demon és Capra Demon találkozások. A többi főnökaréna továbbra is randomizált főnököt kap.",
+        "important": "Akkor is, ha normál ellenség jelenik meg, a találkozás továbbra is főnökharcként működik, az aréna vonatkozó mechanikáival együtt.",
+        "limits": "A főnökcsere módjának főnököket és normál ellenségeket is engednie kell (a „Főnökök cseréje” értéke „Főnökök vagy normál ellenségek”).",
+        "example": "10%-nál minden támogatott főnökaréna 10% eséllyel kap normál ellenséget, és 90% eséllyel randomizált főnököt."
+      },
+      "uniqueBosses": {
+        "short": "Minden főnök egyszer szerepel, mielőtt bármelyik másodszor megjelenne.",
+        "what": "A készlet minden főnöke egyszer elhelyezésre kerül, mielőtt bármelyiket újra felhasználná.",
+        "affects": "A főnökarénákhoz húzott főnökök.",
+        "limits": "A „Főnökök cseréje” értékének „Véletlenszerű főnökök” vagy „Főnökök vagy normál ellenségek” kell lennie."
+      },
+      "bossChanceNormal": {
+        "short": "Milyen gyakran kap egy normál ellenségpozíció normál ellenség helyett főnököt.",
+        "what": "Azt az esélyt szabályozza, hogy egy normál ellenség helye másik normál ellenség helyett főnököt kap.",
+        "affects": "A normál ellenségpozíciók.",
+        "limits": "Olyan mód szükséges, amely a normál ellenségek cseréjét főnökökkel vagy normál ellenségekkel is engedi (a „Normál ellenségek helyére kerül” értéke „Főnökök vagy normál ellenségek”). A százalék esély, nem garantált végső arány: a méret, a nehézség és a modellkorlátok megakadályozhatnak egyes cseréket.",
+        "example": "10%-nál minden alkalmas normál ellenségpozíció 10% eséllyel kap főnököt. Egyébként normál ellenség kerül kiválasztásra."
+      },
+      "roamingSouls": {
+        "short": "Hány lelket ad egy kóborló főnök.",
+        "what": "A főnök saját arénájában adott lelkek azon hányada, amelyet akkor ejt, ha normál ellenségpozícióban áll.",
+        "affects": "A kóborló főnökök által ejtett lelkek.",
+        "limits": "A „Normál ellenségek helyére kerül” értékének „Csak főnökök” vagy „Főnökök vagy normál ellenségek” kell lennie.",
+        "example": "50%: az a főnök, amely az arénájában 10 000 lelket ad, kóborló főnökként 5 000 lelket ad."
+      },
+      "roamingDead": {
+        "short": "A kóborló főnök nem tér vissza, ha egyszer legyőzték.",
+        "what": "Bekapcsolva: a normál pozícióban álló főnök nem tér vissza pihenés vagy a terület visszaállása után (a játékban kipróbálva: halott maradt). Kikapcsolva: úgy tér vissza, mint egy normál ellenség (a játék adataiba írva; végigjátszásban még nem igazolták).",
+        "affects": "Újraélednek-e a kóborló főnökök.",
+        "limits": "A „Normál ellenségek helyére kerül” értékének „Csak főnökök” vagy „Főnökök vagy normál ellenségek” kell lennie."
+      },
+      "mimics": {
+        "short": "Kikapcsolva: a Mimic ellenségek a helyükön maradnak, és máshol sem használatosak.",
+        "what": "Bekapcsolva a Mimic ellenségek a többi ellenséghez hasonlóan cserélődnek, és máshol is felbukkanhatnak. Kikapcsolva a kilenc Mimic-pozíció megtartja a Mimic ellenségét, és máshová nem kerül Mimic.",
+        "affects": "A kilenc Mimic-pozíció.",
+        "limits": "A „Normál ellenségek” bekapcsolását igényli."
+      },
+      "hostileNpcs": {
+        "short": "Az Undead Merchant, Andre és Vamos ellenségként is megjelenhet.",
+        "what": "Az Undead Merchant, Andre of Astora és Vamos ellenséges harcosként állhat a normál ellenségek helyén. Az igazi NPC-khez sosem nyúl hozzá, és semmi sem változik abban, amit árulnak vagy tanítanak.",
+        "affects": "A normál ellenségpozíciók (térképenként legfeljebb tizenkét ellenséges NPC).",
+        "limits": "A „Csere kiválasztása minden pozícióhoz” elhelyezési módszer szükséges, miközben a „Normál ellenségek helyére kerül” értéke „Csak normál ellenségek” vagy „Főnökök vagy normál ellenségek”. Egyéni ellenségkészlettel nem érhető el."
+      },
+      "mosquitoes": {
+        "short": "Kikapcsolva: a hat újraéledő mocsári szúnyog a helyén marad.",
+        "what": "Bekapcsolva a Blighttown mocsarának hat újraéledő szúnyogja a többi ellenséghez hasonlóan cserélődik. Kikapcsolva a helyükön maradnak, és máshol sem használatosak.",
+        "affects": "Csak az a hat szúnyog.",
+        "limits": "A „Normál ellenségek” bekapcsolását igényli."
+      },
+      "sameEnemy": {
+        "short": "Egy normál ellenséget sem cserél a saját fajtájába tartozó ellenségre.",
+        "what": "Egy normál ellenséget sosem cserél a saját fajtájába tartozó ellenségre. A főnököket amúgy sem cseréli ugyanarra a főnökre.",
+        "affects": "A normál ellenségpozíciók.",
+        "limits": "A „Normál ellenségek” bekapcsolását igényli.",
+        "example": "Egy Hollow sosem lesz Hollow."
+      },
+      "pinwheel": {
+        "short": "A Pinwheel főnök marad, a klónjai pedig lecserélődnek.",
+        "what": "Bekapcsolva: a Catacombs fő Pinwheel főnöke nem cserélődik, és máshol sem használatos főnökként; a tizennégy, egy ütéssel legyőzhető klónja normál életerejű normál ellenségekre cserélődik. Kikapcsolva: a fő Pinwheel főnök bármely főnökhöz hasonlóan cserélődik, a klónjai pedig kimaradnak.",
+        "affects": "A Pinwheel-harc a Catacombs területén.",
+        "limits": "A „Normál ellenségek” bekapcsolását igényli."
+      },
+      "gargoyle": {
+        "short": "Mi lesz a második Bell Gargoyle főnökkel.",
+        "what": "A második Bell Gargoyle akkor csatlakozik a harchoz, amikor az első életereje 60%-on van.",
+        "affects": "A Bell Gargoyle főnökharc az Undead Parish tetején.",
+        "limits": "A „Főnökök randomizálása” bekapcsolását igényli.",
+        "choices": {
+          "replace": "A második Bell Gargoyle függetlenül húzott főnökké válik.",
+          "keep": "A második Bell Gargoyle Bell Gargoyle marad.",
+          "single-boss": "A korábbi DS1TR viselkedés: a plusz Gargoyle eltávolításra kerül, így a harcban egy főnök van."
+        }
+      },
+      "gwyn": {
+        "short": "Milyen ritkán bukkan fel Lord Gwyn cserefőnökként.",
+        "what": "Annak az esélye, hogy Lord Gwyn elutasításra kerül, amikor főnököt húznak cserének (a Kiln of the First Flame területén is): Ritka: 85%, Kevésbé ritka: 60%. Semmit nem változtat Gwyn tulajdonságain, csak azon, milyen gyakran választják ki.",
+        "affects": "A főnökhúzások.",
+        "limits": "A „Főnökök randomizálása” bekapcsolását igényli.",
+        "choices": {
+          "strong": "Gwyn az esetek 85%-ában elutasításra kerül.",
+          "medium": "Gwyn az esetek 60%-ában elutasításra kerül.",
+          "none": "Gwyn sosem kerül elutasításra."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Összekeveri a területek közötti kapcsolatokat.",
+        "what": "Randomizálja, melyik ködkapu, teleport és átjáró hová vezet, így a játék területei új módon kapcsolódnak össze. A világ úgy generálódik, hogy továbbra is teljesíthető legyen.",
+        "affects": "A ködkapuk, a teleportok és a területek elérésének sorrendje.",
+        "limits": "Mindig tartalmazza a DLC-területeket, ezért a „DLC-tartalom bevonása” nem kapcsolható ki, amíg ez be van kapcsolva."
+      },
+      "traversable": {
+        "short": "A területek közötti normál ködkapuk máshová vezetnek.",
+        "what": "A területek között átjárható ködkapuk (nem a főnökarénáknál lévők) randomizálva vannak: egy ködkapun átlépve más helyre juthat a játékos.",
+        "affects": "A normál ködkapuk.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "bossFogs": {
+        "short": "A főnökarénák ködkapui máshová vezetnek.",
+        "what": "A főnökarénák bejáratánál és kijáratánál lévő ködkapuk randomizálva vannak: egy főnökaréna más helyekről érhető el, és más helyekre vezet.",
+        "affects": "A főnökharcok ködkapui.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "warps": {
+        "short": "A helyszínek közötti teleportok máshová vezetnek.",
+        "what": "A helyszínek közötti meglévő teleportok (például a varjúszállítások) randomizálva vannak. Ha a „Szétválasztott ködkapuk” ki van kapcsolva, a teleportok párosítva vannak, így mindkét irányban használhatók.",
+        "affects": "A helyszínek közötti teleportok.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "majorPvp": {
+        "short": "A ködkapu-randomizáló által PvP-helyként jelölt helyeken lévő jelentős ködkapuk.",
+        "what": "A ködkapu-randomizáló adataiban néhány ködkaput PvP-kapuként jelöltek meg, ezek közül néhányat jelentősként (például a Firelink Shrine és az Undead Burg között). Kikapcsolva ezek a kapuk a helyükön maradnak, és nem keverednek; bekapcsolva a többi kapuhoz hasonlóan részt vesznek a randomizálásban.",
+        "affects": "A ködkapu-randomizáló adataiban jelentős PvP-ként jelölt ködkapuk.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "minorPvp": {
+        "short": "A ködkapu-randomizáló által PvP-helyként jelölt helyeken lévő kisebb ködkapuk.",
+        "what": "A ködkapu-randomizáló adataiban PvP-kapuként jelölt többi ködkapu. Kikapcsolva a helyükön maradnak, és nem keverednek; bekapcsolva részt vesznek a randomizálásban.",
+        "affects": "A ködkapu-randomizáló adataiban kisebb PvP-ként jelölt ködkapuk.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "lordvesselGates": {
+        "short": "Az arany ködkapuk, amelyek megnyitásához a Lordvessel kell, szintén keverednek.",
+        "what": "Azok az arany ködkapuk, amelyeket a Lordvessel nyit meg (például a Tomb of the Giants, a Demon Ruins és a Duke's Archives területén). Kikapcsolva a helyükön maradnak, és továbbra is a Lordvessel kell hozzájuk. Bekapcsolva a többi kapuhoz hasonlóan részt vesznek a randomizálásban.",
+        "affects": "Az arany ködkapuk.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli. Nincs kapcsolatban a „Lordvessel elhelyezése” opcióval."
+      },
+      "randomStart": {
+        "short": "Az új játék nem az Undead Asylum területén kezdődik.",
+        "what": "Az új játék tizenhat kezdőpont egyikén indul (például a Firelink Shrine, az Undead Parish, a Darkroot Garden, az Anor Londo vagy a Painted World területén) az Undead Asylum helyett.",
+        "affects": "Hol kezdődik az új játék.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolása szükséges, valamint a „Normál ködkapuk” vagy a „Főnökharcok ködkapui” randomizálása."
+      },
+      "disconnected": {
+        "short": "Egy kapun átmenve és visszafordulva nem a kiindulási helyre jut vissza a játékos.",
+        "what": "Általában egy ködkapu két oldala párosított, így visszafelé menve oda lehet jutni, ahonnan jött a játékos. Ezzel az opcióval a két oldal egymástól függetlenül van randomizálva, így egy kapu, amelyen átjött, visszafordulva máshová is vezethet.",
+        "affects": "Hogyan kapcsolódnak a ködkapuk.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "noFall": {
+        "short": "Megváltoztatja a Bed of Chaos aréna padlóeseményeit.",
+        "what": "A ködkapu-randomizáló a Bed of Chaos térkép két padlóeseményét saját változataira cseréli, így a játékos nem esik le (az opció neve a ködkapu-randomizálóban: No-Fall Bed of Chaos).",
+        "affects": "A Bed of Chaos aréna.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "scaling": {
+        "short": "Az ellenségek és főnökök ereje követi, milyen messze van egy terület a kezdőponttól.",
+        "what": "Egy terület ellenségeinek és főnökeinek életereje és sebzése aszerint módosul, hogy a terület az eredeti játékhoz képest milyen messze kerül a kezdőponttól, így a korábban jövő terület könnyebb, a később jövő nehezebb lesz. Az eredeti játékban korán jövő területek nem lesznek könnyebbek.",
+        "affects": "Az ellenségek és főnökök ereje minden területen.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli. Különálló az ellenségrandomizáló „Ellenségek erősségének skálázása” opciójától."
+      },
+      "glitched": {
+        "short": "A világ teljesítéséhez átugrások és glitchek kellhetnek.",
+        "what": "Azok a kapcsolatok, amelyeket a ködkapu-randomizáló „nehéznek” jelöl (átugrások és glitchek), használhatónak számítanak, amikor ellenőrzi, hogy a világ teljesíthető-e, így egy világ csak ezekkel lehet teljesíthető.",
+        "affects": "Hogyan dönti el a ködkapu-randomizáló, hogy egy világ teljesíthető.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli. Nélküle nem feltételez átugrásokat."
+      },
+      "requireLordSouls": {
+        "short": "A Kiln of the First Flame a végén marad, és szükség van hozzá a Lord Soul tárgyakra.",
+        "what": "Bekapcsolva: a Kiln of the First Flame bejáratai nincsenek randomizálva, így a Kiln a világ végén marad. Kikapcsolva: a bejáratai is randomizálva vannak. (A világ logikájában a Lord Gwyn felé vezető feljutáshoz a Lordvessel és a négy Lord Soul kell: a Bed of Chaos, Nito, Seath és a Four Kings.)",
+        "affects": "A játék vége.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli. Nincs kapcsolatban a „Lord Soul elhelyezése” opcióval."
+      },
+      "pacifist": {
+        "short": "Eltávolítja a „főnök legyőzve” feltételt a főnökarénából való kilépésből.",
+        "what": "A ködkapu-randomizáló által a főnökarénák kijáratához létrehozott teleportokban törlődik az a két jelző, amely a kilépést a főnök legyőzéséhez köti. Az opció célja, hogy a főnökarénából a harc megnyerése nélkül is ki lehessen lépni.",
+        "affects": "A főnökarénák kijáratai.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      },
+      "gameLanguage": {
+        "short": "Az a nyelvi mappa, amelybe a ködkapu-randomizáló extra üzenetei kerülnek.",
+        "what": "A ködkapu-randomizáló néhány eseményüzenetet ad a játékhoz. Ezek az itt kiválasztott nyelvi mappába íródnak, ezért azt a nyelvet kell választani, amelyen a játék fut. Része a világnak és a világkódjának, és különálló a program nyelvétől.",
+        "affects": "Csak a ködkapu-randomizáló által hozzáadott üzenetek.",
+        "limits": "Az „Átjárók és ködkapuk randomizálása” bekapcsolását igényli."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "A DLC területeit, ellenségeit, főnökeit és tárgyait is bevonja a randomizálásba.",
+        "what": "Bekapcsolva: az Artorias of the Abyss tartalma részt vesz a randomizálásban. Kikapcsolva: a területei, ellenségei, főnökei, tárgyai, kereskedői és NPC-ajándékai kimaradnak; maga a DLC pontosan úgy marad a játékban, ahogy van, csak nincs randomizálva.",
+        "affects": "Minden, ami a DLC térképéhez tartozik.",
+        "limits": "Nem kapcsolható ki, amíg az „Átjárók és ködkapuk randomizálása” be van kapcsolva: az mindig tartalmazza a DLC-területeket."
+      },
+      "spoiler": {
+        "short": "Szövegfájlt ment a randomizált elemek teljes listájával.",
+        "what": "Szövegfájlt ír minden megváltozott tárgyról, ellenségről, főnökről, ajándékról, zsákmányról és boltról, és arról, hol volt előtte és utána. A „Tipplap” nélküle is működik. A fájl az „Előzmények” között olvasható.",
+        "affects": "Csak azt, hogy ez a fájl el lesz-e mentve. Elárulja a világot: csak akkor nyissa meg, ha tudni szeretné.",
+        "limits": "Nem sorolja fel a ködkapu-randomizáló kapcsolatait."
+      }
+    }
+  }
+}

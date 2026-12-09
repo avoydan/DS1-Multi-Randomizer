@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Explicar: {{name}}",
+    "panelTitle": "Sobre esta opção",
+    "panelEmpty": "Passe o rato sobre o ? junto a uma opção para uma explicação curta ou clique nele para a explicação completa.",
+    "close": "Fechar",
+    "what": "O que faz?",
+    "affects": "O que afeta?",
+    "limits": "Limites e dependências",
+    "example": "Exemplo",
+    "important": "Importante",
+    "choices": "Escolhas",
+    "evidencePartial": "Baseado na forma como o próprio código do aleatorizador de névoa trata esta opção; o efeito exato no jogo não foi observado aqui.",
+    "selected": "Selecionada",
+    "unavailable": "Não disponível",
+    "jumpToSetting": "Ir para: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Ative «Aleatorização de objetos» para alterar esta opção.",
+    "enemiesOff": "Ative «Aleatorização de inimigos» para alterar esta opção.",
+    "regularEnemiesOff": "Ative «Inimigos comuns» para alterar esta opção.",
+    "bossesOff": "Ative «Aleatorização de bosses» para alterar esta opção.",
+    "fogOff": "Ative «Aleatorização de passagens e névoa» para alterar esta opção.",
+    "needsWorldItems": "Ative «Objetos espalhados pelo mapa» para alterar esta opção.",
+    "needsSoulPool": "Precisa de pelo menos uma destas: «Objetos espalhados pelo mapa», «Ofertas de NPC», «Drops de inimigos».",
+    "needsStartingEquipment": "Ative «Equipamento inicial» para alterar esta opção.",
+    "needsKeyPlacement": "Escolha uma «Colocação de chaves» diferente de «Original» para alterar esta opção.",
+    "racePlusFair": "O Race Mode + tem sempre a dificuldade «Justa».",
+    "samplingOnly": "Só é usada com o modo de colocação «Escolher um substituto para cada posição».",
+    "needsCurve": "Só é usada quando a «Correspondência de dificuldade» é uma das opções de dificuldade comparável.",
+    "needsRoamingMode": "Defina «Substituir inimigos comuns por» como «Apenas bosses» ou «Bosses ou inimigos comuns».",
+    "needsBothNormalMode": "Defina «Substituir inimigos comuns por» como «Bosses ou inimigos comuns».",
+    "needsBossDraw": "Defina «Substituição de bosses» como «Bosses aleatórios» ou «Bosses ou inimigos comuns».",
+    "needsBossBothMode": "Defina «Substituição de bosses» como «Bosses ou inimigos comuns».",
+    "needsNormalEnemiesMode": "Defina «Substituir inimigos comuns por» como «Apenas inimigos comuns» ou «Bosses ou inimigos comuns».",
+    "customPoolActive": "Não disponível em conjunto com um conjunto de inimigos personalizado.",
+    "dlcWithFog": "O aleatorizador de névoa inclui sempre as zonas do DLC, por isso esta opção fica ativada enquanto ele estiver ativado.",
+    "warnKeysNeedWorldItems": "A colocação de chaves precisa de «Objetos espalhados pelo mapa»: ative-os, ou o mundo não pode ser criado.",
+    "warnRandomStart": "Um início aleatório precisa de que as portas de névoa comuns ou as portas de névoa de boss sejam aleatorizadas."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Move objetos: o que está espalhado pelo mapa e, se os ativar, ofertas, drops e artigos das lojas.",
+        "what": "O interruptor geral de tudo o que diz respeito a objetos. Quando está desativado, nenhum objeto é movido e nenhuma das opções de objetos faz nada.",
+        "affects": "Objetos do mapa, ofertas de NPC, drops de inimigos, lojas, classes e equipamento iniciais, trajes de NPC, colocação de chaves e dificuldade dos objetos.",
+        "limits": "Só tem efeito juntamente com pelo menos uma das opções abaixo. A colocação de chaves também precisa de «Objetos espalhados pelo mapa»."
+      },
+      "worldItems": {
+        "short": "Baralha o que está no chão, em baús e em cadáveres.",
+        "what": "O conteúdo dos pontos de recolha de objetos colocados nos mapas (o que se apanha do chão, de baús e de cadáveres) é baralhado entre esses locais, pelo que o objeto que se encontra num sítio normalmente não é o que o jogo original lá coloca.",
+        "affects": "Todos os pontos de recolha do mapa, exceto aqueles de que a história depende (esses ficam, a menos que a colocação de chaves esteja ativada). Não altera o que os NPC dão, o que os inimigos largam nem o que as lojas vendem: essas coisas têm as suas próprias opções.",
+        "limits": "A «Colocação de chaves», os «Conjuntos de armadura separados» e as opções de almas precisam desta opção.",
+        "example": "As Caveiras de fascínio que estão na Paróquia dos Mortos-vivos podem aparecer na Biblioteca do Duque."
+      },
+      "progressionLogic": {
+        "short": "Mantém a oferta da Urna do Lorde, a oferta da Chave do selo e os artigos de lojas ligados à história onde o jogo os coloca.",
+        "what": "Enquanto as ofertas de NPC ou as lojas estão baralhadas, as duas ofertas de que a história depende (a Urna do Lorde, dada por Gwynevere, e a Chave do selo) não são adicionadas ao conjunto de objetos, e os artigos de lojas que um evento da história desbloqueia ficam onde estão. Uma lista fixa de artigos seguros, como a Humanidade, continua a ser baralhada.",
+        "affects": "Apenas os conjuntos de ofertas de NPC e de lojas.",
+        "limits": "Não faz nada quando as ofertas de NPC e as lojas estão ambas desativadas. Não é isto que mantém seguras as chaves no mapa: isso é feito pelas regras dos pontos de recolha do mapa e pela colocação de chaves."
+      },
+      "npcGifts": {
+        "short": "Mistura no conjunto de objetos os objetos que os NPC dão.",
+        "what": "Os objetos que os NPC entregam (cerca de vinte ofertas) entram no conjunto de objetos: um NPC pode dar outro objeto e a oferta original pode aparecer noutro sítio.",
+        "affects": "Ofertas dadas por NPC através de conversas ou de eventos.",
+        "limits": "A Urna do Lorde e a Chave do selo ficam como estão enquanto «Proteger ofertas e artigos de progressão» estiver ativada."
+      },
+      "enemyDrops": {
+        "short": "Mistura no conjunto de objetos o que os inimigos largam ao morrer.",
+        "what": "Os objetos que os inimigos podem largar entram no conjunto de objetos: matar um inimigo pode dar outro objeto e o drop original pode aparecer noutro sítio.",
+        "affects": "Drops de objetos dos inimigos (não as almas que dão).",
+        "limits": "Esta opção não altera a probabilidade de um drop. Para isso, use «Drops garantidos de inimigos»."
+      },
+      "guaranteedDrops": {
+        "short": "Faz com que os inimigos que têm drop larguem sempre um dos respetivos objetos.",
+        "what": "As probabilidades de objetos de cada drop de inimigo do jogo são aumentadas proporcionalmente até um total de 100%, pelo que um inimigo com tabela de drops nunca larga nada.",
+        "affects": "Todas as tabelas de drops de inimigos, quer «Drops de inimigos» esteja ativada, quer não. Não altera quais os objetos que estão nas tabelas.",
+        "limits": "Precisa de «Aleatorização de objetos» ativada."
+      },
+      "shops": {
+        "short": "Mistura no conjunto de objetos os artigos das lojas dos NPC.",
+        "what": "Os artigos e o equipamento vendidos pelos mercadores NPC entram no conjunto de objetos: uma loja pode vender outras coisas e o que vendia pode aparecer noutro sítio. As setas, os virotes e os objetos de arremesso continuam a ser artigos das lojas.",
+        "affects": "Os inventários dos mercadores.",
+        "limits": "Os artigos desbloqueados por eventos da história ficam onde estão enquanto «Proteger ofertas e artigos de progressão» estiver ativada. Com «Incluir conteúdo DLC» desativada, os mercadores do DLC são deixados em paz."
+      },
+      "startingClass": {
+        "short": "Dá a cada classe os atributos iniciais de outra classe.",
+        "what": "Os atributos iniciais (nível e atributos) das classes são baralhados entre as classes, pelo que nenhuma fica com os seus.",
+        "affects": "Os atributos com que se começa ao escolher uma classe. O equipamento é uma opção separada.",
+        "limits": "Precisa de «Aleatorização de objetos» ativada.",
+        "example": "O Guerreiro pode começar com os atributos do Feiticeiro."
+      },
+      "startingEquipment": {
+        "short": "Dá a cada classe armas e armaduras iniciais aleatórias.",
+        "what": "Cada classe recebe outras armas (uma arma da mão principal e um objeto da mão esquerda; os Caçadores, Feiticeiros, Piromantes e Clérigos também um objeto especial) e outras quatro peças de armadura. As armas são escolhidas de modo a que a classe as possa usar com os atributos que acaba por ter, e a armadura nunca se repete entre classes.",
+        "affects": "O equipamento inicial de todas as classes (apanhado no Asilo dos Mortos-vivos do Norte).",
+        "limits": "O tipo de armas depende de «Tipos de arma iniciais». Funciona com ou sem «Atributos iniciais das classes».",
+        "example": "O Guerreiro pode começar com outras armas e outras armaduras que não as habituais."
+      },
+      "startingItems": {
+        "short": "Escolhe que armas e escudos o equipamento inicial pode conter.",
+        "what": "Só é usada quando «Equipamento inicial» está ativado. Decide o grau de exigência da arma da mão principal (o que a classe consegue usar com uma mão ou com as duas, com a sua própria Força) e se a mão esquerda tem um escudo ou pode ter uma arma.",
+        "affects": "As armas e os escudos escolhidos para o equipamento inicial das classes.",
+        "limits": "Desativada até «Equipamento inicial» estar ativado: sozinha, não altera nada.",
+        "choices": {
+          "shield-1h": "Arma principal que se pode usar com uma mão com a Força da classe e um escudo na mão esquerda.",
+          "shield-2h": "A arma principal pode precisar de duas mãos (até 1,5 vezes a Força da classe) e um escudo na mão esquerda.",
+          "mixed-pool": "Como acima, mas a mão esquerda pode ter qualquer arma que a classe consiga usar, não apenas um escudo."
+        }
+      },
+      "keyPlacement": {
+        "short": "Decide se as chaves que dão acesso às zonas são movidas.",
+        "what": "As chaves são os objetos de que o jogo precisa para progredir (por exemplo a Chave da seção inferior, a Chave-mestra e o Brasão de Artorias). Os modos movem-nas para outros pontos de recolha do mapa e verificam o resultado, para que todas as zonas continuem alcançáveis e seja possível chegar ao Altar do Elo de Fogo.",
+        "affects": "A colocação dos objetos-chave. A «Dificuldade dos objetos», a «Colocação da Urna do Lorde» e a «Colocação das Almas de Lorde» assentam nela.",
+        "limits": "Precisa de «Objetos espalhados pelo mapa». O «Race Mode +» tem sempre a dificuldade «Justa». Com o aleatorizador de névoa ativado, o «Race Mode +» é gerado como «Race Mode».",
+        "choices": {
+          "vanilla": "Todas as chaves ficam onde o jogo as coloca.",
+          "shuffled": "As chaves mudam para outros pontos de recolha; uma verificação de segurança mantém o mundo possível de concluir.",
+          "race": "Como «Baralhada», mas as chaves e os braseiros ficam apenas em recompensas de boss, baús e nos locais onde as chaves costumam estar. Bom para corridas.",
+          "race-plus": "Como «Race Mode», mas o mundo pode exigir skips e glitches (o skip do Demônio-cabra, o skip do selo...); sem eles pode ficar-se preso."
+        }
+      },
+      "lordvessel": {
+        "short": "Move a Urna do Lorde para outro ponto de recolha.",
+        "what": "A Urna do Lorde entra na baralhação das chaves: fica noutro ponto de recolha do mapa e Gwynevere entrega, em vez dela, outro objeto do conjunto. O Altar do Elo de Fogo continua a precisar da Urna do Lorde no inventário.",
+        "affects": "A Urna do Lorde e a oferta de Gwynevere.",
+        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com as portas de névoa douradas do aleatorizador de névoa."
+      },
+      "lordSouls": {
+        "short": "Move as quatro Almas de Lorde para outros pontos de recolha.",
+        "what": "As quatro Almas de Lorde (Berço do Caos, Nito, Seath e os Quatro Reis) entram na baralhação das chaves e podem ser encontradas noutro lugar. São recompensas de boss, por isso os combates em si ficam onde estão.",
+        "affects": "Os pontos de recolha das Almas de Lorde e os objetos que lá ficam em vez delas.",
+        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com «Exigir Almas de Lorde» do aleatorizador de névoa."
+      },
+      "difficulty": {
+        "short": "Com que força os bons objetos são mantidos afastados dos locais fáceis.",
+        "what": "Só decide qual dos locais permitidos um objeto prefere; nunca pode tornar impossível concluir um mundo. «Justa» coloca os objetos em qualquer lugar com a mesma probabilidade. «Injusta» mantém os objetos desejáveis fora de vista. «Muito injusta» esconde-os e raramente os coloca em zonas iniciais. O DS1TR classifica objetos e locais segundo regras próprias, a partir dos dados do jogo, pelo que apenas se aproxima da ferramenta original.",
+        "affects": "Onde os objetos são colocados nos conjuntos que ativou (mapa, ofertas, drops, lojas).",
+        "limits": "O Race Mode + usa sempre a dificuldade «Justa».",
+        "choices": {
+          "fair": "Os objetos têm a mesma probabilidade de ser colocados em qualquer lugar.",
+          "unfair": "Os objetos desejáveis não são colocados à vista.",
+          "very-unfair": "Os objetos desejáveis ficam escondidos e raramente estão em zonas iniciais."
+        }
+      },
+      "soulItems": {
+        "short": "O que acontece às almas e às almas de boss como objetos.",
+        "what": "As almas que se podem apanhar (Alma de Morto-Vivo perdido e outras) e as almas de boss também são objetos. Normalmente são baralhadas como qualquer outro objeto.",
+        "affects": "Objetos de alma nos conjuntos que ativou (mapa, ofertas, drops).",
+        "limits": "Precisa de pelo menos uma destas: «Objetos espalhados pelo mapa», «Ofertas de NPC», «Drops de inimigos».",
+        "choices": {
+          "shuffled": "As almas são baralhadas como qualquer outro objeto.",
+          "replaced": "As almas menores (da Alma de Morto-Vivo perdido à Alma de grande herói) tornam-se outros consumíveis antes da baralhação.",
+          "transposed": "As almas de boss entram no conjunto e cada uma tem 75% de probabilidade de se tornar uma arma feita dessa alma."
+        }
+      },
+      "fashionSouls": {
+        "short": "Ativado: as peças de armadura são encontradas separadamente. Desativado: os conjuntos de armadura completos ficam juntos.",
+        "what": "Ativado, cada peça de armadura é baralhada por si, pelo que um conjunto pode ficar espalhado por muitos locais. Desativado, os conjuntos de armadura normais encontrados no mapa são trocados como conjuntos completos entre locais que têm um conjunto.",
+        "affects": "A armadura encontrada no mapa.",
+        "limits": "Precisa de «Objetos espalhados pelo mapa». Também altera a forma como os trajes de NPC são misturados quando «Trajes de NPC» está ativado.",
+        "example": "Desativado: o Vestido antiquado, os Manguitos antiquados e a Saia antiquada, que estão juntos no Jardim da Raiz Negra, ficam juntos como um só conjunto noutro local."
+      },
+      "laundromat": {
+        "short": "Os NPC usam peças de armadura que outros NPC usam.",
+        "what": "As personagens NPC usam peças de armadura que outros NPC já usam, em vez dos seus conjuntos habituais. Só mudam o aspeto e os atributos da armadura. Com «Conjuntos de armadura separados» desativado, cada NPC usa um conjunto completo; ativado, as peças são misturadas. As versões dos NPC em estado de Vazio mantêm o seu aspeto.",
+        "affects": "O aspeto dos NPC. Nada do que se pode apanhar muda.",
+        "limits": "Precisa de «Aleatorização de objetos» ativada."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Substitui inimigos do mapa por outros inimigos e bosses.",
+        "what": "O interruptor geral de tudo o que diz respeito a inimigos e bosses. Quando está desativado, nenhum inimigo nem boss é alterado.",
+        "affects": "Inimigos comuns, bosses e todas as respetivas opções.",
+        "limits": "A «Aleatorização de bosses» é um interruptor separado, abaixo deste."
+      },
+      "regular": {
+        "short": "Substitui inimigos comuns por outros inimigos.",
+        "what": "Os inimigos comuns (os que não são bosses) são substituídos de acordo com o modo de colocação e as opções abaixo.",
+        "affects": "Todos os inimigos comuns do jogo.",
+        "limits": "Precisa de «Aleatorização de inimigos» ativada."
+      },
+      "scaling": {
+        "short": "Quão forte é um inimigo substituído.",
+        "what": "Quando um inimigo é substituído, isto decide se o novo inimigo mantém a sua própria vida e o seu próprio dano ou assume os do inimigo que substituiu.",
+        "affects": "Os multiplicadores de vida e de dano dos inimigos substituídos.",
+        "limits": "Precisa de «Aleatorização de inimigos» ativada.",
+        "choices": {
+          "vanilla": "O novo inimigo mantém a sua própria força, pelo que um inimigo forte pode aparecer numa zona inicial.",
+          "area": "O novo inimigo assume a força do inimigo que ali estava antes.",
+          "progressive": "Nesta versão, idêntica a «Por zona» (os ficheiros do jogo gerados são exatamente iguais, byte a byte)."
+        }
+      },
+      "algorithm": {
+        "short": "Como os substitutos são escolhidos.",
+        "what": "«Escolher um substituto para cada posição»: cada posição de inimigo escolhe independentemente um substituto compatível, o que ativa a probabilidade de substituição, a correspondência, a dificuldade, a substituição por tipo, o conjunto personalizado e as opções de bosses; um tipo pode repetir-se. «Baralhar os inimigos existentes»: o modo clássico, baralha os inimigos que existem entre locais mantendo as suas quantidades; reproduz sementes antigas.",
+        "affects": "Todas as opções das secções de inimigos e de bosses que precisam do modo de colocação.",
+        "limits": "Ao alterá-lo, as opções que dependem dele são repostas para os valores habituais desse modo de colocação.",
+        "choices": {
+          "sampling-v1": "Cada posição escolhe independentemente um substituto compatível (recomendado). Ativa as opções abaixo.",
+          "permutation-v1": "Baralha os inimigos existentes entre locais, mantendo as suas quantidades. Reproduz sementes antigas."
+        }
+      },
+      "replacementChance": {
+        "short": "Com que probabilidade cada posição de inimigo chega sequer a ser substituída.",
+        "what": "A probabilidade de uma posição de inimigo comum participar na substituição. É decidida uma vez para cada posição (uma vez para cada tipo com «Substituir por tipo»), antes de tudo o resto, e não depende do que a posição receberia. 100% significa que todas as posições participam; se depois mudam ou não depende das outras opções (com «Apenas bosses», uma posição só fica como está quando um boss não cabe lá). Os inimigos comuns grandes (Titanite Demons, Drakes, Bounding Demons, as hydras e a Mass of Souls) participam com a mesma probabilidade, cada um como uma só posição juntamente com todas as suas partes; a 0%, nenhum deles muda.",
+        "affects": "Quantos inimigos comuns ficam como no jogo original.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição». O limite de 30 modelos de inimigo por mapa nunca piora."
+      },
+      "normalReplacement": {
+        "short": "O que as posições de inimigos comuns recebem.",
+        "what": "Decide o que recebe uma posição de inimigo comum que participa (ver «Probabilidade de substituição»): apenas inimigos comuns, apenas bosses ou qualquer um dos dois. Um boss numa posição comum anda pelo mapa como um inimigo comum (um boss errante): não tem barra de vida de boss, porta de névoa nem recompensa do combate, e larga apenas uma parte das suas almas («Almas dos bosses errantes»). Os bosses que precisam da sua própria arena (Berço do Caos, Alastramento Incessante, Gwyndolin Sol Negro, Gwyn, Lorde das Cinzas) e os bosses com vários corpos nunca aparecem aí.",
+        "affects": "As posições de inimigos comuns, incluindo os inimigos comuns grandes, como os Titanite Demons e os Drakes. As opções dos bosses errantes dependem desta.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição». Com «Apenas bosses», uma posição só fica como está, e nunca recebe um inimigo comum em seu lugar, quando um boss não pode lá estar: a posição está protegida (alguns inimigos passivos, controlados por script ou fantasmas), o inimigo é grande e feito de várias partes (as hydras, as Gárgulas de Anor Londo, o Hellkite da ponte, a Mass of Souls), «Tamanho dos substitutos» é «Só onde caibam» e nenhum boss cabe, o Asilo dos Mortos-vivos com um modo de correspondência com «Asilo fácil», as regras de correspondência ou «Sem substituição pelo mesmo tipo» não deixam nenhum boss, ou o mapa carregaria mais de cerca de 30 modelos diferentes (os bosses que já estão no mapa são reutilizados, pelo que isto raramente importa). Não há limite para o número de bosses num mapa e o mesmo boss pode aparecer muitas vezes.",
+        "choices": {
+          "none": "As posições de inimigos comuns não são substituídas, nem as dos grandes (Titanite Demons, Drakes, Bounding Demons, hydras, a Mass of Souls).",
+          "normals": "Só participam inimigos comuns (a substituição habitual).",
+          "bosses": "Todos os inimigos comuns escolhidos para substituição recebem um boss, tantos quantas as posições, o mesmo boss as vezes que sair. Uma posição que não pode receber um boss em segurança fica como está.",
+          "both": "Cada posição que participa recebe um boss com a probabilidade definida na secção dos bosses; caso contrário, recebe um inimigo comum. A 100%, é oferecido um boss a todas as posições que participam; uma posição que não o pode receber mantém o inimigo comum escolhido para ela."
+        }
+      },
+      "fit": {
+        "short": "Se um substituto pode ser maior do que a posição em que está.",
+        "what": "«Só onde caibam» nunca coloca um inimigo numa posição mais pequena do que ele; com «Apenas bosses», uma posição demasiado pequena para qualquer boss fica como está. «Em qualquer lugar» permite qualquer tamanho, com maior risco de os inimigos atravessarem paredes ou ficarem presos.",
+        "affects": "Que substitutos uma posição pode receber.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição».",
+        "choices": {
+          "fits": "Um substituto nunca é maior do que a posição.",
+          "anywhere": "Qualquer tamanho pode ficar em qualquer lugar.",
+          "anywhere-except-npcs": "Para inimigos comuns, igual a «Em qualquer lugar» (só difere nas posições de NPC, que nunca são substituídas)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Se os substitutos seguem a dificuldade do local.",
+        "what": "Curva de dificuldade: um inimigo comum é substituído por outro de dificuldade comparável (o quanto pode diferir é definido pelo rigor). Aleatória: qualquer inimigo em qualquer lugar. Asilo fácil (um modificador dos dois modos anteriores): as posições comuns do Asilo dos Mortos-vivos recebem apenas os candidatos mais fáceis, e todos os outros mapas seguem o modo com que é combinado. Os bosses nunca estão entre os candidatos mais fáceis, pelo que, com «Apenas bosses», o Asilo dos Mortos-vivos fica como está (e também não recebe inimigos comuns). O DS1TR deduz as classes de dificuldade a partir das zonas e da vida dos inimigos, pelo que apenas aproximam as originais.",
+        "affects": "Que inimigo pode estar em cada lugar.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição».",
+        "choices": {
+          "curve-easy-asylum": "Dificuldade comparável e apenas os inimigos mais fáceis no Asilo.",
+          "curve": "Dificuldade comparável em todas as zonas.",
+          "random-easy-asylum": "Qualquer inimigo em qualquer lugar, exceto que o Asilo recebe apenas os mais fáceis.",
+          "random": "Qualquer inimigo em qualquer lugar, também no Asilo."
+        }
+      },
+      "strictness": {
+        "short": "Quão longe da dificuldade original pode estar um substituto.",
+        "what": "Usada pelos modos de dificuldade comparável. «Rigorosa»: sobretudo a mesma classe de dificuldade, os inimigos mais difíceis são raros. «Algo flexível»: os inimigos mais difíceis aparecem com mais frequência. «Muito flexível»: qualquer dificuldade pode aparecer em qualquer lugar.",
+        "affects": "A dificuldade dos inimigos em cada zona.",
+        "limits": "Só é usada com um modo de dificuldade comparável.",
+        "choices": {
+          "strict": "Sobretudo a mesma dificuldade; os mais difíceis são raros.",
+          "loose": "Os inimigos mais difíceis aparecem com mais frequência.",
+          "very-loose": "Qualquer dificuldade pode aparecer em qualquer lugar."
+        }
+      },
+      "typeReplacement": {
+        "short": "Substitui todos os inimigos de um tipo num mapa pelo mesmo tipo novo.",
+        "what": "Com «O mesmo substituto para cada tipo», todos os inimigos de um tipo num mapa (todos os Vazios da Paróquia dos Mortos-vivos) passam a ser o mesmo tipo novo, e dois tipos num mesmo mapa nunca recebem o mesmo substituto. A probabilidade de substituição aplica-se então ao tipo. Com bosses em posições comuns, esta escolha dá o mesmo boss a todos os inimigos de um tipo; a exceção («Igual, exceto bosses errantes») deixa cada posição sortear o seu próprio boss.",
+        "affects": "Quão uniformes parecem os inimigos de um mapa.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição».",
+        "example": "Todos os Vazios da Paróquia passam a ser Balder Knights.",
+        "choices": {
+          "enabled": "Todos os inimigos de um tipo num mapa recebem o mesmo substituto.",
+          "enabled-except-roaming-bosses": "Como «O mesmo substituto para cada tipo», mas cada posição que recebe um boss errante sorteia o seu próprio boss.",
+          "disabled": "Cada posição é substituída de forma independente."
+        }
+      },
+      "customPool": {
+        "short": "Limita que inimigos podem ser usados como substitutos.",
+        "what": "Escolha os inimigos comuns que o algoritmo pode colocar. Os inimigos que não selecionar nunca são retirados dos seus lugares; apenas não são usados como substitutos noutros sítios.",
+        "affects": "O conjunto de candidatos a substitutos para inimigos comuns.",
+        "limits": "Só é usada com o modo de colocação «Escolher um substituto para cada posição». Escolher um conjunto personalizado desativa a opção «NPC hostis»."
+      },
+      "bosses": {
+        "short": "Substitui bosses por outros bosses.",
+        "what": "Os bosses são substituídos de acordo com «Substituição de bosses». Alguns combates de boss (os dragões, os bosses com vários corpos) só são trocados como grupos inteiros.",
+        "affects": "Todos os combates de boss.",
+        "limits": "Precisa de «Aleatorização de inimigos» ativada."
+      },
+      "bossReplacement": {
+        "short": "Como as arenas dos bosses são preenchidas.",
+        "what": "«Baralhar entre arenas» troca os bosses entre as arenas dos bosses. «Bosses aleatórios» deixa cada arena de boss de corpo único sortear o seu próprio substituto, pelo que um boss pode aparecer mais do que uma vez. As duas opções com inimigos comuns deixam um inimigo comum servir de corpo a três combates iniciais (Demônio do Asilo, Demônio-touro, Demônio-cabra): o combate continua a ser do boss (a sua barra de vida e o seu nome, a sua porta de névoa, o que desbloqueia e as suas recompensas) e o inimigo comum nunca regressa.",
+        "affects": "Que boss ou inimigo aparece em cada arena de boss. Os dragões, Seath, Priscilla, o Guardião do Santuário, as Gárgulas do Sino e o Demônio-centopéia mantêm a baralhação clássica.",
+        "limits": "Precisa de «Aleatorização de bosses» e do modo de colocação «Escolher um substituto para cada posição». Gwyn, Lorde das Cinzas segue a opção «Gwyn, Lorde das Cinzas como boss de substituição».",
+        "choices": {
+          "classic": "Os bosses são baralhados entre as arenas, como nas versões anteriores.",
+          "bosses": "Cada arena sorteia o seu próprio boss; um boss pode aparecer mais do que uma vez.",
+          "normals": "Os três combates iniciais recebem um inimigo comum como corpo; todos os outros bosses continuam a ser eles próprios.",
+          "both": "Esses três combates podem receber um inimigo comum; todas as outras arenas recebem um boss aleatório."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Com que frequência uma arena de boss compatível recebe um inimigo comum em vez de um boss.",
+        "what": "Controla a probabilidade de uma arena de boss elegível receber um inimigo comum em vez de um boss aleatorizado.",
+        "affects": "Apenas os combates compatíveis com o Demônio do Asilo, o Demônio-touro e o Demônio-cabra. As outras arenas de boss continuam a receber bosses aleatorizados.",
+        "important": "Mesmo quando aparece um inimigo comum, o combate continua a funcionar como um combate de boss, incluindo as mecânicas relevantes da arena.",
+        "limits": "Requer que o modo de substituição de bosses permita bosses e inimigos comuns («Substituição de bosses» definida como «Bosses ou inimigos comuns»).",
+        "example": "A 10%, cada arena de boss compatível tem 10% de probabilidade de receber um inimigo comum e 90% de probabilidade de receber um boss aleatorizado."
+      },
+      "uniqueBosses": {
+        "short": "Cada boss é usado uma vez antes de qualquer boss aparecer uma segunda vez.",
+        "what": "Todos os bosses do conjunto são colocados uma vez antes de qualquer boss ser usado outra vez.",
+        "affects": "Os bosses sorteados para as arenas de boss.",
+        "limits": "Precisa de «Substituição de bosses» definida como «Bosses aleatórios» ou «Bosses ou inimigos comuns»."
+      },
+      "bossChanceNormal": {
+        "short": "Com que frequência uma posição de inimigo comum recebe um boss em vez de um inimigo comum.",
+        "what": "Controla a probabilidade de uma posição de inimigo comum receber um boss em vez de outro inimigo comum.",
+        "affects": "As posições de inimigos comuns.",
+        "limits": "Requer o modo que permite que os inimigos comuns sejam substituídos por bosses ou por inimigos comuns («Substituir inimigos comuns por» definida como «Bosses ou inimigos comuns»). A percentagem é uma probabilidade, não uma proporção final garantida: o tamanho, a dificuldade e os limites de modelos podem impedir algumas substituições.",
+        "example": "A 10%, cada posição de inimigo comum elegível tem 10% de probabilidade de receber um boss. Caso contrário, é escolhido um inimigo comum."
+      },
+      "roamingSouls": {
+        "short": "Quantas almas dá um boss errante.",
+        "what": "A parte das almas que um boss dá na sua própria arena e que larga quando está numa posição de inimigo comum.",
+        "affects": "As almas largadas pelos bosses errantes.",
+        "limits": "Precisa de «Substituir inimigos comuns por» definida como «Apenas bosses» ou «Bosses ou inimigos comuns».",
+        "example": "50%: um boss que dá 10 000 almas na sua arena dá 5000 como boss errante."
+      },
+      "roamingDead": {
+        "short": "Um boss errante não volta depois de derrotado.",
+        "what": "Ativado: um boss numa posição comum não volta depois de se descansar ou de a zona ser reiniciada (testado no jogo: ficou morto). Desativado: volta como um inimigo comum (escrito nos dados do jogo; ainda não confirmado numa partida).",
+        "affects": "Se os bosses errantes reaparecem.",
+        "limits": "Precisa de «Substituir inimigos comuns por» definida como «Apenas bosses» ou «Bosses ou inimigos comuns»."
+      },
+      "mimics": {
+        "short": "Desativado: os Mimics ficam onde estão e não são usados noutro sítio.",
+        "what": "Ativado, os Mimics são substituídos como os outros inimigos e podem aparecer noutros locais. Desativado, as nove posições de Mimic mantêm o seu Mimic e nenhum Mimic é colocado noutro lugar.",
+        "affects": "As nove posições de Mimic.",
+        "limits": "Precisa de «Inimigos comuns» ativada."
+      },
+      "hostileNpcs": {
+        "short": "O Undead Merchant, Andre e Vamos podem aparecer como inimigos.",
+        "what": "O Undead Merchant, Andre of Astora e Vamos podem ocupar o lugar de inimigos comuns como combatentes hostis. Os NPC verdadeiros nunca são tocados e nada do que vendem ou ensinam muda.",
+        "affects": "As posições de inimigos comuns (no máximo doze NPC hostis por mapa).",
+        "limits": "Precisa do modo de colocação «Escolher um substituto para cada posição» com «Substituir inimigos comuns por» definida como «Apenas inimigos comuns» ou «Bosses ou inimigos comuns». Não está disponível com um conjunto de inimigos personalizado."
+      },
+      "mosquitoes": {
+        "short": "Desativado: os seis mosquitos do pântano que reaparecem ficam no sítio.",
+        "what": "Ativado, os seis mosquitos que reaparecem no pântano da Cidade das Moléstias são substituídos como os outros inimigos. Desativado, ficam onde estão e não são usados noutro lugar.",
+        "affects": "Apenas esses seis mosquitos.",
+        "limits": "Precisa de «Inimigos comuns» ativada."
+      },
+      "sameEnemy": {
+        "short": "Nenhum inimigo comum é substituído por um inimigo do seu próprio tipo.",
+        "what": "Um inimigo comum nunca é substituído por um inimigo do seu próprio tipo. Os bosses nunca são substituídos pelo mesmo boss, de qualquer forma.",
+        "affects": "As posições de inimigos comuns.",
+        "limits": "Precisa de «Inimigos comuns» ativada.",
+        "example": "Um Vazio nunca se torna um Vazio."
+      },
+      "pinwheel": {
+        "short": "O boss Catavento fica e os seus clones são substituídos.",
+        "what": "Ativado: o Catavento principal nas Catacumbas não é substituído nem é usado como boss noutro sítio; os seus catorze clones de um só golpe são substituídos por inimigos comuns com a vida normal. Desativado: o Catavento principal é substituído como qualquer boss e os seus clones ficam de fora.",
+        "affects": "O combate do Catavento nas Catacumbas.",
+        "limits": "Precisa de «Inimigos comuns» ativada."
+      },
+      "gargoyle": {
+        "short": "O que acontece à segunda Gárgula do Sino.",
+        "what": "A segunda Gárgula do Sino junta-se ao combate quando a primeira está com 60% de vida.",
+        "affects": "O combate das Gárgulas do Sino no telhado da Paróquia dos Mortos-vivos.",
+        "limits": "Precisa de «Aleatorização de bosses» ativada.",
+        "choices": {
+          "replace": "A segunda Gárgula do Sino torna-se um boss sorteado de forma independente.",
+          "keep": "A segunda Gárgula do Sino continua a ser uma Gárgula do Sino.",
+          "single-boss": "O comportamento anterior do DS1TR: a Gárgula extra é removida, pelo que o combate tem um só boss."
+        }
+      },
+      "gwyn": {
+        "short": "Quão raramente Gwyn, Lorde das Cinzas aparece como boss de substituição.",
+        "what": "A probabilidade de Gwyn, Lorde das Cinzas ser rejeitado quando um boss é sorteado como substituto (também na Fornalha da Primeira Chama): «Raro» 85%, «Menos raro» 60%. Não altera nada no próprio Gwyn, apenas a frequência com que é escolhido.",
+        "affects": "Os sorteios de bosses.",
+        "limits": "Precisa de «Aleatorização de bosses» ativada.",
+        "choices": {
+          "strong": "Gwyn é rejeitado 85% das vezes.",
+          "medium": "Gwyn é rejeitado 60% das vezes.",
+          "none": "Gwyn nunca é rejeitado."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mistura as ligações entre zonas.",
+        "what": "Aleatoriza para onde leva cada porta de névoa, teletransporte e passagem, para que o mapa fique ligado de uma forma nova. O mundo é gerado de modo a poder continuar a ser concluído.",
+        "affects": "Portas de névoa, teletransportes e a ordem pela qual se chega às zonas.",
+        "limits": "Inclui sempre as zonas do DLC, pelo que o conteúdo DLC não pode ser desativado enquanto esta opção estiver ativada."
+      },
+      "traversable": {
+        "short": "As portas de névoa comuns entre zonas levam a outro lado.",
+        "what": "As portas de névoa que se atravessam entre zonas (não as das arenas de boss) são aleatorizadas: ao atravessar uma, pode chegar-se a um local diferente.",
+        "affects": "As portas de névoa comuns.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "bossFogs": {
+        "short": "As portas de névoa das arenas de boss levam a outro lado.",
+        "what": "As portas de névoa à entrada e à saída das arenas de boss são aleatorizadas: uma arena de boss pode ser alcançada a partir de outros locais e levar a eles.",
+        "affects": "As portas de névoa dos combates de boss.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "warps": {
+        "short": "Os teletransportes entre locais levam a outro lado.",
+        "what": "Os teletransportes existentes entre locais (como os transportes dos corvos) são aleatorizados. Com «Portas de névoa desemparelhadas» desativado, os teletransportes são emparelhados para poderem ser usados nos dois sentidos.",
+        "affects": "Os teletransportes entre locais.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "majorPvp": {
+        "short": "Portas de névoa principais em locais que o aleatorizador de névoa marca como PvP.",
+        "what": "Nos dados do aleatorizador de névoa, algumas portas de névoa estão marcadas como portas PvP e algumas delas como principais (por exemplo, entre o Santuário do Elo de Fogo e o Burgo dos Mortos-vivos). Desativado, essas portas ficam onde estão e não são misturadas; ativado, participam na aleatorização como as outras portas.",
+        "affects": "As portas de névoa marcadas como PvP principais nos dados do aleatorizador de névoa.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "minorPvp": {
+        "short": "Portas de névoa secundárias em locais que o aleatorizador de névoa marca como PvP.",
+        "what": "As restantes portas de névoa marcadas como portas PvP nos dados do aleatorizador de névoa. Desativado, ficam onde estão e não são misturadas; ativado, participam na aleatorização.",
+        "affects": "As portas de névoa marcadas como PvP secundárias nos dados do aleatorizador de névoa.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "lordvesselGates": {
+        "short": "As portas de névoa douradas que precisam da Urna do Lorde também são misturadas.",
+        "what": "As portas de névoa douradas que a Urna do Lorde abre (por exemplo na Tumba dos Gigantes, nas Ruínas do Demônio e na Biblioteca do Duque). Desativado, ficam onde estão e continuam a precisar da Urna do Lorde. Ativado, participam na aleatorização como as outras portas.",
+        "affects": "As portas de névoa douradas.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Não tem relação com a «Colocação da Urna do Lorde»."
+      },
+      "randomStart": {
+        "short": "Um novo jogo começa noutro local que não o Asilo dos Mortos-vivos.",
+        "what": "Um novo jogo começa num de dezasseis pontos de partida (por exemplo o Santuário do Elo de Fogo, a Paróquia dos Mortos-vivos, o Jardim da Raiz Negra, Anor Londo, o Mundo da Pintura de Ariamis) em vez do Asilo dos Mortos-vivos do Norte.",
+        "affects": "Onde começa um novo jogo.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada e de portas de névoa comuns ou portas de névoa de boss aleatorizadas."
+      },
+      "disconnected": {
+        "short": "Atravessar uma porta e voltar atrás não leva de volta ao local onde se estava.",
+        "what": "Normalmente os dois lados de uma porta de névoa estão emparelhados, pelo que voltar atrás leva ao local de onde se veio. Com esta opção os dois lados são aleatorizados de forma independente, pelo que uma porta por onde se entrou pode levar a outro sítio quando se volta atrás.",
+        "affects": "Como as portas de névoa se ligam.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "noFall": {
+        "short": "Altera os eventos do chão da arena do Berço do Caos.",
+        "what": "O aleatorizador de névoa substitui dois eventos do chão do mapa do Berço do Caos pelas suas próprias versões, para que o jogador não caia (o nome da opção no aleatorizador de névoa é No-Fall Bed of Chaos).",
+        "affects": "A arena do Berço do Caos.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "scaling": {
+        "short": "A força dos inimigos e dos bosses acompanha a distância da zona ao início.",
+        "what": "A vida e o dano dos inimigos e dos bosses de uma zona são ajustados consoante a distância a que essa zona fica do início, em comparação com o jogo original, pelo que uma zona que surge mais cedo é mais fácil e uma que surge mais tarde é mais difícil. As zonas que surgem cedo no jogo original não são tornadas mais fáceis.",
+        "affects": "A força dos inimigos e dos bosses em todas as zonas.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Separada do «Ajuste da força dos inimigos» do aleatorizador de inimigos."
+      },
+      "glitched": {
+        "short": "O mundo pode exigir skips e glitches para ser concluído.",
+        "what": "As ligações que o aleatorizador de névoa marca como «difíceis» (skips e glitches) contam como utilizáveis quando verifica se o mundo pode ser concluído, pelo que um mundo pode só ser possível de concluir com eles.",
+        "affects": "Como o aleatorizador de névoa decide que um mundo pode ser concluído.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Sem ela, não se assume nenhum skip."
+      },
+      "requireLordSouls": {
+        "short": "A Fornalha da Primeira Chama fica no fim e precisa das Almas de Lorde.",
+        "what": "Ativado: as entradas da Fornalha da Primeira Chama não são aleatorizadas, pelo que a Fornalha continua a ser o último local do mundo gerado. Desativado: as suas entradas também são aleatorizadas. (Na lógica do mundo, a subida até Gwyn, Lorde das Cinzas precisa da Urna do Lorde e das quatro Almas de Lorde: Berço do Caos, Nito, Seath e os Quatro Reis.)",
+        "affects": "O fim do jogo.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Não tem relação com a «Colocação das Almas de Lorde»."
+      },
+      "pacifist": {
+        "short": "Remove a condição de «boss derrotado» para sair de uma arena de boss.",
+        "what": "Nos teletransportes que o aleatorizador de névoa cria para as saídas das arenas de boss, as duas flags que ligam a saída à derrota do boss são limpas. O objetivo da opção é permitir sair de uma arena de boss sem vencer o combate.",
+        "affects": "As saídas das arenas de boss.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      },
+      "gameLanguage": {
+        "short": "A pasta de idioma onde são escritas as mensagens extra do aleatorizador de névoa.",
+        "what": "O aleatorizador de névoa acrescenta algumas mensagens de evento ao jogo. São escritas na pasta de idioma que escolher aqui, por isso escolha o idioma em que o seu jogo funciona. Faz parte do mundo e do respetivo código de semente, e é independente do idioma desta aplicação.",
+        "affects": "Apenas as mensagens acrescentadas pelo aleatorizador de névoa.",
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Inclui na aleatorização as zonas, inimigos, bosses e objetos do DLC.",
+        "what": "Ativado: o conteúdo de Artorias of the Abyss participa na aleatorização. Desativado: as suas zonas, inimigos, bosses, objetos, mercadores e ofertas de NPC ficam de fora; o próprio DLC continua no seu jogo exatamente como está e apenas não é aleatorizado.",
+        "affects": "Tudo o que pertence ao mapa do DLC.",
+        "limits": "Não pode ser desativada enquanto o aleatorizador de névoa estiver ativado: inclui sempre as zonas do DLC."
+      },
+      "spoiler": {
+        "short": "Guarda um ficheiro de texto com a lista completa do que foi aleatorizado.",
+        "what": "Escreve um ficheiro de texto com cada objeto, inimigo, boss, oferta, drop e loja que foi alterado, e onde estava antes e depois. A folha de pistas funciona sem ele. O ficheiro pode ser lido no «Histórico de execuções».",
+        "affects": "Apenas se este ficheiro é guardado. Revela o mundo: abra-o só se quiser saber.",
+        "limits": "Não lista as ligações do aleatorizador de névoa."
+      }
+    }
+  }
+}

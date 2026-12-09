@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "Itens e inimigos", "fog": "Randomizador de névoa" },
+  "modes": { "source": "código-fonte", "executable": "programa", "missing": "ausente" },
+  "details": {
+    "ready": "Arquivos de runtime empacotados detectados.",
+    "source": "Código-fonte detectado; a ponte do adaptador não está pronta neste workspace.",
+    "executable": "Executável detectado; a ponte não está pronta neste workspace.",
+    "missing": "Faltam arquivos do mecanismo; reinstale o aplicativo para desktop."
+  },
+  "labels": {
+    "items": "Itens",
+    "soulItems": "Itens de alma",
+    "keyItems": "Itens-chave",
+    "lordvessel": "Urna do Lorde",
+    "lordSouls": "Almas de Lorde",
+    "itemDifficulty": "Dificuldade dos itens",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Distribuição de inimigos",
+    "enemiesAndBosses": "Inimigos e chefes",
+    "fogRandomizer": "Randomizador de névoa"
+  },
+  "pools": { "worldItems": "itens do mapa", "npcGifts": "presentes de NPCs", "enemyDrops": "drops de inimigos", "shops": "lojas" },
+  "values": {
+    "notRandomized": "não randomizado",
+    "itemsShuffled": "embaralhados: {{pools}}",
+    "itemsExtrasOnly": "somente os extras selecionados (nenhum pool de itens está ativado)",
+    "souls": {
+      "noEffect": "sem efeito (ative itens do mapa, presentes de NPCs ou drops de inimigos)",
+      "shuffled": "Embaralhados (as almas menores se movem com os outros itens; as almas de chefe ficam com seus chefes)",
+      "replaced": "Substituídos (as almas menores viram outros consumíveis)",
+      "transposed": "Transpostos (as almas de chefe entram no pool de itens; cada uma tem 75% de chance de virar uma arma feita dessa alma)"
+    },
+    "keys": {
+      "vanilla": "ficam onde o jogo as coloca (os itens de progressão são protegidos)",
+      "shuffled": "Embaralhadas (colocadas por um preenchimento com verificação de segurança sobre o grafo do mapa: todas as áreas continuam alcançáveis e o Altar do Elo de Fogo pode ser alcançado; presentes, lojas e drops nunca guardam uma chave)",
+      "race": "Race Mode (as chaves e os braseiros ficam apenas em recompensas de chefes, em baús e nos lugares onde as chaves normalmente estão; vale a mesma verificação de segurança)",
+      "race-plus": "Race Mode + (como o Race Mode, mas o mundo pode exigir skips e glitches, como o skip do Demônio-cabra ou o skip do selo, para ser concluído; sem eles, é possível ficar preso)"
+    },
+    "vessel": {
+      "vanilla": "fica onde o jogo a coloca (dada por Gwynevere)",
+      "shuffled": "embaralhada com as chaves (Gwynevere então entrega outro item do pool)"
+    },
+    "lordSouls": {
+      "vanilla": "ficam onde o jogo as coloca (as recompensas dos quatro Lordes)",
+      "shuffled": "embaralhadas com as chaves (as quatro recompensas vão para outros locais de item, e os Lordes largam outros itens)"
+    },
+    "difficulty": {
+      "fair": "Justa (os itens têm a mesma chance de ficar em qualquer lugar)",
+      "unfair": "Injusta (os itens desejáveis não ficam à vista)",
+      "very-unfair": "Muito injusta (os itens desejáveis ficam escondidos e raramente nas áreas iniciais)"
+    },
+    "laundromatOn": "ativado (os NPCs usam peças de armadura que outros NPCs usam; mudam apenas a aparência e os atributos de armadura)",
+    "placement": {
+      "sampling": "Amostragem (cada ponto escolhe um substituto compatível)",
+      "permutation": "Permutação clássica (os inimigos existentes são embaralhados)"
+    },
+    "on": "ativado",
+    "off": "desativado"
+  }
+}

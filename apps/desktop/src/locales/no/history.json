@@ -1,0 +1,51 @@
+{
+  "title": "Historikk over kjøringer",
+  "empty": "De randomiserte verdenene dine vises her.",
+  "status": {
+    "generated": "Generert",
+    "applied": "Aktivert",
+    "restored": "Gjenopprettet"
+  },
+  "regenerate": "Generer filer på nytt",
+  "regenerateHint": "De genererte filene er ryddet bort. Dette oppretter den samme verdenen igjen.",
+  "applyPlay": "Aktiver og spill",
+  "restoreFirst": "Gjenopprett originalspillet først.",
+  "viewSettings": "Vis innstillinger",
+  "viewSpoiler": "Vis spoilerfil",
+  "delete": "Slett fra historikken",
+  "detailsTitle": {
+    "settings": "Innstillinger for denne verdenen",
+    "spoiler": "Spoilerfil"
+  },
+  "diagnostics": "Diagnostikk",
+  "clear": "Tøm historikken",
+  "removeOld": "Fjern gamle kjøringer",
+  "removeOldHint": "Fjerner verdener laget med eldre genereringsprofiler (unntatt den som er aktivert).",
+  "appVersion": "versjon {{version}}",
+  "appVersionUnknown": "versjon ukjent",
+  "buildHint": "Appversjonen og genereringsprofilen denne verdenen ble laget med.",
+  "legacy": "Eldre profil",
+  "legacyHint": "Denne verdenen ble laget med en eldre genereringsprofil. Seedkoden er fortsatt gyldig og gjenskaper den samme verdenen.",
+  "retired": "Avviklet profil",
+  "retiredHint": "Denne verdenen ble laget med en genereringsprofil som ble avviklet i versjon 1.0.0. Den blir i historikken og kan fortsatt aktiveres i spillet, og «Gjenopprett originalspill» fungerer som før, men seedkoden kan ikke lenger gjenskape den.",
+  "regenerateRetired": "Genereringsprofilen til denne verdenen ble avviklet i versjon 1.0.0, så den kan ikke opprettes på nytt.",
+  "deleteApplied": "Denne verdenen er aktivert i spillet. Gjenopprett originalfilene først, og slett den deretter.",
+  "dialog": {
+    "cancel": "Avbryt",
+    "safety": "Dette avinstallerer ikke appen, endrer ikke de lagrede spillene dine i Dark Souls og endrer ikke de installerte spillfilene. Delte data (kopien av originalfilene, områdedata, innstillinger) blir værende.",
+    "clearTitle": "Tømme historikken?",
+    "clearBody": "Historikkoppføringer som fjernes: {{count}}. De tilhørende diagnosefilene fjernes sammen med dem (genererte pakker, spoiler, hint og manifest).",
+    "clearConfirm": "Fjern oppføringer: {{count}}",
+    "oldTitle": "Fjerne gamle kjøringer?",
+    "oldBody": "Oppføringer fra eldre genereringsprofiler som fjernes: {{count}}, med diagnosefilene sine. Verdener med den gjeldende profilen blir værende.",
+    "oldConfirm": "Fjern oppføringer: {{count}}",
+    "protected": "Den aktiverte verdenen beholdes (oppføringer: {{count}}), fordi spillet bruker den nå og gjenoppretting kan trenge den.",
+    "orphans": "Mapper etter mislykkede eller avbrutte genereringer fjernes også: {{count}}.",
+    "deleteTitle": "Slette denne verdenen fra historikken?",
+    "deleteBody": "Denne oppføringen og diagnosefilene til denne ene verdenen (pakke, spoiler, hint) fjernes. Andre verdener berøres ikke.",
+    "deleteConfirm": "Slett fra historikken",
+    "cleared": "Oppføringer fjernet: {{removed}}. Gjenstår: {{kept}}.",
+    "deleted": "Verdenen er slettet fra historikken.",
+    "failed": "Kunne ikke slette. Ingenting ble endret."
+  }
+}

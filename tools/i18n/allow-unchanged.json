@@ -10,5 +10,15 @@
     "settings.items.keyPlacement.options.race",
     "settings.items.keyPlacement.options.race-plus"
   ],
-  "languages": {}
+  "languages": {
+    "sv": [
+      "diagnostics.field.installMode"
+    ],
+    "ro": [
+      "app.nav.transferNote"
+    ],
+    "da": [
+      "diagnostics.field.installMode"
+    ]
+  }
 }

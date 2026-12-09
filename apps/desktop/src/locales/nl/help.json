@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Uitleg: {{name}}",
+    "panelTitle": "Over deze optie",
+    "panelEmpty": "Beweeg de aanwijzer over het vraagteken naast een optie voor een korte uitleg, of klik erop voor de volledige uitleg.",
+    "close": "Sluiten",
+    "what": "Wat doet het?",
+    "affects": "Wat beïnvloedt het?",
+    "limits": "Beperkingen en afhankelijkheden",
+    "example": "Voorbeeld",
+    "important": "Belangrijk",
+    "choices": "Keuzes",
+    "evidencePartial": "Gebaseerd op hoe de eigen code van de mistrandomizer met deze optie omgaat; het exacte effect in het spel is hier niet waargenomen.",
+    "selected": "Geselecteerd",
+    "unavailable": "Niet beschikbaar",
+    "jumpToSetting": "Ga naar: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Schakel “Items randomiseren” in om deze optie te wijzigen.",
+    "enemiesOff": "Schakel “Vijanden randomiseren” in om deze optie te wijzigen.",
+    "regularEnemiesOff": "Schakel “Gewone vijanden” in om deze optie te wijzigen.",
+    "bossesOff": "Schakel “Bosses randomiseren” in om deze optie te wijzigen.",
+    "fogOff": "Schakel “Doorgangen en mist randomiseren” in om deze optie te wijzigen.",
+    "needsWorldItems": "Schakel “Items in de spelwereld” in om deze optie te wijzigen.",
+    "needsSoulPool": "Vereist ten minste één van: “Items in de spelwereld”, “Geschenken van NPC's”, “Drops van vijanden”.",
+    "needsStartingEquipment": "Schakel “Startuitrusting” in om deze optie te wijzigen.",
+    "needsKeyPlacement": "Kies een andere “Sleutelplaatsing” dan “Origineel” om deze optie te wijzigen.",
+    "racePlusFair": "“Race Mode +” is altijd “Eerlijk”.",
+    "samplingOnly": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”.",
+    "needsCurve": "Wordt alleen gebruikt als “Moeilijkheid afstemmen” op “Vergelijkbare moeilijkheid” of “Vergelijkbare moeilijkheid, Asylum makkelijk” staat.",
+    "needsRoamingMode": "Zet “Gewone vijanden vervangen door” op “Alleen bosses” of “Bosses of gewone vijanden”.",
+    "needsBothNormalMode": "Zet “Gewone vijanden vervangen door” op “Bosses of gewone vijanden”.",
+    "needsBossDraw": "Zet “Vervanging van bosses” op “Willekeurige bosses” of “Bosses of gewone vijanden”.",
+    "needsBossBothMode": "Zet “Vervanging van bosses” op “Bosses of gewone vijanden”.",
+    "needsNormalEnemiesMode": "Zet “Gewone vijanden vervangen door” op “Alleen gewone vijanden” of “Bosses of gewone vijanden”.",
+    "customPoolActive": "Niet beschikbaar in combinatie met een eigen vijandenpool.",
+    "dlcWithFog": "De mistrandomizer neemt de DLC-gebieden altijd mee, dus dit blijft ingeschakeld zolang de mistrandomizer aan staat.",
+    "warnKeysNeedWorldItems": "“Sleutelplaatsing” vereist “Items in de spelwereld”: schakel die in, anders kan de wereld niet worden gemaakt.",
+    "warnRandomStart": "“Willekeurige start” vereist dat “Gewone mistpoorten” of “Mistpoorten van bosses” worden gerandomiseerd."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Verplaatst items: wat in de spelwereld ligt en, als die zijn ingeschakeld, ook geschenken, drops en winkelaanbod.",
+        "what": "De hoofdschakelaar voor alles wat met items te maken heeft. Staat die uit, dan wordt er geen item verplaatst en doet geen enkele itemoptie iets.",
+        "affects": "Items in de spelwereld, geschenken van NPC's, drops van vijanden, winkels, startklassen en startuitrusting, NPC-outfits, sleutelplaatsing en moeilijkheid van items.",
+        "limits": "Heeft alleen effect samen met minstens één van de opties eronder. “Sleutelplaatsing” vereist ook “Items in de spelwereld”."
+      },
+      "worldItems": {
+        "short": "Schudt wat op de grond, in kisten en op lijken ligt.",
+        "what": "De inhoud van de vindplaatsen van items op de kaarten (dingen die van de grond, uit kisten en van lijken worden opgepakt) wordt tussen die vindplaatsen geschud, zodat het item dat ergens wordt gevonden meestal niet het item is dat het originele spel daar neerlegt.",
+        "affects": "Elke vindplaats in de spelwereld, behalve die waar het verhaal van afhangt (die blijven staan, tenzij “Sleutelplaatsing” iets anders dan “Origineel” is). Wat NPC's geven, wat vijanden laten vallen en wat winkels verkopen verandert niet: daarvoor zijn eigen opties.",
+        "limits": "“Sleutelplaatsing”, “Pantsersets splitsen” en “Soul-items” hebben deze optie nodig.",
+        "example": "De Alluring Skulls die in de Undead Parish liggen, kunnen in plaats daarvan in de Duke's Archives opduiken."
+      },
+      "progressionLogic": {
+        "short": "Houdt het geschenk van de Lordvessel, het geschenk van de Key to the Seal en winkelwaren die aan het verhaal gebonden zijn op hun plek in het spel.",
+        "what": "Zolang “Geschenken van NPC's” of “Winkels” wordt geschud, worden de twee geschenken waar het verhaal van afhangt (de Lordvessel van Gwynevere en de Key to the Seal) niet aan de itempool toegevoegd, en blijven winkelwaren die door een verhaalgebeurtenis worden ontgrendeld op hun plek. Een vaste lijst veilige waren, zoals Humanity, wordt wel nog geschud.",
+        "affects": "Alleen de pools van “Geschenken van NPC's” en “Winkels”.",
+        "limits": "Doet niets als “Geschenken van NPC's” en “Winkels” allebei uit staan. Hiermee worden sleutels in de spelwereld niet beveiligd: dat doen de regels voor vindplaatsen in de spelwereld en “Sleutelplaatsing”."
+      },
+      "npcGifts": {
+        "short": "Voegt de items die NPC's geven toe aan de itempool.",
+        "what": "De items die NPC's geven (ongeveer twintig geschenken) komen in de itempool: een NPC kan een ander item geven, en het oorspronkelijke geschenk kan ergens anders opduiken.",
+        "affects": "Geschenken die NPC's geven via gesprekken of gebeurtenissen.",
+        "limits": "De Lordvessel en de Key to the Seal blijven staan zolang “Voortgangsgeschenken en winkelwaren beschermen” aan staat."
+      },
+      "enemyDrops": {
+        "short": "Voegt wat vijanden bij hun dood laten vallen toe aan de itempool.",
+        "what": "De items die vijanden kunnen laten vallen komen in de itempool: een vijand doden kan een ander item opleveren, en de oorspronkelijke drop kan ergens anders opduiken.",
+        "affects": "Itemdrops van vijanden (niet de souls die ze geven).",
+        "limits": "Deze optie verandert niet hoe groot de kans op een drop is. Gebruik daarvoor “Gegarandeerde drops van vijanden”."
+      },
+      "guaranteedDrops": {
+        "short": "Zorgt dat vijanden met een drop altijd een van de bijbehorende items laten vallen.",
+        "what": "De itemkansen van elke drop van vijanden in het spel worden opgeschaald tot een totaal van 100%, zodat een vijand met een droptabel nooit niets laat vallen.",
+        "affects": "Elke droptabel van vijanden, ook als “Drops van vijanden” uit staat. Welke items in de tabellen staan, verandert niet.",
+        "limits": "Vereist dat “Items randomiseren” aan staat."
+      },
+      "shops": {
+        "short": "Voegt het aanbod van NPC-winkels toe aan de itempool.",
+        "what": "De waren en uitrusting die NPC-handelaars verkopen komen in de itempool: een winkel kan andere dingen verkopen, en wat er eerst werd verkocht kan ergens anders opduiken. Pijlen, kruisboogbouten en werpvoorwerpen blijven winkelaanbod.",
+        "affects": "Inventarissen van handelaars.",
+        "limits": "Waren die door verhaalgebeurtenissen worden ontgrendeld, blijven staan zolang “Voortgangsgeschenken en winkelwaren beschermen” aan staat. Als “DLC-inhoud meenemen” uit staat, blijven de DLC-handelaars met rust."
+      },
+      "startingClass": {
+        "short": "Geeft elke klasse de startstats van een andere klasse.",
+        "what": "De startstats (level en attributen) van de klassen worden tussen de klassen geschud, zodat geen enkele klasse de eigen stats houdt.",
+        "affects": "De stats waarmee wordt begonnen bij het kiezen van een klasse. De uitrusting is een aparte optie.",
+        "limits": "Vereist dat “Items randomiseren” aan staat.",
+        "example": "De Warrior kan beginnen met de attributen van de Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Geeft elke klasse willekeurige startwapens en een willekeurig startpantser.",
+        "what": "Elke klasse krijgt andere wapens (een wapen voor de hoofdhand en een item voor de linkerhand; de klassen Hunter, Sorcerer, Pyromancer en Cleric ook een speciaal item) en vier andere pantseronderdelen. Wapens worden zo gekozen dat de klasse ze kan gebruiken met de stats die ze uiteindelijk heeft, en hetzelfde pantser komt nooit bij twee klassen voor.",
+        "affects": "De startuitrusting van alle klassen (op te pakken in de Undead Asylum).",
+        "limits": "Het soort wapens hangt af van “Soorten startwapens”. Werkt met of zonder “Startstats van klassen”.",
+        "example": "De Warrior kan beginnen met andere wapens en een ander pantser dan gebruikelijk."
+      },
+      "startingItems": {
+        "short": "Bepaalt welke wapens en schilden de startuitrusting mag bevatten.",
+        "what": "Wordt alleen gebruikt als “Startuitrusting” aan staat. Bepaalt hoe veeleisend het wapen voor de hoofdhand mag zijn (wat de klasse met de eigen Strength een- of tweehandig kan hanteren) en of de linkerhand een schild vasthoudt of ook een wapen mag vasthouden.",
+        "affects": "De wapens en schilden die voor de startuitrusting van de klassen worden gekozen.",
+        "limits": "Uitgeschakeld totdat “Startuitrusting” aan staat: op zichzelf verandert het niets.",
+        "choices": {
+          "shield-1h": "Hoofdwapen dat met de Strength van de klasse eenhandig te gebruiken is, en een schild in de linkerhand.",
+          "shield-2h": "Hoofdwapen waarvoor twee handen nodig kunnen zijn (tot 1,5 keer de Strength van de klasse) en een schild in de linkerhand.",
+          "mixed-pool": "Zoals hierboven, maar de linkerhand mag elk wapen vasthouden dat de klasse kan gebruiken, niet alleen een schild."
+        }
+      },
+      "keyPlacement": {
+        "short": "Bepaalt of de sleutels die de spelwereld openen worden verplaatst.",
+        "what": "Sleutels zijn de items die nodig zijn om verder te komen (bijvoorbeeld de Basement Key, de Master Key en de Crest of Artorias). De modi verplaatsen ze naar andere vindplaatsen in de spelwereld en controleren het resultaat, zodat elk gebied bereikbaar blijft en het Firelink Altar bereikt kan worden.",
+        "affects": "De plaatsing van sleutelitems. “Moeilijkheid van items”, “Plaatsing van de Lordvessel” en “Plaatsing van Lord Souls” bouwen hierop voort.",
+        "limits": "Vereist “Items in de spelwereld”. “Race Mode +” is altijd “Eerlijk”. Als de mistrandomizer aan staat, wordt “Race Mode +” gemaakt als “Race Mode”.",
+        "choices": {
+          "vanilla": "Elke sleutel blijft waar het spel hem neerlegt.",
+          "shuffled": "Sleutels verhuizen naar andere vindplaatsen; een veiligheidscontrole houdt de wereld uitspeelbaar.",
+          "race": "Zoals “Geschud”, maar sleutels en embers liggen alleen in bossbeloningen, kisten en op de vindplaatsen waar sleutels normaal liggen. Geschikt voor races.",
+          "race-plus": "Zoals “Race Mode”, maar de wereld kan skips en glitches vereisen (de Capra-skip, de Seal-skip, …); zonder die kan de voortgang vastlopen."
+        }
+      },
+      "lordvessel": {
+        "short": "Verplaatst de Lordvessel naar een andere vindplaats.",
+        "what": "De Lordvessel doet mee aan het schudden van de sleutels: hij ligt op een andere vindplaats in de spelwereld, en Gwynevere geeft in plaats daarvan een ander item uit de pool. Het Firelink Altar vraagt nog steeds om de Lordvessel in de inventaris.",
+        "affects": "De Lordvessel en het geschenk van Gwynevere.",
+        "limits": "Vereist een andere “Sleutelplaatsing” dan “Origineel”. Staat los van de gouden mistpoorten van de mistrandomizer."
+      },
+      "lordSouls": {
+        "short": "Verplaatst de vier Lord Souls naar andere vindplaatsen.",
+        "what": "De vier Lord Souls (Bed of Chaos, Nito, Seath en de Four Kings) doen mee aan het schudden van de sleutels en kunnen elders worden gevonden. Het zijn bossbeloningen, dus de bossgevechten zelf blijven waar ze zijn.",
+        "affects": "De vindplaatsen van de Lord Souls en de items die daar in plaats daarvan liggen.",
+        "limits": "Vereist een andere “Sleutelplaatsing” dan “Origineel”. Staat los van “Lord Souls vereisen” in de mistrandomizer."
+      },
+      "difficulty": {
+        "short": "Hoe sterk goede items uit makkelijke vindplaatsen worden gehouden.",
+        "what": "Het bepaalt alleen welke van de toegestane vindplaatsen een item verkiest; het kan een wereld nooit onmogelijk uit te spelen maken. “Eerlijk” plaatst items overal met gelijke kans. “Oneerlijk” houdt gewilde items uit het zicht. “Zeer oneerlijk” verbergt ze en legt ze zelden in vroege gebieden. DS1TR beoordeelt items en vindplaatsen met eigen regels uit spelgegevens, dus dit benadert de oorspronkelijke tool.",
+        "affects": "Waar items worden geplaatst in de pools die zijn ingeschakeld (spelwereld, geschenken, drops, winkels).",
+        "limits": "“Race Mode +” is altijd “Eerlijk”.",
+        "choices": {
+          "fair": "Items hebben overal evenveel kans te worden geplaatst.",
+          "unfair": "Gewilde items worden niet in het zicht geplaatst.",
+          "very-unfair": "Gewilde items worden verborgen en liggen zelden in vroege gebieden."
+        }
+      },
+      "soulItems": {
+        "short": "Wat er met souls en boss souls als items gebeurt.",
+        "what": "Souls die kunnen worden opgepakt (Soul of a Lost Undead enzovoort) en boss souls zijn ook items. Normaal worden ze geschud zoals elk ander item.",
+        "affects": "Soul-items in de pools die zijn ingeschakeld (spelwereld, geschenken, drops).",
+        "limits": "Vereist ten minste één van: “Items in de spelwereld”, “Geschenken van NPC's”, “Drops van vijanden”.",
+        "choices": {
+          "shuffled": "Souls worden geschud zoals elk ander item.",
+          "replaced": "De kleinere souls (Soul of a Lost Undead tot Soul of a Great Hero) worden vóór het schudden andere verbruiksitems.",
+          "transposed": "Boss souls komen in de pool en hebben elk 75% kans om een wapen te worden dat van die soul is gemaakt."
+        }
+      },
+      "fashionSouls": {
+        "short": "Aan: pantseronderdelen worden los gevonden. Uit: hele pantsersets blijven bij elkaar.",
+        "what": "Aan: elk pantseronderdeel wordt apart geschud, zodat één set over veel vindplaatsen verspreid kan raken. Uit: de gewone pantsersets uit de spelwereld worden als complete sets uitgewisseld tussen vindplaatsen die een set bevatten.",
+        "affects": "Pantsers die in de spelwereld worden gevonden.",
+        "limits": "Vereist “Items in de spelwereld”. Verandert ook hoe de outfits van NPC's worden gemixt als “NPC-outfits” aan staat.",
+        "example": "Uit: de Antiquated Dress, Gloves en Skirt, die samen in Darkroot liggen, blijven als één set bij elkaar op een andere plek."
+      },
+      "laundromat": {
+        "short": "NPC's dragen pantseronderdelen die andere NPC's dragen.",
+        "what": "NPC-personages dragen pantseronderdelen die andere NPC's al dragen, in plaats van hun gebruikelijke sets. Alleen hun uiterlijk en hun pantserstats veranderen. Als “Pantsersets splitsen” uit staat, draagt elke NPC één complete set; als het aan staat, worden de onderdelen gemixt. Hollow-versies behouden hun uiterlijk.",
+        "affects": "Hoe NPC's eruitzien. Niets wat kan worden opgepakt verandert.",
+        "limits": "Vereist dat “Items randomiseren” aan staat."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Vervangt vijanden in de spelwereld door andere vijanden en bosses.",
+        "what": "De hoofdschakelaar voor alles wat met vijanden en bosses te maken heeft. Staat die uit, dan wordt er geen vijand of boss veranderd.",
+        "affects": "Gewone vijanden, bosses en al hun opties.",
+        "limits": "“Bosses randomiseren” is een aparte schakelaar eronder."
+      },
+      "regular": {
+        "short": "Vervangt gewone vijanden door andere vijanden.",
+        "what": "Gewone vijanden (geen bosses) worden vervangen volgens de plaatsingsmethode en de opties eronder.",
+        "affects": "Elke gewone vijand in het spel.",
+        "limits": "Vereist dat “Vijanden randomiseren” aan staat."
+      },
+      "scaling": {
+        "short": "Hoe sterk een vervangen vijand is.",
+        "what": "Als een vijand wordt vervangen, bepaalt dit of de nieuwe vijand zijn eigen gezondheid en schade houdt of die van de vervangen vijand overneemt.",
+        "affects": "Gezondheids- en schademultipliers van vervangen vijanden.",
+        "limits": "Vereist dat “Vijanden randomiseren” aan staat.",
+        "choices": {
+          "vanilla": "De nieuwe vijand houdt zijn eigen sterkte, dus een sterke vijand kan in een vroeg gebied staan.",
+          "area": "De nieuwe vijand neemt de sterkte over van de vijand die er eerst stond.",
+          "progressive": "In deze versie identiek aan “Per gebied” (de gegenereerde spelbestanden zijn byte voor byte hetzelfde)."
+        }
+      },
+      "algorithm": {
+        "short": "Hoe vervangers worden gekozen.",
+        "what": "“Voor elke plek een vervanger kiezen”: elke vijandplek kiest zelfstandig een passende vervanger, waardoor “Vervangingskans”, de afstemming van de moeilijkheid, “Per soort vervangen”, “Eigen vijandenpool” en de bossopties van kracht worden; een soort kan zich herhalen. “Bestaande vijanden schudden”: de klassieke methode, die de bestaande vijanden tussen plekken schudt en hun aantallen behoudt; ze reproduceert oude seeds.",
+        "affects": "Alle opties in de vijanden- en bossecties die de plaatsingsmethode nodig hebben.",
+        "limits": "Als de methode wordt gewijzigd, gaan de opties die ervan afhangen terug naar hun gebruikelijke waarden voor die methode.",
+        "choices": {
+          "sampling-v1": "Elke plek kiest zelfstandig een passende vervanger (aanbevolen). Schakelt de opties hieronder in.",
+          "permutation-v1": "Schudt de bestaande vijanden tussen plekken en behoudt hun aantallen. Reproduceert oude seeds."
+        }
+      },
+      "replacementChance": {
+        "short": "Hoe groot de kans is dat een vijandplek überhaupt wordt vervangen.",
+        "what": "De kans dat een plek van een gewone vijand meedoet aan de vervanging. Dit wordt eenmalig per plek bepaald (eenmalig per soort bij “Per soort vervangen”), vóór al het andere, en hangt er niet van af wat de plek zou krijgen. 100% betekent dat elke plek meedoet; of die dan verandert, hangt af van de andere opties (bij “Alleen bosses” blijft een plek alleen staan als er geen boss kan staan). De grote gewone vijanden (Titanite Demons, Drakes, Bounding Demons, de hydra's en de Mass of Souls) doen met dezelfde kans mee, elk als één plek samen met al zijn onderdelen; bij 0% verandert geen van hen.",
+        "affects": "Hoeveel gewone vijanden blijven zoals in het originele spel.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”. De limiet van 30 vijandmodellen per kaart wordt nooit slechter."
+      },
+      "normalReplacement": {
+        "short": "Wat plekken van gewone vijanden krijgen.",
+        "what": "Bepaalt wat een plek van een gewone vijand die meedoet (zie “Vervangingskans”) krijgt: alleen gewone vijanden, alleen bosses, of beide. Een boss op een gewone plek loopt als een gewone vijand rond in de spelwereld (een rondzwervende boss): hij heeft geen bossbalk, geen mistpoort en geen beloning voor het gevecht, en laat slechts een deel van zijn souls vallen (“Souls van rondzwervende bosses”). Bosses die een eigen arena nodig hebben (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) en bosses met meerdere lichamen komen hier nooit voor.",
+        "affects": "Plekken van gewone vijanden, ook grote gewone vijanden zoals de Titanite Demons en de Drakes. De opties voor rondzwervende bosses hangen hiervan af.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Bij “Alleen bosses” blijft een plek alleen zoals hij is, en krijgt hij nooit in plaats daarvan een gewone vijand, als er geen boss kan staan: de plek is beschermd (sommige passieve, gescripte of spookvijanden), de vijand is een grote vijand die uit meerdere delen bestaat (de hydra's, de Gargoyles van Anor Londo, de bridge Hellkite, de Mass of Souls), “Grootte van vervangers” staat op “Alleen waar ze passen” en er past geen boss, de Undead Asylum met “Vergelijkbare moeilijkheid, Asylum makkelijk” of “Willekeurig, Asylum makkelijk”, de afstemmingsregels of “Geen vervanging door dezelfde soort” laten geen boss over, of de kaart zou meer dan ongeveer 30 verschillende modellen laden (bosses die al in de kaart staan worden hergebruikt, dus dit komt zelden voor). Het aantal bosses per kaart is niet beperkt, en dezelfde boss kan vaak voorkomen.",
+        "choices": {
+          "none": "Plekken van gewone vijanden worden niet vervangen, en de grote ook niet (Titanite Demons, Drakes, Bounding Demons, hydra's, de Mass of Souls).",
+          "normals": "Alleen gewone vijanden doen mee (de gebruikelijke vervanging).",
+          "bosses": "Elke gewone vijand die voor vervanging is geselecteerd, krijgt een boss, zoveel als er plekken zijn, dezelfde boss zo vaak als die voorkomt. Een plek die niet veilig een boss kan krijgen, blijft zoals hij is.",
+          "both": "Elke plek die meedoet krijgt een boss met de kans die in de bossectie is ingesteld, anders een gewone vijand. Bij 100% wordt aan elke plek die meedoet een boss aangeboden; een plek die er geen kan krijgen, houdt de gewone vijand die daarvoor was gekozen."
+        }
+      },
+      "fit": {
+        "short": "Of een vervanger groter mag zijn dan de plek waar hij staat.",
+        "what": "“Alleen waar ze passen” zet nooit een vijand op een plek die kleiner is dan de vijand; bij “Alleen bosses” blijft een plek die voor elke boss te klein is zoals hij is. “Overal” staat elke grootte toe, met een groter risico dat vijanden in muren verdwijnen of vast komen te zitten.",
+        "affects": "Welke vervangers een plek kan krijgen.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”.",
+        "choices": {
+          "fits": "Een vervanger is nooit groter dan de plek.",
+          "anywhere": "Elke grootte kan overal staan.",
+          "anywhere-except-npcs": "Voor gewone vijanden hetzelfde als “Overal” (het verschilt alleen voor NPC-plekken, die nooit worden vervangen)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Of vervangers de moeilijkheid van de plek volgen.",
+        "what": "“Vergelijkbare moeilijkheid”: een gewone vijand wordt vervangen door een vijand van vergelijkbare moeilijkheid (hoever die mag afwijken, bepaalt “Strengheid van de afstemming”). “Volledig willekeurig”: elke vijand overal. In “Vergelijkbare moeilijkheid, Asylum makkelijk” en “Willekeurig, Asylum makkelijk” krijgen de gewone plekken van de Undead Asylum alleen de makkelijkste kandidaten; elke andere kaart volgt de modus waarmee dit is gecombineerd. Bosses horen nooit bij de makkelijkste kandidaten, dus bij “Alleen bosses” blijft de Undead Asylum zoals hij is (en krijgt hij ook geen gewone vijanden). DS1TR leidt de moeilijkheidsklassen af uit de gebieden en de gezondheid van vijanden, dus ze benaderen de oorspronkelijke klassen.",
+        "affects": "Welke vijand waar kan staan.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”.",
+        "choices": {
+          "curve-easy-asylum": "Vergelijkbare moeilijkheid, en alleen de makkelijkste vijanden in de Asylum.",
+          "curve": "Overal vergelijkbare moeilijkheid.",
+          "random-easy-asylum": "Elke vijand overal, behalve dat de Asylum alleen de makkelijkste krijgt.",
+          "random": "Elke vijand overal, ook in de Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Hoever een vervanger van de oorspronkelijke moeilijkheid mag afwijken.",
+        "what": "Wordt gebruikt door de modi met een moeilijkheidscurve. “Streng”: meestal dezelfde moeilijkheidsklasse, moeilijkere vijanden zijn zeldzaam. “Een beetje los”: moeilijkere vijanden komen vaker voor. “Heel los”: elke moeilijkheid kan overal voorkomen.",
+        "affects": "De moeilijkheid van vijanden in elk gebied.",
+        "limits": "Alleen gebruikt bij vergelijkbare moeilijkheid (“Moeilijkheid afstemmen”).",
+        "choices": {
+          "strict": "Meestal dezelfde moeilijkheid; moeilijkere vijanden zijn zeldzaam.",
+          "loose": "Moeilijkere vijanden komen vaker voor.",
+          "very-loose": "Elke moeilijkheid kan overal voorkomen."
+        }
+      },
+      "typeReplacement": {
+        "short": "Vervangt alle vijanden van één soort op een kaart door dezelfde nieuwe soort.",
+        "what": "“Dezelfde vervanger per soort”: elke vijand van één soort op een kaart (elke Hollow in de Undead Parish) wordt dezelfde nieuwe soort, en twee soorten op één kaart krijgen nooit dezelfde vervanger. De vervangingskans geldt dan voor de soort. Als bosses op gewone plekken staan, geeft “Dezelfde vervanger per soort” elke vijand van één soort dezelfde boss; “Idem, behalve rondzwervende bosses” laat elke plek een eigen boss trekken.",
+        "affects": "Hoe uniform de vijanden van een kaart eruitzien.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”.",
+        "example": "Alle Hollows in de Parish worden Balder Knights.",
+        "choices": {
+          "enabled": "Alle vijanden van één soort op een kaart krijgen dezelfde vervanger.",
+          "enabled-except-roaming-bosses": "Zoals “Dezelfde vervanger per soort”, maar elke plek die een rondzwervende boss krijgt, trekt een eigen boss.",
+          "disabled": "Elke plek wordt zelfstandig vervangen."
+        }
+      },
+      "customPool": {
+        "short": "Beperkt welke vijanden als vervanger mogen worden gebruikt.",
+        "what": "Kies de gewone vijanden die als vervanger mogen worden geplaatst. Vijanden die niet worden geselecteerd, worden nooit van hun plekken verwijderd; ze worden alleen niet elders als vervanger gebruikt.",
+        "affects": "De pool van kandidaat-vervangers voor gewone vijanden.",
+        "limits": "Wordt alleen gebruikt met de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Een eigen pool kiezen zet “Vijandige NPC's” uit."
+      },
+      "bosses": {
+        "short": "Vervangt bosses door andere bosses.",
+        "what": "Bosses worden vervangen volgens “Vervanging van bosses”. Sommige bossgevechten (de dragons, de bosses met meerdere lichamen) worden alleen als hele groepen uitgewisseld.",
+        "affects": "Elk bossgevecht.",
+        "limits": "Vereist dat “Vijanden randomiseren” aan staat."
+      },
+      "bossReplacement": {
+        "short": "Hoe bossarena's worden gevuld.",
+        "what": "“Schudden tussen arena's” wisselt de bosses tussen de bossarena's uit. “Willekeurige bosses” laat elke arena van een boss met één lichaam een eigen vervanger trekken, zodat een boss meer dan eens kan voorkomen. De twee opties met gewone vijanden (“Gewone vijand in vroege gevechten” en “Bosses of gewone vijanden”) laten een gewone vijand het lichaam zijn van drie vroege gevechten (Asylum Demon, Taurus Demon, Capra Demon): het gevecht blijft dat van de boss (zijn gezondheidsbalk en naam, zijn mistpoort, wat het ontgrendelt en zijn beloningen) en de gewone vijand komt nooit terug.",
+        "affects": "Welke boss of vijand in elke bossarena verschijnt. De dragons, Seath, Priscilla, de Sanctuary Guardian, de Bell Gargoyles en de Centipede Demon behouden “Schudden tussen arena's”.",
+        "limits": "Vereist “Bosses randomiseren” en de plaatsingsmethode “Voor elke plek een vervanger kiezen”. Lord Gwyn volgt “Lord Gwyn als vervangende boss”.",
+        "choices": {
+          "classic": "Bosses worden tussen de arena's geschud, zoals in eerdere versies.",
+          "bosses": "Elke arena trekt een eigen boss; een boss kan meer dan eens voorkomen.",
+          "normals": "De drie vroege gevechten krijgen een gewone vijand als lichaam; elke andere boss blijft zichzelf.",
+          "both": "Die drie gevechten kunnen een gewone vijand krijgen; elke andere arena krijgt een willekeurige boss."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Hoe vaak een ondersteunde bossarena een gewone vijand krijgt in plaats van een boss.",
+        "what": "Bepaalt de kans dat een in aanmerking komende bossarena een gewone vijand krijgt in plaats van een gerandomiseerde boss.",
+        "affects": "Alleen de ondersteunde gevechten met Asylum Demon, Taurus Demon en Capra Demon. Andere bossarena's krijgen nog steeds gerandomiseerde bosses.",
+        "important": "Ook als er een gewone vijand verschijnt, werkt het gevecht nog steeds als een bossgevecht, inclusief de relevante mechanismen van de arena.",
+        "limits": "Vereist dat de vervangingsmodus voor bosses zowel bosses als gewone vijanden toestaat (“Vervanging van bosses” op “Bosses of gewone vijanden”).",
+        "example": "Bij 10% heeft elke ondersteunde bossarena 10% kans op een gewone vijand en 90% kans op een gerandomiseerde boss."
+      },
+      "uniqueBosses": {
+        "short": "Elke boss wordt één keer gebruikt voordat een boss voor de tweede keer verschijnt.",
+        "what": "Elke boss van de pool wordt één keer geplaatst voordat een boss opnieuw wordt gebruikt.",
+        "affects": "De bosses die voor bossarena's worden getrokken.",
+        "limits": "Vereist “Vervanging van bosses” op “Willekeurige bosses” of “Bosses of gewone vijanden”."
+      },
+      "bossChanceNormal": {
+        "short": "Hoe vaak een plek van een gewone vijand een boss krijgt in plaats van een gewone vijand.",
+        "what": "Bepaalt de kans dat een plek van een gewone vijand een boss krijgt in plaats van een andere gewone vijand.",
+        "affects": "Plekken van gewone vijanden.",
+        "limits": "Vereist de modus waarin gewone vijanden door bosses of door gewone vijanden worden vervangen (“Gewone vijanden vervangen door” op “Bosses of gewone vijanden”). Het percentage is een kans, geen gegarandeerde eindverhouding: grootte, moeilijkheid en modellimieten kunnen sommige vervangingen verhinderen.",
+        "example": "Bij 10% heeft elke in aanmerking komende plek van een gewone vijand 10% kans op een boss. Anders wordt een gewone vijand gekozen."
+      },
+      "roamingSouls": {
+        "short": "Hoeveel souls een rondzwervende boss geeft.",
+        "what": "Het deel van de souls die een boss in zijn eigen arena geeft, dat hij laat vallen als hij op een plek van een gewone vijand staat.",
+        "affects": "De souls die rondzwervende bosses laten vallen.",
+        "limits": "Vereist “Gewone vijanden vervangen door” op “Alleen bosses” of “Bosses of gewone vijanden”.",
+        "example": "50%: een boss die in zijn arena 10.000 souls geeft, geeft er als rondzwervende boss 5.000."
+      },
+      "roamingDead": {
+        "short": "Een rondzwervende boss komt na zijn nederlaag niet terug.",
+        "what": "Aan: een boss op een gewone plek komt niet terug na rusten of na het resetten van het gebied (gespeeld in het spel: hij bleef dood). Uit: hij komt terug zoals een gewone vijand (in de spelgegevens geschreven; nog niet bevestigd in een volledige speelsessie).",
+        "affects": "Of rondzwervende bosses weer verschijnen.",
+        "limits": "Vereist “Gewone vijanden vervangen door” op “Alleen bosses” of “Bosses of gewone vijanden”."
+      },
+      "mimics": {
+        "short": "Uit: Mimics blijven waar ze zijn en worden nergens anders gebruikt.",
+        "what": "Aan: Mimics worden zoals andere vijanden vervangen en kunnen elders opduiken. Uit: de negen Mimic-plekken houden hun Mimic en er wordt nergens anders een Mimic geplaatst.",
+        "affects": "De negen Mimic-plekken.",
+        "limits": "Vereist dat “Gewone vijanden” aan staat."
+      },
+      "hostileNpcs": {
+        "short": "De Undead Merchant, Andre en Vamos kunnen als vijanden verschijnen.",
+        "what": "De Undead Merchant, Andre of Astora en Vamos kunnen als vijandige vechters op plekken van gewone vijanden staan. De echte NPC's worden nooit aangeraakt en niets wat zij verkopen of leren verandert.",
+        "affects": "Plekken van gewone vijanden (maximaal twaalf vijandige NPC's per kaart).",
+        "limits": "Vereist de plaatsingsmethode “Voor elke plek een vervanger kiezen” met “Gewone vijanden vervangen door” op “Alleen gewone vijanden” of “Bosses of gewone vijanden”. Niet beschikbaar met een eigen vijandenpool."
+      },
+      "mosquitoes": {
+        "short": "Uit: de zes respawnende mosquitoes in het moeras blijven staan.",
+        "what": "Aan: de zes respawnende mosquitoes in het moeras van Blighttown worden zoals andere vijanden vervangen. Uit: ze blijven waar ze zijn en worden nergens anders gebruikt.",
+        "affects": "Alleen die zes mosquitoes.",
+        "limits": "Vereist dat “Gewone vijanden” aan staat."
+      },
+      "sameEnemy": {
+        "short": "Geen enkele gewone vijand wordt vervangen door een vijand van de eigen soort.",
+        "what": "Een gewone vijand wordt nooit vervangen door een vijand van de eigen soort. Bosses worden sowieso nooit door dezelfde boss vervangen.",
+        "affects": "Plekken van gewone vijanden.",
+        "limits": "Vereist dat “Gewone vijanden” aan staat.",
+        "example": "Een Hollow wordt nooit een Hollow."
+      },
+      "pinwheel": {
+        "short": "De boss Pinwheel blijft staan en de klonen worden vervangen.",
+        "what": "Aan: de echte boss Pinwheel in de Catacombs wordt niet vervangen en wordt niet elders als boss gebruikt; de veertien klonen die met één klap sneuvelen, worden vervangen door gewone vijanden met hun normale gezondheid. Uit: de echte boss Pinwheel wordt zoals elke boss vervangen en de klonen worden weggelaten.",
+        "affects": "Het gevecht met Pinwheel in de Catacombs.",
+        "limits": "Vereist dat “Gewone vijanden” aan staat."
+      },
+      "gargoyle": {
+        "short": "Wat er met de tweede Bell Gargoyle gebeurt.",
+        "what": "De tweede Bell Gargoyle voegt zich bij het gevecht als de eerste nog 60% gezondheid heeft.",
+        "affects": "Het gevecht met de Bell Gargoyles op het dak van de Undead Parish.",
+        "limits": "Vereist dat “Bosses randomiseren” aan staat.",
+        "choices": {
+          "replace": "De tweede Bell Gargoyle wordt een zelfstandig getrokken boss.",
+          "keep": "De tweede Bell Gargoyle blijft een Bell Gargoyle.",
+          "single-boss": "Het eerdere DS1TR-gedrag: de extra Gargoyle wordt verwijderd, zodat het gevecht één boss heeft."
+        }
+      },
+      "gwyn": {
+        "short": "Hoe zelden Lord Gwyn als vervangende boss opduikt.",
+        "what": "De kans dat Lord Gwyn wordt afgewezen wanneer een boss als vervanger wordt getrokken (ook bij de Kiln): zeldzaam is 85%, minder zeldzaam is 60%. Het verandert niets aan Lord Gwyn zelf, alleen hoe vaak hij wordt gekozen.",
+        "affects": "Boss-trekkingen.",
+        "limits": "Vereist dat “Bosses randomiseren” aan staat.",
+        "choices": {
+          "strong": "Lord Gwyn wordt in 85% van de gevallen afgewezen.",
+          "medium": "Lord Gwyn wordt in 60% van de gevallen afgewezen.",
+          "none": "Lord Gwyn wordt nooit afgewezen."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mengt de verbindingen tussen gebieden.",
+        "what": "Randomiseert welke mistpoort, warp en doorgang waarheen leidt, zodat de spelwereld op een nieuwe manier is verbonden. De wereld wordt zo gegenereerd dat ze nog steeds kan worden uitgespeeld.",
+        "affects": "Mistpoorten, warps en de volgorde waarin gebieden worden bereikt.",
+        "limits": "Neemt altijd de DLC-gebieden mee, dus “DLC-inhoud meenemen” kan niet worden uitgeschakeld zolang dit aan staat."
+      },
+      "traversable": {
+        "short": "Gewone mistpoorten tussen gebieden leiden ergens anders heen.",
+        "what": "De mistpoorten waar tussen gebieden doorheen wordt gelopen (niet die bij bossarena's) worden gerandomiseerd: erdoorheen stappen kan naar een andere plek leiden.",
+        "affects": "Gewone mistpoorten.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "bossFogs": {
+        "short": "De mistpoorten van bossarena's leiden ergens anders heen.",
+        "what": "De mistpoorten bij de ingang en uitgang van bossarena's worden gerandomiseerd: een bossarena kan vanaf andere plekken worden bereikt en naar andere plekken leiden.",
+        "affects": "De mistpoorten van bossgevechten.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "warps": {
+        "short": "Warps tussen locaties leiden ergens anders heen.",
+        "what": "Bestaande warps tussen locaties (zoals het vervoer door de crow) worden gerandomiseerd. Als “Losgekoppelde mistpoorten” uit staat, worden warps gekoppeld zodat ze in beide richtingen bruikbaar zijn.",
+        "affects": "Warps tussen locaties.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "majorPvp": {
+        "short": "Grote mistpoorten op plekken die de mistrandomizer als PvP markeert.",
+        "what": "In de gegevens van de mistrandomizer zijn sommige mistpoorten als PvP-poorten gemarkeerd, en een deel daarvan als grote poorten (bijvoorbeeld tussen Firelink Shrine en de Undead Burg). Uit: die poorten blijven staan en worden niet gemengd; aan: ze doen mee aan de randomisatie zoals andere poorten.",
+        "affects": "Mistpoorten die in de gegevens van de mistrandomizer als grote PvP-poorten zijn gemarkeerd.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "minorPvp": {
+        "short": "Kleine mistpoorten op plekken die de mistrandomizer als PvP markeert.",
+        "what": "De overige mistpoorten die in de gegevens van de mistrandomizer als PvP-poorten zijn gemarkeerd. Uit: ze blijven staan en worden niet gemengd; aan: ze doen mee aan de randomisatie.",
+        "affects": "Mistpoorten die in de gegevens van de mistrandomizer als kleine PvP-poorten zijn gemarkeerd.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "lordvesselGates": {
+        "short": "De gouden mistpoorten waarvoor de Lordvessel nodig is, worden ook gemengd.",
+        "what": "De gouden mistpoorten die de Lordvessel opent (bijvoorbeeld in Tomb of the Giants, Demon Ruins en de Duke's Archives). Uit: ze blijven staan en vragen nog steeds om de Lordvessel. Aan: ze doen mee aan de randomisatie zoals andere poorten.",
+        "affects": "De gouden mistpoorten.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat. Staat los van “Plaatsing van de Lordvessel”."
+      },
+      "randomStart": {
+        "short": "Een nieuw spel begint ergens anders dan in de Undead Asylum.",
+        "what": "Een nieuw spel begint op een van zestien startpunten (bijvoorbeeld Firelink Shrine, de Undead Parish, Darkroot Garden, Anor Londo, de Painted World) in plaats van in de Undead Asylum.",
+        "affects": "Waar een nieuw spel begint.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat en dat “Gewone mistpoorten” of “Mistpoorten van bosses” worden gerandomiseerd."
+      },
+      "disconnected": {
+        "short": "Een poort door en weer terug leidt niet naar de oorspronkelijke plek.",
+        "what": "Normaal zijn de twee kanten van een mistpoort gekoppeld, zodat teruggaan naar de plek leidt waar het vandaan kwam. Met deze optie worden de twee kanten onafhankelijk gerandomiseerd, zodat een poort waar doorheen is gegaan bij het terugkeren ergens anders heen kan leiden.",
+        "affects": "Hoe mistpoorten met elkaar verbonden zijn.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "noFall": {
+        "short": "Verandert de vloergebeurtenissen van de arena van Bed of Chaos.",
+        "what": "De mistrandomizer vervangt twee vloergebeurtenissen van de kaart van Bed of Chaos door eigen versies, zodat de speler niet valt (de naam van de optie in de mistrandomizer is No-Fall Bed of Chaos).",
+        "affects": "De arena van Bed of Chaos.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "scaling": {
+        "short": "De sterkte van vijanden en bosses volgt hoe ver een gebied van de start ligt.",
+        "what": "De gezondheid en schade van vijanden en bosses in een gebied worden aangepast aan hoe ver dat gebied uiteindelijk van de start ligt ten opzichte van het originele spel, zodat een gebied dat eerder komt makkelijker is en een gebied dat later komt moeilijker. Gebieden die in het originele spel vroeg komen, worden niet makkelijker gemaakt.",
+        "affects": "De sterkte van vijanden en bosses in elk gebied.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat. Staat los van “Schaling van vijandsterkte” van de vijandenrandomizer."
+      },
+      "glitched": {
+        "short": "De wereld kan skips en glitches vereisen om te worden uitgespeeld.",
+        "what": "Verbindingen die de mistrandomizer als moeilijk markeert (skips en glitches) tellen als bruikbaar wanneer wordt gecontroleerd of de wereld kan worden uitgespeeld, dus een wereld kan alleen met die skips en glitches uit te spelen zijn.",
+        "affects": "Hoe de mistrandomizer bepaalt dat een wereld kan worden uitgespeeld.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat. Zonder deze optie worden geen skips verondersteld."
+      },
+      "requireLordSouls": {
+        "short": "De Kiln of the First Flame blijft aan het einde en vereist de Lord Souls.",
+        "what": "Aan: de ingangen van de Kiln of the First Flame worden niet gerandomiseerd, dus de Kiln blijft aan het einde van de wereld. Uit: de ingangen worden ook gerandomiseerd. (In de logica van de wereld vereist de klim naar Lord Gwyn de Lordvessel en de vier Lord Souls: Bed of Chaos, Nito, Seath en de Four Kings.)",
+        "affects": "Het einde van het spel.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat. Staat los van “Plaatsing van Lord Souls”."
+      },
+      "pacifist": {
+        "short": "Verwijdert de voorwaarde dat een boss verslagen moet zijn om een bossarena te verlaten.",
+        "what": "In de warps die de mistrandomizer maakt voor de uitgangen van bossarena's worden de twee vlaggen gewist die het verlaten koppelen aan het verslaan van de boss. Het doel van de optie is het mogelijk te maken een bossarena te verlaten zonder het gevecht te winnen.",
+        "affects": "Uitgangen van bossarena's.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      },
+      "gameLanguage": {
+        "short": "De taalmap waarin de extra berichten van de mistrandomizer worden geschreven.",
+        "what": "De mistrandomizer voegt enkele gebeurtenisberichten toe aan het spel. Ze worden geschreven in de taalmap die hier wordt gekozen, dus kies de taal waarin het spel draait. Het maakt deel uit van de wereld en van de Seedcode, en staat los van de taal van deze app.",
+        "affects": "Alleen de berichten die door de mistrandomizer zijn toegevoegd.",
+        "limits": "Vereist dat “Doorgangen en mist randomiseren” aan staat."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Neemt DLC-gebieden, vijanden, bosses en items mee in de randomisatie.",
+        "what": "Aan: de inhoud van Artorias of the Abyss doet mee aan de randomisatie. Uit: de gebieden, vijanden, bosses, items, handelaars en NPC-geschenken ervan blijven buiten beschouwing; de DLC zelf blijft precies zoals hij is in het spel en wordt alleen niet gerandomiseerd.",
+        "affects": "Alles wat bij de DLC-kaart hoort.",
+        "limits": "Kan niet worden uitgeschakeld zolang de mistrandomizer aan staat: die neemt de DLC-gebieden altijd mee."
+      },
+      "spoiler": {
+        "short": "Slaat een tekstbestand op met de volledige lijst van wat is gerandomiseerd.",
+        "what": "Schrijft een tekstbestand met elk item, elke vijand, boss, elk geschenk, elke drop en winkel die is veranderd, en waar het voor en na stond. Het “Hintblad” werkt ook zonder dit bestand. Het bestand kan worden gelezen in de “Geschiedenis”.",
+        "affects": "Alleen of dit bestand wordt opgeslagen. Het onthult de wereld: open het alleen om het resultaat te weten te komen.",
+        "limits": "Het bevat niet de verbindingen van de mistrandomizer."
+      }
+    }
+  }
+}

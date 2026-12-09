@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer – Diagnostik",
+  "section": {
+    "summary": "Sammanfattning",
+    "technical": "Tekniska detaljer"
+  },
+  "field": {
+    "application": "Program",
+    "installMode": "Installation",
+    "signing": "Signatur",
+    "game": "Spel",
+    "snapshot": "Originalfiler sparade",
+    "seedCode": "Seedkod",
+    "worldStatus": "Världens status",
+    "created": "Världen skapades",
+    "world": "Värld",
+    "lastGeneration": "Senaste slumpning",
+    "lastApply": "Senaste användning i spelet",
+    "lastRestore": "Senaste återställning",
+    "resolvedFailure": "Tidigare fel (åtgärdat av en senare lyckad körning)",
+    "code": "Orsakskod",
+    "stage": "Steg",
+    "operationId": "Åtgärds-ID",
+    "versions": "Versioner",
+    "profile": "Genereringsprofil",
+    "engines": "Motorer",
+    "commit": "Byggets commit",
+    "platform": "System",
+    "masterSeed": "Huvudseed",
+    "runId": "Körnings-ID",
+    "package": "Skapat paket (filer / storlek / listans hash)",
+    "fog": "Dimslumpning",
+    "timings": "Tider per steg",
+    "events": "Loggposter"
+  },
+  "fogFirstAttempt": "godkänd vid första försöket",
+  "fogRetried": "Dimslumpningen lyckades efter {{attempts}} försök (avvisade och omprövade: kombinerade {{combined}}, dimma {{fog}})",
+  "operation": {
+    "none": "ingen ännu",
+    "running": "pågår",
+    "ok": "lyckades",
+    "failed": "misslyckades"
+  },
+  "installMode": {
+    "installed": "installerad",
+    "portable": "portabel",
+    "development": "utvecklingsbygge",
+    "unknown": "okänd"
+  },
+  "signing": {
+    "signed": "signerad",
+    "unsigned": "osignerad (utvecklingsbygge)",
+    "unknown": "okänd"
+  },
+  "gameState": {
+    "vanilla": "original, redo att slumpas",
+    "active": "slumpat spel används",
+    "interrupted": "en ändring avbröts (reparation krävs)",
+    "version-changed": "uppdaterat sedan originalfilerna sparades",
+    "modified": "ändrat av ett annat verktyg",
+    "invalid": "inte en mapp för Dark Souls Remastered",
+    "no-snapshot": "ännu inte kontrollerat",
+    "unknown": "inte kontrollerat"
+  },
+  "worldStatus": {
+    "generated": "skapad",
+    "applied": "använd i spelet",
+    "restored": "återställd"
+  },
+  "yes": "ja",
+  "no": "nej",
+  "noWorld": "ingen värld ännu",
+  "panel": {
+    "title": "Diagnostik och support",
+    "intro": "En sammanfattning av den här installationen, spelet och den senaste världen, för att hitta ett problem. Den innehåller inga mappnamn och inga personuppgifter.",
+    "loading": "Samlar in diagnostik…",
+    "failed": "Diagnostiken kunde inte samlas in.",
+    "technicalToggle": "Tekniska detaljer",
+    "copy": "Kopiera diagnostik",
+    "copied": "Diagnostiken har kopierats.",
+    "copyFailed": "Markera texten under ”Tekniska detaljer” och kopiera den med Ctrl+C.",
+    "refresh": "Uppdatera",
+    "healthy": "Allt ser bra ut.",
+    "lastFailure": "Den senaste åtgärden misslyckades.",
+    "forWorld": "Diagnostik för världen {{seed}}"
+  }
+}

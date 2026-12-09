@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer – Balíček pro podporu",
+    "what": "Tento archiv vytvořila aplikace DS1 Multi Randomizer, aby bylo možné pomoci s řešením problému. Nic nebylo nikam odesláno: místo uložení určujete vy a vy také rozhodujete, kdo archiv dostane. Nejprve otevřete summary.txt.",
+    "contents": "Co v něm je:",
+    "files": {
+      "summary": "čitelné shrnutí aplikace, hry a posledního světa",
+      "diagnostics": "stejné informace ve strukturované podobě (verze, kód seedu, nastavení, opakované pokusy, časy)",
+      "generation": "manifest běhu s kontrolními součty souborů balíčku, souhrn posledních operací a kódy důvodů ověření",
+      "logs": "nejnovější řádky protokolu aplikace, protokolu backendu a protokolu poslední randomizace",
+      "release": "informace o sestavení (verze, commit, stav podpisu)"
+    },
+    "never": "Co v něm nikdy není: vaše soubory hry Dark Souls Remastered ani žádný soubor z nich vytvořený, spustitelné soubory, certifikáty ani klíče, proměnné prostředí, hesla, tokeny, cookies, data prohlížeče ani složka vaší hry.",
+    "redaction": "Před uložením aplikace odstranila vaše uživatelské jméno ve Windows, název počítače, složky vašeho profilu, data aplikace, dočasnou složku a složku hry (zobrazují se jako <USER>, <HOST>, <USER_DATA>, <TEMP> a <GAME_DIR>), a také hesla, tokeny, klíče, cookies, e-mailové a síťové adresy. Kód seedu a kontrolní součty souborů jsou ponechány záměrně. Chcete-li to ověřit, soubory si projděte.",
+    "reproduce": "Chcete-li vytvořit stejný svět, použijte „Načíst kód“ s kódem seedu ze souboru summary.txt. Profil generování a verze jsou v souboru diagnostics.json."
+  },
+  "ui": {
+    "export": "Exportovat balíček pro podporu",
+    "exporting": "Připravuje se balíček pro podporu…",
+    "saved": "Uloženo: {{name}} (souborů: {{count}}, {{size}})",
+    "cancelled": "Export byl zrušen.",
+    "failed": "Balíček pro podporu se nepodařilo vytvořit.",
+    "note": "Archiv ZIP se shrnutím, strukturovanou diagnostikou, nejnovějšími řádky protokolu a manifestem posledního světa. Žádné herní soubory, žádné osobní složky; tajné údaje se před uložením odstraní."
+  }
+}

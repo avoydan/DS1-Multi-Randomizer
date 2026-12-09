@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered encontrado",
+    "searching": "A procurar o Dark Souls Remastered…",
+    "checking": "A verificar o Dark Souls Remastered…",
+    "choose": "Foram encontradas várias cópias do Dark Souls Remastered",
+    "missing": "Não foi possível encontrar o Dark Souls Remastered automaticamente.",
+    "problem": "O Dark Souls Remastered precisa de atenção"
+  },
+  "problem": {
+    "notComplete": "Esta pasta não parece ser uma instalação completa do Dark Souls Remastered. Verifique a integridade dos ficheiros do jogo no Steam ou escolha outra pasta.",
+    "notVerified": "Não foi possível verificar o Dark Souls Remastered. Se usou outros aleatorizadores nele, verifique a integridade dos ficheiros do jogo no Steam e tente novamente.",
+    "cannotCheck": "Não foi possível verificar o Dark Souls Remastered. Reinicie a aplicação e tente novamente.",
+    "invalid": "Esta pasta não parece ser o Dark Souls Remastered.",
+    "no-snapshot": "O Dark Souls Remastered está a ser verificado.",
+    "version-changed": "O Dark Souls Remastered foi atualizado. Restaure os ficheiros originais do jogo e tente novamente.",
+    "interrupted": "Uma alteração anterior ao jogo foi interrompida. Use «Restaurar o jogo original» para reparar o jogo.",
+    "modified": "Alguns ficheiros do jogo foram alterados por outra ferramenta. Verifique a integridade dos ficheiros do jogo no Steam e tente novamente."
+  },
+  "useCopy": "Usar a cópia em {{path}}",
+  "selectFolder": "Selecionar pasta do jogo",
+  "changeFolder": "Alterar pasta do jogo",
+  "folderPlaceholder": "Escreva a pasta do Dark Souls Remastered ou use «Procurar»",
+  "folderLabel": "Pasta do Dark Souls Remastered",
+  "browse": "Procurar",
+  "useFolder": "Usar esta pasta",
+  "components": {
+    "checking": "A verificar os aleatorizadores…",
+    "preparing": "A preparar os aleatorizadores…",
+    "ready": "Todos os aleatorizadores prontos",
+    "readyNote": "Todos os componentes necessários estão disponíveis.",
+    "attention": "Os aleatorizadores precisam de atenção",
+    "retry": "Repetir"
+  }
+}

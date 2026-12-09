@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomização de itens"
+    },
+    "worldItems": {
+      "label": "Itens espalhados pelo mapa"
+    },
+    "progressionLogic": {
+      "label": "Proteger presentes e mercadorias essenciais"
+    },
+    "npcGifts": {
+      "label": "Presentes de NPCs"
+    },
+    "enemyDrops": {
+      "label": "Drops de inimigos"
+    },
+    "guaranteedDrops": {
+      "label": "Drops garantidos de inimigos"
+    },
+    "shops": {
+      "label": "Lojas"
+    },
+    "startingClass": {
+      "label": "Atributos iniciais das classes"
+    },
+    "startingEquipment": {
+      "label": "Equipamento inicial"
+    },
+    "startingItems": {
+      "label": "Tipos de arma inicial",
+      "options": {
+        "shield-1h": "Escudo e arma de uma mão",
+        "shield-2h": "Escudo e arma de uma ou duas mãos",
+        "mixed-pool": "Qualquer arma na mão esquerda"
+      }
+    },
+    "keyPlacement": {
+      "label": "Posição das chaves",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Embaralhadas",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Posição da Urna do Lorde"
+    },
+    "lordSouls": {
+      "label": "Posição das Almas de Lorde"
+    },
+    "difficulty": {
+      "label": "Dificuldade dos itens",
+      "options": {
+        "fair": "Justa",
+        "unfair": "Injusta",
+        "very-unfair": "Muito injusta"
+      }
+    },
+    "soulItems": {
+      "label": "Itens de alma",
+      "options": {
+        "shuffled": "Embaralhados como os outros itens",
+        "replaced": "Almas menores viram outros itens",
+        "transposed": "Almas de chefe podem virar armas"
+      }
+    },
+    "fashionSouls": {
+      "label": "Conjuntos de armadura separados"
+    },
+    "laundromat": {
+      "label": "Trajes de NPCs"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomização de inimigos"
+    },
+    "regular": {
+      "label": "Inimigos comuns"
+    },
+    "scaling": {
+      "label": "Escala de força dos inimigos",
+      "options": {
+        "vanilla": "Força própria",
+        "area": "Por área",
+        "progressive": "Progressiva"
+      }
+    },
+    "algorithm": {
+      "label": "Forma de distribuição",
+      "options": {
+        "sampling-v1": "Escolher um substituto para cada ponto",
+        "permutation-v1": "Embaralhar os inimigos existentes"
+      }
+    },
+    "replacementChance": {
+      "label": "Chance de substituição"
+    },
+    "normalReplacement": {
+      "label": "Substituir inimigos comuns por",
+      "options": {
+        "none": "Nada (eles ficam)",
+        "normals": "Só inimigos comuns",
+        "bosses": "Só chefes",
+        "both": "Chefes ou inimigos comuns"
+      }
+    },
+    "fit": {
+      "label": "Tamanho dos substitutos",
+      "options": {
+        "fits": "Só onde couberem",
+        "anywhere": "Em qualquer lugar",
+        "anywhere-except-npcs": "Em qualquer lugar, menos pontos de NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Correspondência de dificuldade",
+      "options": {
+        "curve-easy-asylum": "Dificuldade comparável, Asilo fácil",
+        "curve": "Dificuldade comparável",
+        "random-easy-asylum": "Aleatória, Asilo fácil",
+        "random": "Totalmente aleatória"
+      }
+    },
+    "strictness": {
+      "label": "Rigor da correspondência",
+      "options": {
+        "strict": "Rigoroso",
+        "loose": "Um pouco flexível",
+        "very-loose": "Muito flexível"
+      }
+    },
+    "typeReplacement": {
+      "label": "Substituir por tipo",
+      "options": {
+        "enabled": "Mesmo substituto para cada tipo",
+        "enabled-except-roaming-bosses": "Igual, exceto chefes errantes",
+        "disabled": "Cada ponto por conta própria"
+      }
+    },
+    "customPool": {
+      "label": "Pool de inimigos personalizado"
+    },
+    "bosses": {
+      "label": "Randomização de chefes"
+    },
+    "bossReplacement": {
+      "label": "Substituição de chefes",
+      "options": {
+        "classic": "Embaralhar entre arenas",
+        "bosses": "Chefes aleatórios",
+        "normals": "Inimigo comum nas lutas iniciais",
+        "both": "Chefes ou inimigos comuns"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Chance de um chefe virar inimigo comum"
+    },
+    "uniqueBosses": {
+      "label": "Usar cada chefe uma vez primeiro"
+    },
+    "bossChanceNormal": {
+      "label": "Chance de um inimigo comum virar chefe"
+    },
+    "roamingSouls": {
+      "label": "Almas de chefes errantes"
+    },
+    "roamingDead": {
+      "label": "Chefes errantes continuam mortos"
+    },
+    "mimics": {
+      "label": "Substituir Mimics"
+    },
+    "hostileNpcs": {
+      "label": "NPCs hostis"
+    },
+    "mosquitoes": {
+      "label": "Substituir mosquitos que renascem"
+    },
+    "sameEnemy": {
+      "label": "Sem substituição pelo mesmo tipo"
+    },
+    "pinwheel": {
+      "label": "Manter o Catavento, substituir seus clones"
+    },
+    "gargoyle": {
+      "label": "Segunda Gárgula do Sino",
+      "options": {
+        "replace": "Substituir por outro chefe",
+        "keep": "Manter",
+        "single-boss": "Remover (comportamento antigo do DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Gwyn como chefe substituto",
+      "options": {
+        "strong": "Raro (rejeitado em 85%)",
+        "medium": "Menos raro (rejeitado em 60%)",
+        "none": "Sem limite"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomização de passagens e névoa"
+    },
+    "traversable": {
+      "label": "Portões de névoa comuns"
+    },
+    "bossFogs": {
+      "label": "Portões de névoa de chefes"
+    },
+    "warps": {
+      "label": "Teletransportes entre lugares"
+    },
+    "majorPvp": {
+      "label": "Portões de névoa de PvP principais"
+    },
+    "minorPvp": {
+      "label": "Portões de névoa de PvP secundários"
+    },
+    "lordvesselGates": {
+      "label": "Portões de névoa dourados da Urna do Lorde"
+    },
+    "randomStart": {
+      "label": "Início aleatório"
+    },
+    "disconnected": {
+      "label": "Portões de névoa desconectados"
+    },
+    "noFall": {
+      "label": "Berço do Caos sem queda"
+    },
+    "scaling": {
+      "label": "Força pela distância do início"
+    },
+    "glitched": {
+      "label": "Permitir skips e glitches"
+    },
+    "requireLordSouls": {
+      "label": "Exigir Almas de Lorde"
+    },
+    "pacifist": {
+      "label": "Modo pacifista"
+    },
+    "gameLanguage": {
+      "label": "Idioma das mensagens da névoa",
+      "options": {
+        "ENGLISH": "Inglês",
+        "FRENCH": "Francês",
+        "GERMAN": "Alemão",
+        "ITALIAN": "Italiano",
+        "JAPANESE": "Japonês",
+        "KOREAN": "Coreano",
+        "NSPANISH": "Espanhol latino-americano",
+        "POLISH": "Polonês",
+        "PORTUGUESE": "Português",
+        "RUSSIAN": "Russo",
+        "SCHINESE": "Chinês simplificado",
+        "SPANISH": "Espanhol",
+        "TCHINESE": "Chinês tradicional"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Incluir conteúdo da DLC"
+    },
+    "spoiler": {
+      "label": "Salvar o arquivo de spoiler"
+    }
+  }
+}

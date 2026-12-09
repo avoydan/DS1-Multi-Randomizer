@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Hra Dark Souls Remastered nalezena",
+    "searching": "Hledání hry Dark Souls Remastered…",
+    "checking": "Kontrola hry Dark Souls Remastered…",
+    "choose": "Bylo nalezeno více kopií hry Dark Souls Remastered",
+    "missing": "Hru Dark Souls Remastered se nepodařilo najít automaticky.",
+    "problem": "Hra Dark Souls Remastered vyžaduje pozornost"
+  },
+  "problem": {
+    "notComplete": "Tato složka nevypadá jako úplná instalace hry Dark Souls Remastered. Ověřte celistvost herních souborů v aplikaci Steam, nebo zvolte jinou složku.",
+    "notVerified": "Hru Dark Souls Remastered se nepodařilo ověřit. Pokud jste na ní používali jiné randomizéry, ověřte celistvost herních souborů v aplikaci Steam a zkuste to znovu.",
+    "cannotCheck": "Hru Dark Souls Remastered se nepodařilo zkontrolovat. Restartujte aplikaci a zkuste to znovu.",
+    "invalid": "Tato složka nevypadá jako hra Dark Souls Remastered.",
+    "no-snapshot": "Hra Dark Souls Remastered se právě kontroluje.",
+    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
+    "interrupted": "Předchozí změna hry byla přerušena. Opravíte ji tlačítkem „Obnovit původní hru“.",
+    "modified": "Některé herní soubory změnil jiný nástroj. Ověřte celistvost herních souborů v aplikaci Steam a zkuste to znovu."
+  },
+  "useCopy": "Použít kopii ve složce {{path}}",
+  "selectFolder": "Vybrat složku hry",
+  "changeFolder": "Změnit složku hry",
+  "folderPlaceholder": "Zadejte složku hry Dark Souls Remastered nebo použijte „Procházet“",
+  "folderLabel": "Složka hry Dark Souls Remastered",
+  "browse": "Procházet",
+  "useFolder": "Použít tuto složku",
+  "components": {
+    "checking": "Kontrola randomizérů…",
+    "preparing": "Příprava randomizérů…",
+    "ready": "Všechny randomizéry jsou připravené",
+    "readyNote": "Všechny potřebné součásti jsou k dispozici.",
+    "attention": "Randomizéry vyžadují pozornost",
+    "retry": "Zkusit znovu"
+  }
+}

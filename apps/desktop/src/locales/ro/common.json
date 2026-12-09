@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Limbă",
+    "auto": "Automat"
+  },
+  "cancel": "Anulează",
+  "close": "Închide",
+  "launchGame": "Pornește jocul",
+  "copySeed": "Copiază seed",
+  "copied": "Copiat",
+  "moreActions": "Mai multe acțiuni",
+  "loadSeed": "Încarcă seed",
+  "chips": {
+    "items": "Obiecte",
+    "enemies": "Inamici",
+    "bosses": "Bossi",
+    "fog": "Ceață",
+    "dlc": "DLC"
+  }
+}

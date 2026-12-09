@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Støttepakke",
+    "what": "Dette arkivet ble laget av DS1 Multi Randomizer slik at noen kan hjelpe med et problem. Ingenting er sendt noe sted: du valgte hvor det skulle lagres, og du bestemmer hvem som får det. Åpne summary.txt først.",
+    "contents": "Dette er med:",
+    "files": {
+      "summary": "en lesbar oppsummering av appen, spillet og den siste verdenen din",
+      "diagnostics": "den samme informasjonen som strukturerte data (versjoner, seedkode, innstillinger, nye forsøk, tidsbruk)",
+      "generation": "kjøringsmanifestet med filhashene til pakken, en oppsummering av de siste operasjonene og årsakskodene fra valideringen",
+      "logs": "de nyeste linjene i applogg, backend-logg og loggen til den siste randomiseringen",
+      "release": "bygginformasjonen (versjon, commit, signaturstatus)"
+    },
+    "never": "Dette er aldri med: filene dine for Dark Souls Remastered eller filer generert fra dem, programfiler, sertifikater eller nøkler, miljøvariabler, passord, tokens, informasjonskapsler, nettleserdata eller mappen til spillet ditt.",
+    "redaction": "Før lagring fjernet appen Windows-brukernavnet ditt, datamaskinnavnet ditt, mappene i profilen din, appdataene, den midlertidige mappen og spillmappen (de vises som <USER>, <HOST>, <USER_DATA>, <TEMP> og <GAME_DIR>), samt passord, tokens, nøkler, informasjonskapsler, e-postadresser og nettverksadresser. Seedkoden og filhashene beholdes med vilje. Se gjennom filene hvis du vil kontrollere det.",
+    "reproduce": "For å gjenskape den samme verdenen: bruk «Last inn seedkode» med seedkoden i summary.txt. Genereringsprofilen og versjonene står i diagnostics.json."
+  },
+  "ui": {
+    "export": "Eksporter støttepakke",
+    "exporting": "Klargjør støttepakken…",
+    "saved": "Lagret: {{name}} ({{count}} filer, {{size}})",
+    "cancelled": "Eksporten ble avbrutt.",
+    "failed": "Støttepakken kunne ikke lages.",
+    "note": "En ZIP med en oppsummering, strukturert diagnostikk, de nyeste logglinjene og manifestet til den siste verdenen din. Ingen spillfiler, ingen personlige mapper; hemmeligheter fjernes før lagring."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Lösningsväg",
+    "unavailable": "Ingen lösningsväg för den här världen. Den skapades innan lösningsvägen fanns, eller så har den ingen dimgraf. Använd ”Skapa filerna på nytt” för att skapa den."
+  },
+  "viewer": {
+    "title": "Lösningsväg",
+    "close": "Stäng",
+    "loading": "Läser in lösningsvägen…",
+    "unavailable": "Lösningsvägen är inte tillgänglig för den här världen. Den skapades innan lösningsvägen fanns, dess körningsmapp är borta eller så var dimslumpningen avstängd. Använd ”Skapa filerna på nytt” för att skapa världen igen.",
+    "warning": "Den här vägen är en spoiler: den visar vart dimportar och nyckelföremål leder.",
+    "intro": "Det här är exakt den väg som lösaren använde för att godkänna världen som möjlig att slutföra. Följ den i spelet; det första steget som inte går att utföra visar var lösarens modell skiljer sig från det verkliga spelet.",
+    "seedCode": "Seedkod",
+    "profile": "Genereringsprofil",
+    "fogSeed": "Dimseed",
+    "attempt": "Försök",
+    "attemptValue": "Dimma {{fog}}, kombinerat {{combined}}",
+    "claim": "Lösarens påstående",
+    "claimValue": "{{reached}} av {{total}} områden nådda; vägens mål: {{target}}",
+    "route": "Väg",
+    "tree": "Fullständigt bevisträd",
+    "showTree": "Visa hela bevisträdet",
+    "copy": "Kopiera vägen",
+    "copied": "Vägen har kopierats.",
+    "copyFailed": "Vägen kunde inte kopieras."
+  }
+}

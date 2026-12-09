@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Eşyalar ve düşmanlar",
+    "fog": "Sis randomizer"
+  },
+  "modes": {
+    "source": "kaynak",
+    "executable": "program",
+    "missing": "eksik"
+  },
+  "details": {
+    "ready": "Paketlenmiş çalışma zamanı dosyaları bulundu.",
+    "source": "Kaynak bulundu; adaptör köprüsü bu çalışma alanında hazır değil.",
+    "executable": "Çalıştırılabilir dosya bulundu; köprü bu çalışma alanında hazır değil.",
+    "missing": "Motor dosyaları eksik; masaüstü uygulamasını yeniden yükleyin."
+  },
+  "labels": {
+    "items": "Eşyalar",
+    "soulItems": "Soul eşyaları",
+    "keyItems": "Anahtar eşyalar",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Soul eşyaları",
+    "itemDifficulty": "Eşya zorluğu",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Düşman yerleştirme",
+    "enemiesAndBosses": "Düşmanlar ve bosslar",
+    "fogRandomizer": "Sis randomizer"
+  },
+  "pools": {
+    "worldItems": "harita eşyaları",
+    "npcGifts": "NPC hediyeleri",
+    "enemyDrops": "düşman ganimetleri",
+    "shops": "dükkânlar"
+  },
+  "values": {
+    "notRandomized": "randomize edilmez",
+    "itemsShuffled": "karıştırılır: {{pools}}",
+    "itemsExtrasOnly": "yalnızca seçili ekstralar (hiçbir eşya havuzu açık değil)",
+    "souls": {
+      "noEffect": "etkisiz (harita eşyalarını, NPC hediyelerini veya düşman ganimetlerini açın)",
+      "shuffled": "Karıştırılmış (küçük soul eşyaları diğer eşyalarla birlikte taşınır; boss soul eşyaları bosslarında kalır)",
+      "replaced": "Değiştirilmiş (küçük soul eşyaları başka tüketilebilir eşyalara dönüşür)",
+      "transposed": "Dönüştürülmüş (boss soul eşyaları eşya havuzuna katılır; her biri %75 ihtimalle o soul eşyasından yapılmış bir silaha dönüşür)"
+    },
+    "keys": {
+      "vanilla": "oyunun koyduğu yerde kalır (ilerleme eşyaları korunur)",
+      "shuffled": "Karıştırılmış (harita grafiği üzerinde güvenlik denetimli bir doldurmayla yerleştirilir: her bölgeye ulaşılabilir kalır ve Firelink Altar bölgesine ulaşılabilir; hediyeler, dükkânlar ve ganimetler hiçbir zaman anahtar tutmaz)",
+      "race": "Race Mode (anahtarlar ve Ember eşyaları yalnızca boss ödüllerinde, sandıklarda ve anahtarların normalde bulunduğu yerlerde durur; aynı güvenlik denetimi uygulanır)",
+      "race-plus": "Race Mode + (“Race Mode” gibi, ama bir dünyanın tamamlanması için Capra skip veya Seal skip gibi skip ve glitch gerekebilir; bunlar olmadan ilerlenemez hâle gelinebilir)"
+    },
+    "vessel": {
+      "vanilla": "oyunun koyduğu yerde kalır (Gwynevere tarafından verilir)",
+      "shuffled": "anahtarlarla karıştırılır (Gwynevere bu durumda havuzdan başka bir eşya verir)"
+    },
+    "lordSouls": {
+      "vanilla": "oyunun koyduğu yerde kalır (dört Lord'un ödülleri)",
+      "shuffled": "anahtarlarla karıştırılır (dört ödül başka toplama noktalarına gider ve Lord'lar başka eşyalar düşürür)"
+    },
+    "difficulty": {
+      "fair": "Adil (eşyaların her yere yerleştirilme şansı eşittir)",
+      "unfair": "Adaletsiz (istenen eşyalar göz önüne yerleştirilmez)",
+      "very-unfair": "Çok adaletsiz (istenen eşyalar gizlenir ve erken bölgelerde nadiren bulunur)"
+    },
+    "laundromatOn": "açık (NPC karakterler başka NPC'lerin giydiği zırh parçalarını giyer; yalnızca görünümleri ve zırh değerleri değişir)",
+    "placement": {
+      "sampling": "Örnekleme (her konum uyumlu bir yeni düşman seçer)",
+      "permutation": "Klasik permütasyon (var olan düşmanlar karıştırılır)"
+    },
+    "on": "açık",
+    "off": "kapalı"
+  }
+}

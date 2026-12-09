@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Aleatoriza objetos, enemigos y puertas de niebla de Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer no pudo iniciar su motor. Cierra la app y vuelve a abrirla; si sigue ocurriendo, descarga la app de nuevo.",
+    "details": "Detalles"
+  },
+  "sections": {
+    "game": "Tu juego"
+  },
+  "preset": {
+    "aria": "Preajuste",
+    "placeholder": "Pega aquí un preajuste DS1TR o exporta los ajustes actuales.",
+    "export": "Exportar ajustes actuales",
+    "apply": "Importar preajuste",
+    "exported": "Preajuste exportado. Copia el texto para compartir estos ajustes.",
+    "applied": "Preajuste importado. Revisa los ajustes y haz clic en “Generar mundo”.",
+    "resetDone": "Ajustes restablecidos a los valores recomendados.",
+    "problemsLead": "No se pudo importar el preajuste. Detalles técnicos (en inglés):"
+  },
+  "state": {
+    "vanilla": "Tu juego está en su estado original y listo para aleatorizarse.",
+    "active": "Hay un juego aleatorizado aplicado. Restaura el juego original antes de crear otro.",
+    "interrupted": "Un cambio anterior se interrumpió. Haz clic en “Restaurar juego original” para repararlo.",
+    "version-changed": "Dark Souls Remastered se actualizó. Restaura los archivos originales del juego y vuelve a intentarlo.",
+    "modified": "Otra herramienta cambió algunos archivos del juego. Primero verifica la integridad de los archivos del juego en Steam.",
+    "invalid": "Esta carpeta no es una instalación de Dark Souls Remastered.",
+    "no-snapshot": "Comprobando tu juego…",
+    "looking": "Buscando tu juego…"
+  },
+  "phase": {
+    "generated": "Listo para aplicar",
+    "applied": "Juego aleatorizado",
+    "repair": "Requiere reparación",
+    "blocked": "Tu juego",
+    "working": "En curso",
+    "ready": "Generar mundo"
+  },
+  "progress": {
+    "checking": "Comprobando tu juego",
+    "combined": "Aleatorizando objetos y enemigos",
+    "fog": "Aleatorizando puertas de niebla y teletransportes",
+    "working": "En curso"
+  },
+  "work": {
+    "working": "En curso",
+    "applying": "Aplicando el juego aleatorizado",
+    "restoring": "Restaurando el juego original",
+    "preparingFog": "Preparando el aleatorizador de niebla"
+  },
+  "progressAria": "Progreso",
+  "generationFailed": {
+    "title": "No se pudo crear el mundo",
+    "exhausted": "El aleatorizador de objetos, enemigos y niebla no encontró ninguna distribución viable tras todos los intentos.",
+    "hint": "Cada intento usa una semilla nueva. Puedes intentarlo de nuevo o cambiar los ajustes de niebla o “Colocación de llaves”.",
+    "worldKept": "No se pudo crear el mundo nuevo. El juego que tienes aplicado ahora quedó sin cambios.",
+    "retry": "Intentar de nuevo"
+  },
+  "run": {
+    "randomize": "Generar mundo",
+    "chooseSettings": "Elige tus ajustes y haz clic en “Generar mundo”.",
+    "readyTitle": "Tu juego aleatorizado está listo",
+    "seedAria": "Código de semilla",
+    "stale": "Los ajustes cambiaron después de crear este mundo. “Aplicar al juego” instala el mundo mostrado arriba; “Generar de nuevo” crea uno nuevo.",
+    "apply": "Aplicar al juego",
+    "randomizeAgain": "Generar de nuevo",
+    "restore": "Restaurar juego original",
+    "restoreShared": "Restaurar y crear mundo",
+    "pendingRestore": "Para crear el mundo compartido, restaura primero el juego original. Después se crea automáticamente.",
+    "pendingRepair": "Para crear el mundo compartido, repara primero el juego. Después se crea automáticamente.",
+    "pendingBlocked": "El mundo compartido se crea en cuanto tu juego esté listo."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered comprobado.",
+    "worldReady": "Tu juego aleatorizado está listo.",
+    "seedCopied": "Código de semilla copiado.",
+    "seedCopyFailed": "Selecciona el código de semilla y cópialo con Ctrl+C.",
+    "planDone": "Plan del flujo de generación creado. Las extensiones previstas siguen desactivadas hasta que se implementen.",
+    "failed": "Algo salió mal."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Juego aleatorizado aplicado correctamente.",
+      "sub": "Ya puedes iniciar Dark Souls Remastered."
+    },
+    "restored": {
+      "text": "Juego original restaurado correctamente.",
+      "sub": "Dark Souls Remastered volvió a sus archivos originales."
+    }
+  },
+  "launch": {
+    "steam": "Iniciando Dark Souls Remastered a través de Steam…",
+    "executable": "Iniciando Dark Souls Remastered…",
+    "failed": "No se pudo iniciar Dark Souls Remastered. Inícialo desde Steam.",
+    "noBridge": "Inicia Dark Souls Remastered desde Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Este mundo no tiene archivo de spoilers.",
+    "SPOILER_UNAVAILABLE": "El archivo de spoilers ya no está disponible. Usa “Regenerar archivos” para crearlo de nuevo.",
+    "unreadable": "No se pudo leer el archivo de spoilers."
+  },
+  "advanced": {
+    "title": "Herramientas",
+    "preview": "Vista previa del plan de aleatorización",
+    "checkAgain": "Volver a comprobar los archivos del juego",
+    "internalSeed": "Semilla maestra interna: {{seed}} - perfil de generación: {{profile}}",
+    "files_one": "Archivos: {{path}} ({{count}} archivo)",
+    "files_other": "Archivos: {{path}} ({{count}} archivos)",
+    "detailsAria": "Detalles",
+    "nothing": "Todavía no hay nada que mostrar."
+  },
+  "plan": {
+    "title": "Vista previa del flujo de generación",
+    "behaviorsAria": "Qué hacen los ajustes seleccionados",
+    "disabled": "desactivado"
+  },
+  "legal": {
+    "eyebrow": "ACERCA DE Y AVISO LEGAL",
+    "title": "Software libre bajo GPL-3.0-only",
+    "copyright": "Copyright © 2026 colaboradores de DS1 Multi Randomizer. Este programa se ofrece sin ninguna garantía. Puedes redistribuirlo y modificarlo según la GNU GPL versión 3. El código fuente correspondiente y la licencia completa acompañan a cada versión.",
+    "disclaimer": "Este proyecto no oficial no está afiliado a FromSoftware ni a Bandai Namco Entertainment. Úsalo solo con tu propia instalación del juego y juega sin conexión cuando uses datos de juego modificados.",
+    "readLicense": "Leer la licencia GNU GPL v3"
+  },
+  "nav": {
+    "label": "Navegación",
+    "game": "Tu juego",
+    "transfer": "Transferir ajustes",
+    "settings": "Preferencias",
+    "about": "Acerca de",
+    "version": "Versión {{version}}",
+    "saved": "Ajustes guardados",
+    "transferNote": "Importar / exportar"
+  },
+  "basic": {
+    "output": {
+      "warning": "El archivo puede revelar las ubicaciones de objetos importantes, jefes y conexiones. Ábrelo solo si quieres conocer el resultado."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Ajustes guardados",
+      "note": "Tus ajustes actuales, listos para restablecer, exportar o compartir.",
+      "currentTitle": "Ajustes actuales",
+      "explain": "Los ajustes que ves en “Tu juego” son los ajustes actuales. Expórtalos como texto en “Transferir ajustes” o vuelve aquí a los ajustes recomendados.",
+      "reset": "Restablecer ajustes recomendados",
+      "back": "Volver a tu juego",
+      "differenceTitle": "¿Preajuste o código de semilla?",
+      "presetTerm": "Preajuste",
+      "presetText": "Solo ajustes. Importar un preajuste cambia las opciones y no crea nada; cada generación posterior crea un mundo nuevo con una semilla aleatoria nueva.",
+      "seedTerm": "Código de semilla",
+      "seedText": "Un mundo exacto: los ajustes y la semilla juntos. Cargar un código de semilla pone sus ajustes en las opciones y genera ese mismo mundo de inmediato."
+    },
+    "transfer": {
+      "title": "Transferir ajustes",
+      "note": "Pasa ajustes de un equipo a otro como texto, o comparte y carga un mundo exacto con un código de semilla.",
+      "noSeed": "Un preajuste nunca contiene una semilla, así que nunca recrea un mundo concreto. Para eso usa un código de semilla.",
+      "textTitle": "Ajustes como texto"
+    },
+    "seed": {
+      "title": "Código de semilla",
+      "note": "Comparte un mundo exacto o recréalo.",
+      "currentTitle": "Mundo actual",
+      "none": "Todavía no se ha generado ningún mundo. Cuando generes uno, su código de semilla aparecerá aquí.",
+      "loadTitle": "Cargar un código de semilla",
+      "loadExplain": "Pega un código. Sus ajustes se ponen en las opciones de tu juego y el mundo se genera automáticamente (antes se restaura el juego original si hace falta).",
+      "whatTitle": "Qué contiene un código de semilla",
+      "whatText": "El perfil de generación, la semilla maestra y todos los ajustes que determinan un mundo. No contiene tu idioma, la pestaña de categoría abierta ni la carpeta de tu juego. El mismo código crea el mismo mundo con el mismo perfil de generación."
+    },
+    "settings": {
+      "title": "Preferencias",
+      "note": "Idioma y herramientas.",
+      "languageTitle": "Idioma",
+      "languageNote": "El idioma de esta app. Nunca cambia un mundo y no forma parte de un código de semilla.",
+      "gameConveniencesTitle": "Comodidades de juego",
+      "gameConveniencesNote": "Ajustes locales del lanzador. No afectan a la generación de mundos ni a los códigos de semilla.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "¿Necesitas una ayudita con eso del “git gud”? Los personajes nuevos empiezan absurdamente poderosos para que puedas explorar mundos aleatorizados sin preocuparte por el progreso en combate. Esto no afecta al mundo aleatorizado ni al código de semilla.",
+      "skillIssueOverrideNote": "Skill Issue Mode sustituye las estadísticas, el equipo y los objetos iniciales que recibes (añade una Calavera farol, el Gusano de luz solar, las máscaras de Remolino, anillos adicionales y reservas de consumibles curativos y de utilidad, entregados una sola vez al comenzar). Tus opciones “Estadísticas de clase inicial”, “Equipo inicial” y “Tipos de arma iniciales” conservan sus valores guardados."
+    },
+    "about": {
+      "title": "Acerca de",
+      "version": "Versión {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Categorías de ajustes",
+    "items": "Objetos",
+    "combat": "Enemigos y jefes",
+    "transitions": "Conexiones y niebla",
+    "world": "Mundo y resultado",
+    "keys": "Llaves y progreso",
+    "extras": "Extras"
+  },
+  "banner": {
+    "items": "Aleatorización de objetos, de su colocación y de su contenido.",
+    "combat": "Enemigos comunes, qué ocupa sus posiciones y los jefes de las arenas.",
+    "transitions": "Aleatorización de las conexiones entre zonas, de las puertas de niebla y de las reglas que las acompañan.",
+    "world": "Reglas generales del mundo, generación y vista previa del resultado.",
+    "keys": "Objetos clave, requisitos de progreso y desbloqueos.",
+    "progress": "Condiciones de finalización, requisitos y lógica de progreso.",
+    "extras": "Opciones extra, comodidades y modificaciones fuera de lo habitual."
+  },
+  "panels": {
+    "advancedTitle": "Opciones avanzadas",
+    "advancedNote": "Más control y reglas detalladas.",
+    "changed_one": "{{count}} cambio",
+    "changed_other": "{{count}} cambios",
+    "combatRegular": "Enemigos comunes",
+    "combatBosses": "Jefes",
+    "itemsWhat": "Qué aleatorizar",
+    "transitionsGates": "Tipos de conexiones",
+    "worldOutput": "Resultado y reglas",
+    "worldSummary": "Tu mundo actual",
+    "keysKeys": "Objetos clave",
+    "keysProgress": "Progreso",
+    "extrasClassic": "Opciones clásicas",
+    "extrasGame": "Para jugar",
+    "nothingHere": "Por ahora no hay nada que ajustar aquí."
+  },
+  "reveal": {
+    "masterOff": "Activa “{{setting}}” para ver sus opciones.",
+    "blockedBy": "Aún no se muestra: {{reason}}",
+    "open": "Abrir: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Pista",
+    "seedLabel": "Semilla: {{seed}}"
+  },
+  "history": {}
+}

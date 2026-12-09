@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Hints bekijken",
+    "export": "Hints exporteren",
+    "unavailable": "Geen hintgegevens voor deze wereld."
+  },
+  "levels": {
+    "low": {
+      "name": "Weinig spoilers",
+      "description": "Alleen de belangrijkste voortgangsitems (sleutels, de Lordvessel, Lord Souls), en alleen het globale gebied of het soort plek waar elk ligt."
+    },
+    "progression": {
+      "name": "Voortgang",
+      "description": "Elk voortgangsitem, met de exacte benoemde plek waar het ligt."
+    },
+    "full": {
+      "name": "Volledige spoilers",
+      "description": "Elke itemplaatsing: waar het item nu ligt, waar het in het originele spel lag en wat voor item het is."
+    }
+  },
+  "sections": {
+    "keys": "Sleutelitems",
+    "lord": "Lordvessel en Lord Souls",
+    "progression": "Overige voortgangsitems",
+    "bossSouls": "Boss souls",
+    "other": "Overige items"
+  },
+  "summary": {
+    "items": "Items",
+    "enemies": "Vijanden",
+    "bosses": "Bosses",
+    "fog": "Mistrandomizer",
+    "keyPlacement": "Sleutelplaatsing",
+    "itemDifficulty": "Moeilijkheid van items",
+    "soulItems": "Soul-items",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Plaatsingsmethode voor vijanden",
+    "gameLanguage": "Taal van mistberichten",
+    "dlc": "DLC-inhoud"
+  },
+  "on": "aan",
+  "off": "uit",
+  "where": {
+    "world": {
+      "broad": "in “{{area}}”",
+      "exact": "“{{area}}”, op de vindplaats waar in het originele spel “{{former}}” ligt"
+    },
+    "boss": {
+      "broad": "als bossbeloning",
+      "exact": "als de bossbeloning die in het originele spel “{{owner}}” bevat"
+    },
+    "gift": {
+      "broad": "gegeven door een NPC",
+      "exact": "als het NPC-geschenk dat in het originele spel “{{owner}}” is"
+    },
+    "enemy": {
+      "broad": "gedropt door een vijand",
+      "exact": "als de vijanddrop die in het originele spel “{{owner}}” bevat"
+    },
+    "shop": {
+      "broad": "verkocht in een winkel",
+      "exact": "in een winkel, op de plek waar in het originele spel “{{owner}}” lag"
+    }
+  },
+  "cleanGame": "In het originele spel: {{place}}",
+  "note": {
+    "transposed": "Een wapen gemaakt van “{{soul}}”."
+  },
+  "empty": "Deze wereld heeft geen itemplaatsingen om op te sommen.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Hintblad",
+    "seedCode": "Seedcode",
+    "profile": "Generatieprofiel",
+    "created": "Wereld gemaakt",
+    "level": "Spoilerniveau",
+    "language": "Taal",
+    "settings": "Wereldinstellingen",
+    "footer": "Gemaakt door DS1 Multi Randomizer. Dit blad bevat spoilers. Het is geen gids en verandert niets in het spel."
+  },
+  "viewer": {
+    "title": "Hintblad",
+    "close": "Sluiten",
+    "loading": "Het hintblad wordt geladen…",
+    "unavailable": "Het hintblad is niet beschikbaar voor deze wereld. De wereld is gemaakt voordat het hintblad bestond en de gegevens ervan zijn weg. Gebruik “Bestanden opnieuw aanmaken” om de wereld opnieuw te maken.",
+    "spoilerWarning": "Dit blad bevat spoilers. Het niveau wijzigen verandert alleen wat wordt getoond; de wereld verandert niet.",
+    "level": "Spoilerniveau",
+    "search": "Zoeken",
+    "searchPlaceholder": "Item, gebied, boss of NPC",
+    "noMatch": "Niets komt overeen met de zoekopdracht.",
+    "count_one": "{{count}} hint",
+    "count_other": "{{count}} hints",
+    "exportTitle": "Exporteren",
+    "exportLanguage": "Taal van de export",
+    "exportCurrent": "Huidige taal van de app ({{language}})",
+    "exportHtml": "HTML exporteren",
+    "exportTxt": "TXT exporteren",
+    "exportJson": "JSON exporteren",
+    "exported": "Opgeslagen: {{name}}",
+    "exportFailed": "Het bestand kon niet worden opgeslagen.",
+    "exportCancelled": "Exporteren geannuleerd.",
+    "exportNote": "De export heeft het spoilerniveau dat hier is gekozen. HTML opent in elke browser en werkt offline.",
+    "unhintable_one": "{{count}} plaatsing kon niet worden beschreven en staat niet in de lijst.",
+    "unhintable_other": "{{count}} plaatsingen konden niet worden beschreven en staan niet in de lijst."
+  },
+  "noProgression": "Met deze instellingen is geen sleutel of ander voortgangsitem verplaatst: ze liggen waar het spel ze neerlegt. Kies “Volledige spoilers” om elke plaatsing te zien."
+}

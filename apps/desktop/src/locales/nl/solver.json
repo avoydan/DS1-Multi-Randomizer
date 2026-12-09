@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Solverroute",
+    "unavailable": "Geen solverroute voor deze wereld. De wereld is gemaakt voordat de solverroute bestond, of heeft geen mistgraaf. Gebruik “Bestanden opnieuw aanmaken” om de route te maken."
+  },
+  "viewer": {
+    "title": "Solverroute",
+    "close": "Sluiten",
+    "loading": "De solverroute wordt geladen…",
+    "unavailable": "De solverroute is niet beschikbaar voor deze wereld. De wereld is gemaakt voordat de solverroute bestond, de map van de run is weg, of de mistrandomizer stond uit. Gebruik “Bestanden opnieuw aanmaken” om de wereld opnieuw te maken.",
+    "warning": "Deze route is een spoiler: ze noemt waar mistpoorten en sleutelitems heen leiden.",
+    "intro": "Dit is de exacte route die de solver gebruikte om deze wereld als uitspeelbaar te accepteren. Volg de route in het spel; de eerste stap die niet kan worden uitgevoerd, laat zien waar het model van de solver afwijkt van het echte spel.",
+    "seedCode": "Seedcode",
+    "profile": "Generatieprofiel",
+    "fogSeed": "Mistseed",
+    "attempt": "Poging",
+    "attemptValue": "Mist {{fog}}, gecombineerd {{combined}}",
+    "claim": "Bewering van de solver",
+    "claimValue": "{{reached}} van {{total}} gebieden bereikt; routedoel: {{target}}",
+    "route": "Route",
+    "tree": "Volledige bewijsboom",
+    "showTree": "De volledige bewijsboom tonen",
+    "copy": "Route kopiëren",
+    "copied": "Route gekopieerd.",
+    "copyFailed": "De route kon niet worden gekopieerd."
+  }
+}

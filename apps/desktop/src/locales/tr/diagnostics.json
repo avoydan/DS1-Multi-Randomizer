@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Tanılama",
+  "section": {
+    "summary": "Özet",
+    "technical": "Teknik ayrıntılar"
+  },
+  "field": {
+    "application": "Uygulama",
+    "installMode": "Kurulum",
+    "signing": "İmza",
+    "game": "Oyun",
+    "snapshot": "Kaydedilen orijinal dosyalar",
+    "seedCode": "Seed kodu",
+    "worldStatus": "Dünya durumu",
+    "created": "Oluşturulma tarihi",
+    "world": "Dünya",
+    "lastGeneration": "Son randomizasyon",
+    "lastApply": "Oyuna son uygulama",
+    "lastRestore": "Son geri yükleme",
+    "resolvedFailure": "Önceki hata (sonraki bir başarıyla çözüldü)",
+    "code": "Neden kodu",
+    "stage": "Aşama",
+    "operationId": "İşlem kimliği",
+    "versions": "Sürümler",
+    "profile": "Oluşturma profili",
+    "engines": "Motorlar",
+    "commit": "Derleme commit kodu",
+    "platform": "Sistem",
+    "masterSeed": "Ana seed",
+    "runId": "Oluşturma kimliği",
+    "package": "Oluşturulan paket (dosya / boyut / liste hash değeri)",
+    "fog": "Sis randomizer",
+    "timings": "Aşama süreleri",
+    "events": "Günlük olayları"
+  },
+  "fogFirstAttempt": "ilk denemede kabul edildi",
+  "fogRetried": "Sis oluşturma {{attempts}} denemeden sonra başarılı oldu (reddedilip yeniden denenen: birleşik {{combined}}, sis {{fog}})",
+  "operation": {
+    "none": "henüz yok",
+    "running": "çalışıyor",
+    "ok": "başarılı",
+    "failed": "başarısız"
+  },
+  "installMode": {
+    "installed": "kurulu",
+    "portable": "taşınabilir",
+    "development": "geliştirme derlemesi",
+    "unknown": "bilinmiyor"
+  },
+  "signing": {
+    "signed": "imzalı",
+    "unsigned": "imzasız (geliştirme derlemesi)",
+    "unknown": "bilinmiyor"
+  },
+  "gameState": {
+    "vanilla": "orijinal, randomize edilmeye hazır",
+    "active": "randomize edilmiş oyun uygulanmış",
+    "interrupted": "bir değişiklik yarıda kaldı (onarım gerekli)",
+    "version-changed": "orijinal dosyaları kaydedildikten sonra güncellendi",
+    "modified": "başka bir araç tarafından değiştirilmiş",
+    "invalid": "Dark Souls Remastered klasörü değil",
+    "no-snapshot": "henüz kontrol edilmedi",
+    "unknown": "kontrol edilmedi"
+  },
+  "worldStatus": {
+    "generated": "oluşturuldu",
+    "applied": "uygulandı",
+    "restored": "geri yüklendi"
+  },
+  "yes": "evet",
+  "no": "hayır",
+  "noWorld": "henüz dünya yok",
+  "panel": {
+    "title": "Tanılama ve destek",
+    "intro": "Bu kurulumun, oyunun ve son dünyanızın bir özeti; bir sorunu bulmak için. Klasör adı ve kişisel veri içermez.",
+    "loading": "Tanılama bilgileri toplanıyor…",
+    "failed": "Tanılama bilgileri toplanamadı.",
+    "technicalToggle": "Teknik ayrıntılar",
+    "copy": "Tanılamayı kopyala",
+    "copied": "Tanılama kopyalandı.",
+    "copyFailed": "“Teknik ayrıntılar” altındaki metni seçip Ctrl+C ile kopyalayın.",
+    "refresh": "Yenile",
+    "healthy": "Her şey yolunda görünüyor.",
+    "lastFailure": "Son işlem başarısız oldu.",
+    "forWorld": "Dünya tanılaması: {{seed}}"
+  }
+}

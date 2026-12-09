@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Çözücü rotası",
+    "unavailable": "Bu dünya için çözücü rotası yok. Çözücü rotası var olmadan önce oluşturulmuş ya da Sis grafiği yok. Oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın."
+  },
+  "viewer": {
+    "title": "Çözücü rotası",
+    "close": "Kapat",
+    "loading": "Çözücü rotası yükleniyor…",
+    "unavailable": "Bu dünya için çözücü rotası mevcut değil. Dünya, çözücü rotası var olmadan önce oluşturulmuş, oluşturma klasörü artık yok ya da sis randomizer kapalıydı. Dünyayı yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
+    "warning": "Bu rota spoiler içerir: sis kapılarının ve anahtar eşyaların nereye çıktığını gösterir.",
+    "intro": "Çözücünün bu dünyayı tamamlanabilir olarak kabul etmek için kullandığı birebir rota budur. Oyunda izleyin; yapılamayan ilk adım, çözücünün modelinin gerçek oyundan nerede ayrıldığını gösterir.",
+    "seedCode": "Seed kodu",
+    "profile": "Oluşturma profili",
+    "fogSeed": "Sis seed",
+    "attempt": "Deneme",
+    "attemptValue": "Sis {{fog}}, birleşik {{combined}}",
+    "claim": "Çözücü iddiası",
+    "claimValue": "{{total}} bölgeden {{reached}} bölgeye ulaşıldı; rota hedefi: {{target}}",
+    "route": "Rota",
+    "tree": "Tam kanıt ağacı",
+    "showTree": "Tam kanıt ağacını göster",
+    "copy": "Rotayı kopyala",
+    "copied": "Rota kopyalandı.",
+    "copyFailed": "Rota kopyalanamadı."
+  }
+}

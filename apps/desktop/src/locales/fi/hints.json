@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Näytä vihjeet",
+    "export": "Vie vihjeet",
+    "unavailable": "Tälle maailmalle ei ole vihjetietoja."
+  },
+  "levels": {
+    "low": {
+      "name": "Vähän spoilereita",
+      "description": "Vain tärkeimmät etenemisesineet (avaimet, Lordvessel, Lord Soul -esineet), ja kustakin vain se laaja alue tai paikan laji, jossa se sijaitsee."
+    },
+    "progression": {
+      "name": "Eteneminen",
+      "description": "Kaikki etenemisesineet ja tarkka nimetty paikka, jossa kukin sijaitsee."
+    },
+    "full": {
+      "name": "Kaikki spoilerit",
+      "description": "Jokainen esineen sijoitus: missä se on nyt, missä se oli alkuperäisessä pelissä ja minkälainen esine se on."
+    }
+  },
+  "sections": {
+    "keys": "Avainesineet",
+    "lord": "Lordvessel ja Lord Soul -esineet",
+    "progression": "Muut etenemisesineet",
+    "bossSouls": "Pomojen sielut",
+    "other": "Muut esineet"
+  },
+  "summary": {
+    "items": "Esineet",
+    "enemies": "Viholliset",
+    "bosses": "Pomot",
+    "fog": "Sumun satunnaistin",
+    "keyPlacement": "Avainten sijoittelu",
+    "itemDifficulty": "Esineiden vaikeustaso",
+    "soulItems": "Sielu-esineet",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Vihollisten sijoitusalgoritmi",
+    "gameLanguage": "Sumun viestien kieli",
+    "dlc": "DLC-sisältö"
+  },
+  "on": "päällä",
+  "off": "pois",
+  "where": {
+    "world": {
+      "broad": "alueella ”{{area}}”",
+      "exact": "alueella ”{{area}}” löytöpaikassa, jossa alkuperäisessä pelissä sijaitsee ”{{former}}”"
+    },
+    "boss": {
+      "broad": "pomopalkintona",
+      "exact": "pomopalkintona, joka alkuperäisessä pelissä sisältää ”{{owner}}”"
+    },
+    "gift": {
+      "broad": "NPC-hahmon antamana lahjana",
+      "exact": "NPC-lahjana, joka alkuperäisessä pelissä on ”{{owner}}”"
+    },
+    "enemy": {
+      "broad": "vihollisen pudottamana",
+      "exact": "vihollisen pudotuksena, joka alkuperäisessä pelissä sisältää ”{{owner}}”"
+    },
+    "shop": {
+      "broad": "kaupassa myytävänä",
+      "exact": "kaupassa, alkuperäisessä pelissä kohteen ”{{owner}}” paikalla"
+    }
+  },
+  "cleanGame": "Alkuperäisessä pelissä: {{place}}",
+  "note": {
+    "transposed": "Ase, joka on tehty esineestä ”{{soul}}”."
+  },
+  "empty": "Tässä maailmassa ei ole lueteltavia esineiden sijoituksia.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Vihjelista",
+    "seedCode": "Siemenkoodi",
+    "profile": "Luontiprofiili",
+    "created": "Maailma luotu",
+    "level": "Spoilerien taso",
+    "language": "Kieli",
+    "settings": "Maailman asetukset",
+    "footer": "Tuottanut DS1 Multi Randomizer. Tämä lista sisältää spoilereita. Se ei ole opas eikä muuta pelissä mitään."
+  },
+  "viewer": {
+    "title": "Vihjelista",
+    "close": "Sulje",
+    "loading": "Ladataan vihjelistaa…",
+    "unavailable": "Vihjelista ei ole saatavilla tälle maailmalle. Maailma tehtiin ennen vihjelistaa, ja sen tiedot ovat poissa. Luo maailma uudelleen painikkeella ”Luo tiedostot uudelleen”.",
+    "spoilerWarning": "Tämä lista sisältää spoilereita. Tason vaihtaminen muuttaa vain näytettävää; maailma ei muutu.",
+    "level": "Spoilerien taso",
+    "search": "Haku",
+    "searchPlaceholder": "Esine, alue, pomo tai NPC",
+    "noMatch": "Mikään ei vastaa hakua.",
+    "count_one": "{{count}} vihje",
+    "count_other": "{{count}} vihjettä",
+    "exportTitle": "Vienti",
+    "exportLanguage": "Viennin kieli",
+    "exportCurrent": "Nykyinen ohjelman kieli ({{language}})",
+    "exportHtml": "Vie HTML",
+    "exportTxt": "Vie TXT",
+    "exportJson": "Vie JSON",
+    "exported": "Tallennettu: {{name}}",
+    "exportFailed": "Tiedostoa ei voitu tallentaa.",
+    "exportCancelled": "Vienti peruttu.",
+    "exportNote": "Vienti sisältää tässä valitun spoilerien tason. HTML aukeaa missä tahansa selaimessa ja toimii offline-tilassa.",
+    "unhintable_one": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}.",
+    "unhintable_other": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}."
+  },
+  "noProgression": "Näillä asetuksilla mitään avainta tai muuta etenemisesinettä ei siirretty: ne ovat siellä, minne peli ne asettaa. Näe jokainen sijoitus valitsemalla ”Kaikki spoilerit”."
+}

@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Vysvětlení: {{name}}",
+    "panelTitle": "O této možnosti",
+    "panelEmpty": "Najeďte myší na ? vedle možnosti pro stručné vysvětlení, nebo na něj klikněte pro úplné.",
+    "close": "Zavřít",
+    "what": "Co to dělá?",
+    "affects": "Co to ovlivňuje?",
+    "limits": "Omezení a závislosti",
+    "example": "Příklad",
+    "important": "Důležité",
+    "choices": "Volby",
+    "evidencePartial": "Vychází z toho, jak s touto možností zachází vlastní kód randomizéru mlhy; přesný účinek ve hře zde nebyl pozorován.",
+    "selected": "Vybráno",
+    "unavailable": "Není k dispozici",
+    "jumpToSetting": "Přejít na: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Chcete-li tuto možnost změnit, zapněte „Randomizace předmětů“.",
+    "enemiesOff": "Chcete-li tuto možnost změnit, zapněte „Randomizace nepřátel“.",
+    "regularEnemiesOff": "Chcete-li tuto možnost změnit, zapněte „Běžní nepřátelé“.",
+    "bossesOff": "Chcete-li tuto možnost změnit, zapněte „Randomizace bossů“.",
+    "fogOff": "Chcete-li tuto možnost změnit, zapněte „Randomizace průchodů a mlhy“.",
+    "needsWorldItems": "Chcete-li tuto možnost změnit, zapněte „Předměty ležící na mapě“.",
+    "needsSoulPool": "Vyžaduje alespoň jednu z možností: „Předměty ležící na mapě“, „Dary od NPC“, „Kořist z nepřátel“.",
+    "needsStartingEquipment": "Chcete-li tuto možnost změnit, zapněte „Počáteční vybavení“.",
+    "needsKeyPlacement": "Chcete-li tuto možnost změnit, zvolte u „Rozmístění klíčů“ jinou možnost než „Původní“.",
+    "racePlusFair": "Při „Race Mode +“ je obtížnost vždy „Férová“.",
+    "samplingOnly": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“.",
+    "needsCurve": "Používá se jen tehdy, když je „Přizpůsobení obtížnosti“ nastaveno na „Srovnatelná obtížnost“ nebo „Srovnatelná obtížnost, lehké Asylum“.",
+    "needsRoamingMode": "Nastavte „Čím nahradit běžné nepřátele“ na „Jen bossy“ nebo „Bossy nebo běžnými nepřáteli“.",
+    "needsBothNormalMode": "Nastavte „Čím nahradit běžné nepřátele“ na „Bossy nebo běžnými nepřáteli“.",
+    "needsBossDraw": "Nastavte „Nahrazení bossů“ na „Náhodní bossové“ nebo „Bossové nebo běžní nepřátelé“.",
+    "needsBossBothMode": "Nastavte „Nahrazení bossů“ na „Bossové nebo běžní nepřátelé“.",
+    "needsNormalEnemiesMode": "Nastavte „Čím nahradit běžné nepřátele“ na „Jen běžnými nepřáteli“ nebo „Bossy nebo běžnými nepřáteli“.",
+    "customPoolActive": "Není k dispozici při zapnutém „Vlastní výběr nepřátel“.",
+    "dlcWithFog": "Randomizér mlhy vždy zahrnuje oblasti DLC, proto tato možnost zůstává zapnutá, dokud je zapnutá „Randomizace průchodů a mlhy“.",
+    "warnKeysNeedWorldItems": "„Rozmístění klíčů“ vyžaduje „Předměty ležící na mapě“: zapněte je, jinak nelze svět vytvořit.",
+    "warnRandomStart": "„Náhodný začátek“ vyžaduje, aby byly randomizované „Běžné mlhové brány“ nebo „Mlhové brány bossů“."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Přesouvá předměty: co leží na mapě a, pokud je zapnete, také dary, kořist a sortiment obchodů.",
+        "what": "Hlavní vypínač všeho, co se týká předmětů. Když je vypnutý, žádný předmět se nepřesouvá a žádná z možností předmětů nic nedělá.",
+        "affects": "Předměty na mapě, dary od NPC, kořist z nepřátel, obchody, počáteční třídy a vybavení, oblečení NPC, rozmístění klíčů a obtížnost předmětů.",
+        "limits": "Účinek má jen spolu s alespoň jednou z možností pod ní. „Rozmístění klíčů“ vyžaduje také „Předměty ležící na mapě“."
+      },
+      "worldItems": {
+        "short": "Zamíchá, co leží na zemi, v truhlách a na mrtvolách.",
+        "what": "Obsah nálezů předmětů rozmístěných na mapách (věci, které sbíráte ze země, z truhel a z mrtvol) se mezi těmito místy zamíchá, takže předmět, který někde najdete, obvykle není ten, který tam umístila původní hra.",
+        "affects": "Každý nález na mapě kromě těch, na kterých závisí příběh (ty zůstávají, dokud není zapnuto „Rozmístění klíčů“). Nemění, co dávají NPC, co padá z nepřátel ani co prodávají obchody: ty mají vlastní možnosti.",
+        "limits": "„Rozmístění klíčů“, „Rozdělené sady brnění“ a „Duše jako předměty“ ji vyžadují.",
+        "example": "Předměty Alluring Skull, které leží v oblasti Undead Parish, se mohou místo toho objevit v oblasti Duke's Archives."
+      },
+      "progressionLogic": {
+        "short": "Ponechá dar Lordvessel, dar Key to the Seal a zboží vázané na příběh tam, kde je hra umístila.",
+        "what": "Dokud jsou zamíchané „Dary od NPC“ nebo „Obchody“, dva dary, na nichž závisí příběh (předmět Lordvessel od Gwynevere a předmět Key to the Seal), se nepřidají do fondu předmětů a zboží, které odemyká příběhová událost, zůstane na svém místě. Pevný seznam bezpečného zboží, například Humanity, se stále míchá.",
+        "affects": "Jen fondy „Dary od NPC“ a „Obchody“.",
+        "limits": "Nedělá nic, když jsou „Dary od NPC“ i „Obchody“ vypnuté. Není to to, co udržuje klíče na mapě v bezpečí: to zajišťují pravidla pro nálezy na mapě a „Rozmístění klíčů“."
+      },
+      "npcGifts": {
+        "short": "Přimíchá předměty, které vám dávají NPC, do fondu předmětů.",
+        "what": "Předměty, které NPC předávají (asi dvacet darů), se přidají do fondu předmětů: NPC může dát jiný předmět a původní dar se může objevit jinde.",
+        "affects": "Dary, které NPC dávají v rozhovorech nebo při událostech.",
+        "limits": "Lordvessel a Key to the Seal zůstávají, jak jsou, dokud je zapnuto „Chránit dary a zboží nutné k postupu“."
+      },
+      "enemyDrops": {
+        "short": "Přimíchá do fondu předmětů to, co z nepřátel padá po smrti.",
+        "what": "Předměty, které mohou nepřátelé upustit, se přidají do fondu předmětů: zabití nepřítele může dát jiný předmět a původní kořist se může objevit jinde.",
+        "affects": "Předměty padající z nepřátel (ne duše, které dávají).",
+        "limits": "Tato možnost nemění pravděpodobnost kořisti. K tomu slouží „Zaručená kořist z nepřátel“."
+      },
+      "guaranteedDrops": {
+        "short": "Nepřátelé, kteří mají kořist, vždy upustí jeden z jejích předmětů.",
+        "what": "Šance předmětů u každé kořisti ve hře se zvýší tak, aby dohromady dávaly 100 %, takže nepřítel s tabulkou kořisti nikdy neupustí nic.",
+        "affects": "Každou tabulku kořisti nepřátel, ať je „Kořist z nepřátel“ zapnutá, nebo ne. Nemění, které předměty v tabulkách jsou.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace předmětů“."
+      },
+      "shops": {
+        "short": "Přimíchá sortiment obchodů NPC do fondu předmětů.",
+        "what": "Zboží a vybavení, které prodávají obchodníci NPC, se přidá do fondu předmětů: obchod může prodávat jiné věci a to, co prodával, se může objevit jinde. Šípy, šipky do kuše a házecí předměty zůstávají v sortimentu obchodů.",
+        "affects": "Zásoby obchodníků.",
+        "limits": "Zboží odemykané příběhovými událostmi zůstává, dokud je zapnuto „Chránit dary a zboží nutné k postupu“. Při vypnutém „Zahrnout obsah DLC“ se obchodníci z DLC nechávají na pokoji."
+      },
+      "startingClass": {
+        "short": "Dá každé třídě počáteční atributy jiné třídy.",
+        "what": "Počáteční atributy (úroveň a vlastnosti) tříd se mezi třídami zamíchají, takže žádná třída nemá své vlastní.",
+        "affects": "Atributy, se kterými začínáte po výběru třídy. Jejich vybavení je samostatná možnost.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace předmětů“.",
+        "example": "Třída Warrior může začít s atributy třídy Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Dá každé třídě náhodné počáteční zbraně a brnění.",
+        "what": "Každá třída dostane jiné zbraně (zbraň do hlavní ruky a předmět do levé ruky; třídy Hunter, Sorcerer, Pyromancer a Cleric také zvláštní předmět) a čtyři jiné kusy brnění. Zbraně se vybírají tak, aby je třída mohla s výslednými atributy používat, a brnění se mezi třídami neopakuje.",
+        "affects": "Počáteční výbavu všech tříd (sbírá se v oblasti Undead Asylum).",
+        "limits": "Druh zbraní závisí na „Typy počátečních zbraní“. Funguje s „Počáteční atributy tříd“ i bez nich.",
+        "example": "Třída Warrior může začít s jinými zbraněmi a jiným brněním, než jsou obvyklé."
+      },
+      "startingItems": {
+        "short": "Určuje, jaké zbraně a štíty smí počáteční výbava obsahovat.",
+        "what": "Používá se jen při zapnutém „Počáteční vybavení“. Rozhoduje, jak náročná smí být zbraň v hlavní ruce (co třída unese jednoruč nebo obouruč se svou vlastní silou) a zda je v levé ruce štít, nebo smí být i zbraň.",
+        "affects": "Zbraně a štíty vybrané pro počáteční vybavení tříd.",
+        "limits": "Nedostupné, dokud není zapnuto „Počáteční vybavení“: samo o sobě nic nemění.",
+        "choices": {
+          "shield-1h": "Hlavní zbraň použitelná jednoruč se silou třídy a štít v levé ruce.",
+          "shield-2h": "Hlavní zbraň může vyžadovat obě ruce (až 1,5násobek síly třídy) a štít v levé ruce.",
+          "mixed-pool": "Jako výše, ale v levé ruce smí být jakákoli zbraň, kterou třída umí použít, nejen štít."
+        }
+      },
+      "keyPlacement": {
+        "short": "Rozhoduje, zda se přesouvají klíče, které odemykají cestu mapou.",
+        "what": "Klíče jsou předměty, které mapa potřebuje k postupu (například Basement Key, Master Key a Crest of Artorias). Režimy je přesunou na jiné nálezy na mapě a zkontrolují výsledek, aby každá oblast zůstala dosažitelná a bylo možné dojít do oblasti Firelink Altar.",
+        "affects": "Rozmístění klíčových předmětů. Navazují na něj „Obtížnost předmětů“, „Umístění předmětu Lordvessel“ a „Umístění předmětů Lord Soul“.",
+        "limits": "Vyžaduje „Předměty ležící na mapě“. Při „Race Mode +“ je obtížnost vždy „Férová“. Při zapnuté „Randomizace průchodů a mlhy“ se „Race Mode +“ vytvoří jako „Race Mode“.",
+        "choices": {
+          "vanilla": "Každý klíč zůstává tam, kde ho hra umístila.",
+          "shuffled": "Klíče se přesunou na jiné nálezy; bezpečnostní kontrola zajistí, aby svět šel dokončit.",
+          "race": "Jako „Zamíchané“, ale klíče a Embers leží jen v odměnách za bossy, v truhlách a na místech, kde jsou běžně klíče. Vhodné pro závody.",
+          "race-plus": "Jako „Race Mode“, ale svět může vyžadovat skipy a glitche („Capra skip“, „Seal skip“…); bez nich se můžete zaseknout."
+        }
+      },
+      "lordvessel": {
+        "short": "Přesune Lordvessel na jiný nález.",
+        "what": "Předmět Lordvessel se přidá k míchání klíčů: leží na jiném nálezu na mapě a Gwynevere místo něj předá jiný předmět z fondu. Firelink Altar stále vyžaduje Lordvessel ve vašem inventáři.",
+        "affects": "Lordvessel a dar od Gwynevere.",
+        "limits": "Vyžaduje jinou možnost „Rozmístění klíčů“ než „Původní“. Nesouvisí se zlatými mlhovými branami randomizéru mlhy."
+      },
+      "lordSouls": {
+        "short": "Přesune čtyři Lord Souls na jiné nálezy.",
+        "what": "Čtyři Lord Souls (Bed of Chaos, Nito, Seath a Four Kings) se přidají k míchání klíčů a lze je najít jinde. Jsou to odměny za bossy, takže samotné souboje s bossy zůstávají na svých místech.",
+        "affects": "Nálezy Lord Souls a předměty, které tam leží místo nich.",
+        "limits": "Vyžaduje jinou možnost „Rozmístění klíčů“ než „Původní“. Nesouvisí s „Vyžadovat předměty Lord Soul“ v randomizéru mlhy."
+      },
+      "difficulty": {
+        "short": "Jak silně se dobré předměty drží mimo snadná místa.",
+        "what": "Rozhoduje jen o tom, které z povolených míst předmět preferuje; nikdy nemůže způsobit, že svět nepůjde dokončit. „Férová“ umisťuje předměty kamkoli se stejnou šancí. „Nefér“ drží žádané předměty mimo dohled. „Velmi nefér“ je skrývá a jen zřídka je dává do raných oblastí. DS1TR hodnotí předměty a místa podle vlastních pravidel z herních dat, takže původní nástroj jen přibližuje.",
+        "affects": "Kam se předměty umisťují ve fondech, které jste zapnuli (mapa, dary, kořist, obchody).",
+        "limits": "Při „Race Mode +“ je obtížnost vždy „Férová“.",
+        "choices": {
+          "fair": "Předměty mají stejnou šanci být umístěny kdekoli.",
+          "unfair": "Žádané předměty se neumisťují na očích.",
+          "very-unfair": "Žádané předměty jsou skryté a zřídka leží v raných oblastech."
+        }
+      },
+      "soulItems": {
+        "short": "Co se stane s dušemi a dušemi bossů jako s předměty.",
+        "what": "Duše, které lze sebrat (Soul of a Lost Undead a další), a duše bossů jsou také předměty. Normálně se míchají jako každý jiný předmět.",
+        "affects": "Duše jako předměty ve fondech, které jste zapnuli (mapa, dary, kořist).",
+        "limits": "Vyžaduje alespoň jednu z možností: „Předměty ležící na mapě“, „Dary od NPC“, „Kořist z nepřátel“.",
+        "choices": {
+          "shuffled": "Duše se míchají jako každý jiný předmět.",
+          "replaced": "Menší duše (od Soul of a Lost Undead po Soul of a Great Hero) se před mícháním změní na jiné spotřební předměty.",
+          "transposed": "Duše bossů se přidají do fondu a každá se s pravděpodobností 75 % změní na zbraň vyrobenou z této duše."
+        }
+      },
+      "fashionSouls": {
+        "short": "Zapnuto: kusy brnění se nacházejí odděleně. Vypnuto: celé sady brnění zůstávají pohromadě.",
+        "what": "Zapnuto: každý kus brnění se míchá samostatně, takže jedna sada může být rozptýlena na mnoha místech. Vypnuto: běžné sady brnění nalezené na mapě se vyměňují jako celé sady mezi místy, která sadu obsahují.",
+        "affects": "Brnění nalezené na mapě.",
+        "limits": "Vyžaduje „Předměty ležící na mapě“. Mění také způsob míchání oblečení NPC, když je zapnuté „Oblečení NPC“.",
+        "example": "Vypnuto: Antiquated Dress, Antiquated Gloves a Antiquated Skirt, které leží pohromadě v oblasti Darkroot, zůstanou jako jedna sada na jiném místě."
+      },
+      "laundromat": {
+        "short": "NPC nosí kusy brnění, které nosí jiné NPC.",
+        "what": "Postavy NPC nosí kusy brnění, které už nosí jiné NPC, místo svých obvyklých sad. Mění se jen jejich vzhled a hodnoty jejich brnění. Při vypnutých „Rozdělené sady brnění“ nosí každé NPC jednu kompletní sadu; při zapnutých se kusy míchají. Verze NPC proměněných v Hollow si zachovávají svůj vzhled.",
+        "affects": "Vzhled NPC. Nic, co lze sebrat, se nemění.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace předmětů“."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Nahradí nepřátele na mapě jinými nepřáteli a bossy.",
+        "what": "Hlavní vypínač všeho, co se týká nepřátel a bossů. Když je vypnutý, žádný nepřítel ani boss se nemění.",
+        "affects": "Běžné nepřátele, bossy a všechny jejich možnosti.",
+        "limits": "„Randomizace bossů“ je samostatný vypínač pod ní."
+      },
+      "regular": {
+        "short": "Nahradí běžné nepřátele jinými nepřáteli.",
+        "what": "Běžní nepřátelé (ne bossové) se nahrazují podle způsobu rozmístění a možností pod ním.",
+        "affects": "Každého běžného nepřítele ve hře.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace nepřátel“."
+      },
+      "scaling": {
+        "short": "Jak silný je nahrazený nepřítel.",
+        "what": "Když se nepřítel nahradí, rozhoduje tato možnost, zda nový nepřítel zachová vlastní zdraví a poškození, nebo převezme zdraví a poškození nepřítele, kterého nahradil.",
+        "affects": "Násobiče zdraví a poškození nahrazených nepřátel.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace nepřátel“.",
+        "choices": {
+          "vanilla": "Nový nepřítel si zachová vlastní sílu, takže silný nepřítel může stát v rané oblasti.",
+          "area": "Nový nepřítel převezme sílu nepřítele, který tam stál dříve.",
+          "progressive": "V této verzi totožné s „Podle oblasti“ (vygenerované herní soubory jsou bajt po bajtu stejné)."
+        }
+      },
+      "algorithm": {
+        "short": "Jak se vybírají náhrady.",
+        "what": "„Vybrat náhradu pro každou pozici“: každá pozice nepřítele si nezávisle vybere kompatibilní náhradu, čímž se zapnou „Šance na nahrazení“, „Přizpůsobení obtížnosti“, „Nahrazení podle druhu“, „Vlastní výběr nepřátel“ a možnosti bossů; druh se může opakovat. „Zamíchat stávající nepřátele“: klasická metoda, která míchá existující nepřátele mezi místy a zachovává jejich počty; reprodukuje staré seedy.",
+        "affects": "Všechny možnosti sekcí nepřátel a bossů, které vyžadují způsob rozmístění.",
+        "limits": "Jeho změna vrátí související možnosti na obvyklé hodnoty pro daný způsob.",
+        "choices": {
+          "sampling-v1": "Každá pozice si nezávisle vybere kompatibilní náhradu (doporučeno). Zapne možnosti níže.",
+          "permutation-v1": "Zamíchá existující nepřátele mezi místy a zachová jejich počty. Reprodukuje staré seedy."
+        }
+      },
+      "replacementChance": {
+        "short": "Jak pravděpodobné je, že se vůbec nahradí každá pozice nepřítele.",
+        "what": "Šance, že se pozice běžného nepřítele zúčastní nahrazování. Rozhoduje se jednou pro každou pozici (jednou pro každý druh při „Nahrazení podle druhu“), před čímkoli jiným, a nezávisí na tom, co by pozice dostala. 100 % znamená, že se účastní každá pozice; zda se pak změní, závisí na dalších možnostech (při „Jen bossy“ pozice zůstane, jak je, jen když tam boss nemůže stát). Velcí běžní nepřátelé (typy Titanite Demon, Drake, Bounding Demon, hydra a Mass of Souls) se účastní se stejnou šancí, každý jako jedna pozice se všemi svými částmi; při 0 % se nezmění žádný z nich.",
+        "affects": "Kolik běžných nepřátel zůstane jako v původní hře.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“. Limit 30 modelů nepřátel na mapu se nikdy nezhorší."
+      },
+      "normalReplacement": {
+        "short": "Co dostanou pozice běžných nepřátel.",
+        "what": "Rozhoduje, co dostane pozice běžného nepřítele, která se účastní (viz „Šance na nahrazení“): jen běžné nepřátele, jen bossy, nebo obojí. Boss na běžné pozici chodí po mapě jako běžný nepřítel (potulný boss): nemá lištu zdraví bosse, mlhovou bránu ani odměnu za souboj a upustí jen část svých duší („Duše potulného bosse“). Bossové, kteří potřebují vlastní arénu (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), a bossové s více těly se tam nikdy neobjeví.",
+        "affects": "Pozice běžných nepřátel včetně velkých běžných nepřátel typu Titanite Demon a Drake. Možnosti potulných bossů na ní závisejí.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“. Při „Jen bossy“ pozice zůstane, jak je, a nikdy nedostane místo toho běžného nepřítele, jen když tam boss nemůže stát: pozice je chráněná (někteří pasivní, skriptovaní nebo duchovní nepřátelé), nepřítel je velký a skládá se z více částí (hydry, Gargoyles z oblasti Anor Londo, Hellkite na mostě, Mass of Souls), „Velikost náhrad“ je „Jen tam, kde se vejdou“ a žádný boss se nevejde, jde o Undead Asylum s režimem „Přizpůsobení obtížnosti“ s lehkým Asylum („Srovnatelná obtížnost, lehké Asylum“ nebo „Náhodně, lehké Asylum“), pravidla přizpůsobení nebo „Bez nahrazení stejným druhem“ nenechají žádného bosse, nebo by mapa načítala víc než asi 30 různých modelů (bossové, kteří už v mapě jsou, se používají znovu, takže na tom málokdy záleží). Počet bossů na mapě není nijak omezen a tentýž boss se může objevit mnohokrát.",
+        "choices": {
+          "none": "Pozice běžných nepřátel se nenahrazují, stejně tak pozice velkých nepřátel (typy Titanite Demon, Drake, Bounding Demon, hydra a Mass of Souls).",
+          "normals": "Účastní se jen běžní nepřátelé (obvyklé nahrazování).",
+          "bosses": "Každý běžný nepřítel vybraný k nahrazení dostane bosse, tolik bossů, kolik je pozic, a stejný boss tolikrát, kolikrát padne. Pozice, která nemůže bosse bezpečně přijmout, zůstane, jak je.",
+          "both": "Každá pozice, která se účastní, dostane bosse se šancí nastavenou v „Šance nahradit běžného nepřítele bossem“, jinak běžného nepřítele. Při 100 % se bosse nabídne každé pozici, která se účastní; pozice, která ho nepřijme, si ponechá vybraného běžného nepřítele."
+        }
+      },
+      "fit": {
+        "short": "Zda smí být náhrada větší než pozice, ve které stojí.",
+        "what": "„Jen tam, kde se vejdou“ nikdy nedá nepřítele na pozici menší, než je on sám; při „Jen bossy“ pozice, která je pro každého bosse příliš malá, zůstane, jak je. „Kdekoli“ povolí jakoukoli velikost s vyšším rizikem, že nepřátelé zajedou do zdí nebo uvíznou.",
+        "affects": "Které náhrady může pozice přijmout.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“.",
+        "choices": {
+          "fits": "Náhrada nikdy není větší než pozice.",
+          "anywhere": "Jakákoli velikost může stát kdekoli.",
+          "anywhere-except-npcs": "U běžných nepřátel totéž co „Kdekoli“ (liší se jen u pozic NPC, které se nikdy nenahrazují)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Zda náhrady sledují obtížnost místa.",
+        "what": "„Srovnatelná obtížnost“: běžný nepřítel se nahradí nepřítelem srovnatelné obtížnosti (jak moc se smí lišit, určuje „Přísnost přizpůsobení“). „Zcela náhodně“: kdokoli kdekoli. Varianty s lehkým Asylum (úprava obou režimů výše): pozice běžných nepřátel v Undead Asylum dostanou jen nejsnazší kandidáty, každá jiná mapa se řídí režimem, se kterým je varianta spojena. Bossové nikdy nepatří mezi nejsnazší kandidáty, takže při „Jen bossy“ zůstane Undead Asylum, jak je (a nedostane ani běžné nepřátele). DS1TR odvozuje třídy obtížnosti z oblastí a zdraví nepřátel, takže původním odpovídají jen přibližně.",
+        "affects": "Který nepřítel může stát kde.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“.",
+        "choices": {
+          "curve-easy-asylum": "Srovnatelná obtížnost a v Asylum jen nejsnazší nepřátelé.",
+          "curve": "Srovnatelná obtížnost všude.",
+          "random-easy-asylum": "Kdokoli kdekoli, jen Asylum dostane pouze nejsnazší.",
+          "random": "Kdokoli kdekoli, i v Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Jak daleko od původní obtížnosti smí být náhrada.",
+        "what": "Používají ho režimy „Srovnatelná obtížnost“ a „Srovnatelná obtížnost, lehké Asylum“. „Přísně“: většinou stejná třída obtížnosti, těžší nepřátelé jsou vzácní. „Mírně volně“: těžší nepřátelé se objevují častěji. „Velmi volně“: kdekoli se může objevit jakákoli obtížnost.",
+        "affects": "Obtížnost nepřátel v každé oblasti.",
+        "limits": "Používá se jen s volbou „Srovnatelná obtížnost“ nebo „Srovnatelná obtížnost, lehké Asylum“.",
+        "choices": {
+          "strict": "Většinou stejná obtížnost; těžší nepřátelé jsou vzácní.",
+          "loose": "Těžší nepřátelé se objevují častěji.",
+          "very-loose": "Kdekoli se může objevit jakákoli obtížnost."
+        }
+      },
+      "typeReplacement": {
+        "short": "Nahradí všechny nepřátele jednoho druhu na mapě stejným novým druhem.",
+        "what": "„Stejná náhrada pro každý druh“: každý nepřítel jednoho druhu na mapě (každý nepřítel typu Hollow v oblasti Undead Parish) se změní na stejný nový druh a dva druhy na jedné mapě nikdy nedostanou stejnou náhradu. „Šance na nahrazení“ se pak vztahuje na druh. S bossy na běžných pozicích dostane každý nepřítel jednoho druhu stejného bosse; výjimka „Stejná, kromě potulných bossů“ nechá každou pozici vylosovat vlastního bosse.",
+        "affects": "Jak jednotně vypadají nepřátelé na mapě.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“.",
+        "example": "Všichni nepřátelé typu Hollow v oblasti Undead Parish se změní na nepřátele typu Balder Knight.",
+        "choices": {
+          "enabled": "Všichni nepřátelé jednoho druhu na mapě dostanou stejnou náhradu.",
+          "enabled-except-roaming-bosses": "Jako „Stejná náhrada pro každý druh“, ale každá pozice, která dostane potulného bosse, losuje vlastního bosse.",
+          "disabled": "Každá pozice se nahrazuje nezávisle."
+        }
+      },
+      "customPool": {
+        "short": "Omezuje, kteří nepřátelé smějí sloužit jako náhrady.",
+        "what": "Vyberte běžné nepřátele, které smí vzorkovač umístit. Nepřátelé, které nevyberete, se nikdy neodeberou ze svých míst; jen se nepoužijí jako náhrady jinde.",
+        "affects": "Okruh kandidátů na náhradu běžných nepřátel.",
+        "limits": "Používá se jen se způsobem rozmístění „Vybrat náhradu pro každou pozici“. Zvolení vlastního výběru vypne „Nepřátelské NPC“."
+      },
+      "bosses": {
+        "short": "Nahradí bossy jinými bossy.",
+        "what": "Bossové se nahrazují podle „Nahrazení bossů“. Některé souboje s bossy (draci, bossové s více těly) se vyměňují jen jako celé skupiny.",
+        "affects": "Každý souboj s bossem.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace nepřátel“."
+      },
+      "bossReplacement": {
+        "short": "Jak se plní arény bossů.",
+        "what": "„Zamíchání mezi arénami“ vymění bossy mezi arénami bossů. „Náhodní bossové“ nechají každou arénu bosse s jedním tělem vylosovat vlastní náhradu, takže se boss může objevit víckrát. Obě volby s běžnými nepřáteli („Běžný nepřítel v raných soubojích“ a „Bossové nebo běžní nepřátelé“) dovolí, aby běžný nepřítel zastoupil tělo tří raných soubojů (Asylum Demon, Taurus Demon, Capra Demon): souboj zůstává soubojem bosse (jeho lišta zdraví a jméno, jeho mlhová brána, to, co odemyká, a jeho odměny) a běžný nepřítel se po porážce už znovu neobjeví.",
+        "affects": "Který boss nebo nepřítel se objeví v každé aréně bosse. Draci, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyles a Centipede Demon si ponechávají „Zamíchání mezi arénami“.",
+        "limits": "Vyžaduje „Randomizace bossů“ a způsob rozmístění „Vybrat náhradu pro každou pozici“. Lord Gwyn se řídí „Lord Gwyn jako náhradní boss“.",
+        "choices": {
+          "classic": "Bossové se mezi arénami míchají jako v dřívějších verzích.",
+          "bosses": "Každá aréna losuje vlastního bosse; boss se může objevit víckrát.",
+          "normals": "Tři rané souboje dostanou jako tělo běžného nepřítele; každý jiný boss zůstává svůj.",
+          "both": "Těmto třem soubojům může být přidělen běžný nepřítel; každá jiná aréna dostane náhodného bosse."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Jak často podporovaná aréna bosse dostane místo bosse běžného nepřítele.",
+        "what": "Určuje šanci, že oprávněná aréna bosse dostane běžného nepřítele místo náhodného bosse.",
+        "affects": "Jen podporované souboje Asylum Demon, Taurus Demon a Capra Demon. Ostatní arény bossů dál dostávají náhodné bossy.",
+        "important": "I když se objeví běžný nepřítel, souboj stále funguje jako souboj s bossem, včetně příslušných mechanik arény.",
+        "limits": "Vyžaduje režim nahrazení bossů, který povoluje bossy i běžné nepřátele („Nahrazení bossů“ nastaveno na „Bossové nebo běžní nepřátelé“).",
+        "example": "Při 10 % má každá podporovaná aréna bosse 10 % šanci dostat běžného nepřítele a 90 % šanci dostat náhodného bosse."
+      },
+      "uniqueBosses": {
+        "short": "Každý boss se použije jednou, než se některý objeví podruhé.",
+        "what": "Každý boss k dispozici se umístí jednou, než se některý použije znovu.",
+        "affects": "Bossy losované pro arény bossů.",
+        "limits": "Vyžaduje „Nahrazení bossů“ nastavené na „Náhodní bossové“ nebo „Bossové nebo běžní nepřátelé“."
+      },
+      "bossChanceNormal": {
+        "short": "Jak často pozice běžného nepřítele dostane místo běžného nepřítele bosse.",
+        "what": "Určuje šanci, že pozice běžného nepřítele dostane bosse místo jiného běžného nepřítele.",
+        "affects": "Pozice běžných nepřátel.",
+        "limits": "Vyžaduje režim, který dovoluje nahrazení běžných nepřátel bossy i běžnými nepřáteli („Čím nahradit běžné nepřátele“ nastaveno na „Bossy nebo běžnými nepřáteli“). Procento je šance, ne zaručený konečný podíl: velikost, obtížnost a limity modelů mohou některá nahrazení znemožnit.",
+        "example": "Při 10 % má každá oprávněná pozice běžného nepřítele 10 % šanci dostat bosse. Jinak se vybere běžný nepřítel."
+      },
+      "roamingSouls": {
+        "short": "Kolik duší potulný boss dává.",
+        "what": "Podíl duší, které boss dává ve své vlastní aréně a které upustí, když stojí na pozici běžného nepřítele.",
+        "affects": "Duše upuštěné potulnými bossy.",
+        "limits": "Vyžaduje „Čím nahradit běžné nepřátele“ nastavené na „Jen bossy“ nebo „Bossy nebo běžnými nepřáteli“.",
+        "example": "50 %: boss, který ve své aréně dává 10 000 duší, jich jako potulný boss dá 5 000."
+      },
+      "roamingDead": {
+        "short": "Potulný boss se po porážce nevrací.",
+        "what": "Zapnuto: boss na běžné pozici se nevrátí po odpočinku ani po novém načtení oblasti (hráno ve hře: zůstal mrtvý). Vypnuto: vrací se jako běžný nepřítel (zapsáno do herních dat; zatím nepotvrzeno při hraní).",
+        "affects": "Zda se potulní bossové znovu objevují.",
+        "limits": "Vyžaduje „Čím nahradit běžné nepřátele“ nastavené na „Jen bossy“ nebo „Bossy nebo běžnými nepřáteli“."
+      },
+      "mimics": {
+        "short": "Vypnuto: nepřátelé typu Mimic zůstávají, kde jsou, a nepoužívají se jinde.",
+        "what": "Zapnuto: nepřátelé typu Mimic se nahrazují jako ostatní nepřátelé a mohou se objevit jinde. Vypnuto: devět pozic, kde stojí Mimic, si ponechá svého nepřítele typu Mimic a nikde jinde se žádný Mimic neumístí.",
+        "affects": "Devět pozic, kde stojí Mimic.",
+        "limits": "Vyžaduje zapnutou možnost „Běžní nepřátelé“."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre a Vamos se mohou objevit jako nepřátelé.",
+        "what": "Undead Merchant, Andre of Astora a Vamos mohou stát místo běžných nepřátel jako nepřátelští bojovníci. Skutečných NPC se to nikdy nedotkne a nic, co prodávají nebo učí, se nemění.",
+        "affects": "Pozice běžných nepřátel (nejvýše dvanáct nepřátelských NPC na mapu).",
+        "limits": "Vyžaduje způsob rozmístění „Vybrat náhradu pro každou pozici“ s „Čím nahradit běžné nepřátele“ nastaveným na „Jen běžnými nepřáteli“ nebo „Bossy nebo běžnými nepřáteli“. Není k dispozici s „Vlastní výběr nepřátel“."
+      },
+      "mosquitoes": {
+        "short": "Vypnuto: šest znovu se objevujících komárů v bažině zůstane na místě.",
+        "what": "Zapnuto: šest znovu se objevujících komárů z bažiny v oblasti Blighttown se nahrazuje jako ostatní nepřátelé. Vypnuto: zůstávají, kde jsou, a nepoužívají se jinde.",
+        "affects": "Jen těchto šest komárů.",
+        "limits": "Vyžaduje zapnutou možnost „Běžní nepřátelé“."
+      },
+      "sameEnemy": {
+        "short": "Žádný běžný nepřítel se nenahradí nepřítelem vlastního druhu.",
+        "what": "Běžný nepřítel se nikdy nenahradí nepřítelem vlastního druhu. Boss se tak jako tak nikdy nenahradí stejným bossem.",
+        "affects": "Pozice běžných nepřátel.",
+        "limits": "Vyžaduje zapnutou možnost „Běžní nepřátelé“.",
+        "example": "Nepřítel typu Hollow se nikdy nenahradí jiným nepřítelem typu Hollow."
+      },
+      "pinwheel": {
+        "short": "Boss Pinwheel zůstane a jeho klony se nahradí.",
+        "what": "Zapnuto: hlavní boss Pinwheel v oblasti Catacombs se nenahrazuje a nepoužívá se jako boss jinde; jeho čtrnáct klonů, kteří padnou na jeden zásah, se nahradí běžnými nepřáteli s jejich normálním zdravím. Vypnuto: hlavní Pinwheel se nahradí jako každý boss a jeho klony se vynechají.",
+        "affects": "Souboj s bossem Pinwheel v oblasti Catacombs.",
+        "limits": "Vyžaduje zapnutou možnost „Běžní nepřátelé“."
+      },
+      "gargoyle": {
+        "short": "Co se stane s druhým Bell Gargoyle.",
+        "what": "Druhý Bell Gargoyle se připojí k souboji, když má první 60 % zdraví.",
+        "affects": "Souboj s Bell Gargoyles na střeše v oblasti Undead Parish.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace bossů“.",
+        "choices": {
+          "replace": "Druhý Bell Gargoyle se stane nezávisle vylosovaným bossem.",
+          "keep": "Druhý Bell Gargoyle zůstane Bell Gargoyle.",
+          "single-boss": "Chování dřívějších DS1TR: přebývající Gargoyle se odstraní, takže souboj má jednoho bosse."
+        }
+      },
+      "gwyn": {
+        "short": "Jak vzácně se Lord Gwyn objeví jako náhradní boss.",
+        "what": "Šance, že je Lord Gwyn při losování bosse jako náhrady zamítnut (také v oblasti Kiln): 85 % u „Vzácně (zamítnuto 85 %)“, 60 % u „Méně vzácně (zamítnuto 60 %)“. Na samotném Gwynovi se nic nemění, jen na tom, jak často je vybrán.",
+        "affects": "Losování bossů.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace bossů“.",
+        "choices": {
+          "strong": "Gwyn je zamítnut v 85 % případů.",
+          "medium": "Gwyn je zamítnut v 60 % případů.",
+          "none": "Gwyn není nikdy zamítnut."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Zamíchá propojení mezi oblastmi.",
+        "what": "Náhodně určuje, kam vede která mlhová brána, teleport a průchod, takže je mapa propojena novým způsobem. Svět se generuje tak, aby ho šlo stále dokončit.",
+        "affects": "Mlhové brány, teleporty a pořadí, v němž se k oblastem dochází.",
+        "limits": "Vždy zahrnuje oblasti DLC, takže „Zahrnout obsah DLC“ nelze vypnout, dokud je tato možnost zapnutá."
+      },
+      "traversable": {
+        "short": "Běžné mlhové brány mezi oblastmi vedou jinam.",
+        "what": "Mlhové brány, kterými procházíte mezi oblastmi (ne ty u arén bossů), se randomizují: průchod jednou z nich může vést na jiné místo.",
+        "affects": "Běžné mlhové brány.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "bossFogs": {
+        "short": "Mlhové brány arén bossů vedou jinam.",
+        "what": "Mlhové brány u vchodu a východu arén bossů se randomizují: do arény bosse se lze dostat z jiných míst a vede z ní cesta na jiná místa.",
+        "affects": "Mlhové brány soubojů s bossy.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "warps": {
+        "short": "Teleporty mezi lokacemi vedou jinam.",
+        "what": "Existující teleporty mezi lokacemi (například přenosy havranů) se randomizují. Při vypnutých „Nepropojené mlhové brány“ jsou teleporty spárované tak, aby šly používat oběma směry.",
+        "affects": "Teleporty mezi lokacemi.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "majorPvp": {
+        "short": "Hlavní mlhové brány na místech, která randomizér mlhy označuje jako PvP.",
+        "what": "V datech randomizéru mlhy jsou některé mlhové brány označeny jako PvP brány a některé z nich jako hlavní (například mezi oblastmi Firelink Shrine a Undead Burg). Vypnuto: tyto brány zůstávají, kde jsou, a nemíchají se; zapnuto: účastní se randomizace jako ostatní brány.",
+        "affects": "Mlhové brány označené v datech randomizéru mlhy jako hlavní PvP.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "minorPvp": {
+        "short": "Vedlejší mlhové brány na místech, která randomizér mlhy označuje jako PvP.",
+        "what": "Ostatní mlhové brány označené v datech randomizéru mlhy jako PvP brány. Vypnuto: zůstávají, kde jsou, a nemíchají se; zapnuto: účastní se randomizace.",
+        "affects": "Mlhové brány označené v datech randomizéru mlhy jako vedlejší PvP.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "lordvesselGates": {
+        "short": "Zlaté mlhové brány, které vyžadují Lordvessel, se také míchají.",
+        "what": "Zlaté mlhové brány, které otevírá Lordvessel (například v oblastech Tomb of the Giants, Demon Ruins a Duke's Archives). Vypnuto: zůstávají, kde jsou, a stále vyžadují Lordvessel. Zapnuto: účastní se randomizace jako ostatní brány.",
+        "affects": "Zlaté mlhové brány.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“. Nesouvisí s „Umístění předmětu Lordvessel“."
+      },
+      "randomStart": {
+        "short": "Nová hra začíná jinde než v oblasti Undead Asylum.",
+        "what": "Nová hra začíná v jednom ze šestnácti startovních bodů (například oblasti Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) místo v oblasti Undead Asylum.",
+        "affects": "Kde nová hra začíná.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“ a randomizované „Běžné mlhové brány“ nebo „Mlhové brány bossů“."
+      },
+      "disconnected": {
+        "short": "Průchod bránou a zpět vás nevrátí tam, kde jste byli.",
+        "what": "Obvykle jsou obě strany mlhové brány spárované, takže cesta zpět vede na místo, odkud jste přišli. S touto možností se obě strany randomizují nezávisle, takže brána, kterou jste prošli, může při otočení vést jinam.",
+        "affects": "Jak jsou mlhové brány propojeny.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "noFall": {
+        "short": "Mění podlahové události arény Bed of Chaos.",
+        "what": "Randomizér mlhy nahradí dvě podlahové události mapy Bed of Chaos vlastními verzemi, aby hráč nepadal (název možnosti v randomizéru mlhy je No-Fall Bed of Chaos).",
+        "affects": "Arénu Bed of Chaos.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "scaling": {
+        "short": "Síla nepřátel a bossů sleduje, jak daleko je oblast od začátku.",
+        "what": "Zdraví a poškození nepřátel a bossů v oblasti se upravuje podle toho, jak daleko od začátku oblast skončí oproti původní hře, takže dřívější oblast je snazší a pozdější těžší. Oblasti, které jsou v původní hře brzy, se nezlehčují.",
+        "affects": "Sílu nepřátel a bossů v každé oblasti.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“. Odděleno od „Škálování síly nepřátel“ v randomizéru nepřátel."
+      },
+      "glitched": {
+        "short": "K dokončení světa mohou být potřeba skipy a glitche.",
+        "what": "Spojení, která randomizér mlhy označuje jako „těžká“ (skipy a glitche), se při ověřování, že lze svět dokončit, počítají jako použitelná, takže svět může jít dokončit jen s nimi.",
+        "affects": "Jak randomizér mlhy rozhoduje, že lze svět dokončit.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“. Bez této možnosti se žádné skipy nepředpokládají."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame zůstává na konci a vyžaduje Lord Souls.",
+        "what": "Zapnuto: vchody do oblasti Kiln of the First Flame se nerandomizují, takže Kiln zůstává na konci světa. Vypnuto: jeho vchody se randomizují také. (V logice světa výstup k Lord Gwyn vyžaduje Lordvessel a čtyři Lord Souls: Bed of Chaos, Nito, Seath a Four Kings.)",
+        "affects": "Konec hry.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“. Nesouvisí s „Umístění předmětů Lord Soul“."
+      },
+      "pacifist": {
+        "short": "Odstraní podmínku „boss poražen“ z opuštění arény bosse.",
+        "what": "V teleportech, které randomizér mlhy vytváří pro východy z arén bossů, se zruší dva příznaky, které váží opuštění arény na porážku bosse. Cílem možnosti je umožnit opustit arénu bosse bez vítězství v souboji.",
+        "affects": "Východy z arén bossů.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      },
+      "gameLanguage": {
+        "short": "Složka jazyka, do které se zapisují doplňkové zprávy randomizéru mlhy.",
+        "what": "Randomizér mlhy přidává do hry některé zprávy událostí. Zapisují se do složky jazyka, kterou zde zvolíte, proto zvolte jazyk, ve kterém hra běží. Tato volba je součástí světa a jeho kódu seedu a je nezávislá na jazyce této aplikace.",
+        "affects": "Jen zprávy přidané randomizérem mlhy.",
+        "limits": "Vyžaduje zapnutou možnost „Randomizace průchodů a mlhy“."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Zahrne do randomizace oblasti, nepřátele, bossy a předměty z DLC.",
+        "what": "Zapnuto: obsah rozšíření Artorias of the Abyss se účastní randomizace. Vypnuto: jeho oblasti, nepřátelé, bossové, předměty, obchodníci a dary od NPC se vynechají; samotné DLC zůstává ve vaší hře přesně tak, jak je, a jen se nerandomizuje.",
+        "affects": "Vše, co patří k mapě DLC.",
+        "limits": "Nelze vypnout, dokud je zapnutá „Randomizace průchodů a mlhy“: ta vždy zahrnuje oblasti DLC."
+      },
+      "spoiler": {
+        "short": "Uloží textový soubor s úplným seznamem toho, co bylo randomizováno.",
+        "what": "Zapíše textový soubor se všemi změněnými předměty, nepřáteli, bossy, dary, kořistí a obchody a s tím, kde byly předtím a potom. „Přehled tipů“ funguje i bez něj. Soubor si můžete přečíst v části „Historie světů“.",
+        "affects": "Jen to, zda se tento soubor uloží. Prozrazuje svět: otevřete jej jen tehdy, chcete-li to vědět.",
+        "limits": "Neuvádí propojení randomizéru mlhy."
+      }
+    }
+  }
+}

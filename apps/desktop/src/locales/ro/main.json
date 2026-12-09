@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Selectează folderul Dark Souls Remastered",
+  "saveFileTitle": "Salvează fișierul",
+  "startupFailedTitle": "Pornirea aplicației desktop a eșuat",
+  "backendTimeout": "Motorul aplicației nu a pornit la timp. Verifică fișierele de execuție ale pachetului.",
+  "backendCannotStart": "Motorul aplicației nu poate fi pornit: {{reason}}",
+  "backendExited": "Motorul aplicației s-a încheiat cu codul {{code}}."
+}

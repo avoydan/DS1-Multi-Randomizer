@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Randomisér genstande, fjender og tågeporte i Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer kunne ikke starte sin motor. Luk appen, og åbn den igen. Hvis det fortsætter, så hent appen igen.",
+    "details": "Detaljer"
+  },
+  "sections": {
+    "game": "Dit spil"
+  },
+  "preset": {
+    "aria": "Forudindstilling til indstillinger",
+    "placeholder": "Indsæt en DS1TR-forudindstilling her, eller eksportér de nuværende indstillinger.",
+    "export": "Eksportér nuværende indstillinger",
+    "apply": "Brug forudindstilling",
+    "exported": "Forudindstillingen er eksporteret. Kopiér teksten for at dele disse indstillinger.",
+    "applied": "Forudindstillingen er taget i brug. Gennemgå indstillingerne, og klik derefter på »Generér verden«.",
+    "resetDone": "Indstillingerne er nulstillet til standardværdierne.",
+    "problemsLead": "Forudindstillingen kunne ikke tages i brug. Tekniske detaljer (på engelsk):"
+  },
+  "state": {
+    "vanilla": "Spillet er originalt og klar til at blive randomiseret.",
+    "active": "Et randomiseret spil er anvendt. Gendan originalspillet, før der skabes et nyt.",
+    "interrupted": "En tidligere ændring blev afbrudt. Klik på »Gendan originalspillet« for at reparere spillet.",
+    "version-changed": "Dark Souls Remastered er blevet opdateret. Gendan de originale spilfiler, og prøv igen.",
+    "modified": "Nogle spilfiler er ændret af et andet værktøj. Verificér spilfilerne i Steam først.",
+    "invalid": "Mappen er ikke en installation af Dark Souls Remastered.",
+    "no-snapshot": "Kontrollerer spillet…",
+    "looking": "Leder efter spillet…"
+  },
+  "phase": {
+    "generated": "Klar til anvendelse",
+    "applied": "Randomiseret spil",
+    "repair": "Reparation nødvendig",
+    "blocked": "Dit spil",
+    "working": "Arbejder",
+    "ready": "Generér verden"
+  },
+  "progress": {
+    "checking": "Kontrollerer spillet",
+    "combined": "Randomiserer genstande og fjender",
+    "fog": "Randomiserer tågeporte og teleportering",
+    "working": "Arbejder"
+  },
+  "work": {
+    "working": "Arbejder",
+    "applying": "Anvender det randomiserede spil",
+    "restoring": "Gendanner originalspillet",
+    "preparingFog": "Klargør tågerandomizeren"
+  },
+  "progressAria": "Fremgang",
+  "generationFailed": {
+    "title": "Verden kunne ikke skabes",
+    "exhausted": "Randomizerne for genstande, fjender og tåge fandt ikke et fungerende layout efter alle forsøg.",
+    "hint": "Hvert forsøg bruger en ny seed. Prøv igen, eller ændr tågeindstillingerne eller nøgleplaceringen.",
+    "worldKept": "Den nye verden kunne ikke skabes. Det spil, der er anvendt lige nu, blev ikke ændret.",
+    "retry": "Prøv igen"
+  },
+  "run": {
+    "randomize": "Generér verden",
+    "chooseSettings": "Vælg indstillinger, og klik derefter på »Generér verden«.",
+    "readyTitle": "Dit randomiserede spil er klar",
+    "seedAria": "Seedkode",
+    "stale": "Indstillingerne er ændret, efter at denne verden blev skabt. »Anvend i spillet« installerer verdenen ovenfor, og »Generér igen« skaber en ny.",
+    "apply": "Anvend i spillet",
+    "randomizeAgain": "Generér igen",
+    "restore": "Gendan originalspillet",
+    "restoreShared": "Gendan og skab delt verden",
+    "pendingRestore": "For at skabe den delte verden skal originalspillet først gendannes. Den skabes automatisk bagefter.",
+    "pendingRepair": "For at skabe den delte verden skal spillet først repareres. Den skabes automatisk bagefter.",
+    "pendingBlocked": "Den delte verden skabes, så snart spillet er klar."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered er kontrolleret.",
+    "worldReady": "Det randomiserede spil er klar.",
+    "seedCopied": "Seedkoden er kopieret.",
+    "seedCopyFailed": "Markér seedkoden, og kopiér den med Ctrl+C.",
+    "planDone": "Pipeline-planen er genereret. Planlagte udvidelser forbliver deaktiveret, indtil de er implementeret.",
+    "failed": "Noget gik galt."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Det randomiserede spil er anvendt.",
+      "sub": "Dark Souls Remastered kan nu startes."
+    },
+    "restored": {
+      "text": "Originalspillet er gendannet.",
+      "sub": "Dark Souls Remastered er tilbage til sine originale filer."
+    }
+  },
+  "launch": {
+    "steam": "Starter Dark Souls Remastered via Steam…",
+    "executable": "Starter Dark Souls Remastered…",
+    "failed": "Dark Souls Remastered kunne ikke startes. Start det fra Steam.",
+    "noBridge": "Start Dark Souls Remastered fra Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Denne verden har ingen spoilerfil.",
+    "SPOILER_UNAVAILABLE": "Spoilerfilen er ikke længere tilgængelig. Brug »Genskab filer« for at skabe den igen.",
+    "unreadable": "Spoilerfilen kunne ikke læses."
+  },
+  "advanced": {
+    "title": "Værktøjer",
+    "preview": "Vis plan for randomiseringen",
+    "checkAgain": "Kontrollér spilfilerne igen",
+    "internalSeed": "Intern master seed: {{seed}} - genereringsprofil: {{profile}}",
+    "files_one": "Filer: {{path}} ({{count}} fil)",
+    "files_other": "Filer: {{path}} ({{count}} filer)",
+    "detailsAria": "Detaljer",
+    "nothing": "Intet at vise endnu."
+  },
+  "plan": {
+    "title": "Forhåndsvisning af pipeline",
+    "behaviorsAria": "Hvad de valgte indstillinger gør",
+    "disabled": "deaktiveret"
+  },
+  "legal": {
+    "eyebrow": "OM OG JURIDISK",
+    "title": "Fri software under GPL-3.0-only",
+    "copyright": "Copyright © 2026 DS1 Multi Randomizer contributors. Dette program leveres uden nogen form for garanti. Det kan videredistribueres og ændres under GNU GPL version 3. Den tilhørende kildekode og den fulde licens følger med hver udgave.",
+    "disclaimer": "Dette uofficielle projekt er ikke tilknyttet FromSoftware eller Bandai Namco Entertainment. Brug det kun med din egen installation af spillet, og spil med ændrede spildata offline.",
+    "readLicense": "Læs licensen GNU GPL v3"
+  },
+  "nav": {
+    "label": "Navigation",
+    "game": "Dit spil",
+    "transfer": "Overførsel",
+    "settings": "Appens indstillinger",
+    "about": "Om appen",
+    "version": "Version {{version}}",
+    "saved": "Gemte indstillinger",
+    "transferNote": "Import / eksport"
+  },
+  "basic": {
+    "output": {
+      "warning": "Filen kan afsløre, hvor vigtige genstande, bosser og passager befinder sig. Åbn den kun, hvis du vil kende resultatet."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Gemte indstillinger",
+      "note": "De nuværende indstillinger, klar til at nulstille, eksportere eller dele.",
+      "currentTitle": "Nuværende indstillinger",
+      "explain": "De indstillinger, der vises under »Dit spil«, er de nuværende indstillinger. Eksportér dem som tekst under »Overførsel«, eller vend tilbage til de anbefalede indstillinger her.",
+      "reset": "Nulstil til anbefalede indstillinger",
+      "back": "Tilbage til dit spil",
+      "differenceTitle": "Forudindstilling eller seedkode?",
+      "presetTerm": "Forudindstilling",
+      "presetText": "Kun indstillinger. Når en forudindstilling tages i brug, ændres valgene, men intet skabes; hver generering bagefter skaber en ny verden med en ny tilfældig seed.",
+      "seedTerm": "Seedkode",
+      "seedText": "Én bestemt verden: indstillingerne og seed sammen. Når en seedkode indlæses, overføres dens indstillinger til valgene, og samme verden genereres med det samme."
+    },
+    "transfer": {
+      "title": "Overførsel af indstillinger",
+      "note": "Flyt indstillinger mellem computere som tekst, eller del og indlæs en bestemt verden med en seedkode.",
+      "noSeed": "En forudindstilling indeholder aldrig en seed og genskaber derfor aldrig en bestemt verden. Brug en seedkode til det.",
+      "textTitle": "Indstillinger som tekst"
+    },
+    "seed": {
+      "title": "Seedkode",
+      "note": "Del en bestemt verden, eller genskab en.",
+      "currentTitle": "Nuværende verden",
+      "none": "Der er endnu ikke genereret nogen verden. Når en er genereret, vises dens seedkode her.",
+      "loadTitle": "Indlæs en seedkode",
+      "loadExplain": "Indsæt en kode. Dens indstillinger overføres til valgene under »Dit spil«, og verdenen genereres automatisk (originalspillet gendannes først, når det er nødvendigt).",
+      "whatTitle": "Hvad en seedkode indeholder",
+      "whatText": "Genereringsprofilen, master seed og alle indstillinger, der bestemmer en verden. Den indeholder ikke sproget, den åbne indstillingsfane eller spilmappen. Samme kode giver samme verden med samme genereringsprofil."
+    },
+    "settings": {
+      "title": "Appens indstillinger",
+      "note": "Sprog og værktøjer.",
+      "languageTitle": "Sprog",
+      "languageNote": "Appens sprog. Det ændrer aldrig en verden og er ikke en del af en seedkode.",
+      "gameConveniencesTitle": "Spilhjælp",
+      "gameConveniencesNote": "Lokale indstillinger for starteren. De påvirker hverken generering af verdener eller seedkoder.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Brug for lidt hjælp med det der »git gud«? Nye karakterer starter urimeligt stærke, så randomiserede verdener kan udforskes uden bekymring for kampfremgang. Det påvirker hverken den randomiserede verden eller seedkoden.",
+      "skillIssueOverrideNote": "Skill Issue Mode overstyrer de startstats, det startudstyr og de startgenstande, der gives (den tilføjer en Skull Lantern, Sunlight Maggot, Pinwheel-masker, ekstra ringe og stakke af helbredende og nyttige forbrugsvarer, givet én gang ved starten). Indstillingerne »Klassernes startstats«, »Startudstyr« og »Typer af startvåben« beholder deres gemte værdier."
+    },
+    "about": {
+      "title": "Om appen",
+      "version": "Version {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Indstillingskategorier",
+    "items": "Genstande",
+    "combat": "Fjender og bosser",
+    "transitions": "Passager og tåge",
+    "world": "Verden og resultat",
+    "keys": "Nøgler og fremdrift",
+    "extras": "Ekstra"
+  },
+  "banner": {
+    "items": "Randomisering af genstande, deres placering og indhold.",
+    "combat": "Almindelige fjender, hvad der træder i stedet for dem, og bosserne i arenaerne.",
+    "transitions": "Randomisering af passagerne mellem områder, tågeporte og de regler, der hører til.",
+    "world": "Generelle regler for verdenen, generering og forhåndsvisning af resultatet.",
+    "keys": "Nøglegenstande, fremdriftskrav og oplåsninger.",
+    "progress": "Betingelser for gennemførelse, krav og logikken bag fremdriften.",
+    "extras": "Ekstra valg, bekvemmeligheder og ikke-standardmodifikationer."
+  },
+  "panels": {
+    "advancedTitle": "Avancerede valg",
+    "advancedNote": "Ekstra kontrol og detaljerede regler.",
+    "changed_one": "{{count}} ændret",
+    "changed_other": "{{count}} ændret",
+    "combatRegular": "Almindelige fjender",
+    "combatBosses": "Bosser",
+    "itemsWhat": "Hvad der skal randomiseres",
+    "transitionsGates": "Slags passager",
+    "worldOutput": "Resultat og regler",
+    "worldSummary": "Nuværende verden",
+    "keysKeys": "Nøglegenstande",
+    "keysProgress": "Fremdrift",
+    "extrasClassic": "Klassiske valg",
+    "extrasGame": "Spiloplevelse",
+    "nothingHere": "Intet at indstille her lige nu."
+  },
+  "reveal": {
+    "masterOff": "Slå »{{setting}}« til for at se dens valgmuligheder.",
+    "blockedBy": "Vises ikke endnu: {{reason}}",
+    "open": "Åbn: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Hint",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

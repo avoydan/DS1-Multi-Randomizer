@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Förklara: {{name}}",
+    "panelTitle": "Om det här alternativet",
+    "panelEmpty": "Håll muspekaren över ? bredvid ett alternativ för en kort förklaring, eller klicka på det för den fullständiga.",
+    "close": "Stäng",
+    "what": "Vad gör det?",
+    "affects": "Vad påverkas?",
+    "limits": "Begränsningar och beroenden",
+    "example": "Exempel",
+    "important": "Viktigt",
+    "choices": "Val",
+    "evidencePartial": "Baserat på hur dimslumpningens egen kod behandlar det här alternativet; den exakta effekten i spelet observerades inte här.",
+    "selected": "Valt",
+    "unavailable": "Inte tillgängligt",
+    "jumpToSetting": "Gå till: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Slå på ”Slumpning av föremål” för att ändra det här alternativet.",
+    "enemiesOff": "Slå på ”Slumpning av fiender” för att ändra det här alternativet.",
+    "regularEnemiesOff": "Slå på ”Vanliga fiender” för att ändra det här alternativet.",
+    "bossesOff": "Slå på ”Slumpning av bossar” för att ändra det här alternativet.",
+    "fogOff": "Slå på ”Slumpning av övergångar och dimma” för att ändra det här alternativet.",
+    "needsWorldItems": "Slå på ”Föremål i spelvärlden” för att ändra det här alternativet.",
+    "needsSoulPool": "Kräver minst ett av: ”Föremål i spelvärlden”, ”NPC-gåvor”, ”Fiendedroppar”.",
+    "needsStartingEquipment": "Slå på ”Startutrustning” för att ändra det här alternativet.",
+    "needsKeyPlacement": "Välj en annan ”Nyckelplacering” än ”Original” för att ändra det här alternativet.",
+    "racePlusFair": "Med ”Race Mode +” är svårighetsgraden alltid ”Rättvis”.",
+    "samplingOnly": "Används bara med placeringsmetoden ”Välj ersättare för varje position”.",
+    "needsCurve": "Används bara när ”Svårighetsanpassning” är något av lägena för jämförbar svårighet.",
+    "needsRoamingMode": "Ställ in ”Ersätt vanliga fiender med” på ”Bara bossar” eller ”Bossar eller vanliga fiender”.",
+    "needsBothNormalMode": "Ställ in ”Ersätt vanliga fiender med” på ”Bossar eller vanliga fiender”.",
+    "needsBossDraw": "Ställ in ”Ersättning av bossar” på ”Slumpade bossar” eller ”Bossar eller vanliga fiender”.",
+    "needsBossBothMode": "Ställ in ”Ersättning av bossar” på ”Bossar eller vanliga fiender”.",
+    "needsNormalEnemiesMode": "Ställ in ”Ersätt vanliga fiender med” på ”Bara vanliga fiender” eller ”Bossar eller vanliga fiender”.",
+    "customPoolActive": "Inte tillgängligt tillsammans med ”Egen fiendepool”.",
+    "dlcWithFog": "Dimslumpningen tar alltid med DLC-områdena, så det här förblir påslaget så länge den är på.",
+    "warnKeysNeedWorldItems": "”Nyckelplacering” kräver ”Föremål i spelvärlden”: slå på det, annars går världen inte att skapa.",
+    "warnRandomStart": "En slumpmässig start kräver att vanliga dimportar eller bossarenornas dimportar slumpas."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Flyttar runt föremål: det som ligger i spelvärlden och, om de slås på, gåvor, droppar och butikernas sortiment.",
+        "what": "Huvudbrytaren för allt som gäller föremål. När den är av flyttas inga föremål och inget av föremålsalternativen gör något.",
+        "affects": "Föremål i spelvärlden, NPC-gåvor, fiendedroppar, butiker, startklasser och startutrustning, NPC-utstyrsel, nyckelplacering och föremålens svårighetsgrad.",
+        "limits": "Har bara effekt tillsammans med minst ett av alternativen under den. ”Nyckelplacering” kräver dessutom ”Föremål i spelvärlden”."
+      },
+      "worldItems": {
+        "short": "Blandar det som ligger på marken, i kistor och på lik.",
+        "what": "Innehållet i de föremål som ligger utplacerade på kartorna (sådant som plockas upp från marken, ur kistor och från lik) blandas mellan de platserna, så det föremål som hittas på en plats oftast inte är det som originalspelet lägger där.",
+        "affects": "Varje fyndplats i spelvärlden utom de som berättelsen är beroende av (de stannar kvar om inte ”Nyckelplacering” flyttar dem). Det ändrar inte vad NPC:er ger, vad fiender släpper eller vad butiker säljer: de har egna alternativ.",
+        "limits": "”Nyckelplacering”, ”Dela upp rustningsset” och alternativen för souls behöver det här alternativet.",
+        "example": "De Alluring Skulls som ligger i Undead Parish kan i stället dyka upp i Duke's Archives."
+      },
+      "progressionLogic": {
+        "short": "Låter gåvan Lordvessel, gåvan Key to the Seal och berättelsebundna butiksvaror ligga kvar där spelet placerar dem.",
+        "what": "Så länge ”NPC-gåvor” eller ”Butiker” blandas läggs de två gåvor som berättelsen är beroende av (Lordvessel från Gwynevere och Key to the Seal) inte till i föremålspoolen, och butiksvaror som låses upp av en händelse i berättelsen stannar där de är. En fast lista med säkra varor, som Humanity, blandas fortfarande.",
+        "affects": "Bara poolerna för ”NPC-gåvor” och ”Butiker”.",
+        "limits": "Gör ingenting när både ”NPC-gåvor” och ”Butiker” är av. Det är inte det som håller nycklar i spelvärlden säkra: det sköts av reglerna för fyndplatser i spelvärlden och av ”Nyckelplacering”."
+      },
+      "npcGifts": {
+        "short": "Blandar in de föremål som NPC:er ger i föremålspoolen.",
+        "what": "De föremål som NPC:er delar ut (ungefär tjugo gåvor) går in i föremålspoolen: en NPC kan ge ett annat föremål, och den ursprungliga gåvan kan dyka upp någon annanstans.",
+        "affects": "Gåvor som NPC:er ger genom samtal eller händelser.",
+        "limits": "Lordvessel och Key to the Seal stannar kvar så länge ”Skydda progressionsgåvor och butiksvaror” är på."
+      },
+      "enemyDrops": {
+        "short": "Blandar in det som fiender släpper när de dör i föremålspoolen.",
+        "what": "De föremål som fiender kan släppa går in i föremålspoolen: att besegra en fiende kan ge ett annat föremål, och den ursprungliga droppen kan dyka upp någon annanstans.",
+        "affects": "Fiendernas föremålsdroppar (inte de souls de ger).",
+        "limits": "Det här alternativet ändrar inte hur sannolik en dropp är. Använd ”Garanterade fiendedroppar” för det."
+      },
+      "guaranteedDrops": {
+        "short": "Får fiender som har en dropp att alltid släppa något av dess föremål.",
+        "what": "Chanserna för föremål i varje fiendedropp i spelet skalas upp till totalt 100 %, så en fiende med en dropptabell släpper aldrig ingenting.",
+        "affects": "Varje fiendes dropptabell, oavsett om ”Fiendedroppar” är på eller inte. Det ändrar inte vilka föremål som finns i tabellerna.",
+        "limits": "Kräver att ”Slumpning av föremål” är på."
+      },
+      "shops": {
+        "short": "Blandar in NPC-handlarnas sortiment i föremålspoolen.",
+        "what": "De varor och den utrustning som NPC-handlare säljer går in i föremålspoolen: en butik kan sälja andra saker, och det den sålde kan dyka upp någon annanstans. Pilar, armborstpilar och kastföremål stannar kvar som butikssortiment.",
+        "affects": "Handlarnas sortiment.",
+        "limits": "Varor som låses upp av händelser i berättelsen stannar kvar så länge ”Skydda progressionsgåvor och butiksvaror” är på. När ”Ta med DLC-innehåll” är av lämnas DLC-handlarna ifred."
+      },
+      "startingClass": {
+        "short": "Ger varje klass startvärdena från en annan klass.",
+        "what": "Klassernas startvärden (nivå och attribut) blandas mellan klasserna, så ingen klass behåller sina egna.",
+        "affects": "De värden som gäller vid start när en klass väljs. Utrustningen är ett eget alternativ.",
+        "limits": "Kräver att ”Slumpning av föremål” är på.",
+        "example": "Warrior kan starta med attributen från Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Ger varje klass slumpade startvapen och startrustning.",
+        "what": "Varje klass får andra vapen (ett huvudhandsvapen och ett föremål för vänster hand; Hunter, Sorcerer, Pyromancer och Cleric får också ett specialföremål) och fyra andra rustningsdelar. Vapnen väljs så att klassen kan använda dem med de värden den hamnar på, och rustning upprepas aldrig mellan klasser.",
+        "affects": "Alla klassers startutrustning (plockas upp i Undead Asylum).",
+        "limits": "Vilken sorts vapen som väljs beror på ”Typer av startvapen”. Fungerar med eller utan ”Klassernas startvärden”.",
+        "example": "Warrior kan starta med andra vapen och annan rustning än de vanliga."
+      },
+      "startingItems": {
+        "short": "Väljer vilka vapen och sköldar startutrustningen får innehålla.",
+        "what": "Används bara när ”Startutrustning” är på. Avgör hur krävande huvudhandsvapnet får vara (vad klassen kan hantera med en eller två händer med sin egen Strength) och om vänster hand håller en sköld eller får hålla ett vapen.",
+        "affects": "De vapen och sköldar som väljs för klassernas startutrustning.",
+        "limits": "Inaktivt tills ”Startutrustning” är på: ensamt ändrar det ingenting.",
+        "choices": {
+          "shield-1h": "Huvudvapen som går att använda med en hand med klassens Strength, och en sköld i vänster hand.",
+          "shield-2h": "Huvudvapnet kan kräva två händer (upp till 1,5 gånger klassens Strength) och en sköld i vänster hand.",
+          "mixed-pool": "Som ovan, men vänster hand får hålla vilket vapen klassen kan använda, inte bara en sköld."
+        }
+      },
+      "keyPlacement": {
+        "short": "Avgör om nycklarna som öppnar spelvärlden flyttas.",
+        "what": "Nycklar är de föremål som spelvärlden kräver för att man ska komma vidare (till exempel Basement Key, Master Key och Crest of Artorias). Lägena flyttar dem till andra fyndplatser och kontrollerar resultatet så att varje område förblir nåbart och Firelink Altar kan nås.",
+        "affects": "Placeringen av nyckelföremål. ”Föremålens svårighetsgrad”, ”Placering av Lordvessel” och ”Placering av Lord Soul” bygger på den.",
+        "limits": "Kräver ”Föremål i spelvärlden”. ”Race Mode +” är alltid ”Rättvis”. När dimslumpningen är på görs ”Race Mode +” som ”Race Mode”.",
+        "choices": {
+          "vanilla": "Varje nyckel stannar där spelet placerar den.",
+          "shuffled": "Nycklar flyttas till andra fyndplatser; en säkerhetskontroll håller världen möjlig att slutföra.",
+          "race": "Som ”Blandad”, men nycklar och Embers ligger bara i bossbelöningar, kistor och på de platser där nycklar normalt finns. Passar för tävlingslopp.",
+          "race-plus": "Som ”Race Mode”, men världen kan kräva skippar och glitchar (Capra skip, Seal skip …); utan dem kan man fastna."
+        }
+      },
+      "lordvessel": {
+        "short": "Flyttar Lordvessel till en annan fyndplats.",
+        "what": "Lordvessel går med i nyckelblandningen: det ligger på en annan fyndplats i spelvärlden, och Gwynevere ger i stället ett annat föremål ur poolen. Firelink Altar kräver fortfarande att Lordvessel finns i inventariet.",
+        "affects": "Lordvessel och gåvan från Gwynevere.",
+        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med de gyllene dimportarna i dimslumpningen."
+      },
+      "lordSouls": {
+        "short": "Flyttar de fyra Lord Souls till andra fyndplatser.",
+        "what": "De fyra Lord Souls (Bed of Chaos, Nito, Seath och Four Kings) går med i nyckelblandningen och kan hittas någon annanstans. De är bossbelöningar, så själva bosstriderna stannar där de är.",
+        "affects": "Fyndplatserna för Lord Souls och de föremål som ligger där i stället.",
+        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med ”Kräv Lord Souls” i dimslumpningen."
+      },
+      "difficulty": {
+        "short": "Hur starkt bra föremål hålls borta från lätta platser.",
+        "what": "Det avgör bara vilka av de tillåtna platserna ett föremål föredrar; det kan aldrig göra en värld omöjlig att slutföra. ”Rättvis” placerar föremål var som helst med lika stor chans. ”Orättvis” håller eftertraktade föremål borta från öppna platser. ”Mycket orättvis” gömmer dem och placerar dem sällan i tidiga områden. DS1TR bedömer föremål och platser med egna regler utifrån speldata, så det här är en approximation av det ursprungliga verktyget.",
+        "affects": "Var föremål placeras i de pooler som är påslagna (spelvärlden, gåvor, droppar, butiker).",
+        "limits": "”Race Mode +” är alltid ”Rättvis”.",
+        "choices": {
+          "fair": "Föremål har lika stor chans att placeras var som helst.",
+          "unfair": "Eftertraktade föremål placeras inte öppet synligt.",
+          "very-unfair": "Eftertraktade föremål göms och ligger sällan i tidiga områden."
+        }
+      },
+      "soulItems": {
+        "short": "Vad som händer med souls och boss souls som föremål.",
+        "what": "Souls som kan plockas upp (Soul of a Lost Undead och så vidare) och boss souls är också föremål. Normalt blandas de som alla andra föremål.",
+        "affects": "Souls som föremål i de pooler som är påslagna (spelvärlden, gåvor, droppar).",
+        "limits": "Kräver minst ett av: ”Föremål i spelvärlden”, ”NPC-gåvor”, ”Fiendedroppar”.",
+        "choices": {
+          "shuffled": "Souls blandas som alla andra föremål.",
+          "replaced": "De mindre souls (Soul of a Lost Undead till Soul of a Great Hero) blir andra förbrukningsföremål före blandningen.",
+          "transposed": "Boss souls går in i poolen, och var och en har 75 % chans att bli ett vapen tillverkat av den soul."
+        }
+      },
+      "fashionSouls": {
+        "short": "På: rustningsdelar hittas var för sig. Av: hela rustningsset hålls ihop.",
+        "what": "På blandas varje rustningsdel för sig, så ett set kan vara utspritt på många platser. Av byts de vanliga rustningssetten i spelvärlden som kompletta set mellan platser som innehåller ett set.",
+        "affects": "Rustning som finns i spelvärlden.",
+        "limits": "Kräver ”Föremål i spelvärlden”. Ändrar också hur NPC-utstyrsel blandas när ”NPC-utstyrsel” är på.",
+        "example": "Av: Antiquated Dress, Antiquated Gloves och Antiquated Skirt, som ligger tillsammans i Darkroot Garden, hålls ihop som ett set på en annan plats."
+      },
+      "laundromat": {
+        "short": "NPC:er bär rustningsdelar som andra NPC:er bär.",
+        "what": "NPC-karaktärer bär rustningsdelar som andra NPC:er redan bär i stället för sina vanliga set. Bara utseendet och rustningsvärdena ändras. När ”Dela upp rustningsset” är av bär varje NPC ett komplett set; när den är på blandas delarna. Hollow-versioner behåller sitt utseende.",
+        "affects": "Hur NPC:er ser ut. Inget som går att plocka upp ändras.",
+        "limits": "Kräver att ”Slumpning av föremål” är på."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Ersätter fiender i spelvärlden med andra fiender och bossar.",
+        "what": "Huvudbrytaren för allt som gäller fiender och bossar. När den är av ändras ingen fiende och ingen boss.",
+        "affects": "Vanliga fiender, bossar och alla deras alternativ.",
+        "limits": "”Slumpning av bossar” är en separat brytare under den."
+      },
+      "regular": {
+        "short": "Ersätter vanliga fiender med andra fiender.",
+        "what": "Vanliga fiender (inte bossar) ersätts enligt placeringsmetoden och alternativen under den.",
+        "affects": "Varje vanlig fiende i spelet.",
+        "limits": "Kräver att ”Slumpning av fiender” är på."
+      },
+      "scaling": {
+        "short": "Hur stark en ersatt fiende är.",
+        "what": "När en fiende ersätts avgör det här om den nya fienden behåller sin egen hälsa och sin egen skada eller tar den ersatta fiendens.",
+        "affects": "Multiplikatorer för hälsa och skada hos ersatta fiender.",
+        "limits": "Kräver att ”Slumpning av fiender” är på.",
+        "choices": {
+          "vanilla": "Den nya fienden behåller sin egen styrka, så en stark fiende kan stå i ett tidigt område.",
+          "area": "Den nya fienden får styrkan hos den fiende som stod där förut.",
+          "progressive": "I den här versionen identisk med ”Per område” (de skapade spelfilerna är byte för byte lika)."
+        }
+      },
+      "algorithm": {
+        "short": "Hur ersättare väljs.",
+        "what": "”Välj ersättare för varje position”: varje fiendeposition väljer självständigt en kompatibel ersättare, vilket aktiverar ersättningschans, matchning, svårighet, ersättning per typ, egen pool och bossalternativen; en typ kan upprepas. ”Blanda befintliga fiender”: den klassiska metoden, som blandar de fiender som finns mellan platserna och behåller deras antal; den återskapar gamla seeds.",
+        "affects": "Alla alternativ i fiende- och bosssektionerna som kräver placeringsmetoden.",
+        "limits": "När den ändras sätts de alternativ som beror på den tillbaka till sina vanliga värden för den metoden.",
+        "choices": {
+          "sampling-v1": "Varje position väljer självständigt en kompatibel ersättare (rekommenderas). Aktiverar alternativen under.",
+          "permutation-v1": "Blandar de befintliga fienderna mellan platserna och behåller deras antal. Återskapar gamla seeds."
+        }
+      },
+      "replacementChance": {
+        "short": "Hur sannolikt det är att varje fiendeposition över huvud taget ersätts.",
+        "what": "Sannolikheten att en vanlig fiendeposition deltar i ersättningen. Den avgörs en gång per position (en gång per typ med ”Ersätt per typ”), före allt annat, och beror inte på vad positionen skulle få. 100 % betyder att varje position deltar; om den sedan ändras beror på de andra alternativen (med ”Bara bossar” stannar en position som den är bara när en boss inte kan stå där). De stora vanliga fienderna (Titanite Demons, Drakes, Bounding Demons, hydras och Mass of Souls) deltar med samma chans, var och en som en position tillsammans med alla sina delar; vid 0 % ändras ingen av dem.",
+        "affects": "Hur många vanliga fiender som förblir som i originalspelet.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”. Gränsen på 30 fiendemodeller per karta blir aldrig sämre."
+      },
+      "normalReplacement": {
+        "short": "Vad vanliga fiendepositioner får.",
+        "what": "Avgör vad en vanlig fiendeposition som deltar (se ”Ersättningschans”) får: bara vanliga fiender, bara bossar eller något av dem. En boss på en vanlig position vandrar genom spelvärlden som en vanlig fiende (en vandrande boss): den har ingen bossmätare, ingen dimport och ingen belöning för mötet, och den släpper bara en andel av sina souls (”Souls från vandrande bossar”). Bossar som behöver sin egen arena (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) och bossar med flera kroppar förekommer aldrig där.",
+        "affects": "Vanliga fiendepositioner, inklusive stora vanliga fiender som Titanite Demons och Drakes. Alternativen för vandrande bossar beror på den.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”. Med ”Bara bossar” stannar en position som den är, och får aldrig en vanlig fiende i stället, bara när en boss inte kan stå där: positionen är skyddad (vissa passiva, skriptade eller spökfiender), fienden är en stor fiende som består av flera delar (hydras, Gargoyles i Anor Londo, Hellkite på bron, Mass of Souls), ”Ersättarnas storlek” är ”Bara där de ryms” och ingen boss ryms, Undead Asylum med ett av lägena för lätt Asylum, matchningsreglerna eller ”Ingen ersättning av samma typ” lämnar ingen boss, eller kartan skulle läsa in fler än ungefär 30 olika modeller (bossar som redan finns på kartan återanvänds, så det spelar sällan någon roll). Det finns ingen gräns för antalet bossar på en karta, och samma boss kan förekomma många gånger.",
+        "choices": {
+          "none": "Vanliga fiendepositioner ersätts inte, och inte heller de stora (Titanite Demons, Drakes, Bounding Demons, hydras, Mass of Souls).",
+          "normals": "Bara vanliga fiender deltar (den vanliga ersättningen).",
+          "bosses": "Varje vanlig fiende som valts för ersättning får en boss, lika många som det finns positioner, samma boss så ofta den dyker upp. En position som inte säkert kan ta emot en boss stannar som den är.",
+          "both": "Varje position som deltar får en boss med den chans som anges i bosssektionen, annars en vanlig fiende. Vid 100 % erbjuds varje position som deltar en boss; en position som inte kan ta emot en behåller den vanliga fiende som valts åt den."
+        }
+      },
+      "fit": {
+        "short": "Om en ersättare får vara större än positionen den står på.",
+        "what": "”Bara där de ryms” placerar aldrig en fiende på en position som är mindre än fienden; med ”Bara bossar” stannar en position som är för liten för varje boss som den är. ”Var som helst” tillåter vilken storlek som helst, med högre risk att fiender klipper in i väggar eller fastnar.",
+        "affects": "Vilka ersättare en position kan ta emot.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”.",
+        "choices": {
+          "fits": "En ersättare är aldrig större än positionen.",
+          "anywhere": "Vilken storlek som helst kan stå var som helst.",
+          "anywhere-except-npcs": "För vanliga fiender detsamma som ”Var som helst” (skillnaden gäller bara NPC-positioner, som aldrig ersätts)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Om ersättare följer platsens svårighet.",
+        "what": "Svårighetskurva: en vanlig fiende ersätts av en med jämförbar svårighet (hur mycket den får skilja sig avgörs av ”Strikthet i matchningen”). Slumpmässigt: vilken fiende som helst var som helst. Lätt Asylum (en modifierare av de två lägena ovan): de vanliga positionerna i Undead Asylum får bara de lättaste kandidaterna, alla andra kartor följer det läge det kombineras med. Bossar hör aldrig till de lättaste kandidaterna, så med ”Bara bossar” stannar Undead Asylum som det är (och får inte heller vanliga fiender). DS1TR härleder svårighetsklasserna från fiendernas områden och hälsa, så de är en approximation av de ursprungliga.",
+        "affects": "Vilken fiende som kan stå var.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”.",
+        "choices": {
+          "curve-easy-asylum": "Jämförbar svårighet, och bara de lättaste fienderna i Asylum.",
+          "curve": "Jämförbar svårighet överallt.",
+          "random-easy-asylum": "Vilken fiende som helst var som helst, utom att Asylum bara får de lättaste.",
+          "random": "Vilken fiende som helst var som helst, även i Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Hur långt från den ursprungliga svårigheten en ersättare får ligga.",
+        "what": "Används av lägena med svårighetskurva. ”Strikt”: oftast samma svårighetsklass, svårare fiender är sällsynta. ”Lite lös”: svårare fiender dyker upp oftare. ”Mycket lös”: vilken svårighet som helst kan dyka upp var som helst.",
+        "affects": "Fiendernas svårighet i varje område.",
+        "limits": "Används bara med ett läge med svårighetskurva.",
+        "choices": {
+          "strict": "Oftast samma svårighet; svårare fiender är sällsynta.",
+          "loose": "Svårare fiender dyker upp oftare.",
+          "very-loose": "Vilken svårighet som helst kan dyka upp var som helst."
+        }
+      },
+      "typeReplacement": {
+        "short": "Ersätter alla fiender av en typ på en karta med samma nya typ.",
+        "what": "”Samma ersättare för varje typ”: varje fiende av en typ på en karta (varje Hollow i Undead Parish) blir samma nya typ, och två typer på samma karta får aldrig samma ersättare. Ersättningschansen gäller då typen. Med bossar på vanliga positioner ger det alternativet varje fiende av en typ samma boss; undantaget låter varje position dra sin egen boss.",
+        "affects": "Hur enhetliga fienderna på en karta ser ut.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”.",
+        "example": "Alla Hollows i Undead Parish blir Balder Knights.",
+        "choices": {
+          "enabled": "Alla fiender av en typ på en karta får samma ersättare.",
+          "enabled-except-roaming-bosses": "Som ”Samma ersättare för varje typ”, men varje position som får en vandrande boss drar sin egen boss.",
+          "disabled": "Varje position ersätts oberoende av de andra."
+        }
+      },
+      "customPool": {
+        "short": "Begränsar vilka fiender som får användas som ersättare.",
+        "what": "Välj de vanliga fiender som urvalet får placera. Fiender som inte väljs tas aldrig bort från sina platser; de används bara inte som ersättare någon annanstans.",
+        "affects": "Poolen av ersättningskandidater för vanliga fiender.",
+        "limits": "Används bara med placeringsmetoden ”Välj ersättare för varje position”. Att välja en egen pool stänger av ”Fientliga NPC:er”."
+      },
+      "bosses": {
+        "short": "Ersätter bossar med andra bossar.",
+        "what": "Bossar ersätts enligt ”Ersättning av bossar”. Vissa bosstrider (drakarna, bossarna med flera kroppar) byts bara som hela grupper.",
+        "affects": "Varje bosstrid.",
+        "limits": "Kräver att ”Slumpning av fiender” är på."
+      },
+      "bossReplacement": {
+        "short": "Hur bossarenor fylls.",
+        "what": "”Blanda mellan arenor” byter bossarna mellan bossarenorna. ”Slumpade bossar” låter varje bossarena med en enkel kropp dra sin egen ersättare, så en boss kan förekomma mer än en gång. De två alternativen med vanliga fiender låter en vanlig fiende ersätta kroppen i tre tidiga strider (Asylum Demon, Taurus Demon, Capra Demon): striden förblir bossens (dess hälsofält och namn, dess dimport, det den låser upp och dess belöningar) och den vanliga fienden kommer aldrig tillbaka.",
+        "affects": "Vilken boss eller fiende som dyker upp i varje bossarena. Drakarna, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyles och Centipede Demon behåller den klassiska blandningen.",
+        "limits": "Kräver ”Slumpning av bossar” och placeringsmetoden ”Välj ersättare för varje position”. Lord Gwyn följer ”Lord Gwyn som ersättningsboss”.",
+        "choices": {
+          "classic": "Bossar blandas mellan arenorna, som i tidigare versioner.",
+          "bosses": "Varje arena drar sin egen boss; en boss kan förekomma mer än en gång.",
+          "normals": "De tre tidiga striderna får en vanlig fiende som kropp; alla andra bossar förblir sina egna.",
+          "both": "De tre striderna kan få en vanlig fiende; varje annan arena får en slumpad boss."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Hur ofta en bossarena som stöds får en vanlig fiende i stället för en boss.",
+        "what": "Styr sannolikheten att en bossarena som kan komma i fråga får en vanlig fiende i stället för en slumpad boss.",
+        "affects": "Bara de stödda mötena med Asylum Demon, Taurus Demon och Capra Demon. Andra bossarenor får fortfarande slumpade bossar.",
+        "important": "Även när en vanlig fiende dyker upp fungerar mötet fortfarande som en bosstrid, inklusive arenans relevanta mekanik.",
+        "limits": "Kräver att ersättningsläget för bossar tillåter både bossar och vanliga fiender (”Ersättning av bossar” inställt på ”Bossar eller vanliga fiender”).",
+        "example": "Vid 10 % har varje stödd bossarena 10 % chans att få en vanlig fiende och 90 % chans att få en slumpad boss."
+      },
+      "uniqueBosses": {
+        "short": "Varje boss används en gång innan någon boss dyker upp en andra gång.",
+        "what": "Varje boss i poolen placeras en gång innan någon boss används igen.",
+        "affects": "De bossar som dras för bossarenor.",
+        "limits": "Kräver att ”Ersättning av bossar” är inställd på ”Slumpade bossar” eller ”Bossar eller vanliga fiender”."
+      },
+      "bossChanceNormal": {
+        "short": "Hur ofta en vanlig fiendeposition får en boss i stället för en vanlig fiende.",
+        "what": "Styr sannolikheten att en vanlig fiendeplats får en boss i stället för en annan vanlig fiende.",
+        "affects": "Vanliga fiendepositioner.",
+        "limits": "Kräver läget där vanliga fiender kan ersättas av antingen bossar eller vanliga fiender (”Ersätt vanliga fiender med” inställt på ”Bossar eller vanliga fiender”). Procentsatsen är en chans, inte en garanterad slutlig andel: storlek, svårighet och modellgränser kan förhindra vissa ersättningar.",
+        "example": "Vid 10 % har varje berättigad vanlig fiendeplats 10 % chans att få en boss. Annars väljs en vanlig fiende."
+      },
+      "roamingSouls": {
+        "short": "Hur många souls en vandrande boss ger.",
+        "what": "Den andel av de souls som en boss ger i sin egen arena som den släpper när den står på en vanlig fiendeposition.",
+        "affects": "De souls som vandrande bossar släpper.",
+        "limits": "Kräver att ”Ersätt vanliga fiender med” är inställd på ”Bara bossar” eller ”Bossar eller vanliga fiender”.",
+        "example": "50 %: en boss som ger 10 000 souls i sin arena ger 5 000 som vandrande boss."
+      },
+      "roamingDead": {
+        "short": "En vandrande boss kommer inte tillbaka när den är besegrad.",
+        "what": "På: en boss på en vanlig position kommer inte tillbaka efter vila eller när området nollställs (testat i spelet: den förblev död). Av: den kommer tillbaka som en vanlig fiende (skrivet till spelets data; ännu inte bekräftat i en genomspelning).",
+        "affects": "Om vandrande bossar återuppstår.",
+        "limits": "Kräver att ”Ersätt vanliga fiender med” är inställd på ”Bara bossar” eller ”Bossar eller vanliga fiender”."
+      },
+      "mimics": {
+        "short": "Av: Mimics stannar där de är och används inte någon annanstans.",
+        "what": "På ersätts Mimics som andra fiender och kan dyka upp på andra platser. Av behåller de nio Mimic-positionerna sin Mimic och ingen Mimic placeras någon annanstans.",
+        "affects": "De nio Mimic-positionerna.",
+        "limits": "Kräver att ”Vanliga fiender” är på."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre och Vamos kan dyka upp som fiender.",
+        "what": "Undead Merchant, Andre of Astora och Vamos kan stå i stället för vanliga fiender som fientliga kämpar. De riktiga NPC:erna berörs aldrig och ingenting de säljer eller lär ut ändras.",
+        "affects": "Vanliga fiendepositioner (högst tolv fientliga NPC:er per karta).",
+        "limits": "Kräver placeringsmetoden ”Välj ersättare för varje position” med ”Ersätt vanliga fiender med” inställt på ”Bara vanliga fiender” eller ”Bossar eller vanliga fiender”. Inte tillgängligt med ”Egen fiendepool”."
+      },
+      "mosquitoes": {
+        "short": "Av: de sex myggorna i träsket som återuppstår stannar kvar.",
+        "what": "På ersätts de sex myggorna som återuppstår i träsket i Blighttown som andra fiender. Av stannar de där de är och används inte någon annanstans.",
+        "affects": "Bara de sex myggorna.",
+        "limits": "Kräver att ”Vanliga fiender” är på."
+      },
+      "sameEnemy": {
+        "short": "Ingen vanlig fiende ersätts av en fiende av samma typ.",
+        "what": "En vanlig fiende ersätts aldrig av en fiende av sin egen typ. Bossar ersätts aldrig av samma boss ändå.",
+        "affects": "Vanliga fiendepositioner.",
+        "limits": "Kräver att ”Vanliga fiender” är på.",
+        "example": "En Hollow blir aldrig en Hollow."
+      },
+      "pinwheel": {
+        "short": "Bossen Pinwheel stannar och dess kloner ersätts.",
+        "what": "På: den riktiga Pinwheel i Catacombs ersätts inte och används inte som boss någon annanstans; dess fjorton kloner som dör av ett enda slag ersätts av vanliga fiender med normal hälsa. Av: den riktiga Pinwheel ersätts som vilken boss som helst och klonerna utelämnas.",
+        "affects": "Striden mot Pinwheel i Catacombs.",
+        "limits": "Kräver att ”Vanliga fiender” är på."
+      },
+      "gargoyle": {
+        "short": "Vad som händer med den andra Bell Gargoyle.",
+        "what": "Den andra Bell Gargoyle ansluter till striden när den första har 60 % hälsa kvar.",
+        "affects": "Striden mot Bell Gargoyles på taket i Undead Parish.",
+        "limits": "Kräver att ”Slumpning av bossar” är på.",
+        "choices": {
+          "replace": "Den andra Bell Gargoyle blir en självständigt dragen boss.",
+          "keep": "Den andra Bell Gargoyle förblir en Bell Gargoyle.",
+          "single-boss": "Det tidigare DS1TR-beteendet: den extra Bell Gargoyle tas bort, så striden har en boss."
+        }
+      },
+      "gwyn": {
+        "short": "Hur sällan Lord Gwyn dyker upp som ersättningsboss.",
+        "what": "Sannolikheten att Lord Gwyn avvisas när en boss dras som ersättare (även i Kiln): Sällsynt 85 %, Mindre sällsynt 60 %. Det ändrar ingenting hos Gwyn själv, bara hur ofta han väljs.",
+        "affects": "Bossdragningar.",
+        "limits": "Kräver att ”Slumpning av bossar” är på.",
+        "choices": {
+          "strong": "Gwyn avvisas 85 % av gångerna.",
+          "medium": "Gwyn avvisas 60 % av gångerna.",
+          "none": "Gwyn avvisas aldrig."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Blandar förbindelserna mellan områden.",
+        "what": "Slumpar vilken dimport, teleport och övergång som leder vart, så att spelvärlden hänger ihop på ett nytt sätt. Världen skapas så att den fortfarande går att slutföra.",
+        "affects": "Dimportar, teleportar och i vilken ordning områden nås.",
+        "limits": "Tar alltid med DLC-områdena, så ”Ta med DLC-innehåll” kan inte stängas av medan den är på."
+      },
+      "traversable": {
+        "short": "Vanliga dimportar mellan områden leder någon annanstans.",
+        "what": "De dimportar som passeras mellan områden (inte de vid bossarenor) slumpas: att gå igenom en kan leda till en annan plats.",
+        "affects": "Vanliga dimportar.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "bossFogs": {
+        "short": "Bossarenornas dimportar leder någon annanstans.",
+        "what": "Dimportarna vid bossarenornas in- och utgångar slumpas: en bossarena kan nås från, och leda till, andra platser.",
+        "affects": "Dimportarna vid bosstrider.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "warps": {
+        "short": "Teleportar mellan platser leder någon annanstans.",
+        "what": "Befintliga teleportar mellan platser (som kråktransporterna) slumpas. När ”Oparade dimportar” är av paras teleportarna så att de kan användas i båda riktningarna.",
+        "affects": "Teleportar mellan platser.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "majorPvp": {
+        "short": "Större dimportar på platser som dimslumpningen märker som PvP.",
+        "what": "I dimslumpningens data är vissa dimportar märkta som PvP-dimportar, och några av dem som större (till exempel mellan Firelink Shrine och Undead Burg). Av stannar de dimportarna där de är och blandas inte; på deltar de i slumpningen som andra dimportar.",
+        "affects": "Dimportar märkta som större PvP i dimslumpningens data.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "minorPvp": {
+        "short": "Mindre dimportar på platser som dimslumpningen märker som PvP.",
+        "what": "De övriga dimportar som är märkta som PvP-dimportar i dimslumpningens data. Av stannar de där de är och blandas inte; på deltar de i slumpningen.",
+        "affects": "Dimportar märkta som mindre PvP i dimslumpningens data.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "lordvesselGates": {
+        "short": "De gyllene dimportarna som kräver Lordvessel blandas också.",
+        "what": "De gyllene dimportar som Lordvessel öppnar (till exempel i Tomb of the Giants, Demon Ruins och Duke's Archives). Av stannar de där de är och kräver fortfarande Lordvessel. På deltar de i slumpningen som andra dimportar.",
+        "affects": "De gyllene dimportarna.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på. Har inget samband med ”Placering av Lordvessel”."
+      },
+      "randomStart": {
+        "short": "Ett nytt spel startar någon annanstans än i Undead Asylum.",
+        "what": "Ett nytt spel startar vid en av sexton startpunkter (till exempel Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) i stället för i Undead Asylum.",
+        "affects": "Var ett nytt spel börjar.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på, och att vanliga dimportar eller bossarenornas dimportar slumpas."
+      },
+      "disconnected": {
+        "short": "Att gå genom en dimport och tillbaka för inte tillbaka till där man var.",
+        "what": "Normalt är de två sidorna av en dimport parade, så att man kommer tillbaka till platsen man kom från. Med det här alternativet slumpas de två sidorna oberoende av varandra, så en dimport man kom igenom kan leda någon annanstans när man vänder om.",
+        "affects": "Hur dimportar hänger ihop.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "noFall": {
+        "short": "Ändrar golvhändelserna i arenan för Bed of Chaos.",
+        "what": "Dimslumpningen ersätter två golvhändelser på kartan för Bed of Chaos med egna versioner, så att spelaren inte faller (alternativet heter No-Fall Bed of Chaos i dimslumpningen).",
+        "affects": "Arenan för Bed of Chaos.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "scaling": {
+        "short": "Fienders och bossars styrka följer hur långt ett område ligger från starten.",
+        "what": "Fienders och bossars hälsa och skada i ett område justeras efter hur långt från starten området hamnar jämfört med originalspelet, så ett område som kommer tidigare blir lättare och ett som kommer senare blir svårare. Områden som kommer tidigt i originalspelet görs inte lättare.",
+        "affects": "Fienders och bossars styrka i varje område.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på. Skilt från ”Skalning av fienders styrka” i fiendeslumpningen."
+      },
+      "glitched": {
+        "short": "Världen kan kräva skippar och glitchar för att slutföras.",
+        "what": "Förbindelser som dimslumpningen märker som ”hårda” (skippar och glitchar) räknas som användbara när den kontrollerar att världen går att slutföra, så en värld kan bara gå att slutföra med dem.",
+        "affects": "Hur dimslumpningen avgör att en värld går att slutföra.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på. Utan det förutsätts inga skippar."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame stannar i slutet och kräver Lord Souls.",
+        "what": "På: ingångarna till Kiln of the First Flame slumpas inte, så Kiln stannar i slutet av världen. Av: dess ingångar slumpas också. (I spelvärldens logik kräver klättringen till Lord Gwyn Lordvessel och de fyra Lord Souls: Bed of Chaos, Nito, Seath och Four Kings.)",
+        "affects": "Spelets slut.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på. Har inget samband med ”Placering av Lord Soul”."
+      },
+      "pacifist": {
+        "short": "Tar bort villkoret ”boss besegrad” för att lämna en bossarena.",
+        "what": "I de teleportar som dimslumpningen skapar för bossarenornas utgångar rensas de två flaggor som knyter utgången till att bossen besegrats. Syftet med alternativet är att göra det möjligt att lämna en bossarena utan att vinna striden.",
+        "affects": "Bossarenornas utgångar.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      },
+      "gameLanguage": {
+        "short": "Språkmappen som dimslumpningens extra meddelanden skrivs till.",
+        "what": "Dimslumpningen lägger till vissa händelsemeddelanden i spelet. De skrivs till den språkmapp som väljs här, så välj det språk som spelet körs på. Det ingår i världen och i dess seedkod, och är skilt från appens språk.",
+        "affects": "Bara de meddelanden som dimslumpningen lägger till.",
+        "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Tar med DLC-områden, fiender, bossar och föremål i slumpningen.",
+        "what": "På: innehållet från Artorias of the Abyss deltar i slumpningen. Av: dess områden, fiender, bossar, föremål, handlare och NPC-gåvor lämnas utanför; själva DLC:t finns kvar i spelet precis som det är och slumpas bara inte.",
+        "affects": "Allt som hör till DLC-kartan.",
+        "limits": "Kan inte stängas av medan dimslumpningen är på: den tar alltid med DLC-områdena."
+      },
+      "spoiler": {
+        "short": "Sparar en textfil med hela listan över vad som slumpats.",
+        "what": "Skriver en textfil med varje föremål, fiende, boss, gåva, dropp och butik som ändrats, och var det fanns före och efter. Ledtrådsbladet fungerar utan den. Filen kan läsas i ”Körningshistorik”.",
+        "affects": "Bara om filen sparas. Den avslöjar världen: öppna den bara om du vill veta.",
+        "limits": "Den listar inte dimslumpningens förbindelser."
+      }
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Randomiseer items, vijanden en mistpoorten in Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer kon de engine niet starten. Sluit de app en start hem opnieuw; blijft het probleem bestaan, download de app dan opnieuw.",
+    "details": "Details"
+  },
+  "sections": {
+    "game": "Jouw spel"
+  },
+  "preset": {
+    "aria": "Preset voor instellingen",
+    "placeholder": "Plak hier een DS1TR-preset, of exporteer de huidige instellingen.",
+    "export": "Huidige instellingen exporteren",
+    "apply": "Preset overnemen",
+    "exported": "Preset geëxporteerd. Kopieer de tekst om deze instellingen te delen.",
+    "applied": "Preset overgenomen. Controleer de instellingen en klik daarna op “Wereld genereren”.",
+    "resetDone": "Instellingen teruggezet naar de standaardwaarden.",
+    "problemsLead": "De preset kon niet worden overgenomen. Technische details (in het Engels):"
+  },
+  "state": {
+    "vanilla": "Het spel is origineel en klaar om te worden gerandomiseerd.",
+    "active": "Er is een gerandomiseerd spel toegepast. Herstel het originele spel voordat een nieuw gerandomiseerd spel wordt gemaakt.",
+    "interrupted": "Een eerdere wijziging is onderbroken. Klik op “Origineel spel herstellen” om dit te repareren.",
+    "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
+    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Verifieer eerst de spelbestanden in Steam.",
+    "invalid": "Deze map is geen installatie van Dark Souls Remastered.",
+    "no-snapshot": "Het spel wordt gecontroleerd…",
+    "looking": "Zoeken naar het spel…"
+  },
+  "phase": {
+    "generated": "Klaar om toe te passen",
+    "applied": "Gerandomiseerd spel",
+    "repair": "Reparatie nodig",
+    "blocked": "Jouw spel",
+    "working": "Bezig",
+    "ready": "Wereld genereren"
+  },
+  "progress": {
+    "checking": "Het spel wordt gecontroleerd",
+    "combined": "Items en vijanden worden gerandomiseerd",
+    "fog": "Mistpoorten en warps worden gerandomiseerd",
+    "working": "Bezig"
+  },
+  "work": {
+    "working": "Bezig",
+    "applying": "Het gerandomiseerde spel wordt toegepast",
+    "restoring": "Het originele spel wordt hersteld",
+    "preparingFog": "De mistrandomizer wordt voorbereid"
+  },
+  "progressAria": "Voortgang",
+  "generationFailed": {
+    "title": "De wereld kon niet worden gemaakt",
+    "exhausted": "De randomizers voor items, vijanden en mist vonden na alle pogingen geen werkende indeling.",
+    "hint": "Elke poging gebruikt een nieuwe seed. Probeer het opnieuw, of pas de mistinstellingen of de sleutelplaatsing aan.",
+    "worldKept": "De nieuwe wereld kon niet worden gemaakt. Het spel dat nu is toegepast, is ongewijzigd gebleven.",
+    "retry": "Opnieuw proberen"
+  },
+  "run": {
+    "randomize": "Wereld genereren",
+    "chooseSettings": "Kies de instellingen en klik daarna op “Wereld genereren”.",
+    "readyTitle": "Jouw gerandomiseerde spel is klaar",
+    "seedAria": "Seedcode",
+    "stale": "De instellingen zijn gewijzigd nadat deze wereld was gemaakt. “Toepassen op het spel” installeert de hierboven getoonde wereld; “Opnieuw genereren” maakt een nieuwe.",
+    "apply": "Toepassen op het spel",
+    "randomizeAgain": "Opnieuw genereren",
+    "restore": "Origineel spel herstellen",
+    "restoreShared": "Herstellen en wereld maken",
+    "pendingRestore": "Om de gedeelde wereld te maken, moet eerst het originele spel worden hersteld. Daarna wordt de wereld automatisch gemaakt.",
+    "pendingRepair": "Om de gedeelde wereld te maken, moet het spel eerst worden gerepareerd. Daarna wordt de wereld automatisch gemaakt.",
+    "pendingBlocked": "De gedeelde wereld wordt gemaakt zodra het spel klaar is."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered gecontroleerd.",
+    "worldReady": "Jouw gerandomiseerde spel is klaar.",
+    "seedCopied": "Seedcode gekopieerd.",
+    "seedCopyFailed": "Selecteer de Seedcode en kopieer die met Ctrl+C.",
+    "planDone": "Pipelineplan gegenereerd. Geplande uitbreidingen blijven uitgeschakeld totdat ze zijn geïmplementeerd.",
+    "failed": "Er is iets misgegaan."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Gerandomiseerd spel succesvol toegepast.",
+      "sub": "Dark Souls Remastered kan nu worden gestart."
+    },
+    "restored": {
+      "text": "Origineel spel succesvol hersteld.",
+      "sub": "Dark Souls Remastered heeft weer zijn originele bestanden."
+    }
+  },
+  "launch": {
+    "steam": "Dark Souls Remastered wordt via Steam gestart…",
+    "executable": "Dark Souls Remastered wordt gestart…",
+    "failed": "Dark Souls Remastered kon niet worden gestart. Start het spel vanuit Steam.",
+    "noBridge": "Start Dark Souls Remastered vanuit Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Deze wereld heeft geen spoilerbestand.",
+    "SPOILER_UNAVAILABLE": "Het spoilerbestand is niet meer beschikbaar. Gebruik “Bestanden opnieuw aanmaken” om het opnieuw te maken.",
+    "unreadable": "Het spoilerbestand kon niet worden gelezen."
+  },
+  "advanced": {
+    "title": "Hulpmiddelen",
+    "preview": "Randomisatieplan bekijken",
+    "checkAgain": "Spelbestanden opnieuw controleren",
+    "internalSeed": "Interne master seed: {{seed}} - generatieprofiel: {{profile}}",
+    "files_one": "Bestanden: {{path}} ({{count}} bestand)",
+    "files_other": "Bestanden: {{path}} ({{count}} bestanden)",
+    "detailsAria": "Details",
+    "nothing": "Nog niets om te tonen."
+  },
+  "plan": {
+    "title": "Pipeline-voorbeeld",
+    "behaviorsAria": "Wat de geselecteerde instellingen doen",
+    "disabled": "uitgeschakeld"
+  },
+  "legal": {
+    "eyebrow": "INFO & JURIDISCH",
+    "title": "Vrije software onder GPL-3.0-only",
+    "copyright": "Copyright © 2026 de bijdragers aan DS1 Multi Randomizer. Dit programma wordt geleverd zonder enige garantie. Het mag worden herverspreid en aangepast onder de GNU GPL versie 3. De bijbehorende broncode en de volledige licentie worden bij elke release meegeleverd.",
+    "disclaimer": "Dit onofficiële project is niet verbonden met FromSoftware of Bandai Namco Entertainment. Gebruik het alleen met een eigen installatie van het spel en speel met aangepaste spelgegevens uitsluitend offline.",
+    "readLicense": "De GNU GPL v3-licentie lezen"
+  },
+  "nav": {
+    "label": "Navigatie",
+    "game": "Jouw spel",
+    "transfer": "Instellingen delen",
+    "settings": "App-voorkeuren",
+    "about": "Over de app",
+    "version": "Versie {{version}}",
+    "saved": "Jouw instellingen",
+    "transferNote": "Importeren / exporteren"
+  },
+  "basic": {
+    "output": {
+      "warning": "Het bestand kan de locaties van belangrijke items, bosses en doorgangen onthullen. Open het alleen om het resultaat te weten te komen."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Jouw instellingen",
+      "note": "De huidige instellingen, klaar om terug te zetten, te exporteren of te delen.",
+      "currentTitle": "Huidige instellingen",
+      "explain": "De instellingen die onder “Jouw spel” staan, zijn de huidige instellingen. Exporteer ze als tekst onder “Instellingen delen”, of zet hier de aanbevolen instellingen terug.",
+      "reset": "Aanbevolen instellingen terugzetten",
+      "back": "Terug naar jouw spel",
+      "differenceTitle": "Preset of Seedcode?",
+      "presetTerm": "Preset",
+      "presetText": "Alleen instellingen. Een preset overnemen wijzigt de opties en maakt niets aan; elke generatie daarna maakt een nieuwe wereld met een nieuwe willekeurige seed.",
+      "seedTerm": "Seedcode",
+      "seedText": "Eén exacte wereld: de instellingen en de seed samen. Een Seedcode laden zet de instellingen in de opties en genereert direct diezelfde wereld."
+    },
+    "transfer": {
+      "title": "Instellingen delen",
+      "note": "Zet instellingen als tekst over tussen computers, of deel en laad een exacte wereld met een Seedcode.",
+      "noSeed": "Een preset bevat nooit een seed, dus er kan nooit een bepaalde wereld mee worden nagemaakt. Gebruik daarvoor een Seedcode.",
+      "textTitle": "Instellingen als tekst"
+    },
+    "seed": {
+      "title": "Seedcode",
+      "note": "Deel een exacte wereld of maak er een opnieuw.",
+      "currentTitle": "Huidige wereld",
+      "none": "Er is nog geen wereld gegenereerd. Zodra er een is gegenereerd, verschijnt de Seedcode hier.",
+      "loadTitle": "Een Seedcode laden",
+      "loadExplain": "Plak een code. De instellingen ervan worden in de opties gezet en de wereld wordt automatisch gegenereerd (het originele spel wordt zo nodig eerst hersteld).",
+      "whatTitle": "Wat een Seedcode bevat",
+      "whatText": "Het generatieprofiel, de master seed en alle instellingen die een wereld bepalen. De taal, het geopende categorietabblad en de spelmap zitten er niet in. Dezelfde code maakt dezelfde wereld met hetzelfde generatieprofiel."
+    },
+    "settings": {
+      "title": "App-voorkeuren",
+      "note": "Taal en hulpmiddelen.",
+      "languageTitle": "Taal",
+      "languageNote": "De taal van deze app. Deze verandert nooit een wereld en maakt geen deel uit van een Seedcode.",
+      "gameConveniencesTitle": "Spelgemak",
+      "gameConveniencesNote": "Lokale instellingen van de launcher. Ze hebben geen invloed op het genereren van werelden of op Seedcodes.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Wat hulp nodig bij dat hele “git gud”-gedoe? Nieuwe personages beginnen absurd sterk, zodat gerandomiseerde werelden verkend kunnen worden zonder zorgen over de gevechtsprogressie. Dit heeft geen invloed op de gerandomiseerde wereld of de Seedcode.",
+      "skillIssueOverrideNote": "Skill Issue Mode vervangt de startstats, de uitrusting en de items die worden ontvangen (er komen een Skull Lantern, de Sunlight Maggot, de Pinwheel masks, extra ringen en stapels helende en nuttige verbruiksitems bij, eenmalig bij de start). De opties “Startstats van klassen”, “Startuitrusting” en “Soorten startwapens” behouden hun opgeslagen waarden."
+    },
+    "about": {
+      "title": "Over de app",
+      "version": "Versie {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Instellingscategorieën",
+    "items": "Items",
+    "combat": "Vijanden en bosses",
+    "transitions": "Doorgangen en mist",
+    "world": "Wereld en resultaat",
+    "keys": "Sleutels & voortgang",
+    "extras": "Extra's"
+  },
+  "banner": {
+    "items": "Items randomiseren: hun plaatsing en inhoud.",
+    "combat": "Gewone vijanden, wat hun plekken invult en de bosses in de arena's.",
+    "transitions": "De doorgangen tussen gebieden, mistpoorten en de bijbehorende regels randomiseren.",
+    "world": "Algemene regels voor de wereld, het genereren en het bekijken van het resultaat.",
+    "keys": "Sleutelitems, voortgangsvereisten en ontgrendelingen.",
+    "progress": "Voltooiingsvoorwaarden, vereisten en de logica van de voortgang.",
+    "extras": "Extra opties, gemakken en niet-standaard aanpassingen."
+  },
+  "panels": {
+    "advancedTitle": "Geavanceerde opties",
+    "advancedNote": "Extra controle en gedetailleerde regels.",
+    "changed_one": "{{count}} gewijzigd",
+    "changed_other": "{{count}} gewijzigd",
+    "combatRegular": "Gewone vijanden",
+    "combatBosses": "Bosses",
+    "itemsWhat": "Wat wordt gerandomiseerd",
+    "transitionsGates": "Soorten doorgangen",
+    "worldOutput": "Resultaat en regels",
+    "worldSummary": "Jouw huidige wereld",
+    "keysKeys": "Sleutelitems",
+    "keysProgress": "Voortgang",
+    "extrasClassic": "Klassieke opties",
+    "extrasGame": "Tijdens het spelen",
+    "nothingHere": "Hier is nu niets in te stellen."
+  },
+  "reveal": {
+    "masterOff": "Schakel “{{setting}}” in om de opties ervan te zien.",
+    "blockedBy": "Nog niet zichtbaar: {{reason}}",
+    "open": "Openen: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Hint",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

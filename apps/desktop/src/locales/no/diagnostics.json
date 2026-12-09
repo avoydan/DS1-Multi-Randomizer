@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnostikk",
+  "section": {
+    "summary": "Oppsummering",
+    "technical": "Tekniske detaljer"
+  },
+  "field": {
+    "application": "App",
+    "installMode": "Installasjon",
+    "signing": "Signatur",
+    "game": "Spill",
+    "snapshot": "Originalfiler lagret",
+    "seedCode": "Seedkode",
+    "worldStatus": "Verdensstatus",
+    "created": "Verden opprettet",
+    "world": "Verden",
+    "lastGeneration": "Siste randomisering",
+    "lastApply": "Siste aktivering",
+    "lastRestore": "Siste gjenoppretting",
+    "resolvedFailure": "Tidligere feil (løst av en senere vellykket kjøring)",
+    "code": "Årsakskode",
+    "stage": "Trinn",
+    "operationId": "Operasjons-ID",
+    "versions": "Versjoner",
+    "profile": "Genereringsprofil",
+    "engines": "Motorer",
+    "commit": "Build-commit",
+    "platform": "System",
+    "masterSeed": "Hovedseed",
+    "runId": "Kjørings-ID",
+    "package": "Generert pakke (filer / størrelse / listehash)",
+    "fog": "Tåkerandomisering",
+    "timings": "Tid per trinn",
+    "events": "Loggehendelser"
+  },
+  "fogFirstAttempt": "godtatt på første forsøk",
+  "fogRetried": "Tåkegenereringen lyktes etter {{attempts}} forsøk (avvist og prøvd på nytt: kombinert {{combined}}, tåke {{fog}})",
+  "operation": {
+    "none": "ingen ennå",
+    "running": "pågår",
+    "ok": "vellykket",
+    "failed": "mislyktes"
+  },
+  "installMode": {
+    "installed": "installert",
+    "portable": "bærbar",
+    "development": "utviklingsbygg",
+    "unknown": "ukjent"
+  },
+  "signing": {
+    "signed": "signert",
+    "unsigned": "usignert (utviklingsbygg)",
+    "unknown": "ukjent"
+  },
+  "gameState": {
+    "vanilla": "original, klart til å randomiseres",
+    "active": "randomisert spill aktivert",
+    "interrupted": "en endring ble avbrutt (reparasjon trengs)",
+    "version-changed": "oppdatert siden de originale filene ble lagret",
+    "modified": "endret av et annet verktøy",
+    "invalid": "ikke en mappe for Dark Souls Remastered",
+    "no-snapshot": "ikke sjekket ennå",
+    "unknown": "ikke sjekket"
+  },
+  "worldStatus": {
+    "generated": "generert",
+    "applied": "aktivert",
+    "restored": "gjenopprettet"
+  },
+  "yes": "ja",
+  "no": "nei",
+  "noWorld": "ingen verden ennå",
+  "panel": {
+    "title": "Diagnostikk og støtte",
+    "intro": "En oppsummering av denne installasjonen, spillet og den siste verdenen din, for å finne et problem. Den inneholder ingen mappenavn og ingen personopplysninger.",
+    "loading": "Samler inn diagnostikk…",
+    "failed": "Diagnostikken kunne ikke samles inn.",
+    "technicalToggle": "Tekniske detaljer",
+    "copy": "Kopier diagnostikk",
+    "copied": "Diagnostikken er kopiert.",
+    "copyFailed": "Marker teksten under «Tekniske detaljer» og kopier den med Ctrl+C.",
+    "refresh": "Oppdater",
+    "healthy": "Alt ser bra ut.",
+    "lastFailure": "Den siste operasjonen mislyktes.",
+    "forWorld": "Diagnostikk for verdenen {{seed}}"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Selecionar a pasta do Dark Souls Remastered",
+  "saveFileTitle": "Guardar ficheiro",
+  "startupFailedTitle": "Falha no arranque da aplicação",
+  "backendTimeout": "O arranque do motor excedeu o tempo limite. Verifique os ficheiros de execução incluídos na instalação.",
+  "backendCannotStart": "Não foi possível iniciar o motor: {{reason}}",
+  "backendExited": "O motor terminou com o código {{code}}."
+}

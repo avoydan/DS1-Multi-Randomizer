@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomizzazione degli oggetti"
+    },
+    "worldItems": {
+      "label": "Oggetti sparsi per le mappe"
+    },
+    "progressionLogic": {
+      "label": "Proteggi doni e articoli di progressione"
+    },
+    "npcGifts": {
+      "label": "Doni degli NPC"
+    },
+    "enemyDrops": {
+      "label": "Drop dei nemici"
+    },
+    "guaranteedDrops": {
+      "label": "Drop garantiti dei nemici"
+    },
+    "shops": {
+      "label": "Negozi"
+    },
+    "startingClass": {
+      "label": "Statistiche della classe iniziale"
+    },
+    "startingEquipment": {
+      "label": "Equipaggiamento iniziale"
+    },
+    "startingItems": {
+      "label": "Tipi di armi iniziali",
+      "options": {
+        "shield-1h": "Scudo e arma a una mano",
+        "shield-2h": "Scudo e arma a una o due mani",
+        "mixed-pool": "Qualsiasi arma nella mano sinistra"
+      }
+    },
+    "keyPlacement": {
+      "label": "Posizionamento delle chiavi",
+      "options": {
+        "vanilla": "Originale",
+        "shuffled": "Mescolato",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Posizionamento del Ricettacolo dei Lord"
+    },
+    "lordSouls": {
+      "label": "Posizionamento delle Anime di lord"
+    },
+    "difficulty": {
+      "label": "Difficoltà degli oggetti",
+      "options": {
+        "fair": "Equa",
+        "unfair": "Ingiusta",
+        "very-unfair": "Molto ingiusta"
+      }
+    },
+    "soulItems": {
+      "label": "Anime come oggetti",
+      "options": {
+        "shuffled": "Mescolate come gli altri oggetti",
+        "replaced": "Le anime minori diventano altri oggetti",
+        "transposed": "Le anime dei boss possono diventare armi"
+      }
+    },
+    "fashionSouls": {
+      "label": "Set di armatura divisi"
+    },
+    "laundromat": {
+      "label": "Abiti degli NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomizzazione dei nemici"
+    },
+    "regular": {
+      "label": "Nemici comuni"
+    },
+    "scaling": {
+      "label": "Scalatura della forza dei nemici",
+      "options": {
+        "vanilla": "Forza propria",
+        "area": "Per area",
+        "progressive": "Progressiva"
+      }
+    },
+    "algorithm": {
+      "label": "Metodo di posizionamento",
+      "options": {
+        "sampling-v1": "Scegli un sostituto per ogni posizione",
+        "permutation-v1": "Mescola i nemici esistenti"
+      }
+    },
+    "replacementChance": {
+      "label": "Probabilità di sostituzione"
+    },
+    "normalReplacement": {
+      "label": "Sostituisci i nemici comuni con",
+      "options": {
+        "none": "Niente (restano)",
+        "normals": "Solo nemici comuni",
+        "bosses": "Solo boss",
+        "both": "Boss o nemici comuni"
+      }
+    },
+    "fit": {
+      "label": "Dimensione dei sostituti",
+      "options": {
+        "fits": "Solo dove ci stanno",
+        "anywhere": "Ovunque",
+        "anywhere-except-npcs": "Ovunque, tranne le posizioni degli NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Corrispondenza della difficoltà",
+      "options": {
+        "curve-easy-asylum": "Difficoltà comparabile, Rifugio facile",
+        "curve": "Difficoltà comparabile",
+        "random-easy-asylum": "Casuale, Rifugio facile",
+        "random": "Completamente casuale"
+      }
+    },
+    "strictness": {
+      "label": "Rigore della corrispondenza",
+      "options": {
+        "strict": "Rigoroso",
+        "loose": "Un po’ flessibile",
+        "very-loose": "Molto flessibile"
+      }
+    },
+    "typeReplacement": {
+      "label": "Sostituisci per tipo",
+      "options": {
+        "enabled": "Stessa sostituzione per ogni tipo",
+        "enabled-except-roaming-bosses": "Idem, tranne i boss erranti",
+        "disabled": "Ogni posizione per conto suo"
+      }
+    },
+    "customPool": {
+      "label": "Pool di nemici personalizzato"
+    },
+    "bosses": {
+      "label": "Randomizzazione dei boss"
+    },
+    "bossReplacement": {
+      "label": "Sostituzione dei boss",
+      "options": {
+        "classic": "Mescola tra le arene",
+        "bosses": "Boss casuali",
+        "normals": "Nemico comune nei primi scontri",
+        "both": "Boss o nemici comuni"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Probabilità di sostituire un boss con un nemico comune"
+    },
+    "uniqueBosses": {
+      "label": "Usa prima ogni boss una volta"
+    },
+    "bossChanceNormal": {
+      "label": "Probabilità di sostituire un nemico comune con un boss"
+    },
+    "roamingSouls": {
+      "label": "Anime dei boss erranti"
+    },
+    "roamingDead": {
+      "label": "I boss erranti restano morti"
+    },
+    "mimics": {
+      "label": "Sostituisci i Mimic"
+    },
+    "hostileNpcs": {
+      "label": "NPC ostili"
+    },
+    "mosquitoes": {
+      "label": "Sostituisci le zanzare che ricompaiono"
+    },
+    "sameEnemy": {
+      "label": "Niente sostituzione con lo stesso tipo"
+    },
+    "pinwheel": {
+      "label": "Mantieni Girandola, sostituisci i suoi cloni"
+    },
+    "gargoyle": {
+      "label": "Secondo Gargoyle della campana",
+      "options": {
+        "replace": "Sostituisci con un altro boss",
+        "keep": "Mantieni",
+        "single-boss": "Rimuovi (comportamento precedente di DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Gwyn, Lord dei Tizzoni, come boss sostitutivo",
+      "options": {
+        "strong": "Raro (scartato all’85%)",
+        "medium": "Meno raro (scartato al 60%)",
+        "none": "Nessun limite"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomizzazione di passaggi e nebbia"
+    },
+    "traversable": {
+      "label": "Porte di nebbia comuni"
+    },
+    "bossFogs": {
+      "label": "Porte di nebbia dei boss"
+    },
+    "warps": {
+      "label": "Teletrasporti tra luoghi"
+    },
+    "majorPvp": {
+      "label": "Porte di nebbia PvP principali"
+    },
+    "minorPvp": {
+      "label": "Porte di nebbia PvP secondarie"
+    },
+    "lordvesselGates": {
+      "label": "Porte di nebbia dorate del Ricettacolo dei Lord"
+    },
+    "randomStart": {
+      "label": "Inizio casuale"
+    },
+    "disconnected": {
+      "label": "Porte di nebbia scollegate"
+    },
+    "noFall": {
+      "label": "Culla del Caos senza caduta"
+    },
+    "scaling": {
+      "label": "Forza in base alla distanza dall’inizio"
+    },
+    "glitched": {
+      "label": "Consenti skip e glitch"
+    },
+    "requireLordSouls": {
+      "label": "Richiedi le Anime di lord"
+    },
+    "pacifist": {
+      "label": "Modalità pacifista"
+    },
+    "gameLanguage": {
+      "label": "Lingua dei messaggi della nebbia",
+      "options": {
+        "ENGLISH": "Inglese",
+        "FRENCH": "Francese",
+        "GERMAN": "Tedesco",
+        "ITALIAN": "Italiano",
+        "JAPANESE": "Giapponese",
+        "KOREAN": "Coreano",
+        "NSPANISH": "Spagnolo latinoamericano",
+        "POLISH": "Polacco",
+        "PORTUGUESE": "Portoghese",
+        "RUSSIAN": "Russo",
+        "SCHINESE": "Cinese semplificato",
+        "SPANISH": "Spagnolo",
+        "TCHINESE": "Cinese tradizionale"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Includi i contenuti DLC"
+    },
+    "spoiler": {
+      "label": "Salva il file spoiler"
+    }
+  }
+}

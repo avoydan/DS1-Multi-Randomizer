@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Supportpakke",
+    "what": "Dette arkiv er lavet af DS1 Multi Randomizer, så nogen kan hjælpe med et problem. Intet er sendt nogen steder: du valgte, hvor det skulle gemmes, og du bestemmer, hvem der modtager det. Åbn summary.txt først.",
+    "contents": "Indhold:",
+    "files": {
+      "summary": "en læsbar oversigt over appen, spillet og den seneste verden",
+      "diagnostics": "de samme oplysninger som strukturerede data (versioner, seedkode, indstillinger, gentagne forsøg, tider)",
+      "generation": "kørselsmanifestet med pakkefilernes hashes, en oversigt over de seneste handlinger og årsagskoderne fra valideringen",
+      "logs": "de nyeste linjer fra applogfilen, backend-loggen og loggen fra den seneste randomisering",
+      "release": "build-oplysningerne (version, commit, signaturstatus)"
+    },
+    "never": "Det, der aldrig er med: dine filer til Dark Souls Remastered eller filer genereret ud fra dem, programfiler, certifikater eller nøgler, miljøvariabler, adgangskoder, tokens, cookies, browserdata eller mappen med dit spil.",
+    "redaction": "Før gemningen har appen fjernet dit Windows-brugernavn, dit computernavn, mapperne i din profil, appens data, den midlertidige mappe og spilmappen (de vises som <USER>, <HOST>, <USER_DATA>, <TEMP> og <GAME_DIR>) samt adgangskoder, tokens, nøgler, cookies, e-mail- og netværksadresser. Seedkoden og filernes hashes bevares med vilje. Gennemse filerne, hvis du vil kontrollere det.",
+    "reproduce": "For at genskabe den samme verden: brug »Indlæs seed« med seedkoden i summary.txt. Genereringsprofilen og versionerne står i diagnostics.json."
+  },
+  "ui": {
+    "export": "Eksportér supportpakke",
+    "exporting": "Klargør supportpakken…",
+    "saved": "Gemt: {{name}} ({{count}} filer, {{size}})",
+    "cancelled": "Eksporten blev annulleret.",
+    "failed": "Supportpakken kunne ikke laves.",
+    "note": "En ZIP med en oversigt, strukturerede diagnosedata, de nyeste logglinjer og manifestet for den seneste verden. Ingen spilfiler, ingen personlige mapper; hemmeligheder fjernes, før der gemmes."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Seleziona la cartella di Dark Souls Remastered",
+  "saveFileTitle": "Salva file",
+  "startupFailedTitle": "Avvio del desktop non riuscito",
+  "backendTimeout": "Timeout nell’avvio del backend. Controlla i file di runtime inclusi nel pacchetto.",
+  "backendCannotStart": "Impossibile avviare il backend: {{reason}}",
+  "backendExited": "Il backend è terminato con codice {{code}}."
+}

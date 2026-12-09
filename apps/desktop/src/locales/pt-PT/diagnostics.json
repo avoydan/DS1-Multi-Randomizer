@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnósticos",
+  "section": {
+    "summary": "Resumo",
+    "technical": "Detalhes técnicos"
+  },
+  "field": {
+    "application": "Aplicação",
+    "installMode": "Instalação",
+    "signing": "Assinatura",
+    "game": "Jogo",
+    "snapshot": "Ficheiros originais guardados",
+    "seedCode": "Código de semente",
+    "worldStatus": "Estado do mundo",
+    "created": "Mundo criado",
+    "world": "Mundo",
+    "lastGeneration": "Última aleatorização",
+    "lastApply": "Última aplicação ao jogo",
+    "lastRestore": "Última restauração",
+    "resolvedFailure": "Falha anterior (resolvida por um êxito posterior)",
+    "code": "Código do motivo",
+    "stage": "Fase",
+    "operationId": "ID da operação",
+    "versions": "Versões",
+    "profile": "Perfil de geração",
+    "engines": "Motores",
+    "commit": "Commit da compilação",
+    "platform": "Sistema",
+    "masterSeed": "Semente mestra",
+    "runId": "ID da execução",
+    "package": "Pacote gerado (ficheiros / tamanho / hash da lista)",
+    "fog": "Aleatorizador de névoa",
+    "timings": "Tempos das fases",
+    "events": "Eventos do registo"
+  },
+  "fogFirstAttempt": "aceite à primeira tentativa",
+  "fogRetried": "A geração da névoa teve êxito após {{attempts}} tentativas (rejeitadas e repetidas: combinado {{combined}}, névoa {{fog}})",
+  "operation": {
+    "none": "ainda nenhuma",
+    "running": "em curso",
+    "ok": "concluída com êxito",
+    "failed": "falhou"
+  },
+  "installMode": {
+    "installed": "instalada",
+    "portable": "portátil",
+    "development": "versão de desenvolvimento",
+    "unknown": "desconhecida"
+  },
+  "signing": {
+    "signed": "assinada",
+    "unsigned": "não assinada (versão de desenvolvimento)",
+    "unknown": "desconhecida"
+  },
+  "gameState": {
+    "vanilla": "original, pronto a ser aleatorizado",
+    "active": "jogo aleatorizado aplicado",
+    "interrupted": "uma alteração foi interrompida (é necessária reparação)",
+    "version-changed": "atualizado depois de os ficheiros originais terem sido guardados",
+    "modified": "alterado por outra ferramenta",
+    "invalid": "não é uma pasta do Dark Souls Remastered",
+    "no-snapshot": "ainda não verificado",
+    "unknown": "não verificado"
+  },
+  "worldStatus": {
+    "generated": "gerado",
+    "applied": "aplicado",
+    "restored": "restaurado"
+  },
+  "yes": "sim",
+  "no": "não",
+  "noWorld": "ainda sem mundo",
+  "panel": {
+    "title": "Diagnósticos e suporte",
+    "intro": "Um resumo desta instalação, do jogo e do seu último mundo, para encontrar um problema. Não contém nomes de pastas nem dados pessoais.",
+    "loading": "A recolher diagnósticos…",
+    "failed": "Não foi possível recolher os diagnósticos.",
+    "technicalToggle": "Detalhes técnicos",
+    "copy": "Copiar diagnósticos",
+    "copied": "Diagnósticos copiados.",
+    "copyFailed": "Selecione o texto em «Detalhes técnicos» e copie-o com Ctrl+C.",
+    "refresh": "Atualizar",
+    "healthy": "Parece estar tudo bem.",
+    "lastFailure": "A última operação falhou.",
+    "forWorld": "Diagnósticos do mundo {{seed}}"
+  }
+}

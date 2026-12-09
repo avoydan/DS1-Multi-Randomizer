@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Randomizarea obiectelor"
+    },
+    "worldItems": {
+      "label": "Obiecte de pe hartă"
+    },
+    "progressionLogic": {
+      "label": "Protejează cadourile și bunurile de progres"
+    },
+    "npcGifts": {
+      "label": "Cadouri de la NPC-uri"
+    },
+    "enemyDrops": {
+      "label": "Obiecte lăsate de inamici"
+    },
+    "guaranteedDrops": {
+      "label": "Obiecte garantate lăsate de inamici"
+    },
+    "shops": {
+      "label": "Magazine"
+    },
+    "startingClass": {
+      "label": "Statistici de start ale claselor"
+    },
+    "startingEquipment": {
+      "label": "Echipament de start"
+    },
+    "startingItems": {
+      "label": "Tipuri de arme de start",
+      "options": {
+        "shield-1h": "Scut și armă cu o mână",
+        "shield-2h": "Scut și armă cu una sau două mâini",
+        "mixed-pool": "Orice armă în mâna stângă"
+      }
+    },
+    "keyPlacement": {
+      "label": "Plasarea cheilor",
+      "options": {
+        "vanilla": "Original",
+        "shuffled": "Amestecate",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Plasarea Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Plasarea Lord Souls"
+    },
+    "difficulty": {
+      "label": "Dificultatea obiectelor",
+      "options": {
+        "fair": "Echitabil",
+        "unfair": "Nedrept",
+        "very-unfair": "Foarte nedrept"
+      }
+    },
+    "soulItems": {
+      "label": "Obiecte de tip soul",
+      "options": {
+        "shuffled": "Amestecate ca restul obiectelor",
+        "replaced": "Souls mai mici devin alte obiecte",
+        "transposed": "Boss souls pot deveni arme"
+      }
+    },
+    "fashionSouls": {
+      "label": "Seturi de armură împărțite"
+    },
+    "laundromat": {
+      "label": "Ținute NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Randomizarea inamicilor"
+    },
+    "regular": {
+      "label": "Inamici obișnuiți"
+    },
+    "scaling": {
+      "label": "Scalarea puterii inamicilor",
+      "options": {
+        "vanilla": "Puterea proprie",
+        "area": "După zonă",
+        "progressive": "Progresiv"
+      }
+    },
+    "algorithm": {
+      "label": "Metodă de plasare",
+      "options": {
+        "sampling-v1": "Alege un înlocuitor pentru fiecare poziție",
+        "permutation-v1": "Amestecă inamicii existenți"
+      }
+    },
+    "replacementChance": {
+      "label": "Șansa de înlocuire"
+    },
+    "normalReplacement": {
+      "label": "Înlocuiește inamicii obișnuiți cu",
+      "options": {
+        "none": "Nimic (rămân)",
+        "normals": "Doar inamici obișnuiți",
+        "bosses": "Doar bossi",
+        "both": "Bossi sau inamici obișnuiți"
+      }
+    },
+    "fit": {
+      "label": "Mărimea înlocuitorilor",
+      "options": {
+        "fits": "Doar unde încap",
+        "anywhere": "Oriunde",
+        "anywhere-except-npcs": "Oriunde, în afară de pozițiile NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Potrivirea dificultății",
+      "options": {
+        "curve-easy-asylum": "Dificultate comparabilă, Asylum ușor",
+        "curve": "Dificultate comparabilă",
+        "random-easy-asylum": "Aleatoriu, Asylum ușor",
+        "random": "Complet aleatoriu"
+      }
+    },
+    "strictness": {
+      "label": "Strictețea potrivirii",
+      "options": {
+        "strict": "Strictă",
+        "loose": "Puțin relaxată",
+        "very-loose": "Foarte relaxată"
+      }
+    },
+    "typeReplacement": {
+      "label": "Înlocuire după tip",
+      "options": {
+        "enabled": "Același înlocuitor pentru fiecare tip",
+        "enabled-except-roaming-bosses": "La fel, în afară de bossii rătăcitori",
+        "disabled": "Fiecare poziție separat"
+      }
+    },
+    "customPool": {
+      "label": "Grup personalizat de inamici"
+    },
+    "bosses": {
+      "label": "Randomizarea bossilor"
+    },
+    "bossReplacement": {
+      "label": "Înlocuirea bossilor",
+      "options": {
+        "classic": "Amestec între arene",
+        "bosses": "Bossi aleatorii",
+        "normals": "Inamic obișnuit în luptele timpurii",
+        "both": "Bossi sau inamici obișnuiți"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Șansa de a înlocui un boss cu un inamic obișnuit"
+    },
+    "uniqueBosses": {
+      "label": "Fiecare boss apare o dată mai întâi"
+    },
+    "bossChanceNormal": {
+      "label": "Șansa de a înlocui un inamic obișnuit cu un boss"
+    },
+    "roamingSouls": {
+      "label": "Souls de la bossii rătăcitori"
+    },
+    "roamingDead": {
+      "label": "Bossii rătăcitori rămân morți"
+    },
+    "mimics": {
+      "label": "Înlocuirea Mimics"
+    },
+    "hostileNpcs": {
+      "label": "NPC-uri ostile"
+    },
+    "mosquitoes": {
+      "label": "Înlocuirea țânțarilor care reapar"
+    },
+    "sameEnemy": {
+      "label": "Fără înlocuire cu același tip"
+    },
+    "pinwheel": {
+      "label": "Pinwheel rămâne, clonele sunt înlocuite"
+    },
+    "gargoyle": {
+      "label": "Al doilea Bell Gargoyle",
+      "options": {
+        "replace": "Înlocuiește cu alt boss",
+        "keep": "Păstrează",
+        "single-boss": "Elimină (comportamentul anterior DS1TR)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn ca boss înlocuitor",
+      "options": {
+        "strong": "Rar (respins în 85%)",
+        "medium": "Mai puțin rar (respins în 60%)",
+        "none": "Fără limită"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Randomizarea trecerilor și a ceții"
+    },
+    "traversable": {
+      "label": "Porți de ceață obișnuite"
+    },
+    "bossFogs": {
+      "label": "Porți de ceață de boss"
+    },
+    "warps": {
+      "label": "Teleportări între locații"
+    },
+    "majorPvp": {
+      "label": "Porți de ceață PvP majore"
+    },
+    "minorPvp": {
+      "label": "Porți de ceață PvP minore"
+    },
+    "lordvesselGates": {
+      "label": "Porți de ceață aurii pentru Lordvessel"
+    },
+    "randomStart": {
+      "label": "Start aleatoriu"
+    },
+    "disconnected": {
+      "label": "Porți de ceață deconectate"
+    },
+    "noFall": {
+      "label": "Bed of Chaos fără cădere"
+    },
+    "scaling": {
+      "label": "Putere după distanța de start"
+    },
+    "glitched": {
+      "label": "Permite skip-uri și glitch-uri"
+    },
+    "requireLordSouls": {
+      "label": "Cere Lord Souls"
+    },
+    "pacifist": {
+      "label": "Mod pacifist"
+    },
+    "gameLanguage": {
+      "label": "Limba mesajelor de ceață",
+      "options": {
+        "ENGLISH": "Engleză",
+        "FRENCH": "Franceză",
+        "GERMAN": "Germană",
+        "ITALIAN": "Italiană",
+        "JAPANESE": "Japoneză",
+        "KOREAN": "Coreeană",
+        "NSPANISH": "Spaniolă (America Latină)",
+        "POLISH": "Poloneză",
+        "PORTUGUESE": "Portugheză",
+        "RUSSIAN": "Rusă",
+        "SCHINESE": "Chineză simplificată",
+        "SPANISH": "Spaniolă (Spania)",
+        "TCHINESE": "Chineză tradițională"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Include conținutul DLC"
+    },
+    "spoiler": {
+      "label": "Salvează fișierul cu spoilere"
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Items randomiseren"
+    },
+    "worldItems": {
+      "label": "Items in de spelwereld"
+    },
+    "progressionLogic": {
+      "label": "Voortgangsgeschenken en winkelwaren beschermen"
+    },
+    "npcGifts": {
+      "label": "Geschenken van NPC's"
+    },
+    "enemyDrops": {
+      "label": "Drops van vijanden"
+    },
+    "guaranteedDrops": {
+      "label": "Gegarandeerde drops van vijanden"
+    },
+    "shops": {
+      "label": "Winkels"
+    },
+    "startingClass": {
+      "label": "Startstats van klassen"
+    },
+    "startingEquipment": {
+      "label": "Startuitrusting"
+    },
+    "startingItems": {
+      "label": "Soorten startwapens",
+      "options": {
+        "shield-1h": "Schild en eenhandig wapen",
+        "shield-2h": "Schild en een- of tweehandig wapen",
+        "mixed-pool": "Elk wapen in de linkerhand"
+      }
+    },
+    "keyPlacement": {
+      "label": "Sleutelplaatsing",
+      "options": {
+        "vanilla": "Origineel",
+        "shuffled": "Geschud",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Plaatsing van de Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Plaatsing van Lord Souls"
+    },
+    "difficulty": {
+      "label": "Moeilijkheid van items",
+      "options": {
+        "fair": "Eerlijk",
+        "unfair": "Oneerlijk",
+        "very-unfair": "Zeer oneerlijk"
+      }
+    },
+    "soulItems": {
+      "label": "Soul-items",
+      "options": {
+        "shuffled": "Geschud zoals andere items",
+        "replaced": "Kleinere souls worden andere items",
+        "transposed": "Boss souls kunnen wapens worden"
+      }
+    },
+    "fashionSouls": {
+      "label": "Pantsersets splitsen"
+    },
+    "laundromat": {
+      "label": "NPC-outfits"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Vijanden randomiseren"
+    },
+    "regular": {
+      "label": "Gewone vijanden"
+    },
+    "scaling": {
+      "label": "Schaling van vijandsterkte",
+      "options": {
+        "vanilla": "Eigen sterkte",
+        "area": "Per gebied",
+        "progressive": "Progressief"
+      }
+    },
+    "algorithm": {
+      "label": "Plaatsingsmethode",
+      "options": {
+        "sampling-v1": "Voor elke plek een vervanger kiezen",
+        "permutation-v1": "Bestaande vijanden schudden"
+      }
+    },
+    "replacementChance": {
+      "label": "Vervangingskans"
+    },
+    "normalReplacement": {
+      "label": "Gewone vijanden vervangen door",
+      "options": {
+        "none": "Niets (ze blijven staan)",
+        "normals": "Alleen gewone vijanden",
+        "bosses": "Alleen bosses",
+        "both": "Bosses of gewone vijanden"
+      }
+    },
+    "fit": {
+      "label": "Grootte van vervangers",
+      "options": {
+        "fits": "Alleen waar ze passen",
+        "anywhere": "Overal",
+        "anywhere-except-npcs": "Overal, behalve NPC-plekken"
+      }
+    },
+    "difficultyMode": {
+      "label": "Moeilijkheid afstemmen",
+      "options": {
+        "curve-easy-asylum": "Vergelijkbare moeilijkheid, Asylum makkelijk",
+        "curve": "Vergelijkbare moeilijkheid",
+        "random-easy-asylum": "Willekeurig, Asylum makkelijk",
+        "random": "Volledig willekeurig"
+      }
+    },
+    "strictness": {
+      "label": "Strengheid van de afstemming",
+      "options": {
+        "strict": "Streng",
+        "loose": "Een beetje los",
+        "very-loose": "Heel los"
+      }
+    },
+    "typeReplacement": {
+      "label": "Per soort vervangen",
+      "options": {
+        "enabled": "Dezelfde vervanger per soort",
+        "enabled-except-roaming-bosses": "Idem, behalve rondzwervende bosses",
+        "disabled": "Elke plek apart"
+      }
+    },
+    "customPool": {
+      "label": "Eigen vijandenpool"
+    },
+    "bosses": {
+      "label": "Bosses randomiseren"
+    },
+    "bossReplacement": {
+      "label": "Vervanging van bosses",
+      "options": {
+        "classic": "Schudden tussen arena's",
+        "bosses": "Willekeurige bosses",
+        "normals": "Gewone vijand in vroege gevechten",
+        "both": "Bosses of gewone vijanden"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Kans om een boss door een gewone vijand te vervangen"
+    },
+    "uniqueBosses": {
+      "label": "Eerst elke boss één keer gebruiken"
+    },
+    "bossChanceNormal": {
+      "label": "Kans om een gewone vijand door een boss te vervangen"
+    },
+    "roamingSouls": {
+      "label": "Souls van rondzwervende bosses"
+    },
+    "roamingDead": {
+      "label": "Rondzwervende bosses blijven dood"
+    },
+    "mimics": {
+      "label": "Mimics vervangen"
+    },
+    "hostileNpcs": {
+      "label": "Vijandige NPC's"
+    },
+    "mosquitoes": {
+      "label": "Respawnende mosquitoes vervangen"
+    },
+    "sameEnemy": {
+      "label": "Geen vervanging door dezelfde soort"
+    },
+    "pinwheel": {
+      "label": "Pinwheel behouden, klonen vervangen"
+    },
+    "gargoyle": {
+      "label": "Tweede Bell Gargoyle",
+      "options": {
+        "replace": "Door een andere boss vervangen",
+        "keep": "Behouden",
+        "single-boss": "Verwijderen (eerder DS1TR-gedrag)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn als vervangende boss",
+      "options": {
+        "strong": "Zeldzaam (85% afgewezen)",
+        "medium": "Minder zeldzaam (60% afgewezen)",
+        "none": "Geen limiet"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Doorgangen en mist randomiseren"
+    },
+    "traversable": {
+      "label": "Gewone mistpoorten"
+    },
+    "bossFogs": {
+      "label": "Mistpoorten van bosses"
+    },
+    "warps": {
+      "label": "Warps tussen locaties"
+    },
+    "majorPvp": {
+      "label": "Grote PvP-mistpoorten"
+    },
+    "minorPvp": {
+      "label": "Kleine PvP-mistpoorten"
+    },
+    "lordvesselGates": {
+      "label": "Gouden mistpoorten van de Lordvessel"
+    },
+    "randomStart": {
+      "label": "Willekeurige start"
+    },
+    "disconnected": {
+      "label": "Losgekoppelde mistpoorten"
+    },
+    "noFall": {
+      "label": "Geen val in Bed of Chaos"
+    },
+    "scaling": {
+      "label": "Sterkte naar afstand tot de start"
+    },
+    "glitched": {
+      "label": "Skips en glitches toestaan"
+    },
+    "requireLordSouls": {
+      "label": "Lord Souls vereisen"
+    },
+    "pacifist": {
+      "label": "Pacifistische modus"
+    },
+    "gameLanguage": {
+      "label": "Taal van mistberichten",
+      "options": {
+        "ENGLISH": "Engels",
+        "FRENCH": "Frans",
+        "GERMAN": "Duits",
+        "ITALIAN": "Italiaans",
+        "JAPANESE": "Japans",
+        "KOREAN": "Koreaans",
+        "NSPANISH": "Latijns-Amerikaans Spaans",
+        "POLISH": "Pools",
+        "PORTUGUESE": "Portugees",
+        "RUSSIAN": "Russisch",
+        "SCHINESE": "Vereenvoudigd Chinees",
+        "SPANISH": "Spaans",
+        "TCHINESE": "Traditioneel Chinees"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "DLC-inhoud meenemen"
+    },
+    "spoiler": {
+      "label": "Spoilerbestand opslaan"
+    }
+  }
+}

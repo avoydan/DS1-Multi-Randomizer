@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Traseul solverului",
+    "unavailable": "Nu există traseu al solverului pentru această lume. A fost creată înainte să existe traseul solverului sau nu are graf de ceață. Folosește „Regenerează fișierele” pentru a-l crea."
+  },
+  "viewer": {
+    "title": "Traseul solverului",
+    "close": "Închide",
+    "loading": "Se încarcă traseul solverului…",
+    "unavailable": "Traseul solverului nu este disponibil pentru această lume. A fost creată înainte să existe traseul solverului, folderul ei de rulare a dispărut sau randomizerul de ceață era dezactivat. Folosește „Regenerează fișierele” pentru a crea lumea din nou.",
+    "warning": "Acest traseu este un spoiler: arată unde duc porțile de ceață și obiectele-cheie.",
+    "intro": "Acesta este traseul exact pe care solverul l-a folosit pentru a accepta această lume ca terminabilă. Urmează-l în joc; primul pas care nu poate fi făcut arată unde modelul solverului diferă de jocul real.",
+    "seedCode": "Cod seed",
+    "profile": "Profil de generare",
+    "fogSeed": "Seed ceață",
+    "attempt": "Încercare",
+    "attemptValue": "Ceață {{fog}}, combinat {{combined}}",
+    "claim": "Afirmația solverului",
+    "claimValue": "zone atinse: {{reached}} din {{total}}; țintă a traseului: {{target}}",
+    "route": "Traseu",
+    "tree": "Arborele complet al dovezii",
+    "showTree": "Arată arborele complet al dovezii",
+    "copy": "Copiază traseul",
+    "copied": "Traseu copiat.",
+    "copyFailed": "Traseul nu a putut fi copiat."
+  }
+}

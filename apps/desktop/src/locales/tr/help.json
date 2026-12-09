@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Açıkla: {{name}}",
+    "panelTitle": "Bu seçenek hakkında",
+    "panelEmpty": "Kısa bir açıklama için bir seçeneğin yanındaki ? simgesinin üzerine gelin; tamamı için tıklayın.",
+    "close": "Kapat",
+    "what": "Ne yapar?",
+    "affects": "Neyi etkiler?",
+    "limits": "Sınırlar ve bağımlılıklar",
+    "example": "Örnek",
+    "important": "Önemli",
+    "choices": "Seçenekler",
+    "evidencePartial": "Sis randomizer kodunun bu seçeneği nasıl ele aldığına dayanır; oyundaki kesin etki burada gözlemlenmedi.",
+    "selected": "Seçili",
+    "unavailable": "Kullanılamıyor",
+    "jumpToSetting": "Şuraya git: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Bu seçeneği değiştirmek için “Eşya randomizasyonu” ayarını açın.",
+    "enemiesOff": "Bu seçeneği değiştirmek için “Düşman randomizasyonu” ayarını açın.",
+    "regularEnemiesOff": "Bu seçeneği değiştirmek için “Normal düşmanlar” ayarını açın.",
+    "bossesOff": "Bu seçeneği değiştirmek için “Boss randomizasyonu” ayarını açın.",
+    "fogOff": "Bu seçeneği değiştirmek için “Geçiş ve sis randomizasyonu” ayarını açın.",
+    "needsWorldItems": "Bu seçeneği değiştirmek için “Haritada duran eşyalar” ayarını açın.",
+    "needsSoulPool": "En az biri gerekir: “Haritada duran eşyalar”, “NPC hediyeleri”, “Düşman ganimetleri”.",
+    "needsStartingEquipment": "Bu seçeneği değiştirmek için “Başlangıç ekipmanı” ayarını açın.",
+    "needsKeyPlacement": "Bu seçeneği değiştirmek için “Anahtar yerleşimi” ayarını “Orijinal” dışında bir değere getirin.",
+    "racePlusFair": "“Race Mode +” her zaman “Adil” zorlukla çalışır.",
+    "samplingOnly": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır.",
+    "needsCurve": "Yalnızca “Zorluk eşleştirme” bir “Benzer zorluk” modundayken kullanılır.",
+    "needsRoamingMode": "“Normal düşmanların yerine gelen” ayarını “Yalnızca bosslar” veya “Bosslar veya normal düşmanlar” yapın.",
+    "needsBothNormalMode": "“Normal düşmanların yerine gelen” ayarını “Bosslar veya normal düşmanlar” yapın.",
+    "needsBossDraw": "“Boss değişimi” ayarını “Rastgele bosslar” veya “Bosslar veya normal düşmanlar” yapın.",
+    "needsBossBothMode": "“Boss değişimi” ayarını “Bosslar veya normal düşmanlar” yapın.",
+    "needsNormalEnemiesMode": "“Normal düşmanların yerine gelen” ayarını “Yalnızca normal düşmanlar” veya “Bosslar veya normal düşmanlar” yapın.",
+    "customPoolActive": "Özel düşman havuzuyla birlikte kullanılamaz.",
+    "dlcWithFog": "Sis randomizer her zaman DLC bölgelerini içerir; bu yüzden o açıkken bu ayar açık kalır.",
+    "warnKeysNeedWorldItems": "Anahtar yerleşimi için “Haritada duran eşyalar” gerekir: açın, yoksa dünya oluşturulamaz.",
+    "warnRandomStart": "Rastgele başlangıç için normal sis kapılarının veya boss sis kapılarının randomize edilmesi gerekir."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Eşyaları yer değiştirir: haritada duranları ve açılırsa hediyeleri, ganimetleri ve dükkân stoklarını.",
+        "what": "Eşyalarla ilgili her şeyin ana anahtarı. Kapalıyken hiçbir eşya yer değiştirmez ve eşya seçeneklerinin hiçbiri bir şey yapmaz.",
+        "affects": "Haritadaki eşyalar, NPC hediyeleri, düşman ganimetleri, dükkânlar, başlangıç sınıfları ve ekipmanı, NPC kıyafetleri, anahtar yerleşimi ve eşya zorluğu.",
+        "limits": "Yalnızca altındaki seçeneklerden en az biriyle birlikte etkili olur. Anahtar yerleşimi ayrıca “Haritada duran eşyalar” ayarını gerektirir."
+      },
+      "worldItems": {
+        "short": "Yerdeki, sandıklardaki ve cesetlerdeki eşyaları karıştırır.",
+        "what": "Haritalara yerleştirilmiş eşya toplama noktalarının içerikleri (yerden, sandıklardan ve cesetlerden alınan eşyalar) bu noktalar arasında karıştırılır; bu yüzden bir yerde bulunan eşya çoğunlukla orijinal oyunun oraya koyduğu eşya olmaz.",
+        "affects": "Hikâyenin dayandığı eşyalar dışında haritadaki her toplama noktası (onlar yalnızca “Anahtar yerleşimi” ayarı “Orijinal” dışında bir değerdeyse yer değiştirir). NPC'lerin verdiklerini, düşmanların düşürdüklerini ve dükkânların sattıklarını değiştirmez: bunların kendi seçenekleri vardır.",
+        "limits": "“Anahtar yerleşimi”, “Zırh setlerini böl” ve “Soul eşyaları” bu seçeneğe ihtiyaç duyar.",
+        "example": "Undead Parish bölgesinde duran Alluring Skull eşyaları, bunun yerine Duke's Archives bölgesinde çıkabilir."
+      },
+      "progressionLogic": {
+        "short": "Lordvessel hediyesini, Key to the Seal hediyesini ve hikâyeye bağlı dükkân mallarını oyunun koyduğu yerde tutar.",
+        "what": "“NPC hediyeleri” veya “Dükkânlar” karıştırılırken hikâyenin dayandığı iki hediye (Gwynevere tarafından verilen Lordvessel ve Key to the Seal) eşya havuzuna eklenmez; bir hikâye olayının açtığı dükkân malları da yerinde kalır. Humanity gibi güvenli malların sabit bir listesi yine karıştırılır.",
+        "affects": "Yalnızca “NPC hediyeleri” ve “Dükkânlar” havuzlarını.",
+        "limits": "“NPC hediyeleri” ve “Dükkânlar” ikisi de kapalıysa hiçbir şey yapmaz. Haritadaki anahtarları güvende tutan şey bu değildir: bunu haritadaki toplama noktası kuralları ve “Anahtar yerleşimi” yapar."
+      },
+      "npcGifts": {
+        "short": "NPC'lerin verdiği eşyaları eşya havuzuna katar.",
+        "what": "NPC'lerin verdiği eşyalar (yaklaşık yirmi hediye) eşya havuzuna katılır: bir NPC farklı bir eşya verebilir, asıl hediye de başka bir yerde çıkabilir.",
+        "affects": "NPC'lerin konuşma veya olaylar yoluyla verdiği hediyeler.",
+        "limits": "“İlerleme hediyelerini ve dükkân mallarını koru” açıkken Lordvessel ve Key to the Seal olduğu gibi kalır."
+      },
+      "enemyDrops": {
+        "short": "Düşmanlar ölünce düşürdüklerini eşya havuzuna katar.",
+        "what": "Düşmanların düşürebildiği eşyalar eşya havuzuna katılır: bir düşmanı öldürmek farklı bir eşya verebilir, asıl ganimet de başka bir yerde çıkabilir.",
+        "affects": "Düşmanların eşya ganimetleri (verdikleri soul miktarı değil).",
+        "limits": "Bu seçenek bir ganimetin düşme olasılığını değiştirmez. Bunun için “Garantili düşman ganimetleri” seçeneğini kullanın."
+      },
+      "guaranteedDrops": {
+        "short": "Ganimeti olan düşmanların her zaman o ganimetlerden birini düşürmesini sağlar.",
+        "what": "Oyundaki her düşman ganimetinin eşya olasılıkları toplamı %100 olacak şekilde büyütülür; bu yüzden ganimet tablosu olan bir düşman hiçbir zaman boş geçmez.",
+        "affects": "“Düşman ganimetleri” açık olsun olmasın her düşman ganimet tablosu. Tablolardaki eşyaların hangileri olduğunu değiştirmez.",
+        "limits": "“Eşya randomizasyonu” açık olmalıdır."
+      },
+      "shops": {
+        "short": "NPC dükkânlarının stokunu eşya havuzuna katar.",
+        "what": "NPC tüccarların sattığı mallar ve ekipman eşya havuzuna katılır: bir dükkân başka şeyler satabilir, sattığı şey de başka bir yerde çıkabilir. Oklar, tatar yayı okları ve fırlatılabilir eşyalar dükkân stoğunda kalır.",
+        "affects": "Tüccar envanterleri.",
+        "limits": "Hikâye olaylarının açtığı mallar, “İlerleme hediyelerini ve dükkân mallarını koru” açıkken yerinde kalır. “DLC içeriğini dahil et” kapalıyken DLC tüccarlarına dokunulmaz."
+      },
+      "startingClass": {
+        "short": "Her sınıfa başka bir sınıfın başlangıç değerlerini verir.",
+        "what": "Sınıfların başlangıç değerleri (seviye ve özellikler) sınıflar arasında karıştırılır; bu yüzden hiçbir sınıf kendi değerlerini korumaz.",
+        "affects": "Bir sınıf seçilince başlanan değerler. Ekipmanları ayrı bir seçenektir.",
+        "limits": "“Eşya randomizasyonu” açık olmalıdır.",
+        "example": "Warrior, Sorcerer sınıfının özellikleriyle başlayabilir."
+      },
+      "startingEquipment": {
+        "short": "Her sınıfa rastgele başlangıç silahları ve zırhı verir.",
+        "what": "Her sınıf başka silahlar (bir ana el silahı ve bir sol el eşyası; Hunter, Sorcerer, Pyromancer ve Cleric sınıfları ayrıca özel bir eşya) ve dört farklı zırh parçası alır. Silahlar, sınıfın elde ettiği değerlerle kullanabileceği şekilde seçilir; zırh sınıflar arasında hiç tekrarlanmaz.",
+        "affects": "Tüm sınıfların başlangıç ekipmanı (Undead Asylum bölgesinde alınır).",
+        "limits": "Silahların türü “Başlangıç silah türleri” ayarına bağlıdır. “Başlangıç sınıfı değerleri” ile birlikte de, onsuz da çalışır.",
+        "example": "Warrior, alışılmış olanlardan farklı silahlar ve farklı zırhla başlayabilir."
+      },
+      "startingItems": {
+        "short": "Başlangıç ekipmanında hangi silah ve kalkanların bulunabileceğini seçer.",
+        "what": "Yalnızca “Başlangıç ekipmanı” açıkken kullanılır. Ana el silahının ne kadar zorlayıcı olabileceğini (sınıfın kendi Strength değeriyle tek elle veya iki elle kullanabildiği silahlar) ve sol elde bir kalkan mı yoksa silah mı bulunabileceğini belirler.",
+        "affects": "Sınıfların başlangıç ekipmanı için seçilen silah ve kalkanlar.",
+        "limits": "“Başlangıç ekipmanı” açılana kadar devre dışıdır: tek başına hiçbir şeyi değiştirmez.",
+        "choices": {
+          "shield-1h": "Ana silah, sınıfın Strength değeriyle tek elle kullanılabilir olmalı ve sol elde kalkan bulunur.",
+          "shield-2h": "Ana silah iki el gerektirebilir (sınıfın Strength değerinin 1,5 katına kadar) ve sol elde kalkan bulunur.",
+          "mixed-pool": "Yukarıdaki gibi, ama sol elde yalnızca kalkan değil, sınıfın kullanabildiği herhangi bir silah da bulunabilir."
+        }
+      },
+      "keyPlacement": {
+        "short": "Oyunda ilerlemek için gereken anahtarların yer değiştirip değiştirmeyeceğini belirler.",
+        "what": "Anahtarlar, oyunun ilerlemek için gerek duyduğu eşyalardır (örneğin Basement Key, Master Key ve Crest of Artorias). Modlar bunları haritadaki başka toplama noktalarına taşır ve sonucu denetler; böylece her bölgeye ve Firelink Altar bölgesine ulaşılabilir kalır.",
+        "affects": "Anahtar eşyaların yerleşimi. “Eşya zorluğu”, “Lordvessel yerleşimi” ve “Lord Soul yerleşimi” buna dayanır.",
+        "limits": "“Haritada duran eşyalar” gerekir. “Race Mode +” her zaman “Adil” zorlukla çalışır. Sis randomizer açıkken “Race Mode +” da “Race Mode” gibi oluşturulur.",
+        "choices": {
+          "vanilla": "Her anahtar oyunun koyduğu yerde kalır.",
+          "shuffled": "Anahtarlar başka toplama noktalarına taşınır; bir güvenlik denetimi dünyanın tamamlanabilir kalmasını sağlar.",
+          "race": "“Karıştırılmış” gibi, ama anahtarlar ve Ember eşyaları yalnızca boss ödüllerinde, sandıklarda ve anahtarların normalde bulunduğu yerlerde durur. Yarışlar için iyidir.",
+          "race-plus": "“Race Mode” gibi, ama dünya skip ve glitch gerektirebilir (Capra skip, Seal skip…); bunlar olmadan takılıp kalınabilir."
+        }
+      },
+      "lordvessel": {
+        "short": "Lordvessel eşyasını başka bir toplama noktasına taşır.",
+        "what": "Lordvessel anahtar karıştırmasına katılır: haritada başka bir toplama noktasında durur ve Gwynevere onun yerine havuzdan başka bir eşya verir. Firelink Altar yine envanterde Lordvessel gerektirir.",
+        "affects": "Lordvessel eşyası ile Gwynevere tarafından verilen hediye.",
+        "limits": "“Anahtar yerleşimi” ayarı “Orijinal” dışında bir değerde olmalı. Sis randomizer bileşeninin altın sis kapılarıyla ilgisi yoktur."
+      },
+      "lordSouls": {
+        "short": "Dört Lord Soul eşyasını başka toplama noktalarına taşır.",
+        "what": "Dört Lord Soul (Bed of Chaos, Nito, Seath ve Four Kings) anahtar karıştırmasına katılır ve başka yerlerde bulunabilir. Bunlar boss ödülleridir; bu yüzden boss dövüşlerinin kendisi yerinde kalır.",
+        "affects": "Lord Soul eşyalarının toplama noktaları ve orada duran eşyalar.",
+        "limits": "“Anahtar yerleşimi” ayarı “Orijinal” dışında bir değerde olmalı. Sis randomizer bileşenindeki “Lord Soul gereksinimi” ile ilgisi yoktur."
+      },
+      "difficulty": {
+        "short": "İyi eşyaların kolay yerlerden ne kadar uzak tutulacağı.",
+        "what": "Yalnızca izin verilen yerlerden hangisinin tercih edileceğini belirler; bir dünyayı asla bitirilemez hâle getiremez. “Adil” eşyaları şansı eşit biçimde her yere koyar. “Adaletsiz” istenen eşyaları göz önünden uzak tutar. “Çok adaletsiz” onları gizler ve erken bölgelere nadiren koyar. DS1TR eşyaları ve yerleri oyun verilerinden kendi kurallarıyla derecelendirir; bu yüzden özgün aracı yaklaşık olarak taklit eder.",
+        "affects": "Açık olan havuzlarda (harita, hediyeler, ganimetler, dükkânlar) eşyaların nereye yerleştirileceği.",
+        "limits": "“Race Mode +” her zaman “Adil” zorlukla çalışır.",
+        "choices": {
+          "fair": "Eşyaların her yere yerleştirilme şansı eşittir.",
+          "unfair": "İstenen eşyalar göz önüne yerleştirilmez.",
+          "very-unfair": "İstenen eşyalar gizlenir ve erken bölgelerde nadiren bulunur."
+        }
+      },
+      "soulItems": {
+        "short": "Soul ve boss soul eşyalarına ne olacağı.",
+        "what": "Toplanabilen soul eşyaları (Soul of a Lost Undead gibi) ve boss soul eşyaları da birer eşyadır. Normalde her eşya gibi karıştırılırlar.",
+        "affects": "Açık olan havuzlardaki soul eşyaları (harita, hediyeler, ganimetler).",
+        "limits": "En az biri gerekir: “Haritada duran eşyalar”, “NPC hediyeleri”, “Düşman ganimetleri”.",
+        "choices": {
+          "shuffled": "Soul eşyaları her eşya gibi karıştırılır.",
+          "replaced": "Küçük soul eşyaları (Soul of a Lost Undead ile Soul of a Great Hero arasındakiler) karıştırmadan önce başka tüketilebilir eşyalara dönüşür.",
+          "transposed": "Boss soul eşyaları havuza katılır ve her biri %75 ihtimalle o soul eşyasından yapılmış bir silaha dönüşür."
+        }
+      },
+      "fashionSouls": {
+        "short": "Açık: zırh parçaları ayrı ayrı bulunur. Kapalı: tam zırh setleri bir arada kalır.",
+        "what": "Açıkken her zırh parçası kendi başına karıştırılır; bu yüzden bir set birçok yere dağılabilir. Kapalıyken haritada bulunan normal zırh setleri, set barındıran yerler arasında tam set olarak değiş tokuş edilir.",
+        "affects": "Haritada bulunan zırhlar.",
+        "limits": "“Haritada duran eşyalar” gerekir. “NPC kıyafetleri” açıkken NPC kıyafetlerinin nasıl karıştırıldığını da değiştirir.",
+        "example": "Kapalı: Darkroot Garden bölgesinde birlikte duran Antiquated Dress, Gloves ve Skirt, başka bir yerde yine tek set olarak bir arada kalır."
+      },
+      "laundromat": {
+        "short": "NPC'ler, başka NPC'lerin giydiği zırh parçalarını giyer.",
+        "what": "NPC karakterler olağan setleri yerine, başka NPC'lerin zaten giydiği zırh parçalarını giyer. Yalnızca görünümleri ve zırh değerleri değişir. “Zırh setlerini böl” kapalıyken her NPC tam bir set giyer; açıkken parçalar karışır. Hollow hâlleri görünümlerini korur.",
+        "affects": "NPC'lerin görünümü. Toplanabilen hiçbir şey değişmez.",
+        "limits": "“Eşya randomizasyonu” açık olmalıdır."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Haritadaki düşmanları başka düşmanlar ve bosslarla değiştirir.",
+        "what": "Düşmanlar ve bosslarla ilgili her şeyin ana anahtarı. Kapalıyken hiçbir düşman veya boss değişmez.",
+        "affects": "Normal düşmanlar, bosslar ve tüm seçenekleri.",
+        "limits": "“Boss randomizasyonu” altındaki ayrı bir anahtardır."
+      },
+      "regular": {
+        "short": "Normal düşmanları başka düşmanlarla değiştirir.",
+        "what": "Normal (boss olmayan) düşmanlar, yerleştirme yöntemine ve altındaki seçeneklere göre değiştirilir.",
+        "affects": "Oyundaki her normal düşman.",
+        "limits": "“Düşman randomizasyonu” açık olmalıdır."
+      },
+      "scaling": {
+        "short": "Değiştirilen bir düşmanın ne kadar güçlü olacağı.",
+        "what": "Bir düşman değiştirildiğinde, yeni düşmanın kendi canını ve hasarını mı koruyacağını yoksa yerini aldığı düşmanınkileri mi alacağını belirler.",
+        "affects": "Değiştirilen düşmanların can ve hasar çarpanları.",
+        "limits": "“Düşman randomizasyonu” açık olmalıdır.",
+        "choices": {
+          "vanilla": "Yeni düşman kendi gücünü korur; bu yüzden güçlü bir düşman erken bir bölgede durabilir.",
+          "area": "Yeni düşman, önceden orada duran düşmanın gücünü alır.",
+          "progressive": "Bu sürümde “Bölgeye göre” ile aynıdır (oluşturulan oyun dosyaları bayt bayt aynıdır)."
+        }
+      },
+      "algorithm": {
+        "short": "Yeni düşmanların nasıl seçileceği.",
+        "what": "“Her konum için yeni düşman seç”: her düşman konumu uyumlu bir yeni düşmanı kendi başına seçer; bu, değiştirilme olasılığını, eşleştirmeyi, zorluğu, tür değişimini, özel havuzu ve boss seçeneklerini devreye sokar; bir tür tekrar edebilir. “Mevcut düşmanları karıştır”: klasik yöntemdir, var olan düşmanları sayılarını koruyarak yerler arasında karıştırır; eski seed değerleriyle aynı sonucu verir.",
+        "affects": "Düşman ve boss bölümlerinin yerleştirme yöntemine ihtiyaç duyan tüm seçenekleri.",
+        "limits": "Değiştirmek, buna bağlı seçenekleri o yöntemin olağan değerlerine geri döndürür.",
+        "choices": {
+          "sampling-v1": "Her konum uyumlu bir yeni düşmanı kendi başına seçer (önerilir). Aşağıdaki seçenekleri açar.",
+          "permutation-v1": "Var olan düşmanları sayılarını koruyarak yerler arasında karıştırır. Eski seed değerleriyle aynı sonucu verir."
+        }
+      },
+      "replacementChance": {
+        "short": "Her düşman konumunun hiç değiştirilme olasılığı.",
+        "what": "Normal bir düşman konumunun değişime katılma olasılığı. Her konum için bir kez belirlenir (“Türe göre değiştir” ile her tür için bir kez), diğer her şeyden önce, ve konumun ne alacağına bağlı değildir. %100, her konumun katıldığı anlamına gelir; sonra gerçekten değişip değişmeyeceği diğer seçeneklere bağlıdır (“Yalnızca bosslar” seçiliyken bir konum yalnızca orada hiçbir boss duramıyorsa olduğu gibi kalır). Büyük normal düşmanlar (Titanite Demon, Drake, Bounding Demon, hydra ve Mass of Souls düşmanları) tüm parçalarıyla birlikte tek bir konum sayılarak aynı olasılıkla katılır; %0 olduğunda hiçbiri değişmez.",
+        "affects": "Kaç normal düşmanın orijinal oyundaki gibi kaldığı.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır. Harita başına 30 düşman modeli sınırı hiçbir zaman daha kötü hâle gelmez."
+      },
+      "normalReplacement": {
+        "short": "Normal düşman konumlarının ne alacağı.",
+        "what": "Katılan bir normal düşman konumunun (bkz. “Değiştirilme olasılığı”) ne alacağını belirler: yalnızca normal düşmanlar, yalnızca bosslar ya da ikisi. Normal bir konumdaki boss, normal bir düşman gibi haritada dolaşır (dolaşan boss): boss çubuğu, sis kapısı ve karşılaşma ödülü yoktur ve arenasında verdiği soul miktarının yalnızca bir kısmını düşürür (“Dolaşan boss soul miktarı”). Kendi arenasına ihtiyaç duyan bosslar (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) ve çok gövdeli bosslar orada hiç görünmez.",
+        "affects": "Titanite Demon ve Drake gibi büyük normal düşmanlar dahil normal düşman konumları. Dolaşan boss seçenekleri buna bağlıdır.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır. “Yalnızca bosslar” seçiliyken bir konum, yalnızca bir boss orada duramıyorsa olduğu gibi kalır ve bunun yerine asla normal düşman verilmez: konum korumalıdır (bazı pasif, senaryolu veya hayalet düşmanlar), düşman birkaç parçadan oluşan büyük biridir (hydra düşmanları, Anor Londo Gargoyle düşmanları, köprüdeki Hellkite, Mass of Souls), “Yeni düşmanların boyutu” ayarı “Yalnızca sığdığı yerde” olup hiçbir boss sığmaz, “Benzer zorluk, kolay Asylum” veya “Rastgele, kolay Asylum” ile Undead Asylum, eşleştirme kuralları ya da “Aynı türle değiştirmeyi engelle” hiç boss bırakmaz ya da harita yaklaşık 30 farklı modelden fazlasını yüklemek zorunda kalır (haritada zaten bulunan bosslar yeniden kullanılır, bu yüzden bu nadiren önem taşır). Bir haritadaki boss sayısına sınır yoktur ve aynı boss birçok kez çıkabilir.",
+        "choices": {
+          "none": "Normal düşman konumları değiştirilmez; büyük olanlar da (Titanite Demon, Drake, Bounding Demon, hydra, Mass of Souls) değiştirilmez.",
+          "normals": "Yalnızca normal düşmanlar katılır (olağan değişim).",
+          "bosses": "Değiştirilmek üzere seçilen her normal düşman, konum sayısı kadar, aynı boss çıktıkça aynı boss olmak üzere bir boss alır. Bir bossu güvenle alamayan konum olduğu gibi kalır.",
+          "both": "Katılan her konum, boss bölümünde ayarlanan olasılıkla bir boss, aksi hâlde normal bir düşman alır. %100 olduğunda katılan her konuma bir boss önerilir; birini alamayan konum, kendisi için seçilen normal düşmanı korur."
+        }
+      },
+      "fit": {
+        "short": "Yeni düşmanın, durduğu konumdan büyük olup olamayacağı.",
+        "what": "“Yalnızca sığdığı yerde” hiçbir düşmanı kendisinden küçük bir konuma koymaz; “Yalnızca bosslar” seçiliyken her boss için fazla küçük olan bir konum olduğu gibi kalır. “Her yerde” her boyuta izin verir; düşmanların duvara gömülme veya takılma riski daha yüksektir.",
+        "affects": "Bir konumun hangi yeni düşmanları alabileceği.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır.",
+        "choices": {
+          "fits": "Yeni düşman hiçbir zaman konumdan büyük olmaz.",
+          "anywhere": "Her boyut her yerde durabilir.",
+          "anywhere-except-npcs": "Normal düşmanlar için “Her yerde” ile aynıdır (yalnızca hiçbir zaman değiştirilmeyen NPC konumlarında fark eder)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Yeni düşmanların yerin zorluğunu izleyip izlemeyeceği.",
+        "what": "“Benzer zorluk”: normal bir düşman, benzer zorlukta biriyle değiştirilir (ne kadar sapabileceğini “Eşleştirme sıkılığı” belirler). “Tamamen rastgele”: her yerde herhangi bir düşman. Kolay Asylum (yukarıdaki iki modun değiştiricisi): Undead Asylum bölgesinin normal konumları yalnızca en kolay adayları alır, diğer her harita birleştirildiği modu izler. Bosslar hiçbir zaman en kolay adaylar arasında değildir; bu yüzden “Yalnızca bosslar” seçiliyken Undead Asylum olduğu gibi kalır (ve ona normal düşman da verilmez). DS1TR zorluk sınıflarını düşmanların bölgelerinden ve canlarından türetir; bu yüzden özgün olanları yaklaşık olarak karşılar.",
+        "affects": "Hangi düşmanın nerede durabileceği.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır.",
+        "choices": {
+          "curve-easy-asylum": "Benzer zorluk; Asylum bölgesinde yalnızca en kolay düşmanlar.",
+          "curve": "Her yerde benzer zorluk.",
+          "random-easy-asylum": "Her yerde herhangi bir düşman; yalnızca Asylum bölgesi en kolaylarını alır.",
+          "random": "Asylum dahil her yerde herhangi bir düşman."
+        }
+      },
+      "strictness": {
+        "short": "Yeni düşmanın orijinal zorluktan ne kadar uzak olabileceği.",
+        "what": "“Benzer zorluk” modlarında kullanılır. Sıkı: çoğunlukla aynı zorluk sınıfı, daha zor düşmanlar nadirdir. Biraz gevşek: daha zor düşmanlar daha sık çıkar. Çok gevşek: her zorluk her yerde çıkabilir.",
+        "affects": "Her bölgedeki düşman zorluğu.",
+        "limits": "Yalnızca bir “Benzer zorluk” moduyla kullanılır.",
+        "choices": {
+          "strict": "Çoğunlukla aynı zorluk; daha zorları nadirdir.",
+          "loose": "Daha zor düşmanlar daha sık çıkar.",
+          "very-loose": "Her zorluk her yerde çıkabilir."
+        }
+      },
+      "typeReplacement": {
+        "short": "Bir haritadaki aynı türden tüm düşmanları aynı yeni türle değiştirir.",
+        "what": "“Her tür için aynı yeni düşman”: bir haritadaki aynı türden her düşman (Undead Parish bölgesindeki her Hollow) aynı yeni türe dönüşür ve bir haritadaki iki tür asla aynı yeni düşmanı almaz. Değiştirilme olasılığı o zaman türe uygulanır. Normal konumlarda bosslarla “Her tür için aynı yeni düşman”, aynı türden her düşmana aynı bossu verir; “Aynı, dolaşan bosslar hariç” ise her konumun kendi bossunu çekmesini sağlar.",
+        "affects": "Bir haritadaki düşmanların ne kadar tek tip göründüğü.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır.",
+        "example": "Undead Parish bölgesindeki tüm Hollow düşmanları Balder Knight olur.",
+        "choices": {
+          "enabled": "Bir haritadaki aynı türden tüm düşmanlar aynı yeni düşmanı alır.",
+          "enabled-except-roaming-bosses": "“Her tür için aynı yeni düşman” gibi, ama dolaşan boss alan her konum kendi bossunu çeker.",
+          "disabled": "Her konum bağımsız olarak değiştirilir."
+        }
+      },
+      "customPool": {
+        "short": "Hangi düşmanların yeni düşman olarak kullanılabileceğini sınırlar.",
+        "what": "Örnekleyicinin yerleştirebileceği normal düşmanları seçin. Seçilmeyen düşmanlar kendi yerlerinden asla kaldırılmaz; yalnızca başka yerlerde yeni düşman olarak kullanılmazlar.",
+        "affects": "Normal düşmanlar için yeni düşman adaylarının havuzu.",
+        "limits": "Yalnızca “Her konum için yeni düşman seç” yerleştirme yöntemiyle kullanılır. Özel havuz seçmek “Düşman NPC'ler” seçeneğini kapatır."
+      },
+      "bosses": {
+        "short": "Bossları başka bosslarla değiştirir.",
+        "what": "Bosslar “Boss değişimi” ayarına göre değiştirilir. Bazı boss dövüşleri (ejderhalar, çok gövdeli bosslar) yalnızca bütün gruplar hâlinde değiş tokuş edilir.",
+        "affects": "Her boss dövüşü.",
+        "limits": "“Düşman randomizasyonu” açık olmalıdır."
+      },
+      "bossReplacement": {
+        "short": "Boss arenalarının nasıl doldurulacağı.",
+        "what": "“Arenalar arasında karıştır”, bossları boss arenaları arasında değiş tokuş eder. “Rastgele bosslar”, tek gövdeli her boss arenasının kendi yeni bossunu çekmesini sağlar; bu yüzden bir boss birden fazla kez çıkabilir. Normal düşmanlı iki seçenek, normal bir düşmanın üç erken dövüşün (Asylum Demon, Taurus Demon, Capra Demon) gövdesi olmasına izin verir: dövüş yine bossundur (can çubuğu ve adı, sis kapısı, açtığı şeyler ve ödülleri) ve normal düşman bir daha geri gelmez.",
+        "affects": "Her boss arenasında hangi boss veya düşmanın çıkacağı. Ejderhalar, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyle dövüşü ve Centipede Demon klasik karıştırmayı korur.",
+        "limits": "“Boss randomizasyonu” ve “Her konum için yeni düşman seç” yerleştirme yöntemi gerekir. Lord Gwyn, “Yerine gelen boss olarak Lord Gwyn” ayarını izler.",
+        "choices": {
+          "classic": "Bosslar önceki sürümlerdeki gibi arenalar arasında karıştırılır.",
+          "bosses": "Her arena kendi bossunu çeker; bir boss birden fazla kez çıkabilir.",
+          "normals": "Üç erken dövüş gövde olarak normal bir düşman alır; diğer her boss kendisi kalır.",
+          "both": "Bu üç dövüş normal bir düşman alabilir; diğer her arena rastgele bir boss alır."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Desteklenen bir boss arenasının, boss yerine ne sıklıkla normal düşman alacağı.",
+        "what": "Uygun bir boss arenasının, randomize edilmiş bir boss yerine normal bir düşman alma olasılığını belirler.",
+        "affects": "Yalnızca desteklenen Asylum Demon, Taurus Demon ve Capra Demon karşılaşmaları. Diğer boss arenaları yine randomize edilmiş bosslar alır.",
+        "important": "Normal bir düşman çıksa bile karşılaşma, arenanın ilgili mekanikleri dahil, hâlâ bir boss dövüşü olarak işler.",
+        "limits": "Boss değişim modunun hem bossları hem normal düşmanları kabul etmesi gerekir (“Boss değişimi” ayarı “Bosslar veya normal düşmanlar” olmalı).",
+        "example": "Değer %10 ise desteklenen her boss arenası %10 ihtimalle normal bir düşman, %90 ihtimalle randomize edilmiş bir boss alır."
+      },
+      "uniqueBosses": {
+        "short": "Her boss, herhangi bir boss ikinci kez çıkmadan önce bir kez kullanılır.",
+        "what": "Havuzdaki her boss, herhangi biri yeniden kullanılmadan önce bir kez yerleştirilir.",
+        "affects": "Boss arenaları için çekilen bosslar.",
+        "limits": "“Boss değişimi” ayarı “Rastgele bosslar” veya “Bosslar veya normal düşmanlar” olmalı."
+      },
+      "bossChanceNormal": {
+        "short": "Normal bir düşman konumunun, normal düşman yerine ne sıklıkla boss alacağı.",
+        "what": "Normal bir düşman konumunun, başka bir normal düşman yerine boss alma olasılığını belirler.",
+        "affects": "Normal düşman konumları.",
+        "limits": "Normal düşmanların boss veya normal düşmanla değiştirilebildiği modu gerektirir (“Normal düşmanların yerine gelen” ayarı “Bosslar veya normal düşmanlar” olmalı). Yüzde, garanti edilen bir nihai oran değil, bir olasılıktır: boyut, zorluk ve model sınırları bazı değişimleri engelleyebilir.",
+        "example": "Değer %10 ise uygun her normal düşman konumu %10 ihtimalle boss alır. Aksi hâlde normal bir düşman seçilir."
+      },
+      "roamingSouls": {
+        "short": "Dolaşan bir bossun kaç soul verdiği.",
+        "what": "Bir bossun kendi arenasında verdiği soul miktarının, normal düşman konumunda dururken düşürdüğü payı.",
+        "affects": "Dolaşan bosslar tarafından düşürülen soul miktarı.",
+        "limits": "“Normal düşmanların yerine gelen” ayarı “Yalnızca bosslar” veya “Bosslar veya normal düşmanlar” olmalı.",
+        "example": "%50: arenasında 10.000 soul veren bir boss, dolaşan boss olarak 5.000 soul verir."
+      },
+      "roamingDead": {
+        "short": "Dolaşan bir boss yenildikten sonra geri gelmez.",
+        "what": "Açık: normal bir konumdaki boss, dinlendikten veya bölge sıfırlandıktan sonra geri gelmez (oyunda denendi: ölü kaldı). Kapalı: normal düşman gibi geri gelir (oyunun verilerine yazılır; henüz bir oynanışta doğrulanmadı).",
+        "affects": "Dolaşan bosslar yeniden doğar mı.",
+        "limits": "“Normal düşmanların yerine gelen” ayarı “Yalnızca bosslar” veya “Bosslar veya normal düşmanlar” olmalı."
+      },
+      "mimics": {
+        "short": "Kapalı: Mimic düşmanları yerinde kalır ve başka yerlerde kullanılmaz.",
+        "what": "Açıkken Mimic düşmanları diğer düşmanlar gibi değiştirilir ve başka yerlerde çıkabilir. Kapalıyken dokuz Mimic konumu kendi Mimic düşmanını korur ve başka hiçbir yere Mimic yerleştirilmez.",
+        "affects": "Dokuz Mimic konumu.",
+        "limits": "“Normal düşmanlar” açık olmalıdır."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre ve Vamos düşman olarak çıkabilir.",
+        "what": "Undead Merchant, Andre of Astora ve Vamos, normal düşmanların yerine düşman savaşçı olarak durabilir. Gerçek NPC'lere asla dokunulmaz ve sattıkları veya öğrettikleri hiçbir şey değişmez.",
+        "affects": "Normal düşman konumları (harita başına en fazla on iki düşman NPC).",
+        "limits": "“Her konum için yeni düşman seç” yerleştirme yöntemini ve “Normal düşmanların yerine gelen” ayarının “Yalnızca normal düşmanlar” veya “Bosslar veya normal düşmanlar” olmasını gerektirir. Özel düşman havuzuyla kullanılamaz."
+      },
+      "mosquitoes": {
+        "short": "Kapalı: yeniden doğan altı bataklık sivrisineği yerinde kalır.",
+        "what": "Açıkken Blighttown bataklığındaki yeniden doğan altı sivrisinek diğer düşmanlar gibi değiştirilir. Kapalıyken yerlerinde kalırlar ve başka yerlerde kullanılmazlar.",
+        "affects": "Yalnızca o altı sivrisinek.",
+        "limits": "“Normal düşmanlar” açık olmalıdır."
+      },
+      "sameEnemy": {
+        "short": "Hiçbir normal düşman kendi türünden bir düşmanla değiştirilmez.",
+        "what": "Normal bir düşman asla kendi türünden bir düşmanla değiştirilmez. Bosslar zaten asla aynı bossla değiştirilmez.",
+        "affects": "Normal düşman konumları.",
+        "limits": "“Normal düşmanlar” açık olmalıdır.",
+        "example": "Bir Hollow asla Hollow olmaz."
+      },
+      "pinwheel": {
+        "short": "Pinwheel bossu kalır ve klonları değiştirilir.",
+        "what": "Açık: Catacombs bölgesindeki ana Pinwheel değiştirilmez ve başka yerde boss olarak kullanılmaz; tek vuruşluk on dört klonu, normal canı olan normal düşmanlarla değiştirilir. Kapalı: ana Pinwheel diğer bosslar gibi değiştirilir ve klonları dışarıda bırakılır.",
+        "affects": "Catacombs bölgesindeki Pinwheel dövüşü.",
+        "limits": "“Normal düşmanlar” açık olmalıdır."
+      },
+      "gargoyle": {
+        "short": "İkinci Bell Gargoyle için ne yapılacağı.",
+        "what": "İkinci Bell Gargoyle, birincisinin canı %60 seviyesine düştüğünde dövüşe katılır.",
+        "affects": "Undead Parish çatısındaki Bell Gargoyle dövüşü.",
+        "limits": "“Boss randomizasyonu” açık olmalıdır.",
+        "choices": {
+          "replace": "İkinci Bell Gargoyle bağımsız olarak çekilen bir boss olur.",
+          "keep": "İkinci Bell Gargoyle, Bell Gargoyle olarak kalır.",
+          "single-boss": "Eski DS1TR davranışı: fazladan Gargoyle kaldırılır; dövüşte tek boss olur."
+        }
+      },
+      "gwyn": {
+        "short": "Lord Gwyn yeni boss olarak ne kadar nadir çıkar.",
+        "what": "Yeni boss olarak bir boss çekilirken (Kiln of the First Flame bölgesinde de) Lord Gwyn için reddedilme olasılığı: Nadir seçeneğinde %85, Daha az nadir seçeneğinde %60. Gwyn karakterinin kendisi hakkında hiçbir şeyi değiştirmez, yalnızca ne sıklıkla seçildiğini belirler.",
+        "affects": "Boss çekimleri.",
+        "limits": "“Boss randomizasyonu” açık olmalıdır.",
+        "choices": {
+          "strong": "Gwyn %85 oranında reddedilir.",
+          "medium": "Gwyn %60 oranında reddedilir.",
+          "none": "Gwyn hiçbir zaman reddedilmez."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Bölgeler arasındaki bağlantıları karıştırır.",
+        "what": "Hangi sis kapısının, ışınlanmanın ve geçişin nereye çıktığını randomize eder; böylece harita yeni bir biçimde bağlanır. Dünya, yine de tamamlanabilecek şekilde oluşturulur.",
+        "affects": "Sis kapıları, ışınlanmalar ve bölgelere ulaşma sırası.",
+        "limits": "DLC bölgelerini her zaman içerir; bu yüzden açıkken DLC içeriği kapatılamaz."
+      },
+      "traversable": {
+        "short": "Bölgeler arasındaki normal sis kapıları başka bir yere çıkar.",
+        "what": "Bölgeler arasında içinden geçilen sis kapıları (boss arenalarındakiler hariç) randomize edilir: birinden geçmek farklı bir yere çıkarabilir.",
+        "affects": "Normal sis kapıları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "bossFogs": {
+        "short": "Boss arenalarının sis kapıları başka bir yere çıkar.",
+        "what": "Boss arenalarının girişindeki ve çıkışındaki sis kapıları randomize edilir: bir boss arenasına başka yerlerden ulaşılabilir ve boss arenası başka yerlere çıkabilir.",
+        "affects": "Boss dövüşlerinin sis kapıları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "warps": {
+        "short": "Bölgeler arası ışınlanmalar başka bir yere çıkar.",
+        "what": "Bölgeler arasındaki mevcut ışınlanmalar (karga taşımaları gibi) randomize edilir. “Bağlantısız sis kapıları” kapalıyken ışınlanmalar, iki yönde de kullanılabilsin diye eşlenir.",
+        "affects": "Bölgeler arasındaki ışınlanmalar.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "majorPvp": {
+        "short": "Sis randomizer bileşeninin PvP olarak işaretlediği yerlerdeki büyük sis kapıları.",
+        "what": "Sis randomizer verilerinde bazı sis kapıları PvP kapısı, bazıları da büyük olarak etiketlenmiştir (örneğin Firelink Shrine ile Undead Burg arasındakiler). Kapalıyken bu kapılar yerinde kalır ve karıştırılmaz; açıkken diğer kapılar gibi randomizasyona katılırlar.",
+        "affects": "Sis randomizer verilerinde büyük PvP olarak etiketlenen sis kapıları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "minorPvp": {
+        "short": "Sis randomizer bileşeninin PvP olarak işaretlediği yerlerdeki küçük sis kapıları.",
+        "what": "Sis randomizer verilerinde PvP kapısı olarak etiketlenen diğer sis kapıları. Kapalıyken yerlerinde kalır ve karıştırılmazlar; açıkken randomizasyona katılırlar.",
+        "affects": "Sis randomizer verilerinde küçük PvP olarak etiketlenen sis kapıları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "lordvesselGates": {
+        "short": "Lordvessel gerektiren altın sis kapıları da karıştırılır.",
+        "what": "Lordvessel eşyasının açtığı altın sis kapıları (örneğin Tomb of the Giants, Demon Ruins ve Duke's Archives bölgelerinde). Kapalıyken yerlerinde kalır ve yine Lordvessel gerektirir. Açıkken diğer kapılar gibi randomizasyona katılırlar.",
+        "affects": "Altın sis kapıları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır. “Lordvessel yerleşimi” ile ilgisi yoktur."
+      },
+      "randomStart": {
+        "short": "Yeni oyun Undead Asylum dışında bir yerde başlar.",
+        "what": "Yeni oyun, Undead Asylum yerine on altı başlangıç noktasından birinde (örneğin Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) başlar.",
+        "affects": "Yeni bir oyunun başladığı yer.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalı ve normal sis kapıları veya boss sis kapıları randomize edilmelidir."
+      },
+      "disconnected": {
+        "short": "Bir kapıdan geçip geri dönmek sizi bulunduğunuz yere döndürmez.",
+        "what": "Normalde bir sis kapısının iki yüzü eşlenir; bu yüzden geri dönmek gelinen yere çıkarır. Bu seçenekle iki yüz birbirinden bağımsız randomize edilir; bu yüzden içinden geçilen bir kapı, geri dönüldüğünde başka bir yere çıkabilir.",
+        "affects": "Sis kapılarının nasıl bağlandığı.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "noFall": {
+        "short": "Bed of Chaos arenasının zemin olaylarını değiştirir.",
+        "what": "Sis randomizer, Bed of Chaos haritasının iki zemin olayını kendi sürümleriyle değiştirir; böylece oyuncu düşmez (seçeneğin sis randomizer bileşenindeki adı No-Fall Bed of Chaos).",
+        "affects": "Bed of Chaos arenası.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "scaling": {
+        "short": "Düşman ve boss gücü, bir bölgenin başlangıçtan uzaklığını izler.",
+        "what": "Bir bölgedeki düşman ve bossların canı ve hasarı, o bölgenin orijinal oyuna kıyasla başlangıçtan ne kadar uzakta kaldığına göre ayarlanır; böylece daha erken gelen bölge daha kolay, daha geç gelen bölge daha zor olur. Orijinal oyunda erken gelen bölgeler kolaylaştırılmaz.",
+        "affects": "Her bölgedeki düşman ve boss gücü.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır. Düşman randomizasyonundaki “Düşman güç ölçeklemesi” ayarından ayrıdır."
+      },
+      "glitched": {
+        "short": "Dünyanın tamamlanması için skip ve glitch gerekebilir.",
+        "what": "Sis randomizer bileşeninin “zor” olarak işaretlediği bağlantılar (skip ve glitch), dünyanın tamamlanabildiği denetlenirken kullanılabilir sayılır; bu yüzden bir dünya yalnızca bunlarla tamamlanabilir olabilir.",
+        "affects": "Sis randomizer bileşeninin bir dünyanın tamamlanabilir olduğuna nasıl karar verdiği.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır. Kapalıyken hiçbir skip varsayılmaz."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame sonda kalır ve Lord Soul eşyalarını gerektirir.",
+        "what": "Açık: Kiln of the First Flame girişleri randomize edilmez; bu yüzden Kiln dünyanın sonunda kalır. Kapalı: girişleri de randomize edilir. (Dünyanın mantığında Lord Gwyn için tırmanış, Lordvessel eşyasını ve dört Lord Soul eşyasını gerektirir: Bed of Chaos, Nito, Seath ve Four Kings.)",
+        "affects": "Oyunun sonu.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır. “Lord Soul yerleşimi” ile ilgisi yoktur."
+      },
+      "pacifist": {
+        "short": "Bir boss arenasından çıkışın “boss yenildi” koşulunu kaldırır.",
+        "what": "Sis randomizer bileşeninin boss arenalarının çıkışları için oluşturduğu ışınlanmalarda, çıkışı bossun yenilmesine bağlayan iki bayrak temizlenir. Seçeneğin amacı, dövüşü kazanmadan boss arenasından çıkmaya izin vermektir.",
+        "affects": "Boss arenası çıkışları.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      },
+      "gameLanguage": {
+        "short": "Sis randomizer bileşeninin ek mesajlarının yazıldığı dil klasörü.",
+        "what": "Sis randomizer oyuna bazı olay mesajları ekler. Bunlar burada seçilen dil klasörüne yazılır; bu yüzden oyunun çalıştığı dili seçin. Dünyanın ve Seed kodunun parçasıdır ve bu uygulamanın dilinden ayrıdır.",
+        "affects": "Yalnızca sis randomizer bileşeninin eklediği mesajlar.",
+        "limits": "“Geçiş ve sis randomizasyonu” açık olmalıdır."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "DLC bölgelerini, düşmanlarını, bosslarını ve eşyalarını randomizasyona dahil eder.",
+        "what": "Açık: Artorias of the Abyss içeriği randomizasyona katılır. Kapalı: bölgeleri, düşmanları, bossları, eşyaları, tüccarları ve NPC hediyeleri dışarıda bırakılır; DLC'nin kendisi oyunda olduğu gibi kalır ve yalnızca randomize edilmez.",
+        "affects": "DLC haritasına ait her şey.",
+        "limits": "Sis randomizer açıkken kapatılamaz: DLC bölgelerini her zaman içerir."
+      },
+      "spoiler": {
+        "short": "Neyin randomize edildiğinin tam listesini içeren bir metin dosyası kaydeder.",
+        "what": "Değişen her eşyayı, düşmanı, bossu, hediyeyi, ganimeti ve dükkânı, önceki ve sonraki yerleriyle birlikte içeren bir metin dosyası yazar. “İpucu sayfası” bu dosya olmadan da çalışır. Dosya “Dünya geçmişi” bölümünde okunabilir.",
+        "affects": "Yalnızca bu dosyanın kaydedilip kaydedilmediği. Dünyayı ele verir: yalnızca öğrenmek istiyorsanız açın.",
+        "limits": "Sis randomizer bileşeninin bağlantılarını listelemez."
+      }
+    }
+  }
+}

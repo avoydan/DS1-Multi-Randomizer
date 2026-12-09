@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Percorso del solver",
+    "unavailable": "Nessun percorso del solver per questo mondo. È stato creato prima che esistesse il percorso del solver oppure non ha un grafo della nebbia. Usa “Rigenera i file” per crearlo."
+  },
+  "viewer": {
+    "title": "Percorso del solver",
+    "close": "Chiudi",
+    "loading": "Caricamento del percorso del solver…",
+    "unavailable": "Il percorso del solver non è disponibile per questo mondo. È stato creato prima che esistesse il percorso del solver, la sua cartella di esecuzione non c’è più oppure la nebbia era disattivata. Usa “Rigenera i file” per creare di nuovo il mondo.",
+    "warning": "Questo percorso è uno spoiler: indica dove portano le porte di nebbia e gli oggetti chiave.",
+    "intro": "Questo è il percorso esatto che il solver ha usato per accettare questo mondo come completabile. Seguilo nel gioco: il primo passo che non si riesce a compiere mostra dove il modello del solver differisce dal gioco reale.",
+    "seedCode": "Codice seed",
+    "profile": "Profilo di generazione",
+    "fogSeed": "Seed della nebbia",
+    "attempt": "Tentativo",
+    "attemptValue": "Nebbia {{fog}}, combinati {{combined}}",
+    "claim": "Dichiarazione del solver",
+    "claimValue": "{{reached}} aree raggiunte su {{total}}; obiettivo del percorso: {{target}}",
+    "route": "Percorso",
+    "tree": "Albero di prova completo",
+    "showTree": "Mostra l’albero di prova completo",
+    "copy": "Copia percorso",
+    "copied": "Percorso copiato.",
+    "copyFailed": "Non è stato possibile copiare il percorso."
+  }
+}

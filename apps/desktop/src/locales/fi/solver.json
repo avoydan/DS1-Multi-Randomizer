@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Ratkaisureitti",
+    "unavailable": "Tälle maailmalle ei ole ratkaisureittiä. Se tehtiin ennen ratkaisureittiä, tai siinä ei ole sumugraafia. Luo se painikkeella ”Luo tiedostot uudelleen”."
+  },
+  "viewer": {
+    "title": "Ratkaisureitti",
+    "close": "Sulje",
+    "loading": "Ladataan ratkaisureittiä…",
+    "unavailable": "Ratkaisureitti ei ole saatavilla tälle maailmalle. Maailma tehtiin ennen ratkaisureittiä, sen ajokansio on poissa tai sumu oli pois päältä. Luo maailma uudelleen painikkeella ”Luo tiedostot uudelleen”.",
+    "warning": "Tämä reitti on spoileri: se nimeää, minne sumuportit ja avainesineet johtavat.",
+    "intro": "Tämä on tarkka reitti, jonka perusteella ratkaisija hyväksyi tämän maailman läpäistäväksi. Seuraa sitä pelissä; ensimmäinen vaihe, jota ei voi tehdä, näyttää, missä ratkaisijan malli poikkeaa oikeasta pelistä.",
+    "seedCode": "Siemenkoodi",
+    "profile": "Luontiprofiili",
+    "fogSeed": "Sumun siemen",
+    "attempt": "Yritys",
+    "attemptValue": "Sumu {{fog}}, yhdistetty {{combined}}",
+    "claim": "Ratkaisijan väite",
+    "claimValue": "{{reached}} / {{total}} aluetta saavutettu; reitin kohde: {{target}}",
+    "route": "Reitti",
+    "tree": "Täydellinen todistuspuu",
+    "showTree": "Näytä täydellinen todistuspuu",
+    "copy": "Kopioi reitti",
+    "copied": "Reitti kopioitu.",
+    "copyFailed": "Reittiä ei voitu kopioida."
+  }
+}

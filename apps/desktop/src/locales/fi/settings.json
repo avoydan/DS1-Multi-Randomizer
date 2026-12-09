@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Esineiden satunnaistus"
+    },
+    "worldItems": {
+      "label": "Kartalta löytyvät esineet"
+    },
+    "progressionLogic": {
+      "label": "Suojaa etenemislahjat ja kauppatavarat"
+    },
+    "npcGifts": {
+      "label": "NPC-lahjat"
+    },
+    "enemyDrops": {
+      "label": "Vihollisten pudotukset"
+    },
+    "guaranteedDrops": {
+      "label": "Vihollisten varmat pudotukset"
+    },
+    "shops": {
+      "label": "Kaupat"
+    },
+    "startingClass": {
+      "label": "Luokkien aloitusarvot"
+    },
+    "startingEquipment": {
+      "label": "Aloitusvarusteet"
+    },
+    "startingItems": {
+      "label": "Aloitusaseiden tyypit",
+      "options": {
+        "shield-1h": "Kilpi ja yksikätinen ase",
+        "shield-2h": "Kilpi ja yksi- tai kaksikätinen ase",
+        "mixed-pool": "Mikä tahansa ase vasemmassa kädessä"
+      }
+    },
+    "keyPlacement": {
+      "label": "Avainten sijoittelu",
+      "options": {
+        "vanilla": "Alkuperäinen",
+        "shuffled": "Sekoitettu",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Lordvessel-sijoittelu"
+    },
+    "lordSouls": {
+      "label": "Lord Soul -sijoittelu"
+    },
+    "difficulty": {
+      "label": "Esineiden vaikeustaso",
+      "options": {
+        "fair": "Reilu",
+        "unfair": "Epäreilu",
+        "very-unfair": "Erittäin epäreilu"
+      }
+    },
+    "soulItems": {
+      "label": "Sielu-esineet",
+      "options": {
+        "shuffled": "Sekoitetaan muiden esineiden tavoin",
+        "replaced": "Pienemmät sielut muuttuvat muiksi esineiksi",
+        "transposed": "Pomojen sielut voivat muuttua aseiksi"
+      }
+    },
+    "fashionSouls": {
+      "label": "Hajotetut panssarisetit"
+    },
+    "laundromat": {
+      "label": "NPC-hahmojen asut"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Vihollisten satunnaistus"
+    },
+    "regular": {
+      "label": "Tavalliset viholliset"
+    },
+    "scaling": {
+      "label": "Vihollisten vahvuuden skaalaus",
+      "options": {
+        "vanilla": "Oma vahvuus",
+        "area": "Alueen mukaan",
+        "progressive": "Asteittainen"
+      }
+    },
+    "algorithm": {
+      "label": "Sijoitustapa",
+      "options": {
+        "sampling-v1": "Valitse korvaaja jokaiselle paikalle",
+        "permutation-v1": "Sekoita olemassa olevat viholliset"
+      }
+    },
+    "replacementChance": {
+      "label": "Korvauksen todennäköisyys"
+    },
+    "normalReplacement": {
+      "label": "Tavallisten vihollisten korvaaja",
+      "options": {
+        "none": "Ei mikään (pysyvät)",
+        "normals": "Vain tavalliset viholliset",
+        "bosses": "Vain pomot",
+        "both": "Pomot tai tavalliset viholliset"
+      }
+    },
+    "fit": {
+      "label": "Korvaajien koko",
+      "options": {
+        "fits": "Vain jos mahtuu",
+        "anywhere": "Mihin tahansa",
+        "anywhere-except-npcs": "Mihin tahansa, paitsi NPC-paikat"
+      }
+    },
+    "difficultyMode": {
+      "label": "Vaikeustason sovitus",
+      "options": {
+        "curve-easy-asylum": "Vastaava vaikeus, helppo Asylum",
+        "curve": "Vastaava vaikeus",
+        "random-easy-asylum": "Satunnainen, helppo Asylum",
+        "random": "Täysin satunnainen"
+      }
+    },
+    "strictness": {
+      "label": "Sovituksen tiukkuus",
+      "options": {
+        "strict": "Tiukka",
+        "loose": "Hieman väljä",
+        "very-loose": "Hyvin väljä"
+      }
+    },
+    "typeReplacement": {
+      "label": "Korvaus tyypin mukaan",
+      "options": {
+        "enabled": "Sama korvaaja kullekin tyypille",
+        "enabled-except-roaming-bosses": "Sama, paitsi vaeltavat pomot",
+        "disabled": "Jokainen paikka erikseen"
+      }
+    },
+    "customPool": {
+      "label": "Oma vihollisjoukko"
+    },
+    "bosses": {
+      "label": "Pomojen satunnaistus"
+    },
+    "bossReplacement": {
+      "label": "Pomojen korvaus",
+      "options": {
+        "classic": "Sekoita areenoiden kesken",
+        "bosses": "Satunnaiset pomot",
+        "normals": "Tavallinen vihollinen alkutaisteluissa",
+        "both": "Pomot tai tavalliset viholliset"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Tavallinen vihollinen pomon tilalla"
+    },
+    "uniqueBosses": {
+      "label": "Käytä jokainen pomo ensin kerran"
+    },
+    "bossChanceNormal": {
+      "label": "Pomo tavallisen vihollisen tilalla"
+    },
+    "roamingSouls": {
+      "label": "Vaeltavien pomojen sielut"
+    },
+    "roamingDead": {
+      "label": "Vaeltavat pomot pysyvät kuolleina"
+    },
+    "mimics": {
+      "label": "Korvaa Mimic-viholliset"
+    },
+    "hostileNpcs": {
+      "label": "Vihamieliset NPC-hahmot"
+    },
+    "mosquitoes": {
+      "label": "Korvaa uudelleen ilmestyvät hyttyset"
+    },
+    "sameEnemy": {
+      "label": "Ei korvausta samalla tyypillä"
+    },
+    "pinwheel": {
+      "label": "Säilytä Pinwheel, korvaa sen kloonit"
+    },
+    "gargoyle": {
+      "label": "Toinen Bell Gargoyle",
+      "options": {
+        "replace": "Korvaa toisella pomolla",
+        "keep": "Säilytä",
+        "single-boss": "Poista (aiempi DS1TR-toiminta)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn korvaavana pomona",
+      "options": {
+        "strong": "Harvinainen (hylätty 85 %)",
+        "medium": "Vähemmän harvinainen (hylätty 60 %)",
+        "none": "Ei rajoitusta"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Siirtymien ja sumun satunnaistus"
+    },
+    "traversable": {
+      "label": "Tavalliset sumuportit"
+    },
+    "bossFogs": {
+      "label": "Pomojen sumuportit"
+    },
+    "warps": {
+      "label": "Sijaintien väliset teleportit"
+    },
+    "majorPvp": {
+      "label": "Tärkeät PvP-sumuportit"
+    },
+    "minorPvp": {
+      "label": "Vähäisemmät PvP-sumuportit"
+    },
+    "lordvesselGates": {
+      "label": "Kultaiset Lordvessel-sumuportit"
+    },
+    "randomStart": {
+      "label": "Satunnainen aloitus"
+    },
+    "disconnected": {
+      "label": "Irralliset sumuportit"
+    },
+    "noFall": {
+      "label": "Bed of Chaos ilman putoamista"
+    },
+    "scaling": {
+      "label": "Vahvuus etäisyyden mukaan alusta"
+    },
+    "glitched": {
+      "label": "Salli ohitukset ja glitchit"
+    },
+    "requireLordSouls": {
+      "label": "Vaadi Lord Soul -esineet"
+    },
+    "pacifist": {
+      "label": "Pasifistitila"
+    },
+    "gameLanguage": {
+      "label": "Sumun viestien kieli",
+      "options": {
+        "ENGLISH": "Englanti",
+        "FRENCH": "Ranska",
+        "GERMAN": "Saksa",
+        "ITALIAN": "Italia",
+        "JAPANESE": "Japani",
+        "KOREAN": "Korea",
+        "NSPANISH": "Latinalaisen Amerikan espanja",
+        "POLISH": "Puola",
+        "PORTUGUESE": "Portugali",
+        "RUSSIAN": "Venäjä",
+        "SCHINESE": "Yksinkertaistettu kiina",
+        "SPANISH": "Espanja",
+        "TCHINESE": "Perinteinen kiina"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Sisällytä DLC-sisältö"
+    },
+    "spoiler": {
+      "label": "Tallenna spoilertiedosto"
+    }
+  }
+}

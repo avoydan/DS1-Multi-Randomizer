@@ -1,0 +1,240 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Randomizează obiectele, inamicii și porțile de ceață din Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer nu și-a putut porni motorul. Închide aplicația și deschide-o din nou; dacă problema se repetă, descarcă aplicația din nou.",
+    "details": "Detalii"
+  },
+  "sections": {
+    "game": "Jocul tău"
+  },
+  "preset": {
+    "aria": "Presetare de setări",
+    "placeholder": "Lipește aici o presetare DS1TR sau exportă setările curente.",
+    "export": "Exportă setările curente",
+    "apply": "Folosește presetarea",
+    "exported": "Presetarea a fost exportată. Copiază textul pentru a partaja aceste setări.",
+    "applied": "Setările din presetare sunt acum în uz. Verifică-le, apoi apasă „Generează lumea”.",
+    "resetDone": "Setările au fost resetate la valorile implicite.",
+    "problemsLead": "Presetarea nu a putut fi folosită. Detalii tehnice (în engleză):"
+  },
+  "state": {
+    "vanilla": "Jocul este original și gata de randomizat.",
+    "active": "Un joc randomizat este aplicat. Restaurează jocul original înainte de a crea un joc randomizat nou.",
+    "interrupted": "O modificare anterioară a fost întreruptă. Apasă „Restaurează jocul original” pentru a o repara.",
+    "version-changed": "Dark Souls Remastered a fost actualizat. Restaurează fișierele originale ale jocului, apoi încearcă din nou.",
+    "modified": "Unele fișiere ale jocului au fost modificate de alt instrument. Verifică mai întâi integritatea fișierelor jocului în Steam.",
+    "invalid": "Acest folder nu conține o instalare a jocului Dark Souls Remastered.",
+    "no-snapshot": "Se verifică jocul…",
+    "looking": "Se caută jocul…"
+  },
+  "phase": {
+    "generated": "Gata de aplicat",
+    "applied": "Joc randomizat",
+    "repair": "Reparare necesară",
+    "blocked": "Jocul tău",
+    "working": "Se lucrează",
+    "ready": "Generează lumea"
+  },
+  "progress": {
+    "checking": "Se verifică jocul",
+    "combined": "Se randomizează obiectele și inamicii",
+    "fog": "Se randomizează porțile de ceață și teleportările",
+    "working": "Se lucrează"
+  },
+  "work": {
+    "working": "Se lucrează",
+    "applying": "Se aplică jocul randomizat",
+    "restoring": "Se restaurează jocul original",
+    "preparingFog": "Se pregătește randomizerul de ceață"
+  },
+  "progressAria": "Progres",
+  "generationFailed": {
+    "title": "Lumea nu a putut fi creată",
+    "exhausted": "Randomizerele de obiecte, inamici și ceață nu au găsit o configurație funcțională după toate încercările.",
+    "hint": "Fiecare încercare folosește un seed nou. Poți încerca din nou sau poți schimba setările pentru ceață ori „Plasarea cheilor”.",
+    "worldKept": "Lumea nouă nu a putut fi creată. Jocul aplicat în prezent a rămas neschimbat.",
+    "retry": "Încearcă din nou"
+  },
+  "run": {
+    "randomize": "Generează lumea",
+    "chooseSettings": "Alege setările, apoi apasă „Generează lumea”.",
+    "readyTitle": "Jocul tău randomizat este gata",
+    "seedAria": "Cod seed",
+    "stale": "Ai schimbat setările după crearea acestei lumi. „Aplică în joc” instalează lumea afișată mai sus; „Generează din nou” creează una nouă.",
+    "apply": "Aplică în joc",
+    "randomizeAgain": "Generează din nou",
+    "restore": "Restaurează jocul original",
+    "restoreShared": "Restaurează, creează lumea",
+    "pendingRestore": "Pentru a crea lumea partajată, restaurează mai întâi jocul original. Lumea este creată automat după aceea.",
+    "pendingRepair": "Pentru a crea lumea partajată, repară mai întâi jocul. Lumea este creată automat după aceea.",
+    "pendingBlocked": "Lumea partajată este creată imediat ce jocul este gata."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered a fost verificat.",
+    "worldReady": "Jocul tău randomizat este gata.",
+    "seedCopied": "Cod seed copiat.",
+    "seedCopyFailed": "Selectează codul seed și copiază-l cu Ctrl+C.",
+    "planDone": "Planul fluxului de generare a fost creat. Extensiile planificate rămân dezactivate până la implementare.",
+    "failed": "Ceva nu a mers bine."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Jocul randomizat a fost aplicat cu succes.",
+      "sub": "Acum poți porni Dark Souls Remastered."
+    },
+    "restored": {
+      "text": "Jocul original a fost restaurat cu succes.",
+      "sub": "Dark Souls Remastered a revenit la fișierele sale originale."
+    }
+  },
+  "launch": {
+    "steam": "Se pornește Dark Souls Remastered prin Steam…",
+    "executable": "Se pornește Dark Souls Remastered…",
+    "failed": "Dark Souls Remastered nu a putut fi pornit. Pornește-l din Steam.",
+    "noBridge": "Pornește Dark Souls Remastered din Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Această lume nu are fișier cu spoilere.",
+    "SPOILER_UNAVAILABLE": "Fișierul cu spoilere nu mai este disponibil. Folosește „Regenerează fișierele” pentru a-l crea din nou.",
+    "unreadable": "Fișierul cu spoilere nu a putut fi citit."
+  },
+  "advanced": {
+    "title": "Instrumente",
+    "preview": "Previzualizează planul de randomizare",
+    "checkAgain": "Verifică din nou fișierele jocului",
+    "internalSeed": "Seed principal intern: {{seed}} - profil de generare: {{profile}}",
+    "files_one": "Fișiere: {{path}} ({{count}} fișier)",
+    "files_few": "Fișiere: {{path}} ({{count}} fișiere)",
+    "files_other": "Fișiere: {{path}} ({{count}} de fișiere)",
+    "detailsAria": "Detalii",
+    "nothing": "Nu există încă nimic de afișat."
+  },
+  "plan": {
+    "title": "Previzualizarea fluxului",
+    "behaviorsAria": "Ce fac setările selectate",
+    "disabled": "dezactivat"
+  },
+  "legal": {
+    "eyebrow": "DESPRE & LEGAL",
+    "title": "Software liber sub GPL-3.0-only",
+    "copyright": "Copyright © 2026 contribuitorii DS1 Multi Randomizer. Acest program nu oferă absolut nicio garanție. Îl poți redistribui și modifica în conformitate cu licența GNU GPL versiunea 3. Codul sursă corespunzător și licența completă însoțesc fiecare versiune.",
+    "disclaimer": "Acest proiect neoficial nu este afiliat cu FromSoftware sau Bandai Namco Entertainment. Folosește-l doar cu propria instalare a jocului și joacă offline cu datele de joc modificate.",
+    "readLicense": "Citește licența GNU GPL v3"
+  },
+  "nav": {
+    "label": "Navigare",
+    "game": "Jocul tău",
+    "transfer": "Transfer de setări",
+    "settings": "Setări aplicație",
+    "about": "Despre",
+    "version": "Versiunea {{version}}",
+    "saved": "Setări salvate",
+    "transferNote": "Import / Export"
+  },
+  "basic": {
+    "output": {
+      "warning": "Fișierul poate dezvălui locurile unor obiecte, bossi și treceri importante. Deschide-l doar dacă vrei să afli rezultatul."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Setări salvate",
+      "note": "Setările tale curente, pe care le poți reseta, exporta sau partaja.",
+      "currentTitle": "Setări curente",
+      "explain": "Setările pe care le vezi în „Jocul tău” sunt setările curente. Exportă-le ca text în „Transfer de setări” sau revino aici la setările recomandate.",
+      "reset": "Resetează la setările recomandate",
+      "back": "Înapoi la jocul tău",
+      "differenceTitle": "Presetare sau cod seed?",
+      "presetTerm": "Presetare",
+      "presetText": "Doar setări. Folosirea unei presetări schimbă opțiunile și nu creează nimic; fiecare generare de după aceea face o lume nouă, cu un seed aleatoriu nou.",
+      "seedTerm": "Cod seed",
+      "seedText": "O lume exactă: setările și seedul împreună. Încărcarea unui cod seed pune setările lui în opțiuni și generează imediat aceeași lume."
+    },
+    "transfer": {
+      "title": "Transfer de setări",
+      "note": "Mută setările între calculatoare sub formă de text sau partajează și încarcă o lume exactă cu un cod seed.",
+      "noSeed": "O presetare nu conține niciodată un seed, deci nu recreează niciodată o anumită lume. Pentru asta folosește un cod seed.",
+      "textTitle": "Setările ca text"
+    },
+    "seed": {
+      "title": "Cod seed",
+      "note": "Partajează o lume exactă sau recreează una.",
+      "currentTitle": "Lumea curentă",
+      "none": "Nicio lume nu a fost generată încă. După ce generezi una, codul ei seed apare aici.",
+      "loadTitle": "Încarcă un cod seed",
+      "loadExplain": "Lipește un cod. Setările lui sunt puse în opțiunile jocului tău, iar lumea este generată automat (jocul original este restaurat mai întâi, dacă e nevoie).",
+      "whatTitle": "Ce conține un cod seed",
+      "whatText": "Profilul de generare, seedul principal și fiecare setare care decide o lume. Nu conține limba, fila de categorie deschisă sau folderul jocului. Același cod creează aceeași lume cu același profil de generare."
+    },
+    "settings": {
+      "title": "Setări aplicație",
+      "note": "Limbă și instrumente.",
+      "languageTitle": "Limbă",
+      "languageNote": "Limba acestei aplicații. Nu schimbă niciodată o lume și nu face parte dintr-un cod seed.",
+      "gameConveniencesTitle": "Facilități de joc",
+      "gameConveniencesNote": "Setări locale ale lansatorului. Nu afectează generarea lumilor și nici codurile seed.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Ai nevoie de puțin ajutor cu toată treaba aceea cu „git gud”? Personajele noi încep absurd de puternice, ca să poți explora lumi randomizate fără grija progresiei în lupte. Nu afectează lumea randomizată și nici codul seed.",
+      "skillIssueOverrideNote": "Skill Issue Mode înlocuiește statisticile de start, echipamentul și obiectele primite (adaugă un Skull Lantern, Sunlight Maggot, măștile Pinwheel, inele suplimentare și grămezi de consumabile de vindecare și utilitare, acordate o singură dată la început). Opțiunile „Statistici de start ale claselor”, „Echipament de start” și „Tipuri de arme de start” își păstrează valorile salvate."
+    },
+    "about": {
+      "title": "Despre",
+      "version": "Versiunea {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Categorii de setări",
+    "items": "Obiecte",
+    "combat": "Inamici și bossi",
+    "transitions": "Treceri și ceață",
+    "world": "Lume și rezultat",
+    "keys": "Chei și progres",
+    "extras": "Extra"
+  },
+  "banner": {
+    "items": "Randomizarea obiectelor, a plasării și a conținutului lor.",
+    "combat": "Inamicii obișnuiți, ce le ia locul și bossii din arene.",
+    "transitions": "Randomizarea trecerilor dintre zone, a porților de ceață și a regulilor aferente.",
+    "world": "Reguli generale ale lumii, generarea și previzualizarea rezultatului.",
+    "keys": "Obiecte-cheie, cerințe de progres și deblocări.",
+    "progress": "Condiții de finalizare, cerințe și logica progresiei.",
+    "extras": "Opțiuni extra, facilități și modificări neobișnuite."
+  },
+  "panels": {
+    "advancedTitle": "Opțiuni avansate",
+    "advancedNote": "Control suplimentar și reguli detaliate.",
+    "changed_one": "Modificări: {{count}}",
+    "changed_few": "Modificări: {{count}}",
+    "changed_other": "Modificări: {{count}}",
+    "combatRegular": "Inamici obișnuiți",
+    "combatBosses": "Bossi",
+    "itemsWhat": "Ce se randomizează",
+    "transitionsGates": "Tipuri de treceri",
+    "worldOutput": "Rezultat și reguli",
+    "worldSummary": "Lumea ta curentă",
+    "keysKeys": "Obiecte-cheie",
+    "keysProgress": "Progres",
+    "extrasClassic": "Opțiuni clasice",
+    "extrasGame": "În timpul jocului",
+    "nothingHere": "Nu e nimic de setat aici acum."
+  },
+  "reveal": {
+    "masterOff": "Activează „{{setting}}” pentru a-i vedea opțiunile.",
+    "blockedBy": "Încă nu se afișează: {{reason}}",
+    "open": "Deschide: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Indiciu",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

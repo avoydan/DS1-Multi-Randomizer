@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Tippek megtekintése",
+    "export": "Tippek exportálása",
+    "unavailable": "Ehhez a világhoz nincsenek tippadatok."
+  },
+  "levels": {
+    "low": {
+      "name": "Kevés spoiler",
+      "description": "Csak a legfontosabb haladási tárgyak (kulcsok, Lordvessel, Lord Soul tárgyak), és mindegyiknél csak a nagyjából megadott terület vagy helytípus."
+    },
+    "progression": {
+      "name": "Haladás",
+      "description": "Minden haladási tárgy, a pontos, megnevezett hellyel, ahol található."
+    },
+    "full": {
+      "name": "Teljes spoiler",
+      "description": "Minden tárgyelhelyezés: hol található most, hol volt az eredeti játékban, és milyen fajta tárgy."
+    }
+  },
+  "sections": {
+    "keys": "Kulcstárgyak",
+    "lord": "Lordvessel és Lord Soul tárgyak",
+    "progression": "Egyéb haladási tárgyak",
+    "bossSouls": "Főnöklelkek",
+    "other": "Egyéb tárgyak"
+  },
+  "summary": {
+    "items": "Tárgyak",
+    "enemies": "Ellenségek",
+    "bosses": "Főnökök",
+    "fog": "Ködkapu-randomizáló",
+    "keyPlacement": "Kulcsok elhelyezése",
+    "itemDifficulty": "Tárgyak nehézsége",
+    "soulItems": "Lélektárgyak",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Ellenségek elhelyezési algoritmusa",
+    "gameLanguage": "Ködkapu-üzenetek nyelve",
+    "dlc": "DLC-tartalom"
+  },
+  "on": "be",
+  "off": "ki",
+  "where": {
+    "world": {
+      "broad": "terület: {{area}}",
+      "exact": "{{area}}, azon a helyen, ahol az eredeti játékban ez a tárgy található: „{{former}}”"
+    },
+    "boss": {
+      "broad": "főnökjutalomként",
+      "exact": "főnökjutalomként, amely az eredeti játékban ezt a tárgyat tartalmazza: „{{owner}}”"
+    },
+    "gift": {
+      "broad": "NPC által adott ajándékként",
+      "exact": "NPC-ajándékként, amely az eredeti játékban ez a tárgy: „{{owner}}”"
+    },
+    "enemy": {
+      "broad": "ellenség zsákmányaként",
+      "exact": "ellenségi zsákmányként, amely az eredeti játékban ezt a tárgyat tartalmazza: „{{owner}}”"
+    },
+    "shop": {
+      "broad": "boltban árulva",
+      "exact": "boltban, abban a kínálati helyen, ahol az eredeti játékban ez volt: „{{owner}}”"
+    }
+  },
+  "cleanGame": "Az eredeti játékban: {{place}}",
+  "note": {
+    "transposed": "Fegyver, amely ebből készült: „{{soul}}”."
+  },
+  "empty": "Ennek a világnak nincs felsorolható tárgyelhelyezése.",
+  "export": {
+    "title": "DS1 Multi Randomizer – Tipplap",
+    "seedCode": "Világkód",
+    "profile": "Generálási profil",
+    "created": "Világ létrehozva",
+    "level": "Spoilerszint",
+    "language": "Nyelv",
+    "settings": "A világ beállításai",
+    "footer": "A DS1 Multi Randomizer készítette. Ez a lap spoilereket tartalmaz. Nem útmutató, és semmit nem változtat a játékban."
+  },
+  "viewer": {
+    "title": "Tipplap",
+    "close": "Bezárás",
+    "loading": "A tipplap betöltése…",
+    "unavailable": "A tipplap nem érhető el ehhez a világhoz. A tipplap megjelenése előtt készült, és az adatai elvesztek. A világ újralétrehozásához használja a „Fájlok újragenerálása” gombot.",
+    "spoilerWarning": "Ez a lap spoilereket tartalmaz. A szint váltása csak a megjelenített tartalmat módosítja, a világ nem változik.",
+    "level": "Spoilerszint",
+    "search": "Keresés",
+    "searchPlaceholder": "Tárgy, terület, főnök vagy NPC",
+    "noMatch": "Nincs a keresésnek megfelelő találat.",
+    "count_one": "{{count}} tipp",
+    "count_other": "{{count}} tipp",
+    "exportTitle": "Exportálás",
+    "exportLanguage": "Az exportálás nyelve",
+    "exportCurrent": "Jelenlegi programnyelv ({{language}})",
+    "exportHtml": "HTML exportálása",
+    "exportTxt": "TXT exportálása",
+    "exportJson": "JSON exportálása",
+    "exported": "Mentve: {{name}}",
+    "exportFailed": "A fájlt nem sikerült elmenteni.",
+    "exportCancelled": "Az exportálás megszakítva.",
+    "exportNote": "Az exportálás az itt kiválasztott spoilerszinttel készül. A HTML bármely böngészőben megnyílik, és offline is működik.",
+    "unhintable_one": "{{count}} elhelyezés nem írható le, ezért nincs felsorolva.",
+    "unhintable_other": "{{count}} elhelyezés nem írható le, ezért nincs felsorolva."
+  },
+  "noProgression": "Ezekkel a beállításokkal egyetlen kulcs vagy más haladási tárgy sem került másik helyre: ott vannak, ahová a játék teszi őket. Az összes elhelyezés megtekintéséhez válassza a „Teljes spoiler” szintet."
+}

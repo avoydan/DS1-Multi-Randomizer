@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Objetos e inimigos",
+    "fog": "Aleatorizador de névoa"
+  },
+  "modes": {
+    "source": "código-fonte",
+    "executable": "programa",
+    "missing": "em falta"
+  },
+  "details": {
+    "ready": "Ficheiros de execução incluídos na instalação detetados.",
+    "source": "Código-fonte detetado; a ponte do adaptador não está pronta neste espaço de trabalho.",
+    "executable": "Executável detetado; a ponte não está pronta neste espaço de trabalho.",
+    "missing": "Faltam ficheiros do motor; reinstale a aplicação."
+  },
+  "labels": {
+    "items": "Objetos",
+    "soulItems": "Almas como objetos",
+    "keyItems": "Objetos-chave",
+    "lordvessel": "Urna do Lorde",
+    "lordSouls": "Almas de Lorde",
+    "itemDifficulty": "Dificuldade dos objetos",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Colocação de inimigos",
+    "enemiesAndBosses": "Inimigos e bosses",
+    "fogRandomizer": "Aleatorizador de névoa"
+  },
+  "pools": {
+    "worldItems": "objetos do mapa",
+    "npcGifts": "ofertas de NPC",
+    "enemyDrops": "drops de inimigos",
+    "shops": "lojas"
+  },
+  "values": {
+    "notRandomized": "não aleatorizado",
+    "itemsShuffled": "baralhados: {{pools}}",
+    "itemsExtrasOnly": "apenas os extras selecionados (nenhum conjunto de objetos está ativado)",
+    "souls": {
+      "noEffect": "sem efeito (ative objetos do mapa, ofertas de NPC ou drops de inimigos)",
+      "shuffled": "Baralhadas (as almas menores mudam com os outros objetos; as almas de boss ficam com os seus bosses)",
+      "replaced": "Substituídas (as almas menores tornam-se outros consumíveis)",
+      "transposed": "Transpostas (as almas de boss entram no conjunto de objetos; cada uma tem 75% de probabilidade de se tornar uma arma feita dessa alma)"
+    },
+    "keys": {
+      "vanilla": "ficam onde o jogo as coloca (os objetos de progressão estão protegidos)",
+      "shuffled": "Baralhadas (colocadas por um preenchimento com verificação de segurança sobre o grafo do mapa: todas as zonas continuam alcançáveis e é possível chegar ao Altar do Elo de Fogo; ofertas, lojas e drops nunca guardam uma chave)",
+      "race": "Race Mode (as chaves e os braseiros ficam apenas em recompensas de boss, baús e nos locais onde as chaves costumam estar; aplica-se a mesma verificação de segurança)",
+      "race-plus": "Race Mode + (como o Race Mode, mas um mundo pode exigir skips e glitches, como o skip do Demônio-cabra ou o skip do selo, para ser concluído; sem eles é possível ficar preso)"
+    },
+    "vessel": {
+      "vanilla": "fica onde o jogo a coloca (dada por Gwynevere)",
+      "shuffled": "baralhada com as chaves (Gwynevere entrega então outro objeto do conjunto)"
+    },
+    "lordSouls": {
+      "vanilla": "ficam onde o jogo as coloca (as recompensas dos quatro Lordes)",
+      "shuffled": "baralhadas com as chaves (as quatro recompensas vão para outros pontos de recolha e os Lordes largam outros objetos)"
+    },
+    "difficulty": {
+      "fair": "Justa (os objetos têm a mesma probabilidade de ser colocados em qualquer lugar)",
+      "unfair": "Injusta (os objetos desejáveis não são colocados à vista)",
+      "very-unfair": "Muito injusta (os objetos desejáveis ficam escondidos e raramente estão em zonas iniciais)"
+    },
+    "laundromatOn": "ativado (as personagens NPC usam peças de armadura que outros NPC usam; só mudam o aspeto e os atributos da armadura)",
+    "placement": {
+      "sampling": "Amostragem (cada posição escolhe um substituto compatível)",
+      "permutation": "Permutação clássica (os inimigos existentes são baralhados)"
+    },
+    "on": "ativado",
+    "off": "desativado"
+  }
+}

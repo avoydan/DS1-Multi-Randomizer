@@ -1,0 +1,51 @@
+{
+  "title": "Kørselshistorik",
+  "empty": "De randomiserede verdener vises her.",
+  "status": {
+    "generated": "Genereret",
+    "applied": "Anvendt",
+    "restored": "Gendannet"
+  },
+  "regenerate": "Genskab filer",
+  "regenerateHint": "De genererede filer er ryddet op. Dette genskaber den samme verden.",
+  "applyPlay": "Anvend / Spil",
+  "restoreFirst": "Gendan først originalspillet.",
+  "viewSettings": "Vis indstillinger",
+  "viewSpoiler": "Vis spoilerfil",
+  "delete": "Slet fra historik",
+  "detailsTitle": {
+    "settings": "Indstillinger for denne verden",
+    "spoiler": "Spoilerfil"
+  },
+  "diagnostics": "Diagnostik",
+  "clear": "Ryd historik",
+  "removeOld": "Fjern gamle kørsler",
+  "removeOldHint": "Fjerner verdener, der er skabt med ældre genereringsprofiler (undtagen den, der er anvendt).",
+  "appVersion": "version {{version}}",
+  "appVersionUnknown": "version ukendt",
+  "buildHint": "Appens version og den genereringsprofil, som denne verden blev skabt med.",
+  "legacy": "Ældre profil",
+  "legacyHint": "Denne verden blev skabt med en ældre genereringsprofil. Dens seedkode er stadig gyldig og genskaber den samme verden.",
+  "retired": "Udgået profil",
+  "retiredHint": "Denne verden blev skabt med en genereringsprofil, der udgik i version 1.0.0. Den bliver i historikken og kan stadig anvendes og gendannes, men dens seedkode kan ikke længere genskabe den.",
+  "regenerateRetired": "Denne verdens genereringsprofil udgik i version 1.0.0, så verdenen kan ikke genskabes.",
+  "deleteApplied": "Denne verden er anvendt i spillet. Gendan først originalfilerne, og slet den derefter.",
+  "dialog": {
+    "cancel": "Annuller",
+    "safety": "Dette afinstallerer ikke appen, ændrer ikke dine gemte spil i Dark Souls og ændrer ikke de installerede spilfiler. Delte data (kopien af originalfilerne, spilverdensdata, indstillinger) bliver.",
+    "clearTitle": "Ryd historik?",
+    "clearBody": "Poster i historikken, der fjernes: {{count}}. Deres diagnosefiler fjernes sammen med dem (genererede pakker, spoiler, hints og manifest).",
+    "clearConfirm": "Fjern poster: {{count}}",
+    "oldTitle": "Fjern gamle kørsler?",
+    "oldBody": "Poster fra ældre genereringsprofiler, der fjernes: {{count}}, sammen med deres diagnosefiler. Verdener med den nuværende profil bliver.",
+    "oldConfirm": "Fjern poster: {{count}}",
+    "protected": "Den anvendte verden beholdes (poster: {{count}}), fordi spillet bruger den nu, og gendannelsen af originalspillet kan få brug for den.",
+    "orphans": "Mapper efterladt af mislykkede eller afbrudte genereringer fjernes også: {{count}}.",
+    "deleteTitle": "Slet denne verden fra historikken?",
+    "deleteBody": "Denne post og diagnosefilerne for netop denne verden (pakke, spoiler, hints) fjernes. Andre verdener berøres ikke.",
+    "deleteConfirm": "Slet fra historik",
+    "cleared": "Poster fjernet: {{removed}}. Tilbage: {{kept}}.",
+    "deleted": "Verden er slettet fra historikken.",
+    "failed": "Kunne ikke slette. Intet blev ændret."
+  }
+}

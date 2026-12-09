@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Forklar: {{name}}",
+    "panelTitle": "Om dette valg",
+    "panelEmpty": "Hold musen over ? ved et valg for en kort forklaring, eller klik på det for den fulde.",
+    "close": "Luk",
+    "what": "Hvad gør det?",
+    "affects": "Hvad påvirker det?",
+    "limits": "Begrænsninger og afhængigheder",
+    "example": "Eksempel",
+    "important": "Vigtigt",
+    "choices": "Valgmuligheder",
+    "evidencePartial": "Baseret på, hvordan tågerandomizerens egen kode behandler dette valg; den nøjagtige virkning i spillet blev ikke observeret her.",
+    "selected": "Valgt",
+    "unavailable": "Ikke tilgængelig",
+    "jumpToSetting": "Gå til: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Slå »Randomisering af genstande« til for at ændre dette valg.",
+    "enemiesOff": "Slå »Randomisering af fjender« til for at ændre dette valg.",
+    "regularEnemiesOff": "Slå »Almindelige fjender« til for at ændre dette valg.",
+    "bossesOff": "Slå »Randomisering af bosser« til for at ændre dette valg.",
+    "fogOff": "Slå »Randomisering af passager og tåge« til for at ændre dette valg.",
+    "needsWorldItems": "Slå »Genstande rundt om i spillet« til for at ændre dette valg.",
+    "needsSoulPool": "Kræver mindst ét af: »Genstande rundt om i spillet«, »NPC-gaver«, »Drops fra fjender«.",
+    "needsStartingEquipment": "Slå »Startudstyr« til for at ændre dette valg.",
+    "needsKeyPlacement": "Sæt »Nøgleplacering« til noget andet end »Uændret« for at ændre dette valg.",
+    "racePlusFair": "Race Mode + er altid »Retfærdig«.",
+    "samplingOnly": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«.",
+    "needsCurve": "Bruges kun, når »Tilpasning af sværhedsgrad« er en af tilstandene med sammenlignelig sværhedsgrad.",
+    "needsRoamingMode": "Sæt »Almindelige fjender erstattes med« til »Kun bosser« eller »Bosser eller almindelige fjender«.",
+    "needsBothNormalMode": "Sæt »Almindelige fjender erstattes med« til »Bosser eller almindelige fjender«.",
+    "needsBossDraw": "Sæt »Erstatning af bosser« til »Tilfældige bosser« eller »Bosser eller almindelige fjender«.",
+    "needsBossBothMode": "Sæt »Erstatning af bosser« til »Bosser eller almindelige fjender«.",
+    "needsNormalEnemiesMode": "Sæt »Almindelige fjender erstattes med« til »Kun almindelige fjender« eller »Bosser eller almindelige fjender«.",
+    "customPoolActive": "Ikke tilgængelig sammen med en brugerdefineret fjendepulje.",
+    "dlcWithFog": "Tågerandomizeren medtager altid DLC-områderne, så dette forbliver slået til, mens den er slået til.",
+    "warnKeysNeedWorldItems": "Nøgleplacering kræver »Genstande rundt om i spillet«: slå det til, ellers kan verdenen ikke skabes.",
+    "warnRandomStart": "Et tilfældigt startpunkt kræver, at almindelige tågeporte eller tågeporte til bossarenaer randomiseres."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Flytter genstande rundt: det, der ligger rundt om i spillet, og, hvis de slås til, gaver, drops og butikkernes sortiment.",
+        "what": "Hovedkontakten til alt, der handler om genstande. Når den er slået fra, flyttes ingen genstand, og ingen af valgene for genstande gør noget.",
+        "affects": "Genstande rundt om i spillet, NPC-gaver, drops fra fjender, butikker, startklasser og startudstyr, NPC-påklædning, nøgleplacering og genstandenes sværhedsgrad.",
+        "limits": "Har kun virkning sammen med mindst ét af valgene under den. »Nøgleplacering« kræver også »Genstande rundt om i spillet«."
+      },
+      "worldItems": {
+        "short": "Blander det, der ligger på jorden, i kister og på lig.",
+        "what": "Indholdet af de fundsteder, der er placeret i spillets områder (ting, man samler op fra jorden, fra kister og fra lig), blandes mellem disse steder, så den genstand, man finder et sted, som regel ikke er den, originalspillet lægger der.",
+        "affects": "Alle fundsteder rundt om i spillet bortset fra dem, som historien afhænger af (de bliver, medmindre »Nøgleplacering« er slået til). Det ændrer ikke, hvad NPC'er giver, hvad fjender dropper, eller hvad butikker sælger: de har deres egne valg.",
+        "limits": "»Nøgleplacering«, »Opdelte rustningssæt« og valgene for souls kræver dette.",
+        "example": "De Alluring Skulls, der ligger i Undead Parish, kan i stedet dukke op i Duke's Archives."
+      },
+      "progressionLogic": {
+        "short": "Lader gaverne Lordvessel og Key to the Seal og butiksvarer, der er bundet til historien, blive, hvor spillet placerer dem.",
+        "what": "Mens »NPC-gaver« eller »Butikker« blandes, føjes de to gaver, som historien afhænger af (Lordvessel fra Gwynevere og Key to the Seal), ikke til genstandspuljen, og butiksvarer, som en begivenhed i historien låser op for, bliver, hvor de er. En fast liste over sikre varer, f.eks. Humanity, blandes stadig.",
+        "affects": "Kun puljerne »NPC-gaver« og »Butikker«.",
+        "limits": "Gør ingenting, når både »NPC-gaver« og »Butikker« er slået fra. Det er ikke det, der holder nøgler rundt om i spillet sikre: det sker via reglerne for fundsteder og via »Nøgleplacering«."
+      },
+      "npcGifts": {
+        "short": "Blander de genstande, NPC'er giver, ind i genstandspuljen.",
+        "what": "De genstande, NPC'er afleverer (omkring tyve gaver), kommer med i genstandspuljen: en NPC kan give en anden genstand, og den oprindelige gave kan dukke op et andet sted.",
+        "affects": "Gaver, som NPC'er giver gennem samtale eller begivenheder.",
+        "limits": "Lordvessel og Key to the Seal bliver, hvor de er, mens »Beskyt fremdriftsgaver og butiksvarer« er slået til."
+      },
+      "enemyDrops": {
+        "short": "Blander det, fjender dropper, når de dør, ind i genstandspuljen.",
+        "what": "De genstande, fjender kan droppe, kommer med i genstandspuljen: at dræbe en fjende kan give en anden genstand, og det oprindelige drop kan dukke op et andet sted.",
+        "affects": "Fjenders genstandsdrops (ikke de souls, de giver).",
+        "limits": "Dette valg ændrer ikke, hvor sandsynligt et drop er. Brug »Garanterede drops fra fjender« til det."
+      },
+      "guaranteedDrops": {
+        "short": "Får fjender, der har et drop, til altid at droppe en af dets genstande.",
+        "what": "Genstandenes chancer i hvert fjendedrop i spillet skaleres op til i alt 100 %, så en fjende med en droptabel aldrig dropper ingenting.",
+        "affects": "Hver eneste droptabel for fjender, uanset om »Drops fra fjender« er slået til. Det ændrer ikke, hvilke genstande der er i tabellerne.",
+        "limits": "Kræver, at »Randomisering af genstande« er slået til."
+      },
+      "shops": {
+        "short": "Blander NPC-butikkernes sortiment ind i genstandspuljen.",
+        "what": "De varer og det udstyr, NPC-købmænd sælger, kommer med i genstandspuljen: en butik kan sælge andre ting, og det, den solgte, kan dukke op et andet sted. Pile, bolte og kastegenstande forbliver butikssortiment.",
+        "affects": "Købmændenes lagre.",
+        "limits": "Varer, som begivenheder i historien låser op for, bliver, mens »Beskyt fremdriftsgaver og butiksvarer« er slået til. Når »Medtag DLC-indhold« er slået fra, lades DLC-købmændene i fred."
+      },
+      "startingClass": {
+        "short": "Giver hver klasse en anden klasses startstats.",
+        "what": "Klassernes startstats (niveau og attributter) blandes mellem klasserne, så ingen klasse beholder sine egne.",
+        "affects": "De stats, man starter med, når man vælger en klasse. Udstyret er et separat valg.",
+        "limits": "Kræver, at »Randomisering af genstande« er slået til.",
+        "example": "Warrior kan starte med attributterne fra Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Giver hver klasse tilfældige startvåben og startrustning.",
+        "what": "Hver klasse får andre våben (et våben i hovedhånden og en genstand i venstre hånd; Hunter, Sorcerer, Pyromancer og Cleric desuden en særlig genstand) og fire andre rustningsdele. Våben vælges, så klassen kan bruge dem med de stats, den ender med, og rustning gentages aldrig mellem klasser.",
+        "affects": "Alle klassers startudstyr (samles op i Undead Asylum).",
+        "limits": "Typen af våben afhænger af »Typer af startvåben«. Virker med eller uden »Klassernes startstats«.",
+        "example": "Warrior kan starte med andre våben og anden rustning end de sædvanlige."
+      },
+      "startingItems": {
+        "short": "Vælger, hvilke våben og skjolde startudstyret må indeholde.",
+        "what": "Bruges kun, når »Startudstyr« er slået til. Det afgør, hvor krævende hovedhåndsvåbnet må være (hvad klassen kan føre med én eller to hænder med sin egen Strength), og om venstre hånd holder et skjold eller må holde et våben.",
+        "affects": "De våben og skjolde, der vælges til klassernes startudstyr.",
+        "limits": "Deaktiveret, indtil »Startudstyr« er slået til: alene ændrer det intet.",
+        "choices": {
+          "shield-1h": "Hovedvåben, der kan føres med én hånd med klassens Strength, og et skjold i venstre hånd.",
+          "shield-2h": "Hovedvåbnet kan kræve to hænder (op til 1,5 gange klassens Strength) og et skjold i venstre hånd.",
+          "mixed-pool": "Som ovenfor, men venstre hånd må holde ethvert våben, klassen kan bruge, ikke kun et skjold."
+        }
+      },
+      "keyPlacement": {
+        "short": "Afgør, om de nøgler, der åbner spillet, flyttes.",
+        "what": "Nøgler er de genstande, spillet kræver for at komme videre (f.eks. Basement Key, Master Key og Crest of Artorias). Tilstandene flytter dem til andre fundsteder og kontrollerer resultatet, så alle områder forbliver tilgængelige, og Firelink Altar kan nås.",
+        "affects": "Placeringen af nøglegenstande. »Genstandenes sværhedsgrad«, »Placering af Lordvessel« og »Placering af Lord Souls« bygger på den.",
+        "limits": "Kræver »Genstande rundt om i spillet«. Race Mode + er altid »Retfærdig«. Når tågerandomizeren er slået til, laves Race Mode + som Race Mode.",
+        "choices": {
+          "vanilla": "Hver nøgle bliver, hvor spillet placerer den.",
+          "shuffled": "Nøglerne flyttes til andre fundsteder; en sikkerhedskontrol sørger for, at verdenen kan gennemføres.",
+          "race": "Som »Blandet«, men nøgler og Embers ligger kun i bossbelønninger, kister og de steder, hvor nøgler normalt ligger. Velegnet til races.",
+          "race-plus": "Som Race Mode, men verdenen kan kræve skips og glitches (Capra skip, Seal skip ...); man kan sidde fast uden dem."
+        }
+      },
+      "lordvessel": {
+        "short": "Flytter Lordvessel til et andet fundsted.",
+        "what": "Lordvessel kommer med i nøgleblandingen: den ligger på et andet fundsted rundt om i spillet, og Gwynevere afleverer i stedet en anden genstand fra puljen. Firelink Altar kræver stadig Lordvessel i inventaret.",
+        "affects": "Lordvessel og gaven fra Gwynevere.",
+        "limits": "Kræver en anden »Nøgleplacering« end »Uændret«. Har intet med de gyldne tågeporte i tågerandomizeren at gøre."
+      },
+      "lordSouls": {
+        "short": "Flytter de fire Lord Souls til andre fundsteder.",
+        "what": "De fire Lord Souls (Bed of Chaos, Nito, Seath og Four Kings) kommer med i nøgleblandingen og kan findes andre steder. De er bossbelønninger, så selve bosskampene bliver, hvor de er.",
+        "affects": "Fundstederne for Lord Souls og de genstande, der ligger der i stedet.",
+        "limits": "Kræver en anden »Nøgleplacering« end »Uændret«. Har intet med »Kræv Lord Souls« i tågerandomizeren at gøre."
+      },
+      "difficulty": {
+        "short": "Hvor kraftigt gode genstande holdes ude af lette steder.",
+        "what": "Det afgør kun, hvilke af de tilladte steder en genstand foretrækker; det kan aldrig gøre en verden umulig at gennemføre. »Retfærdig« placerer genstande hvor som helst med samme chance. »Uretfærdig« holder eftertragtede genstande ude af åbent skue. »Meget uretfærdig« skjuler dem og lægger dem sjældent i tidlige områder. DS1TR vurderer genstande og steder efter egne regler ud fra spildata, så dette er en tilnærmelse af det oprindelige værktøj.",
+        "affects": "Hvor genstande placeres i de puljer, der er slået til (spillet, gaver, drops, butikker).",
+        "limits": "Race Mode + er altid »Retfærdig«.",
+        "choices": {
+          "fair": "Genstande har samme chance for at blive placeret hvor som helst.",
+          "unfair": "Eftertragtede genstande placeres ikke for åbent skue.",
+          "very-unfair": "Eftertragtede genstande skjules og ligger sjældent i tidlige områder."
+        }
+      },
+      "soulItems": {
+        "short": "Hvad der sker med souls og boss souls som genstande.",
+        "what": "Souls, der kan samles op (Soul of a Lost Undead osv.), og boss souls er også genstande. Normalt blandes de som alle andre genstande.",
+        "affects": "Soul-genstande i de puljer, der er slået til (spillet, gaver, drops).",
+        "limits": "Kræver mindst ét af: »Genstande rundt om i spillet«, »NPC-gaver«, »Drops fra fjender«.",
+        "choices": {
+          "shuffled": "Souls blandes som alle andre genstande.",
+          "replaced": "De mindre souls (Soul of a Lost Undead til Soul of a Great Hero) bliver til andre forbrugsvarer, før der blandes.",
+          "transposed": "Boss souls kommer med i puljen, og hver har 75 % chance for at blive til et våben lavet af den soul."
+        }
+      },
+      "fashionSouls": {
+        "short": "Slået til: rustningsdele findes hver for sig. Slået fra: hele rustningssæt bliver sammen.",
+        "what": "Slået til blandes hver rustningsdel for sig, så ét sæt kan være spredt over mange steder. Slået fra byttes de almindelige rustningssæt, der findes rundt om i spillet, som hele sæt mellem steder, der rummer et sæt.",
+        "affects": "Rustning, der findes rundt om i spillet.",
+        "limits": "Kræver »Genstande rundt om i spillet«. Ændrer også, hvordan NPC-påklædning blandes, når »NPC-påklædning« er slået til.",
+        "example": "Slået fra: Antiquated Dress, Antiquated Gloves og Antiquated Skirt, som ligger sammen i Darkroot, forbliver samlet som ét sæt et andet sted."
+      },
+      "laundromat": {
+        "short": "NPC'er bærer rustningsdele, som andre NPC'er bærer.",
+        "what": "NPC-figurer bærer rustningsdele, som andre NPC'er allerede bærer, i stedet for deres sædvanlige sæt. Kun deres udseende og deres rustningsværdier ændres. Når »Opdelte rustningssæt« er slået fra, bærer hver NPC ét komplet sæt; slået til blandes delene. Hollow-versioner beholder deres udseende.",
+        "affects": "Hvordan NPC'er ser ud. Intet, man kan samle op, ændres.",
+        "limits": "Kræver, at »Randomisering af genstande« er slået til."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Erstatter fjender i spillet med andre fjender og bosser.",
+        "what": "Hovedkontakten til alt, der handler om fjender og bosser. Når den er slået fra, ændres ingen fjende eller boss.",
+        "affects": "Almindelige fjender, bosser og alle deres valg.",
+        "limits": "»Randomisering af bosser« er en separat kontakt under den."
+      },
+      "regular": {
+        "short": "Erstatter almindelige fjender med andre fjender.",
+        "what": "Almindelige fjender (ikke bosser) erstattes efter placeringsmetoden og valgene under den.",
+        "affects": "Alle almindelige fjender i spillet.",
+        "limits": "Kræver, at »Randomisering af fjender« er slået til."
+      },
+      "scaling": {
+        "short": "Hvor stærk en erstattet fjende er.",
+        "what": "Når en fjende erstattes, afgør dette, om den nye fjende beholder sit eget helbred og sin egen skade, eller overtager den erstattede fjendes.",
+        "affects": "Multiplikatorer for helbred og skade hos erstattede fjender.",
+        "limits": "Kræver, at »Randomisering af fjender« er slået til.",
+        "choices": {
+          "vanilla": "Den nye fjende beholder sin egen styrke, så en stærk fjende kan stå i et tidligt område.",
+          "area": "Den nye fjende overtager styrken fra den fjende, der stod der før.",
+          "progressive": "I denne version identisk med »Efter område« (de genererede spilfiler er byte for byte ens)."
+        }
+      },
+      "algorithm": {
+        "short": "Hvordan erstatninger vælges.",
+        "what": "»Vælg en erstatning til hver plads«: hver fjendeplads vælger uafhængigt en kompatibel erstatning, hvilket slår chance for erstatning, tilpasning, sværhedsgrad, erstatning efter type, brugerdefineret pulje og bossvalgene til; en type kan gentages. »Bland eksisterende fjender«: den klassiske metode blander de fjender, der findes, mellem steder og bevarer deres antal; den kan genskabe gamle seeds.",
+        "affects": "Alle valg i fjende- og bossafsnittene, der kræver placeringsmetoden.",
+        "limits": "Når den ændres, sættes de valg, der afhænger af den, tilbage til deres sædvanlige værdier for den metode.",
+        "choices": {
+          "sampling-v1": "Hver plads vælger uafhængigt en kompatibel erstatning (anbefalet). Slår valgene herunder til.",
+          "permutation-v1": "Blander de eksisterende fjender mellem steder og bevarer deres antal. Genskaber gamle seeds."
+        }
+      },
+      "replacementChance": {
+        "short": "Hvor sandsynligt det er, at hver fjendeplads overhovedet erstattes.",
+        "what": "Chancen for, at en almindelig fjendeplads deltager i erstatningen. Den afgøres én gang for hver plads (én gang for hver type med »Erstat efter type«), før alt andet, og afhænger ikke af, hvad pladsen ville få. 100 % betyder, at hver plads deltager; om den derefter ændres, afhænger af de andre valg (med »Kun bosser« bliver en plads, som den er, kun når en boss ikke kan stå der). De store almindelige fjender (Titanite Demons, Drakes, Bounding Demons, hydras og Mass of Souls) deltager med samme chance, hver som én plads sammen med alle deres dele; ved 0 % ændres ingen af dem.",
+        "affects": "Hvor mange almindelige fjender der forbliver som i originalspillet.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«. Grænsen på 30 fjendemodeller pr. område bliver aldrig værre."
+      },
+      "normalReplacement": {
+        "short": "Hvad pladser for almindelige fjender får.",
+        "what": "Afgør, hvad en almindelig fjendeplads, der deltager (se »Chance for erstatning«), får: kun almindelige fjender, kun bosser eller begge dele. En boss på en almindelig plads går rundt i spillet som en almindelig fjende (en strejfende boss): den har ingen bossbjælke, ingen tågeport og ingen belønning for mødet, og den dropper kun en del af sine souls (»Souls fra strejfende bosser«). Bosser, der kræver deres egen arena (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn), og bosser med flere kroppe optræder aldrig der.",
+        "affects": "Pladser for almindelige fjender, også store almindelige fjender som Titanite Demons og Drakes. Valgene for strejfende bosser afhænger af den.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«. Med »Kun bosser« bliver en plads, som den er, og får aldrig en almindelig fjende i stedet, kun når en boss ikke kan stå der: pladsen er beskyttet (nogle passive, scriptede eller spøgelsesfjender), fjenden er en stor fjende bestående af flere dele (hydras, Gargoyles i Anor Londo, bridge Hellkite, Mass of Souls), »Erstatningernes størrelse« er »Kun hvor de passer«, og ingen boss passer, Undead Asylum med en af tilstandene med »let Asylum«, tilpasningsreglerne eller »Ingen erstatning med samme type« efterlader ingen boss, eller området ville indlæse mere end ca. 30 forskellige modeller (bosser, der allerede er i området, genbruges, så det sjældent betyder noget). Der er ingen grænse for antallet af bosser i et område, og den samme boss kan optræde mange gange.",
+        "choices": {
+          "none": "Pladser for almindelige fjender erstattes ikke, og det gør de store heller ikke (Titanite Demons, Drakes, Bounding Demons, hydras, Mass of Souls).",
+          "normals": "Kun almindelige fjender deltager (den sædvanlige erstatning).",
+          "bosses": "Hver almindelig fjende, der er valgt til erstatning, får en boss, så mange som der er pladser, den samme boss så ofte, som den dukker op. En plads, der ikke sikkert kan få en boss, bliver, som den er.",
+          "both": "Hver plads, der deltager, får en boss med den chance, der er sat i bossafsnittet, ellers en almindelig fjende. Ved 100 % tilbydes hver deltagende plads en boss; en plads, der ikke kan få en, beholder den almindelige fjende, der er valgt til den."
+        }
+      },
+      "fit": {
+        "short": "Om en erstatning må være større end den plads, den står på.",
+        "what": "»Kun hvor de passer« sætter aldrig en fjende på en plads, der er mindre end fjenden; med »Kun bosser« bliver en plads, der er for lille til alle bosser, som den er. »Overalt« tillader enhver størrelse med større risiko for, at fjender klipper ind i vægge eller sætter sig fast.",
+        "affects": "Hvilke erstatninger en plads kan få.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«.",
+        "choices": {
+          "fits": "En erstatning er aldrig større end pladsen.",
+          "anywhere": "Enhver størrelse kan stå hvor som helst.",
+          "anywhere-except-npcs": "For almindelige fjender det samme som »Overalt« (det adskiller sig kun for NPC-pladser, som aldrig erstattes)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Om erstatninger følger stedets sværhedsgrad.",
+        "what": "»Sammenlignelig sværhedsgrad«: en almindelig fjende erstattes af en af sammenlignelig sværhedsgrad (hvor meget den må afvige, afgøres af »Tilpasningens strenghed«). »Tilfældig« og »Helt tilfældig«: enhver fjende hvor som helst. »let Asylum« (en tilføjelse til de to tilstande ovenfor): de almindelige pladser i Undead Asylum får kun de letteste kandidater, alle andre områder følger den tilstand, den kombineres med. Bosser er aldrig blandt de letteste kandidater, så med »Kun bosser« bliver Undead Asylum, som det er (og får heller ikke almindelige fjender). DS1TR udleder sværhedsklasserne ud fra fjendernes områder og helbred, så de er en tilnærmelse af de oprindelige.",
+        "affects": "Hvilken fjende der kan stå hvor.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«.",
+        "choices": {
+          "curve-easy-asylum": "Sammenlignelig sværhedsgrad og kun de letteste fjender i Asylum.",
+          "curve": "Sammenlignelig sværhedsgrad overalt.",
+          "random-easy-asylum": "Enhver fjende hvor som helst, bortset fra at Asylum kun får de letteste.",
+          "random": "Enhver fjende hvor som helst, også i Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Hvor langt fra den oprindelige sværhedsgrad en erstatning må være.",
+        "what": "Bruges af tilstandene med sammenlignelig sværhedsgrad. »Streng«: for det meste samme sværhedsklasse, hårdere fjender er sjældne. »Lidt løs«: hårdere fjender optræder oftere. »Meget løs«: enhver sværhedsgrad kan optræde hvor som helst.",
+        "affects": "Fjendernes sværhedsgrad i hvert område.",
+        "limits": "Bruges kun med en tilstand med sammenlignelig sværhedsgrad.",
+        "choices": {
+          "strict": "For det meste samme sværhedsgrad; hårdere fjender er sjældne.",
+          "loose": "Hårdere fjender optræder oftere.",
+          "very-loose": "Enhver sværhedsgrad kan optræde hvor som helst."
+        }
+      },
+      "typeReplacement": {
+        "short": "Erstatter alle fjender af én type i et område med den samme nye type.",
+        "what": "»Samme erstatning for hver type«: hver fjende af én type i et område (hver Hollow i Undead Parish) bliver den samme nye type, og to typer i samme område får aldrig den samme erstatning. Chancen for erstatning gælder så typen. Med bosser på almindelige pladser giver »Samme erstatning for hver type« alle fjender af én type den samme boss; »Samme, undtagen strejfende bosser« lader hver plads trække sin egen boss.",
+        "affects": "Hvor ensartede fjenderne i et område ser ud.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«.",
+        "example": "Alle Hollows i Parish bliver til Balder Knights.",
+        "choices": {
+          "enabled": "Alle fjender af én type i et område får den samme erstatning.",
+          "enabled-except-roaming-bosses": "Som »Samme erstatning for hver type«, men hver plads, der får en strejfende boss, trækker sin egen boss.",
+          "disabled": "Hver plads erstattes uafhængigt."
+        }
+      },
+      "customPool": {
+        "short": "Begrænser, hvilke fjender der må bruges som erstatninger.",
+        "what": "Vælg de almindelige fjender, som udvælgelsen må placere. Fjender, der ikke vælges, fjernes aldrig fra deres pladser; de bruges bare ikke som erstatninger andre steder.",
+        "affects": "Puljen af kandidater til erstatning af almindelige fjender.",
+        "limits": "Bruges kun med placeringsmetoden »Vælg en erstatning til hver plads«. Valg af en brugerdefineret pulje slår »Fjendtlige NPC'er« fra."
+      },
+      "bosses": {
+        "short": "Erstatter bosser med andre bosser.",
+        "what": "Bosser erstattes efter »Erstatning af bosser«. Nogle bosskampe (dragerne, bosser med flere kroppe) byttes kun som hele grupper.",
+        "affects": "Hver eneste bosskamp.",
+        "limits": "Kræver, at »Randomisering af fjender« er slået til."
+      },
+      "bossReplacement": {
+        "short": "Hvordan bossarenaer fyldes.",
+        "what": "»Bland mellem arenaer« bytter bosserne mellem bossarenaerne. »Tilfældige bosser« lader hver arena med én krop trække sin egen erstatning, så en boss kan optræde mere end én gang. De to valg med almindelige fjender lader en almindelig fjende stå som krop i tre tidlige kampe (Asylum Demon, Taurus Demon, Capra Demon): kampen forbliver bossens (dens helbredsbjælke og navn, dens tågeport, det, den låser op for, og dens belønninger), og den almindelige fjende kommer aldrig tilbage.",
+        "affects": "Hvilken boss eller fjende der optræder i hver bossarena. Dragerne, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyles og Centipede Demon beholder den klassiske blanding.",
+        "limits": "Kræver »Randomisering af bosser« og placeringsmetoden »Vælg en erstatning til hver plads«. Lord Gwyn følger »Lord Gwyn som erstatningsboss«.",
+        "choices": {
+          "classic": "Bosser blandes mellem arenaerne, som i tidligere versioner.",
+          "bosses": "Hver arena trækker sin egen boss; en boss kan optræde mere end én gang.",
+          "normals": "De tre tidlige kampe får en almindelig fjende som krop; alle andre bosser forbliver sig selv.",
+          "both": "Disse tre kampe kan få en almindelig fjende; alle andre arenaer får en tilfældig boss."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Hvor ofte en understøttet bossarena får en almindelig fjende i stedet for en boss.",
+        "what": "Styrer chancen for, at en egnet bossarena får en almindelig fjende i stedet for en randomiseret boss.",
+        "affects": "Kun de understøttede kampe mod Asylum Demon, Taurus Demon og Capra Demon. Andre bossarenaer får stadig randomiserede bosser.",
+        "important": "Selv når en almindelig fjende optræder, fungerer mødet stadig som en bosskamp, inklusive arenaens relevante mekanikker.",
+        "limits": "Kræver, at erstatning af bosser tillader både bosser og almindelige fjender (»Erstatning af bosser« sat til »Bosser eller almindelige fjender«).",
+        "example": "Ved 10 % har hver understøttet bossarena 10 % chance for at få en almindelig fjende og 90 % chance for at få en randomiseret boss."
+      },
+      "uniqueBosses": {
+        "short": "Hver boss bruges én gang, før nogen boss optræder en anden gang.",
+        "what": "Hver boss i puljen placeres én gang, før nogen boss bruges igen.",
+        "affects": "De bosser, der trækkes til bossarenaer.",
+        "limits": "Kræver, at »Erstatning af bosser« er sat til »Tilfældige bosser« eller »Bosser eller almindelige fjender«."
+      },
+      "bossChanceNormal": {
+        "short": "Hvor ofte en plads for en almindelig fjende får en boss i stedet for en almindelig fjende.",
+        "what": "Styrer chancen for, at en plads for en almindelig fjende får en boss i stedet for en anden almindelig fjende.",
+        "affects": "Pladser for almindelige fjender.",
+        "limits": "Kræver den tilstand, der tillader, at almindelige fjender erstattes af enten bosser eller almindelige fjender (»Almindelige fjender erstattes med« sat til »Bosser eller almindelige fjender«). Procentsatsen er en chance, ikke en garanteret endelig andel: størrelse, sværhedsgrad og modelgrænser kan forhindre nogle erstatninger.",
+        "example": "Ved 10 % har hver egnet plads for en almindelig fjende 10 % chance for at få en boss. Ellers vælges en almindelig fjende."
+      },
+      "roamingSouls": {
+        "short": "Hvor mange souls en strejfende boss giver.",
+        "what": "Den andel af de souls, en boss giver i sin egen arena, som den dropper, når den står på en almindelig fjendeplads.",
+        "affects": "De souls, strejfende bosser dropper.",
+        "limits": "Kræver, at »Almindelige fjender erstattes med« er sat til »Kun bosser« eller »Bosser eller almindelige fjender«.",
+        "example": "50 %: en boss, der giver 10.000 souls i sin arena, giver 5.000 som strejfende boss."
+      },
+      "roamingDead": {
+        "short": "En strejfende boss kommer ikke tilbage, når den er besejret.",
+        "what": "Slået til: en boss på en almindelig plads kommer ikke tilbage, når man hviler, eller området genstarter (prøvet i spillet: den forblev død). Slået fra: den kommer tilbage som en almindelig fjende (skrevet til spillets data; endnu ikke bekræftet i et gennemspil).",
+        "affects": "Om strejfende bosser genopstår.",
+        "limits": "Kræver, at »Almindelige fjender erstattes med« er sat til »Kun bosser« eller »Bosser eller almindelige fjender«."
+      },
+      "mimics": {
+        "short": "Slået fra: Mimics bliver, hvor de er, og bruges ikke andre steder.",
+        "what": "Slået til erstattes Mimics som andre fjender og kan dukke op andre steder. Slået fra beholder de ni Mimic-pladser deres Mimic, og ingen Mimic placeres andre steder.",
+        "affects": "De ni Mimic-pladser.",
+        "limits": "Kræver, at »Almindelige fjender« er slået til."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre og Vamos kan optræde som fjender.",
+        "what": "Undead Merchant, Andre of Astora og Vamos kan stå i stedet for almindelige fjender som fjendtlige kæmpere. De rigtige NPC'er berøres aldrig, og intet, de sælger eller lærer fra sig, ændres.",
+        "affects": "Pladser for almindelige fjender (højst tolv fjendtlige NPC'er pr. område).",
+        "limits": "Kræver placeringsmetoden »Vælg en erstatning til hver plads« med »Almindelige fjender erstattes med« sat til »Kun almindelige fjender« eller »Bosser eller almindelige fjender«. Ikke tilgængelig med en brugerdefineret fjendepulje."
+      },
+      "mosquitoes": {
+        "short": "Slået fra: de seks myg i sumpen, der genopstår, bliver, hvor de er.",
+        "what": "Slået til erstattes de seks myg i sumpen i Blighttown, der genopstår, som andre fjender. Slået fra bliver de, hvor de er, og bruges ikke andre steder.",
+        "affects": "Kun de seks myg.",
+        "limits": "Kræver, at »Almindelige fjender« er slået til."
+      },
+      "sameEnemy": {
+        "short": "Ingen almindelig fjende erstattes af en fjende af sin egen type.",
+        "what": "En almindelig fjende erstattes aldrig af en fjende af sin egen type. Bosser erstattes under alle omstændigheder aldrig af den samme boss.",
+        "affects": "Pladser for almindelige fjender.",
+        "limits": "Kræver, at »Almindelige fjender« er slået til.",
+        "example": "En Hollow bliver aldrig til en Hollow."
+      },
+      "pinwheel": {
+        "short": "Bossen Pinwheel bliver, og dens kloner erstattes.",
+        "what": "Slået til: den egentlige Pinwheel i Catacombs erstattes ikke og bruges ikke som boss andre steder; dens fjorten kloner, der dør med ét slag, erstattes af almindelige fjender med normalt helbred. Slået fra: den egentlige Pinwheel erstattes som enhver boss, og dens kloner udelades.",
+        "affects": "Kampen mod Pinwheel i Catacombs.",
+        "limits": "Kræver, at »Almindelige fjender« er slået til."
+      },
+      "gargoyle": {
+        "short": "Hvad der sker med den anden Bell Gargoyle.",
+        "what": "Den anden Bell Gargoyle slutter sig til kampen, når den første har 60 % helbred tilbage.",
+        "affects": "Kampen mod Bell Gargoyles på taget i Undead Parish.",
+        "limits": "Kræver, at »Randomisering af bosser« er slået til.",
+        "choices": {
+          "replace": "Den anden Bell Gargoyle bliver til en selvstændigt trukket boss.",
+          "keep": "Den anden Bell Gargoyle forbliver en Bell Gargoyle.",
+          "single-boss": "Den tidligere DS1TR-adfærd: den ekstra Gargoyle fjernes, så kampen har én boss."
+        }
+      },
+      "gwyn": {
+        "short": "Hvor sjældent Lord Gwyn dukker op som erstatningsboss.",
+        "what": "Chancen for, at Lord Gwyn afvises, når en boss trækkes som erstatning (også i Kiln): »Sjælden« 85 %, »Mindre sjælden« 60 %. Det ændrer intet ved Gwyn selv, kun hvor ofte han vælges.",
+        "affects": "Trækning af bosser.",
+        "limits": "Kræver, at »Randomisering af bosser« er slået til.",
+        "choices": {
+          "strong": "Gwyn afvises i 85 % af tilfældene.",
+          "medium": "Gwyn afvises i 60 % af tilfældene.",
+          "none": "Gwyn afvises aldrig."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Blander forbindelserne mellem områder.",
+        "what": "Randomiserer, hvilken tågeport, teleportering og passage der fører hvorhen, så spillet hænger sammen på en ny måde. Verdenen genereres, så den stadig kan gennemføres.",
+        "affects": "Tågeporte, teleporteringer og den rækkefølge, områderne nås i.",
+        "limits": "Medtager altid DLC-områderne, så »Medtag DLC-indhold« ikke kan slås fra, mens den er slået til."
+      },
+      "traversable": {
+        "short": "Almindelige tågeporte mellem områder fører et andet sted hen.",
+        "what": "De tågeporte, man går igennem mellem områder (ikke dem ved bossarenaer), randomiseres: at træde igennem en kan føre til et andet sted.",
+        "affects": "Almindelige tågeporte.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "bossFogs": {
+        "short": "Bossarenaernes tågeporte fører et andet sted hen.",
+        "what": "Tågeportene ved indgangen til og udgangen fra bossarenaer randomiseres: en bossarena kan nås fra andre steder og føre til andre steder.",
+        "affects": "Tågeportene til bosskampe.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "warps": {
+        "short": "Teleporteringer mellem steder fører et andet sted hen.",
+        "what": "Eksisterende teleporteringer mellem steder (som kragetransporterne) randomiseres. Når »Afkoblede tågeporte« er slået fra, parres teleporteringer, så de kan bruges i begge retninger.",
+        "affects": "Teleporteringer mellem steder.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "majorPvp": {
+        "short": "Større tågeporte på steder, som tågerandomizeren markerer som PvP.",
+        "what": "I tågerandomizerens data er nogle tågeporte mærket som PvP-porte, og nogle af dem som større (f.eks. mellem Firelink Shrine og Undead Burg). Slået fra bliver disse porte, hvor de er, og blandes ikke; slået til deltager de i randomiseringen som andre porte.",
+        "affects": "Tågeporte, der i tågerandomizerens data er mærket som større PvP.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "minorPvp": {
+        "short": "Mindre tågeporte på steder, som tågerandomizeren markerer som PvP.",
+        "what": "De øvrige tågeporte, der er mærket som PvP-porte i tågerandomizerens data. Slået fra bliver de, hvor de er, og blandes ikke; slået til deltager de i randomiseringen.",
+        "affects": "Tågeporte, der i tågerandomizerens data er mærket som mindre PvP.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "lordvesselGates": {
+        "short": "De gyldne tågeporte, der kræver Lordvessel, blandes også.",
+        "what": "De gyldne tågeporte, som Lordvessel åbner (f.eks. i Tomb of the Giants, Demon Ruins og Duke's Archives). Slået fra bliver de, hvor de er, og kræver stadig Lordvessel. Slået til deltager de i randomiseringen som andre porte.",
+        "affects": "De gyldne tågeporte.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til. Har intet med »Placering af Lordvessel« at gøre."
+      },
+      "randomStart": {
+        "short": "Et nyt spil starter et andet sted end i Undead Asylum.",
+        "what": "Et nyt spil starter ved ét af seksten startpunkter (f.eks. Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) i stedet for i Undead Asylum.",
+        "affects": "Hvor et nyt spil begynder.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til, og at almindelige tågeporte eller tågeporte til bossarenaer er randomiseret."
+      },
+      "disconnected": {
+        "short": "At gå gennem en port og tilbage fører ikke til det sted, man kom fra.",
+        "what": "Normalt er de to sider af en tågeport parret, så en tilbagevenden fører til det sted, man kom fra. Med dette valg randomiseres de to sider uafhængigt, så en port, man kom igennem, kan føre et andet sted hen, når man vender om.",
+        "affects": "Hvordan tågeporte forbindes.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "noFall": {
+        "short": "Ændrer gulvbegivenhederne i arenaen Bed of Chaos.",
+        "what": "Tågerandomizeren erstatter to gulvbegivenheder i området Bed of Chaos med sine egne versioner, så spilleren ikke falder (valgets navn i tågerandomizeren er No-Fall Bed of Chaos).",
+        "affects": "Arenaen Bed of Chaos.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "scaling": {
+        "short": "Fjenders og bossers styrke følger, hvor langt et område ligger fra starten.",
+        "what": "Helbred og skade hos fjender og bosser i et område justeres efter, hvor langt området ender fra starten sammenlignet med originalspillet, så et område, der kommer tidligere, bliver lettere, og et, der kommer senere, bliver sværere. Områder, der kommer tidligt i originalspillet, gøres ikke lettere.",
+        "affects": "Fjenders og bossers styrke i hvert område.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til. Adskilt fra »Skalering af fjendernes styrke« i fjenderandomiseringen."
+      },
+      "glitched": {
+        "short": "Verdenen kan kræve skips og glitches for at kunne gennemføres.",
+        "what": "Forbindelser, som tågerandomizeren markerer som »hårde« (skips og glitches), tæller som brugbare, når den kontrollerer, at verdenen kan gennemføres, så en verden kan være gennemførlig kun med dem.",
+        "affects": "Hvordan tågerandomizeren afgør, at en verden kan gennemføres.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til. Uden dette antages ingen skips."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame forbliver til sidst og kræver Lord Souls.",
+        "what": "Slået til: indgangene til Kiln of the First Flame randomiseres ikke, så Kiln forbliver i slutningen af verdenen. Slået fra: dens indgange randomiseres også. (I verdenens logik kræver opstigningen til Lord Gwyn Lordvessel og de fire Lord Souls: Bed of Chaos, Nito, Seath og Four Kings.)",
+        "affects": "Spillets afslutning.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til. Har intet med »Placering af Lord Souls« at gøre."
+      },
+      "pacifist": {
+        "short": "Fjerner betingelsen »boss besejret« for at forlade en bossarena.",
+        "what": "I de teleporteringer, tågerandomizeren laver til bossarenaernes udgange, ryddes de to flag, der binder udgangen til at besejre bossen. Formålet med valget er at tillade, at man forlader en bossarena uden at vinde kampen.",
+        "affects": "Udgange fra bossarenaer.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      },
+      "gameLanguage": {
+        "short": "Den sprogmappe, tågerandomizerens ekstra beskeder skrives til.",
+        "what": "Tågerandomizeren tilføjer nogle begivenhedsbeskeder til spillet. De skrives til den sprogmappe, der vælges her, så vælg det sprog, spillet kører på. Valget er en del af verdenen og dens seedkode og er adskilt fra appens sprog.",
+        "affects": "Kun de beskeder, tågerandomizeren tilføjer.",
+        "limits": "Kræver, at »Randomisering af passager og tåge« er slået til."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Medtager DLC-områder, -fjender, -bosser og -genstande i randomiseringen.",
+        "what": "Slået til: indholdet fra Artorias of the Abyss deltager i randomiseringen. Slået fra: dets områder, fjender, bosser, genstande, købmænd og NPC-gaver udelades; selve DLC'et forbliver præcis, som det er, i spillet og randomiseres bare ikke.",
+        "affects": "Alt, der hører til DLC-området.",
+        "limits": "Kan ikke slås fra, mens tågerandomizeren er slået til: den medtager altid DLC-områderne."
+      },
+      "spoiler": {
+        "short": "Gemmer en tekstfil med den fulde liste over, hvad der er randomiseret.",
+        "what": "Skriver en tekstfil med hver genstand, fjende, boss, gave, drop og butik, der er ændret, og hvor den var før og efter. Hintarket virker uden den. Filen kan læses i »Kørselshistorik«.",
+        "affects": "Kun om denne fil gemmes. Den afslører verdenen: åbn den kun, hvis man vil vide det.",
+        "limits": "Den viser ikke tågerandomizerens forbindelser."
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "Genstande og fjender", "fog": "Tågerandomizer" },
+  "modes": { "source": "kilde", "executable": "program", "missing": "mangler" },
+  "details": {
+    "ready": "Pakkede runtime-filer fundet.",
+    "source": "Kilde fundet; adapterbroen er ikke klar i dette arbejdsområde.",
+    "executable": "Programfil fundet; broen er ikke klar i dette arbejdsområde.",
+    "missing": "Motorfiler mangler; geninstallér desktop-appen."
+  },
+  "labels": {
+    "items": "Genstande",
+    "soulItems": "Soul-genstande",
+    "keyItems": "Nøglegenstande",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Genstandenes sværhedsgrad",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Placering af fjender",
+    "enemiesAndBosses": "Fjender og bosser",
+    "fogRandomizer": "Tågerandomizer"
+  },
+  "pools": { "worldItems": "genstande rundt om i spillet", "npcGifts": "NPC-gaver", "enemyDrops": "drops fra fjender", "shops": "butikker" },
+  "values": {
+    "notRandomized": "ikke randomiseret",
+    "itemsShuffled": "blandet: {{pools}}",
+    "itemsExtrasOnly": "kun de valgte ekstra valg (ingen genstandspulje er slået til)",
+    "souls": {
+      "noEffect": "ingen virkning (slå genstande rundt om i spillet, NPC-gaver eller drops fra fjender til)",
+      "shuffled": "Blandet (de mindre souls flyttes sammen med de andre genstande; boss souls bliver hos deres bosser)",
+      "replaced": "Erstattet (de mindre souls bliver til andre forbrugsvarer)",
+      "transposed": "Omplaceret (boss souls kommer med i genstandspuljen; hver af dem har 75 % chance for at blive til et våben lavet af den soul)"
+    },
+    "keys": {
+      "vanilla": "forbliver, hvor spillet placerer dem (fremdriftsgenstande er beskyttet)",
+      "shuffled": "Blandet (placeret med en sikkerhedskontrolleret fyldning over spillets områdegraf: alle områder forbliver tilgængelige, og Firelink Altar kan nås; gaver, butikker og drops rummer aldrig en nøgle)",
+      "race": "Race Mode (nøglerne og Embers ligger kun i bossbelønninger, kister og de steder, hvor nøgler normalt ligger; den samme sikkerhedskontrol gælder)",
+      "race-plus": "Race Mode + (som Race Mode, men en verden kan kræve skips og glitches som Capra skip eller Seal skip for at kunne gennemføres; uden dem kan man sidde fast)"
+    },
+    "vessel": {
+      "vanilla": "forbliver, hvor spillet placerer den (gives af Gwynevere)",
+      "shuffled": "blandet med nøglerne (Gwynevere afleverer så en anden genstand fra puljen)"
+    },
+    "lordSouls": {
+      "vanilla": "forbliver, hvor spillet placerer dem (belønningerne fra de fire Lords)",
+      "shuffled": "blandet med nøglerne (de fire belønninger havner på andre fundsteder, og Lords dropper andre genstande)"
+    },
+    "difficulty": {
+      "fair": "Retfærdig (genstande har samme chance for at blive placeret hvor som helst)",
+      "unfair": "Uretfærdig (eftertragtede genstande placeres ikke for åbent skue)",
+      "very-unfair": "Meget uretfærdig (eftertragtede genstande skjules og ligger sjældent i tidlige områder)"
+    },
+    "laundromatOn": "slået til (NPC-figurer bærer rustningsdele, som andre NPC'er bærer; kun deres udseende og rustningsværdier ændres)",
+    "placement": {
+      "sampling": "Vælg en erstatning til hver plads (hver plads får en kompatibel erstatning)",
+      "permutation": "Bland eksisterende fjender (klassisk permutation: de eksisterende fjender blandes)"
+    },
+    "on": "slået til",
+    "off": "slået fra"
+  }
+}

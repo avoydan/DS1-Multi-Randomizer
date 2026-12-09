@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Виберіть папку Dark Souls Remastered",
+  "saveFileTitle": "Зберегти файл",
+  "startupFailedTitle": "Не вдалося запустити застосунок",
+  "backendTimeout": "Час очікування запуску бекенда вичерпано. Перевірте файли середовища виконання в пакеті.",
+  "backendCannotStart": "Не вдалося запустити бекенд: {{reason}}",
+  "backendExited": "Бекенд завершив роботу з кодом {{code}}."
+}

@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Vis hints",
+    "export": "Eksportér hints",
+    "unavailable": "Ingen hintdata for denne verden."
+  },
+  "levels": {
+    "low": {
+      "name": "Få spoilere",
+      "description": "Kun de vigtigste fremdriftsgenstande (nøgler, Lordvessel, Lord Souls), og kun det overordnede område eller den slags sted, hvor hver enkelt ligger."
+    },
+    "progression": {
+      "name": "Fremdrift",
+      "description": "Alle fremdriftsgenstande med det nøjagtige, navngivne sted, hvor de ligger."
+    },
+    "full": {
+      "name": "Alle spoilere",
+      "description": "Alle genstandsplaceringer: hvor genstanden ligger nu, hvor den lå i originalspillet, og hvilken slags genstand det er."
+    }
+  },
+  "sections": {
+    "keys": "Nøglegenstande",
+    "lord": "Lordvessel og Lord Souls",
+    "progression": "Andre fremdriftsgenstande",
+    "bossSouls": "Boss souls",
+    "other": "Andre genstande"
+  },
+  "summary": {
+    "items": "Genstande",
+    "enemies": "Fjender",
+    "bosses": "Bosser",
+    "fog": "Tågerandomizer",
+    "keyPlacement": "Nøgleplacering",
+    "itemDifficulty": "Genstandenes sværhedsgrad",
+    "soulItems": "Soul-genstande",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritme til placering af fjender",
+    "gameLanguage": "Sprog for tågerandomizerens beskeder",
+    "dlc": "DLC-indhold"
+  },
+  "on": "til",
+  "off": "fra",
+  "where": {
+    "world": {
+      "broad": "i »{{area}}«",
+      "exact": "»{{area}}«, på det fundsted, hvor »{{former}}« ligger i originalspillet"
+    },
+    "boss": {
+      "broad": "som bossbelønning",
+      "exact": "som den bossbelønning, der rummer »{{owner}}« i originalspillet"
+    },
+    "gift": {
+      "broad": "givet af en NPC",
+      "exact": "som den NPC-gave, der er »{{owner}}« i originalspillet"
+    },
+    "enemy": {
+      "broad": "droppet af en fjende",
+      "exact": "som det fjendedrop, der rummer »{{owner}}« i originalspillet"
+    },
+    "shop": {
+      "broad": "solgt i en butik",
+      "exact": "i en butik, på det sted i sortimentet, hvor »{{owner}}« sælges i originalspillet"
+    }
+  },
+  "cleanGame": "I originalspillet: {{place}}",
+  "note": {
+    "transposed": "Et våben lavet af »{{soul}}«."
+  },
+  "empty": "Denne verden har ingen genstandsplaceringer at vise.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Hintark",
+    "seedCode": "Seedkode",
+    "profile": "Genereringsprofil",
+    "created": "Verden skabt",
+    "level": "Spoilerniveau",
+    "language": "Sprog",
+    "settings": "Indstillinger for verden",
+    "footer": "Lavet af DS1 Multi Randomizer. Dette ark indeholder spoilere. Det er ingen guide og ændrer intet i spillet."
+  },
+  "viewer": {
+    "title": "Hintark",
+    "close": "Luk",
+    "loading": "Indlæser hintarket…",
+    "unavailable": "Hintarket er ikke tilgængeligt for denne verden. Den blev skabt, før hintarket fandtes, og dens data er væk. Brug »Genskab filer« for at skabe verdenen igen.",
+    "spoilerWarning": "Dette ark indeholder spoilere. Et skift af niveau ændrer kun, hvad der vises; verdenen ændres ikke.",
+    "level": "Spoilerniveau",
+    "search": "Søg",
+    "searchPlaceholder": "Genstand, område, boss eller NPC",
+    "noMatch": "Intet passer til søgningen.",
+    "count_one": "{{count}} hint",
+    "count_other": "{{count}} hints",
+    "exportTitle": "Eksportér",
+    "exportLanguage": "Sprog for eksporten",
+    "exportCurrent": "Nuværende appsprog ({{language}})",
+    "exportHtml": "Eksportér HTML",
+    "exportTxt": "Eksportér TXT",
+    "exportJson": "Eksportér JSON",
+    "exported": "Gemt: {{name}}",
+    "exportFailed": "Filen kunne ikke gemmes.",
+    "exportCancelled": "Eksporten blev annulleret.",
+    "exportNote": "Eksporten har det spoilerniveau, der er valgt her. HTML åbnes i enhver browser og virker offline.",
+    "unhintable_one": "{{count}} placering kunne ikke beskrives og er ikke på listen.",
+    "unhintable_other": "{{count}} placeringer kunne ikke beskrives og er ikke på listen."
+  },
+  "noProgression": "Med disse indstillinger blev ingen nøgle eller anden fremdriftsgenstand flyttet: de ligger, hvor spillet placerer dem. Vælg »Alle spoilere« for at se hver placering."
+}

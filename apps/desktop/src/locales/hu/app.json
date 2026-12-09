@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Dark Souls Remastered: tárgyak, ellenségek és ködkapuk randomizálása."
+  },
+  "startupError": {
+    "text": "A DS1 Multi Randomizer nem tudta elindítani a motorját. Zárja be, majd nyissa meg újra a programot; ha a hiba továbbra is fennáll, töltse le újra a programot.",
+    "details": "Részletek"
+  },
+  "sections": {
+    "game": "Játék"
+  },
+  "preset": {
+    "aria": "Előbeállítás",
+    "placeholder": "Illesszen be ide egy DS1TR előbeállítást, vagy exportálja a jelenlegi beállításokat.",
+    "export": "Jelenlegi beállítások exportálása",
+    "apply": "Előbeállítás alkalmazása",
+    "exported": "Az előbeállítás exportálva. A szöveg másolásával megoszthatók ezek a beállítások.",
+    "applied": "Az előbeállítás alkalmazva. Nézze át a beállításokat, majd kattintson a „Világ generálása” gombra.",
+    "resetDone": "A beállítások visszatértek az alapértékekre.",
+    "problemsLead": "Az előbeállítást nem sikerült alkalmazni. Technikai részletek (angolul):"
+  },
+  "state": {
+    "vanilla": "A játék eredeti állapotú, és készen áll a randomizálásra.",
+    "active": "Egy randomizált játék aktiválva van. Új létrehozása előtt állítsa vissza az eredeti játékot.",
+    "interrupted": "Egy korábbi módosítás megszakadt. A javításhoz kattintson a „Visszaállítás az eredetire” gombra.",
+    "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
+    "modified": "Néhány játékfájlt egy másik eszköz módosított. Először ellenőrizze a játékfájlokat a Steam kliensben.",
+    "invalid": "Ez a mappa nem Dark Souls Remastered telepítés.",
+    "no-snapshot": "A játék ellenőrzése…",
+    "looking": "A játék keresése…"
+  },
+  "phase": {
+    "generated": "Aktiválásra kész",
+    "applied": "Randomizált játék",
+    "repair": "Javítás szükséges",
+    "blocked": "Játék",
+    "working": "Folyamatban",
+    "ready": "Világ generálása"
+  },
+  "progress": {
+    "checking": "A játék ellenőrzése",
+    "combined": "Tárgyak és ellenségek randomizálása",
+    "fog": "Ködkapuk és teleportok randomizálása",
+    "working": "Folyamatban"
+  },
+  "work": {
+    "working": "Folyamatban",
+    "applying": "A randomizált játék aktiválása",
+    "restoring": "Az eredeti játék visszaállítása",
+    "preparingFog": "A ködkapu-randomizáló előkészítése"
+  },
+  "progressAria": "Előrehaladás",
+  "generationFailed": {
+    "title": "Nem sikerült létrehozni a világot",
+    "exhausted": "A tárgy-, ellenség- és ködkapu-randomizáló az összes próbálkozás után sem talált működő elrendezést.",
+    "hint": "Minden próbálkozás új seedet használ. Próbálja újra, vagy módosítsa a ködkapu-beállításokat vagy a „Kulcsok elhelyezése” beállítást.",
+    "worldKept": "Az új világ nem jött létre. A jelenleg aktivált játék változatlan maradt.",
+    "retry": "Próbálja újra"
+  },
+  "run": {
+    "randomize": "Világ generálása",
+    "chooseSettings": "Válassza ki a beállításokat, majd kattintson a „Világ generálása” gombra.",
+    "readyTitle": "A randomizált játék kész",
+    "seedAria": "Világkód",
+    "stale": "Ennek a világnak a létrehozása után a beállítások megváltoztak. Az „Aktiválás a játékban” a fent látható világot aktiválja, a „Generálás újra” pedig újat hoz létre.",
+    "apply": "Aktiválás a játékban",
+    "randomizeAgain": "Generálás újra",
+    "restore": "Visszaállítás az eredetire",
+    "restoreShared": "Visszaállítás és generálás",
+    "pendingRestore": "A megosztott világ létrehozásához először állítsa vissza az eredeti játékot. A létrehozás ezután automatikusan megtörténik.",
+    "pendingRepair": "A megosztott világ létrehozásához először ki kell javítani a játékot. A létrehozás ezután automatikusan megtörténik.",
+    "pendingBlocked": "A megosztott világ azonnal létrejön, amint a játék készen áll."
+  },
+  "message": {
+    "gameChecked": "A Dark Souls Remastered ellenőrizve.",
+    "worldReady": "A randomizált játék kész.",
+    "seedCopied": "Világkód másolva.",
+    "seedCopyFailed": "Jelölje ki a világkódot, és másolja a Ctrl+C billentyűkombinációval.",
+    "planDone": "A folyamat terve elkészült. A tervezett bővítmények a megvalósításukig letiltva maradnak.",
+    "failed": "Hiba történt."
+  },
+  "outcome": {
+    "applied": {
+      "text": "A randomizált játék sikeresen aktiválva.",
+      "sub": "Most már elindítható a Dark Souls Remastered."
+    },
+    "restored": {
+      "text": "Az eredeti játék sikeresen visszaállítva.",
+      "sub": "A Dark Souls Remastered újra az eredeti fájlokkal fut."
+    }
+  },
+  "launch": {
+    "steam": "A Dark Souls Remastered indítása a Steam kliensen keresztül…",
+    "executable": "A Dark Souls Remastered indítása…",
+    "failed": "A Dark Souls Remastered indítása nem sikerült. Indítsa el a Steam kliensből.",
+    "noBridge": "Indítsa el a Dark Souls Remastered játékot a Steam kliensből."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Ehhez a világhoz nem tartozik spoilerfájl.",
+    "SPOILER_UNAVAILABLE": "A spoilerfájl már nem érhető el. A „Fájlok újragenerálása” gombbal hozható létre újra.",
+    "unreadable": "A spoilerfájlt nem sikerült beolvasni."
+  },
+  "advanced": {
+    "title": "Eszközök",
+    "preview": "Randomizálási terv előnézete",
+    "checkAgain": "Játékfájlok újraellenőrzése",
+    "internalSeed": "Belső fő seed: {{seed}} – generálási profil: {{profile}}",
+    "files_one": "Fájlok: {{path}} ({{count}} fájl)",
+    "files_other": "Fájlok: {{path}} ({{count}} fájl)",
+    "detailsAria": "Részletek",
+    "nothing": "Még nincs mit megjeleníteni."
+  },
+  "plan": {
+    "title": "Folyamat előnézete",
+    "behaviorsAria": "A kiválasztott beállítások hatása",
+    "disabled": "letiltva"
+  },
+  "legal": {
+    "eyebrow": "NÉVJEGY ÉS JOGI TUDNIVALÓK",
+    "title": "Szabad szoftver a GPL-3.0-only licenc alatt",
+    "copyright": "Copyright © 2026 a DS1 Multi Randomizer közreműködői. A programhoz egyáltalán nem jár garancia. A GNU GPL 3. verziójának feltételei szerint terjeszthető és módosítható. A hozzá tartozó forráskód és a teljes licenc minden kiadáshoz mellékelve van.",
+    "disclaimer": "Ez egy nem hivatalos projekt, amelynek nincs köze a FromSoftware és a Bandai Namco Entertainment vállalatokhoz. Csak saját játéktelepítéssel használja, a módosított játékadatokkal pedig offline játsszon.",
+    "readLicense": "A GNU GPL v3 licenc elolvasása"
+  },
+  "nav": {
+    "label": "Navigáció",
+    "game": "Játék",
+    "transfer": "Beállítás átvitele",
+    "settings": "Program opciói",
+    "about": "Névjegy",
+    "version": "Verzió: {{version}}",
+    "saved": "Saját beállítások",
+    "transferNote": "Importálás / exportálás"
+  },
+  "basic": {
+    "output": {
+      "warning": "A fájl felfedheti a fontos tárgyak, főnökök és átjárók helyét. Csak akkor nyissa meg, ha tudni szeretné az eredményt."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Saját beállítások",
+      "note": "A jelenlegi beállítások. Exportálhatók, megoszthatók, vagy visszatérhetnek az ajánlott értékekre.",
+      "currentTitle": "Jelenlegi beállítások",
+      "explain": "A „Játék” nézetben látható beállítások a jelenlegi beállítások. A „Beállítás átvitele” nézetben szövegként exportálhatók, az ajánlott beállításokhoz pedig itt lehet visszatérni.",
+      "reset": "Visszatérés az ajánlott beállításokhoz",
+      "back": "Vissza a játékhoz",
+      "differenceTitle": "Előbeállítás vagy világkód?",
+      "presetTerm": "Előbeállítás",
+      "presetText": "Csak beállítások. Egy előbeállítás alkalmazása csak az opciókat módosítja, semmit nem hoz létre; minden ezt követő generálás új világot készít, új, véletlenszerű seeddel.",
+      "seedTerm": "Világkód",
+      "seedText": "Egy pontosan meghatározott világ: a beállítások és a seed együtt. A világkód betöltése átveszi a beállításait az opciókba, és azonnal ugyanazt a világot generálja."
+    },
+    "transfer": {
+      "title": "Beállítás átvitele",
+      "note": "A beállítások szövegként vihetők át számítógépek között, egy pontos világ pedig világkóddal osztható meg és tölthető be.",
+      "noSeed": "Az előbeállítás sosem tartalmaz seedet, ezért soha nem állít elő egy adott világot. Ehhez világkódot kell használni.",
+      "textTitle": "Beállítások szövegként"
+    },
+    "seed": {
+      "title": "Világkód",
+      "note": "Egy pontos világ megosztása vagy újralétrehozása.",
+      "currentTitle": "Jelenlegi világ",
+      "none": "Még nincs generált világ. Az első generálás után a világkódja itt jelenik meg.",
+      "loadTitle": "Világkód betöltése",
+      "loadExplain": "Illesszen be egy kódot. A kód beállításai átkerülnek a „Játék” nézet opcióiba, a világ pedig automatikusan generálódik (szükség esetén előbb az eredeti játék áll vissza).",
+      "whatTitle": "Mit tartalmaz a világkód",
+      "whatText": "A generálási profil, a fő seed és minden olyan beállítás, amely meghatároz egy világot. Nem tartalmazza a nyelvet, a megnyitott kategóriafület és a játék mappáját. Ugyanaz a kód ugyanazzal a generálási profillal ugyanazt a világot állítja elő."
+    },
+    "settings": {
+      "title": "Program opciói",
+      "note": "Nyelv és eszközök.",
+      "languageTitle": "Nyelv",
+      "languageNote": "A program nyelve. Sosem változtat meg egy világot, és nem része a világkódnak.",
+      "gameConveniencesTitle": "Játékkényelmi funkciók",
+      "gameConveniencesNote": "Helyi indítóbeállítások. Nem befolyásolják a világ generálását, a világkódokat sem.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Kell egy kis segítség az egész „git gud” dologhoz? Az új karakterek abszurdan erősen indulnak, így a randomizált világok a harci fejlődés miatti aggodalom nélkül felfedezhetők. Ez nem befolyásolja a randomizált világot és a világkódot.",
+      "skillIssueOverrideNote": "A Skill Issue Mode felülírja a kapott kezdő statisztikákat, felszerelést és tárgyakat (a következőket adja hozzá: Skull Lantern, Sunlight Maggot, Pinwheel maszkok, extra gyűrűk, valamint gyógyító és segédfogyasztható tárgyak halmai; mindez egyszer, az elején jár). A „Kasztok kezdő statisztikái”, a „Kezdő felszerelés” és a „Kezdő fegyvertípusok” opció megőrzi a mentett értékét."
+    },
+    "about": {
+      "title": "Névjegy",
+      "version": "Verzió: {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Beállításkategóriák",
+    "items": "Tárgyak",
+    "combat": "Ellenségek, főnökök",
+    "transitions": "Átjárók és köd",
+    "world": "Világ és eredmény",
+    "keys": "Kulcsok, haladás",
+    "extras": "Extrák"
+  },
+  "banner": {
+    "items": "A tárgyak, elhelyezésük és tartalmuk randomizálása.",
+    "combat": "A normál ellenségek, a helyükre kerülő ellenségek és a főnökök az arénákban.",
+    "transitions": "A területek közötti átjárók, a ködkapuk és a hozzájuk tartozó szabályok randomizálása.",
+    "world": "A világ általános szabályai, az eredmény generálása és előnézete.",
+    "keys": "Kulcstárgyak, a haladás feltételei és a feloldások.",
+    "progress": "Teljesítési feltételek, követelmények és a haladás logikája.",
+    "extras": "Extra opciók, kényelmi funkciók és nem szokványos módosítások."
+  },
+  "panels": {
+    "advancedTitle": "Haladó opciók",
+    "advancedNote": "További vezérlés és részletes szabályok.",
+    "changed_one": "Módosítva: {{count}}",
+    "changed_other": "Módosítva: {{count}}",
+    "combatRegular": "Normál ellenségek",
+    "combatBosses": "Főnökök",
+    "itemsWhat": "Randomizálandó elemek",
+    "transitionsGates": "Átjárók fajtái",
+    "worldOutput": "Eredmény és szabályok",
+    "worldSummary": "Jelenlegi világ",
+    "keysKeys": "Kulcstárgyak",
+    "keysProgress": "Haladás",
+    "extrasClassic": "Klasszikus opciók",
+    "extrasGame": "Játékmenet",
+    "nothingHere": "Jelenleg nincs itt beállítanivaló."
+  },
+  "reveal": {
+    "masterOff": "Az opciók megjelenítéséhez kapcsolja be ezt: „{{setting}}”.",
+    "blockedBy": "Még nem látható: {{reason}}",
+    "open": "Megnyitás: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Tipp",
+    "seedLabel": "Világkód: {{seed}}"
+  },
+  "history": {}
+}

@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "Dark Souls Remastered megtalálva",
+    "searching": "Dark Souls Remastered keresése…",
+    "checking": "Dark Souls Remastered ellenőrzése…",
+    "choose": "Több példány található a Dark Souls Remastered játékból",
+    "missing": "Nem sikerült automatikusan megtalálni a Dark Souls Remastered játékot.",
+    "problem": "A Dark Souls Remastered figyelmet igényel"
+  },
+  "problem": {
+    "notComplete": "Ez a mappa nem tűnik teljes Dark Souls Remastered telepítésnek. Ellenőrizze a játékfájlokat a Steam kliensben, vagy válasszon másik mappát.",
+    "notVerified": "A Dark Souls Remastered ellenőrzése nem sikerült. Ha más randomizáló programokat használt rajta, ellenőrizze a játékfájlokat a Steam kliensben, majd próbálja újra.",
+    "cannotCheck": "Nem sikerült ellenőrizni a Dark Souls Remastered játékot. Indítsa újra a programot, majd próbálja újra.",
+    "invalid": "Ez a mappa nem tűnik Dark Souls Remastered mappának.",
+    "no-snapshot": "A Dark Souls Remastered ellenőrzése folyamatban van.",
+    "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
+    "interrupted": "A játék egy korábbi módosítása megszakadt. A javításhoz használja a „Visszaállítás az eredetire” gombot.",
+    "modified": "Néhány játékfájlt egy másik eszköz módosított. Ellenőrizze a játékfájlokat a Steam kliensben, majd próbálja újra."
+  },
+  "useCopy": "A másolat használata itt: {{path}}",
+  "selectFolder": "Játékmappa kiválasztása",
+  "changeFolder": "Játékmappa módosítása",
+  "folderPlaceholder": "Írja be a Dark Souls Remastered mappáját, vagy használja a „Tallózás” gombot",
+  "folderLabel": "A Dark Souls Remastered mappája",
+  "browse": "Tallózás",
+  "useFolder": "Mappa használata",
+  "components": {
+    "checking": "A randomizálók ellenőrzése…",
+    "preparing": "A randomizálók előkészítése…",
+    "ready": "Minden randomizáló kész",
+    "readyNote": "Minden szükséges összetevő elérhető.",
+    "attention": "A randomizálók figyelmet igényelnek",
+    "retry": "Újrapróbálás"
+  }
+}

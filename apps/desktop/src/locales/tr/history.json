@@ -1,0 +1,51 @@
+{
+  "title": "Dünya geçmişi",
+  "empty": "Oluşturduğunuz randomize edilmiş dünyalar burada listelenir.",
+  "status": {
+    "generated": "Oluşturuldu",
+    "applied": "Uygulandı",
+    "restored": "Geri yüklendi"
+  },
+  "regenerate": "Dosyaları yeniden oluştur",
+  "regenerateHint": "Oluşturulan dosyalar temizlenmişti. Bu işlem aynı dünyayı yeniden oluşturur.",
+  "applyPlay": "Uygula / Oyna",
+  "restoreFirst": "Önce orijinal oyunu geri yükleyin.",
+  "viewSettings": "Ayarları görüntüle",
+  "viewSpoiler": "Spoiler dosyasını görüntüle",
+  "delete": "Geçmişten sil",
+  "detailsTitle": {
+    "settings": "Bu dünyanın ayarları",
+    "spoiler": "Spoiler dosyası"
+  },
+  "diagnostics": "Tanılama",
+  "clear": "Geçmişi temizle",
+  "removeOld": "Eski dünyaları kaldır",
+  "removeOldHint": "Eski oluşturma profilleriyle yapılmış dünyaları kaldırır (uygulanmış olan hariç).",
+  "appVersion": "sürüm {{version}}",
+  "appVersionUnknown": "sürüm bilinmiyor",
+  "buildHint": "Bu dünyanın oluşturulduğu uygulama sürümü ve oluşturma profili.",
+  "legacy": "Eski profil",
+  "legacyHint": "Bu dünya eski bir oluşturma profiliyle yapılmış. Seed kodu hâlâ geçerlidir ve aynı dünyayı yeniden oluşturur.",
+  "retired": "Kullanımdan kaldırılmış profil",
+  "retiredHint": "Bu dünya, 1.0.0 sürümünde kullanımdan kaldırılan bir oluşturma profiliyle yapılmış. Geçmişinizde kalır, hâlâ uygulanabilir veya geri yüklenebilir; ancak Seed kodu artık onu yeniden oluşturamaz.",
+  "regenerateRetired": "Bu dünyanın oluşturma profili 1.0.0 sürümünde kullanımdan kaldırıldı; bu yüzden yeniden oluşturulamaz.",
+  "deleteApplied": "Bu dünya oyuna uygulanmış durumda. Önce orijinal dosyaları geri yükleyin, sonra silin.",
+  "dialog": {
+    "cancel": "İptal",
+    "safety": "Bu işlem uygulamayı kaldırmaz, Dark Souls kayıtlarınızı değiştirmez ve kurulu oyun dosyalarına dokunmaz. Ortak veriler (orijinal dosyaların kopyası, dünya verileri, ayarlar) kalır.",
+    "clearTitle": "Geçmiş temizlensin mi?",
+    "clearBody": "Kaldırılacak geçmiş girdisi sayısı: {{count}}. Tanılama dosyaları da (oluşturulan paketler, spoiler, ipuçları ve manifest) bunlarla birlikte kaldırılır.",
+    "clearConfirm": "Girdileri kaldır: {{count}}",
+    "oldTitle": "Eski dünyalar kaldırılsın mı?",
+    "oldBody": "Eski oluşturma profillerine ait kaldırılacak girdi sayısı: {{count}}; tanılama dosyalarıyla birlikte. Geçerli profilin dünyaları kalır.",
+    "oldConfirm": "Girdileri kaldır: {{count}}",
+    "protected": "Uygulanmış dünya korunur (girdi sayısı: {{count}}); çünkü oyun şu anda onu kullanıyor ve geri yükleme ona ihtiyaç duyabilir.",
+    "orphans": "Başarısız veya yarıda kalmış oluşturmaların bıraktığı klasörler de kaldırılacak: {{count}}.",
+    "deleteTitle": "Bu dünya geçmişten silinsin mi?",
+    "deleteBody": "Bu girdi ve yalnızca bu dünyanın tanılama dosyaları (paket, spoiler, ipuçları) kaldırılacak. Diğer dünyalara dokunulmaz.",
+    "deleteConfirm": "Geçmişten sil",
+    "cleared": "Kaldırılan girdi: {{removed}}. Kalan: {{kept}}.",
+    "deleted": "Dünya geçmişten silindi.",
+    "failed": "Silinemedi. Hiçbir şey değiştirilmedi."
+  }
+}

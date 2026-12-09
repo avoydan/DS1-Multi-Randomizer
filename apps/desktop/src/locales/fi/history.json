@@ -1,0 +1,51 @@
+{
+  "title": "Luontihistoria",
+  "empty": "Satunnaistetut maailmat näkyvät tässä luettelossa.",
+  "status": {
+    "generated": "Luotu",
+    "applied": "Asennettu peliin",
+    "restored": "Palautettu"
+  },
+  "regenerate": "Luo tiedostot uudelleen",
+  "regenerateHint": "Luodut tiedostot on siivottu pois. Tämä luo saman maailman uudelleen.",
+  "applyPlay": "Asenna / Pelaa",
+  "restoreFirst": "Palauta ensin alkuperäinen peli.",
+  "viewSettings": "Näytä asetukset",
+  "viewSpoiler": "Näytä spoilertiedosto",
+  "delete": "Poista historiasta",
+  "detailsTitle": {
+    "settings": "Tämän maailman asetukset",
+    "spoiler": "Spoilertiedosto"
+  },
+  "diagnostics": "Diagnostiikka",
+  "clear": "Tyhjennä historia",
+  "removeOld": "Poista vanhat maailmat",
+  "removeOldHint": "Poistaa vanhemmilla luontiprofiileilla tehdyt maailmat (paitsi asennetun).",
+  "appVersion": "versio {{version}}",
+  "appVersionUnknown": "versio tuntematon",
+  "buildHint": "Ohjelman versio ja luontiprofiili, joilla tämä maailma tehtiin.",
+  "legacy": "Vanhempi profiili",
+  "legacyHint": "Tämä maailma tehtiin vanhemmalla luontiprofiililla. Sen siemenkoodi on yhä voimassa ja luo saman maailman uudelleen.",
+  "retired": "Käytöstä poistettu profiili",
+  "retiredHint": "Tämä maailma tehtiin luontiprofiililla, joka poistettiin käytöstä versiossa 1.0.0. Maailma pysyy historiassa, ja sen voi yhä asentaa peliin tai palauttaa, mutta sen siemenkoodi ei enää voi luoda sitä uudelleen.",
+  "regenerateRetired": "Tämän maailman luontiprofiili poistettiin käytöstä versiossa 1.0.0, joten maailmaa ei voi luoda uudelleen.",
+  "deleteApplied": "Tämä maailma on asennettu peliin. Palauta ensin alkuperäiset tiedostot ja poista maailma sitten.",
+  "dialog": {
+    "cancel": "Peruuta",
+    "safety": "Tämä ei poista ohjelmaa, ei muuta Dark Souls -tallennuksia eikä muuta pelin tiedostoja. Yhteiset tiedot (alkuperäisten tiedostojen kopio, pelimaailman data, asetukset) säilyvät.",
+    "clearTitle": "Tyhjennetäänkö historia?",
+    "clearBody": "Poistettavia historiamerkintöjä: {{count}}. Niiden diagnostiikkatiedostot poistuvat mukana (luodut paketit, spoileri, vihjeet ja manifesti).",
+    "clearConfirm": "Poista merkinnät: {{count}}",
+    "oldTitle": "Poistetaanko vanhat maailmat?",
+    "oldBody": "Poistettavia vanhempien luontiprofiilien merkintöjä: {{count}} diagnostiikkatiedostoineen. Nykyisen profiilin maailmat säilyvät.",
+    "oldConfirm": "Poista merkinnät: {{count}}",
+    "protected": "Asennettu maailma säilytetään (merkintöjä: {{count}}), koska peli käyttää sitä nyt ja palautus voi tarvita sitä.",
+    "orphans": "Epäonnistuneiden tai keskeytyneiden luontien jättämät kansiot poistetaan myös: {{count}}.",
+    "deleteTitle": "Poistetaanko tämä maailma historiasta?",
+    "deleteBody": "Tämä merkintä ja tämän yhden maailman diagnostiikkatiedostot (paketti, spoileri, vihjeet) poistetaan. Muihin maailmoihin ei kosketa.",
+    "deleteConfirm": "Poista historiasta",
+    "cleared": "Merkintöjä poistettu: {{removed}}. Jäljellä: {{kept}}.",
+    "deleted": "Maailma poistettu historiasta.",
+    "failed": "Poistaminen ei onnistunut. Mitään ei muutettu."
+  }
+}

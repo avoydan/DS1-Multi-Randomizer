@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Spiega: {{name}}",
+    "panelTitle": "Informazioni su questa opzione",
+    "panelEmpty": "Passa il mouse sul ? accanto a un’opzione per una breve spiegazione, oppure cliccalo per quella completa.",
+    "close": "Chiudi",
+    "what": "Cosa fa?",
+    "affects": "Su cosa influisce?",
+    "limits": "Limiti e dipendenze",
+    "example": "Esempio",
+    "important": "Importante",
+    "choices": "Scelte",
+    "evidencePartial": "Basato su come il codice del randomizer della nebbia tratta questa opzione; l’effetto esatto nel gioco non è stato osservato qui.",
+    "selected": "Selezionata",
+    "unavailable": "Non disponibile",
+    "jumpToSetting": "Vai a: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Attiva “Randomizzazione degli oggetti” per modificare questa opzione.",
+    "enemiesOff": "Attiva “Randomizzazione dei nemici” per modificare questa opzione.",
+    "regularEnemiesOff": "Attiva “Nemici comuni” per modificare questa opzione.",
+    "bossesOff": "Attiva “Randomizzazione dei boss” per modificare questa opzione.",
+    "fogOff": "Attiva “Randomizzazione di passaggi e nebbia” per modificare questa opzione.",
+    "needsWorldItems": "Attiva “Oggetti sparsi per le mappe” per modificare questa opzione.",
+    "needsSoulPool": "Richiede almeno una tra: “Oggetti sparsi per le mappe”, “Doni degli NPC”, “Drop dei nemici”.",
+    "needsStartingEquipment": "Attiva “Equipaggiamento iniziale” per modificare questa opzione.",
+    "needsKeyPlacement": "Scegli un “Posizionamento delle chiavi” diverso da “Originale” per modificare questa opzione.",
+    "racePlusFair": "Race Mode + è sempre “Equa”.",
+    "samplingOnly": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”.",
+    "needsCurve": "Usata solo quando “Corrispondenza della difficoltà” è una delle modalità con difficoltà comparabile.",
+    "needsRoamingMode": "Imposta “Sostituisci i nemici comuni con” su “Solo boss” oppure “Boss o nemici comuni”.",
+    "needsBothNormalMode": "Imposta “Sostituisci i nemici comuni con” su “Boss o nemici comuni”.",
+    "needsBossDraw": "Imposta “Sostituzione dei boss” su “Boss casuali” oppure “Boss o nemici comuni”.",
+    "needsBossBothMode": "Imposta “Sostituzione dei boss” su “Boss o nemici comuni”.",
+    "needsNormalEnemiesMode": "Imposta “Sostituisci i nemici comuni con” su “Solo nemici comuni” oppure “Boss o nemici comuni”.",
+    "customPoolActive": "Non disponibile insieme a un pool di nemici personalizzato.",
+    "dlcWithFog": "Il randomizer della nebbia include sempre le aree DLC, quindi questa opzione resta attiva finché il randomizer è attivo.",
+    "warnKeysNeedWorldItems": "“Posizionamento delle chiavi” richiede “Oggetti sparsi per le mappe”: attiva quell’opzione, altrimenti il mondo non può essere creato.",
+    "warnRandomStart": "Un inizio casuale richiede che le porte di nebbia comuni o quelle dei boss siano randomizzate."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Sposta gli oggetti: ciò che si trova nelle mappe e, se attivati, doni, drop e merce dei negozi.",
+        "what": "L’interruttore principale di tutto ciò che riguarda gli oggetti. Quando è disattivato, nessun oggetto viene spostato e nessuna opzione sugli oggetti ha effetto.",
+        "affects": "Oggetti nelle mappe, doni degli NPC, drop dei nemici, negozi, classi ed equipaggiamento iniziali, abiti degli NPC, posizionamento delle chiavi e difficoltà degli oggetti.",
+        "limits": "Ha effetto solo insieme ad almeno una delle opzioni sottostanti. “Posizionamento delle chiavi” richiede anche “Oggetti sparsi per le mappe”."
+      },
+      "worldItems": {
+        "short": "Mescola ciò che si trova a terra, nei forzieri e sui cadaveri.",
+        "what": "Il contenuto degli oggetti raccoglibili collocati nelle mappe (ciò che si raccoglie da terra, dai forzieri e dai cadaveri) viene mescolato tra quei punti, quindi l’oggetto che si trova in un certo punto di solito non è quello che il gioco originale vi colloca.",
+        "affects": "Ogni oggetto raccoglibile nelle mappe, tranne quelli da cui dipende la storia (che restano al loro posto a meno che “Posizionamento delle chiavi” sia attivo). Non cambia ciò che danno gli NPC, ciò che lasciano cadere i nemici né ciò che vendono i negozi: hanno opzioni proprie.",
+        "limits": "“Posizionamento delle chiavi”, “Set di armatura divisi” e le opzioni sulle anime richiedono questa opzione.",
+        "example": "I Teschi esca che si trovano nella Chiesa dei Non Morti potrebbero comparire invece negli Archivi del Duca."
+      },
+      "progressionLogic": {
+        "short": "Mantiene il dono del Ricettacolo dei Lord, il dono della Chiave del sigillo e gli articoli dei negozi legati alla storia dove li mette il gioco.",
+        "what": "Finché i doni degli NPC o i negozi sono mescolati, i due doni da cui dipende la storia (il Ricettacolo dei Lord di Gwynevere e la Chiave del sigillo) non vengono aggiunti al pool di oggetti, e gli articoli dei negozi sbloccati da un evento della storia restano dove sono. Un elenco fisso di articoli sicuri, come l’Umanità, viene comunque mescolato.",
+        "affects": "Solo i pool dei doni degli NPC e dei negozi.",
+        "limits": "Non fa nulla quando “Doni degli NPC” e “Negozi” sono entrambi disattivati. Non è ciò che mette al sicuro le chiavi nelle mappe: se ne occupano le regole per gli oggetti raccoglibili nelle mappe e “Posizionamento delle chiavi”."
+      },
+      "npcGifts": {
+        "short": "Aggiunge al pool di oggetti ciò che gli NPC consegnano.",
+        "what": "Gli oggetti che gli NPC consegnano (una ventina di doni) entrano nel pool di oggetti: un NPC può dare un oggetto diverso e il dono originale può comparire altrove.",
+        "affects": "I doni che gli NPC fanno tramite dialoghi o eventi.",
+        "limits": "Il Ricettacolo dei Lord e la Chiave del sigillo restano come sono finché “Proteggi doni e articoli di progressione” è attivo."
+      },
+      "enemyDrops": {
+        "short": "Aggiunge al pool di oggetti ciò che i nemici lasciano cadere quando muoiono.",
+        "what": "Gli oggetti che i nemici possono lasciare cadere entrano nel pool di oggetti: uccidere un nemico può dare un oggetto diverso e il drop originale può comparire altrove.",
+        "affects": "I drop di oggetti dei nemici (non le anime che danno).",
+        "limits": "Questa opzione non cambia la probabilità di un drop. Per quello usa “Drop garantiti dei nemici”."
+      },
+      "guaranteedDrops": {
+        "short": "Fa sì che i nemici con una tabella di drop lascino sempre uno dei suoi oggetti.",
+        "what": "Le probabilità degli oggetti di ogni drop di nemico nel gioco vengono portate a un totale del 100%, quindi un nemico con una tabella di drop non lascia mai nulla.",
+        "affects": "Ogni tabella di drop dei nemici, che “Drop dei nemici” sia attivo o no. Non cambia quali oggetti ci sono nelle tabelle.",
+        "limits": "Richiede “Randomizzazione degli oggetti” attiva."
+      },
+      "shops": {
+        "short": "Aggiunge al pool di oggetti la merce dei negozi degli NPC.",
+        "what": "La merce e l’equipaggiamento venduti dai mercanti NPC entrano nel pool di oggetti: un negozio può vendere altro e ciò che vendeva può comparire altrove. Frecce, dardi e oggetti da lancio restano nella merce dei negozi.",
+        "affects": "Gli inventari dei mercanti.",
+        "limits": "Gli articoli sbloccati da eventi della storia restano finché “Proteggi doni e articoli di progressione” è attivo. Con i contenuti DLC disattivati, i mercanti del DLC non vengono toccati."
+      },
+      "startingClass": {
+        "short": "Dà a ogni classe le statistiche iniziali di un’altra classe.",
+        "what": "Le statistiche iniziali (livello e attributi) delle classi vengono mescolate tra le classi, così nessuna mantiene le proprie.",
+        "affects": "Le statistiche iniziali alla scelta di una classe. L’equipaggiamento è un’opzione separata.",
+        "limits": "Richiede “Randomizzazione degli oggetti” attiva.",
+        "example": "Il Guerriero potrebbe iniziare con gli attributi dello Stregone."
+      },
+      "startingEquipment": {
+        "short": "Dà a ogni classe armi e armature iniziali casuali.",
+        "what": "Ogni classe riceve altre armi (un’arma nella mano principale e un oggetto nella mano sinistra; Cacciatori, Stregoni, Piromanti e Chierici anche un oggetto speciale) e altri quattro pezzi d’armatura. Le armi vengono scelte in modo che la classe possa usarle con le statistiche che si ritrova, e le armature non si ripetono mai tra le classi.",
+        "affects": "L’equipaggiamento iniziale di tutte le classi (che si raccoglie nel Rifugio dei Non Morti).",
+        "limits": "Il tipo di armi dipende da “Tipi di armi iniziali”. Funziona con o senza “Statistiche della classe iniziale”.",
+        "example": "Il Guerriero potrebbe iniziare con armi e armature diverse da quelle abituali."
+      },
+      "startingItems": {
+        "short": "Sceglie quali armi e scudi può contenere l’equipaggiamento iniziale.",
+        "what": "Usata solo quando “Equipaggiamento iniziale” è attivo. Decide quanto può essere impegnativa l’arma della mano principale (ciò che la classe può impugnare a una o a due mani con la propria Forza) e se la mano sinistra tiene uno scudo o può tenere un’arma.",
+        "affects": "Le armi e gli scudi scelti per l’equipaggiamento iniziale delle classi.",
+        "limits": "Disattivata finché “Equipaggiamento iniziale” non è attivo: da sola non cambia nulla.",
+        "choices": {
+          "shield-1h": "Arma principale utilizzabile a una mano con la Forza della classe e uno scudo nella mano sinistra.",
+          "shield-2h": "L’arma principale può richiedere due mani (fino a 1,5 volte la Forza della classe) e uno scudo nella mano sinistra.",
+          "mixed-pool": "Come sopra, ma la mano sinistra può tenere qualsiasi arma che la classe sappia usare, non solo uno scudo."
+        }
+      },
+      "keyPlacement": {
+        "short": "Decide se le chiavi necessarie per avanzare vengono spostate.",
+        "what": "Le chiavi sono gli oggetti di cui il gioco ha bisogno per avanzare (per esempio la Chiave dei sotterranei, la Chiave universale e il Cimiero di Artorias). Le modalità le spostano in altri punti di raccolta e controllano il risultato, così ogni area resta raggiungibile e l’Altare del Legame del Fuoco può essere raggiunto.",
+        "affects": "Il posizionamento degli oggetti chiave. “Difficoltà degli oggetti”, “Posizionamento del Ricettacolo dei Lord” e “Posizionamento delle Anime di lord” si basano su di esso.",
+        "limits": "Richiede “Oggetti sparsi per le mappe”. Race Mode + è sempre “Equa”. Con il randomizer della nebbia attivo, Race Mode + viene generato come Race Mode.",
+        "choices": {
+          "vanilla": "Ogni chiave resta dove la mette il gioco.",
+          "shuffled": "Le chiavi passano ad altri punti di raccolta; un controllo di sicurezza mantiene il mondo completabile.",
+          "race": "Come “Mescolato”, ma chiavi e tizzoni si trovano solo nelle ricompense dei boss, nei forzieri e nei punti in cui normalmente ci sono le chiavi. Ideale per le gare.",
+          "race-plus": "Come Race Mode, ma il mondo può richiedere skip e glitch (lo skip del Demone Capra, lo skip del sigillo…); senza di essi si può rimanere bloccati."
+        }
+      },
+      "lordvessel": {
+        "short": "Sposta il Ricettacolo dei Lord in un altro punto di raccolta.",
+        "what": "Il Ricettacolo dei Lord entra nel mescolamento delle chiavi: si trova in un altro punto di raccolta nelle mappe, mentre Gwynevere consegna al suo posto un altro oggetto del pool. L’Altare del Legame del Fuoco richiede comunque il Ricettacolo dei Lord nell’inventario.",
+        "affects": "Il Ricettacolo dei Lord e il dono di Gwynevere.",
+        "limits": "Richiede un “Posizionamento delle chiavi” diverso da “Originale”. Non c’entra con le porte di nebbia dorate del randomizer della nebbia."
+      },
+      "lordSouls": {
+        "short": "Sposta le quattro Anime di lord in altri punti di raccolta.",
+        "what": "Le quattro Anime di lord (Culla del Caos, Nito, Seath e i Quattro Re) entrano nel mescolamento delle chiavi e si possono trovare altrove. Sono ricompense dei boss, quindi gli scontri con i boss restano dove sono.",
+        "affects": "I punti di raccolta delle Anime di lord e gli oggetti che si trovano lì al loro posto.",
+        "limits": "Richiede un “Posizionamento delle chiavi” diverso da “Originale”. Non c’entra con “Richiedi le Anime di lord” del randomizer della nebbia."
+      },
+      "difficulty": {
+        "short": "Quanto gli oggetti migliori vengono tenuti lontani dai luoghi facili.",
+        "what": "Decide soltanto quale tra i punti consentiti un oggetto preferisce; non può mai rendere un mondo impossibile da completare. “Equa” mette gli oggetti ovunque con uguale probabilità. “Ingiusta” tiene gli oggetti desiderabili fuori dalla vista. “Molto ingiusta” li nasconde e di rado li mette nelle prime aree. DS1TR valuta oggetti e luoghi con regole proprie ricavate dai dati del gioco, quindi approssima lo strumento originale.",
+        "affects": "Dove vengono collocati gli oggetti nei pool che hai attivato (mappe, doni, drop, negozi).",
+        "limits": "Race Mode + è sempre “Equa”.",
+        "choices": {
+          "fair": "Gli oggetti hanno la stessa probabilità di essere collocati ovunque.",
+          "unfair": "Gli oggetti desiderabili non vengono collocati in bella vista.",
+          "very-unfair": "Gli oggetti desiderabili sono nascosti e di rado si trovano nelle prime aree."
+        }
+      },
+      "soulItems": {
+        "short": "Cosa succede alle anime e alle anime dei boss come oggetti.",
+        "what": "Le anime che si possono raccogliere (Anima di non morto perduto e così via) e le anime dei boss sono anch’esse oggetti. Normalmente vengono mescolate come qualsiasi altro oggetto.",
+        "affects": "Le anime tra gli oggetti dei pool che hai attivato (mappe, doni, drop).",
+        "limits": "Richiede almeno una tra: “Oggetti sparsi per le mappe”, “Doni degli NPC”, “Drop dei nemici”.",
+        "choices": {
+          "shuffled": "Le anime vengono mescolate come qualsiasi altro oggetto.",
+          "replaced": "Le anime minori (da Anima di non morto perduto ad Anima di un grande eroe) diventano altri consumabili prima del mescolamento.",
+          "transposed": "Le anime dei boss entrano nel pool e ognuna ha il 75% di probabilità di diventare un’arma ricavata da quell’anima."
+        }
+      },
+      "fashionSouls": {
+        "short": "Attivo: i pezzi d’armatura si trovano separati. Disattivo: i set d’armatura completi restano uniti.",
+        "what": "Attivo: ogni pezzo d’armatura viene mescolato per conto proprio, quindi un set può finire sparso in molti punti. Disattivo: i normali set d’armatura trovati nelle mappe vengono scambiati come set completi tra i punti che contengono un set.",
+        "affects": "L’armatura trovata nelle mappe.",
+        "limits": "Richiede “Oggetti sparsi per le mappe”. Cambia anche il modo in cui vengono mescolati gli abiti degli NPC quando “Abiti degli NPC” è attivo.",
+        "example": "Disattivo: l’Abito antiquato, i Guanti antiquati e la Gonna antiquata, che si trovano insieme nel Giardino Radiceoscura, restano insieme come un unico set in un altro punto."
+      },
+      "laundromat": {
+        "short": "Gli NPC indossano pezzi d’armatura che indossano altri NPC.",
+        "what": "I personaggi NPC indossano pezzi d’armatura che altri NPC già indossano, invece dei loro set abituali. Cambiano solo l’aspetto e le statistiche dell’armatura. Con “Set di armatura divisi” disattivato ogni NPC indossa un set completo; se è attivo, i pezzi vengono mescolati. Le versioni ridotte a esseri vuoti mantengono il loro aspetto.",
+        "affects": "L’aspetto degli NPC. Nulla di ciò che si può raccogliere cambia.",
+        "limits": "Richiede “Randomizzazione degli oggetti” attiva."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Sostituisce i nemici presenti nelle mappe con altri nemici e boss.",
+        "what": "L’interruttore principale di tutto ciò che riguarda nemici e boss. Quando è disattivato, nessun nemico né boss viene modificato.",
+        "affects": "Nemici comuni, boss e tutte le loro opzioni.",
+        "limits": "“Randomizzazione dei boss” è un interruttore separato, sotto di questo."
+      },
+      "regular": {
+        "short": "Sostituisce i nemici comuni con altri nemici.",
+        "what": "I nemici comuni (non boss) vengono sostituiti in base al metodo di posizionamento e alle opzioni sottostanti.",
+        "affects": "Ogni nemico comune del gioco.",
+        "limits": "Richiede “Randomizzazione dei nemici” attiva."
+      },
+      "scaling": {
+        "short": "Quanto è forte un nemico sostituito.",
+        "what": "Quando un nemico viene sostituito, decide se il nuovo nemico mantiene la propria salute e il proprio danno o assume quelli del nemico che ha sostituito.",
+        "affects": "I moltiplicatori di salute e danno dei nemici sostituiti.",
+        "limits": "Richiede “Randomizzazione dei nemici” attiva.",
+        "choices": {
+          "vanilla": "Il nuovo nemico mantiene la propria forza, quindi un nemico forte può trovarsi in un’area iniziale.",
+          "area": "Il nuovo nemico assume la forza del nemico che si trovava lì prima.",
+          "progressive": "In questa versione è identica a “Per area” (i file di gioco generati sono identici byte per byte)."
+        }
+      },
+      "algorithm": {
+        "short": "Come vengono scelti i sostituti.",
+        "what": "“Scegli un sostituto per ogni posizione”: ogni posizione di nemico sceglie in modo indipendente un sostituto compatibile; questo attiva probabilità di sostituzione, corrispondenza, difficoltà, sostituzione per tipo, pool personalizzato e opzioni dei boss, e un tipo può ripetersi. “Mescola i nemici esistenti”: il metodo classico, che mescola tra le posizioni i nemici esistenti mantenendone il numero; riproduce i vecchi seed.",
+        "affects": "Tutte le opzioni delle sezioni dei nemici e dei boss che richiedono il metodo di posizionamento.",
+        "limits": "Cambiarlo riporta le opzioni che ne dipendono ai valori abituali per quel metodo.",
+        "choices": {
+          "sampling-v1": "Ogni posizione sceglie in modo indipendente un sostituto compatibile (consigliato). Attiva le opzioni sottostanti.",
+          "permutation-v1": "Mescola i nemici esistenti tra le posizioni, mantenendone il numero. Riproduce i vecchi seed."
+        }
+      },
+      "replacementChance": {
+        "short": "Quanto è probabile che ogni posizione di nemico venga sostituita.",
+        "what": "La probabilità che una posizione di nemico comune partecipi alla sostituzione. Viene decisa una volta per ogni posizione (una volta per ogni tipo con “Sostituisci per tipo”), prima di ogni altra cosa, e non dipende da ciò che la posizione riceverebbe. Il 100% significa che ogni posizione partecipa; se poi cambia o no dipende dalle altre opzioni (con “Solo boss” una posizione resta com’è solo quando un boss non può starci). I grandi nemici comuni (Titanite Demon, Drake, Bounding Demon, le hydra e la Mass of Souls) partecipano con la stessa probabilità, ciascuno come una sola posizione insieme a tutte le sue parti; allo 0% nessuno di loro cambia.",
+        "affects": "Quanti nemici comuni restano come nel gioco originale.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”. Il limite di 30 modelli di nemici per mappa non peggiora mai."
+      },
+      "normalReplacement": {
+        "short": "Cosa ricevono le posizioni dei nemici comuni.",
+        "what": "Decide cosa riceve una posizione di nemico comune che partecipa (vedi “Probabilità di sostituzione”): solo nemici comuni, solo boss, oppure l’uno o l’altro. Un boss in una posizione comune si aggira per le mappe come un nemico comune (un boss errante): non ha barra della salute, porta di nebbia né ricompensa dello scontro, e lascia solo una parte delle sue anime (“Anime dei boss erranti”). I boss che hanno bisogno di una propria arena (Culla del Caos, Scarica infinita, Gwendolin il Sole Oscuro, Gwyn) e i boss composti da più corpi non compaiono mai lì.",
+        "affects": "Le posizioni dei nemici comuni, compresi i grandi nemici comuni come i Titanite Demon e i Drake. Le opzioni dei boss erranti ne dipendono.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”. Con “Solo boss” una posizione resta com’è, e non riceve mai un nemico comune al suo posto, soltanto quando un boss non può starci: la posizione è protetta (alcuni nemici passivi, scriptati o fantasma), il nemico è grande e composto da più parti (le hydra, i Gargoyle di Anor Londo, l’Hellkite del ponte, la Mass of Souls), “Dimensione dei sostituti” è “Solo dove ci stanno” e nessun boss ci sta, il Rifugio dei Non Morti con una modalità di corrispondenza che prevede il Rifugio facile, le regole di corrispondenza o “Niente sostituzione con lo stesso tipo” non lasciano alcun boss, oppure la mappa caricherebbe più di una trentina di modelli diversi (i boss già presenti nella mappa vengono riutilizzati, quindi di rado è un problema). Non c’è alcun limite al numero di boss in una mappa e lo stesso boss può comparire molte volte.",
+        "choices": {
+          "none": "Le posizioni dei nemici comuni non vengono sostituite, e nemmeno quelle dei grandi nemici (Titanite Demon, Drake, Bounding Demon, hydra, Mass of Souls).",
+          "normals": "Partecipano solo i nemici comuni (la sostituzione abituale).",
+          "bosses": "Ogni nemico comune selezionato per la sostituzione riceve un boss, tanti quante sono le posizioni, lo stesso boss tutte le volte che capita. Una posizione che non può accogliere un boss in sicurezza resta com’è.",
+          "both": "Ogni posizione che partecipa riceve un boss con la probabilità impostata nella sezione dei boss, altrimenti un nemico comune. Al 100% a ogni posizione che partecipa viene offerto un boss; una posizione che non può accoglierne uno mantiene il nemico comune scelto per essa."
+        }
+      },
+      "fit": {
+        "short": "Se un sostituto può essere più grande della posizione in cui si trova.",
+        "what": "“Solo dove ci stanno” non mette mai un nemico in una posizione più piccola del nemico stesso; con “Solo boss” una posizione troppo piccola per qualsiasi boss resta com’è. “Ovunque” consente qualsiasi dimensione, con un rischio maggiore che i nemici compenetrino le pareti o rimangano bloccati.",
+        "affects": "Quali sostituti può accogliere una posizione.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”.",
+        "choices": {
+          "fits": "Un sostituto non è mai più grande della posizione.",
+          "anywhere": "Qualsiasi dimensione può stare ovunque.",
+          "anywhere-except-npcs": "Per i nemici comuni equivale a “Ovunque” (cambia solo per le posizioni degli NPC, che non vengono mai sostituite)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Se i sostituti seguono la difficoltà del luogo.",
+        "what": "Curva di difficoltà: un nemico comune viene sostituito da uno di difficoltà comparabile (quanto può differire lo decide il rigore). Casuale: qualsiasi nemico ovunque. Rifugio facile (un modificatore delle due modalità precedenti): le posizioni comuni del Rifugio dei Non Morti ricevono solo i candidati più facili, mentre ogni altra mappa segue la modalità con cui è combinato. I boss non sono mai tra i candidati più facili, quindi con “Solo boss” il Rifugio dei Non Morti resta com’è (e non riceve nemmeno nemici comuni). DS1TR ricava le classi di difficoltà dalle aree e dalla salute dei nemici, quindi approssimano quelle originali.",
+        "affects": "Quale nemico può stare dove.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”.",
+        "choices": {
+          "curve-easy-asylum": "Difficoltà comparabile, e solo i nemici più facili nel Rifugio.",
+          "curve": "Difficoltà comparabile ovunque.",
+          "random-easy-asylum": "Qualsiasi nemico ovunque, tranne che il Rifugio riceve solo i più facili.",
+          "random": "Qualsiasi nemico ovunque, anche nel Rifugio."
+        }
+      },
+      "strictness": {
+        "short": "Quanto un sostituto può allontanarsi dalla difficoltà originale.",
+        "what": "Usata dalle modalità con curva di difficoltà. Rigoroso: per lo più la stessa classe di difficoltà, i nemici più difficili sono rari. Un po’ flessibile: i nemici più difficili compaiono più spesso. Molto flessibile: qualsiasi difficoltà può comparire ovunque.",
+        "affects": "La difficoltà dei nemici in ogni area.",
+        "limits": "Usata solo con una modalità con curva di difficoltà.",
+        "choices": {
+          "strict": "Per lo più la stessa difficoltà; quelli più difficili sono rari.",
+          "loose": "I nemici più difficili compaiono più spesso.",
+          "very-loose": "Qualsiasi difficoltà può comparire ovunque."
+        }
+      },
+      "typeReplacement": {
+        "short": "Sostituisce tutti i nemici di un tipo in una mappa con lo stesso nuovo tipo.",
+        "what": "“Stessa sostituzione per ogni tipo”: ogni nemico di un tipo in una mappa (ogni essere vuoto nella Chiesa dei Non Morti) diventa lo stesso nuovo tipo, e due tipi nella stessa mappa non ricevono mai la stessa sostituzione. La probabilità di sostituzione si applica poi al tipo. Con i boss in posizioni comuni, questa modalità dà lo stesso boss a ogni nemico di un tipo; l’eccezione lascia che ogni posizione estragga il proprio boss.",
+        "affects": "Quanto appaiono uniformi i nemici di una mappa.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”.",
+        "example": "Tutti gli esseri vuoti della Chiesa dei Non Morti diventano Balder Knight.",
+        "choices": {
+          "enabled": "Tutti i nemici di un tipo in una mappa ricevono lo stesso sostituto.",
+          "enabled-except-roaming-bosses": "Come “Stessa sostituzione per ogni tipo”, ma ogni posizione che riceve un boss errante estrae il proprio boss.",
+          "disabled": "Ogni posizione viene sostituita in modo indipendente."
+        }
+      },
+      "customPool": {
+        "short": "Limita quali nemici possono essere usati come sostituti.",
+        "what": "Scegli i nemici comuni che il sistema di campionamento può collocare. I nemici non selezionati non vengono mai rimossi dalle loro posizioni; semplicemente non vengono usati come sostituti altrove.",
+        "affects": "Il pool dei candidati sostituti per i nemici comuni.",
+        "limits": "Usata solo con il metodo di posizionamento “Scegli un sostituto per ogni posizione”. Scegliere un pool personalizzato disattiva “NPC ostili”."
+      },
+      "bosses": {
+        "short": "Sostituisce i boss con altri boss.",
+        "what": "I boss vengono sostituiti in base a “Sostituzione dei boss”. Alcuni scontri con i boss (i draghi, i boss composti da più corpi) vengono scambiati solo come interi gruppi.",
+        "affects": "Ogni scontro con un boss.",
+        "limits": "Richiede “Randomizzazione dei nemici” attiva."
+      },
+      "bossReplacement": {
+        "short": "Come vengono riempite le arene dei boss.",
+        "what": "“Mescola tra le arene” scambia i boss tra le arene dei boss. “Boss casuali” lascia che ogni arena di un boss a corpo singolo estragga il proprio sostituto, quindi un boss può comparire più di una volta. Le due opzioni con nemici comuni lasciano che un nemico comune faccia da corpo a tre dei primi scontri (Demone del Rifugio, Demone del Toro, Demone Capra): lo scontro resta quello del boss (la sua barra della salute e il suo nome, la sua porta di nebbia, ciò che sblocca e le sue ricompense) e il nemico comune non torna mai.",
+        "affects": "Quale boss o nemico compare in ogni arena di boss. I draghi, Seath, Priscilla, il Guardiano del Santuario, i Gargoyle della campana e il Demone centipede mantengono il mescolamento classico.",
+        "limits": "Richiede “Randomizzazione dei boss” e il metodo di posizionamento “Scegli un sostituto per ogni posizione”. Gwyn segue “Gwyn, Lord dei Tizzoni, come boss sostitutivo”.",
+        "choices": {
+          "classic": "I boss vengono mescolati tra le arene, come nelle versioni precedenti.",
+          "bosses": "Ogni arena estrae il proprio boss; un boss può comparire più di una volta.",
+          "normals": "I tre primi scontri ricevono un nemico comune come corpo; ogni altro boss resta se stesso.",
+          "both": "Quei tre scontri possono ricevere un nemico comune; ogni altra arena riceve un boss casuale."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Quanto spesso un’arena di boss supportata riceve un nemico comune invece di un boss.",
+        "what": "Controlla la probabilità che un’arena di boss idonea riceva un nemico comune invece di un boss randomizzato.",
+        "affects": "Solo gli scontri supportati con Demone del Rifugio, Demone del Toro e Demone Capra. Le altre arene di boss ricevono comunque boss randomizzati.",
+        "important": "Anche quando compare un nemico comune, lo scontro funziona comunque come uno scontro con un boss, comprese le meccaniche pertinenti dell’arena.",
+        "limits": "Richiede che la modalità di sostituzione dei boss ammetta sia boss sia nemici comuni (“Sostituzione dei boss” impostato su “Boss o nemici comuni”).",
+        "example": "Al 10%, ogni arena di boss supportata ha il 10% di probabilità di ricevere un nemico comune e il 90% di ricevere un boss randomizzato."
+      },
+      "uniqueBosses": {
+        "short": "Ogni boss viene usato una volta prima che un boss compaia una seconda volta.",
+        "what": "Ogni boss del pool viene collocato una volta prima che un boss venga usato di nuovo.",
+        "affects": "I boss estratti per le arene dei boss.",
+        "limits": "Richiede “Sostituzione dei boss” impostato su “Boss casuali” oppure “Boss o nemici comuni”."
+      },
+      "bossChanceNormal": {
+        "short": "Quanto spesso una posizione di nemico comune riceve un boss invece di un nemico comune.",
+        "what": "Controlla la probabilità che una posizione di nemico comune riceva un boss invece di un altro nemico comune.",
+        "affects": "Le posizioni dei nemici comuni.",
+        "limits": "Richiede la modalità che consente di sostituire i nemici comuni con boss o con nemici comuni (“Sostituisci i nemici comuni con” impostato su “Boss o nemici comuni”). La percentuale è una probabilità, non una proporzione finale garantita: dimensione, difficoltà e limiti dei modelli possono impedire alcune sostituzioni.",
+        "example": "Al 10%, ogni posizione idonea di nemico comune ha il 10% di probabilità di ricevere un boss. Altrimenti viene scelto un nemico comune."
+      },
+      "roamingSouls": {
+        "short": "Quante anime dà un boss errante.",
+        "what": "La quota delle anime che un boss dà nella propria arena e che lascia quando si trova in una posizione di nemico comune.",
+        "affects": "Le anime lasciate dai boss erranti.",
+        "limits": "Richiede “Sostituisci i nemici comuni con” impostato su “Solo boss” oppure “Boss o nemici comuni”.",
+        "example": "50%: un boss che dà 10.000 anime nella sua arena ne dà 5.000 come boss errante."
+      },
+      "roamingDead": {
+        "short": "Un boss errante sconfitto non torna.",
+        "what": "Attivo: un boss in una posizione comune non torna dopo un riposo o quando l’area si rigenera (provato nel gioco: è rimasto morto). Disattivo: torna come un nemico comune (scritto nei dati del gioco; non ancora confermato in una partita).",
+        "affects": "Se i boss erranti ricompaiono.",
+        "limits": "Richiede “Sostituisci i nemici comuni con” impostato su “Solo boss” oppure “Boss o nemici comuni”."
+      },
+      "mimics": {
+        "short": "Disattivo: i Mimic restano dove sono e non vengono usati altrove.",
+        "what": "Attivo: i Mimic vengono sostituiti come gli altri nemici e possono comparire altrove. Disattivo: le nove posizioni dei Mimic mantengono il loro Mimic e nessun Mimic viene collocato altrove.",
+        "affects": "Le nove posizioni dei Mimic.",
+        "limits": "Richiede “Nemici comuni” attivo."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre e Vamos possono comparire come nemici.",
+        "what": "Undead Merchant, Andre of Astora e Vamos possono prendere il posto di nemici comuni come combattenti ostili. Gli NPC veri non vengono mai toccati e nulla di ciò che vendono o insegnano cambia.",
+        "affects": "Le posizioni dei nemici comuni (al massimo dodici NPC ostili per mappa).",
+        "limits": "Richiede il metodo di posizionamento “Scegli un sostituto per ogni posizione” con “Sostituisci i nemici comuni con” impostato su “Solo nemici comuni” oppure “Boss o nemici comuni”. Non disponibile con un pool di nemici personalizzato."
+      },
+      "mosquitoes": {
+        "short": "Disattivo: le sei zanzare della palude che ricompaiono restano al loro posto.",
+        "what": "Attivo: le sei zanzare che ricompaiono nella palude di Città Infame vengono sostituite come gli altri nemici. Disattivo: restano dove sono e non vengono usate altrove.",
+        "affects": "Solo quelle sei zanzare.",
+        "limits": "Richiede “Nemici comuni” attivo."
+      },
+      "sameEnemy": {
+        "short": "Nessun nemico comune viene sostituito da un nemico del proprio tipo.",
+        "what": "Un nemico comune non viene mai sostituito da un nemico del proprio tipo. I boss comunque non vengono mai sostituiti dallo stesso boss.",
+        "affects": "Le posizioni dei nemici comuni.",
+        "limits": "Richiede “Nemici comuni” attivo.",
+        "example": "Un essere vuoto non diventa mai un essere vuoto."
+      },
+      "pinwheel": {
+        "short": "Il boss Girandola resta e i suoi cloni vengono sostituiti.",
+        "what": "Attivo: la Girandola principale nelle Catacombe non viene sostituita e non viene usata come boss altrove; i suoi quattordici cloni da un colpo vengono sostituiti da nemici comuni con la loro salute normale. Disattivo: la Girandola principale viene sostituita come qualsiasi boss e i suoi cloni vengono esclusi.",
+        "affects": "Lo scontro con Girandola nelle Catacombe.",
+        "limits": "Richiede “Nemici comuni” attivo."
+      },
+      "gargoyle": {
+        "short": "Cosa succede al secondo Gargoyle della campana.",
+        "what": "Il secondo Gargoyle della campana si unisce allo scontro quando il primo è al 60% della salute.",
+        "affects": "Lo scontro con i Gargoyle della campana sul tetto della Chiesa dei Non Morti.",
+        "limits": "Richiede “Randomizzazione dei boss” attiva.",
+        "choices": {
+          "replace": "Il secondo Gargoyle della campana diventa un boss estratto in modo indipendente.",
+          "keep": "Il secondo Gargoyle della campana resta un Gargoyle della campana.",
+          "single-boss": "Il comportamento precedente di DS1TR: il Gargoyle in più viene rimosso, quindi lo scontro ha un solo boss."
+        }
+      },
+      "gwyn": {
+        "short": "Quanto raramente Gwyn compare come boss sostitutivo.",
+        "what": "La probabilità che Gwyn venga scartato quando si estrae un boss come sostituto (anche nella Fornace): Raro 85%, Meno raro 60%. Non cambia nulla di Gwyn stesso, solo la frequenza con cui viene scelto.",
+        "affects": "Le estrazioni dei boss.",
+        "limits": "Richiede “Randomizzazione dei boss” attiva.",
+        "choices": {
+          "strong": "Gwyn viene scartato nell’85% dei casi.",
+          "medium": "Gwyn viene scartato nel 60% dei casi.",
+          "none": "Gwyn non viene mai scartato."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Mescola i collegamenti tra le aree.",
+        "what": "Randomizza dove portano porte di nebbia, teletrasporti e passaggi, così le mappe risultano collegate in un modo nuovo. Il mondo viene generato in modo da poter essere comunque completato.",
+        "affects": "Porte di nebbia, teletrasporti e l’ordine in cui si raggiungono le aree.",
+        "limits": "Include sempre le aree DLC, quindi i contenuti DLC non si possono disattivare finché è attivo."
+      },
+      "traversable": {
+        "short": "Le porte di nebbia comuni tra le aree portano altrove.",
+        "what": "Le porte di nebbia che si attraversano tra le aree (non quelle delle arene dei boss) vengono randomizzate: attraversarne una può portare in un luogo diverso.",
+        "affects": "Le porte di nebbia comuni.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "bossFogs": {
+        "short": "Le porte di nebbia delle arene dei boss portano altrove.",
+        "what": "Le porte di nebbia all’ingresso e all’uscita delle arene dei boss vengono randomizzate: un’arena di boss può essere raggiunta da altri luoghi e portare in altri luoghi.",
+        "affects": "Le porte di nebbia degli scontri con i boss.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "warps": {
+        "short": "I teletrasporti tra luoghi portano altrove.",
+        "what": "I teletrasporti esistenti tra luoghi (come i trasporti dei corvi) vengono randomizzati. Con “Porte di nebbia scollegate” disattivato, i teletrasporti vengono accoppiati in modo da poter essere usati in entrambe le direzioni.",
+        "affects": "I teletrasporti tra luoghi.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "majorPvp": {
+        "short": "Porte di nebbia principali nei luoghi che il randomizer della nebbia contrassegna come PvP.",
+        "what": "Nei dati del randomizer della nebbia alcune porte di nebbia sono contrassegnate come porte PvP, e alcune di esse come principali (per esempio tra il Santuario del Legame del Fuoco e il Borgo dei Non Morti). Disattivo: quelle porte restano dove sono e non vengono mescolate; attivo: partecipano alla randomizzazione come le altre porte.",
+        "affects": "Le porte di nebbia contrassegnate come PvP principali nei dati del randomizer della nebbia.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "minorPvp": {
+        "short": "Porte di nebbia secondarie nei luoghi che il randomizer della nebbia contrassegna come PvP.",
+        "what": "Le altre porte di nebbia contrassegnate come porte PvP nei dati del randomizer della nebbia. Disattivo: restano dove sono e non vengono mescolate; attivo: partecipano alla randomizzazione.",
+        "affects": "Le porte di nebbia contrassegnate come PvP secondarie nei dati del randomizer della nebbia.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "lordvesselGates": {
+        "short": "Vengono mescolate anche le porte di nebbia dorate che richiedono il Ricettacolo dei Lord.",
+        "what": "Le porte di nebbia dorate che il Ricettacolo dei Lord apre (per esempio nella Tomba dei Giganti, nelle Rovine del Demone e negli Archivi del Duca). Disattivo: restano dove sono e richiedono ancora il Ricettacolo dei Lord. Attivo: partecipano alla randomizzazione come le altre porte.",
+        "affects": "Le porte di nebbia dorate.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva. Non c’entra con “Posizionamento del Ricettacolo dei Lord”."
+      },
+      "randomStart": {
+        "short": "Una nuova partita inizia in un luogo diverso dal Rifugio dei Non Morti.",
+        "what": "Una nuova partita inizia in uno di sedici punti di partenza (per esempio il Santuario del Legame del Fuoco, la Chiesa dei Non Morti, il Giardino Radiceoscura, Anor Londo, il Mondo Dipinto di Ariamis) invece che nel Rifugio dei Non Morti.",
+        "affects": "Dove inizia una nuova partita.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva e porte di nebbia comuni o dei boss randomizzate."
+      },
+      "disconnected": {
+        "short": "Attraversare una porta e tornare indietro non riporta dove ci si trovava.",
+        "what": "Normalmente i due lati di una porta di nebbia sono accoppiati, quindi tornando indietro si arriva al luogo da cui si veniva. Con questa opzione i due lati vengono randomizzati in modo indipendente, quindi una porta attraversata può portare altrove quando ci si gira.",
+        "affects": "Come si collegano le porte di nebbia.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "noFall": {
+        "short": "Cambia gli eventi del pavimento dell’arena della Culla del Caos.",
+        "what": "Il randomizer della nebbia sostituisce due eventi del pavimento della mappa della Culla del Caos con versioni proprie, così il giocatore non cade (il nome dell’opzione nel randomizer della nebbia è No-Fall Bed of Chaos).",
+        "affects": "L’arena della Culla del Caos.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "scaling": {
+        "short": "La forza di nemici e boss segue la distanza di un’area dall’inizio.",
+        "what": "La salute e il danno di nemici e boss in un’area vengono regolati in base a quanto quell’area finisce lontana dall’inizio rispetto al gioco originale, così un’area che arriva prima è più facile e una che arriva dopo è più difficile. Le aree che arrivano presto nel gioco originale non vengono rese più facili.",
+        "affects": "La forza di nemici e boss in ogni area.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva. Separata da “Scalatura della forza dei nemici” del randomizer dei nemici."
+      },
+      "glitched": {
+        "short": "Il mondo può richiedere skip e glitch per essere completato.",
+        "what": "I collegamenti che il randomizer della nebbia contrassegna come “difficili” (skip e glitch) contano come utilizzabili quando controlla che il mondo sia completabile, quindi un mondo può essere completabile solo con essi.",
+        "affects": "Come il randomizer della nebbia stabilisce che un mondo è completabile.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva. Senza di essa non si presuppone alcuno skip."
+      },
+      "requireLordSouls": {
+        "short": "La Fornace della Prima Fiamma resta alla fine e richiede le Anime di lord.",
+        "what": "Attivo: gli ingressi della Fornace della Prima Fiamma non vengono randomizzati, quindi la Fornace resta alla fine del percorso. Disattivo: anche i suoi ingressi vengono randomizzati. (Nella logica del mondo la salita verso Gwyn richiede il Ricettacolo dei Lord e le quattro Anime di lord: Culla del Caos, Nito, Seath e i Quattro Re.)",
+        "affects": "La fine del gioco.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva. Non c’entra con “Posizionamento delle Anime di lord”."
+      },
+      "pacifist": {
+        "short": "Rimuove la condizione “boss sconfitto” per uscire da un’arena di boss.",
+        "what": "Nei teletrasporti che il randomizer della nebbia crea per le uscite delle arene dei boss, i due flag che legano l’uscita alla sconfitta del boss vengono cancellati. Lo scopo dell’opzione è permettere di lasciare un’arena di boss senza vincere lo scontro.",
+        "affects": "Le uscite delle arene dei boss.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      },
+      "gameLanguage": {
+        "short": "La cartella della lingua in cui vengono scritti i messaggi aggiuntivi del randomizer della nebbia.",
+        "what": "Il randomizer della nebbia aggiunge al gioco alcuni messaggi di evento. Vengono scritti nella cartella della lingua scelta qui, quindi scegli la lingua con cui gira il gioco. Fa parte del mondo e del suo codice seed ed è separata dalla lingua di questa app.",
+        "affects": "Solo i messaggi aggiunti dal randomizer della nebbia.",
+        "limits": "Richiede “Randomizzazione di passaggi e nebbia” attiva."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Include nella randomizzazione aree, nemici, boss e oggetti del DLC.",
+        "what": "Attivo: i contenuti di Artorias of the Abyss partecipano alla randomizzazione. Disattivo: le sue aree, i suoi nemici, boss, oggetti, mercanti e doni degli NPC vengono esclusi; il DLC stesso resta nel gioco esattamente com’è e semplicemente non viene randomizzato.",
+        "affects": "Tutto ciò che appartiene alla mappa del DLC.",
+        "limits": "Non si può disattivare finché il randomizer della nebbia è attivo: include sempre le aree DLC."
+      },
+      "spoiler": {
+        "short": "Salva un file di testo con l’elenco completo di ciò che è stato randomizzato.",
+        "what": "Scrive un file di testo con ogni oggetto, nemico, boss, dono, drop e negozio modificato, e dove si trovava prima e dopo. Il Foglio degli indizi funziona anche senza. Puoi leggere il file nella “Cronologia dei mondi”.",
+        "affects": "Solo se questo file viene salvato. Rivela il mondo: aprilo solo se vuoi saperlo.",
+        "limits": "Non elenca i collegamenti del randomizer della nebbia."
+      }
+    }
+  }
+}

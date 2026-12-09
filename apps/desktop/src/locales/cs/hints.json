@@ -1,0 +1,108 @@
+{
+  "action": {
+    "view": "Zobrazit tipy",
+    "export": "Exportovat tipy",
+    "unavailable": "Pro tento svět nejsou k dispozici žádná data tipů."
+  },
+  "levels": {
+    "low": {
+      "name": "Málo spoilerů",
+      "description": "Jen nejdůležitější předměty nutné k postupu (klíče, Lordvessel, Lord Souls) a pouze hrubá oblast nebo druh místa, kde každý leží."
+    },
+    "progression": {
+      "name": "Postupové předměty",
+      "description": "Každý předmět nutný k postupu s přesně pojmenovaným místem, kde leží."
+    },
+    "full": {
+      "name": "Všechny spoilery",
+      "description": "Každé rozmístění předmětu: kde leží nyní, kde ležel v původní hře a o jaký druh předmětu jde."
+    }
+  },
+  "sections": {
+    "keys": "Klíčové předměty",
+    "lord": "Lordvessel a Lord Souls",
+    "progression": "Další předměty nutné k postupu",
+    "bossSouls": "Duše bossů",
+    "other": "Ostatní předměty"
+  },
+  "summary": {
+    "items": "Předměty",
+    "enemies": "Nepřátelé",
+    "bosses": "Bossové",
+    "fog": "Randomizér mlhy",
+    "keyPlacement": "Rozmístění klíčů",
+    "itemDifficulty": "Obtížnost předmětů",
+    "soulItems": "Duše jako předměty",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritmus rozmístění nepřátel",
+    "gameLanguage": "Jazyk zpráv randomizéru mlhy",
+    "dlc": "Obsah DLC"
+  },
+  "on": "zapnuto",
+  "off": "vypnuto",
+  "where": {
+    "world": {
+      "broad": "v oblasti „{{area}}“",
+      "exact": "oblast „{{area}}“, místo, kde v původní hře leží „{{former}}“"
+    },
+    "boss": {
+      "broad": "jako odměna za bosse",
+      "exact": "jako odměna za bosse, která v původní hře obsahuje „{{owner}}“"
+    },
+    "gift": {
+      "broad": "jako dar od NPC",
+      "exact": "jako dar od NPC, kterým je v původní hře „{{owner}}“"
+    },
+    "enemy": {
+      "broad": "jako kořist z nepřítele",
+      "exact": "jako kořist z nepřítele, která v původní hře obsahuje „{{owner}}“"
+    },
+    "shop": {
+      "broad": "prodává se v obchodě",
+      "exact": "v obchodě, na místě, kde je v původní hře „{{owner}}“"
+    }
+  },
+  "cleanGame": "V původní hře: {{place}}",
+  "note": {
+    "transposed": "Zbraň vyrobená z duše „{{soul}}“."
+  },
+  "empty": "Tento svět nemá žádná rozmístění předmětů k vypsání.",
+  "export": {
+    "title": "DS1 Multi Randomizer – Přehled tipů",
+    "seedCode": "Kód seedu",
+    "profile": "Profil generování",
+    "created": "Svět vytvořen",
+    "level": "Úroveň spoilerů",
+    "language": "Jazyk",
+    "settings": "Nastavení světa",
+    "footer": "Vytvořila aplikace DS1 Multi Randomizer. Tento přehled obsahuje spoilery. Není to průvodce a nic ve hře nemění."
+  },
+  "viewer": {
+    "title": "Přehled tipů",
+    "close": "Zavřít",
+    "loading": "Načítá se přehled tipů…",
+    "unavailable": "Přehled tipů pro tento svět není k dispozici. Svět vznikl dříve, než přehled tipů existoval, a jeho data už neexistují. Svět vytvoříte znovu pomocí „Znovu vytvořit soubory“.",
+    "spoilerWarning": "Tento přehled obsahuje spoilery. Přepnutí úrovně mění jen to, co je zobrazeno; svět se nemění.",
+    "level": "Úroveň spoilerů",
+    "search": "Hledat",
+    "searchPlaceholder": "Předmět, oblast, boss nebo NPC",
+    "noMatch": "Hledání nic nenašlo.",
+    "count_one": "{{count}} tip",
+    "count_few": "{{count}} tipy",
+    "count_other": "{{count}} tipů",
+    "exportTitle": "Export",
+    "exportLanguage": "Jazyk exportu",
+    "exportCurrent": "Aktuální jazyk aplikace ({{language}})",
+    "exportHtml": "Exportovat HTML",
+    "exportTxt": "Exportovat TXT",
+    "exportJson": "Exportovat JSON",
+    "exported": "Uloženo: {{name}}",
+    "exportFailed": "Soubor se nepodařilo uložit.",
+    "exportCancelled": "Export byl zrušen.",
+    "exportNote": "Export má úroveň spoilerů, kterou jste zvolili zde. HTML se otevře v libovolném prohlížeči a funguje offline.",
+    "unhintable_one": "{{count}} rozmístění nešlo popsat, proto není uvedeno.",
+    "unhintable_few": "{{count}} rozmístění nešlo popsat, proto nejsou uvedena.",
+    "unhintable_other": "{{count}} rozmístění nešlo popsat, proto není uvedeno."
+  },
+  "noProgression": "S těmito nastaveními nebyl přesunut žádný klíč ani jiný předmět nutný k postupu: leží tam, kam je umístila hra. Zvolte „Všechny spoilery“, aby se zobrazilo každé rozmístění."
+}

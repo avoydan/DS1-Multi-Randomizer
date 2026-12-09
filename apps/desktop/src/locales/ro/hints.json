@@ -1,0 +1,108 @@
+{
+  "action": {
+    "view": "Vezi indiciile",
+    "export": "Exportă indiciile",
+    "unavailable": "Nu există date de indicii pentru această lume."
+  },
+  "levels": {
+    "low": {
+      "name": "Puține spoilere",
+      "description": "Doar cele mai importante obiecte de progres (chei, Lordvessel, Lord Souls) și doar zona generală sau tipul de loc în care se află fiecare."
+    },
+    "progression": {
+      "name": "Progres",
+      "description": "Fiecare obiect de progres, cu locul exact, numit, în care se află."
+    },
+    "full": {
+      "name": "Spoilere complete",
+      "description": "Fiecare plasare de obiect: unde se află acum, unde se afla în jocul original și ce fel de obiect este."
+    }
+  },
+  "sections": {
+    "keys": "Obiecte-cheie",
+    "lord": "Lordvessel și Lord Souls",
+    "progression": "Alte obiecte de progres",
+    "bossSouls": "Boss souls",
+    "other": "Alte obiecte"
+  },
+  "summary": {
+    "items": "Obiecte",
+    "enemies": "Inamici",
+    "bosses": "Bossi",
+    "fog": "Randomizer de ceață",
+    "keyPlacement": "Plasarea cheilor",
+    "itemDifficulty": "Dificultatea obiectelor",
+    "soulItems": "Obiecte de tip soul",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Algoritm de plasare a inamicilor",
+    "gameLanguage": "Limba mesajelor de ceață",
+    "dlc": "Conținut DLC"
+  },
+  "on": "activat",
+  "off": "dezactivat",
+  "where": {
+    "world": {
+      "broad": "în „{{area}}”",
+      "exact": "„{{area}}”, în locul unde se află obiectul „{{former}}” în jocul original"
+    },
+    "boss": {
+      "broad": "ca recompensă de boss",
+      "exact": "ca recompensa de boss care conține obiectul „{{owner}}” în jocul original"
+    },
+    "gift": {
+      "broad": "oferit de un NPC",
+      "exact": "ca cadoul de la NPC care este obiectul „{{owner}}” în jocul original"
+    },
+    "enemy": {
+      "broad": "lăsat de un inamic",
+      "exact": "ca obiectul lăsat de un inamic, în locul în care se afla „{{owner}}” în jocul original"
+    },
+    "shop": {
+      "broad": "vândut într-un magazin",
+      "exact": "într-un magazin, în poziția în care se afla obiectul „{{owner}}” în jocul original"
+    }
+  },
+  "cleanGame": "În jocul original: {{place}}",
+  "note": {
+    "transposed": "O armă făcută din „{{soul}}”."
+  },
+  "empty": "Această lume nu are plasări de obiecte de listat.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Fișă de indicii",
+    "seedCode": "Cod seed",
+    "profile": "Profil de generare",
+    "created": "Lume creată",
+    "level": "Nivel de spoilere",
+    "language": "Limbă",
+    "settings": "Setările lumii",
+    "footer": "Creat de DS1 Multi Randomizer. Această fișă conține spoilere. Nu este un ghid și nu schimbă nimic în joc."
+  },
+  "viewer": {
+    "title": "Fișă de indicii",
+    "close": "Închide",
+    "loading": "Se încarcă fișa de indicii…",
+    "unavailable": "Fișa de indicii nu este disponibilă pentru această lume. A fost creată înainte să existe fișa de indicii, iar datele ei au dispărut. Folosește „Regenerează fișierele” pentru a crea lumea din nou.",
+    "spoilerWarning": "Această fișă conține spoilere. Schimbarea nivelului modifică doar ce se afișează; lumea nu se schimbă.",
+    "level": "Nivel de spoilere",
+    "search": "Căutare",
+    "searchPlaceholder": "Obiect, zonă, boss sau NPC",
+    "noMatch": "Nimic nu se potrivește cu căutarea.",
+    "count_one": "{{count}} indiciu",
+    "count_few": "{{count}} indicii",
+    "count_other": "{{count}} de indicii",
+    "exportTitle": "Export",
+    "exportLanguage": "Limba exportului",
+    "exportCurrent": "Limba curentă a aplicației ({{language}})",
+    "exportHtml": "Exportă HTML",
+    "exportTxt": "Exportă TXT",
+    "exportJson": "Exportă JSON",
+    "exported": "Salvat: {{name}}",
+    "exportFailed": "Fișierul nu a putut fi salvat.",
+    "exportCancelled": "Export anulat.",
+    "exportNote": "Exportul are nivelul de spoilere ales aici. HTML se deschide în orice browser și funcționează offline.",
+    "unhintable_one": "{{count}} plasare nu a putut fi descrisă și nu este listată.",
+    "unhintable_few": "{{count}} plasări nu au putut fi descrise și nu sunt listate.",
+    "unhintable_other": "{{count}} de plasări nu au putut fi descrise și nu sunt listate."
+  },
+  "noProgression": "Cu aceste setări nicio cheie și niciun alt obiect de progres nu a fost mutat: se află unde le pune jocul. Alege „Spoilere complete” pentru a vedea fiecare plasare."
+}

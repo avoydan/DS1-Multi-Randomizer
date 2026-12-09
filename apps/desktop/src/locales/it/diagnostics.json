@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - Diagnostica",
+  "section": {
+    "summary": "Riepilogo",
+    "technical": "Dettagli tecnici"
+  },
+  "field": {
+    "application": "Applicazione",
+    "installMode": "Installazione",
+    "signing": "Firma",
+    "game": "Gioco",
+    "snapshot": "File originali salvati",
+    "seedCode": "Codice seed",
+    "worldStatus": "Stato del mondo",
+    "created": "Mondo creato",
+    "world": "Mondo",
+    "lastGeneration": "Ultima randomizzazione",
+    "lastApply": "Ultima applicazione al gioco",
+    "lastRestore": "Ultima operazione di ripristino",
+    "resolvedFailure": "Errore precedente (risolto da un’operazione riuscita successiva)",
+    "code": "Codice del motivo",
+    "stage": "Fase",
+    "operationId": "ID operazione",
+    "versions": "Versioni",
+    "profile": "Profilo di generazione",
+    "engines": "Motori",
+    "commit": "Commit della build",
+    "platform": "Sistema",
+    "masterSeed": "Seed principale",
+    "runId": "ID esecuzione",
+    "package": "Pacchetto generato (file / dimensione / hash dell’elenco)",
+    "fog": "Randomizer della nebbia",
+    "timings": "Tempi delle fasi",
+    "events": "Eventi del log"
+  },
+  "fogFirstAttempt": "accettata al primo tentativo",
+  "fogRetried": "Generazione della nebbia riuscita dopo {{attempts}} tentativi (scartati e ripetuti: combinati {{combined}}, nebbia {{fog}})",
+  "operation": {
+    "none": "ancora nessuna",
+    "running": "in corso",
+    "ok": "riuscita",
+    "failed": "non riuscita"
+  },
+  "installMode": {
+    "installed": "installata",
+    "portable": "portatile",
+    "development": "build di sviluppo",
+    "unknown": "sconosciuta"
+  },
+  "signing": {
+    "signed": "firmata",
+    "unsigned": "non firmata (build di sviluppo)",
+    "unknown": "sconosciuta"
+  },
+  "gameState": {
+    "vanilla": "originale, pronto per essere randomizzato",
+    "active": "gioco randomizzato applicato",
+    "interrupted": "una modifica è stata interrotta (riparazione necessaria)",
+    "version-changed": "aggiornato da quando sono stati salvati i suoi file originali",
+    "modified": "modificato da un altro strumento",
+    "invalid": "non è una cartella di Dark Souls Remastered",
+    "no-snapshot": "non ancora controllato",
+    "unknown": "non controllato"
+  },
+  "worldStatus": {
+    "generated": "generato",
+    "applied": "applicato",
+    "restored": "ripristinato"
+  },
+  "yes": "sì",
+  "no": "no",
+  "noWorld": "ancora nessun mondo",
+  "panel": {
+    "title": "Diagnostica e supporto",
+    "intro": "Un riepilogo di questa installazione, del gioco e dell’ultimo mondo, utile per individuare un problema. Non contiene nomi di cartelle né dati personali.",
+    "loading": "Raccolta della diagnostica in corso…",
+    "failed": "Non è stato possibile raccogliere la diagnostica.",
+    "technicalToggle": "Dettagli tecnici",
+    "copy": "Copia diagnostica",
+    "copied": "Diagnostica copiata.",
+    "copyFailed": "Seleziona il testo sotto “Dettagli tecnici” e copialo con Ctrl+C.",
+    "refresh": "Aggiorna",
+    "healthy": "Sembra tutto a posto.",
+    "lastFailure": "L’ultima operazione non è riuscita.",
+    "forWorld": "Diagnostica del mondo {{seed}}"
+  }
+}

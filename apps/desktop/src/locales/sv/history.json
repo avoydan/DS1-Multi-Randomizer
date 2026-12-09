@@ -1,0 +1,51 @@
+{
+  "title": "Körningshistorik",
+  "empty": "Skapade världar listas här.",
+  "status": {
+    "generated": "Skapad",
+    "applied": "Använd",
+    "restored": "Återställd"
+  },
+  "regenerate": "Skapa filerna på nytt",
+  "regenerateHint": "De skapade filerna har rensats bort. Det här skapar samma värld igen.",
+  "applyPlay": "Använd / Spela",
+  "restoreFirst": "Återställ originalspelet först.",
+  "viewSettings": "Visa inställningar",
+  "viewSpoiler": "Visa spoilerfilen",
+  "delete": "Ta bort från historiken",
+  "detailsTitle": {
+    "settings": "Den här världens inställningar",
+    "spoiler": "Spoilerfil"
+  },
+  "diagnostics": "Diagnostik",
+  "clear": "Rensa historiken",
+  "removeOld": "Ta bort gamla körningar",
+  "removeOldHint": "Tar bort världar som skapats med äldre genereringsprofiler (utom den som används i spelet).",
+  "appVersion": "version {{version}}",
+  "appVersionUnknown": "okänd version",
+  "buildHint": "Appversionen och genereringsprofilen som den här världen skapades med.",
+  "legacy": "Äldre profil",
+  "legacyHint": "Den här världen skapades med en äldre genereringsprofil. Dess seedkod gäller fortfarande och återskapar samma värld.",
+  "retired": "Avvecklad profil",
+  "retiredHint": "Den här världen skapades med en genereringsprofil som avvecklades i version 1.0.0. Den finns kvar i historiken och kan fortfarande användas i spelet eller återställas, men dess seedkod kan inte längre återskapa den.",
+  "regenerateRetired": "Den här världens genereringsprofil avvecklades i version 1.0.0, så världen kan inte skapas igen.",
+  "deleteApplied": "Den här världen används i spelet. Återställ först originalfilerna och ta sedan bort den.",
+  "dialog": {
+    "cancel": "Avbryt",
+    "safety": "Det här avinstallerar inte appen, ändrar inte sparfilerna för Dark Souls och ändrar inte de installerade spelfilerna. Delade data (kopian av originalfilerna, spelvärldsdata, inställningar) finns kvar.",
+    "clearTitle": "Rensa historiken?",
+    "clearBody": "Poster som tas bort: {{count}}. Deras diagnostikfiler tas bort med dem (skapade paket, spoiler, ledtrådar och manifest).",
+    "clearConfirm": "Ta bort poster: {{count}}",
+    "oldTitle": "Ta bort gamla körningar?",
+    "oldBody": "Poster från äldre genereringsprofiler som tas bort: {{count}}, med deras diagnostikfiler. Världar med den aktuella profilen finns kvar.",
+    "oldConfirm": "Ta bort poster: {{count}}",
+    "protected": "Världen som används i spelet behålls (poster: {{count}}), eftersom spelet använder den nu och en återställning kan behöva den.",
+    "orphans": "Mappar som lämnats kvar av misslyckade eller avbrutna genereringar tas också bort: {{count}}.",
+    "deleteTitle": "Ta bort den här världen från historiken?",
+    "deleteBody": "Den här posten och diagnostikfilerna för just den här världen (paket, spoiler, ledtrådar) tas bort. Övriga världar berörs inte.",
+    "deleteConfirm": "Ta bort från historiken",
+    "cleared": "Poster som togs bort: {{removed}}. Kvar: {{kept}}.",
+    "deleted": "Världen har tagits bort från historiken.",
+    "failed": "Det gick inte att ta bort. Inget har ändrats."
+  }
+}

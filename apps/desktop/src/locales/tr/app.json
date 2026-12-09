@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Dark Souls Remastered için eşya, düşman ve sis kapısı randomizasyonu."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer motoru başlatılamadı. Uygulamayı kapatıp yeniden açın; sorun sürerse uygulamayı yeniden indirin.",
+    "details": "Ayrıntılar"
+  },
+  "sections": {
+    "game": "Oyununuz"
+  },
+  "preset": {
+    "aria": "Ayar ön ayarı",
+    "placeholder": "Buraya bir DS1TR ön ayarı yapıştırın ya da mevcut ayarları dışa aktarın.",
+    "export": "Mevcut ayarları dışa aktar",
+    "apply": "Ön ayarı içe aktar",
+    "exported": "Ön ayar dışa aktarıldı. Bu ayarları paylaşmak için metni kopyalayın.",
+    "applied": "Ön ayar içe aktarıldı. Ayarları gözden geçirin, ardından “Dünya oluştur” düğmesine tıklayın.",
+    "resetDone": "Ayarlar varsayılan değerlere sıfırlandı.",
+    "problemsLead": "Ön ayar içe aktarılamadı. Teknik ayrıntılar (İngilizce):"
+  },
+  "state": {
+    "vanilla": "Oyununuz orijinal durumda ve randomize edilmeye hazır.",
+    "active": "Randomize edilmiş bir oyun uygulanmış durumda. Yenisini oluşturmadan önce orijinal oyunu geri yükleyin.",
+    "interrupted": "Önceki bir değişiklik yarıda kaldı. Onarmak için “Orijinal oyunu geri yükle” düğmesine tıklayın.",
+    "version-changed": "Dark Souls Remastered güncellendi. Orijinal oyun dosyalarını geri yükleyin, ardından yeniden deneyin.",
+    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Önce oyun dosyalarını Steam üzerinden doğrulayın.",
+    "invalid": "Bu klasör bir Dark Souls Remastered kurulumu değil.",
+    "no-snapshot": "Oyununuz kontrol ediliyor…",
+    "looking": "Oyununuz aranıyor…"
+  },
+  "phase": {
+    "generated": "Oyuna uygulamaya hazır",
+    "applied": "Randomize edilmiş oyun",
+    "repair": "Onarım gerekli",
+    "blocked": "Oyununuz",
+    "working": "İşlem sürüyor",
+    "ready": "Dünya oluştur"
+  },
+  "progress": {
+    "checking": "Oyununuz kontrol ediliyor",
+    "combined": "Eşyalar ve düşmanlar randomize ediliyor",
+    "fog": "Sis kapıları ve ışınlanmalar randomize ediliyor",
+    "working": "İşlem sürüyor"
+  },
+  "work": {
+    "working": "İşlem sürüyor",
+    "applying": "Randomize edilmiş oyun uygulanıyor",
+    "restoring": "Orijinal oyun geri yükleniyor",
+    "preparingFog": "Sis randomizer hazırlanıyor"
+  },
+  "progressAria": "İlerleme",
+  "generationFailed": {
+    "title": "Dünya oluşturulamadı",
+    "exhausted": "Eşya, düşman ve sis randomizer bileşenleri tüm denemelere rağmen çalışan bir yerleşim bulamadı.",
+    "hint": "Her deneme yeni bir seed kullanır. Yeniden deneyin ya da sis ayarlarını veya anahtar yerleşimini değiştirin.",
+    "worldKept": "Yeni dünya oluşturulamadı. Şu anda uygulanmış olan oyun değiştirilmedi.",
+    "retry": "Yeniden dene"
+  },
+  "run": {
+    "randomize": "Dünya oluştur",
+    "chooseSettings": "Ayarlarınızı seçin, ardından “Dünya oluştur” düğmesine tıklayın.",
+    "readyTitle": "Randomize edilmiş oyununuz hazır",
+    "seedAria": "Seed kodu",
+    "stale": "Ayarlar, bu dünya oluşturulduktan sonra değiştirildi. “Oyuna uygula” yukarıda gösterilen dünyayı oyuna kurar; “Yeniden oluştur” yeni bir dünya oluşturur.",
+    "apply": "Oyuna uygula",
+    "randomizeAgain": "Yeniden oluştur",
+    "restore": "Orijinal oyunu geri yükle",
+    "restoreShared": "Geri yükle ve oluştur",
+    "pendingRestore": "Paylaşılan dünyayı oluşturmak için önce orijinal oyunu geri yükleyin. Dünya bundan sonra otomatik olarak oluşturulur.",
+    "pendingRepair": "Paylaşılan dünyayı oluşturmak için önce oyunu onarın. Dünya bundan sonra otomatik olarak oluşturulur.",
+    "pendingBlocked": "Oyununuz hazır olur olmaz paylaşılan dünya oluşturulur."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered kontrol edildi.",
+    "worldReady": "Randomize edilmiş oyununuz hazır.",
+    "seedCopied": "Seed kodu kopyalandı.",
+    "seedCopyFailed": "Seed kodunu seçip Ctrl+C ile kopyalayın.",
+    "planDone": "İşlem hattı planı oluşturuldu. Planlanan uzantılar hayata geçirilene kadar devre dışı kalır.",
+    "failed": "Bir şeyler ters gitti."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Randomize edilmiş oyun başarıyla uygulandı.",
+      "sub": "Dark Souls Remastered artık başlatılabilir."
+    },
+    "restored": {
+      "text": "Orijinal oyun başarıyla geri yüklendi.",
+      "sub": "Dark Souls Remastered orijinal dosyalarına döndü."
+    }
+  },
+  "launch": {
+    "steam": "Dark Souls Remastered, Steam üzerinden başlatılıyor…",
+    "executable": "Dark Souls Remastered başlatılıyor…",
+    "failed": "Dark Souls Remastered başlatılamadı. Lütfen Steam üzerinden başlatın.",
+    "noBridge": "Dark Souls Remastered oyununu Steam üzerinden başlatın."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Bu dünyanın spoiler dosyası yok.",
+    "SPOILER_UNAVAILABLE": "Spoiler dosyası artık mevcut değil. Yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
+    "unreadable": "Spoiler dosyası okunamadı."
+  },
+  "advanced": {
+    "title": "Araçlar",
+    "preview": "Randomizasyon planını önizle",
+    "checkAgain": "Oyun dosyalarını yeniden kontrol et",
+    "internalSeed": "Dahili ana seed: {{seed}} - oluşturma profili: {{profile}}",
+    "files_one": "Dosyalar: {{path}} ({{count}} dosya)",
+    "files_other": "Dosyalar: {{path}} ({{count}} dosya)",
+    "detailsAria": "Ayrıntılar",
+    "nothing": "Henüz gösterilecek bir şey yok."
+  },
+  "plan": {
+    "title": "İşlem hattı önizlemesi",
+    "behaviorsAria": "Seçili ayarların yaptıkları",
+    "disabled": "devre dışı"
+  },
+  "legal": {
+    "eyebrow": "HAKKINDA VE YASAL BİLGİLER",
+    "title": "GPL-3.0-only lisanslı özgür yazılım",
+    "copyright": "Telif hakkı © 2026 DS1 Multi Randomizer projesine katkıda bulunanlar. Bu program kesinlikle hiçbir garanti vermez. GNU GPL sürüm 3 kapsamında yeniden dağıtılabilir ve değiştirilebilir. İlgili kaynak kodu ve lisansın tamamı her sürümle birlikte gelir.",
+    "disclaimer": "Bu resmî olmayan proje FromSoftware veya Bandai Namco Entertainment ile bağlantılı değildir. Yalnızca kendi oyun kurulumunuzla kullanın ve değiştirilmiş oyun verileriyle çevrimdışı oynayın.",
+    "readLicense": "GNU GPL v3 lisansını okuyun"
+  },
+  "nav": {
+    "label": "Gezinme",
+    "game": "Oyununuz",
+    "transfer": "Ayar aktarımı",
+    "settings": "Uygulama ayarları",
+    "about": "Hakkında",
+    "version": "Sürüm {{version}}",
+    "saved": "Kayıtlı ayarlar",
+    "transferNote": "İçe / dışa aktar"
+  },
+  "basic": {
+    "output": {
+      "warning": "Dosya, önemli eşyaların, bossların ve geçişlerin yerlerini ele verebilir. Yalnızca sonucu öğrenmek istiyorsanız açın."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Kayıtlı ayarlar",
+      "note": "Mevcut ayarlarınız; sıfırlamaya, dışa aktarmaya veya paylaşmaya hazır.",
+      "currentTitle": "Mevcut ayarlar",
+      "explain": "“Oyununuz” sayfasında görünen ayarlar mevcut ayarlardır. Bunları “Ayar aktarımı” sayfasında metin olarak dışa aktarın ya da burada önerilen ayarlara dönün.",
+      "reset": "Önerilen ayarlara sıfırla",
+      "back": "Oyununuza dön",
+      "differenceTitle": "Ön ayar mı, Seed kodu mu?",
+      "presetTerm": "Ön ayar",
+      "presetText": "Yalnızca ayarlar. Ön ayarı içe aktarmak seçenekleri değiştirir ve hiçbir şey oluşturmaz; bundan sonraki her oluşturma, yeni bir rastgele seed ile yeni bir dünya üretir.",
+      "seedTerm": "Seed kodu",
+      "seedText": "Tam olarak bir dünya: ayarlar ve seed birlikte. Seed kodunu yüklemek, kodun ayarlarını seçeneklere aktarır ve aynı dünyayı hemen oluşturur."
+    },
+    "transfer": {
+      "title": "Ayar aktarımı",
+      "note": "Ayarları bilgisayarlar arasında metin olarak taşıyın ya da birebir bir dünyayı Seed kodu ile paylaşıp yükleyin.",
+      "noSeed": "Bir ön ayar hiçbir zaman seed içermez; bu yüzden belirli bir dünyayı yeniden oluşturmaz. Bunun için Seed kodu kullanın.",
+      "textTitle": "Ayarlar metin olarak"
+    },
+    "seed": {
+      "title": "Seed kodu",
+      "note": "Birebir bir dünyayı paylaşın ya da yeniden oluşturun.",
+      "currentTitle": "Mevcut dünya",
+      "none": "Henüz bir dünya oluşturulmadı. Bir tane oluşturduktan sonra Seed kodu burada görünür.",
+      "loadTitle": "Seed kodu yükle",
+      "loadExplain": "Bir kod yapıştırın. Kodun ayarları oyununuzun seçeneklerine aktarılır ve dünya otomatik olarak oluşturulur (gerekirse önce orijinal oyun geri yüklenir).",
+      "whatTitle": "Seed kodunda neler bulunur",
+      "whatText": "Oluşturma profili, ana seed ve bir dünyayı belirleyen tüm ayarlar. Dilinizi, açık kategori sekmesini veya oyun klasörünüzü içermez. Aynı oluşturma profiliyle aynı kod, aynı dünyayı üretir."
+    },
+    "settings": {
+      "title": "Uygulama ayarları",
+      "note": "Dil ve araçlar.",
+      "languageTitle": "Dil",
+      "languageNote": "Bu uygulamanın dili. Bir dünyayı hiçbir zaman değiştirmez ve Seed kodunun parçası değildir.",
+      "gameConveniencesTitle": "Oyun kolaylıkları",
+      "gameConveniencesNote": "Yerel başlatıcı ayarları. Dünya oluşturmayı veya Seed kodlarını etkilemez.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "“Git gud” işinde biraz yardıma mı ihtiyaç var? Yeni karakterler saçma derecede güçlü başlar; böylece savaş ilerlemesi dert edilmeden randomize edilmiş dünyalar keşfedilebilir. Bu, randomize edilmiş dünyayı veya Seed kodunu etkilemez.",
+      "skillIssueOverrideNote": "Skill Issue Mode, başlangıçta alınan değerleri, ekipmanı ve eşyaları geçersiz kılar (Skull Lantern, Sunlight Maggot, Pinwheel maskeleri, ek yüzükler ile bir yığın iyileştirme ve yardımcı tüketim eşyası ekler; hepsi başlangıçta bir kez verilir). “Başlangıç sınıfı değerleri”, “Başlangıç ekipmanı” ve “Başlangıç silah türleri” seçenekleri kayıtlı değerlerini korur."
+    },
+    "about": {
+      "title": "Hakkında",
+      "version": "Sürüm {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Ayar kategorileri",
+    "items": "Eşyalar",
+    "combat": "Düşmanlar ve bosslar",
+    "transitions": "Geçişler ve sis",
+    "world": "Dünya ve sonuç",
+    "keys": "Anahtar ve ilerleme",
+    "extras": "Ekstralar"
+  },
+  "banner": {
+    "items": "Eşyaların, yerleşimlerinin ve içeriklerinin randomizasyonu.",
+    "combat": "Normal düşmanlar, yerlerini dolduranlar ve arenalardaki bosslar.",
+    "transitions": "Bölgeler arası geçişlerin, sis kapılarının ve bunlara eşlik eden kuralların randomizasyonu.",
+    "world": "Genel dünya kuralları; sonucu oluşturma ve önizleme.",
+    "keys": "Anahtar eşyalar, ilerleme gereksinimleri ve kilit açma.",
+    "progress": "Tamamlanma koşulları, gereksinimler ve ilerleme mantığı.",
+    "extras": "Ek seçenekler, kolaylıklar ve standart dışı değişiklikler."
+  },
+  "panels": {
+    "advancedTitle": "Gelişmiş seçenekler",
+    "advancedNote": "Ek denetim ve ayrıntılı kurallar.",
+    "changed_one": "{{count}} değişti",
+    "changed_other": "{{count}} değişti",
+    "combatRegular": "Normal düşmanlar",
+    "combatBosses": "Bosslar",
+    "itemsWhat": "Neler randomize edilsin",
+    "transitionsGates": "Geçiş türleri",
+    "worldOutput": "Sonuç ve kurallar",
+    "worldSummary": "Mevcut dünyanız",
+    "keysKeys": "Anahtar eşyalar",
+    "keysProgress": "İlerleme",
+    "extrasClassic": "Klasik seçenekler",
+    "extrasGame": "Oyunu oynarken",
+    "nothingHere": "Şu anda burada ayarlanacak bir şey yok."
+  },
+  "reveal": {
+    "masterOff": "Seçeneklerini görmek için “{{setting}}” ayarını açın.",
+    "blockedBy": "Henüz gösterilmiyor: {{reason}}",
+    "open": "Aç: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "İpucu",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Cronologia dei mondi",
+  "empty": "I mondi randomizzati appariranno qui.",
+  "status": {
+    "generated": "Generato",
+    "applied": "Applicato",
+    "restored": "Ripristinato"
+  },
+  "regenerate": "Rigenera i file",
+  "regenerateHint": "I file generati sono stati ripuliti. Questa azione crea di nuovo lo stesso mondo.",
+  "applyPlay": "Applica / Gioca",
+  "restoreFirst": "Ripristina prima il gioco originale.",
+  "viewSettings": "Mostra impostazioni",
+  "viewSpoiler": "Mostra file spoiler",
+  "delete": "Elimina dalla cronologia",
+  "detailsTitle": {
+    "settings": "Impostazioni di questo mondo",
+    "spoiler": "File spoiler"
+  },
+  "diagnostics": "Diagnostica",
+  "clear": "Cancella cronologia",
+  "removeOld": "Rimuovi mondi vecchi",
+  "removeOldHint": "Rimuove i mondi creati da profili di generazione precedenti (tranne quello applicato).",
+  "appVersion": "versione {{version}}",
+  "appVersionUnknown": "versione sconosciuta",
+  "buildHint": "La versione dell’applicazione e il profilo di generazione con cui è stato creato questo mondo.",
+  "legacy": "Profilo precedente",
+  "legacyHint": "Questo mondo è stato creato da un profilo di generazione precedente. Il suo codice seed è ancora valido e ricrea lo stesso mondo.",
+  "retired": "Profilo ritirato",
+  "retiredHint": "Questo mondo è stato creato da un profilo di generazione ritirato nella versione 1.0.0. Resta nella cronologia e può ancora essere applicato o ripristinato, ma il suo codice seed non può più ricrearlo.",
+  "regenerateRetired": "Il profilo di generazione di questo mondo è stato ritirato nella versione 1.0.0, quindi non può essere creato di nuovo.",
+  "deleteApplied": "Questo mondo è applicato al gioco. Ripristina prima i file originali, poi eliminalo.",
+  "dialog": {
+    "cancel": "Annulla",
+    "safety": "Questa azione non disinstalla l’applicazione, non modifica i salvataggi di Dark Souls e non modifica i file del gioco installato. I dati condivisi (la copia dei file originali, i dati delle mappe, le impostazioni) restano.",
+    "clearTitle": "Cancellare la cronologia?",
+    "clearBody": "Voci da rimuovere: {{count}}. I loro file di diagnostica vengono rimossi insieme (pacchetti generati, spoiler, indizi e manifest).",
+    "clearConfirm": "Rimuovi voci: {{count}}",
+    "oldTitle": "Rimuovere i mondi vecchi?",
+    "oldBody": "Voci di profili di generazione precedenti da rimuovere: {{count}}, con i relativi file di diagnostica. I mondi del profilo attuale restano.",
+    "oldConfirm": "Rimuovi voci: {{count}}",
+    "protected": "Il mondo applicato viene mantenuto (voci: {{count}}), perché il gioco lo usa ora e il ripristino potrebbe averne bisogno.",
+    "orphans": "Verranno rimosse anche le cartelle lasciate da generazioni non riuscite o interrotte: {{count}}.",
+    "deleteTitle": "Eliminare questo mondo dalla cronologia?",
+    "deleteBody": "Questa voce e i file di diagnostica di questo singolo mondo (pacchetto, spoiler, indizi) verranno rimossi. Gli altri mondi non vengono toccati.",
+    "deleteConfirm": "Elimina dalla cronologia",
+    "cleared": "Voci rimosse: {{removed}}. Rimaste: {{kept}}.",
+    "deleted": "Mondo eliminato dalla cronologia.",
+    "failed": "Impossibile eliminare. Non è stato modificato nulla."
+  }
+}

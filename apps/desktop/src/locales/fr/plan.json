@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "Objets et ennemis",
+    "fog": "Randomiseur de brume"
+  },
+  "modes": {
+    "source": "source",
+    "executable": "programme",
+    "missing": "manquant"
+  },
+  "details": {
+    "ready": "Fichiers d’exécution empaquetés détectés.",
+    "source": "Source détectée ; le pont d’adaptation n’est pas prêt dans cet espace de travail.",
+    "executable": "Exécutable détecté ; le pont n’est pas prêt dans cet espace de travail.",
+    "missing": "Fichiers du moteur manquants ; réinstallez l’application de bureau."
+  },
+  "labels": {
+    "items": "Objets",
+    "soulItems": "Âmes comme objets",
+    "keyItems": "Objets clés",
+    "lordvessel": "Calice royal",
+    "lordSouls": "Âmes du Seigneur",
+    "itemDifficulty": "Difficulté des objets",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Placement des ennemis",
+    "enemiesAndBosses": "Ennemis et boss",
+    "fogRandomizer": "Randomiseur de brume"
+  },
+  "pools": {
+    "worldItems": "objets à ramasser",
+    "npcGifts": "cadeaux des PNJ",
+    "enemyDrops": "butin des ennemis",
+    "shops": "boutiques"
+  },
+  "values": {
+    "notRandomized": "non randomisé",
+    "itemsShuffled": "mélangés : {{pools}}",
+    "itemsExtrasOnly": "seulement les extras sélectionnés (aucun pool d’objets n’est activé)",
+    "souls": {
+      "noEffect": "sans effet (activez « Objets à ramasser dans les zones », « Cadeaux des PNJ » ou « Butin des ennemis »)",
+      "shuffled": "Mélangées (les petites âmes circulent avec les autres objets ; les âmes de boss restent avec leurs boss)",
+      "replaced": "Remplacées (les petites âmes deviennent d’autres consommables)",
+      "transposed": "Transposées (les âmes de boss rejoignent le pool d’objets ; chacune a 75 % de chances de devenir une arme forgée à partir de cette âme)"
+    },
+    "keys": {
+      "vanilla": "restent là où le jeu les place (les objets de progression sont protégés)",
+      "shuffled": "Mélangés (placés par un remplissage vérifié sur le graphe du jeu : chaque zone reste accessible et l’Autel de Lige-feu reste atteignable ; les cadeaux, les boutiques et les butins ne contiennent jamais de clé)",
+      "race": "Race Mode (les clés et les braises se trouvent uniquement dans des récompenses de boss, des coffres et aux endroits où se trouvent normalement les clés ; la même vérification de sécurité s’applique)",
+      "race-plus": "Race Mode + (comme Race Mode, mais un monde peut exiger des skips et des glitches, comme le skip du Démon Capra ou le skip du sceau, pour être terminé ; un blocage définitif est possible sans eux)"
+    },
+    "vessel": {
+      "vanilla": "reste là où le jeu le place (donné par Gwynevere)",
+      "shuffled": "mélangé avec les clés (Gwynevere remet alors un autre objet du pool)"
+    },
+    "lordSouls": {
+      "vanilla": "restent là où le jeu les place (les récompenses des quatre Seigneurs)",
+      "shuffled": "mélangées avec les clés (les quatre récompenses vont à d’autres emplacements, et les Seigneurs lâchent d’autres objets)"
+    },
+    "difficulty": {
+      "fair": "Équitable (les objets ont la même chance d’être placés n’importe où)",
+      "unfair": "Injuste (les objets désirables ne sont pas placés bien en vue)",
+      "very-unfair": "Très injuste (les objets désirables sont cachés et rarement dans les premières zones)"
+    },
+    "laundromatOn": "activé (les PNJ portent des pièces d’armure que d’autres PNJ portent ; seuls leur apparence et leurs statistiques d’armure changent)",
+    "placement": {
+      "sampling": "Échantillonnage (chaque emplacement choisit un remplaçant compatible)",
+      "permutation": "Permutation classique (les ennemis existants sont mélangés)"
+    },
+    "on": "activé",
+    "off": "désactivé"
+  }
+}

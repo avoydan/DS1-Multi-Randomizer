@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Solver-rute",
+    "unavailable": "Ingen solver-rute for denne verden. Den blev skabt, før solver-ruten fandtes, eller den har ingen tågegraf. Brug »Genskab filer« for at skabe den."
+  },
+  "viewer": {
+    "title": "Solver-rute",
+    "close": "Luk",
+    "loading": "Indlæser solver-ruten…",
+    "unavailable": "Solver-ruten er ikke tilgængelig for denne verden. Den blev skabt, før solver-ruten fandtes, dens kørselsmappe er væk, eller tågerandomizeren var slået fra. Brug »Genskab filer« for at genskabe verdenen.",
+    "warning": "Denne rute er en spoiler: den afslører, hvor tågeporte og nøglegenstande fører hen.",
+    "intro": "Dette er den nøjagtige rute, solveren brugte til at godkende, at denne verden kan gennemføres. Følg den i spillet; det første trin, der ikke kan udføres, viser, hvor solverens model afviger fra det virkelige spil.",
+    "seedCode": "Seedkode",
+    "profile": "Genereringsprofil",
+    "fogSeed": "Tåge-seed",
+    "attempt": "Forsøg",
+    "attemptValue": "Tåge {{fog}}, genstande og fjender {{combined}}",
+    "claim": "Solverens påstand",
+    "claimValue": "{{reached}} af {{total}} områder nået; rutens mål: {{target}}",
+    "route": "Rute",
+    "tree": "Fuldt bevistræ",
+    "showTree": "Vis det fulde bevistræ",
+    "copy": "Kopiér rute",
+    "copied": "Ruten er kopieret.",
+    "copyFailed": "Ruten kunne ikke kopieres."
+  }
+}

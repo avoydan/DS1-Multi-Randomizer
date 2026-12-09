@@ -1,0 +1,51 @@
+{
+  "title": "Istoric generări",
+  "empty": "Lumile tale randomizate vor fi listate aici.",
+  "status": {
+    "generated": "Generată",
+    "applied": "Aplicată",
+    "restored": "Restaurată"
+  },
+  "regenerate": "Regenerează fișierele",
+  "regenerateHint": "Fișierele generate au fost curățate. Aceasta creează din nou aceeași lume.",
+  "applyPlay": "Aplică / Joacă",
+  "restoreFirst": "Restaurează mai întâi jocul original.",
+  "viewSettings": "Vezi setările",
+  "viewSpoiler": "Vezi fișierul cu spoilere",
+  "delete": "Șterge din istoric",
+  "detailsTitle": {
+    "settings": "Setările acestei lumi",
+    "spoiler": "Fișier cu spoilere"
+  },
+  "diagnostics": "Diagnosticare",
+  "clear": "Golește istoricul",
+  "removeOld": "Elimină generările vechi",
+  "removeOldHint": "Elimină lumile create de profiluri de generare mai vechi (cu excepția celei aplicate).",
+  "appVersion": "versiunea {{version}}",
+  "appVersionUnknown": "versiune necunoscută",
+  "buildHint": "Versiunea aplicației și profilul de generare cu care a fost creată această lume.",
+  "legacy": "Profil mai vechi",
+  "legacyHint": "Această lume a fost creată de un profil de generare mai vechi. Codul ei seed este în continuare valid și recreează aceeași lume.",
+  "retired": "Profil retras",
+  "retiredHint": "Această lume a fost creată de un profil de generare retras în versiunea 1.0.0. Rămâne în istoric și poate fi aplicată sau restaurată în continuare, dar codul ei seed nu o mai poate recrea.",
+  "regenerateRetired": "Profilul de generare al acestei lumi a fost retras în versiunea 1.0.0, deci lumea nu mai poate fi creată din nou.",
+  "deleteApplied": "Această lume este aplicată jocului. Restaurează mai întâi fișierele originale, apoi șterge-o.",
+  "dialog": {
+    "cancel": "Anulează",
+    "safety": "Aceasta nu dezinstalează aplicația, nu modifică salvările tale din Dark Souls și nu schimbă fișierele instalate ale jocului. Datele comune (copia fișierelor originale, datele hărții jocului, setările) rămân.",
+    "clearTitle": "Golești istoricul?",
+    "clearBody": "Intrări de istoric de eliminat: {{count}}. Fișierele lor de diagnosticare se elimină odată cu ele (pachete generate, spoilere, indicii și manifest).",
+    "clearConfirm": "Elimină intrările: {{count}}",
+    "oldTitle": "Elimini generările vechi?",
+    "oldBody": "Intrări din profiluri de generare mai vechi de eliminat: {{count}}, împreună cu fișierele lor de diagnosticare. Lumile profilului curent rămân.",
+    "oldConfirm": "Elimină intrările: {{count}}",
+    "protected": "Lumea aplicată este păstrată (intrări: {{count}}), deoarece jocul o folosește acum, iar restaurarea ar putea avea nevoie de ea.",
+    "orphans": "Vor fi eliminate și folderele rămase de la generări eșuate sau întrerupte: {{count}}.",
+    "deleteTitle": "Ștergi această lume din istoric?",
+    "deleteBody": "Această intrare și fișierele de diagnosticare ale acestei singure lumi (pachet, spoilere, indicii) vor fi eliminate. Celelalte lumi nu sunt atinse.",
+    "deleteConfirm": "Șterge din istoric",
+    "cleared": "Intrări eliminate: {{removed}}. Rămase: {{kept}}.",
+    "deleted": "Lumea a fost ștearsă din istoric.",
+    "failed": "Nu s-a putut șterge. Nimic nu a fost modificat."
+  }
+}

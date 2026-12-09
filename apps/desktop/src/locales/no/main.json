@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Velg mappen til Dark Souls Remastered",
+  "saveFileTitle": "Lagre fil",
+  "startupFailedTitle": "Oppstart av skrivebordsappen mislyktes",
+  "backendTimeout": "Oppstarten av backend tok for lang tid. Kontroller de medfølgende kjøretidsfilene.",
+  "backendCannotStart": "Kan ikke starte backend: {{reason}}",
+  "backendExited": "Backend avsluttet med kode {{code}}."
+}
