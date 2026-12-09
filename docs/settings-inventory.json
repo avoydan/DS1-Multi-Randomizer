@@ -145,7 +145,7 @@
           "example": null
         },
         "pl": {
-          "short": "Zostawia dar Lordvessel, dar Key to the Seal i towary sklepowe związane z fabułą tam, gdzie umieszcza je gra."
+          "short": "Zostawia Naczynie Władcy i Klucz do pieczęci otrzymywane w darze oraz towary sklepowe związane z fabułą tam, gdzie umieszcza je gra."
         }
       },
       "choiceExplanations": null,
@@ -708,7 +708,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Lordvessel placement",
-        "pl": "Rozmieszczenie Lordvessel"
+        "pl": "Rozmieszczenie Naczynia Władcy"
       },
       "help": {
         "en": {
@@ -719,7 +719,7 @@
           "example": null
         },
         "pl": {
-          "short": "Przenosi Lordvessel do innego znaleziska."
+          "short": "Przenosi Naczynie Władcy do innego znaleziska."
         }
       },
       "choiceExplanations": null,
@@ -762,7 +762,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Lord Soul placement",
-        "pl": "Rozmieszczenie Lord Souls"
+        "pl": "Rozmieszczenie Dusz władców"
       },
       "help": {
         "en": {
@@ -773,7 +773,7 @@
           "example": null
         },
         "pl": {
-          "short": "Przenosi cztery Lord Souls do innych znalezisk."
+          "short": "Przenosi cztery Dusze władców do innych znalezisk."
         }
       },
       "choiceExplanations": null,
@@ -2469,7 +2469,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Second Bell Gargoyle",
-        "pl": "Drugi Bell Gargoyle"
+        "pl": "Drugi Gargulec dzwonu"
       },
       "help": {
         "en": {
@@ -2480,7 +2480,7 @@
           "example": null
         },
         "pl": {
-          "short": "Co dzieje się z drugim Bell Gargoyle."
+          "short": "Co dzieje się z drugim Gargulcem dzwonu."
         }
       },
       "choiceExplanations": {
@@ -2536,7 +2536,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Lord Gwyn as a replacement boss",
-        "pl": "Lord Gwyn jako boss zamiennik"
+        "pl": "Gwyn, władca popiołów, jako boss zamiennik"
       },
       "help": {
         "en": {
@@ -2547,7 +2547,7 @@
           "example": null
         },
         "pl": {
-          "short": "Jak rzadko Lord Gwyn pojawia się jako boss zamiennik."
+          "short": "Jak rzadko Gwyn, władca popiołów, pojawia się jako boss zamiennik."
         }
       },
       "choiceExplanations": {
@@ -2893,7 +2893,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Golden Lordvessel fog gates",
-        "pl": "Złote bramy mgły Lordvessel"
+        "pl": "Złote bramy mgły Naczynia Władcy"
       },
       "help": {
         "en": {
@@ -2904,7 +2904,7 @@
           "example": null
         },
         "pl": {
-          "short": "Złote bramy mgły wymagające Lordvessel też są mieszane."
+          "short": "Złote bramy mgły wymagające Naczynia Władcy też są mieszane."
         }
       },
       "choiceExplanations": null,
@@ -2954,7 +2954,7 @@
           "example": null
         },
         "pl": {
-          "short": "Nowa gra zaczyna się gdzie indziej niż w Undead Asylum."
+          "short": "Nowa gra zaczyna się gdzie indziej niż w Północnym Azylu Nieumarłych."
         }
       },
       "choiceExplanations": null,
@@ -3047,7 +3047,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "No-Fall Bed of Chaos",
-        "pl": "Bed of Chaos bez upadku"
+        "pl": "Łoże Chaosu bez upadku"
       },
       "help": {
         "en": {
@@ -3058,7 +3058,7 @@
           "example": null
         },
         "pl": {
-          "short": "Zmienia zdarzenia podłogi na arenie Bed of Chaos."
+          "short": "Zmienia zdarzenia podłogi na arenie Łoża Chaosu."
         }
       },
       "choiceExplanations": null,
@@ -3195,7 +3195,7 @@
       "preset": "exported and imported",
       "labels": {
         "en": "Require Lord Souls",
-        "pl": "Wymagaj Lord Souls"
+        "pl": "Wymagaj Dusz władców"
       },
       "help": {
         "en": {
@@ -3206,7 +3206,7 @@
           "example": null
         },
         "pl": {
-          "short": "Kiln of the First Flame zostaje na końcu i wymaga Lord Souls."
+          "short": "Piec Pierwszego Płomienia zostaje na końcu i wymaga Dusz władców."
         }
       },
       "choiceExplanations": null,

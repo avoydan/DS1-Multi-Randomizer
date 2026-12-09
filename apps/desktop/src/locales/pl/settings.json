@@ -45,10 +45,10 @@
       }
     },
     "lordvessel": {
-      "label": "Rozmieszczenie Lordvessel"
+      "label": "Rozmieszczenie Naczynia Władcy"
     },
     "lordSouls": {
-      "label": "Rozmieszczenie Lord Souls"
+      "label": "Rozmieszczenie Dusz władców"
     },
     "difficulty": {
       "label": "Trudność przedmiotów",
@@ -118,9 +118,9 @@
     "difficultyMode": {
       "label": "Dopasowanie trudności",
       "options": {
-        "curve-easy-asylum": "Porównywalna trudność, łatwe Asylum",
+        "curve-easy-asylum": "Porównywalna trudność, łatwy Azyl",
         "curve": "Porównywalna trudność",
-        "random-easy-asylum": "Losowo, łatwe Asylum",
+        "random-easy-asylum": "Losowo, łatwy Azyl",
         "random": "Całkowicie losowo"
       }
     },
@@ -186,7 +186,7 @@
       "label": "Zostaw Pinwheel, zastąp jego klony"
     },
     "gargoyle": {
-      "label": "Drugi Bell Gargoyle",
+      "label": "Drugi Gargulec dzwonu",
       "options": {
         "replace": "Zastąp innym bossem",
         "keep": "Zostaw",
@@ -194,7 +194,7 @@
       }
     },
     "gwyn": {
-      "label": "Lord Gwyn jako boss zamiennik",
+      "label": "Gwyn, władca popiołów, jako boss zamiennik",
       "options": {
         "strong": "Rzadko (odrzucany w 85%)",
         "medium": "Rzadziej (odrzucany w 60%)",
@@ -222,7 +222,7 @@
       "label": "Poboczne bramy mgły PvP"
     },
     "lordvesselGates": {
-      "label": "Złote bramy mgły Lordvessel"
+      "label": "Złote bramy mgły Naczynia Władcy"
     },
     "randomStart": {
       "label": "Losowy start"
@@ -231,7 +231,7 @@
       "label": "Rozłączone bramy mgły"
     },
     "noFall": {
-      "label": "Bed of Chaos bez upadku"
+      "label": "Łoże Chaosu bez upadku"
     },
     "scaling": {
       "label": "Siła według odległości od startu"
@@ -240,7 +240,7 @@
       "label": "Dopuść skipy i glitche"
     },
     "requireLordSouls": {
-      "label": "Wymagaj Lord Souls"
+      "label": "Wymagaj Dusz władców"
     },
     "pacifist": {
       "label": "Tryb pacyfisty"
