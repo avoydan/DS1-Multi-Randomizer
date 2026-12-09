@@ -3,7 +3,6 @@
   "genericWorld": "Randomizer mgieł zatrzymał się z nieoczekiwanym problemem. Twoja gra nie została zmieniona. Spróbuj ponownie; jeśli problem się powtarza, wyłącz randomizer mgieł. Szczegóły są w sekcji Zaawansowane.",
   "unexpected": "Coś poszło nie tak. Spróbuj ponownie; szczegóły są w sekcji Zaawansowane.",
   "technicalDetails": "Szczegóły techniczne",
-  "problemsTitle": "Znalezione problemy",
   "codes": {
     "WORKSPACE_UNSAFE": "Aplikacja nie znalazła bezpiecznego miejsca do pracy. Uruchom ją ponownie i spróbuj jeszcze raz.",
     "GAME_INVALID": "Ten folder nie wygląda na kompletną instalację Dark Souls Remastered. Zweryfikuj pliki gry w Steam albo wybierz folder gry jeszcze raz.",

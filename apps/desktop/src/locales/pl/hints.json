@@ -95,7 +95,6 @@
     "count_few": "{{count}} podpowiedzi",
     "count_many": "{{count}} podpowiedzi",
     "count_other": "{{count}} podpowiedzi",
-    "world": "Świat",
     "exportTitle": "Eksport",
     "exportLanguage": "Język eksportu",
     "exportCurrent": "Bieżący język aplikacji ({{language}})",
