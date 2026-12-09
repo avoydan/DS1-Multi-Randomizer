@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "Ngẫu nhiên hóa vật phẩm"
+    },
+    "worldItems": {
+      "label": "Vật phẩm trong thế giới game"
+    },
+    "progressionLogic": {
+      "label": "Bảo vệ quà tiến trình và hàng bán"
+    },
+    "npcGifts": {
+      "label": "Quà của NPC"
+    },
+    "enemyDrops": {
+      "label": "Vật rơi từ kẻ địch"
+    },
+    "guaranteedDrops": {
+      "label": "Vật rơi chắc chắn từ kẻ địch"
+    },
+    "shops": {
+      "label": "Cửa hàng"
+    },
+    "startingClass": {
+      "label": "Chỉ số khởi đầu của lớp nhân vật"
+    },
+    "startingEquipment": {
+      "label": "Trang bị khởi đầu"
+    },
+    "startingItems": {
+      "label": "Loại vũ khí khởi đầu",
+      "options": {
+        "shield-1h": "Khiên và vũ khí một tay",
+        "shield-2h": "Khiên và vũ khí một hoặc hai tay",
+        "mixed-pool": "Vũ khí bất kỳ ở tay trái"
+      }
+    },
+    "keyPlacement": {
+      "label": "Bố trí chìa khóa",
+      "options": {
+        "vanilla": "Nguyên bản",
+        "shuffled": "Xáo trộn",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "Bố trí Lordvessel"
+    },
+    "lordSouls": {
+      "label": "Bố trí Lord Soul"
+    },
+    "difficulty": {
+      "label": "Độ khó vật phẩm",
+      "options": {
+        "fair": "Công bằng",
+        "unfair": "Bất công",
+        "very-unfair": "Rất bất công"
+      }
+    },
+    "soulItems": {
+      "label": "Vật phẩm soul",
+      "options": {
+        "shuffled": "Xáo trộn như vật phẩm khác",
+        "replaced": "Soul nhỏ biến thành vật phẩm khác",
+        "transposed": "Soul của boss có thể thành vũ khí"
+      }
+    },
+    "fashionSouls": {
+      "label": "Tách bộ giáp"
+    },
+    "laundromat": {
+      "label": "Trang phục NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "Ngẫu nhiên hóa kẻ địch"
+    },
+    "regular": {
+      "label": "Kẻ địch thường"
+    },
+    "scaling": {
+      "label": "Điều chỉnh sức mạnh kẻ địch",
+      "options": {
+        "vanilla": "Sức mạnh riêng",
+        "area": "Theo khu vực",
+        "progressive": "Tăng dần"
+      }
+    },
+    "algorithm": {
+      "label": "Cách bố trí",
+      "options": {
+        "sampling-v1": "Chọn kẻ thay thế cho từng vị trí",
+        "permutation-v1": "Xáo trộn kẻ địch hiện có"
+      }
+    },
+    "replacementChance": {
+      "label": "Xác suất thay thế"
+    },
+    "normalReplacement": {
+      "label": "Thay kẻ địch thường bằng",
+      "options": {
+        "none": "Không gì cả (giữ nguyên)",
+        "normals": "Chỉ kẻ địch thường",
+        "bosses": "Chỉ boss",
+        "both": "Boss hoặc kẻ địch thường"
+      }
+    },
+    "fit": {
+      "label": "Kích thước kẻ thay thế",
+      "options": {
+        "fits": "Chỉ khi vừa vị trí",
+        "anywhere": "Bất cứ đâu",
+        "anywhere-except-npcs": "Bất cứ đâu, trừ vị trí NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "Ghép theo độ khó",
+      "options": {
+        "curve-easy-asylum": "Độ khó tương đương, Asylum dễ",
+        "curve": "Độ khó tương đương",
+        "random-easy-asylum": "Ngẫu nhiên, Asylum dễ",
+        "random": "Hoàn toàn ngẫu nhiên"
+      }
+    },
+    "strictness": {
+      "label": "Độ chặt khi ghép",
+      "options": {
+        "strict": "Chặt chẽ",
+        "loose": "Hơi thoáng",
+        "very-loose": "Rất thoáng"
+      }
+    },
+    "typeReplacement": {
+      "label": "Thay theo loại",
+      "options": {
+        "enabled": "Cùng một kẻ thay thế cho mỗi loại",
+        "enabled-except-roaming-bosses": "Cùng một kẻ thay thế, trừ boss lang thang",
+        "disabled": "Mỗi vị trí độc lập"
+      }
+    },
+    "customPool": {
+      "label": "Nhóm kẻ địch tùy chọn"
+    },
+    "bosses": {
+      "label": "Ngẫu nhiên hóa boss"
+    },
+    "bossReplacement": {
+      "label": "Thay thế boss",
+      "options": {
+        "classic": "Xáo trộn giữa các đấu trường",
+        "bosses": "Boss ngẫu nhiên",
+        "normals": "Kẻ địch thường ở các trận đầu",
+        "both": "Boss hoặc kẻ địch thường"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Xác suất thay boss bằng kẻ địch thường"
+    },
+    "uniqueBosses": {
+      "label": "Dùng mỗi boss một lần trước"
+    },
+    "bossChanceNormal": {
+      "label": "Xác suất thay kẻ địch thường bằng boss"
+    },
+    "roamingSouls": {
+      "label": "Soul của boss lang thang"
+    },
+    "roamingDead": {
+      "label": "Boss lang thang không hồi sinh"
+    },
+    "mimics": {
+      "label": "Thay Mimic"
+    },
+    "hostileNpcs": {
+      "label": "NPC thù địch"
+    },
+    "mosquitoes": {
+      "label": "Thay mosquito hồi sinh"
+    },
+    "sameEnemy": {
+      "label": "Không thay bằng cùng loại"
+    },
+    "pinwheel": {
+      "label": "Giữ Pinwheel, thay bản sao của nó"
+    },
+    "gargoyle": {
+      "label": "Bell Gargoyle thứ hai",
+      "options": {
+        "replace": "Thay bằng boss khác",
+        "keep": "Giữ nguyên",
+        "single-boss": "Loại bỏ (cách DS1TR trước đây)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn làm boss thay thế",
+      "options": {
+        "strong": "Hiếm (bị loại 85%)",
+        "medium": "Ít hiếm hơn (bị loại 60%)",
+        "none": "Không giới hạn"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "Ngẫu nhiên hóa lối đi và sương mù"
+    },
+    "traversable": {
+      "label": "Cổng sương thường"
+    },
+    "bossFogs": {
+      "label": "Cổng sương của boss"
+    },
+    "warps": {
+      "label": "Dịch chuyển giữa các địa điểm"
+    },
+    "majorPvp": {
+      "label": "Cổng sương PvP chính"
+    },
+    "minorPvp": {
+      "label": "Cổng sương PvP phụ"
+    },
+    "lordvesselGates": {
+      "label": "Cổng sương vàng của Lordvessel"
+    },
+    "randomStart": {
+      "label": "Khởi đầu ngẫu nhiên"
+    },
+    "disconnected": {
+      "label": "Cổng sương tách rời"
+    },
+    "noFall": {
+      "label": "Bed of Chaos không rơi"
+    },
+    "scaling": {
+      "label": "Sức mạnh theo khoảng cách từ điểm bắt đầu"
+    },
+    "glitched": {
+      "label": "Cho phép skip và glitch"
+    },
+    "requireLordSouls": {
+      "label": "Yêu cầu Lord Soul"
+    },
+    "pacifist": {
+      "label": "Chế độ hòa bình"
+    },
+    "gameLanguage": {
+      "label": "Ngôn ngữ thông báo sương mù",
+      "options": {
+        "ENGLISH": "Tiếng Anh",
+        "FRENCH": "Tiếng Pháp",
+        "GERMAN": "Tiếng Đức",
+        "ITALIAN": "Tiếng Ý",
+        "JAPANESE": "Tiếng Nhật",
+        "KOREAN": "Tiếng Hàn",
+        "NSPANISH": "Tiếng Tây Ban Nha (Mỹ Latinh)",
+        "POLISH": "Tiếng Ba Lan",
+        "PORTUGUESE": "Tiếng Bồ Đào Nha",
+        "RUSSIAN": "Tiếng Nga",
+        "SCHINESE": "Tiếng Trung giản thể",
+        "SPANISH": "Tiếng Tây Ban Nha",
+        "TCHINESE": "Tiếng Trung phồn thể"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "Bao gồm nội dung DLC"
+    },
+    "spoiler": {
+      "label": "Lưu tệp spoiler"
+    }
+  }
+}

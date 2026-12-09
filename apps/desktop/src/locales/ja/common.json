@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "言語",
+    "auto": "自動"
+  },
+  "cancel": "キャンセル",
+  "close": "閉じる",
+  "launchGame": "ゲームを起動",
+  "copySeed": "シードをコピー",
+  "copied": "コピーしました",
+  "moreActions": "その他の操作",
+  "loadSeed": "シードを読み込む",
+  "chips": {
+    "items": "アイテム",
+    "enemies": "敵",
+    "bosses": "ボス",
+    "fog": "霧",
+    "dlc": "DLC"
+  }
+}

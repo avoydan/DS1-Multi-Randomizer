@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "พบ Dark Souls Remastered",
+    "searching": "กำลังค้นหา Dark Souls Remastered...",
+    "checking": "กำลังตรวจสอบ Dark Souls Remastered...",
+    "choose": "พบ Dark Souls Remastered มากกว่าหนึ่งชุด",
+    "missing": "ไม่พบ Dark Souls Remastered โดยอัตโนมัติ",
+    "problem": "Dark Souls Remastered มีปัญหาที่ต้องแก้ไข"
+  },
+  "problem": {
+    "notComplete": "โฟลเดอร์นี้ดูไม่เหมือนการติดตั้ง Dark Souls Remastered ที่สมบูรณ์ ให้ตรวจสอบความสมบูรณ์ของไฟล์เกมใน Steam หรือเลือกโฟลเดอร์อื่น",
+    "notVerified": "ยืนยันความถูกต้องของ Dark Souls Remastered ไม่ได้ หากเคยใช้ตัวสุ่มอื่นกับเกมนี้ ให้ตรวจสอบความสมบูรณ์ของไฟล์เกมใน Steam แล้วลองอีกครั้ง",
+    "cannotCheck": "ตรวจสอบ Dark Souls Remastered ไม่ได้ ให้รีสตาร์ตแอปแล้วลองอีกครั้ง",
+    "invalid": "โฟลเดอร์นี้ดูไม่เหมือน Dark Souls Remastered",
+    "no-snapshot": "กำลังตรวจสอบ Dark Souls Remastered",
+    "version-changed": "Dark Souls Remastered ได้รับการอัปเดต ให้คืนค่าไฟล์เกมต้นฉบับ แล้วลองอีกครั้ง",
+    "interrupted": "การเปลี่ยนแปลงเกมครั้งก่อนหยุดชะงักกลางคัน ให้ใช้ “คืนค่าเกมต้นฉบับ” เพื่อซ่อมแซม",
+    "modified": "ไฟล์เกมบางไฟล์ถูกเครื่องมืออื่นแก้ไข ให้ตรวจสอบความสมบูรณ์ของไฟล์เกมใน Steam แล้วลองอีกครั้ง"
+  },
+  "useCopy": "ใช้เกมที่อยู่ใน {{path}}",
+  "selectFolder": "เลือกโฟลเดอร์เกม",
+  "changeFolder": "เปลี่ยนโฟลเดอร์เกม",
+  "folderPlaceholder": "พิมพ์โฟลเดอร์ Dark Souls Remastered หรือใช้ปุ่มเรียกดู",
+  "folderLabel": "โฟลเดอร์ Dark Souls Remastered",
+  "browse": "เรียกดู",
+  "useFolder": "ใช้โฟลเดอร์นี้",
+  "components": {
+    "checking": "กำลังตรวจสอบตัวสุ่ม...",
+    "preparing": "กำลังเตรียมตัวสุ่ม...",
+    "ready": "ตัวสุ่มทั้งหมดพร้อมใช้งาน",
+    "readyNote": "ส่วนประกอบที่จำเป็นทั้งหมดพร้อมใช้งาน",
+    "attention": "ตัวสุ่มมีปัญหาที่ต้องแก้ไข",
+    "retry": "ลองอีกครั้ง"
+  }
+}

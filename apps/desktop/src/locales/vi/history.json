@@ -1,0 +1,51 @@
+{
+  "title": "Lịch sử các lần tạo",
+  "empty": "Các thế giới ngẫu nhiên đã tạo sẽ được liệt kê ở đây.",
+  "status": {
+    "generated": "Đã tạo",
+    "applied": "Đã áp dụng",
+    "restored": "Đã khôi phục"
+  },
+  "regenerate": "Tạo lại tệp",
+  "regenerateHint": "Các tệp đã tạo đã bị dọn dẹp. Thao tác này tạo lại đúng thế giới đó.",
+  "applyPlay": "Áp dụng / Chơi",
+  "restoreFirst": "Hãy khôi phục game gốc trước.",
+  "viewSettings": "Xem cài đặt",
+  "viewSpoiler": "Xem tệp spoiler",
+  "delete": "Xóa khỏi lịch sử",
+  "detailsTitle": {
+    "settings": "Cài đặt của thế giới này",
+    "spoiler": "Tệp spoiler"
+  },
+  "diagnostics": "Chẩn đoán",
+  "clear": "Xóa lịch sử",
+  "removeOld": "Xóa các lần tạo cũ",
+  "removeOldHint": "Xóa các thế giới được tạo bởi hồ sơ tạo cũ hơn (trừ thế giới đang được áp dụng).",
+  "appVersion": "phiên bản {{version}}",
+  "appVersionUnknown": "không rõ phiên bản",
+  "buildHint": "Phiên bản ứng dụng và hồ sơ tạo đã dùng để tạo thế giới này.",
+  "legacy": "Hồ sơ cũ",
+  "legacyHint": "Thế giới này được tạo bởi một hồ sơ tạo cũ hơn. Mã seed của nó vẫn hợp lệ và tạo lại đúng thế giới đó.",
+  "retired": "Hồ sơ đã gỡ bỏ",
+  "retiredHint": "Thế giới này được tạo bởi một hồ sơ tạo đã bị gỡ bỏ từ phiên bản 1.0.0. Thế giới vẫn nằm trong lịch sử và vẫn có thể được áp dụng hoặc khôi phục, nhưng mã seed của nó không còn tạo lại được thế giới này nữa.",
+  "regenerateRetired": "Hồ sơ tạo của thế giới này đã bị gỡ bỏ từ phiên bản 1.0.0, nên không thể tạo lại.",
+  "deleteApplied": "Thế giới này đang được áp dụng vào game. Hãy khôi phục tệp gốc trước, rồi mới xóa.",
+  "dialog": {
+    "cancel": "Hủy",
+    "safety": "Thao tác này không gỡ cài đặt ứng dụng, không thay đổi dữ liệu lưu của Dark Souls và không thay đổi các tệp game đã cài. Dữ liệu dùng chung (bản sao của các tệp gốc, dữ liệu thế giới, cài đặt) vẫn được giữ lại.",
+    "clearTitle": "Xóa lịch sử?",
+    "clearBody": "Số mục lịch sử sẽ xóa: {{count}}. Các tệp chẩn đoán của chúng sẽ bị xóa theo (gói đã tạo, spoiler, gợi ý và manifest).",
+    "clearConfirm": "Xóa mục: {{count}}",
+    "oldTitle": "Xóa các lần tạo cũ?",
+    "oldBody": "Số mục thuộc các hồ sơ tạo cũ hơn sẽ xóa: {{count}}, cùng các tệp chẩn đoán của chúng. Các thế giới thuộc hồ sơ hiện tại được giữ lại.",
+    "oldConfirm": "Xóa mục: {{count}}",
+    "protected": "Thế giới đang được áp dụng được giữ lại (số mục: {{count}}), vì game đang dùng nó và thao tác khôi phục có thể cần đến.",
+    "orphans": "Các thư mục còn sót lại từ những lần tạo thất bại hoặc bị gián đoạn cũng sẽ bị xóa: {{count}}.",
+    "deleteTitle": "Xóa thế giới này khỏi lịch sử?",
+    "deleteBody": "Mục này và các tệp chẩn đoán của riêng thế giới này (gói, spoiler, gợi ý) sẽ bị xóa. Các thế giới khác không bị ảnh hưởng.",
+    "deleteConfirm": "Xóa khỏi lịch sử",
+    "cleared": "Đã xóa mục: {{removed}}. Còn lại: {{kept}}.",
+    "deleted": "Đã xóa thế giới khỏi lịch sử.",
+    "failed": "Không thể xóa. Không có gì bị thay đổi."
+  }
+}

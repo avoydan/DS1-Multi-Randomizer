@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "道具随机化"
+    },
+    "worldItems": {
+      "label": "地图上的道具"
+    },
+    "progressionLogic": {
+      "label": "保护进度赠礼和商店商品"
+    },
+    "npcGifts": {
+      "label": "NPC赠礼"
+    },
+    "enemyDrops": {
+      "label": "敌人掉落"
+    },
+    "guaranteedDrops": {
+      "label": "敌人必定掉落"
+    },
+    "shops": {
+      "label": "商店"
+    },
+    "startingClass": {
+      "label": "初始职业属性"
+    },
+    "startingEquipment": {
+      "label": "初始装备"
+    },
+    "startingItems": {
+      "label": "初始武器类型",
+      "options": {
+        "shield-1h": "盾牌和单手武器",
+        "shield-2h": "盾牌和单手或双手武器",
+        "mixed-pool": "左手可持任意武器"
+      }
+    },
+    "keyPlacement": {
+      "label": "关键道具放置",
+      "options": {
+        "vanilla": "原版",
+        "shuffled": "打乱",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "王器放置"
+    },
+    "lordSouls": {
+      "label": "王的灵魂放置"
+    },
+    "difficulty": {
+      "label": "道具难度",
+      "options": {
+        "fair": "公平",
+        "unfair": "不公平",
+        "very-unfair": "极不公平"
+      }
+    },
+    "soulItems": {
+      "label": "灵魂类道具",
+      "options": {
+        "shuffled": "与其他道具一同打乱",
+        "replaced": "较小的灵魂变成其他道具",
+        "transposed": "Boss灵魂可能变成武器"
+      }
+    },
+    "fashionSouls": {
+      "label": "拆分防具套装"
+    },
+    "laundromat": {
+      "label": "NPC服装"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "敌人随机化"
+    },
+    "regular": {
+      "label": "普通敌人"
+    },
+    "scaling": {
+      "label": "敌人强度缩放",
+      "options": {
+        "vanilla": "保持自身强度",
+        "area": "按区域",
+        "progressive": "渐进"
+      }
+    },
+    "algorithm": {
+      "label": "放置方式",
+      "options": {
+        "sampling-v1": "为每个位置挑选替换敌人",
+        "permutation-v1": "打乱现有敌人"
+      }
+    },
+    "replacementChance": {
+      "label": "替换概率"
+    },
+    "normalReplacement": {
+      "label": "普通敌人替换为",
+      "options": {
+        "none": "无（保持原样）",
+        "normals": "仅普通敌人",
+        "bosses": "仅Boss",
+        "both": "Boss或普通敌人"
+      }
+    },
+    "fit": {
+      "label": "替换敌人的体型限制",
+      "options": {
+        "fits": "仅限容得下的位置",
+        "anywhere": "任意位置",
+        "anywhere-except-npcs": "任意位置，NPC位置除外"
+      }
+    },
+    "difficultyMode": {
+      "label": "难度匹配",
+      "options": {
+        "curve-easy-asylum": "难度相近，北方不死院从易",
+        "curve": "难度相近",
+        "random-easy-asylum": "随机，北方不死院从易",
+        "random": "完全随机"
+      }
+    },
+    "strictness": {
+      "label": "匹配严格度",
+      "options": {
+        "strict": "严格",
+        "loose": "略宽松",
+        "very-loose": "非常宽松"
+      }
+    },
+    "typeReplacement": {
+      "label": "按种类替换",
+      "options": {
+        "enabled": "同种敌人替换为同一种",
+        "enabled-except-roaming-bosses": "同上，游荡Boss除外",
+        "disabled": "每个位置各自决定"
+      }
+    },
+    "customPool": {
+      "label": "自定义敌人池"
+    },
+    "bosses": {
+      "label": "Boss随机化"
+    },
+    "bossReplacement": {
+      "label": "Boss替换",
+      "options": {
+        "classic": "在Boss房间之间打乱",
+        "bosses": "随机Boss",
+        "normals": "前期战斗使用普通敌人",
+        "both": "Boss或普通敌人"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "Boss被替换为普通敌人的概率"
+    },
+    "uniqueBosses": {
+      "label": "每个Boss先各用一次"
+    },
+    "bossChanceNormal": {
+      "label": "普通敌人被替换为Boss的概率"
+    },
+    "roamingSouls": {
+      "label": "游荡Boss的灵魂"
+    },
+    "roamingDead": {
+      "label": "游荡Boss保持死亡"
+    },
+    "mimics": {
+      "label": "替换Mimic"
+    },
+    "hostileNpcs": {
+      "label": "敌对NPC"
+    },
+    "mosquitoes": {
+      "label": "替换会重生的蚊子"
+    },
+    "sameEnemy": {
+      "label": "不替换为同种敌人"
+    },
+    "pinwheel": {
+      "label": "保留三人尸术师，替换其分身"
+    },
+    "gargoyle": {
+      "label": "第二只守钟的石像鬼",
+      "options": {
+        "replace": "替换为其他Boss",
+        "keep": "保留",
+        "single-boss": "移除（早期DS1TR的行为）"
+      }
+    },
+    "gwyn": {
+      "label": "乌薪王葛温作为替换Boss",
+      "options": {
+        "strong": "稀有（85%被拒绝）",
+        "medium": "较少见（60%被拒绝）",
+        "none": "无限制"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "通路与雾门随机化"
+    },
+    "traversable": {
+      "label": "普通雾门"
+    },
+    "bossFogs": {
+      "label": "Boss雾门"
+    },
+    "warps": {
+      "label": "地点之间的传送"
+    },
+    "majorPvp": {
+      "label": "主要PvP雾门"
+    },
+    "minorPvp": {
+      "label": "次要PvP雾门"
+    },
+    "lordvesselGates": {
+      "label": "金色王器雾门"
+    },
+    "randomStart": {
+      "label": "随机起点"
+    },
+    "disconnected": {
+      "label": "不可原路返回的雾门"
+    },
+    "noFall": {
+      "label": "混沌的温床：防坠落"
+    },
+    "scaling": {
+      "label": "强度随离起点的距离变化"
+    },
+    "glitched": {
+      "label": "允许跳关和卡Bug"
+    },
+    "requireLordSouls": {
+      "label": "需要王的灵魂"
+    },
+    "pacifist": {
+      "label": "和平模式"
+    },
+    "gameLanguage": {
+      "label": "雾门消息的语言",
+      "options": {
+        "ENGLISH": "英语",
+        "FRENCH": "法语",
+        "GERMAN": "德语",
+        "ITALIAN": "意大利语",
+        "JAPANESE": "日语",
+        "KOREAN": "韩语",
+        "NSPANISH": "拉丁美洲西班牙语",
+        "POLISH": "波兰语",
+        "PORTUGUESE": "葡萄牙语",
+        "RUSSIAN": "俄语",
+        "SCHINESE": "简体中文",
+        "SPANISH": "西班牙语",
+        "TCHINESE": "繁体中文"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "包含DLC内容"
+    },
+    "spoiler": {
+      "label": "保存剧透文件"
+    }
+  }
+}

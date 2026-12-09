@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "아이템과 적", "fog": "안개 랜덤마이저" },
+  "modes": { "source": "소스", "executable": "프로그램", "missing": "없음" },
+  "details": {
+    "ready": "패키지된 런타임 파일을 찾았습니다.",
+    "source": "소스를 찾았으나 이 작업 공간에서는 어댑터 브리지가 준비되지 않았습니다.",
+    "executable": "실행 파일을 찾았으나 이 작업 공간에서는 브리지가 준비되지 않았습니다.",
+    "missing": "엔진 파일이 없습니다. 데스크톱 앱을 다시 설치하십시오."
+  },
+  "labels": {
+    "items": "아이템",
+    "soulItems": "소울 아이템",
+    "keyItems": "열쇠 아이템",
+    "lordvessel": "왕의 그릇",
+    "lordSouls": "왕의 소울",
+    "itemDifficulty": "아이템 난이도",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "적 배치",
+    "enemiesAndBosses": "적과 보스",
+    "fogRandomizer": "안개 랜덤마이저"
+  },
+  "pools": { "worldItems": "필드 아이템", "npcGifts": "NPC 선물", "enemyDrops": "적 드롭", "shops": "상점" },
+  "values": {
+    "notRandomized": "랜덤화하지 않음",
+    "itemsShuffled": "섞음: {{pools}}",
+    "itemsExtrasOnly": "선택한 추가 항목만(켜진 아이템 풀 없음)",
+    "souls": {
+      "noEffect": "효과 없음(필드 아이템, NPC 선물 또는 적 드롭을 켜십시오)",
+      "shuffled": "섞기(작은 소울은 다른 아이템과 함께 이동하며, 보스 소울은 해당 보스에 그대로 남음)",
+      "replaced": "교체(작은 소울이 다른 소모품이 됨)",
+      "transposed": "전환(보스 소울이 아이템 풀에 합류하며, 각각 75% 확률로 해당 소울로 만든 무기가 됨)"
+    },
+    "keys": {
+      "vanilla": "게임이 정한 위치에 그대로 있음(진행 아이템은 보호됨)",
+      "shuffled": "섞기(월드 그래프 위에서 안전 검사를 거쳐 배치: 모든 지역에 계속 도달할 수 있고 불 계승의 제단에도 도달할 수 있으며, 선물, 상점, 드롭에는 열쇠가 놓이지 않음)",
+      "race": "Race Mode(열쇠와 불씨는 보스 보상, 상자, 열쇠가 원래 놓이던 장소에만 놓임. 같은 안전 검사가 적용됨)",
+      "race-plus": "Race Mode +(Race Mode와 같지만, 월드를 클리어하려면 산양머리 데몬 스킵이나 봉인 스킵 같은 스킵과 글리치가 필요할 수 있음. 이를 쓰지 않으면 진행 불가 상태에 빠질 수 있음)"
+    },
+    "vessel": {
+      "vanilla": "게임이 정한 위치에 그대로 있음(Gwynevere가 줌)",
+      "shuffled": "열쇠와 함께 섞임(이 경우 Gwynevere는 풀의 다른 아이템을 건네줌)"
+    },
+    "lordSouls": {
+      "vanilla": "게임이 정한 위치에 그대로 있음(네 군주의 보상)",
+      "shuffled": "열쇠와 함께 섞임(네 보상이 다른 획득 지점으로 가고, 군주들은 다른 아이템을 떨어뜨림)"
+    },
+    "difficulty": {
+      "fair": "공정(아이템이 어디에든 같은 확률로 배치됨)",
+      "unfair": "불공정(탐나는 아이템이 눈에 띄는 곳에 배치되지 않음)",
+      "very-unfair": "매우 불공정(탐나는 아이템이 숨겨지며 초반 지역에는 거의 놓이지 않음)"
+    },
+    "laundromatOn": "켜짐(NPC 캐릭터가 다른 NPC가 입는 방어구를 착용함. 외형과 방어구 능력치만 바뀜)",
+    "placement": {
+      "sampling": "샘플링(자리마다 호환되는 교체 대상을 선택함)",
+      "permutation": "클래식 순열(기존 적을 섞음)"
+    },
+    "on": "켜짐",
+    "off": "꺼짐"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "engines": { "combined": "Vật phẩm và kẻ địch", "fog": "Trình ngẫu nhiên hóa sương mù" },
+  "modes": { "source": "mã nguồn", "executable": "chương trình", "missing": "thiếu" },
+  "details": {
+    "ready": "Đã phát hiện các tệp runtime đã đóng gói.",
+    "source": "Đã phát hiện mã nguồn; cầu nối adapter chưa sẵn sàng trong không gian làm việc này.",
+    "executable": "Đã phát hiện tệp thực thi; cầu nối chưa sẵn sàng trong không gian làm việc này.",
+    "missing": "Thiếu các tệp engine; hãy cài đặt lại ứng dụng máy tính."
+  },
+  "labels": {
+    "items": "Vật phẩm",
+    "soulItems": "Vật phẩm soul",
+    "keyItems": "Vật phẩm chìa khóa",
+    "lordvessel": "Lordvessel",
+    "lordSouls": "Lord Souls",
+    "itemDifficulty": "Độ khó vật phẩm",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "Bố trí kẻ địch",
+    "enemiesAndBosses": "Kẻ địch và boss",
+    "fogRandomizer": "Trình ngẫu nhiên hóa sương mù"
+  },
+  "pools": { "worldItems": "vật phẩm trong thế giới game", "npcGifts": "quà của NPC", "enemyDrops": "vật rơi từ kẻ địch", "shops": "cửa hàng" },
+  "values": {
+    "notRandomized": "không ngẫu nhiên hóa",
+    "itemsShuffled": "được xáo trộn: {{pools}}",
+    "itemsExtrasOnly": "chỉ các phần bổ sung đã chọn (không có nhóm vật phẩm nào được bật)",
+    "souls": {
+      "noEffect": "không có tác dụng (hãy bật vật phẩm trong thế giới game, quà của NPC hoặc vật rơi từ kẻ địch)",
+      "shuffled": "Xáo trộn (các soul nhỏ di chuyển cùng các vật phẩm khác; soul của boss ở lại với boss của chúng)",
+      "replaced": "Thay thế (các soul nhỏ biến thành vật tiêu hao khác)",
+      "transposed": "Chuyển đổi (soul của boss được đưa vào nhóm vật phẩm; mỗi soul có 75% xác suất biến thành vũ khí chế từ soul đó)"
+    },
+    "keys": {
+      "vanilla": "giữ nguyên chỗ game đặt (vật phẩm tiến trình được bảo vệ)",
+      "shuffled": "Xáo trộn (được đặt bằng cách điền có kiểm tra an toàn trên đồ thị thế giới: mọi khu vực đều đến được và có thể đến Firelink Altar; quà, cửa hàng và vật rơi không bao giờ chứa chìa khóa)",
+      "race": "Race Mode (chìa khóa và ember chỉ nằm ở phần thưởng boss, rương và những nơi chìa khóa vốn có; áp dụng cùng kiểm tra an toàn)",
+      "race-plus": "Race Mode + (như Race Mode, nhưng thế giới có thể cần skip và glitch như Capra skip hay Seal skip mới hoàn thành được; nếu không dùng chúng có thể bị softlock)"
+    },
+    "vessel": {
+      "vanilla": "giữ nguyên chỗ game đặt (do Gwynevere trao)",
+      "shuffled": "xáo trộn cùng các chìa khóa (khi đó Gwynevere trao một vật phẩm khác trong nhóm)"
+    },
+    "lordSouls": {
+      "vanilla": "giữ nguyên chỗ game đặt (phần thưởng của bốn Lord)",
+      "shuffled": "xáo trộn cùng các chìa khóa (bốn phần thưởng chuyển sang các điểm nhặt khác, còn các Lord rơi vật phẩm khác)"
+    },
+    "difficulty": {
+      "fair": "Công bằng (vật phẩm có cơ hội như nhau để được đặt ở bất kỳ nơi nào)",
+      "unfair": "Bất công (vật phẩm đáng giá không được đặt ở nơi dễ thấy)",
+      "very-unfair": "Rất bất công (vật phẩm đáng giá bị giấu kỹ và hiếm khi nằm ở các khu vực đầu game)"
+    },
+    "laundromatOn": "bật (nhân vật NPC mặc các món giáp mà NPC khác mặc; chỉ ngoại hình và chỉ số giáp của họ thay đổi)",
+    "placement": {
+      "sampling": "Lấy mẫu (mỗi vị trí tự chọn một kẻ thay thế tương thích)",
+      "permutation": "Hoán vị cổ điển (xáo trộn các kẻ địch hiện có)"
+    },
+    "on": "bật",
+    "off": "tắt"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "fullPool": "전체 풀: 게임의 모든 일반 적. 원본 도구의 보스 및 NPC 항목은 아직 사용할 수 없습니다.",
+  "reading": "원본 게임 데이터에서 적 목록을 읽는 중…",
+  "loadList": "적 목록 불러오기",
+  "selected": "일반 적 {{total}}종 중 {{chosen}}종을 선택했습니다. 크기 등급 0~5별: {{sizes}}.",
+  "selectOne": "적을 하나 이상 선택하거나 사용자 지정 풀을 끄십시오.",
+  "noFit_other": "“맞는 자리에만” 설정에서는 일반 적 자리 {{count}}곳에 선택한 적 중 충분히 작은 적이 없어 그대로 남습니다.",
+  "unknown_other": "선택한 ID {{count}}개가 이 게임의 데이터에 없습니다({{ids}}). 생성이 거부됩니다.",
+  "removeThem": "제거",
+  "filterPlaceholder": "모델 또는 맵으로 필터링",
+  "filterLabel": "적 필터",
+  "all": "전체",
+  "none": "없음",
+  "reset": "초기화",
+  "resetHint": "전체 풀로 되돌리기",
+  "groupLabel": "일반 적",
+  "meta": "크기 {{size}} · 난이도 {{difficulty}} · {{slots}} · {{maps}}",
+  "slots_other": "자리 {{count}}곳",
+  "maps_other": "맵 {{count}}개",
+  "noMatch": "필터와 일치하는 적이 없습니다."
+}

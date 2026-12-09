@@ -1,0 +1,236 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "随机化Dark Souls Remastered中的道具、敌人和雾门。"
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer无法启动其引擎。请关闭并重新打开程序；如果问题依旧，请重新下载程序。",
+    "details": "详情"
+  },
+  "sections": {
+    "game": "游戏"
+  },
+  "preset": {
+    "aria": "设置预设",
+    "placeholder": "在此粘贴DS1TR预设，或导出当前设置。",
+    "export": "导出当前设置",
+    "apply": "套用预设",
+    "exported": "预设已导出。复制文本即可分享这些设置。",
+    "applied": "预设已套用。请检查设置，然后点击“生成世界”。",
+    "resetDone": "设置已恢复为默认值。",
+    "problemsLead": "无法套用该预设。技术详情（英文）："
+  },
+  "state": {
+    "vanilla": "游戏为原版，可以进行随机化。",
+    "active": "已应用随机化游戏。创建新的世界前，请先还原原版游戏。",
+    "interrupted": "上一次更改被中断。请点击“还原原版游戏”进行修复。",
+    "version-changed": "Dark Souls Remastered已更新。请先还原原版游戏文件，然后重试。",
+    "modified": "部分游戏文件已被其他工具更改。请先在Steam中验证游戏文件完整性。",
+    "invalid": "此文件夹不是Dark Souls Remastered的安装目录。",
+    "no-snapshot": "正在检查游戏……",
+    "looking": "正在查找游戏……"
+  },
+  "phase": {
+    "generated": "待应用",
+    "applied": "随机化游戏",
+    "repair": "需要修复",
+    "blocked": "游戏",
+    "working": "处理中",
+    "ready": "生成世界"
+  },
+  "progress": {
+    "checking": "正在检查游戏",
+    "combined": "正在随机化道具和敌人",
+    "fog": "正在随机化雾门和传送",
+    "working": "处理中"
+  },
+  "work": {
+    "working": "处理中",
+    "applying": "正在应用随机化游戏",
+    "restoring": "正在还原原版游戏",
+    "preparingFog": "正在准备雾门随机器"
+  },
+  "progressAria": "进度",
+  "generationFailed": {
+    "title": "未能创建世界",
+    "exhausted": "道具、敌人和雾门随机器在全部尝试用完后，仍未找到可行的布局。",
+    "hint": "每次尝试都会使用新的种子。可以再试一次，也可以更改雾门设置或关键道具放置。",
+    "worldKept": "未能创建新的世界。当前已应用的游戏保持不变。",
+    "retry": "再试一次"
+  },
+  "run": {
+    "randomize": "生成世界",
+    "chooseSettings": "请选择设置，然后点击“生成世界”。",
+    "readyTitle": "随机化游戏已准备好",
+    "seedAria": "种子码",
+    "stale": "此世界生成后，设置已被更改。“应用到游戏”安装的是上方显示的世界；“生成世界”则会创建新的世界。",
+    "apply": "应用到游戏",
+    "randomizeAgain": "再次生成",
+    "restore": "还原原版游戏",
+    "restoreShared": "还原并创建共享世界",
+    "pendingRestore": "要创建共享世界，请先还原原版游戏。还原完成后会自动创建。",
+    "pendingRepair": "要创建共享世界，请先修复游戏。修复完成后会自动创建。",
+    "pendingBlocked": "游戏就绪后，将立即创建共享世界。"
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered检查完毕。",
+    "worldReady": "随机化游戏已准备好。",
+    "seedCopied": "种子码已复制。",
+    "seedCopyFailed": "请选中种子码，然后按Ctrl+C复制。",
+    "planDone": "流程方案已生成。计划中的扩展功能在实现之前保持禁用。",
+    "failed": "出了点问题。"
+  },
+  "outcome": {
+    "applied": {
+      "text": "随机化游戏已成功应用。",
+      "sub": "现在可以启动Dark Souls Remastered了。"
+    },
+    "restored": {
+      "text": "原版游戏已成功还原。",
+      "sub": "Dark Souls Remastered已恢复为原始文件。"
+    }
+  },
+  "launch": {
+    "steam": "正在通过Steam启动Dark Souls Remastered……",
+    "executable": "正在启动Dark Souls Remastered……",
+    "failed": "无法启动Dark Souls Remastered。请从Steam启动。",
+    "noBridge": "请从Steam启动Dark Souls Remastered。"
+  },
+  "spoiler": {
+    "SPOILER_NONE": "此世界没有剧透文件。",
+    "SPOILER_UNAVAILABLE": "剧透文件已不可用。请使用“重新生成文件”再次创建。",
+    "unreadable": "无法读取剧透文件。"
+  },
+  "advanced": {
+    "title": "工具",
+    "preview": "预览随机化方案",
+    "checkAgain": "重新检查游戏文件",
+    "internalSeed": "内部主种子：{{seed}}，生成配置：{{profile}}",
+    "files_other": "文件：{{path}}（{{count}}个文件）",
+    "detailsAria": "详情",
+    "nothing": "暂无可显示的内容。"
+  },
+  "plan": {
+    "title": "流程预览",
+    "behaviorsAria": "所选设置的作用",
+    "disabled": "已禁用"
+  },
+  "legal": {
+    "eyebrow": "关于与法律信息",
+    "title": "自由软件，遵循GPL-3.0-only",
+    "copyright": "版权所有 © 2026 DS1 Multi Randomizer贡献者。本程序不附带任何担保。可依据GNU GPL第3版重新分发和修改。对应的源代码和完整许可证随每个发行版附带。",
+    "disclaimer": "这是非官方项目，与FromSoftware及Bandai Namco Entertainment无任何关联。请仅配合自己拥有的游戏安装使用，并在离线状态下游玩修改后的游戏数据。",
+    "readLicense": "阅读GNU GPL v3许可证"
+  },
+  "nav": {
+    "label": "导航",
+    "game": "游戏",
+    "transfer": "设置传输",
+    "settings": "程序设置",
+    "about": "关于",
+    "version": "版本{{version}}",
+    "saved": "已存设置",
+    "transferNote": "导入/导出"
+  },
+  "basic": {
+    "output": {
+      "warning": "该文件可能透露重要道具、Boss和通路的位置。仅在想知道结果时才打开。"
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "已存设置",
+      "note": "当前设置，可用于恢复、导出或分享。",
+      "currentTitle": "当前设置",
+      "explain": "“游戏”页面中看到的设置就是当前设置。可在“设置传输”中将其导出为文本，也可以在此恢复推荐设置。",
+      "reset": "恢复推荐设置",
+      "back": "返回游戏页面",
+      "differenceTitle": "预设还是种子码？",
+      "presetTerm": "预设",
+      "presetText": "只包含设置。套用预设只会更改选项，不会创建任何世界；之后每次生成都会使用新的随机种子创建一个新世界。",
+      "seedTerm": "种子码",
+      "seedText": "对应一个确定的世界：设置与种子合在一起。加载种子码会把其中的设置填入选项，并立即生成同一个世界。"
+    },
+    "transfer": {
+      "title": "设置传输",
+      "note": "以文本形式在电脑之间转移设置，或用种子码分享并加载一个确定的世界。",
+      "noSeed": "预设从不包含种子，因此无法重现某个特定的世界。需要重现请使用种子码。",
+      "textTitle": "文本形式的设置"
+    },
+    "seed": {
+      "title": "种子码",
+      "note": "分享或重现一个确定的世界。",
+      "currentTitle": "当前世界",
+      "none": "尚未生成任何世界。生成后，其种子码会显示在这里。",
+      "loadTitle": "加载种子码",
+      "loadExplain": "粘贴种子码后，其中的设置会填入“游戏”页面的选项，并自动生成对应的世界（必要时会先还原原版游戏）。",
+      "whatTitle": "种子码包含什么",
+      "whatText": "包含生成配置、主种子，以及决定世界的所有设置。不包含语言、当前打开的分类标签页和游戏文件夹。使用相同的生成配置时，同一个种子码会生成相同的世界。"
+    },
+    "settings": {
+      "title": "程序设置",
+      "note": "语言与工具。",
+      "languageTitle": "语言",
+      "languageNote": "本程序的界面语言。它不会改变世界，也不属于种子码。",
+      "gameConveniencesTitle": "游戏便利功能",
+      "gameConveniencesNote": "本地启动器设置，不影响世界生成和种子码。",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "觉得“git gud”（练好再来）这件事有点吃力？新角色一开始就强得离谱，因此可以放心探索随机化的世界，不必担心战斗成长。此模式不影响随机化的世界和种子码。",
+      "skillIssueOverrideNote": "Skill Issue Mode会覆盖开局获得的属性、装备和道具（额外加入头盖骨提灯、太阳虫、三人尸术师的面具、额外的戒指，以及大量回复和辅助消耗品，仅在开局时发放一次）。“初始职业属性”“初始装备”和“初始武器类型”选项仍保留已保存的值。"
+    },
+    "about": {
+      "title": "关于",
+      "version": "版本{{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "设置分类",
+    "items": "道具",
+    "combat": "敌人与Boss",
+    "transitions": "通路与雾门",
+    "world": "世界与结果",
+    "keys": "关键道具与进度",
+    "extras": "附加选项"
+  },
+  "banner": {
+    "items": "随机化道具及其放置位置与内容。",
+    "combat": "普通敌人、填入其位置的内容，以及Boss房间中的Boss。",
+    "transitions": "随机化区域之间的通路、雾门以及相关规则。",
+    "world": "世界的通用规则，以及结果的生成与预览。",
+    "keys": "关键道具、进度条件和解锁。",
+    "progress": "完成条件、进度要求和推进逻辑。",
+    "extras": "额外选项、便利功能和非标准修改。"
+  },
+  "panels": {
+    "advancedTitle": "高级选项",
+    "advancedNote": "更多控制和详细规则。",
+    "changed_other": "已更改{{count}}项",
+    "combatRegular": "普通敌人",
+    "combatBosses": "Boss",
+    "itemsWhat": "随机化内容",
+    "transitionsGates": "通路类型",
+    "worldOutput": "结果与规则",
+    "worldSummary": "当前世界",
+    "keysKeys": "关键道具",
+    "keysProgress": "进度",
+    "extrasClassic": "经典选项",
+    "extrasGame": "游玩设置",
+    "nothingHere": "目前没有可设置的内容。"
+  },
+  "reveal": {
+    "masterOff": "开启“{{setting}}”后才能看到其选项。",
+    "blockedBy": "暂未显示：{{reason}}",
+    "open": "打开：{{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "提示",
+    "seedLabel": "种子码：{{seed}}"
+  },
+  "history": {}
+}

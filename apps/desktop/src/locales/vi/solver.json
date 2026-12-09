@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Lộ trình solver",
+    "unavailable": "Không có lộ trình solver cho thế giới này. Thế giới được tạo trước khi lộ trình solver xuất hiện, hoặc không có đồ thị sương mù. Dùng “Tạo lại tệp” để tạo."
+  },
+  "viewer": {
+    "title": "Lộ trình solver",
+    "close": "Đóng",
+    "loading": "Đang tải lộ trình solver…",
+    "unavailable": "Lộ trình solver không khả dụng cho thế giới này. Thế giới được tạo trước khi lộ trình solver xuất hiện, thư mục của lần tạo đã mất, hoặc sương mù đã bị tắt. Dùng “Tạo lại tệp” để tạo lại thế giới.",
+    "warning": "Lộ trình này là spoiler: nó nêu rõ cổng sương và vật phẩm chìa khóa dẫn đến đâu.",
+    "intro": "Đây là lộ trình chính xác mà solver đã dùng để chấp nhận thế giới này là hoàn thành được. Hãy đi theo lộ trình trong game; bước đầu tiên không làm được sẽ cho thấy mô hình của solver khác game thật ở đâu.",
+    "seedCode": "Mã seed",
+    "profile": "Hồ sơ tạo",
+    "fogSeed": "Seed sương mù",
+    "attempt": "Lần thử",
+    "attemptValue": "Sương mù {{fog}}, kết hợp {{combined}}",
+    "claim": "Kết luận của solver",
+    "claimValue": "Đã đến {{reached}}/{{total}} khu vực; đích của lộ trình: {{target}}",
+    "route": "Lộ trình",
+    "tree": "Cây chứng minh đầy đủ",
+    "showTree": "Hiện cây chứng minh đầy đủ",
+    "copy": "Sao chép lộ trình",
+    "copied": "Đã sao chép lộ trình.",
+    "copyFailed": "Không thể sao chép lộ trình."
+  }
+}

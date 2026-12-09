@@ -1,0 +1,21 @@
+{
+  "fullPool": "Toàn bộ nhóm: mọi kẻ địch thường của game. Các mục boss và NPC của công cụ gốc chưa khả dụng.",
+  "reading": "Đang đọc danh sách kẻ địch từ dữ liệu game gốc…",
+  "loadList": "Tải danh sách kẻ địch",
+  "selected": "Đã chọn {{chosen}} trong {{total}} kẻ địch thường. Theo cấp kích thước 0-5: {{sizes}}.",
+  "selectOne": "Hãy chọn ít nhất một kẻ địch, hoặc tắt nhóm kẻ địch tùy chọn.",
+  "noFit_other": "Với “Chỉ khi vừa vị trí”, {{count}} vị trí kẻ địch thường không có kẻ địch đã chọn nào đủ nhỏ và sẽ giữ nguyên.",
+  "unknown_other": "{{count}} id đã chọn không có trong dữ liệu của game này ({{ids}}); việc tạo thế giới sẽ bị từ chối.",
+  "removeThem": "Gỡ chúng",
+  "filterPlaceholder": "Lọc theo model hoặc bản đồ",
+  "filterLabel": "Lọc kẻ địch",
+  "all": "Tất cả",
+  "none": "Không có",
+  "reset": "Đặt lại",
+  "resetHint": "Quay về toàn bộ nhóm",
+  "groupLabel": "Kẻ địch thường",
+  "meta": "kích thước {{size}} · độ khó {{difficulty}} · {{slots}} · {{maps}}",
+  "slots_other": "{{count}} vị trí",
+  "maps_other": "{{count}} bản đồ",
+  "noMatch": "Không có kẻ địch nào khớp với bộ lọc."
+}

@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "Ngôn ngữ",
+    "auto": "Tự động"
+  },
+  "cancel": "Hủy",
+  "close": "Đóng",
+  "launchGame": "Chạy game",
+  "copySeed": "Sao chép mã seed",
+  "copied": "Đã sao chép",
+  "moreActions": "Thêm thao tác",
+  "loadSeed": "Tải mã seed",
+  "chips": {
+    "items": "Vật phẩm",
+    "enemies": "Kẻ địch",
+    "bosses": "Boss",
+    "fog": "Sương mù",
+    "dlc": "DLC"
+  }
+}

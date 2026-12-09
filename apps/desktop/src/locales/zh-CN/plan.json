@@ -1,0 +1,72 @@
+{
+  "engines": {
+    "combined": "道具与敌人",
+    "fog": "雾门随机器"
+  },
+  "modes": {
+    "source": "源码",
+    "executable": "程序",
+    "missing": "缺失"
+  },
+  "details": {
+    "ready": "已检测到打包的运行时文件。",
+    "source": "已检测到源码；此工作区中的适配器桥接尚未就绪。",
+    "executable": "已检测到可执行文件；此工作区中的桥接尚未就绪。",
+    "missing": "缺少引擎文件；请重新安装桌面程序。"
+  },
+  "labels": {
+    "items": "道具",
+    "soulItems": "灵魂类道具",
+    "keyItems": "关键道具",
+    "lordvessel": "王器",
+    "lordSouls": "王的灵魂",
+    "itemDifficulty": "道具难度",
+    "laundromat": "Laundromat Mixup",
+    "enemyPlacement": "敌人放置",
+    "enemiesAndBosses": "敌人与Boss",
+    "fogRandomizer": "雾门随机器"
+  },
+  "pools": {
+    "worldItems": "地图道具",
+    "npcGifts": "NPC赠礼",
+    "enemyDrops": "敌人掉落",
+    "shops": "商店"
+  },
+  "values": {
+    "notRandomized": "未随机化",
+    "itemsShuffled": "已打乱：{{pools}}",
+    "itemsExtrasOnly": "仅所选的额外内容（没有开启任何道具池）",
+    "souls": {
+      "noEffect": "无效果（请开启地图道具、NPC赠礼或敌人掉落）",
+      "shuffled": "打乱（较小的灵魂与其他道具一起移动；Boss灵魂留在各自的Boss身上）",
+      "replaced": "替换（较小的灵魂变成其他消耗品）",
+      "transposed": "转换（Boss灵魂加入道具池；每个都有75%的概率变成用该灵魂制作的武器）"
+    },
+    "keys": {
+      "vanilla": "保持在游戏放置的位置（进度道具受保护）",
+      "shuffled": "打乱（通过对世界图进行安全检查的填充来放置：每个区域都保持可到达，也能到达传火祭坛；赠礼、商店和掉落绝不持有关键道具）",
+      "race": "Race Mode（关键道具和余烬只会出现在Boss奖励、宝箱以及关键道具原本所在的位置；同样适用安全检查）",
+      "race-plus": "Race Mode +（与Race Mode相同，但世界可能需要跳关和卡Bug才能通关，例如跳过山羊头恶魔或跳过封印；没有它们可能会卡关无法推进）"
+    },
+    "vessel": {
+      "vanilla": "保持在游戏放置的位置（由Gwynevere给予）",
+      "shuffled": "与关键道具一起打乱（Gwynevere会改为给出道具池中的另一件道具）"
+    },
+    "lordSouls": {
+      "vanilla": "保持在游戏放置的位置（四位王的奖励）",
+      "shuffled": "与关键道具一起打乱（四份奖励会出现在其他拾取点，而四位王会掉落其他道具）"
+    },
+    "difficulty": {
+      "fair": "公平（道具有相同的概率被放在任何地方）",
+      "unfair": "不公平（好道具不会被放在显眼处）",
+      "very-unfair": "极不公平（好道具被藏起来，并且很少出现在前期区域）"
+    },
+    "laundromatOn": "开启（NPC角色穿上其他NPC所穿的防具；只有外观和防具数值会改变）",
+    "placement": {
+      "sampling": "抽样（每个位置选择一个兼容的替换对象）",
+      "permutation": "经典排列（打乱现有敌人）"
+    },
+    "on": "开启",
+    "off": "关闭"
+  }
+}

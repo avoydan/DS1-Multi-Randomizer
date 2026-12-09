@@ -51,7 +51,7 @@ let id = 0;
 const pending = new Map();
 ws.onmessage = (event) => { const message = JSON.parse(event.data); if (message.id && pending.has(message.id)) { pending.get(message.id)(message); pending.delete(message.id); } };
 const send = (method, params = {}) => new Promise((resolve, reject) => { id += 1; pending.set(id, (message) => (message.error ? reject(new Error(`${method}: ${JSON.stringify(message.error)}`)) : resolve(message.result))); ws.send(JSON.stringify({ id, method, params })); });
-const evaluate = async (expression) => { const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails).slice(0, 300)); return result.result.value; };
+const evaluate = async (expression) => { const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails).slice(0, 900)); return result.result.value; };
 const pageScript = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'page.js'), 'utf8');
 const shoot = async (name) => { const shot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(path.join(out, 'screens', name), Buffer.from(shot.data, 'base64')); };
 
@@ -92,7 +92,10 @@ try {
     const record = { lang, widths: {}, glyphs: [], failures: [] };
     const fail = (where, message) => record.failures.push(`${where}: ${message}`);
     process.stderr.write(`${lang} `);
-    for (const width of widths) {
+    // the dev server reloads the page when a locale file is written meanwhile (translators at work): redo that width instead of aborting
+    for (const width of widths) for (let retry = 0; ; retry += 1) {
+      const failureMark = record.failures.length;
+      try {
       const where = `${lang}@${width}`;
       const entry = {};
       await load('phase=applied', width, lang);
@@ -193,6 +196,13 @@ try {
         if (shots.has(lang) && width === 1280) await shoot(`${lang}-generate-ready-${width}.png`);
       }
       record.widths[width] = entry;
+      break;
+      } catch (error) {
+        record.failures.length = failureMark;
+        if (retry >= 4) throw error;
+        process.stderr.write(`(reload, retry ${retry + 1}) `);
+        await sleep(2500);
+      }
     }
     // glyphs: once per language, in the language's own font stack
     await load('phase=applied', 1280, lang);

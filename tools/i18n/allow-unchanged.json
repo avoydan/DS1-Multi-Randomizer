@@ -5,7 +5,10 @@
     "app.brand.name",
     "app.brand.game",
     "hints.summary.laundromat",
-    "plan.labels.laundromat"
+    "plan.labels.laundromat",
+    "app.views.settings.skillIssueLabel",
+    "settings.items.keyPlacement.options.race",
+    "settings.items.keyPlacement.options.race-plus"
   ],
   "languages": {}
 }

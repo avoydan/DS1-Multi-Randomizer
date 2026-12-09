@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "選擇Dark Souls Remastered資料夾",
+  "saveFileTitle": "儲存檔案",
+  "startupFailedTitle": "桌面應用程式啟動失敗",
+  "backendTimeout": "後端啟動逾時。請檢查封裝的執行階段檔案。",
+  "backendCannotStart": "無法啟動後端：{{reason}}",
+  "backendExited": "後端已結束，結束代碼為{{code}}。"
+}

@@ -1,0 +1,20 @@
+{
+  "language": {
+    "label": "ภาษา",
+    "auto": "อัตโนมัติ"
+  },
+  "cancel": "ยกเลิก",
+  "close": "ปิด",
+  "launchGame": "เปิดเกม",
+  "copySeed": "คัดลอกรหัสซีด",
+  "copied": "คัดลอกแล้ว",
+  "moreActions": "การดำเนินการเพิ่มเติม",
+  "loadSeed": "โหลดรหัสซีด",
+  "chips": {
+    "items": "ไอเท็ม",
+    "enemies": "ศัตรู",
+    "bosses": "บอส",
+    "fog": "หมอก",
+    "dlc": "DLC"
+  }
+}

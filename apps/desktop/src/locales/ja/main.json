@@ -1,0 +1,8 @@
+{
+  "selectGameFolder": "Dark Souls Remasteredのフォルダーを選択",
+  "saveFileTitle": "ファイルを保存",
+  "startupFailedTitle": "デスクトップアプリの起動に失敗しました",
+  "backendTimeout": "バックエンドの起動がタイムアウトしました。パッケージ内のランタイムファイルを確認してください。",
+  "backendCannotStart": "バックエンドを起動できません：{{reason}}",
+  "backendExited": "バックエンドがコード{{code}}で終了しました。"
+}

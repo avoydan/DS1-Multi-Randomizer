@@ -1,0 +1,35 @@
+{
+  "status": {
+    "ready": "已找到Dark Souls Remastered",
+    "searching": "正在尋找Dark Souls Remastered…",
+    "checking": "正在檢查Dark Souls Remastered…",
+    "choose": "找到不只一份Dark Souls Remastered",
+    "missing": "無法自動找到Dark Souls Remastered。",
+    "problem": "Dark Souls Remastered需要處理"
+  },
+  "problem": {
+    "notComplete": "此資料夾看起來不是完整的Dark Souls Remastered安裝。請在Steam中驗證遊戲檔案，或選擇其他資料夾。",
+    "notVerified": "無法驗證Dark Souls Remastered。若曾對其使用過其他隨機化工具，請在Steam中驗證遊戲檔案後再試一次。",
+    "cannotCheck": "無法檢查Dark Souls Remastered。請重新啟動應用程式後再試一次。",
+    "invalid": "此資料夾看起來不是Dark Souls Remastered。",
+    "no-snapshot": "正在檢查Dark Souls Remastered。",
+    "version-changed": "Dark Souls Remastered已更新。請先還原原版遊戲檔案，然後再試一次。",
+    "interrupted": "先前對遊戲的變更被中斷。請使用「還原原版遊戲」進行修復。",
+    "modified": "部分遊戲檔案已被其他工具變更。請在Steam中驗證遊戲檔案，然後再試一次。"
+  },
+  "useCopy": "使用{{path}}中的副本",
+  "selectFolder": "選擇遊戲資料夾",
+  "changeFolder": "變更遊戲資料夾",
+  "folderPlaceholder": "輸入Dark Souls Remastered資料夾，或使用「瀏覽」",
+  "folderLabel": "Dark Souls Remastered資料夾",
+  "browse": "瀏覽",
+  "useFolder": "使用此資料夾",
+  "components": {
+    "checking": "正在檢查隨機化工具…",
+    "preparing": "正在準備隨機化工具…",
+    "ready": "所有隨機化工具已就緒",
+    "readyNote": "所有必要元件皆可使用。",
+    "attention": "隨機化工具需要處理",
+    "retry": "重試"
+  }
+}

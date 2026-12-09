@@ -1,0 +1,488 @@
+{
+  "ui": {
+    "helpFor": "Giải thích: {{name}}",
+    "panelTitle": "Về tùy chọn này",
+    "panelEmpty": "Di chuột lên dấu ? cạnh một tùy chọn để xem giải thích ngắn, hoặc nhấn vào để xem đầy đủ.",
+    "close": "Đóng",
+    "what": "Tùy chọn này làm gì?",
+    "affects": "Ảnh hưởng đến gì?",
+    "limits": "Giới hạn và phụ thuộc",
+    "example": "Ví dụ",
+    "important": "Quan trọng",
+    "choices": "Lựa chọn",
+    "evidencePartial": "Dựa trên cách mã nguồn của chính trình ngẫu nhiên hóa sương mù xử lý tùy chọn này; tác dụng chính xác trong game chưa được quan sát ở đây.",
+    "selected": "Đã chọn",
+    "unavailable": "Không khả dụng",
+    "jumpToSetting": "Đến: {{setting}}"
+  },
+  "reasons": {
+    "itemsOff": "Hãy bật “Ngẫu nhiên hóa vật phẩm” để đổi tùy chọn này.",
+    "enemiesOff": "Hãy bật “Ngẫu nhiên hóa kẻ địch” để đổi tùy chọn này.",
+    "regularEnemiesOff": "Hãy bật “Kẻ địch thường” để đổi tùy chọn này.",
+    "bossesOff": "Hãy bật “Ngẫu nhiên hóa boss” để đổi tùy chọn này.",
+    "fogOff": "Hãy bật “Ngẫu nhiên hóa lối đi và sương mù” để đổi tùy chọn này.",
+    "needsWorldItems": "Hãy bật “Vật phẩm trong thế giới game” để đổi tùy chọn này.",
+    "needsSoulPool": "Cần ít nhất một trong các mục: “Vật phẩm trong thế giới game”, “Quà của NPC”, “Vật rơi từ kẻ địch”.",
+    "needsStartingEquipment": "Hãy bật “Trang bị khởi đầu” để đổi tùy chọn này.",
+    "needsKeyPlacement": "Hãy chọn “Bố trí chìa khóa” khác “Nguyên bản” để đổi tùy chọn này.",
+    "racePlusFair": "Race Mode + luôn là “Công bằng”.",
+    "samplingOnly": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”.",
+    "needsCurve": "Chỉ dùng khi “Ghép theo độ khó” là một trong các chế độ đường cong độ khó.",
+    "needsRoamingMode": "Hãy đặt “Thay kẻ địch thường bằng” là “Chỉ boss” hoặc “Boss hoặc kẻ địch thường”.",
+    "needsBothNormalMode": "Hãy đặt “Thay kẻ địch thường bằng” là “Boss hoặc kẻ địch thường”.",
+    "needsBossDraw": "Hãy đặt “Thay thế boss” là “Boss ngẫu nhiên” hoặc “Boss hoặc kẻ địch thường”.",
+    "needsBossBothMode": "Hãy đặt “Thay thế boss” là “Boss hoặc kẻ địch thường”.",
+    "needsNormalEnemiesMode": "Hãy đặt “Thay kẻ địch thường bằng” là “Chỉ kẻ địch thường” hoặc “Boss hoặc kẻ địch thường”.",
+    "customPoolActive": "Không khả dụng cùng với nhóm kẻ địch tùy chọn.",
+    "dlcWithFog": "Trình ngẫu nhiên hóa sương mù luôn bao gồm các khu vực DLC, nên tùy chọn này giữ trạng thái bật khi nó đang bật.",
+    "warnKeysNeedWorldItems": "“Bố trí chìa khóa” cần “Vật phẩm trong thế giới game”: hãy bật nó, nếu không sẽ không tạo được thế giới.",
+    "warnRandomStart": "Khởi đầu ngẫu nhiên cần ngẫu nhiên hóa cổng sương thường hoặc cổng sương của boss."
+  },
+  "settings": {
+    "items": {
+      "enabled": {
+        "short": "Hoán đổi vật phẩm: những gì nằm trong thế giới game và, nếu được bật, cả quà, vật rơi và hàng trong cửa hàng.",
+        "what": "Công tắc chính của mọi thứ liên quan đến vật phẩm. Khi tắt, không vật phẩm nào bị di chuyển và không tùy chọn vật phẩm nào có tác dụng.",
+        "affects": "Vật phẩm trong thế giới game, quà của NPC, vật rơi từ kẻ địch, cửa hàng, lớp nhân vật và trang bị khởi đầu, trang phục NPC, bố trí chìa khóa và độ khó vật phẩm.",
+        "limits": "Chỉ có tác dụng khi bật cùng ít nhất một tùy chọn bên dưới nó. “Bố trí chìa khóa” còn cần “Vật phẩm trong thế giới game”."
+      },
+      "worldItems": {
+        "short": "Xáo trộn những gì nằm trên mặt đất, trong rương và trên xác.",
+        "what": "Nội dung của các điểm nhặt vật phẩm đặt trong bản đồ (những thứ nhặt từ mặt đất, rương và xác) được xáo trộn giữa các nơi đó, nên vật phẩm tìm thấy ở một chỗ thường không phải món mà game gốc đặt ở đó.",
+        "affects": "Mọi điểm nhặt trong thế giới game, trừ những điểm mà cốt truyện phụ thuộc vào (chúng giữ nguyên trừ khi dùng “Bố trí chìa khóa”). Không thay đổi thứ NPC trao, thứ kẻ địch rơi hay thứ cửa hàng bán: những thứ đó có tùy chọn riêng.",
+        "limits": "“Bố trí chìa khóa”, “Tách bộ giáp” và các tùy chọn soul cần tùy chọn này.",
+        "example": "Các Alluring Skull nằm ở Undead Parish có thể xuất hiện ở Duke's Archives thay vào đó."
+      },
+      "progressionLogic": {
+        "short": "Giữ quà Lordvessel, quà Key to the Seal và hàng bán gắn với cốt truyện đúng chỗ game đặt.",
+        "what": "Khi “Quà của NPC” hoặc “Cửa hàng” được xáo trộn, hai món quà mà cốt truyện phụ thuộc vào (Lordvessel từ Gwynevere và Key to the Seal) không được thêm vào nhóm vật phẩm, và hàng bán mà một sự kiện cốt truyện mở khóa vẫn giữ nguyên chỗ. Một danh sách cố định các món an toàn, như Humanity, vẫn được xáo trộn.",
+        "affects": "Chỉ các nhóm “Quà của NPC” và “Cửa hàng”.",
+        "limits": "Không có tác dụng khi cả “Quà của NPC” và “Cửa hàng” đều tắt. Tùy chọn này không phải thứ giữ an toàn cho các chìa khóa trong thế giới game: việc đó do quy tắc điểm nhặt trong thế giới và “Bố trí chìa khóa” đảm nhiệm."
+      },
+      "npcGifts": {
+        "short": "Đưa các vật phẩm do NPC trao vào nhóm vật phẩm.",
+        "what": "Các vật phẩm NPC trao (khoảng hai mươi món quà) được đưa vào nhóm vật phẩm: một NPC có thể trao vật phẩm khác, và món quà gốc có thể xuất hiện ở nơi khác.",
+        "affects": "Quà do NPC trao qua hội thoại hoặc sự kiện.",
+        "limits": "Lordvessel và Key to the Seal giữ nguyên trong lúc “Bảo vệ quà tiến trình và hàng bán” đang bật."
+      },
+      "enemyDrops": {
+        "short": "Đưa những gì kẻ địch rơi khi chết vào nhóm vật phẩm.",
+        "what": "Các vật phẩm kẻ địch có thể rơi được đưa vào nhóm vật phẩm: hạ một kẻ địch có thể nhận được vật phẩm khác, và vật rơi gốc có thể xuất hiện ở nơi khác.",
+        "affects": "Vật phẩm do kẻ địch rơi (không phải soul mà chúng cho).",
+        "limits": "Tùy chọn này không đổi khả năng rơi. Hãy dùng “Vật rơi chắc chắn từ kẻ địch” cho việc đó."
+      },
+      "guaranteedDrops": {
+        "short": "Khiến kẻ địch có vật rơi luôn rơi một trong các vật phẩm của nó.",
+        "what": "Xác suất vật phẩm của mọi bảng vật rơi trong game được nâng lên để tổng đạt 100%, nên kẻ địch có bảng vật rơi không bao giờ rơi không gì cả.",
+        "affects": "Mọi bảng vật rơi của kẻ địch, dù “Vật rơi từ kẻ địch” có bật hay không. Không đổi việc vật phẩm nào nằm trong bảng.",
+        "limits": "Cần bật “Ngẫu nhiên hóa vật phẩm”."
+      },
+      "shops": {
+        "short": "Đưa hàng của các cửa hàng NPC vào nhóm vật phẩm.",
+        "what": "Hàng hóa và trang bị do thương nhân NPC bán được đưa vào nhóm vật phẩm: một cửa hàng có thể bán thứ khác, và thứ nó từng bán có thể xuất hiện ở nơi khác. Mũi tên, tên nỏ và vật phẩm ném vẫn giữ làm hàng của cửa hàng.",
+        "affects": "Kho hàng của thương nhân.",
+        "limits": "Hàng được mở khóa bởi sự kiện cốt truyện giữ nguyên trong lúc “Bảo vệ quà tiến trình và hàng bán” đang bật. Khi tắt nội dung DLC, các thương nhân DLC không bị đụng đến."
+      },
+      "startingClass": {
+        "short": "Gán cho mỗi lớp nhân vật chỉ số khởi đầu của một lớp khác.",
+        "what": "Chỉ số khởi đầu (cấp độ và các thuộc tính) của các lớp được xáo trộn giữa các lớp, nên không lớp nào giữ chỉ số của mình.",
+        "affects": "Chỉ số khi bắt đầu lúc chọn một lớp. Trang bị của chúng là một tùy chọn riêng.",
+        "limits": "Cần bật “Ngẫu nhiên hóa vật phẩm”.",
+        "example": "Warrior có thể bắt đầu với các thuộc tính của Sorcerer."
+      },
+      "startingEquipment": {
+        "short": "Gán cho mỗi lớp nhân vật vũ khí và giáp khởi đầu ngẫu nhiên.",
+        "what": "Mỗi lớp nhận vũ khí khác (một vũ khí tay chính và một món tay trái; Hunter, Sorcerer, Pyromancer và Cleric còn có thêm một vật phẩm đặc biệt) cùng bốn món giáp khác. Vũ khí được chọn để lớp đó dùng được với chỉ số mà nó có, và giáp không bao giờ lặp lại giữa các lớp.",
+        "affects": "Trang bị khởi đầu của mọi lớp (nhặt ở Undead Asylum).",
+        "limits": "Loại vũ khí phụ thuộc vào “Loại vũ khí khởi đầu”. Hoạt động dù có hay không có “Chỉ số khởi đầu của lớp nhân vật”.",
+        "example": "Warrior có thể bắt đầu với vũ khí và giáp khác với thông thường."
+      },
+      "startingItems": {
+        "short": "Chọn loại vũ khí và khiên mà trang bị khởi đầu có thể có.",
+        "what": "Chỉ dùng khi bật “Trang bị khởi đầu”. Quyết định vũ khí tay chính được đòi hỏi cao đến đâu (thứ mà lớp đó cầm được bằng một tay hoặc hai tay với Strength của chính mình) và tay trái cầm khiên hay có thể cầm vũ khí.",
+        "affects": "Vũ khí và khiên được chọn cho trang bị khởi đầu của các lớp.",
+        "limits": "Bị vô hiệu cho đến khi “Trang bị khởi đầu” được bật: tự nó không thay đổi gì.",
+        "choices": {
+          "shield-1h": "Vũ khí chính dùng được bằng một tay với Strength của lớp, và một khiên ở tay trái.",
+          "shield-2h": "Vũ khí chính có thể cần hai tay (tối đa 1,5 lần Strength của lớp) và một khiên ở tay trái.",
+          "mixed-pool": "Như trên, nhưng tay trái có thể cầm bất kỳ vũ khí nào lớp đó dùng được, không chỉ khiên."
+        }
+      },
+      "keyPlacement": {
+        "short": "Quyết định có di chuyển các chìa khóa mở ra thế giới hay không.",
+        "what": "Chìa khóa là những vật phẩm thế giới cần để tiến triển (ví dụ Basement Key, Master Key và Crest of Artorias). Các chế độ chuyển chúng sang các điểm nhặt khác trong thế giới game và kiểm tra kết quả để mọi khu vực vẫn đến được và có thể đến Firelink Altar.",
+        "affects": "Vị trí của các vật phẩm chìa khóa. “Độ khó vật phẩm”, “Bố trí Lordvessel” và “Bố trí Lord Soul” dựa trên nó.",
+        "limits": "Cần “Vật phẩm trong thế giới game”. Race Mode + luôn là “Công bằng”. Khi bật trình ngẫu nhiên hóa sương mù, Race Mode + được tạo như Race Mode.",
+        "choices": {
+          "vanilla": "Mọi chìa khóa giữ nguyên chỗ game đặt.",
+          "shuffled": "Chìa khóa chuyển sang các điểm nhặt khác; một bước kiểm tra an toàn giữ cho thế giới vẫn hoàn thành được.",
+          "race": "Như “Xáo trộn”, nhưng chìa khóa và ember chỉ nằm ở phần thưởng boss, rương và những nơi chìa khóa vốn có. Phù hợp cho các cuộc đua.",
+          "race-plus": "Như Race Mode, nhưng thế giới có thể cần skip và glitch (Capra skip, Seal skip...); nếu không dùng chúng có thể bị kẹt."
+        }
+      },
+      "lordvessel": {
+        "short": "Chuyển Lordvessel sang một điểm nhặt khác.",
+        "what": "Lordvessel được đưa vào việc xáo trộn chìa khóa: nó nằm ở một điểm nhặt khác trong thế giới game, còn Gwynevere trao một vật phẩm khác trong nhóm thay thế. Firelink Altar vẫn cần có Lordvessel trong túi đồ.",
+        "affects": "Lordvessel và món quà của Gwynevere.",
+        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến các cổng sương vàng của trình ngẫu nhiên hóa sương mù."
+      },
+      "lordSouls": {
+        "short": "Chuyển bốn Lord Soul sang các điểm nhặt khác.",
+        "what": "Bốn Lord Soul (của Bed of Chaos, Nito, Seath và Four Kings) được đưa vào việc xáo trộn chìa khóa và có thể tìm thấy ở nơi khác. Chúng là phần thưởng boss, nên bản thân các trận đánh boss vẫn ở nguyên chỗ.",
+        "affects": "Các điểm nhặt của Lord Soul và những vật phẩm nằm ở đó thay thế.",
+        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến “Yêu cầu Lord Soul” trong trình ngẫu nhiên hóa sương mù."
+      },
+      "difficulty": {
+        "short": "Mức độ giữ các vật phẩm tốt tránh xa những nơi dễ.",
+        "what": "Chỉ quyết định món nào ưu tiên nơi nào trong số các nơi được phép; không bao giờ khiến thế giới không thể hoàn thành. “Công bằng” đặt vật phẩm ở bất kỳ đâu với cơ hội như nhau. “Bất công” giữ các vật phẩm đáng giá khỏi tầm mắt. “Rất bất công” giấu chúng và hiếm khi đặt ở các khu vực đầu game. DS1TR đánh giá vật phẩm và địa điểm theo quy tắc riêng từ dữ liệu game, nên kết quả chỉ xấp xỉ công cụ gốc.",
+        "affects": "Nơi vật phẩm được đặt trong các nhóm đã bật (thế giới game, quà, vật rơi, cửa hàng).",
+        "limits": "Race Mode + luôn là “Công bằng”.",
+        "choices": {
+          "fair": "Vật phẩm có cơ hội như nhau để được đặt ở bất kỳ đâu.",
+          "unfair": "Vật phẩm đáng giá không được đặt ở nơi dễ thấy.",
+          "very-unfair": "Vật phẩm đáng giá bị giấu kỹ và hiếm khi nằm ở các khu vực đầu game."
+        }
+      },
+      "soulItems": {
+        "short": "Điều gì xảy ra với soul và soul của boss khi là vật phẩm.",
+        "what": "Các soul nhặt được (Soul of a Lost Undead, v.v.) và soul của boss cũng là vật phẩm. Bình thường chúng được xáo trộn như mọi vật phẩm khác.",
+        "affects": "Vật phẩm soul trong các nhóm đã bật (thế giới game, quà, vật rơi).",
+        "limits": "Cần ít nhất một trong các mục: “Vật phẩm trong thế giới game”, “Quà của NPC”, “Vật rơi từ kẻ địch”.",
+        "choices": {
+          "shuffled": "Soul được xáo trộn như mọi vật phẩm khác.",
+          "replaced": "Các soul nhỏ (từ Soul of a Lost Undead đến Soul of a Great Hero) biến thành vật tiêu hao khác trước khi xáo trộn.",
+          "transposed": "Soul của boss được đưa vào nhóm, và mỗi soul có 75% xác suất biến thành vũ khí chế từ soul đó."
+        }
+      },
+      "fashionSouls": {
+        "short": "Bật: các món giáp được tìm thấy riêng lẻ. Tắt: cả bộ giáp đi cùng nhau.",
+        "what": "Khi bật, mỗi món giáp được xáo trộn riêng, nên một bộ có thể bị rải ra nhiều nơi. Khi tắt, các bộ giáp thông thường trong thế giới game được đổi nguyên bộ giữa các nơi đang chứa một bộ.",
+        "affects": "Giáp tìm thấy trong thế giới game.",
+        "limits": "Cần “Vật phẩm trong thế giới game”. Cũng thay đổi cách trộn trang phục NPC khi “Trang phục NPC” được bật.",
+        "example": "Tắt: Antiquated Dress, Gloves và Skirt, vốn nằm cùng nhau ở Darkroot, vẫn đi cùng nhau như một bộ ở nơi khác."
+      },
+      "laundromat": {
+        "short": "NPC mặc các món giáp mà NPC khác mặc.",
+        "what": "Các nhân vật NPC mặc những món giáp mà NPC khác vốn đã mặc, thay cho bộ thường ngày. Chỉ ngoại hình và chỉ số giáp của họ thay đổi. Khi tắt “Tách bộ giáp”, mỗi NPC mặc một bộ hoàn chỉnh; khi bật, các món được trộn lẫn. Phiên bản Hollow giữ nguyên ngoại hình.",
+        "affects": "Ngoại hình của NPC. Không có vật phẩm nhặt được nào thay đổi.",
+        "limits": "Cần bật “Ngẫu nhiên hóa vật phẩm”."
+      }
+    },
+    "enemies": {
+      "enabled": {
+        "short": "Thay kẻ địch trong thế giới game bằng các kẻ địch và boss khác.",
+        "what": "Công tắc chính của mọi thứ liên quan đến kẻ địch và boss. Khi tắt, không kẻ địch hay boss nào bị thay đổi.",
+        "affects": "Kẻ địch thường, boss và mọi tùy chọn của chúng.",
+        "limits": "“Ngẫu nhiên hóa boss” là một công tắc riêng bên dưới."
+      },
+      "regular": {
+        "short": "Thay kẻ địch thường bằng các kẻ địch khác.",
+        "what": "Kẻ địch thường (không phải boss) được thay theo “Cách bố trí” và các tùy chọn bên dưới.",
+        "affects": "Mọi kẻ địch thường trong game.",
+        "limits": "Cần bật “Ngẫu nhiên hóa kẻ địch”."
+      },
+      "scaling": {
+        "short": "Sức mạnh của một kẻ địch được thay thế.",
+        "what": "Khi một kẻ địch bị thay, tùy chọn này quyết định kẻ địch mới giữ máu và sát thương của chính nó hay lấy của kẻ địch mà nó thay.",
+        "affects": "Hệ số máu và sát thương của các kẻ địch được thay thế.",
+        "limits": "Cần bật “Ngẫu nhiên hóa kẻ địch”.",
+        "choices": {
+          "vanilla": "Kẻ địch mới giữ sức mạnh của chính nó, nên một kẻ địch mạnh có thể xuất hiện ở khu vực đầu game.",
+          "area": "Kẻ địch mới lấy sức mạnh của kẻ địch từng đứng ở đó.",
+          "progressive": "Ở phiên bản này giống hệt “Theo khu vực” (các tệp game được tạo giống nhau từng byte)."
+        }
+      },
+      "algorithm": {
+        "short": "Cách chọn kẻ thay thế.",
+        "what": "“Chọn kẻ thay thế cho từng vị trí”: mỗi vị trí kẻ địch tự chọn một kẻ thay thế tương thích, và việc này kích hoạt các tùy chọn xác suất thay thế, ghép theo độ khó, thay theo loại, nhóm tùy chọn và các tùy chọn boss; một loại có thể lặp lại. “Xáo trộn kẻ địch hiện có”: phương pháp cổ điển, xáo trộn các kẻ địch đang có giữa các nơi và giữ nguyên số lượng; phương pháp này tái tạo được các seed cũ.",
+        "affects": "Mọi tùy chọn trong phần kẻ địch và boss cần đến cách bố trí này.",
+        "limits": "Đổi tùy chọn này sẽ đặt các tùy chọn phụ thuộc về giá trị thường dùng của phương pháp đó.",
+        "choices": {
+          "sampling-v1": "Mỗi vị trí tự chọn một kẻ thay thế tương thích (khuyến nghị). Bật các tùy chọn bên dưới.",
+          "permutation-v1": "Xáo trộn các kẻ địch hiện có giữa các nơi, giữ nguyên số lượng. Tái tạo được các seed cũ."
+        }
+      },
+      "replacementChance": {
+        "short": "Khả năng mỗi vị trí kẻ địch được thay thế.",
+        "what": "Xác suất để một vị trí kẻ địch thường tham gia việc thay thế. Nó được quyết định một lần cho mỗi vị trí (một lần cho mỗi loại khi dùng “Thay theo loại”), trước mọi việc khác, và không phụ thuộc vào thứ vị trí đó sẽ nhận. 100% nghĩa là mọi vị trí đều tham gia; việc nó có thật sự thay đổi hay không phụ thuộc vào các tùy chọn khác (với “Chỉ boss”, một vị trí chỉ giữ nguyên khi boss không đứng được ở đó). Các kẻ địch thường cỡ lớn (Titanite Demon, Drake, Bounding Demon, các hydra và Mass of Souls) tham gia với cùng xác suất, mỗi con tính là một vị trí cùng toàn bộ các bộ phận của nó; ở 0% không con nào thay đổi.",
+        "affects": "Số kẻ địch thường giữ nguyên như trong game gốc.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”. Giới hạn 30 model kẻ địch cho mỗi bản đồ không bao giờ tệ hơn."
+      },
+      "normalReplacement": {
+        "short": "Thứ mà các vị trí kẻ địch thường nhận.",
+        "what": "Quyết định một vị trí kẻ địch thường có tham gia (xem “Xác suất thay thế”) sẽ nhận gì: chỉ kẻ địch thường, chỉ boss, hoặc cả hai. Một boss ở vị trí thường đi lang thang trong thế giới như một kẻ địch thường (boss lang thang): không có thanh máu boss, không có cổng sương và không có phần thưởng khi hạ, và chỉ rơi một phần soul của mình (“Soul của boss lang thang”). Các boss cần đấu trường riêng (Bed of Chaos, Ceaseless Discharge, Dark Sun Gwyndolin, Lord Gwyn) và các boss nhiều thân không bao giờ xuất hiện ở đó.",
+        "affects": "Các vị trí kẻ địch thường, kể cả kẻ địch thường cỡ lớn như Titanite Demon và Drake. Các tùy chọn cho boss lang thang phụ thuộc vào nó.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”. Với “Chỉ boss”, một vị trí giữ nguyên, và không bao giờ được thay bằng kẻ địch thường, chỉ khi boss không đứng được ở đó: vị trí được bảo vệ (một số kẻ địch thụ động, theo kịch bản hoặc dạng ma), kẻ địch là loại lớn gồm nhiều bộ phận (các hydra, các Gargoyle ở Anor Londo, Hellkite trên cầu, Mass of Souls), “Kích thước kẻ thay thế” là “Chỉ khi vừa vị trí” và không boss nào vừa, Undead Asylum với chế độ ghép có Asylum dễ, các quy tắc ghép hoặc “Không thay bằng cùng loại” không còn boss nào, hoặc bản đồ sẽ phải tải hơn khoảng 30 model khác nhau (các boss đã có trong bản đồ được dùng lại, nên điều này hiếm khi ảnh hưởng). Không có giới hạn về số boss trong một bản đồ, và cùng một boss có thể xuất hiện nhiều lần.",
+        "choices": {
+          "none": "Các vị trí kẻ địch thường không bị thay, các vị trí cỡ lớn (Titanite Demon, Drake, Bounding Demon, hydra, Mass of Souls) cũng vậy.",
+          "normals": "Chỉ kẻ địch thường tham gia (cách thay thế thông thường).",
+          "bosses": "Mọi kẻ địch thường được chọn để thay đều nhận một boss, nhiều bao nhiêu thì có bấy nhiêu vị trí, cùng một boss xuất hiện bao nhiêu lần tùy lượt chọn. Vị trí không thể nhận boss một cách an toàn sẽ giữ nguyên.",
+          "both": "Mỗi vị trí tham gia nhận một boss với xác suất đặt trong phần boss, nếu không thì nhận một kẻ địch thường. Ở 100%, mọi vị trí tham gia đều được đề nghị một boss; vị trí không nhận được boss giữ kẻ địch thường đã chọn cho nó."
+        }
+      },
+      "fit": {
+        "short": "Kẻ thay thế có được lớn hơn vị trí nó đứng hay không.",
+        "what": "“Chỉ khi vừa vị trí” không bao giờ đặt kẻ địch vào vị trí nhỏ hơn chính nó; với “Chỉ boss”, vị trí quá nhỏ cho mọi boss sẽ giữ nguyên. “Bất cứ đâu” cho phép mọi kích thước, với rủi ro cao hơn là kẻ địch kẹt vào tường hoặc bị kẹt cứng.",
+        "affects": "Những kẻ thay thế mà một vị trí có thể nhận.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”.",
+        "choices": {
+          "fits": "Kẻ thay thế không bao giờ lớn hơn vị trí.",
+          "anywhere": "Mọi kích thước đều có thể đứng ở bất cứ đâu.",
+          "anywhere-except-npcs": "Với kẻ địch thường thì giống “Bất cứ đâu” (chỉ khác ở các vị trí NPC, vốn không bao giờ bị thay)."
+        }
+      },
+      "difficultyMode": {
+        "short": "Kẻ thay thế có theo độ khó của nơi đó hay không.",
+        "what": "Đường cong độ khó: một kẻ địch thường được thay bằng kẻ có độ khó tương đương (mức chênh lệch cho phép do “Độ chặt khi ghép” quyết định). Ngẫu nhiên: kẻ địch nào cũng có thể ở bất cứ đâu. Asylum dễ (một bổ sung cho hai chế độ trên): các vị trí thường của Undead Asylum chỉ nhận những ứng viên dễ nhất, mọi bản đồ khác theo chế độ được kết hợp. Boss không bao giờ nằm trong nhóm ứng viên dễ nhất, nên với “Chỉ boss” Undead Asylum giữ nguyên (và cũng không được gán kẻ địch thường). DS1TR suy ra các cấp độ khó từ khu vực và lượng máu của kẻ địch, nên chúng chỉ xấp xỉ các cấp gốc.",
+        "affects": "Kẻ địch nào có thể đứng ở đâu.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”.",
+        "choices": {
+          "curve-easy-asylum": "Độ khó tương đương, và chỉ những kẻ địch dễ nhất ở Asylum.",
+          "curve": "Độ khó tương đương ở mọi nơi.",
+          "random-easy-asylum": "Kẻ địch nào cũng có thể ở bất cứ đâu, trừ Asylum chỉ nhận những kẻ dễ nhất.",
+          "random": "Kẻ địch nào cũng có thể ở bất cứ đâu, kể cả ở Asylum."
+        }
+      },
+      "strictness": {
+        "short": "Độ khó của kẻ thay thế được lệch khỏi độ khó gốc bao xa.",
+        "what": "Được các chế độ đường cong độ khó dùng. “Chặt chẽ”: phần lớn cùng cấp độ khó, kẻ địch khó hơn hiếm gặp. “Hơi thoáng”: kẻ địch khó hơn xuất hiện thường xuyên hơn. “Rất thoáng”: mọi độ khó đều có thể xuất hiện ở bất cứ đâu.",
+        "affects": "Độ khó của kẻ địch ở từng khu vực.",
+        "limits": "Chỉ dùng với một chế độ đường cong độ khó.",
+        "choices": {
+          "strict": "Phần lớn cùng độ khó; kẻ khó hơn hiếm gặp.",
+          "loose": "Kẻ địch khó hơn xuất hiện thường xuyên hơn.",
+          "very-loose": "Mọi độ khó đều có thể xuất hiện ở bất cứ đâu."
+        }
+      },
+      "typeReplacement": {
+        "short": "Thay mọi kẻ địch cùng loại trong một bản đồ bằng cùng một loại mới.",
+        "what": "“Cùng một kẻ thay thế cho mỗi loại”: mọi kẻ địch cùng loại trong một bản đồ (mọi Hollow ở Undead Parish) đều thành cùng một loại mới, và hai loại trong cùng một bản đồ không bao giờ nhận cùng một kẻ thay thế. Khi đó xác suất thay thế áp dụng cho cả loại. Với boss ở vị trí thường, chế độ này cho mọi kẻ địch cùng loại cùng một boss; trường hợp ngoại lệ để mỗi vị trí tự bốc boss riêng.",
+        "affects": "Mức đồng nhất của các kẻ địch trong một bản đồ.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”.",
+        "example": "Mọi Hollow ở Parish đều thành Balder Knight.",
+        "choices": {
+          "enabled": "Mọi kẻ địch cùng loại trong một bản đồ nhận cùng một kẻ thay thế.",
+          "enabled-except-roaming-bosses": "Như trên, nhưng mỗi vị trí nhận boss lang thang tự bốc boss riêng.",
+          "disabled": "Mỗi vị trí được thay độc lập."
+        }
+      },
+      "customPool": {
+        "short": "Giới hạn những kẻ địch được dùng làm kẻ thay thế.",
+        "what": "Chọn những kẻ địch thường mà bộ lấy mẫu được phép đặt. Kẻ địch không được chọn không bao giờ bị gỡ khỏi chỗ của chúng; chúng chỉ không được dùng làm kẻ thay thế ở nơi khác.",
+        "affects": "Nhóm ứng viên thay thế cho kẻ địch thường.",
+        "limits": "Chỉ dùng với cách bố trí “Chọn kẻ thay thế cho từng vị trí”. Việc chọn nhóm tùy chọn sẽ tắt “NPC thù địch”."
+      },
+      "bosses": {
+        "short": "Thay boss bằng các boss khác.",
+        "what": "Boss được thay theo “Thay thế boss”. Một số trận đánh boss (các rồng, các boss nhiều thân) chỉ được hoán đổi theo cả nhóm.",
+        "affects": "Mọi trận đánh boss.",
+        "limits": "Cần bật “Ngẫu nhiên hóa kẻ địch”."
+      },
+      "bossReplacement": {
+        "short": "Cách lấp đầy các đấu trường boss.",
+        "what": "“Xáo trộn giữa các đấu trường” hoán đổi các boss giữa các đấu trường boss. “Boss ngẫu nhiên” để mỗi đấu trường boss một thân tự bốc kẻ thay thế riêng, nên một boss có thể xuất hiện nhiều lần. Hai tùy chọn có kẻ địch thường cho phép một kẻ địch thường đóng vai thân xác của ba trận đầu (Asylum Demon, Taurus Demon, Capra Demon): trận đánh vẫn là của boss (thanh máu và tên, cổng sương, thứ nó mở khóa và phần thưởng) và kẻ địch thường không bao giờ quay lại.",
+        "affects": "Boss hoặc kẻ địch nào xuất hiện ở từng đấu trường boss. Các rồng, Seath, Priscilla, Sanctuary Guardian, Bell Gargoyle và Centipede Demon vẫn dùng cách xáo trộn cổ điển.",
+        "limits": "Cần “Ngẫu nhiên hóa boss” và cách bố trí “Chọn kẻ thay thế cho từng vị trí”. Lord Gwyn theo “Lord Gwyn làm boss thay thế”.",
+        "choices": {
+          "classic": "Boss được xáo trộn giữa các đấu trường, như ở các phiên bản trước.",
+          "bosses": "Mỗi đấu trường tự bốc boss riêng; một boss có thể xuất hiện nhiều lần.",
+          "normals": "Ba trận đầu nhận một kẻ địch thường làm thân xác; mọi boss khác giữ nguyên chính nó.",
+          "both": "Ba trận đó có thể nhận một kẻ địch thường; mọi đấu trường khác nhận một boss ngẫu nhiên."
+        }
+      },
+      "bossChanceBoss": {
+        "short": "Tần suất một đấu trường boss được hỗ trợ nhận kẻ địch thường thay vì boss.",
+        "what": "Điều khiển xác suất để một đấu trường boss đủ điều kiện nhận một kẻ địch thường thay vì một boss đã ngẫu nhiên hóa.",
+        "affects": "Chỉ các trận Asylum Demon, Taurus Demon và Capra Demon được hỗ trợ. Các đấu trường boss khác vẫn nhận boss đã ngẫu nhiên hóa.",
+        "important": "Ngay cả khi một kẻ địch thường xuất hiện, trận đánh vẫn hoạt động như một trận đánh boss, kể cả các cơ chế liên quan của đấu trường.",
+        "limits": "Yêu cầu chế độ thay boss cho phép cả boss lẫn kẻ địch thường (“Thay thế boss” đặt là “Boss hoặc kẻ địch thường”).",
+        "example": "Ở 10%, mỗi đấu trường boss được hỗ trợ có 10% xác suất nhận một kẻ địch thường và 90% xác suất nhận một boss đã ngẫu nhiên hóa."
+      },
+      "uniqueBosses": {
+        "short": "Mọi boss được dùng một lần trước khi có boss nào xuất hiện lần thứ hai.",
+        "what": "Mọi boss trong nhóm được đặt một lần trước khi bất kỳ boss nào được dùng lại.",
+        "affects": "Các boss được bốc cho các đấu trường boss.",
+        "limits": "Cần “Thay thế boss” đặt là “Boss ngẫu nhiên” hoặc “Boss hoặc kẻ địch thường”."
+      },
+      "bossChanceNormal": {
+        "short": "Tần suất một vị trí kẻ địch thường nhận boss thay vì kẻ địch thường.",
+        "what": "Điều khiển xác suất để một vị trí kẻ địch thường nhận một boss thay vì một kẻ địch thường khác.",
+        "affects": "Các vị trí kẻ địch thường.",
+        "limits": "Yêu cầu chế độ cho phép kẻ địch thường được thay bằng boss hoặc kẻ địch thường (“Thay kẻ địch thường bằng” đặt là “Boss hoặc kẻ địch thường”). Tỷ lệ phần trăm là một xác suất, không phải tỷ lệ cuối cùng được đảm bảo: giới hạn về kích thước, độ khó và model có thể ngăn một số lần thay thế.",
+        "example": "Ở 10%, mỗi vị trí kẻ địch thường đủ điều kiện có 10% xác suất nhận một boss. Nếu không, một kẻ địch thường sẽ được chọn."
+      },
+      "roamingSouls": {
+        "short": "Số soul mà một boss lang thang cho.",
+        "what": "Tỷ lệ soul mà boss cho ở đấu trường của chính nó sẽ được rơi ra khi nó đứng ở vị trí kẻ địch thường.",
+        "affects": "Số soul do boss lang thang rơi ra.",
+        "limits": "Cần “Thay kẻ địch thường bằng” đặt là “Chỉ boss” hoặc “Boss hoặc kẻ địch thường”.",
+        "example": "50%: một boss cho 10.000 soul ở đấu trường của mình sẽ cho 5.000 khi là boss lang thang."
+      },
+      "roamingDead": {
+        "short": "Boss lang thang đã bị hạ sẽ không quay lại.",
+        "what": "Bật: boss ở vị trí thường không quay lại sau khi nghỉ hoặc khi khu vực được đặt lại (đã chơi thử trong game: nó vẫn chết). Tắt: nó quay lại như một kẻ địch thường (được ghi vào dữ liệu game; chưa xác nhận trong lần chơi thật).",
+        "affects": "Việc boss lang thang có hồi sinh hay không.",
+        "limits": "Cần “Thay kẻ địch thường bằng” đặt là “Chỉ boss” hoặc “Boss hoặc kẻ địch thường”."
+      },
+      "mimics": {
+        "short": "Tắt: Mimic giữ nguyên chỗ và không được dùng ở nơi khác.",
+        "what": "Khi bật, Mimic được thay như các kẻ địch khác và có thể xuất hiện ở nơi khác. Khi tắt, chín vị trí Mimic giữ nguyên Mimic của chúng và không có Mimic nào được đặt ở nơi khác.",
+        "affects": "Chín vị trí Mimic.",
+        "limits": "Cần bật “Kẻ địch thường”."
+      },
+      "hostileNpcs": {
+        "short": "Undead Merchant, Andre và Vamos có thể xuất hiện làm kẻ địch.",
+        "what": "Undead Merchant, Andre of Astora và Vamos có thể đứng thay vị trí kẻ địch thường làm các chiến binh thù địch. Các NPC thật không bao giờ bị đụng đến và những gì họ bán hay dạy không thay đổi.",
+        "affects": "Các vị trí kẻ địch thường (tối đa mười hai NPC thù địch cho mỗi bản đồ).",
+        "limits": "Cần cách bố trí “Chọn kẻ thay thế cho từng vị trí” cùng “Thay kẻ địch thường bằng” đặt là “Chỉ kẻ địch thường” hoặc “Boss hoặc kẻ địch thường”. Không khả dụng với nhóm kẻ địch tùy chọn."
+      },
+      "mosquitoes": {
+        "short": "Tắt: sáu mosquito hồi sinh ở đầm lầy giữ nguyên chỗ.",
+        "what": "Khi bật, sáu mosquito hồi sinh ở đầm lầy Blighttown được thay như các kẻ địch khác. Khi tắt, chúng giữ nguyên chỗ và không được dùng ở nơi khác.",
+        "affects": "Chỉ sáu mosquito đó.",
+        "limits": "Cần bật “Kẻ địch thường”."
+      },
+      "sameEnemy": {
+        "short": "Không kẻ địch thường nào bị thay bằng kẻ địch cùng loại với nó.",
+        "what": "Một kẻ địch thường không bao giờ bị thay bằng kẻ địch cùng loại với nó. Dù sao boss cũng không bao giờ bị thay bằng chính boss đó.",
+        "affects": "Các vị trí kẻ địch thường.",
+        "limits": "Cần bật “Kẻ địch thường”.",
+        "example": "Hollow không bao giờ thành Hollow."
+      },
+      "pinwheel": {
+        "short": "Boss Pinwheel giữ nguyên và các bản sao của nó bị thay.",
+        "what": "Bật: Pinwheel chính ở Catacombs không bị thay và không được dùng làm boss ở nơi khác; mười bốn bản sao chỉ cần một đòn của nó được thay bằng các kẻ địch thường có máu bình thường. Tắt: Pinwheel chính được thay như mọi boss và các bản sao bị bỏ ra.",
+        "affects": "Trận đánh Pinwheel ở Catacombs.",
+        "limits": "Cần bật “Kẻ địch thường”."
+      },
+      "gargoyle": {
+        "short": "Chuyện gì xảy ra với Bell Gargoyle thứ hai.",
+        "what": "Bell Gargoyle thứ hai tham gia trận đánh khi con đầu tiên còn 60% máu.",
+        "affects": "Trận đánh Bell Gargoyle trên mái nhà Undead Parish.",
+        "limits": "Cần bật “Ngẫu nhiên hóa boss”.",
+        "choices": {
+          "replace": "Bell Gargoyle thứ hai trở thành một boss được bốc độc lập.",
+          "keep": "Bell Gargoyle thứ hai vẫn là Bell Gargoyle.",
+          "single-boss": "Cách DS1TR trước đây: Gargoyle thêm bị loại bỏ, nên trận đánh chỉ có một boss."
+        }
+      },
+      "gwyn": {
+        "short": "Mức độ hiếm khi Lord Gwyn xuất hiện làm boss thay thế.",
+        "what": "Xác suất Lord Gwyn bị loại khi một boss được bốc làm kẻ thay thế (kể cả ở Kiln): “Hiếm” 85%, “Ít hiếm hơn” 60%. Nó không thay đổi gì về chính Gwyn, chỉ thay đổi tần suất Gwyn được chọn.",
+        "affects": "Các lần bốc boss.",
+        "limits": "Cần bật “Ngẫu nhiên hóa boss”.",
+        "choices": {
+          "strong": "Gwyn bị loại 85% số lần.",
+          "medium": "Gwyn bị loại 60% số lần.",
+          "none": "Gwyn không bao giờ bị loại."
+        }
+      }
+    },
+    "fog": {
+      "enabled": {
+        "short": "Xáo trộn các kết nối giữa các khu vực.",
+        "what": "Ngẫu nhiên hóa việc cổng sương, điểm dịch chuyển và lối đi nào dẫn đến đâu, để thế giới được nối với nhau theo cách mới. Thế giới được tạo sao cho vẫn có thể hoàn thành.",
+        "affects": "Cổng sương, điểm dịch chuyển và thứ tự đến các khu vực.",
+        "limits": "Luôn bao gồm các khu vực DLC, nên không thể tắt nội dung DLC khi tùy chọn này đang bật."
+      },
+      "traversable": {
+        "short": "Các cổng sương thường giữa các khu vực dẫn đến nơi khác.",
+        "what": "Các cổng sương đi qua giữa các khu vực (không phải những cổng ở đấu trường boss) được ngẫu nhiên hóa: bước qua một cổng có thể dẫn đến một nơi khác.",
+        "affects": "Các cổng sương thường.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "bossFogs": {
+        "short": "Cổng sương của các đấu trường boss dẫn đến nơi khác.",
+        "what": "Các cổng sương ở lối vào và lối ra của đấu trường boss được ngẫu nhiên hóa: có thể đi đến một đấu trường boss từ những nơi khác, và từ đó dẫn đến những nơi khác.",
+        "affects": "Các cổng sương của trận đánh boss.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "warps": {
+        "short": "Các điểm dịch chuyển giữa các địa điểm dẫn đến nơi khác.",
+        "what": "Các điểm dịch chuyển hiện có giữa các địa điểm (như việc quạ chở đi) được ngẫu nhiên hóa. Khi “Cổng sương tách rời” tắt, các điểm dịch chuyển được ghép cặp để dùng được theo cả hai chiều.",
+        "affects": "Các điểm dịch chuyển giữa các địa điểm.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "majorPvp": {
+        "short": "Các cổng sương chính ở những nơi trình ngẫu nhiên hóa sương mù đánh dấu là PvP.",
+        "what": "Trong dữ liệu của trình ngẫu nhiên hóa sương mù, một số cổng sương được gắn thẻ là cổng PvP, và một số trong đó là cổng chính (ví dụ giữa Firelink Shrine và Undead Burg). Khi tắt, các cổng đó giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa như các cổng khác.",
+        "affects": "Các cổng sương được gắn thẻ PvP chính trong dữ liệu của trình ngẫu nhiên hóa sương mù.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "minorPvp": {
+        "short": "Các cổng sương phụ ở những nơi trình ngẫu nhiên hóa sương mù đánh dấu là PvP.",
+        "what": "Các cổng sương còn lại được gắn thẻ là cổng PvP trong dữ liệu của trình ngẫu nhiên hóa sương mù. Khi tắt, chúng giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa.",
+        "affects": "Các cổng sương được gắn thẻ PvP phụ trong dữ liệu của trình ngẫu nhiên hóa sương mù.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "lordvesselGates": {
+        "short": "Các cổng sương vàng cần Lordvessel cũng bị trộn.",
+        "what": "Các cổng sương vàng mà Lordvessel mở ra (ví dụ ở Tomb of the Giants, Demon Ruins và Duke's Archives). Khi tắt, chúng giữ nguyên chỗ và vẫn cần Lordvessel. Khi bật, chúng tham gia ngẫu nhiên hóa như các cổng khác.",
+        "affects": "Các cổng sương vàng.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Không liên quan đến “Bố trí Lordvessel”."
+      },
+      "randomStart": {
+        "short": "Game mới bắt đầu ở nơi khác Undead Asylum.",
+        "what": "Game mới bắt đầu tại một trong mười sáu điểm khởi đầu (ví dụ Firelink Shrine, Undead Parish, Darkroot Garden, Anor Londo, Painted World) thay vì Undead Asylum.",
+        "affects": "Nơi game mới bắt đầu.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”, và ngẫu nhiên hóa cổng sương thường hoặc cổng sương của boss."
+      },
+      "disconnected": {
+        "short": "Đi qua một cổng rồi quay lại không đưa về nơi đã ở.",
+        "what": "Bình thường hai phía của một cổng sương được ghép cặp, nên quay lại sẽ dẫn về nơi đã đi từ đó. Với tùy chọn này hai phía được ngẫu nhiên hóa độc lập, nên một cổng đã đi qua có thể dẫn đến nơi khác khi quay đầu.",
+        "affects": "Cách các cổng sương kết nối.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "noFall": {
+        "short": "Thay đổi các sự kiện sàn của đấu trường Bed of Chaos.",
+        "what": "Trình ngẫu nhiên hóa sương mù thay hai sự kiện sàn của bản đồ Bed of Chaos bằng phiên bản riêng, để người chơi không bị rơi (tên của tùy chọn trong trình ngẫu nhiên hóa sương mù là No-Fall Bed of Chaos).",
+        "affects": "Đấu trường Bed of Chaos.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "scaling": {
+        "short": "Sức mạnh của kẻ địch và boss theo mức xa điểm bắt đầu của khu vực.",
+        "what": "Máu và sát thương của kẻ địch và boss trong một khu vực được điều chỉnh theo việc khu vực đó cuối cùng nằm cách điểm bắt đầu bao xa so với game gốc, nên khu vực đến sớm hơn thì dễ hơn và khu vực đến muộn hơn thì khó hơn. Các khu vực vốn đến sớm trong game gốc không bị làm dễ đi.",
+        "affects": "Sức mạnh của kẻ địch và boss ở mọi khu vực.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Tách biệt với “Điều chỉnh sức mạnh kẻ địch” của phần ngẫu nhiên hóa kẻ địch."
+      },
+      "glitched": {
+        "short": "Thế giới có thể cần skip và glitch mới hoàn thành được.",
+        "what": "Các kết nối mà trình ngẫu nhiên hóa sương mù đánh dấu là “khó” (skip và glitch) được tính là dùng được khi nó kiểm tra thế giới có thể hoàn thành, nên một thế giới có thể chỉ hoàn thành được nhờ chúng.",
+        "affects": "Cách trình ngẫu nhiên hóa sương mù quyết định một thế giới có hoàn thành được hay không.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Khi tắt, không giả định có skip nào."
+      },
+      "requireLordSouls": {
+        "short": "Kiln of the First Flame ở lại cuối game và cần các Lord Soul.",
+        "what": "Bật: các lối vào Kiln of the First Flame không bị ngẫu nhiên hóa, nên Kiln ở lại cuối thế giới. Tắt: các lối vào của nó cũng bị ngẫu nhiên hóa. (Trong logic của thế giới, việc leo lên chỗ Lord Gwyn cần Lordvessel và bốn Lord Soul: của Bed of Chaos, Nito, Seath và Four Kings.)",
+        "affects": "Phần kết của game.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Không liên quan đến “Bố trí Lord Soul”."
+      },
+      "pacifist": {
+        "short": "Bỏ điều kiện “đã hạ boss” khi rời đấu trường boss.",
+        "what": "Trong các điểm dịch chuyển mà trình ngẫu nhiên hóa sương mù tạo cho lối ra của đấu trường boss, hai cờ gắn việc rời đi với việc hạ boss bị xóa. Mục đích của tùy chọn là cho phép rời đấu trường boss mà không cần thắng trận.",
+        "affects": "Các lối ra của đấu trường boss.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      },
+      "gameLanguage": {
+        "short": "Thư mục ngôn ngữ nơi các thông báo bổ sung của trình ngẫu nhiên hóa sương mù được ghi vào.",
+        "what": "Trình ngẫu nhiên hóa sương mù thêm một số thông báo sự kiện vào game. Chúng được ghi vào thư mục ngôn ngữ chọn ở đây, nên hãy chọn ngôn ngữ mà game đang chạy. Đây là một phần của thế giới và của mã seed, và tách biệt với ngôn ngữ của ứng dụng này.",
+        "affects": "Chỉ các thông báo do trình ngẫu nhiên hóa sương mù thêm vào.",
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
+      }
+    },
+    "output": {
+      "dlc": {
+        "short": "Đưa khu vực, kẻ địch, boss và vật phẩm của DLC vào ngẫu nhiên hóa.",
+        "what": "Bật: nội dung Artorias of the Abyss tham gia ngẫu nhiên hóa. Tắt: các khu vực, kẻ địch, boss, vật phẩm, thương nhân và quà NPC của nó bị loại ra; bản thân DLC vẫn ở trong game y như cũ và chỉ là không được ngẫu nhiên hóa.",
+        "affects": "Mọi thứ thuộc bản đồ DLC.",
+        "limits": "Không thể tắt khi trình ngẫu nhiên hóa sương mù đang bật: nó luôn bao gồm các khu vực DLC."
+      },
+      "spoiler": {
+        "short": "Lưu một tệp văn bản với danh sách đầy đủ những gì đã được ngẫu nhiên hóa.",
+        "what": "Ghi một tệp văn bản gồm mọi vật phẩm, kẻ địch, boss, quà, vật rơi và cửa hàng đã bị thay đổi, cùng vị trí trước và sau. “Bảng gợi ý” vẫn hoạt động mà không cần tệp này. Có thể đọc tệp trong “Lịch sử các lần tạo”.",
+        "affects": "Chỉ ảnh hưởng đến việc tệp này có được lưu hay không. Tệp tiết lộ thế giới: chỉ mở khi muốn biết.",
+        "limits": "Tệp không liệt kê các kết nối của trình ngẫu nhiên hóa sương mù."
+      }
+    }
+  }
+}

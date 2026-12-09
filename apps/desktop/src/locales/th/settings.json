@@ -1,0 +1,275 @@
+{
+  "items": {
+    "enabled": {
+      "label": "การสุ่มไอเท็ม"
+    },
+    "worldItems": {
+      "label": "ไอเท็มที่วางอยู่ในโลกของเกม"
+    },
+    "progressionLogic": {
+      "label": "ปกป้องของขวัญและสินค้าที่จำเป็นต่อความคืบหน้า"
+    },
+    "npcGifts": {
+      "label": "ของขวัญจาก NPC"
+    },
+    "enemyDrops": {
+      "label": "ไอเท็มดรอปจากศัตรู"
+    },
+    "guaranteedDrops": {
+      "label": "การันตีไอเท็มดรอปจากศัตรู"
+    },
+    "shops": {
+      "label": "ร้านค้า"
+    },
+    "startingClass": {
+      "label": "ค่าสถานะเริ่มต้นของคลาส"
+    },
+    "startingEquipment": {
+      "label": "อุปกรณ์เริ่มต้น"
+    },
+    "startingItems": {
+      "label": "ประเภทอาวุธเริ่มต้น",
+      "options": {
+        "shield-1h": "โล่และอาวุธมือเดียว",
+        "shield-2h": "โล่และอาวุธมือเดียวหรือสองมือ",
+        "mixed-pool": "อาวุธใดก็ได้ในมือซ้าย"
+      }
+    },
+    "keyPlacement": {
+      "label": "การวางกุญแจ",
+      "options": {
+        "vanilla": "ตามต้นฉบับ",
+        "shuffled": "สลับที่",
+        "race": "Race Mode",
+        "race-plus": "Race Mode +"
+      }
+    },
+    "lordvessel": {
+      "label": "การวาง Lordvessel"
+    },
+    "lordSouls": {
+      "label": "การวาง Lord Soul"
+    },
+    "difficulty": {
+      "label": "ความยากของไอเท็ม",
+      "options": {
+        "fair": "ยุติธรรม",
+        "unfair": "ไม่ยุติธรรม",
+        "very-unfair": "ไม่ยุติธรรมมาก"
+      }
+    },
+    "soulItems": {
+      "label": "ไอเท็ม Soul",
+      "options": {
+        "shuffled": "สลับที่เหมือนไอเท็มอื่น",
+        "replaced": "Soul ขนาดเล็กกลายเป็นไอเท็มอื่น",
+        "transposed": "Soul ของบอสอาจกลายเป็นอาวุธ"
+      }
+    },
+    "fashionSouls": {
+      "label": "แยกชิ้นส่วนชุดเกราะ"
+    },
+    "laundromat": {
+      "label": "ชุดของ NPC"
+    }
+  },
+  "enemies": {
+    "enabled": {
+      "label": "การสุ่มศัตรู"
+    },
+    "regular": {
+      "label": "ศัตรูทั่วไป"
+    },
+    "scaling": {
+      "label": "การปรับความแข็งแกร่งของศัตรู",
+      "options": {
+        "vanilla": "ใช้ความแข็งแกร่งของตัวเอง",
+        "area": "ตามพื้นที่",
+        "progressive": "แบบก้าวหน้า"
+      }
+    },
+    "algorithm": {
+      "label": "วิธีจัดวาง",
+      "options": {
+        "sampling-v1": "เลือกตัวมาแทนให้ทุกตำแหน่ง",
+        "permutation-v1": "สลับที่ศัตรูที่มีอยู่"
+      }
+    },
+    "replacementChance": {
+      "label": "โอกาสแทนที่"
+    },
+    "normalReplacement": {
+      "label": "แทนที่ศัตรูทั่วไปด้วย",
+      "options": {
+        "none": "ไม่แทนที่ (คงเดิม)",
+        "normals": "เฉพาะศัตรูทั่วไป",
+        "bosses": "เฉพาะบอส",
+        "both": "บอสหรือศัตรูทั่วไป"
+      }
+    },
+    "fit": {
+      "label": "ขนาดของตัวที่มาแทน",
+      "options": {
+        "fits": "เฉพาะที่ขนาดพอดี",
+        "anywhere": "ที่ไหนก็ได้",
+        "anywhere-except-npcs": "ที่ไหนก็ได้ ยกเว้นตำแหน่งของ NPC"
+      }
+    },
+    "difficultyMode": {
+      "label": "การจับคู่ความยาก",
+      "options": {
+        "curve-easy-asylum": "ความยากใกล้เคียงกัน, Asylum ง่าย",
+        "curve": "ความยากใกล้เคียงกัน",
+        "random-easy-asylum": "สุ่ม, Asylum ง่าย",
+        "random": "สุ่มทั้งหมด"
+      }
+    },
+    "strictness": {
+      "label": "ความเข้มงวดของการจับคู่",
+      "options": {
+        "strict": "เข้มงวด",
+        "loose": "ผ่อนปรนเล็กน้อย",
+        "very-loose": "ผ่อนปรนมาก"
+      }
+    },
+    "typeReplacement": {
+      "label": "แทนที่ตามชนิด",
+      "options": {
+        "enabled": "ชนิดเดียวกันใช้ตัวแทนเดียวกัน",
+        "enabled-except-roaming-bosses": "เหมือนกัน ยกเว้นบอสเร่ร่อน",
+        "disabled": "แต่ละตำแหน่งแยกกัน"
+      }
+    },
+    "customPool": {
+      "label": "พูลศัตรูที่กำหนดเอง"
+    },
+    "bosses": {
+      "label": "การสุ่มบอส"
+    },
+    "bossReplacement": {
+      "label": "การแทนที่บอส",
+      "options": {
+        "classic": "สลับที่ระหว่างลานบอส",
+        "bosses": "บอสสุ่ม",
+        "normals": "ศัตรูทั่วไปในการต่อสู้ช่วงแรก",
+        "both": "บอสหรือศัตรูทั่วไป"
+      }
+    },
+    "bossChanceBoss": {
+      "label": "โอกาสแทนที่บอสด้วยศัตรูทั่วไป"
+    },
+    "uniqueBosses": {
+      "label": "ใช้บอสทุกตัวครั้งหนึ่งก่อน"
+    },
+    "bossChanceNormal": {
+      "label": "โอกาสแทนที่ศัตรูทั่วไปด้วยบอส"
+    },
+    "roamingSouls": {
+      "label": "Soul ของบอสเร่ร่อน"
+    },
+    "roamingDead": {
+      "label": "บอสเร่ร่อนที่ตายแล้วไม่กลับมา"
+    },
+    "mimics": {
+      "label": "แทนที่ Mimic"
+    },
+    "hostileNpcs": {
+      "label": "NPC ที่เป็นศัตรู"
+    },
+    "mosquitoes": {
+      "label": "แทนที่ยุงที่เกิดใหม่ซ้ำ"
+    },
+    "sameEnemy": {
+      "label": "ไม่แทนที่ด้วยชนิดเดียวกัน"
+    },
+    "pinwheel": {
+      "label": "คง Pinwheel ไว้ แทนที่ร่างโคลนของมัน"
+    },
+    "gargoyle": {
+      "label": "Bell Gargoyle ตัวที่สอง",
+      "options": {
+        "replace": "แทนที่ด้วยบอสอื่น",
+        "keep": "คงไว้",
+        "single-boss": "ถอดออก (พฤติกรรม DS1TR รุ่นก่อน)"
+      }
+    },
+    "gwyn": {
+      "label": "Lord Gwyn เป็นบอสที่มาแทน",
+      "options": {
+        "strong": "หายาก (ถูกปฏิเสธ 85%)",
+        "medium": "หายากน้อยลง (ถูกปฏิเสธ 60%)",
+        "none": "ไม่จำกัด"
+      }
+    }
+  },
+  "fog": {
+    "enabled": {
+      "label": "การสุ่มทางผ่านและประตูหมอก"
+    },
+    "traversable": {
+      "label": "ประตูหมอกทั่วไป"
+    },
+    "bossFogs": {
+      "label": "ประตูหมอกของบอส"
+    },
+    "warps": {
+      "label": "วาร์ประหว่างสถานที่"
+    },
+    "majorPvp": {
+      "label": "ประตูหมอก PvP หลัก"
+    },
+    "minorPvp": {
+      "label": "ประตูหมอก PvP รอง"
+    },
+    "lordvesselGates": {
+      "label": "ประตูหมอกสีทองของ Lordvessel"
+    },
+    "randomStart": {
+      "label": "จุดเริ่มต้นสุ่ม"
+    },
+    "disconnected": {
+      "label": "ประตูหมอกที่ไม่เชื่อมกัน"
+    },
+    "noFall": {
+      "label": "Bed of Chaos แบบไม่ตก"
+    },
+    "scaling": {
+      "label": "ความแข็งแกร่งตามระยะจากจุดเริ่มต้น"
+    },
+    "glitched": {
+      "label": "อนุญาตการข้ามและกลิตช์"
+    },
+    "requireLordSouls": {
+      "label": "ต้องมี Lord Soul"
+    },
+    "pacifist": {
+      "label": "โหมดรักสันติ"
+    },
+    "gameLanguage": {
+      "label": "ภาษาของข้อความประตูหมอก",
+      "options": {
+        "ENGLISH": "อังกฤษ",
+        "FRENCH": "ฝรั่งเศส",
+        "GERMAN": "เยอรมัน",
+        "ITALIAN": "อิตาลี",
+        "JAPANESE": "ญี่ปุ่น",
+        "KOREAN": "เกาหลี",
+        "NSPANISH": "สเปน (ละตินอเมริกา)",
+        "POLISH": "โปแลนด์",
+        "PORTUGUESE": "โปรตุเกส",
+        "RUSSIAN": "รัสเซีย",
+        "SCHINESE": "จีนตัวย่อ",
+        "SPANISH": "สเปน",
+        "TCHINESE": "จีนตัวเต็ม"
+      }
+    }
+  },
+  "output": {
+    "dlc": {
+      "label": "รวมเนื้อหา DLC"
+    },
+    "spoiler": {
+      "label": "บันทึกไฟล์สปอยล์"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "fullPool": "完整敵人池：遊戲中的所有一般敵人。原始工具中的頭目與NPC項目尚未提供。",
+  "reading": "正在從原版遊戲資料讀取敵人清單…",
+  "loadList": "載入敵人清單",
+  "selected": "已選取{{total}}種一般敵人中的{{chosen}}種。依體型等級0-5：{{sizes}}。",
+  "selectOne": "請至少選取一種敵人，或關閉自訂敵人池。",
+  "noFit_other": "使用「僅限放得下的位置」時，有{{count}}個一般敵人位置沒有夠小的已選敵人，將維持原樣。",
+  "unknown_other": "有{{count}}個已選取的ID不在此遊戲的資料中（{{ids}}）；產生將會被拒絕。",
+  "removeThem": "移除這些",
+  "filterPlaceholder": "依模型或地圖篩選",
+  "filterLabel": "篩選敵人",
+  "all": "全選",
+  "none": "全不選",
+  "reset": "重設",
+  "resetHint": "回到完整敵人池",
+  "groupLabel": "一般敵人",
+  "meta": "體型{{size}}·難度{{difficulty}}·{{slots}}·{{maps}}",
+  "slots_other": "{{count}}個位置",
+  "maps_other": "{{count}}張地圖",
+  "noMatch": "沒有符合篩選條件的敵人。"
+}

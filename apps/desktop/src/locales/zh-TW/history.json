@@ -1,0 +1,51 @@
+{
+  "title": "歷史記錄",
+  "empty": "隨機化的世界會列在這裡。",
+  "status": {
+    "generated": "已產生",
+    "applied": "已套用",
+    "restored": "已還原"
+  },
+  "regenerate": "重新產生檔案",
+  "regenerateHint": "產生的檔案已被清理。此操作會再次產生相同的世界。",
+  "applyPlay": "套用／遊玩",
+  "restoreFirst": "請先還原原版遊戲。",
+  "viewSettings": "檢視設定",
+  "viewSpoiler": "檢視劇透檔案",
+  "delete": "從記錄中刪除",
+  "detailsTitle": {
+    "settings": "此世界的設定",
+    "spoiler": "劇透檔案"
+  },
+  "diagnostics": "診斷",
+  "clear": "清除記錄",
+  "removeOld": "移除舊記錄",
+  "removeOldHint": "移除由較舊產生設定檔所產生的世界（已套用的世界除外）。",
+  "appVersion": "版本{{version}}",
+  "appVersionUnknown": "版本未知",
+  "buildHint": "產生此世界時使用的應用程式版本與產生設定檔。",
+  "legacy": "較舊的設定檔",
+  "legacyHint": "此世界由較舊的產生設定檔產生。其種子碼仍然有效，可重現相同的世界。",
+  "retired": "已淘汰的設定檔",
+  "retiredHint": "此世界由已於1.0.0版淘汰的產生設定檔產生。仍會保留在記錄中，也仍可套用或還原，但其種子碼已無法再重現此世界。",
+  "regenerateRetired": "此世界的產生設定檔已於1.0.0版淘汰，因此無法再次產生。",
+  "deleteApplied": "此世界目前已套用至遊戲。請先還原原版檔案，再刪除。",
+  "dialog": {
+    "cancel": "取消",
+    "safety": "此操作不會解除安裝應用程式，不會變更Dark Souls的存檔，也不會變更已安裝的遊戲檔案。共用資料（原版檔案的副本、世界資料、設定）會保留。",
+    "clearTitle": "要清除記錄嗎？",
+    "clearBody": "要移除的記錄項目：{{count}}。其診斷檔案也會一併移除（產生的套件、劇透、提示與資訊清單）。",
+    "clearConfirm": "移除項目：{{count}}",
+    "oldTitle": "要移除舊記錄嗎？",
+    "oldBody": "要移除的較舊產生設定檔項目：{{count}}，連同其診斷檔案。目前產生設定檔的世界會保留。",
+    "oldConfirm": "移除項目：{{count}}",
+    "protected": "已套用的世界會保留（項目：{{count}}），因為遊戲目前正在使用它，且「還原」可能需要用到。",
+    "orphans": "因產生失敗或中斷而殘留的資料夾也會一併移除：{{count}}。",
+    "deleteTitle": "要從記錄中刪除此世界嗎？",
+    "deleteBody": "此項目及這一個世界的診斷檔案（套件、劇透、提示）會被移除。其他世界不受影響。",
+    "deleteConfirm": "從記錄中刪除",
+    "cleared": "已移除項目：{{removed}}。剩餘：{{kept}}。",
+    "deleted": "已從記錄中刪除世界。",
+    "failed": "無法刪除。未變更任何內容。"
+  }
+}

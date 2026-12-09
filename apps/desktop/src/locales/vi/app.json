@@ -1,0 +1,236 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Ngẫu nhiên hóa vật phẩm, kẻ địch và cổng sương của Dark Souls Remastered."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer không khởi động được engine của mình. Hãy đóng rồi mở lại ứng dụng; nếu vẫn tiếp diễn, hãy tải lại ứng dụng.",
+    "details": "Chi tiết"
+  },
+  "sections": {
+    "game": "Game của bạn"
+  },
+  "preset": {
+    "aria": "Preset cài đặt",
+    "placeholder": "Dán preset DS1TR vào đây, hoặc xuất cài đặt hiện tại.",
+    "export": "Xuất cài đặt hiện tại",
+    "apply": "Áp dụng preset",
+    "exported": "Đã xuất preset. Hãy sao chép văn bản để chia sẻ các cài đặt này.",
+    "applied": "Đã áp dụng preset. Hãy xem lại cài đặt, rồi nhấn “Tạo thế giới”.",
+    "resetDone": "Đã đặt lại cài đặt về mặc định.",
+    "problemsLead": "Không thể áp dụng preset. Chi tiết kỹ thuật (bằng tiếng Anh):"
+  },
+  "state": {
+    "vanilla": "Game ở trạng thái gốc, sẵn sàng để ngẫu nhiên hóa.",
+    "active": "Đang áp dụng một game đã ngẫu nhiên hóa. Hãy khôi phục game gốc trước khi tạo game ngẫu nhiên hóa mới.",
+    "interrupted": "Một thay đổi trước đó đã bị gián đoạn. Nhấn “Khôi phục game gốc” để sửa chữa.",
+    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy khôi phục tệp game gốc, rồi thử lại.",
+    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Trước tiên hãy xác minh tệp game trong Steam.",
+    "invalid": "Thư mục này không phải bản cài đặt Dark Souls Remastered.",
+    "no-snapshot": "Đang kiểm tra game...",
+    "looking": "Đang tìm game..."
+  },
+  "phase": {
+    "generated": "Sẵn sàng áp dụng",
+    "applied": "Game đã ngẫu nhiên hóa",
+    "repair": "Cần sửa chữa",
+    "blocked": "Game của bạn",
+    "working": "Đang xử lý",
+    "ready": "Tạo thế giới"
+  },
+  "progress": {
+    "checking": "Đang kiểm tra game",
+    "combined": "Đang ngẫu nhiên hóa vật phẩm và kẻ địch",
+    "fog": "Đang ngẫu nhiên hóa cổng sương và điểm dịch chuyển",
+    "working": "Đang xử lý"
+  },
+  "work": {
+    "working": "Đang xử lý",
+    "applying": "Đang áp dụng game đã ngẫu nhiên hóa",
+    "restoring": "Đang khôi phục game gốc",
+    "preparingFog": "Đang chuẩn bị trình ngẫu nhiên hóa sương mù"
+  },
+  "progressAria": "Tiến độ",
+  "generationFailed": {
+    "title": "Không thể tạo thế giới",
+    "exhausted": "Các trình ngẫu nhiên hóa vật phẩm, kẻ địch và sương mù không tìm được cách sắp xếp khả thi sau tất cả các lần thử.",
+    "hint": "Mỗi lần thử dùng một seed mới. Có thể thử lại, hoặc đổi cài đặt sương mù hay phần bố trí chìa khóa.",
+    "worldKept": "Không thể tạo thế giới mới. Game đang được áp dụng hiện tại vẫn được giữ nguyên, không bị thay đổi.",
+    "retry": "Thử lại"
+  },
+  "run": {
+    "randomize": "Tạo thế giới",
+    "chooseSettings": "Hãy chọn cài đặt, rồi nhấn “Tạo thế giới”.",
+    "readyTitle": "Game ngẫu nhiên hóa đã sẵn sàng",
+    "seedAria": "Mã seed",
+    "stale": "Cài đặt đã bị đổi sau khi thế giới này được tạo. “Áp dụng vào game” sẽ áp dụng thế giới hiển thị ở trên; “Tạo thế giới” tạo ra một thế giới mới.",
+    "apply": "Áp dụng vào game",
+    "randomizeAgain": "Tạo lại thế giới",
+    "restore": "Khôi phục game gốc",
+    "restoreShared": "Khôi phục và tạo thế giới",
+    "pendingRestore": "Để tạo thế giới được chia sẻ, hãy khôi phục game gốc trước. Sau đó thế giới sẽ được tạo tự động.",
+    "pendingRepair": "Để tạo thế giới được chia sẻ, hãy sửa chữa game trước. Sau đó thế giới sẽ được tạo tự động.",
+    "pendingBlocked": "Thế giới được chia sẻ sẽ được tạo ngay khi game sẵn sàng."
+  },
+  "message": {
+    "gameChecked": "Đã kiểm tra Dark Souls Remastered.",
+    "worldReady": "Game ngẫu nhiên hóa đã sẵn sàng.",
+    "seedCopied": "Đã sao chép mã seed.",
+    "seedCopyFailed": "Hãy chọn mã seed rồi sao chép bằng Ctrl+C.",
+    "planDone": "Đã tạo kế hoạch quy trình. Các phần mở rộng dự kiến vẫn bị tắt cho đến khi được triển khai.",
+    "failed": "Đã xảy ra sự cố."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Đã áp dụng game ngẫu nhiên hóa thành công.",
+      "sub": "Giờ có thể khởi chạy Dark Souls Remastered."
+    },
+    "restored": {
+      "text": "Đã khôi phục game gốc thành công.",
+      "sub": "Dark Souls Remastered đã trở lại với các tệp gốc."
+    }
+  },
+  "launch": {
+    "steam": "Đang khởi chạy Dark Souls Remastered qua Steam...",
+    "executable": "Đang khởi chạy Dark Souls Remastered...",
+    "failed": "Không thể khởi chạy Dark Souls Remastered. Hãy khởi chạy từ Steam.",
+    "noBridge": "Hãy khởi chạy Dark Souls Remastered từ Steam."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Thế giới này không có tệp spoiler.",
+    "SPOILER_UNAVAILABLE": "Tệp spoiler không còn khả dụng. Dùng “Tạo lại tệp” để tạo lại.",
+    "unreadable": "Không thể đọc tệp spoiler."
+  },
+  "advanced": {
+    "title": "Công cụ",
+    "preview": "Xem trước kế hoạch ngẫu nhiên hóa",
+    "checkAgain": "Kiểm tra lại tệp game",
+    "internalSeed": "Seed chính nội bộ: {{seed}} - hồ sơ tạo: {{profile}}",
+    "files_other": "Tệp: {{path}} ({{count}} tệp)",
+    "detailsAria": "Chi tiết",
+    "nothing": "Chưa có gì để hiển thị."
+  },
+  "plan": {
+    "title": "Xem trước quy trình",
+    "behaviorsAria": "Các cài đặt đã chọn làm gì",
+    "disabled": "đã tắt"
+  },
+  "legal": {
+    "eyebrow": "GIỚI THIỆU & PHÁP LÝ",
+    "title": "Phần mềm tự do theo giấy phép GPL-3.0-only",
+    "copyright": "Bản quyền © 2026 những người đóng góp cho DS1 Multi Randomizer. Chương trình này hoàn toàn không có bảo hành. Được phép phân phối lại và sửa đổi theo GNU GPL phiên bản 3. Mã nguồn tương ứng và toàn văn giấy phép đi kèm mọi bản phát hành.",
+    "disclaimer": "Dự án không chính thức này không liên kết với FromSoftware hay Bandai Namco Entertainment. Chỉ dùng với bản cài đặt game của chính mình và chơi dữ liệu game đã sửa đổi ở chế độ ngoại tuyến.",
+    "readLicense": "Đọc giấy phép GNU GPL v3"
+  },
+  "nav": {
+    "label": "Điều hướng",
+    "game": "Game của bạn",
+    "transfer": "Chuyển cài đặt",
+    "settings": "Cài đặt ứng dụng",
+    "about": "Giới thiệu",
+    "version": "Phiên bản {{version}}",
+    "saved": "Cài đặt đã lưu",
+    "transferNote": "Nhập / Xuất"
+  },
+  "basic": {
+    "output": {
+      "warning": "Tệp này có thể tiết lộ vị trí của các vật phẩm, boss và lối đi quan trọng. Chỉ mở khi muốn biết kết quả."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Cài đặt đã lưu",
+      "note": "Cài đặt hiện tại, sẵn sàng để khôi phục, xuất hoặc chia sẻ.",
+      "currentTitle": "Cài đặt hiện tại",
+      "explain": "Các cài đặt hiển thị trong mục Game của bạn chính là cài đặt hiện tại. Hãy xuất chúng thành văn bản trong mục Chuyển cài đặt, hoặc quay về cài đặt khuyến nghị tại đây.",
+      "reset": "Khôi phục cài đặt khuyến nghị",
+      "back": "Quay lại game",
+      "differenceTitle": "Preset hay mã seed?",
+      "presetTerm": "Preset",
+      "presetText": "Chỉ gồm cài đặt. Áp dụng preset chỉ đổi các tùy chọn và không tạo ra gì; mỗi lần tạo sau đó đều ra một thế giới mới với seed ngẫu nhiên mới.",
+      "seedTerm": "Mã seed",
+      "seedText": "Đúng một thế giới: gồm cả cài đặt lẫn seed. Tải mã seed sẽ đặt các cài đặt của nó vào tùy chọn và tạo ngay chính thế giới đó."
+    },
+    "transfer": {
+      "title": "Chuyển cài đặt",
+      "note": "Chuyển cài đặt giữa các máy tính dưới dạng văn bản, hoặc chia sẻ và tải đúng một thế giới bằng mã seed.",
+      "noSeed": "Preset không bao giờ chứa seed nên không thể tạo lại một thế giới cụ thể. Hãy dùng mã seed cho việc đó.",
+      "textTitle": "Cài đặt dạng văn bản"
+    },
+    "seed": {
+      "title": "Mã seed",
+      "note": "Chia sẻ đúng một thế giới hoặc tạo lại thế giới đó.",
+      "currentTitle": "Thế giới hiện tại",
+      "none": "Chưa tạo thế giới nào. Sau khi tạo, mã seed của thế giới đó sẽ xuất hiện ở đây.",
+      "loadTitle": "Tải mã seed",
+      "loadExplain": "Dán một mã. Các cài đặt của mã được đặt vào tùy chọn, và thế giới được tạo tự động (game gốc sẽ được khôi phục trước nếu cần).",
+      "whatTitle": "Mã seed chứa gì",
+      "whatText": "Hồ sơ tạo, seed chính và mọi cài đặt quyết định một thế giới. Mã không chứa ngôn ngữ, thẻ nhóm đang mở hay thư mục game. Cùng một mã sẽ tạo ra cùng một thế giới với cùng một hồ sơ tạo."
+    },
+    "settings": {
+      "title": "Cài đặt ứng dụng",
+      "note": "Ngôn ngữ và công cụ.",
+      "languageTitle": "Ngôn ngữ",
+      "languageNote": "Ngôn ngữ của ứng dụng này. Không bao giờ làm thay đổi thế giới và không thuộc mã seed.",
+      "gameConveniencesTitle": "Tiện ích cho game",
+      "gameConveniencesNote": "Cài đặt trình khởi chạy trên máy này. Không ảnh hưởng đến việc tạo thế giới hay mã seed.",
+      "skillIssueLabel": "Skill Issue Mode",
+      "skillIssueDescription": "Cần chút trợ giúp với vụ “git gud”? Nhân vật mới bắt đầu với sức mạnh vô lý, để khám phá các thế giới ngẫu nhiên mà không phải lo về tiến trình chiến đấu. Chế độ này không ảnh hưởng đến thế giới ngẫu nhiên hay mã seed.",
+      "skillIssueOverrideNote": "Skill Issue Mode ghi đè chỉ số khởi đầu, trang bị và vật phẩm nhận được (thêm Skull Lantern, Sunlight Maggot, các mặt nạ Pinwheel, nhẫn bổ sung cùng nhiều vật phẩm hồi phục và tiện ích, được cấp một lần lúc bắt đầu). Các tùy chọn “Chỉ số khởi đầu của lớp nhân vật”, “Trang bị khởi đầu” và “Loại vũ khí khởi đầu” vẫn giữ giá trị đã lưu."
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "version": "Phiên bản {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Nhóm cài đặt",
+    "items": "Vật phẩm",
+    "combat": "Kẻ địch và boss",
+    "transitions": "Lối đi và sương mù",
+    "world": "Thế giới và kết quả",
+    "keys": "Chìa khóa và tiến độ",
+    "extras": "Bổ sung"
+  },
+  "banner": {
+    "items": "Ngẫu nhiên hóa vật phẩm, nơi đặt và nội dung của chúng.",
+    "combat": "Kẻ địch thường, thứ thay thế vào vị trí của chúng, và các boss trong đấu trường.",
+    "transitions": "Ngẫu nhiên hóa lối đi giữa các khu vực, cổng sương và các quy tắc đi kèm.",
+    "world": "Quy tắc chung của thế giới, tạo và xem trước kết quả.",
+    "keys": "Vật phẩm chìa khóa, yêu cầu tiến độ và việc mở khóa.",
+    "progress": "Điều kiện hoàn thành, yêu cầu và logic tiến trình.",
+    "extras": "Tùy chọn thêm, tính năng tiện lợi và các tinh chỉnh ngoài tiêu chuẩn."
+  },
+  "panels": {
+    "advancedTitle": "Tùy chọn nâng cao",
+    "advancedNote": "Kiểm soát thêm và quy tắc chi tiết.",
+    "changed_other": "{{count}} đã đổi",
+    "combatRegular": "Kẻ địch thường",
+    "combatBosses": "Boss",
+    "itemsWhat": "Ngẫu nhiên hóa gì",
+    "transitionsGates": "Các loại lối đi",
+    "worldOutput": "Kết quả và quy tắc",
+    "worldSummary": "Thế giới hiện tại",
+    "keysKeys": "Vật phẩm chìa khóa",
+    "keysProgress": "Tiến độ",
+    "extrasClassic": "Tùy chọn cổ điển",
+    "extrasGame": "Khi chơi game",
+    "nothingHere": "Hiện chưa có gì để đặt ở đây."
+  },
+  "reveal": {
+    "masterOff": "Hãy bật “{{setting}}” để xem các tùy chọn của nó.",
+    "blockedBy": "Chưa hiển thị: {{reason}}",
+    "open": "Mở: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Gợi ý",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

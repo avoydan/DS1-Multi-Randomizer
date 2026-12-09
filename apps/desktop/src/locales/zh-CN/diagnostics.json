@@ -1,0 +1,87 @@
+{
+  "title": "DS1 Multi Randomizer - 诊断信息",
+  "section": {
+    "summary": "摘要",
+    "technical": "技术详情"
+  },
+  "field": {
+    "application": "程序",
+    "installMode": "安装方式",
+    "signing": "签名",
+    "game": "游戏",
+    "snapshot": "已保存原始文件",
+    "seedCode": "种子码",
+    "worldStatus": "世界状态",
+    "created": "世界创建时间",
+    "world": "世界",
+    "lastGeneration": "上次随机化",
+    "lastApply": "上次应用",
+    "lastRestore": "上次还原",
+    "resolvedFailure": "早先的失败（已被之后的成功解决）",
+    "code": "原因代码",
+    "stage": "阶段",
+    "operationId": "操作ID",
+    "versions": "版本",
+    "profile": "生成配置",
+    "engines": "引擎",
+    "commit": "构建提交",
+    "platform": "系统",
+    "masterSeed": "主种子",
+    "runId": "运行ID",
+    "package": "生成的文件包（文件数/大小/列表哈希）",
+    "fog": "雾门随机器",
+    "timings": "各阶段耗时",
+    "events": "日志事件"
+  },
+  "fogFirstAttempt": "第一次尝试即被接受",
+  "fogRetried": "雾门生成在{{attempts}}次尝试后成功（被拒绝并重试：道具与敌人{{combined}}次，雾门{{fog}}次）",
+  "operation": {
+    "none": "尚无",
+    "running": "进行中",
+    "ok": "成功",
+    "failed": "失败"
+  },
+  "installMode": {
+    "installed": "已安装",
+    "portable": "便携版",
+    "development": "开发版本",
+    "unknown": "未知"
+  },
+  "signing": {
+    "signed": "已签名",
+    "unsigned": "未签名（开发版本）",
+    "unknown": "未知"
+  },
+  "gameState": {
+    "vanilla": "原版，可以进行随机化",
+    "active": "已应用随机化游戏",
+    "interrupted": "有更改被中断（需要修复）",
+    "version-changed": "自保存原始文件后已更新",
+    "modified": "已被其他工具更改",
+    "invalid": "不是Dark Souls Remastered文件夹",
+    "no-snapshot": "尚未检查",
+    "unknown": "未检查"
+  },
+  "worldStatus": {
+    "generated": "已生成",
+    "applied": "已应用",
+    "restored": "已还原"
+  },
+  "yes": "是",
+  "no": "否",
+  "noWorld": "尚无世界",
+  "panel": {
+    "title": "诊断与支持",
+    "intro": "此安装、游戏和上一个世界的摘要，用于排查问题。其中不含文件夹名称，也不含个人数据。",
+    "loading": "正在收集诊断信息……",
+    "failed": "无法收集诊断信息。",
+    "technicalToggle": "技术详情",
+    "copy": "复制诊断信息",
+    "copied": "诊断信息已复制。",
+    "copyFailed": "请选中“技术详情”下的文本，然后按Ctrl+C复制。",
+    "refresh": "刷新",
+    "healthy": "一切正常。",
+    "lastFailure": "上一次操作失败。",
+    "forWorld": "世界{{seed}}的诊断信息"
+  }
+}
