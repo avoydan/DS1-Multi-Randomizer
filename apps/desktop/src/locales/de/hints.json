@@ -1,0 +1,106 @@
+{
+  "action": {
+    "view": "Hinweise ansehen",
+    "export": "Hinweise exportieren",
+    "unavailable": "Für diese Welt gibt es keine Hinweisdaten."
+  },
+  "levels": {
+    "low": {
+      "name": "Wenige Spoiler",
+      "description": "Nur die wichtigsten Fortschrittsgegenstände (Schlüssel, das Herrschergefäß, Fürstenseelen) und nur das grobe Gebiet oder die Art des Ortes, an dem sie jeweils liegen."
+    },
+    "progression": {
+      "name": "Fortschritt",
+      "description": "Jeder Fortschrittsgegenstand mit dem genauen benannten Ort, an dem er liegt."
+    },
+    "full": {
+      "name": "Alle Spoiler",
+      "description": "Jede Gegenstandsplatzierung: wo er jetzt liegt, wo er im Originalspiel lag und um welche Art Gegenstand es sich handelt."
+    }
+  },
+  "sections": {
+    "keys": "Schlüsselgegenstände",
+    "lord": "Herrschergefäß und Fürstenseelen",
+    "progression": "Weitere Fortschrittsgegenstände",
+    "bossSouls": "Boss-Seelen",
+    "other": "Weitere Gegenstände"
+  },
+  "summary": {
+    "items": "Gegenstände",
+    "enemies": "Gegner",
+    "bosses": "Bosse",
+    "fog": "Nebel-Randomizer",
+    "keyPlacement": "Schlüsselplatzierung",
+    "itemDifficulty": "Schwierigkeit der Gegenstände",
+    "soulItems": "Seelen als Gegenstände",
+    "laundromat": "Laundromat Mixup",
+    "enemyAlgorithm": "Platzierungsmethode der Gegner",
+    "gameLanguage": "Sprache der Nebel-Meldungen",
+    "dlc": "DLC-Inhalte"
+  },
+  "on": "ein",
+  "off": "aus",
+  "where": {
+    "world": {
+      "broad": "in {{area}}",
+      "exact": "{{area}}, am Fundort von „{{former}}“ im Originalspiel"
+    },
+    "boss": {
+      "broad": "als Boss-Belohnung",
+      "exact": "als die Boss-Belohnung, die im Originalspiel „{{owner}}“ enthält"
+    },
+    "gift": {
+      "broad": "von einem NPC geschenkt",
+      "exact": "als das NPC-Geschenk, das im Originalspiel „{{owner}}“ ist"
+    },
+    "enemy": {
+      "broad": "von einem Gegner fallen gelassen",
+      "exact": "als der Gegner-Drop, der im Originalspiel „{{owner}}“ enthält"
+    },
+    "shop": {
+      "broad": "bei einem Händler verkauft",
+      "exact": "bei einem Händler, anstelle von „{{owner}}“ im Originalspiel"
+    }
+  },
+  "cleanGame": "Im Originalspiel: {{place}}",
+  "note": {
+    "transposed": "Eine aus „{{soul}}“ gefertigte Waffe."
+  },
+  "empty": "Diese Welt hat keine Gegenstandsplatzierungen zum Auflisten.",
+  "export": {
+    "title": "DS1 Multi Randomizer - Hinweisblatt",
+    "seedCode": "Seed-Code",
+    "profile": "Generierungsprofil",
+    "created": "Welt erzeugt",
+    "level": "Spoiler-Stufe",
+    "language": "Sprache",
+    "settings": "Welteinstellungen",
+    "footer": "Erstellt mit DS1 Multi Randomizer. Dieses Blatt enthält Spoiler. Es ist keine Anleitung und ändert nichts am Spiel."
+  },
+  "viewer": {
+    "title": "Hinweisblatt",
+    "close": "Schließen",
+    "loading": "Hinweisblatt wird geladen...",
+    "unavailable": "Das Hinweisblatt ist für diese Welt nicht verfügbar. Sie wurde erstellt, bevor es das Hinweisblatt gab, und ihre Daten sind nicht mehr vorhanden. Mit „Dateien neu erzeugen“ lässt sich die Welt erneut erzeugen.",
+    "spoilerWarning": "Dieses Blatt enthält Spoiler. Das Umschalten der Stufe ändert nur, was angezeigt wird; die Welt ändert sich nicht.",
+    "level": "Spoiler-Stufe",
+    "search": "Suchen",
+    "searchPlaceholder": "Gegenstand, Gebiet, Boss oder NPC",
+    "noMatch": "Nichts passt zur Suche.",
+    "count_one": "{{count}} Hinweis",
+    "count_other": "{{count}} Hinweise",
+    "exportTitle": "Exportieren",
+    "exportLanguage": "Sprache des Exports",
+    "exportCurrent": "Aktuelle App-Sprache ({{language}})",
+    "exportHtml": "HTML exportieren",
+    "exportTxt": "TXT exportieren",
+    "exportJson": "JSON exportieren",
+    "exported": "Gespeichert: {{name}}",
+    "exportFailed": "Die Datei konnte nicht gespeichert werden.",
+    "exportCancelled": "Export abgebrochen.",
+    "exportNote": "Der Export enthält die hier gewählte Spoiler-Stufe. HTML öffnet sich in jedem Browser und funktioniert offline.",
+    "unhintable_one": "{{count}} Platzierung konnte nicht beschrieben werden und wird nicht aufgelistet.",
+    "unhintable_other": "{{count}} Platzierungen konnten nicht beschrieben werden und werden nicht aufgelistet."
+  },
+  "noProgression": "Mit diesen Einstellungen wurde kein Schlüssel und kein anderer Fortschrittsgegenstand verschoben: Sie liegen dort, wo das Spiel sie platziert. „Alle Spoiler“ wählen, um jede Platzierung zu sehen."
+}

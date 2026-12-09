@@ -9,6 +9,14 @@ export const MAIN_MESSAGES = {
     backendCannotStart: 'Cannot start backend: {{reason}}',
     backendExited: 'Backend exited with code {{code}}.',
   },
+  de: {
+    selectGameFolder: 'Ordner von Dark Souls Remastered auswählen',
+    saveFileTitle: 'Datei speichern',
+    startupFailedTitle: 'Start der Desktop-Anwendung fehlgeschlagen',
+    backendTimeout: 'Zeitüberschreitung beim Start des Backends. Die mitgelieferten Laufzeitdateien prüfen.',
+    backendCannotStart: 'Backend kann nicht gestartet werden: {{reason}}',
+    backendExited: 'Backend wurde mit Code {{code}} beendet.',
+  },
   pl: {
     selectGameFolder: 'Wybierz folder Dark Souls Remastered',
     saveFileTitle: 'Zapisz plik',

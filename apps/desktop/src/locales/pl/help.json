@@ -110,7 +110,7 @@
       },
       "keyPlacement": {
         "short": "Decyduje, czy klucze otwierające świat są przenoszone.",
-        "what": "Klucze to przedmioty potrzebne do postępu w świecie (na przykład Klucz do piwnicy, Główny klucz, Klejnot rodowy Artoriasa i klucze dzwonów). Tryby przenoszą je do innych znalezisk w świecie i sprawdzają wynik, aby każdy obszar pozostał osiągalny i można było dojść do Ołtarza Firelink.",
+        "what": "Klucze to przedmioty potrzebne do postępu w świecie (na przykład Klucz do piwnicy, Główny klucz i Klejnot rodowy Artoriasa). Tryby przenoszą je do innych znalezisk w świecie i sprawdzają wynik, aby każdy obszar pozostał osiągalny i można było dojść do Ołtarza Firelink.",
         "affects": "Rozmieszczenie przedmiotów kluczowych. Na nim opierają się trudność przedmiotów, rozmieszczenie Naczynia Władcy i Dusz władców.",
         "limits": "Wymaga „Przedmiotów leżących w świecie”. Tryb wyścigu + jest zawsze Uczciwy. Przy włączonym randomizerze mgieł Tryb wyścigu + jest tworzony jako Tryb wyścigu.",
         "choices": {
@@ -368,7 +368,7 @@
       },
       "gwyn": {
         "short": "Jak rzadko Gwyn, władca popiołów, pojawia się jako boss zamiennik.",
-        "what": "Szansa, że Gwyn, władca popiołów, zostanie odrzucony przy losowaniu bossa zamiennika (także w Piecu Pierwszego Płomienia): Mocne 85%, Średnie 60%. Nie zmienia nic w samym Gwynie, tylko to, jak często jest wybierany.",
+        "what": "Szansa, że Gwyn, władca popiołów, zostanie odrzucony przy losowaniu bossa zamiennika (także w Piecu Pierwszego Płomienia): Rzadko 85%, Rzadziej 60%. Nie zmienia nic w samym Gwynie, tylko to, jak często jest wybierany.",
         "affects": "Losowania bossów.",
         "limits": "Wymaga włączonego losowania bossów.",
         "choices": {

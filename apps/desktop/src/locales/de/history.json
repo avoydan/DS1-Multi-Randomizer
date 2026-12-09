@@ -1,0 +1,51 @@
+{
+  "title": "Verlauf",
+  "empty": "Die randomisierten Welten erscheinen hier.",
+  "status": {
+    "generated": "Erzeugt",
+    "applied": "Angewendet",
+    "restored": "Wiederhergestellt"
+  },
+  "regenerate": "Dateien neu erzeugen",
+  "regenerateHint": "Die erzeugten Dateien wurden bereinigt. Dies erzeugt dieselbe Welt erneut.",
+  "applyPlay": "Anwenden / Spielen",
+  "restoreFirst": "Zuerst das Originalspiel wiederherstellen.",
+  "viewSettings": "Einstellungen ansehen",
+  "viewSpoiler": "Spoiler-Datei ansehen",
+  "delete": "Aus dem Verlauf löschen",
+  "detailsTitle": {
+    "settings": "Einstellungen dieser Welt",
+    "spoiler": "Spoiler-Datei"
+  },
+  "diagnostics": "Diagnose",
+  "clear": "Verlauf leeren",
+  "removeOld": "Alte Welten entfernen",
+  "removeOldHint": "Entfernt Welten, die mit älteren Generierungsprofilen erzeugt wurden (außer der angewendeten).",
+  "appVersion": "Version {{version}}",
+  "appVersionUnknown": "Version unbekannt",
+  "buildHint": "Die Version der App und das Generierungsprofil, mit denen diese Welt erzeugt wurde.",
+  "legacy": "Älteres Profil",
+  "legacyHint": "Diese Welt wurde mit einem älteren Generierungsprofil erzeugt. Ihr Seed-Code ist weiterhin gültig und erzeugt dieselbe Welt.",
+  "retired": "Eingestelltes Profil",
+  "retiredHint": "Diese Welt wurde mit einem Generierungsprofil erzeugt, das in Version 1.0.0 eingestellt wurde. Sie bleibt im Verlauf und kann weiterhin angewendet oder wiederhergestellt werden, aber ihr Seed-Code kann sie nicht mehr neu erzeugen.",
+  "regenerateRetired": "Das Generierungsprofil dieser Welt wurde in Version 1.0.0 eingestellt, daher kann sie nicht erneut erzeugt werden.",
+  "deleteApplied": "Diese Welt ist auf das Spiel angewendet. Zuerst die Originaldateien wiederherstellen, dann löschen.",
+  "dialog": {
+    "cancel": "Abbrechen",
+    "safety": "Dies deinstalliert die Anwendung nicht, ändert keine Spielstände von Dark Souls und verändert die installierten Spieldateien nicht. Gemeinsam genutzte Daten (die Kopie der Originaldateien, Weltdaten, Einstellungen) bleiben erhalten.",
+    "clearTitle": "Verlauf leeren?",
+    "clearBody": "Zu entfernende Einträge: {{count}}. Ihre Diagnosedateien werden mitentfernt (erzeugte Pakete, Spoiler, Hinweise und Manifest).",
+    "clearConfirm": "Einträge entfernen: {{count}}",
+    "oldTitle": "Alte Welten entfernen?",
+    "oldBody": "Zu entfernende Einträge älterer Generierungsprofile: {{count}}, samt ihrer Diagnosedateien. Welten des aktuellen Profils bleiben erhalten.",
+    "oldConfirm": "Einträge entfernen: {{count}}",
+    "protected": "Die angewendete Welt bleibt erhalten (Einträge: {{count}}), weil das Spiel sie gerade verwendet und die Wiederherstellung sie benötigen kann.",
+    "orphans": "Ordner, die von fehlgeschlagenen oder unterbrochenen Erzeugungen übrig sind, werden ebenfalls entfernt: {{count}}.",
+    "deleteTitle": "Diese Welt aus dem Verlauf löschen?",
+    "deleteBody": "Dieser Eintrag und die Diagnosedateien dieser einen Welt (Paket, Spoiler, Hinweise) werden entfernt. Andere Welten bleiben unberührt.",
+    "deleteConfirm": "Aus dem Verlauf löschen",
+    "cleared": "Entfernte Einträge: {{removed}}. Verbleibend: {{kept}}.",
+    "deleted": "Welt aus dem Verlauf gelöscht.",
+    "failed": "Löschen nicht möglich. Es wurde nichts geändert."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "readme": {
+    "title": "DS1 Multi Randomizer - Support-Paket",
+    "what": "Dieses Archiv wurde von DS1 Multi Randomizer erstellt, damit jemand bei einem Problem helfen kann. Es wurde nichts irgendwohin gesendet: Sie haben den Speicherort gewählt und entscheiden, wer das Archiv erhält. Zuerst summary.txt öffnen.",
+    "contents": "Der Inhalt:",
+    "files": {
+      "summary": "eine lesbare Zusammenfassung der Anwendung, des Spiels und der zuletzt erzeugten Welt",
+      "diagnostics": "dieselben Informationen als strukturierte Daten (Versionen, Seed-Code, Einstellungen, Wiederholungen, Zeiten)",
+      "generation": "das Manifest des Laufs mit den Hashes der Paketdateien, eine Zusammenfassung der letzten Vorgänge und die Ursachencodes der Validierung",
+      "logs": "die neuesten Zeilen des Anwendungsprotokolls, des Backend-Protokolls und des Protokolls der letzten Randomisierung",
+      "release": "die Build-Informationen (Version, Commit, Signaturstatus)"
+    },
+    "never": "Was nie enthalten ist: Dateien von Dark Souls Remastered oder daraus erzeugte Dateien, ausführbare Dateien, Zertifikate oder Schlüssel, Umgebungsvariablen, Passwörter, Tokens, Cookies, Browserdaten oder der Ordner des Spiels.",
+    "redaction": "Vor dem Speichern hat die Anwendung den Windows-Benutzernamen, den Computernamen, die Ordner des Profils, die Anwendungsdaten, den temporären Ordner und den Spielordner entfernt (sie erscheinen als <USER>, <HOST>, <USER_DATA>, <TEMP> und <GAME_DIR>) sowie Passwörter, Tokens, Schlüssel, Cookies, E-Mail- und Netzwerkadressen. Der Seed-Code und die Datei-Hashes bleiben absichtlich erhalten. Die Dateien durchsehen, um dies zu prüfen.",
+    "reproduce": "Um dieselbe Welt neu zu erzeugen: „Seed-Code laden“ mit dem Seed-Code aus summary.txt verwenden. Das Generierungsprofil und die Versionen stehen in diagnostics.json."
+  },
+  "ui": {
+    "export": "Support-Paket exportieren",
+    "exporting": "Support-Paket wird vorbereitet...",
+    "saved": "Gespeichert: {{name}} ({{count}} Dateien, {{size}})",
+    "cancelled": "Export abgebrochen.",
+    "failed": "Das Support-Paket konnte nicht erstellt werden.",
+    "note": "Eine ZIP-Datei mit Zusammenfassung, strukturierter Diagnose, den neuesten Protokollzeilen und dem Manifest der zuletzt erzeugten Welt. Keine Spieldateien, keine persönlichen Ordner; vertrauliche Daten werden vor dem Speichern entfernt."
+  }
+}

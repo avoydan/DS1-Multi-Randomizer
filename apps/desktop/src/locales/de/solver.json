@@ -1,0 +1,27 @@
+{
+  "action": {
+    "view": "Solver-Route",
+    "unavailable": "Keine Solver-Route für diese Welt. Sie wurde erstellt, bevor es die Solver-Route gab, oder sie hat keinen Nebelgraphen. Mit „Dateien neu erzeugen“ lässt sie sich erstellen."
+  },
+  "viewer": {
+    "title": "Solver-Route",
+    "close": "Schließen",
+    "loading": "Solver-Route wird geladen…",
+    "unavailable": "Die Solver-Route ist für diese Welt nicht verfügbar. Sie wurde erstellt, bevor es die Solver-Route gab, ihr Ordner ist nicht mehr vorhanden, oder der Nebel-Randomizer war ausgeschaltet. Mit „Dateien neu erzeugen“ lässt sich die Welt erneut erzeugen.",
+    "warning": "Diese Route ist ein Spoiler: Sie nennt, wohin Nebeltore und Schlüsselgegenstände führen.",
+    "intro": "Dies ist die genaue Route, mit der der Solver diese Welt als abschließbar akzeptiert hat. Sie im Spiel nachgehen; der erste Schritt, der sich nicht ausführen lässt, zeigt, wo das Modell des Solvers vom echten Spiel abweicht.",
+    "seedCode": "Seed-Code",
+    "profile": "Generierungsprofil",
+    "fogSeed": "Nebel-Seed",
+    "attempt": "Versuch",
+    "attemptValue": "Nebel {{fog}}, kombiniert {{combined}}",
+    "claim": "Behauptung des Solvers",
+    "claimValue": "{{reached}} von {{total}} Gebieten erreicht; Routenziel: {{target}}",
+    "route": "Route",
+    "tree": "Vollständiger Beweisbaum",
+    "showTree": "Den vollständigen Beweisbaum anzeigen",
+    "copy": "Route kopieren",
+    "copied": "Route kopiert.",
+    "copyFailed": "Die Route konnte nicht kopiert werden."
+  }
+}

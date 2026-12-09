@@ -1,0 +1,238 @@
+{
+  "header": {
+    "title": "Multi Randomizer",
+    "tagline": "Gegenstände, Gegner und Nebeltore in Dark Souls Remastered randomisieren."
+  },
+  "startupError": {
+    "text": "DS1 Multi Randomizer konnte seine Engine nicht starten. Die App schließen und erneut öffnen; tritt das Problem weiterhin auf, die App erneut herunterladen.",
+    "details": "Details"
+  },
+  "sections": {
+    "game": "Spiel"
+  },
+  "preset": {
+    "aria": "Preset der Einstellungen",
+    "placeholder": "Hier ein DS1TR-Preset einfügen oder die aktuellen Einstellungen exportieren.",
+    "export": "Einstellungen exportieren",
+    "apply": "Preset anwenden",
+    "exported": "Preset exportiert. Den Text kopieren, um diese Einstellungen zu teilen.",
+    "applied": "Preset angewendet. Die Einstellungen prüfen, dann auf „Welt erzeugen“ klicken.",
+    "resetDone": "Einstellungen auf die Standardwerte zurückgesetzt.",
+    "problemsLead": "Das Preset konnte nicht angewendet werden. Technische Details (auf Englisch):"
+  },
+  "state": {
+    "vanilla": "Das Spiel ist im Originalzustand und bereit zum Randomisieren.",
+    "active": "Ein randomisiertes Spiel ist angewendet. Vor einer neuen Welt das Originalspiel wiederherstellen.",
+    "interrupted": "Eine frühere Änderung wurde unterbrochen. Auf „Original wiederherstellen“ klicken, um sie zu reparieren.",
+    "version-changed": "Dark Souls Remastered wurde aktualisiert. Die Originaldateien des Spiels wiederherstellen, dann erneut versuchen.",
+    "modified": "Einige Spieldateien wurden von einem anderen Tool geändert. Zuerst die Spieldateien in Steam überprüfen.",
+    "invalid": "Dieser Ordner ist keine Installation von Dark Souls Remastered.",
+    "no-snapshot": "Spiel wird geprüft...",
+    "looking": "Spiel wird gesucht..."
+  },
+  "phase": {
+    "generated": "Bereit zum Anwenden",
+    "applied": "Randomisiertes Spiel",
+    "repair": "Reparatur nötig",
+    "blocked": "Spiel",
+    "working": "In Arbeit",
+    "ready": "Welt erzeugen"
+  },
+  "progress": {
+    "checking": "Spiel wird geprüft",
+    "combined": "Gegenstände und Gegner werden randomisiert",
+    "fog": "Nebeltore und Warps werden randomisiert",
+    "working": "In Arbeit"
+  },
+  "work": {
+    "working": "In Arbeit",
+    "applying": "Randomisiertes Spiel wird angewendet",
+    "restoring": "Originalspiel wird wiederhergestellt",
+    "preparingFog": "Nebel-Randomizer wird vorbereitet"
+  },
+  "progressAria": "Fortschritt",
+  "generationFailed": {
+    "title": "Welt konnte nicht erzeugt werden",
+    "exhausted": "Die Randomizer für Gegenstände, Gegner und Nebel haben nach allen Versuchen keine funktionierende Anordnung gefunden.",
+    "hint": "Jeder Versuch nutzt einen neuen Seed. Erneut versuchen oder die Nebel-Einstellungen bzw. die Schlüsselplatzierung ändern.",
+    "worldKept": "Die neue Welt konnte nicht erzeugt werden. Das aktuell angewendete Spiel blieb unverändert.",
+    "retry": "Erneut versuchen"
+  },
+  "run": {
+    "randomize": "Welt erzeugen",
+    "chooseSettings": "Einstellungen wählen, dann auf „Welt erzeugen“ klicken.",
+    "readyTitle": "Das randomisierte Spiel ist bereit",
+    "seedAria": "Seed-Code",
+    "stale": "Die Einstellungen wurden nach dem Erzeugen dieser Welt geändert. „Auf das Spiel anwenden“ installiert die oben gezeigte Welt; „Welt erzeugen“ erzeugt eine neue.",
+    "apply": "Auf das Spiel anwenden",
+    "randomizeAgain": "Erneut erzeugen",
+    "restore": "Original wiederherstellen",
+    "restoreShared": "Wiederherstellen und Welt erzeugen",
+    "pendingRestore": "Um die geteilte Welt zu erzeugen, zuerst das Originalspiel wiederherstellen. Sie wird danach automatisch erzeugt.",
+    "pendingRepair": "Um die geteilte Welt zu erzeugen, zuerst das Spiel reparieren. Sie wird danach automatisch erzeugt.",
+    "pendingBlocked": "Die geteilte Welt wird erzeugt, sobald das Spiel bereit ist."
+  },
+  "message": {
+    "gameChecked": "Dark Souls Remastered geprüft.",
+    "worldReady": "Das randomisierte Spiel ist bereit.",
+    "seedCopied": "Seed-Code kopiert.",
+    "seedCopyFailed": "Den Seed-Code markieren und mit Strg+C kopieren.",
+    "planDone": "Pipeline-Plan erstellt. Geplante Erweiterungen bleiben bis zur Umsetzung deaktiviert.",
+    "failed": "Etwas ist schiefgelaufen."
+  },
+  "outcome": {
+    "applied": {
+      "text": "Randomisiertes Spiel erfolgreich angewendet.",
+      "sub": "Dark Souls Remastered kann jetzt gestartet werden."
+    },
+    "restored": {
+      "text": "Originalspiel erfolgreich wiederhergestellt.",
+      "sub": "Dark Souls Remastered hat wieder seine Originaldateien."
+    }
+  },
+  "launch": {
+    "steam": "Dark Souls Remastered wird über Steam gestartet...",
+    "executable": "Dark Souls Remastered wird gestartet...",
+    "failed": "Dark Souls Remastered konnte nicht gestartet werden. Bitte über Steam starten.",
+    "noBridge": "Dark Souls Remastered über Steam starten."
+  },
+  "spoiler": {
+    "SPOILER_NONE": "Diese Welt hat keine Spoiler-Datei.",
+    "SPOILER_UNAVAILABLE": "Die Spoiler-Datei ist nicht mehr verfügbar. Mit „Dateien neu erzeugen“ lässt sie sich neu erstellen.",
+    "unreadable": "Die Spoiler-Datei konnte nicht gelesen werden."
+  },
+  "advanced": {
+    "title": "Werkzeuge",
+    "preview": "Vorschau des Randomisierungsplans",
+    "checkAgain": "Spieldateien erneut prüfen",
+    "internalSeed": "Interner Master-Seed: {{seed}} - Generierungsprofil: {{profile}}",
+    "files_one": "Dateien: {{path}} ({{count}} Datei)",
+    "files_other": "Dateien: {{path}} ({{count}} Dateien)",
+    "detailsAria": "Details",
+    "nothing": "Noch nichts anzuzeigen."
+  },
+  "plan": {
+    "title": "Pipeline-Vorschau",
+    "behaviorsAria": "Was die gewählten Einstellungen bewirken",
+    "disabled": "deaktiviert"
+  },
+  "legal": {
+    "eyebrow": "INFO & RECHTLICHES",
+    "title": "Freie Software unter GPL-3.0-only",
+    "copyright": "Copyright © 2026 Mitwirkende von DS1 Multi Randomizer. Dieses Programm wird ohne jegliche Gewährleistung bereitgestellt. Es darf unter der GNU GPL Version 3 weitergegeben und verändert werden. Der zugehörige Quellcode und der vollständige Lizenztext liegen jeder Version bei.",
+    "disclaimer": "Dieses inoffizielle Projekt steht in keiner Verbindung zu FromSoftware oder Bandai Namco Entertainment. Nur mit der eigenen Spielinstallation verwenden und veränderte Spieldaten ausschließlich offline spielen.",
+    "readLicense": "Lizenz GNU GPL v3 lesen"
+  },
+  "nav": {
+    "label": "Navigation",
+    "game": "Spiel",
+    "transfer": "Austausch",
+    "settings": "App-Einstellungen",
+    "about": "Info",
+    "version": "Version {{version}}",
+    "saved": "Gespeicherte Einstellungen",
+    "transferNote": "Import und Export"
+  },
+  "basic": {
+    "output": {
+      "warning": "Die Datei kann die Fundorte wichtiger Gegenstände, Bosse und Übergänge verraten. Nur öffnen, wenn das Ergebnis bekannt sein soll."
+    }
+  },
+  "views": {
+    "game": {},
+    "presets": {
+      "title": "Gespeicherte Einstellungen",
+      "note": "Die aktuellen Einstellungen, bereit zum Zurücksetzen, Exportieren oder Teilen.",
+      "currentTitle": "Aktuelle Einstellungen",
+      "explain": "Die Einstellungen unter „Spiel“ sind die aktuellen Einstellungen. Sie lassen sich unter „Austausch“ als Text exportieren; hier kann auf die empfohlenen Einstellungen zurückgesetzt werden.",
+      "reset": "Auf empfohlene Einstellungen zurücksetzen",
+      "back": "Zurück zum Spiel",
+      "differenceTitle": "Preset oder Seed-Code?",
+      "presetTerm": "Preset",
+      "presetText": "Nur Einstellungen. Ein Preset anzuwenden ändert die Optionen und erzeugt nichts; jede weitere Erzeugung macht eine neue Welt mit einem neuen zufälligen Seed.",
+      "seedTerm": "Seed-Code",
+      "seedText": "Genau eine Welt: die Einstellungen und der Seed zusammen. Beim Laden eines Seed-Codes werden dessen Einstellungen in die Optionen übernommen und sofort genau diese Welt erzeugt."
+    },
+    "transfer": {
+      "title": "Austausch von Einstellungen",
+      "note": "Einstellungen als Text zwischen Computern übertragen oder per Seed-Code eine genaue Welt teilen und laden.",
+      "noSeed": "Ein Preset enthält nie einen Seed und stellt daher nie eine bestimmte Welt wieder her. Dafür dient der Seed-Code.",
+      "textTitle": "Einstellungen als Text"
+    },
+    "seed": {
+      "title": "Seed-Code",
+      "note": "Eine genaue Welt teilen oder nachbauen.",
+      "currentTitle": "Aktuelle Welt",
+      "none": "Es wurde noch keine Welt erzeugt. Nach dem Erzeugen erscheint hier ihr Seed-Code.",
+      "loadTitle": "Seed-Code laden",
+      "loadExplain": "Einen Code einfügen. Seine Einstellungen werden in die Optionen des Spiels übernommen und die Welt wird automatisch erzeugt (bei Bedarf wird zuvor das Originalspiel wiederhergestellt).",
+      "whatTitle": "Inhalt eines Seed-Codes",
+      "whatText": "Das Generierungsprofil, der Master-Seed und jede Einstellung, die eine Welt bestimmt. Nicht enthalten sind die Sprache der App, der geöffnete Kategorie-Tab und der Spielordner. Derselbe Code erzeugt mit demselben Generierungsprofil dieselbe Welt."
+    },
+    "settings": {
+      "title": "App-Einstellungen",
+      "note": "Sprache und Werkzeuge.",
+      "languageTitle": "Sprache",
+      "languageNote": "Die Sprache dieser App. Sie ändert nie eine Welt und ist nicht Teil eines Seed-Codes.",
+      "gameConveniencesTitle": "Spielkomfort",
+      "gameConveniencesNote": "Lokale Launcher-Einstellungen. Sie wirken sich weder auf die Welterzeugung noch auf Seed-Codes aus.",
+      "skillIssueLabel": "Skill-Issue-Modus",
+      "skillIssueDescription": "Etwas Hilfe beim ganzen „git gud“-Thema nötig? Neue Charaktere starten absurd überstark, damit sich randomisierte Welten erkunden lassen, ohne sich um den Kampffortschritt zu sorgen. Das hat keinen Einfluss auf die randomisierte Welt oder den Seed-Code.",
+      "skillIssueOverrideNote": "Der Skill-Issue-Modus überschreibt die Startwerte, die Ausrüstung und die Gegenstände, die neue Charaktere erhalten (er fügt eine Schädellaterne, die Sonnenlicht-Made, die Feuerrad-Masken, zusätzliche Ringe und Vorräte an Heil- und Hilfsverbrauchsgegenständen hinzu, einmalig zu Beginn gewährt). Die Optionen „Startwerte der Klassen“, „Startausrüstung“ und „Arten der Startwaffen“ behalten ihre gespeicherten Werte."
+    },
+    "about": {
+      "title": "Info",
+      "version": "Version {{version}}"
+    }
+  },
+  "brand": {
+    "top": "DS1",
+    "name": "MULTI RANDOMIZER",
+    "game": "DARK SOULS REMASTERED"
+  },
+  "tabs": {
+    "label": "Einstellungskategorien",
+    "items": "Gegenstände",
+    "combat": "Gegner und Bosse",
+    "transitions": "Übergänge und Nebel",
+    "world": "Welt und Ergebnis",
+    "keys": "Schlüssel & Fortgang",
+    "extras": "Extras"
+  },
+  "banner": {
+    "items": "Randomisierung der Gegenstände, ihrer Platzierung und ihrer Inhalte.",
+    "combat": "Normale Gegner, was an ihre Stelle tritt, und die Bosse in den Arenen.",
+    "transitions": "Randomisierung der Übergänge zwischen Gebieten, der Nebeltore und der zugehörigen Regeln.",
+    "world": "Allgemeine Weltregeln, Erzeugung und Vorschau des Ergebnisses.",
+    "keys": "Schlüsselgegenstände, Fortschrittsvoraussetzungen und Freischaltungen.",
+    "progress": "Abschlussbedingungen, Voraussetzungen und die Fortschrittslogik.",
+    "extras": "Zusätzliche Optionen, Komfortfunktionen und nicht standardmäßige Änderungen."
+  },
+  "panels": {
+    "advancedTitle": "Erweiterte Optionen",
+    "advancedNote": "Zusätzliche Kontrolle und detaillierte Regeln.",
+    "changed_one": "{{count}} geändert",
+    "changed_other": "{{count}} geändert",
+    "combatRegular": "Normale Gegner",
+    "combatBosses": "Bosse",
+    "itemsWhat": "Was randomisiert wird",
+    "transitionsGates": "Arten von Übergängen",
+    "worldOutput": "Ergebnis und Regeln",
+    "worldSummary": "Aktuelle Welt",
+    "keysKeys": "Schlüsselgegenstände",
+    "keysProgress": "Fortschritt",
+    "extrasClassic": "Klassische Optionen",
+    "extrasGame": "Beim Spielen",
+    "nothingHere": "Hier gibt es derzeit nichts einzustellen."
+  },
+  "reveal": {
+    "masterOff": "„{{setting}}“ einschalten, um die zugehörigen Optionen zu sehen.",
+    "blockedBy": "Noch nicht sichtbar: {{reason}}",
+    "open": "Öffnen: {{tab}}"
+  },
+  "rightCard": {
+    "hintTitle": "Hinweis",
+    "seedLabel": "Seed: {{seed}}"
+  },
+  "history": {}
+}

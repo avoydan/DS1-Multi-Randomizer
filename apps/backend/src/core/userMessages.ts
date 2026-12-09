@@ -21,21 +21,21 @@ const exact: Record<string, string> = {
   FOG_UPSTREAM_INCOMPATIBLE: 'These item and fog settings cannot be combined yet. Your game was not changed. Switch off the fog randomizer or some extra item categories (NPC gifts, enemy drops, shops) and try again.',
   FOG_ITEM_RULES_UNREADABLE: 'The fog randomizer data could not be read. Click Generate world again; if it keeps failing, restart the app.',
   KEY_PLACEMENT_MODEL_UNAVAILABLE: 'Key placement needs the world data of the fog randomizer, which could not be prepared. Click Generate world again, or turn Key placement off.',
-  RACE_LOCATION_INVALID: 'The Race Mode placement did not pass its final check, so nothing was written. Try another seed, or choose another key placement; the details are under Advanced.',
-  RACE_PLUS_LOCATION_INVALID: 'The Race Mode + placement did not pass its final check, so nothing was written. Try another seed, or choose another key placement; the details are under Advanced.',
+  RACE_LOCATION_INVALID: 'The Race Mode placement did not pass its final check, so nothing was written. Try another seed, or choose another key placement; the technical details, if there are any, are shown below this message.',
+  RACE_PLUS_LOCATION_INVALID: 'The Race Mode + placement did not pass its final check, so nothing was written. Try another seed, or choose another key placement; the technical details, if there are any, are shown below this message.',
   DIFFICULTY_POLICY_UNSATISFIED: 'The items could not be arranged for the selected difficulty. Try another seed, or choose Fair.',
   KEY_PLACEMENT_UNSATISFIABLE: 'No safe place was found for every key with these settings. Try another seed, or turn Key placement off.',
   KEY_PLACEMENT_FILL_IMPOSSIBLE: 'The items could not be arranged around the keys with these settings. Try another seed, or turn Key placement off.',
-  KEY_PLACEMENT_INVALID: 'The key placement did not pass its final safety check, so nothing was written. Try another seed, or turn Key placement off; the details are under Advanced.',
-  KEY_PLACEMENT_MODEL_INVALID: 'The world data used for key placement is not usable. Restart the app and try again; the details are under Advanced.',
+  KEY_PLACEMENT_INVALID: 'The key placement did not pass its final safety check, so nothing was written. Try another seed, or turn Key placement off; the technical details, if there are any, are shown below this message.',
+  KEY_PLACEMENT_MODEL_INVALID: 'The world data used for key placement is not usable. Restart the app and try again; the technical details, if there are any, are shown below this message.',
   KEY_PLACEMENT_MODEL_MISSING: 'Key placement needs the world data of the fog randomizer, which was not available. Try again, or turn Key placement off.',
   KEY_PLACEMENT_NOTHING_TO_PLACE: 'Key placement found no key it can move with these settings. Turn Key placement off.',
   FOG_KEY_CONFLICT: 'The fog randomizer could not find a working layout around the shuffled keys for this seed. Try another seed, or turn Key placement or some fog options off.',
   COMBINED_RETRIES_EXHAUSTED: 'No working combination was found for this seed. Try another seed.',
   GENERATION_PROFILE_MISMATCH: 'This copy of the app cannot reproduce that world exactly, so nothing was generated. Update or reinstall DS1 Multi Randomizer.',
   MANIFEST_WRITE_FAILED: 'Your randomized files could not be saved. Check that the disk has free space and try again.',
-  DATA_TOOL_MISSING: 'The game data tool of the app could not be started. Reinstall DS1 Multi Randomizer; the details are under Advanced.',
-  DATA_TOOL_FAILED: 'The game data could not be processed. Try again; if it keeps happening, verify the game files in Steam. The details are under Advanced.',
+  DATA_TOOL_MISSING: 'The game data tool of the app could not be started. Reinstall DS1 Multi Randomizer; the technical details, if there are any, are shown below this message.',
+  DATA_TOOL_FAILED: 'The game data could not be processed. Try again; if it keeps happening, verify the game files in Steam. The technical details, if there are any, are shown below this message.',
   CATALOG_UNAVAILABLE: 'The game data could not be prepared. Click Generate world again; if it keeps failing, restart the app.',
   CATALOG_UNREADABLE: 'The game data could not be read. Click Generate world again; if it keeps failing, restart the app.',
   CATALOG_STALE: 'The prepared game data is out of date. Restart the app and try again.',
@@ -54,9 +54,9 @@ const exact: Record<string, string> = {
 /** Codes whose message was already written for people (they may still carry a technical `CODE:` prefix to strip). */
 const readable = /^(WORLD_DATA_|FOG_PREREQUISITES_MISSING|ENEMY_PLACEMENT_CUSTOM_POOL_INVALID|ENEMY_PLACEMENT_INFEASIBLE)/u;
 
-export const genericFailureMessage = 'Something went wrong while creating your randomized game. Try another seed; the details are under Advanced.';
+export const genericFailureMessage = 'Something went wrong while creating your randomized game. Try another seed; the technical details, if there are any, are shown below this message.';
 
-export const genericWorldFailureMessage = 'The fog randomizer stopped with an unexpected problem. Your game was not changed. Try again; if it keeps happening, switch off the fog randomizer. The details are under Advanced.';
+export const genericWorldFailureMessage = 'The fog randomizer stopped with an unexpected problem. Your game was not changed. Try again; if it keeps happening, switch off the fog randomizer. The technical details, if there are any, are shown below this message.';
 
 export function userMessageFor(code: string, technical: string): string {
   if (exact[code]) return exact[code];

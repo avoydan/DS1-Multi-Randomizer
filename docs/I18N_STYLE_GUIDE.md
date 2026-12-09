@@ -14,11 +14,11 @@ Before translating a key:
 
 ## 1. Files and format
 
-- One folder per language: `apps/desktop/src/locales/<code>/<area>.json`, the same 14 files as English (`smoke.json` is developer-only and exists for `en` and `pl` only, section 9). Codes: `en es zh-CN pt-BR tr de ko pl fr zh-TW it uk ja cs th pt-PT sv fi hu no nl vi ro da`.
+- One folder per language: `apps/desktop/src/locales/<code>/<area>.json`, the same files as English: the 14 areas of the interface plus `main.json` (the six texts the Electron main process shows itself: native dialog titles and startup errors; it has a context sheet like the others and `node tools/i18n/sync-main-messages.mjs` turns it into `electron/mainMessages.generated.ts`). `smoke.json` is developer-only and exists for `en` and `pl` only (section 9). Codes: `en es zh-CN pt-BR tr de ko pl fr zh-TW it uk ja cs th pt-PT sv fi hu no nl vi ro da`.
 - Same keys, same nesting, **same key order** as English. No extra keys, no missing keys, no empty strings, no comments or `TODO` markers.
 - UTF-8 without BOM, 2-space indent, final newline. Straight characters only where the language uses them; use the language's own quotation marks and punctuation (section 6).
 - Plural keys: English has `key_one` / `key_other`. Provide **exactly the plural categories the language has for whole numbers** (`Intl.PluralRules`; `_other` is always required): `_other` only for ja, ko, zh-CN, zh-TW, th, vi; `_one` + `_other` for es, pt-BR, pt-PT, fr, de, it, tr, sv, fi, hu, no, nl, da (and en); `_one` + `_few` + `_other` for cs and ro; `_one` + `_few` + `_many` + `_other` for pl and uk. `node tools/i18n/validate.mjs <code>` prints the required forms; never stitch a number and a word together by hand.
-- Run `node tools/i18n/validate.mjs <code>` before handing a language in. It must report no errors; read the warnings.
+- Run `node tools/i18n/validate.mjs <code> --warnings` before handing a language in. It must report no errors; read every warning (length budgets of section 6, text that looks English). A sentence that is legitimately identical to English (a proper name, a word that is the same in your language) is reported as an error: tell the maintainer, who adds the key to `tools/i18n/allow-unchanged.json`; do not reword a correct text only to silence the check.
 
 ## 2. Things that are never translated
 
@@ -30,7 +30,8 @@ Keep exactly, character for character (the validator checks them):
 - `{{placeholders}}`: same names, same count, no spaces added or removed inside the braces, never translated. Move them wherever the grammar needs them.
 - HTML-like tokens and the `<USER>` `<HOST>` `<USER_DATA>` `<TEMP>` `<GAME_DIR>` markers of the redaction text.
 - Technical details shown "in English" stay English; only their lead-in sentence is translated.
-- **Names that the game itself writes at runtime** (an enemy, boss or item name that the application receives as a parameter such as `{{owner}}`) are English in every language. This is a known limitation, documented in `I18N.md`.
+- Keyboard keys are **not** protected: write the key the way keyboards of your language are labelled (German "Strg+C", most others "Ctrl+C").
+- **Names that the game itself writes at runtime** (an enemy, boss or item name that the application receives as a parameter such as `{{owner}}`) are English in every language. This is a known limitation, documented in `I18N.md`. In languages that decline nouns or need an article, put such a parameter inside the language's quotation marks (German „{{owner}}“) so that no case or gender has to agree with an unknown English name.
 
 `Seed Code` is the product's own term, not a game name. Translate it with a natural, **consistent** term of the language (section 4) and keep the code format `DS1TR1-…` itself untouched.
 
@@ -58,6 +59,12 @@ Choose one natural word per language, put it in the language's term sheet (`.wor
 | Fair / Unfair / Very unfair | Item difficulty levels of the item randomizer. |
 | retired generator profile | A generator version (v1, v2) that no longer exists in 1.0.0 (section 8). |
 | readiness ("All randomizers ready") | One global status for the item, enemy and fog engines, not for Dark Souls itself. |
+| pickup / spot / slot | A pickup is an item lying in the world (or a gift, drop, shop good) that the item randomizer can change; a spot or slot is a place that holds one. Pick two plain words and keep them apart. |
+| key, key item, progression item | Keys are the items the world needs to progress (Basement Key, Master Key, Crest of Artorias, Lordvessel, Lord Souls ...). "Progression" means the safety logic that keeps every area reachable. |
+| boss arena, roaming boss | An arena is where a boss fight happens; a roaming boss walks around outside a boss room. |
+| Embers | Items that upgrade weapons in the game: use the word the glossary gives for "ember". |
+
+Two things the translators of the pilot language found: the English word "world" has two meanings (the generated world, and the game's own world in the lore sense: German splits them, "Welt" and "Spielwelt"; do the same if your language has two words), and "Apply" is a verb the interface reserves for putting a generated world into the game: if your platform's convention uses another verb for "Apply" in settings dialogs, keep the one that matches **this** meaning.
 
 ## 5. Tone and wording per language
 
@@ -66,23 +73,24 @@ Choose one natural word per language, put it in the language's term sheet (`.wor
 - Address of the reader, chosen once per language and kept: **prefer a form that avoids the pronoun**. When a pronoun is unavoidable: de Sie, fr vous, es tú (no voseo, no vosotros), pt-BR você, pt-PT impersonal / "o seu" (avoid "você"), it tu, nl je, sv/da/no du, fi and hu impersonal (imperative / passive), cs vy, pl impersonal ("Wybierz…") with "ty" only where unavoidable, uk ви, ro dvs. impersonal (infinitive/imperative), tr siz, ja です・ます, ko 합쇼체/해요체 consistently (one of them), zh-CN 你, zh-TW 你, th neutral polite without gendered particles (no ครับ/ค่ะ), vi bạn.
 - Sentence case for ordinary text in every language (German nouns capitalised as the language requires). No ALL CAPS beyond English `eyebrow` strings, where the **casing is part of the design** (`ABOUT & LEGAL`): translated eyebrows are written in uppercase where the script has case.
 - Use the language's quotation marks (« », „ “, 「 」, “ ”…), spacing before `: ; ? !` (fr: narrow no-break space before `: ; ? !` and inside « »), CJK full-width punctuation (zh, ja) and the Thai/Vietnamese rules; no mixing of half- and full-width punctuation in one text.
-- Numbers, dates, durations come from `Intl` (`localeOf`), not from the text. A text that contains a number receives it as a parameter.
+- Numbers, dates, durations come from `Intl` (`localeOf`), not from the text. A text that contains a number receives it as a parameter. **Literal numbers inside the help texts** (10,000, 1.5, 85%) are written by the translator in the language's convention: decimal and thousands separator, and the space before a percent sign (a no-break space where the language writes one: German, French, Finnish, Swedish, Czech ...).
 - Do not stitch fragments (prefix + word + suffix) and do not assume word order: each key is a whole sentence or label of its own.
 
 ## 6. Where text must stay short
 
-Layout is part of the translation. Texts in these places have a length budget; a longer translation is a defect to fix by shortening, not by tiny fonts.
+Layout is part of the translation. Texts in these places have a length budget; a longer translation is a defect to fix by shortening, not by tiny fonts. The validator warns above the budgets (`node tools/i18n/validate.mjs <code> --warnings`); the layout sweep (900 to 1920 px, `tools/i18n/qa`) has the last word.
 
-| Place | Keys | Budget (characters, Latin / CJK) |
+| Place | Keys | Budget (characters: Latin and Thai / CJK and Hangul) |
 |---|---|---|
-| Top navigation tabs | `app.nav.*` | ≤ 18 / ≤ 8 |
-| Settings category tabs | `app.tabs.items.*` | ≤ 20 / ≤ 9 |
-| Header title, tagline | `app.header.*` | title ≤ 20, tagline one line at 1266 px |
-| Buttons (primary actions) | `app.run.*`, `app.preset.*` | ≤ 26 / ≤ 12 |
-| Phase / state chips | `app.phase.*`, `app.state.*` | ≤ 28 |
-| Option labels | `settings.*.label` | ≤ 44 (they wrap, but 2 lines max) |
+| Settings tabs, pinned at the top, **six on one line** | `app.tabs.<id>` | ≤ 20 / ≤ 9, and **no single word longer than 15 characters** (a compound does not wrap) |
+| Sidebar navigation | `app.nav.game` `saved` `transfer` `settings` `about` | ≤ 18 / ≤ 8, no single word longer than 15 (an entry may wrap to two lines, a long word cannot) |
+| Primary buttons | `app.run.randomize` `apply` `randomizeAgain` `restore` `restoreShared` | ≤ 26 / ≤ 12 |
+| Phase chips | `app.phase.*` | ≤ 28 / ≤ 14 |
+| Chips | `common.chips.*` | ≤ 14 / ≤ 6 |
+| Header tagline | `app.header.tagline` | one line at 1266 px (checked by the sweep) |
+| Option labels | `settings.*.label` | wrap to two lines at most (about 44) |
 
-The validator warns above these budgets. Prefer a shorter synonym; the layout sweep (900–1920 px) checks the rest.
+Full sentences (`app.state.*`, notices, help texts) have no budget; they wrap. English itself is already over the budget in `app.run.restoreShared` (31 characters): keep the action pair if you can, shorten otherwise.
 
 ## 7. Semantics that must survive translation exactly
 
@@ -103,7 +111,7 @@ The validator warns above these budgets. Prefer a shorter synonym; the layout sw
 
 ## 10. Handing a language in
 
-1. All 14 files present, validator clean, no warnings you cannot explain.
+1. All 15 files present (14 areas + `main.json`), validator clean, no warnings you cannot explain; then `node tools/i18n/sync-main-messages.mjs` is run by the maintainer.
 2. A short term sheet: the chosen word for each term in section 4 and any glossary exception.
 3. Notes on anything you could not decide from the context sheet, with the key.
 4. State plainly that the language was written without review by a native speaker (the project's translations are AI-produced; see `I18N.md`).

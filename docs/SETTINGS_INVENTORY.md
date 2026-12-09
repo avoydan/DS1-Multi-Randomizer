@@ -190,7 +190,7 @@ The view (Basic or Advanced), the language and the help are interface state: the
 
 ### Key placement (`items.keyPlacement`)
 
-* **Mechanic:** Keys are the items the world needs to progress (for example the Basement Key, the Master Key, the Crest of Artorias and the bell keys). The modes move them to other world pickups and check the result so every area stays reachable and the Firelink Altar can be reached.
+* **Mechanic:** Keys are the items the world needs to progress (for example the Basement Key, the Master Key and the Crest of Artorias). The modes move them to other world pickups and check the result so every area stays reachable and the Firelink Altar can be reached.
 * **Affects:** The placement of key items. Item difficulty, Lordvessel placement and Lord Soul placement build on it.
 * **Limits:** Needs "Items lying in the world". Race Mode + is always Fair. With the fog randomizer on, Race Mode + is made as Race Mode.
 * **Choices:**
@@ -653,7 +653,7 @@ The view (Basic or Advanced), the language and the help are interface state: the
 
 ### Lord Gwyn as a replacement boss (`enemies.gwyn`)
 
-* **Mechanic:** The chance that Lord Gwyn is rejected when a boss is drawn as a replacement (also at the Kiln): Strong 85%, Medium 60%. It changes nothing about Gwyn himself, only how often he is chosen.
+* **Mechanic:** The chance that Lord Gwyn is rejected when a boss is drawn as a replacement (also at the Kiln): Rare 85%, Less rare 60%. It changes nothing about Gwyn himself, only how often he is chosen.
 * **Affects:** Boss draws.
 * **Limits:** Needs Boss randomization turned on.
 * **Choices:**
