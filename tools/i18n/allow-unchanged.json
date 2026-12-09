@@ -1,0 +1,10 @@
+{
+  "comment": "Keys whose text is legitimately identical to English in every language: the product name, the game name and feature names that stay as proper names (docs/I18N_GLOSSARY.md).",
+  "keys": [
+    "app.header.title",
+    "app.brand.name",
+    "app.brand.game",
+    "hints.summary.laundromat",
+    "plan.labels.laundromat"
+  ]
+}
