@@ -1,3 +1,13 @@
+## Challenge Overlay 1.0: implemented, game-window tracker BLOCKED, runtime QA pending (2026-12-10; branch `main`; local commits, no version bump, no tag, no push; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
+
+Spec: the owner's "CHALLENGE OVERLAY 1.0 - START IMPLEMENTATION". Full description, the tracker analysis and the combined runtime-QA plan: `docs/CHALLENGE_OVERLAY.md`. No Electron, packaged build, game, engine process or real world was started.
+
+- **Encryption closure (first).** A safe diagnostic says why the installation key is unavailable (`spoilerKey.ts`, logged at startup). An UNSPOILED world whose spoiler files were readable plaintext becomes UNKNOWN on migration (`markPlaintextExposed`), never UNSPOILED; SPOILED and its timestamps stay.
+- **Implemented:** settings (off by default; position, size, opacity, World ID or Seed Code, watermark, tray), the placement geometry from the client area with a DPI scale, the applied-world endpoint (activation journal plus the existing ledger, read-only), the view model with a keyless public watermark and a 3-minute staleness limit, the lifecycle controller (nothing exists while off), the click-through non-focusable overlay window, the optional tray, the settings card with a preview, 24-language strings.
+- **BLOCKED:** following the real game window. The repository has no FFI or native module and a helper process is forbidden; the overlay is built behind a `GameWindowTracker` interface with a null implementation, so it cannot be switched on in this build. The owner chooses between an in-process FFI binding and an in-repo N-API addon (`docs/CHALLENGE_OVERLAY.md`, section 3); no binary dependency was added.
+- **Verified (synthetic only):** `challengeOverlay.test.mjs` 26, `challengeOverlayWiring.test.mjs` 8, `appliedWorld.test.mjs` 4; desktop suite without the real-DPAPI test 278/278; typecheck clean; locale validation 0 errors and the main messages in sync. These say nothing about a real game window, DPI, OBS or Windows.
+- **NOT run (pending an isolated Windows environment):** everything in the runtime-QA plan (`docs/CHALLENGE_OVERLAY.md`, section 12), the real-DPAPI test, packaged QA, Golden 13/13, a production build.
+
 ## Spoiler storage protection: resumed after the Windows investigation (2026-12-10; branch `main`; local commits, no version bump, no tag, no release; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
 
 Spec: the owner's "RESUME SPOILER STORAGE PROTECTION". No Electron, packaged build, engine process or real world was started; runtime QA is pending and is to be done in an isolated Windows environment.
