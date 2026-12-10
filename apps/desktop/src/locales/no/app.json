@@ -48,12 +48,12 @@
     "working": "Arbeider",
     "applying": "Aktiverer det randomiserte spillet",
     "restoring": "Gjenoppretter originalspillet",
-    "preparingFog": "Klargjør tåkerandomiseringen"
+    "preparingFog": "Klargjør tåkerandomizeren"
   },
   "progressAria": "Fremdrift",
   "generationFailed": {
     "title": "Kunne ikke opprette verdenen",
-    "exhausted": "Randomiseringen av gjenstander, fiender og tåke fant ikke noe fungerende oppsett etter alle forsøk.",
+    "exhausted": "Randomizeren for gjenstander, fiender og tåke fant ikke noe fungerende oppsett etter alle forsøk.",
     "hint": "Hvert forsøk bruker en ny seed. Prøv igjen, eller endre tåkeinnstillingene eller «Nøkkelplassering».",
     "worldKept": "Kunne ikke opprette den nye verdenen. Spillet som er aktivert akkurat nå, ble ikke endret.",
     "retry": "Prøv igjen"

@@ -26,7 +26,7 @@
     "masterSeed": "Semilla maestra",
     "runId": "ID de ejecución",
     "package": "Paquete generado (archivos / tamaño / hash de la lista)",
-    "fog": "Aleatorizador de niebla",
+    "fog": "Randomizer de niebla",
     "timings": "Tiempos por fase",
     "events": "Eventos del registro"
   },

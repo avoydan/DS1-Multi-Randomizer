@@ -1,7 +1,7 @@
 {
   "engines": {
     "combined": "Gjenstander og fiender",
-    "fog": "Tåkerandomisering"
+    "fog": "Tåkerandomizer"
   },
   "modes": {
     "source": "kilde",
@@ -24,7 +24,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Fiendeplassering",
     "enemiesAndBosses": "Fiender og bosser",
-    "fogRandomizer": "Tåkerandomisering"
+    "fogRandomizer": "Tåkerandomizer"
   },
   "pools": {
     "worldItems": "gjenstander i spillet",

@@ -236,7 +236,7 @@
   },
   "rightCard": {
     "hintTitle": "Підказка",
-    "seedLabel": "Код сіда: {{seed}}"
+    "seedLabel": "Сід: {{seed}}"
   },
   "history": {}
 }

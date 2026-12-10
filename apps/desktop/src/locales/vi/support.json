@@ -12,7 +12,7 @@
     },
     "never": "Những thứ không bao giờ có trong đó: tệp Dark Souls Remastered hay bất kỳ tệp nào được tạo từ chúng, tệp thực thi, chứng chỉ hoặc khóa, biến môi trường, mật khẩu, token, cookie, dữ liệu trình duyệt, hoặc thư mục game.",
     "redaction": "Trước khi lưu, ứng dụng đã xóa tên người dùng Windows, tên máy tính, các thư mục trong hồ sơ người dùng, dữ liệu ứng dụng, thư mục tạm và thư mục game (chúng xuất hiện dưới dạng <USER>, <HOST>, <USER_DATA>, <TEMP> và <GAME_DIR>), cùng mật khẩu, token, khóa, cookie, địa chỉ e-mail và địa chỉ mạng. Mã seed và hash của các tệp được giữ lại có chủ ý. Có thể xem qua các tệp để tự kiểm tra.",
-    "reproduce": "Để tạo lại đúng thế giới đó: dùng “Tải mã seed” với mã seed trong summary.txt. Hồ sơ tạo và các phiên bản nằm trong diagnostics.json."
+    "reproduce": "Để tạo lại đúng thế giới đó: dùng “Nhập mã seed” với mã seed trong summary.txt. Hồ sơ tạo và các phiên bản nằm trong diagnostics.json."
   },
   "ui": {
     "export": "Xuất gói hỗ trợ",

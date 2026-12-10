@@ -29,7 +29,7 @@
     "items": "Esineet",
     "enemies": "Viholliset",
     "bosses": "Pomot",
-    "fog": "Sumun satunnaistin",
+    "fog": "Sumun randomizer",
     "keyPlacement": "Avainten sijoittelu",
     "itemDifficulty": "Esineiden vaikeustaso",
     "soulItems": "Sielu-esineet",
@@ -102,5 +102,5 @@
     "unhintable_one": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}.",
     "unhintable_other": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}."
   },
-  "noProgression": "Näillä asetuksilla mitään avainta tai muuta etenemisesinettä ei siirretty: ne ovat siellä, minne peli ne asettaa. Näe jokainen sijoitus valitsemalla ”Kaikki spoilerit”."
+  "noProgression": "Näillä asetuksilla mitään avainta tai muuta etenemisesinettä ei siirretty: ne ovat siellä, minne peli ne asettaa. Jokaisen sijoituksen näkee valitsemalla ”Kaikki spoilerit”."
 }

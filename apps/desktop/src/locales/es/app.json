@@ -11,14 +11,14 @@
     "game": "Tu juego"
   },
   "preset": {
-    "aria": "Preajuste",
-    "placeholder": "Pega aquí un preajuste DS1TR o exporta los ajustes actuales.",
+    "aria": "Preset",
+    "placeholder": "Pega aquí un preset DS1TR o exporta los ajustes actuales.",
     "export": "Exportar ajustes actuales",
-    "apply": "Importar preajuste",
-    "exported": "Preajuste exportado. Copia el texto para compartir estos ajustes.",
-    "applied": "Preajuste importado. Revisa los ajustes y haz clic en “Generar mundo”.",
+    "apply": "Importar preset",
+    "exported": "Preset exportado. Copia el texto para compartir estos ajustes.",
+    "applied": "Preset importado. Revisa los ajustes y haz clic en “Generar mundo”.",
     "resetDone": "Ajustes restablecidos a los valores recomendados.",
-    "problemsLead": "No se pudo importar el preajuste. Detalles técnicos (en inglés):"
+    "problemsLead": "No se pudo importar el preset. Detalles técnicos (en inglés):"
   },
   "state": {
     "vanilla": "Tu juego está en su estado original y listo para aleatorizarse.",
@@ -48,12 +48,12 @@
     "working": "En curso",
     "applying": "Aplicando el juego aleatorizado",
     "restoring": "Restaurando el juego original",
-    "preparingFog": "Preparando el aleatorizador de niebla"
+    "preparingFog": "Preparando el randomizer de niebla"
   },
   "progressAria": "Progreso",
   "generationFailed": {
     "title": "No se pudo crear el mundo",
-    "exhausted": "El aleatorizador de objetos, enemigos y niebla no encontró ninguna distribución viable tras todos los intentos.",
+    "exhausted": "El randomizer de objetos, enemigos y niebla no encontró ninguna distribución viable tras todos los intentos.",
     "hint": "Cada intento usa una semilla nueva. Puedes intentarlo de nuevo o cambiar los ajustes de niebla o “Colocación de llaves”.",
     "worldKept": "No se pudo crear el mundo nuevo. El juego que tienes aplicado ahora quedó sin cambios.",
     "retry": "Intentar de nuevo"
@@ -147,16 +147,16 @@
       "explain": "Los ajustes que ves en “Tu juego” son los ajustes actuales. Expórtalos como texto en “Transferir ajustes” o vuelve aquí a los ajustes recomendados.",
       "reset": "Restablecer ajustes recomendados",
       "back": "Volver a tu juego",
-      "differenceTitle": "¿Preajuste o código de semilla?",
-      "presetTerm": "Preajuste",
-      "presetText": "Solo ajustes. Importar un preajuste cambia las opciones y no crea nada; cada generación posterior crea un mundo nuevo con una semilla aleatoria nueva.",
+      "differenceTitle": "¿Preset o código de semilla?",
+      "presetTerm": "Preset",
+      "presetText": "Solo ajustes. Importar un preset cambia las opciones y no crea nada; cada generación posterior crea un mundo nuevo con una semilla aleatoria nueva.",
       "seedTerm": "Código de semilla",
       "seedText": "Un mundo exacto: los ajustes y la semilla juntos. Cargar un código de semilla pone sus ajustes en las opciones y genera ese mismo mundo de inmediato."
     },
     "transfer": {
       "title": "Transferir ajustes",
       "note": "Pasa ajustes entre PC como texto, o comparte y carga un mundo exacto con un código de semilla.",
-      "noSeed": "Un preajuste nunca contiene una semilla, así que nunca recrea un mundo concreto. Para eso usa un código de semilla.",
+      "noSeed": "Un preset nunca contiene una semilla, así que nunca recrea un mundo concreto. Para eso usa un código de semilla.",
       "textTitle": "Ajustes como texto"
     },
     "seed": {

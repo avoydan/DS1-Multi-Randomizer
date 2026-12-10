@@ -17,7 +17,7 @@
     "apply": "Tillämpa förinställning",
     "exported": "Förinställningen har exporterats. Kopiera texten för att dela inställningarna.",
     "applied": "Förinställningen har tillämpats. Granska inställningarna och klicka sedan på ”Skapa värld”.",
-    "resetDone": "Inställningarna har återgått till standardvärdena.",
+    "resetDone": "Inställningarna har återgått till de rekommenderade värdena.",
     "problemsLead": "Förinställningen kunde inte tillämpas. Tekniska detaljer (på engelska):"
   },
   "state": {
@@ -25,7 +25,7 @@
     "active": "Ett slumpat spel används. Återställ originalspelet innan du skapar ett nytt.",
     "interrupted": "En tidigare ändring avbröts. Klicka på ”Återställ originalspelet” för att reparera.",
     "version-changed": "Dark Souls Remastered har uppdaterats. Återställ spelets originalfiler och försök sedan igen.",
-    "modified": "Vissa spelfiler har ändrats av ett annat verktyg. Verifiera spelfilernas integritet i Steam först.",
+    "modified": "Vissa spelfiler har ändrats av ett annat verktyg. Verifiera integriteten hos spelfiler i Steam först.",
     "invalid": "Mappen är ingen installation av Dark Souls Remastered.",
     "no-snapshot": "Kontrollerar spelet…",
     "looking": "Letar efter spelet…"
@@ -48,12 +48,12 @@
     "working": "Arbetar",
     "applying": "Lägger in det slumpade spelet",
     "restoring": "Återställer originalspelet",
-    "preparingFog": "Förbereder dimslumpningen"
+    "preparingFog": "Förbereder dimrandomizern"
   },
   "progressAria": "Förlopp",
   "generationFailed": {
     "title": "Världen kunde inte skapas",
-    "exhausted": "Slumpverktygen för föremål, fiender och dimma hittade ingen fungerande layout efter alla försök.",
+    "exhausted": "Randomizern för föremål, fiender och dimma hittade ingen fungerande layout efter alla försök.",
     "hint": "Varje försök använder en ny seed. Försök igen, eller ändra inställningarna för dimma eller för nyckelplacering.",
     "worldKept": "Den nya världen kunde inte skapas. Spelet som används just nu har lämnats oförändrat.",
     "retry": "Försök igen"
@@ -232,7 +232,7 @@
   },
   "rightCard": {
     "hintTitle": "Tips",
-    "seedLabel": "Seedkod: {{seed}}"
+    "seedLabel": "Seed: {{seed}}"
   },
   "history": {}
 }

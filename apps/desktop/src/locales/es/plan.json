@@ -1,5 +1,5 @@
 {
-  "engines": { "combined": "Objetos y enemigos", "fog": "Aleatorizador de niebla" },
+  "engines": { "combined": "Objetos y enemigos", "fog": "Randomizer de niebla" },
   "modes": { "source": "código fuente", "executable": "programa", "missing": "ausente" },
   "details": {
     "ready": "Archivos de ejecución empaquetados detectados.",
@@ -17,7 +17,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Colocación de enemigos",
     "enemiesAndBosses": "Enemigos y jefes",
-    "fogRandomizer": "Aleatorizador de niebla"
+    "fogRandomizer": "Randomizer de niebla"
   },
   "pools": { "worldItems": "objetos del mapa", "npcGifts": "regalos de NPC", "enemyDrops": "botín de enemigos", "shops": "tiendas" },
   "values": {
@@ -42,7 +42,7 @@
     },
     "lordSouls": {
       "vanilla": "se quedan donde las pone el juego (las recompensas de los cuatro Señores)",
-      "shuffled": "mezcladas con las llaves (las cuatro recompensas pasan a otros puntos de recogida y los Señores sueltan otros objetos)"
+      "shuffled": "mezcladas con las llaves (las cuatro recompensas pasan a otros lugares y los Señores sueltan otros objetos)"
     },
     "difficulty": {
       "fair": "Justa (los objetos tienen la misma probabilidad de colocarse en cualquier sitio)",

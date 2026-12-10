@@ -1,7 +1,7 @@
 {
   "engines": {
     "combined": "Föremål och fiender",
-    "fog": "Dimslumpning"
+    "fog": "Dimrandomizer"
   },
   "modes": {
     "source": "källkod",
@@ -24,7 +24,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Fiendeplacering",
     "enemiesAndBosses": "Fiender och bossar",
-    "fogRandomizer": "Dimslumpning"
+    "fogRandomizer": "Dimrandomizer"
   },
   "pools": {
     "worldItems": "föremål i spelvärlden",

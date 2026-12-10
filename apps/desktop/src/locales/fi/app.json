@@ -48,12 +48,12 @@
     "working": "Käynnissä",
     "applying": "Asennetaan satunnaistettua peliä",
     "restoring": "Palautetaan alkuperäistä peliä",
-    "preparingFog": "Valmistellaan sumun satunnaistinta"
+    "preparingFog": "Valmistellaan sumun randomizeria"
   },
   "progressAria": "Edistyminen",
   "generationFailed": {
     "title": "Maailmaa ei voitu luoda",
-    "exhausted": "Esineiden, vihollisten ja sumun satunnaistimet eivät löytäneet toimivaa asettelua millään yrityksellä.",
+    "exhausted": "Esineiden, vihollisten ja sumun randomizerit eivät löytäneet toimivaa asettelua millään yrityksellä.",
     "hint": "Jokainen yritys käyttää uutta siementä. Yritä uudelleen tai muuta sumuasetuksia tai asetusta ”Avainten sijoittelu”.",
     "worldKept": "Uutta maailmaa ei voitu luoda. Tällä hetkellä asennettu peli jäi ennalleen.",
     "retry": "Yritä uudelleen"

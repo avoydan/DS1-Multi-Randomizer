@@ -29,7 +29,7 @@
     "masterSeed": "Huvudseed",
     "runId": "Körnings-ID",
     "package": "Skapat paket (filer / storlek / listans hash)",
-    "fog": "Dimslumpning",
+    "fog": "Dimrandomizer",
     "timings": "Tider per steg",
     "events": "Loggposter"
   },

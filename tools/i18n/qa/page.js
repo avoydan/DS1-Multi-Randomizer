@@ -40,6 +40,53 @@ window.__qa = (() => {
     return found;
   };
 
+  /** Product names that a line break cuts in the middle of the word ("Remaster / ed"): the name is allowed to wrap between words, never inside one. */
+  const NAME_WORDS = /\b(Remastered|Randomizer)\b/g;
+  const brokenNames = () => {
+    const found = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || !visible(parent) || parent.closest('svg, script, style, textarea, .sr-only')) continue;
+      const text = node.textContent;
+      NAME_WORDS.lastIndex = 0;
+      for (let match = NAME_WORDS.exec(text); match; match = NAME_WORDS.exec(text)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        const tops = [...new Set([...range.getClientRects()].filter((r) => r.width > 0.5).map((r) => Math.round(r.top / 4)))];
+        if (tops.length > 1) found.push(`${match[0]} cut: ${describe(parent)}`);
+      }
+    }
+    return found;
+  };
+
+  /** A button label stacked on three or more lines ("Prøv / på / nytt" in a squeezed grid column): the control is too narrow for its own text. */
+  const tallButtons = () => {
+    const found = [];
+    for (const el of document.querySelectorAll('button, [role=button]')) {
+      if (!visible(el) || el.closest('.category-tabs, .nav-list, .menu, svg')) continue;
+      if ([...el.children].filter((child) => child.tagName.toLowerCase() !== 'svg').length > 1) continue; // composite buttons (title + note) stack on purpose
+      // Only the boxes of the label text count (not the icon, not a wrapper box that spans two lines). One line can still hold several text boxes (the text of each font that renders part of the label, e.g. Latin and CJK fallback, with different heights): group them by their vertical centre, not by a rounded top.
+      const centres = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim() || node.parentElement.closest('svg')) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) if (r.width > 0.5 && r.height > 4) centres.push({ c: r.top + r.height / 2, h: r.height });
+      }
+      centres.sort((a, b) => a.c - b.c);
+      const lines = [];
+      for (const box of centres) {
+        const last = lines[lines.length - 1];
+        if (last && box.c - last.c < Math.max(6, 0.45 * Math.min(box.h, last.h))) last.c = Math.max(last.c, box.c); else lines.push({ c: box.c, h: box.h });
+      }
+      if (lines.length >= 3) found.push(`${lines.length} lines: ${describe(el)}`);
+    }
+    return found;
+  };
+
   /** Controls that stick out of the window (not counting controls inside an intentional scroller). */
   const offscreen = () => {
     const width = document.documentElement.clientWidth;
@@ -126,7 +173,7 @@ window.__qa = (() => {
   const snapshot = () => ({
     docW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth,
     hOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 0.5,
-    clipped: clipped(), offscreen: offscreen(), overlaps: overlaps(), tooSmall: tooSmall(),
+    clipped: clipped(), offscreen: offscreen(), overlaps: overlaps(), tooSmall: tooSmall(), brokenNames: brokenNames(), tallButtons: tallButtons(),
   });
 
   /** The popup currently open (menu or tooltip): is it inside the window? */

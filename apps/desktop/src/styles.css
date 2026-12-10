@@ -46,6 +46,8 @@
 :root:lang(th) body, :root:lang(vi) body { line-height: 1.6; }
 :root:lang(zh-CN) body, :root:lang(zh-TW) body, :root:lang(ja) body, :root:lang(ko) body { line-height: 1.55; }
 :root:lang(zh-CN), :root:lang(zh-TW), :root:lang(ja) { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+/* Japanese buttons: break a long label between phrases (bunsetsu), not after any single character, so it never leaves one character alone on a line; engines without support ignore it */
+:root:lang(ja) button { word-break: auto-phrase; }
 :root:lang(th) { word-break: normal; overflow-wrap: anywhere; }
 :root:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 * { box-sizing: border-box; }
@@ -296,7 +298,8 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .legal-card p { max-width: 960px; font-size: 13px; line-height: 1.55; }
 .legal-card a { color: var(--gold-text); font-size: 13px; font-weight: 700; }
 .readiness { display: grid; gap: 10px; }
-.readiness-row { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #29303b; border-radius: 11px; background: #131821; }
+/* the text column never gets narrower than the product name "Remastered" (78 px), so a wide button label wraps instead of breaking the name in the middle */
+.readiness-row { display: grid; grid-template-columns: 30px minmax(78px, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #29303b; border-radius: 11px; background: #131821; }
 .readiness-row p { margin: 3px 0 0; font-size: 12px; }
 .readiness-row small { display: block; margin-top: 3px; overflow-wrap: anywhere; }
 .readiness-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #272e39; color: #929cac; font-weight: 800; }

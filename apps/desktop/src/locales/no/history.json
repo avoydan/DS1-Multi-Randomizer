@@ -1,5 +1,5 @@
 {
-  "title": "Historikk over kjøringer",
+  "title": "Historikk over verdener",
   "empty": "De randomiserte verdenene dine vises her.",
   "status": {
     "generated": "Generert",
@@ -19,7 +19,7 @@
   },
   "diagnostics": "Diagnostikk",
   "clear": "Tøm historikken",
-  "removeOld": "Fjern gamle kjøringer",
+  "removeOld": "Fjern gamle verdener",
   "removeOldHint": "Fjerner verdener laget med eldre genereringsprofiler (unntatt den som er aktivert).",
   "appVersion": "versjon {{version}}",
   "appVersionUnknown": "versjon ukjent",
@@ -36,7 +36,7 @@
     "clearTitle": "Tømme historikken?",
     "clearBody": "Historikkoppføringer som fjernes: {{count}}. De tilhørende diagnosefilene fjernes sammen med dem (genererte pakker, spoiler, hint og manifest).",
     "clearConfirm": "Fjern oppføringer: {{count}}",
-    "oldTitle": "Fjerne gamle kjøringer?",
+    "oldTitle": "Fjerne gamle verdener?",
     "oldBody": "Oppføringer fra eldre genereringsprofiler som fjernes: {{count}}, med diagnosefilene sine. Verdener med den gjeldende profilen blir værende.",
     "oldConfirm": "Fjern oppføringer: {{count}}",
     "protected": "Den aktiverte verdenen beholdes (oppføringer: {{count}}), fordi spillet bruker den nå og gjenoppretting kan trenge den.",

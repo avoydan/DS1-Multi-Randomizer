@@ -10,7 +10,7 @@
     "example": "Exempel",
     "important": "Viktigt",
     "choices": "Val",
-    "evidencePartial": "Baserat på hur dimslumpningens egen kod behandlar det här alternativet; den exakta effekten i spelet observerades inte här.",
+    "evidencePartial": "Baserat på hur dimrandomizerns egen kod behandlar det här alternativet; den exakta effekten i spelet observerades inte här.",
     "selected": "Valt",
     "unavailable": "Inte tillgängligt",
     "jumpToSetting": "Gå till: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Ställ in ”Ersättning av bossar” på ”Bossar eller vanliga fiender”.",
     "needsNormalEnemiesMode": "Ställ in ”Ersätt vanliga fiender med” på ”Bara vanliga fiender” eller ”Bossar eller vanliga fiender”.",
     "customPoolActive": "Inte tillgängligt tillsammans med ”Egen fiendepool”.",
-    "dlcWithFog": "Dimslumpningen tar alltid med DLC-områdena, så det här förblir påslaget så länge den är på.",
+    "dlcWithFog": "Dimrandomizern tar alltid med DLC-områdena, så det här förblir påslaget så länge den är på.",
     "warnKeysNeedWorldItems": "”Nyckelplacering” kräver ”Föremål i spelvärlden”: slå på det, annars går världen inte att skapa.",
     "warnRandomStart": "En slumpmässig start kräver att vanliga dimportar eller bossarenornas dimportar slumpas."
   },
@@ -112,7 +112,7 @@
         "short": "Avgör om nycklarna som öppnar spelvärlden flyttas.",
         "what": "Nycklar är de föremål som spelvärlden kräver för att man ska komma vidare (till exempel Basement Key, Master Key och Crest of Artorias). Lägena flyttar dem till andra fyndplatser och kontrollerar resultatet så att varje område förblir nåbart och Firelink Altar kan nås.",
         "affects": "Placeringen av nyckelföremål. ”Föremålens svårighetsgrad”, ”Placering av Lordvessel” och ”Placering av Lord Soul” bygger på den.",
-        "limits": "Kräver ”Föremål i spelvärlden”. ”Race Mode +” är alltid ”Rättvis”. När dimslumpningen är på görs ”Race Mode +” som ”Race Mode”.",
+        "limits": "Kräver ”Föremål i spelvärlden”. ”Race Mode +” är alltid ”Rättvis”. När dimrandomizern är på görs ”Race Mode +” som ”Race Mode”.",
         "choices": {
           "vanilla": "Varje nyckel stannar där spelet placerar den.",
           "shuffled": "Nycklar flyttas till andra fyndplatser; en säkerhetskontroll håller världen möjlig att slutföra.",
@@ -124,13 +124,13 @@
         "short": "Flyttar Lordvessel till en annan fyndplats.",
         "what": "Lordvessel går med i nyckelblandningen: det ligger på en annan fyndplats i spelvärlden, och Gwynevere ger i stället ett annat föremål ur poolen. Firelink Altar kräver fortfarande att Lordvessel finns i inventariet.",
         "affects": "Lordvessel och gåvan från Gwynevere.",
-        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med de gyllene dimportarna i dimslumpningen."
+        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med de gyllene dimportarna i dimrandomizern."
       },
       "lordSouls": {
         "short": "Flyttar de fyra Lord Souls till andra fyndplatser.",
         "what": "De fyra Lord Souls (Bed of Chaos, Nito, Seath och Four Kings) går med i nyckelblandningen och kan hittas någon annanstans. De är bossbelöningar, så själva bosstriderna stannar där de är.",
         "affects": "Fyndplatserna för Lord Souls och de föremål som ligger där i stället.",
-        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med ”Kräv Lord Souls” i dimslumpningen."
+        "limits": "Kräver en annan ”Nyckelplacering” än ”Original”. Har inget samband med ”Kräv Lord Souls” i dimrandomizern."
       },
       "difficulty": {
         "short": "Hur starkt bra föremål hålls borta från lätta platser.",
@@ -404,15 +404,15 @@
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       },
       "majorPvp": {
-        "short": "Större dimportar på platser som dimslumpningen märker som PvP.",
-        "what": "I dimslumpningens data är vissa dimportar märkta som PvP-dimportar, och några av dem som större (till exempel mellan Firelink Shrine och Undead Burg). Av stannar de dimportarna där de är och blandas inte; på deltar de i slumpningen som andra dimportar.",
-        "affects": "Dimportar märkta som större PvP i dimslumpningens data.",
+        "short": "Större dimportar på platser som dimrandomizern märker som PvP.",
+        "what": "I dimrandomizerns data är vissa dimportar märkta som PvP-dimportar, och några av dem som större (till exempel mellan Firelink Shrine och Undead Burg). Av stannar de dimportarna där de är och blandas inte; på deltar de i slumpningen som andra dimportar.",
+        "affects": "Dimportar märkta som större PvP i dimrandomizerns data.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       },
       "minorPvp": {
-        "short": "Mindre dimportar på platser som dimslumpningen märker som PvP.",
-        "what": "De övriga dimportar som är märkta som PvP-dimportar i dimslumpningens data. Av stannar de där de är och blandas inte; på deltar de i slumpningen.",
-        "affects": "Dimportar märkta som mindre PvP i dimslumpningens data.",
+        "short": "Mindre dimportar på platser som dimrandomizern märker som PvP.",
+        "what": "De övriga dimportar som är märkta som PvP-dimportar i dimrandomizerns data. Av stannar de där de är och blandas inte; på deltar de i slumpningen.",
+        "affects": "Dimportar märkta som mindre PvP i dimrandomizerns data.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Ändrar golvhändelserna i arenan för Bed of Chaos.",
-        "what": "Dimslumpningen ersätter två golvhändelser på kartan för Bed of Chaos med egna versioner, så att spelaren inte faller (alternativet heter No-Fall Bed of Chaos i dimslumpningen).",
+        "what": "Dimrandomizern ersätter två golvhändelser på kartan för Bed of Chaos med egna versioner, så att spelaren inte faller (alternativet heter No-Fall Bed of Chaos i dimrandomizern).",
         "affects": "Arenan för Bed of Chaos.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       },
@@ -447,8 +447,8 @@
       },
       "glitched": {
         "short": "Världen kan kräva skippar och glitchar för att slutföras.",
-        "what": "Förbindelser som dimslumpningen märker som ”hårda” (skippar och glitchar) räknas som användbara när den kontrollerar att världen går att slutföra, så en värld kan bara gå att slutföra med dem.",
-        "affects": "Hur dimslumpningen avgör att en värld går att slutföra.",
+        "what": "Förbindelser som dimrandomizern märker som ”hårda” (skippar och glitchar) räknas som användbara när den kontrollerar att världen går att slutföra, så en värld kan bara gå att slutföra med dem.",
+        "affects": "Hur dimrandomizern avgör att en värld går att slutföra.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på. Utan det förutsätts inga skippar."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Tar bort villkoret ”boss besegrad” för att lämna en bossarena.",
-        "what": "I de teleportar som dimslumpningen skapar för bossarenornas utgångar rensas de två flaggor som knyter utgången till att bossen besegrats. Syftet med alternativet är att göra det möjligt att lämna en bossarena utan att vinna striden.",
+        "what": "I de teleportar som dimrandomizern skapar för bossarenornas utgångar rensas de två flaggor som knyter utgången till att bossen besegrats. Syftet med alternativet är att göra det möjligt att lämna en bossarena utan att vinna striden.",
         "affects": "Bossarenornas utgångar.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       },
       "gameLanguage": {
-        "short": "Språkmappen som dimslumpningens extra meddelanden skrivs till.",
-        "what": "Dimslumpningen lägger till vissa händelsemeddelanden i spelet. De skrivs till den språkmapp som väljs här, så välj det språk som spelet körs på. Det ingår i världen och i dess seedkod, och är skilt från appens språk.",
-        "affects": "Bara de meddelanden som dimslumpningen lägger till.",
+        "short": "Språkmappen som dimrandomizerns extra meddelanden skrivs till.",
+        "what": "Dimrandomizern lägger till vissa händelsemeddelanden i spelet. De skrivs till den språkmapp som väljs här, så välj det språk som spelet körs på. Det ingår i världen och i dess seedkod, och är skilt från appens språk.",
+        "affects": "Bara de meddelanden som dimrandomizern lägger till.",
         "limits": "Kräver att ”Slumpning av övergångar och dimma” är på."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Tar med DLC-områden, fiender, bossar och föremål i slumpningen.",
         "what": "På: innehållet från Artorias of the Abyss deltar i slumpningen. Av: dess områden, fiender, bossar, föremål, handlare och NPC-gåvor lämnas utanför; själva DLC:t finns kvar i spelet precis som det är och slumpas bara inte.",
         "affects": "Allt som hör till DLC-kartan.",
-        "limits": "Kan inte stängas av medan dimslumpningen är på: den tar alltid med DLC-områdena."
+        "limits": "Kan inte stängas av medan dimrandomizern är på: den tar alltid med DLC-områdena."
       },
       "spoiler": {
         "short": "Sparar en textfil med hela listan över vad som slumpats.",
         "what": "Skriver en textfil med varje föremål, fiende, boss, gåva, dropp och butik som ändrats, och var det fanns före och efter. Ledtrådsbladet fungerar utan den. Filen kan läsas i ”Körningshistorik”.",
         "affects": "Bara om filen sparas. Den avslöjar världen: öppna den bara om du vill veta.",
-        "limits": "Den listar inte dimslumpningens förbindelser."
+        "limits": "Den listar inte dimrandomizerns förbindelser."
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "engines": {
     "combined": "Esineet ja viholliset",
-    "fog": "Sumun satunnaistin"
+    "fog": "Sumun randomizer"
   },
   "modes": {
     "source": "lähdekoodi",
@@ -24,7 +24,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Vihollisten sijoittelu",
     "enemiesAndBosses": "Viholliset ja pomot",
-    "fogRandomizer": "Sumun satunnaistin"
+    "fogRandomizer": "Sumun randomizer"
   },
   "pools": {
     "worldItems": "kartan esineet",

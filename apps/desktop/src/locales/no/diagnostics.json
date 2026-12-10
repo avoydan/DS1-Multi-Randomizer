@@ -29,7 +29,7 @@
     "masterSeed": "Hovedseed",
     "runId": "Kjørings-ID",
     "package": "Generert pakke (filer / størrelse / listehash)",
-    "fog": "Tåkerandomisering",
+    "fog": "Tåkerandomizer",
     "timings": "Tid per trinn",
     "events": "Loggehendelser"
   },

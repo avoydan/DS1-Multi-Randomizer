@@ -1,5 +1,5 @@
 {
-  "title": "Histórico de execuções",
+  "title": "Histórico de mundos",
   "empty": "Os seus mundos aleatorizados serão listados aqui.",
   "status": {
     "generated": "Gerado",
@@ -19,7 +19,7 @@
   },
   "diagnostics": "Diagnósticos",
   "clear": "Limpar histórico",
-  "removeOld": "Remover execuções antigas",
+  "removeOld": "Remover mundos antigos",
   "removeOldHint": "Remove os mundos criados por perfis de geração anteriores (exceto o que está aplicado).",
   "appVersion": "versão {{version}}",
   "appVersionUnknown": "versão desconhecida",
@@ -36,7 +36,7 @@
     "clearTitle": "Limpar o histórico?",
     "clearBody": "Entradas do histórico a remover: {{count}}. Os respetivos ficheiros de diagnóstico também são removidos (pacotes gerados, spoilers, pistas e manifesto).",
     "clearConfirm": "Remover entradas: {{count}}",
-    "oldTitle": "Remover execuções antigas?",
+    "oldTitle": "Remover mundos antigos?",
     "oldBody": "Entradas de perfis de geração anteriores a remover: {{count}}, com os respetivos ficheiros de diagnóstico. Os mundos do perfil atual ficam.",
     "oldConfirm": "Remover entradas: {{count}}",
     "protected": "O mundo aplicado é mantido (entradas: {{count}}), porque o jogo o usa neste momento e a restauração pode precisar dele.",

@@ -10,7 +10,7 @@
     "example": "Ví dụ",
     "important": "Quan trọng",
     "choices": "Lựa chọn",
-    "evidencePartial": "Dựa trên cách mã nguồn của chính trình ngẫu nhiên hóa sương mù xử lý tùy chọn này; tác dụng chính xác trong game chưa được quan sát ở đây.",
+    "evidencePartial": "Dựa trên cách mã nguồn của chính randomizer sương mù xử lý tùy chọn này; tác dụng chính xác trong game chưa được quan sát ở đây.",
     "selected": "Đã chọn",
     "unavailable": "Không khả dụng",
     "jumpToSetting": "Đến: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Hãy đặt “Thay thế boss” là “Boss hoặc kẻ địch thường”.",
     "needsNormalEnemiesMode": "Hãy đặt “Thay kẻ địch thường bằng” là “Chỉ kẻ địch thường” hoặc “Boss hoặc kẻ địch thường”.",
     "customPoolActive": "Không khả dụng cùng với nhóm kẻ địch tùy chọn.",
-    "dlcWithFog": "Trình ngẫu nhiên hóa sương mù luôn bao gồm các khu vực DLC, nên tùy chọn này giữ trạng thái bật khi nó đang bật.",
+    "dlcWithFog": "Randomizer sương mù luôn bao gồm các khu vực DLC, nên tùy chọn này giữ trạng thái bật khi nó đang bật.",
     "warnKeysNeedWorldItems": "“Bố trí chìa khóa” cần “Vật phẩm trong thế giới game”: hãy bật nó, nếu không sẽ không tạo được thế giới.",
     "warnRandomStart": "Khởi đầu ngẫu nhiên cần ngẫu nhiên hóa cổng sương thường hoặc cổng sương của boss."
   },
@@ -112,7 +112,7 @@
         "short": "Quyết định có di chuyển các chìa khóa mở ra thế giới hay không.",
         "what": "Chìa khóa là những vật phẩm thế giới cần để tiến triển (ví dụ Basement Key, Master Key và Crest of Artorias). Các chế độ chuyển chúng sang các điểm nhặt khác trong thế giới game và kiểm tra kết quả để mọi khu vực vẫn đến được và có thể đến Firelink Altar.",
         "affects": "Vị trí của các vật phẩm chìa khóa. “Độ khó vật phẩm”, “Bố trí Lordvessel” và “Bố trí Lord Soul” dựa trên nó.",
-        "limits": "Cần “Vật phẩm trong thế giới game”. Race Mode + luôn là “Công bằng”. Khi bật trình ngẫu nhiên hóa sương mù, Race Mode + được tạo như Race Mode.",
+        "limits": "Cần “Vật phẩm trong thế giới game”. Race Mode + luôn là “Công bằng”. Khi bật randomizer sương mù, Race Mode + được tạo như Race Mode.",
         "choices": {
           "vanilla": "Mọi chìa khóa giữ nguyên chỗ game đặt.",
           "shuffled": "Chìa khóa chuyển sang các điểm nhặt khác; một bước kiểm tra an toàn giữ cho thế giới vẫn hoàn thành được.",
@@ -124,13 +124,13 @@
         "short": "Chuyển Lordvessel sang một điểm nhặt khác.",
         "what": "Lordvessel được đưa vào việc xáo trộn chìa khóa: nó nằm ở một điểm nhặt khác trong thế giới game, còn Gwynevere trao một vật phẩm khác trong nhóm thay thế. Firelink Altar vẫn cần có Lordvessel trong túi đồ.",
         "affects": "Lordvessel và món quà của Gwynevere.",
-        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến các cổng sương vàng của trình ngẫu nhiên hóa sương mù."
+        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến các cổng sương vàng của randomizer sương mù."
       },
       "lordSouls": {
         "short": "Chuyển bốn Lord Soul sang các điểm nhặt khác.",
         "what": "Bốn Lord Soul (của Bed of Chaos, Nito, Seath và Four Kings) được đưa vào việc xáo trộn chìa khóa và có thể tìm thấy ở nơi khác. Chúng là phần thưởng boss, nên bản thân các trận đánh boss vẫn ở nguyên chỗ.",
         "affects": "Các điểm nhặt của Lord Soul và những vật phẩm nằm ở đó thay thế.",
-        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến “Yêu cầu Lord Soul” trong trình ngẫu nhiên hóa sương mù."
+        "limits": "Cần “Bố trí chìa khóa” khác “Nguyên bản”. Không liên quan đến “Yêu cầu Lord Soul” trong randomizer sương mù."
       },
       "difficulty": {
         "short": "Mức độ giữ các vật phẩm tốt tránh xa những nơi dễ.",
@@ -404,15 +404,15 @@
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       },
       "majorPvp": {
-        "short": "Các cổng sương chính ở những nơi trình ngẫu nhiên hóa sương mù đánh dấu là PvP.",
-        "what": "Trong dữ liệu của trình ngẫu nhiên hóa sương mù, một số cổng sương được gắn thẻ là cổng PvP, và một số trong đó là cổng chính (ví dụ giữa Firelink Shrine và Undead Burg). Khi tắt, các cổng đó giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa như các cổng khác.",
-        "affects": "Các cổng sương được gắn thẻ PvP chính trong dữ liệu của trình ngẫu nhiên hóa sương mù.",
+        "short": "Các cổng sương chính ở những nơi randomizer sương mù đánh dấu là PvP.",
+        "what": "Trong dữ liệu của randomizer sương mù, một số cổng sương được gắn thẻ là cổng PvP, và một số trong đó là cổng chính (ví dụ giữa Firelink Shrine và Undead Burg). Khi tắt, các cổng đó giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa như các cổng khác.",
+        "affects": "Các cổng sương được gắn thẻ PvP chính trong dữ liệu của randomizer sương mù.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       },
       "minorPvp": {
-        "short": "Các cổng sương phụ ở những nơi trình ngẫu nhiên hóa sương mù đánh dấu là PvP.",
-        "what": "Các cổng sương còn lại được gắn thẻ là cổng PvP trong dữ liệu của trình ngẫu nhiên hóa sương mù. Khi tắt, chúng giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa.",
-        "affects": "Các cổng sương được gắn thẻ PvP phụ trong dữ liệu của trình ngẫu nhiên hóa sương mù.",
+        "short": "Các cổng sương phụ ở những nơi randomizer sương mù đánh dấu là PvP.",
+        "what": "Các cổng sương còn lại được gắn thẻ là cổng PvP trong dữ liệu của randomizer sương mù. Khi tắt, chúng giữ nguyên chỗ và không bị trộn; khi bật, chúng tham gia ngẫu nhiên hóa.",
+        "affects": "Các cổng sương được gắn thẻ PvP phụ trong dữ liệu của randomizer sương mù.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Thay đổi các sự kiện sàn của đấu trường Bed of Chaos.",
-        "what": "Trình ngẫu nhiên hóa sương mù thay hai sự kiện sàn của bản đồ Bed of Chaos bằng phiên bản riêng, để người chơi không bị rơi (tên của tùy chọn trong trình ngẫu nhiên hóa sương mù là No-Fall Bed of Chaos).",
+        "what": "Randomizer sương mù thay hai sự kiện sàn của bản đồ Bed of Chaos bằng phiên bản riêng, để người chơi không bị rơi (tên của tùy chọn trong randomizer sương mù là No-Fall Bed of Chaos).",
         "affects": "Đấu trường Bed of Chaos.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       },
@@ -443,12 +443,12 @@
         "short": "Sức mạnh của kẻ địch và boss theo mức xa điểm bắt đầu của khu vực.",
         "what": "Máu và sát thương của kẻ địch và boss trong một khu vực được điều chỉnh theo việc khu vực đó cuối cùng nằm cách điểm bắt đầu bao xa so với game gốc, nên khu vực đến sớm hơn thì dễ hơn và khu vực đến muộn hơn thì khó hơn. Các khu vực vốn đến sớm trong game gốc không bị làm dễ đi.",
         "affects": "Sức mạnh của kẻ địch và boss ở mọi khu vực.",
-        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Tách biệt với “Điều chỉnh sức mạnh kẻ địch” của phần ngẫu nhiên hóa kẻ địch."
+        "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Tách biệt với “Điều chỉnh sức mạnh kẻ địch” của randomizer kẻ địch."
       },
       "glitched": {
         "short": "Thế giới có thể cần skip và glitch mới hoàn thành được.",
-        "what": "Các kết nối mà trình ngẫu nhiên hóa sương mù đánh dấu là “khó” (skip và glitch) được tính là dùng được khi nó kiểm tra thế giới có thể hoàn thành, nên một thế giới có thể chỉ hoàn thành được nhờ chúng.",
-        "affects": "Cách trình ngẫu nhiên hóa sương mù quyết định một thế giới có hoàn thành được hay không.",
+        "what": "Các kết nối mà randomizer sương mù đánh dấu là “khó” (skip và glitch) được tính là dùng được khi nó kiểm tra thế giới có thể hoàn thành, nên một thế giới có thể chỉ hoàn thành được nhờ chúng.",
+        "affects": "Cách randomizer sương mù quyết định một thế giới có hoàn thành được hay không.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”. Khi tắt, không giả định có skip nào."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Bỏ điều kiện “đã hạ boss” khi rời đấu trường boss.",
-        "what": "Trong các điểm dịch chuyển mà trình ngẫu nhiên hóa sương mù tạo cho lối ra của đấu trường boss, hai cờ gắn việc rời đi với việc hạ boss bị xóa. Mục đích của tùy chọn là cho phép rời đấu trường boss mà không cần thắng trận.",
+        "what": "Trong các điểm dịch chuyển mà randomizer sương mù tạo cho lối ra của đấu trường boss, hai cờ gắn việc rời đi với việc hạ boss bị xóa. Mục đích của tùy chọn là cho phép rời đấu trường boss mà không cần thắng trận.",
         "affects": "Các lối ra của đấu trường boss.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       },
       "gameLanguage": {
-        "short": "Thư mục ngôn ngữ nơi các thông báo bổ sung của trình ngẫu nhiên hóa sương mù được ghi vào.",
-        "what": "Trình ngẫu nhiên hóa sương mù thêm một số thông báo sự kiện vào game. Chúng được ghi vào thư mục ngôn ngữ chọn ở đây, nên hãy chọn ngôn ngữ mà game đang chạy. Đây là một phần của thế giới và của mã seed, và tách biệt với ngôn ngữ của ứng dụng này.",
-        "affects": "Chỉ các thông báo do trình ngẫu nhiên hóa sương mù thêm vào.",
+        "short": "Thư mục ngôn ngữ nơi các thông báo bổ sung của randomizer sương mù được ghi vào.",
+        "what": "Randomizer sương mù thêm một số thông báo sự kiện vào game. Chúng được ghi vào thư mục ngôn ngữ chọn ở đây, nên hãy chọn ngôn ngữ mà game đang chạy. Đây là một phần của thế giới và của mã seed, và tách biệt với ngôn ngữ của ứng dụng này.",
+        "affects": "Chỉ các thông báo do randomizer sương mù thêm vào.",
         "limits": "Cần bật “Ngẫu nhiên hóa lối đi và sương mù”."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Đưa khu vực, kẻ địch, boss và vật phẩm của DLC vào ngẫu nhiên hóa.",
         "what": "Bật: nội dung Artorias of the Abyss tham gia ngẫu nhiên hóa. Tắt: các khu vực, kẻ địch, boss, vật phẩm, thương nhân và quà NPC của nó bị loại ra; bản thân DLC vẫn ở trong game y như cũ và chỉ là không được ngẫu nhiên hóa.",
         "affects": "Mọi thứ thuộc bản đồ DLC.",
-        "limits": "Không thể tắt khi trình ngẫu nhiên hóa sương mù đang bật: nó luôn bao gồm các khu vực DLC."
+        "limits": "Không thể tắt khi randomizer sương mù đang bật: nó luôn bao gồm các khu vực DLC."
       },
       "spoiler": {
         "short": "Lưu một tệp văn bản với danh sách đầy đủ những gì đã được ngẫu nhiên hóa.",
         "what": "Ghi một tệp văn bản gồm mọi vật phẩm, kẻ địch, boss, quà, vật rơi và cửa hàng đã bị thay đổi, cùng vị trí trước và sau. “Bảng gợi ý” vẫn hoạt động mà không cần tệp này. Có thể đọc tệp trong “Lịch sử các lần tạo”.",
         "affects": "Chỉ ảnh hưởng đến việc tệp này có được lưu hay không. Tệp tiết lộ thế giới: chỉ mở khi muốn biết.",
-        "limits": "Tệp không liệt kê các kết nối của trình ngẫu nhiên hóa sương mù."
+        "limits": "Tệp không liệt kê các kết nối của randomizer sương mù."
       }
     }
   }

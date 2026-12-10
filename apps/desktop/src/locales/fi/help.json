@@ -10,7 +10,7 @@
     "example": "Esimerkki",
     "important": "Tärkeää",
     "choices": "Valinnat",
-    "evidencePartial": "Perustuu siihen, miten sumun satunnaistimen oma koodi käsittelee tätä asetusta; tarkkaa vaikutusta pelissä ei tässä havaittu.",
+    "evidencePartial": "Perustuu siihen, miten sumun randomizerin oma koodi käsittelee tätä asetusta; tarkkaa vaikutusta pelissä ei tässä havaittu.",
     "selected": "Valittu",
     "unavailable": "Ei käytettävissä",
     "jumpToSetting": "Siirry: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Aseta ”Pomojen korvaus” arvoon ”Pomot tai tavalliset viholliset”.",
     "needsNormalEnemiesMode": "Aseta ”Tavallisten vihollisten korvaaja” arvoon ”Vain tavalliset viholliset” tai ”Pomot tai tavalliset viholliset”.",
     "customPoolActive": "Ei käytettävissä, kun ”Oma vihollisjoukko” on käytössä.",
-    "dlcWithFog": "Sumun satunnaistin sisällyttää DLC-alueet aina, joten tämä pysyy päällä, kun ”Siirtymien ja sumun satunnaistus” on päällä.",
+    "dlcWithFog": "Sumun randomizer sisällyttää DLC-alueet aina, joten tämä pysyy päällä, kun ”Siirtymien ja sumun satunnaistus” on päällä.",
     "warnKeysNeedWorldItems": "”Avainten sijoittelu” vaatii asetuksen ”Kartalta löytyvät esineet”: kytke se päälle, tai maailmaa ei voi luoda.",
     "warnRandomStart": "Satunnainen aloitus vaatii, että ”Tavalliset sumuportit” tai ”Pomojen sumuportit” on kytketty päälle."
   },
@@ -50,7 +50,7 @@
         "short": "Sekoittaa maassa, arkuissa ja ruumiissa olevat esineet.",
         "what": "Kartoille sijoitettujen esineiden löytöpaikkojen sisältö (maasta, arkuista ja ruumiista poimittavat esineet) sekoitetaan näiden paikkojen kesken, joten jostain löytyvä esine ei yleensä ole se, jonka alkuperäinen peli siihen asettaa.",
         "affects": "Jokainen kartan löytöpaikka paitsi ne, joista tarina riippuu (ne pysyvät ennallaan, ellei ”Avainten sijoittelu” ole jokin muu kuin ”Alkuperäinen”). Ei muuta sitä, mitä NPC-hahmot antavat, mitä viholliset pudottavat tai mitä kaupat myyvät: niillä on omat asetuksensa.",
-        "limits": "”Avainten sijoittelu”, ”Hajotetut panssarisetit” ja ”Sielu-esineet” vaativat tämän.",
+        "limits": "”Avainten sijoittelu”, ”Erilliset panssarin osat” ja ”Sielu-esineet” vaativat tämän.",
         "example": "Alluring Skull -esineet, jotka ovat alueella Undead Parish, voivat löytyä sen sijaan alueelta Duke's Archives."
       },
       "progressionLogic": {
@@ -112,7 +112,7 @@
         "short": "Päättää, siirretäänkö pelimaailman avaavat avaimet.",
         "what": "Avaimet ovat esineitä, joita pelimaailma tarvitsee etenemiseen (esimerkiksi Basement Key, Master Key ja Crest of Artorias). Tilat siirtävät ne muihin kartan löytöpaikkoihin ja tarkistavat tuloksen niin, että jokainen alue pysyy saavutettavana ja Firelink Altar on tavoitettavissa.",
         "affects": "Avainesineiden sijoittelu. ”Esineiden vaikeustaso”, ”Lordvessel-sijoittelu” ja ”Lord Soul -sijoittelu” perustuvat siihen.",
-        "limits": "Vaatii asetuksen ”Kartalta löytyvät esineet”. Race Mode + on aina tasolla ”Reilu”. Kun sumun satunnaistin on päällä, Race Mode + tehdään kuten Race Mode.",
+        "limits": "Vaatii asetuksen ”Kartalta löytyvät esineet”. Race Mode + on aina tasolla ”Reilu”. Kun sumun randomizer on päällä, Race Mode + tehdään kuten Race Mode.",
         "choices": {
           "vanilla": "Jokainen avain pysyy siellä, minne peli sen asettaa.",
           "shuffled": "Avaimet siirtyvät muihin löytöpaikkoihin; turvatarkistus pitää maailman läpäistävänä.",
@@ -124,13 +124,13 @@
         "short": "Siirtää Lordvessel-esineen toiseen löytöpaikkaan.",
         "what": "Lordvessel liittyy avainten sekoitukseen: se sijaitsee toisessa kartan löytöpaikassa, ja Gwynevere antaa sen sijaan jonkin toisen esineen esinejoukosta. Firelink Altar vaatii edelleen, että Lordvessel on pelaajan inventaariossa.",
         "affects": "Lordvessel ja Gwynevere-hahmon lahja.",
-        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun satunnaistimen kultaisiin sumuportteihin."
+        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun randomizerin kultaisiin sumuportteihin."
       },
       "lordSouls": {
         "short": "Siirtää neljä Lord Soul -esinettä toisiin löytöpaikkoihin.",
         "what": "Neljä Lord Soul -esinettä (Bed of Chaos, Nito, Seath ja Four Kings) liittyvät avainten sekoitukseen ja voivat löytyä muualta. Ne ovat pomopalkintoja, joten itse pomotaistelut pysyvät paikallaan.",
         "affects": "Lord Soul -esineiden löytöpaikat ja niissä sen sijaan olevat esineet.",
-        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun satunnaistimen asetukseen ”Vaadi Lord Soul -esineet”."
+        "limits": "Vaatii, että ”Avainten sijoittelu” on jokin muu kuin ”Alkuperäinen”. Ei liity sumun randomizerin asetukseen ”Vaadi Lord Soul -esineet”."
       },
       "difficulty": {
         "short": "Kuinka voimakkaasti hyvät esineet pidetään poissa helpoista paikoista.",
@@ -163,7 +163,7 @@
       },
       "laundromat": {
         "short": "NPC-hahmot käyttävät panssarin osia, joita muut NPC-hahmot käyttävät.",
-        "what": "NPC-hahmot pukeutuvat panssarin osiin, joita muut NPC-hahmot jo käyttävät, tavallisten settiensä sijaan. Vain niiden ulkonäkö ja panssariarvot muuttuvat. Kun ”Hajotetut panssarisetit” on pois päältä, kukin NPC käyttää yhtä kokonaista settiä; päällä ollessaan osat sekoitetaan. Hollow-versiot säilyttävät ulkonäkönsä.",
+        "what": "NPC-hahmot pukeutuvat panssarin osiin, joita muut NPC-hahmot jo käyttävät, tavallisten settiensä sijaan. Vain niiden ulkonäkö ja panssariarvot muuttuvat. Kun ”Erilliset panssarin osat” on pois päältä, kukin NPC käyttää yhtä kokonaista settiä; päällä ollessaan osat sekoitetaan. Hollow-versiot säilyttävät ulkonäkönsä.",
         "affects": "NPC-hahmojen ulkonäkö. Mikään poimittava ei muutu.",
         "limits": "Vaatii, että ”Esineiden satunnaistus” on päällä."
       }
@@ -404,15 +404,15 @@
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       },
       "majorPvp": {
-        "short": "Tärkeät sumuportit paikoissa, jotka sumun satunnaistin merkitsee PvP-paikoiksi.",
-        "what": "Sumun satunnaistimen datassa jotkin sumuportit on merkitty PvP-porteiksi ja osa niistä tärkeiksi (esimerkiksi Firelink Shrine- ja Undead Burg -alueiden välillä). Pois päältä nämä portit pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen kuten muutkin portit.",
-        "affects": "Sumun satunnaistimen datassa tärkeiksi PvP-porteiksi merkityt sumuportit.",
+        "short": "Tärkeät sumuportit paikoissa, jotka sumun randomizer merkitsee PvP-paikoiksi.",
+        "what": "Sumun randomizerin datassa jotkin sumuportit on merkitty PvP-porteiksi ja osa niistä tärkeiksi (esimerkiksi Firelink Shrine- ja Undead Burg -alueiden välillä). Pois päältä nämä portit pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen kuten muutkin portit.",
+        "affects": "Sumun randomizerin datassa tärkeiksi PvP-porteiksi merkityt sumuportit.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       },
       "minorPvp": {
-        "short": "Vähäisemmät sumuportit paikoissa, jotka sumun satunnaistin merkitsee PvP-paikoiksi.",
-        "what": "Muut sumun satunnaistimen datassa PvP-porteiksi merkityt sumuportit. Pois päältä ne pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen.",
-        "affects": "Sumun satunnaistimen datassa vähäisemmiksi PvP-porteiksi merkityt sumuportit.",
+        "short": "Vähäisemmät sumuportit paikoissa, jotka sumun randomizer merkitsee PvP-paikoiksi.",
+        "what": "Muut sumun randomizerin datassa PvP-porteiksi merkityt sumuportit. Pois päältä ne pysyvät paikoillaan eikä niitä sekoiteta; päällä ne osallistuvat satunnaistukseen.",
+        "affects": "Sumun randomizerin datassa vähäisemmiksi PvP-porteiksi merkityt sumuportit.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Muuttaa Bed of Chaos -areenan lattiatapahtumia.",
-        "what": "Sumun satunnaistin korvaa Bed of Chaos -kartan kaksi lattiatapahtumaa omilla versioillaan, joten pelaaja ei putoa (asetuksen nimi sumun satunnaistimessa on ”No-Fall Bed of Chaos”).",
+        "what": "Sumun randomizer korvaa Bed of Chaos -kartan kaksi lattiatapahtumaa omilla versioillaan, joten pelaaja ei putoa (asetuksen nimi sumun randomizerissa on ”No-Fall Bed of Chaos”).",
         "affects": "Bed of Chaos -areena.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       },
@@ -443,12 +443,12 @@
         "short": "Vihollisten ja pomojen vahvuus seuraa sitä, kuinka kaukana alue on alusta.",
         "what": "Alueen vihollisten ja pomojen elämäpisteet ja vahinko säädetään sen mukaan, kuinka kauas alkupisteestä alue päätyy alkuperäiseen peliin verrattuna, joten aiemmin tuleva alue on helpompi ja myöhemmin tuleva vaikeampi. Alueita, jotka tulevat alkuperäisessä pelissä varhain, ei tehdä helpommiksi.",
         "affects": "Vihollisten ja pomojen vahvuus jokaisella alueella.",
-        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Erillinen vihollisten satunnaistimen asetuksesta ”Vihollisten vahvuuden skaalaus”."
+        "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Erillinen vihollisten randomizerin asetuksesta ”Vihollisten vahvuuden skaalaus”."
       },
       "glitched": {
         "short": "Maailman läpäisy voi vaatia ohituksia ja glitchejä.",
-        "what": "Yhteydet, jotka sumun satunnaistin merkitsee ”vaikeiksi” (ohitukset ja glitchit), lasketaan käyttökelpoisiksi, kun se tarkistaa maailman läpäistävyyden, joten maailma voi olla läpäistävissä vain niiden avulla.",
-        "affects": "Miten sumun satunnaistin päättää, että maailma on läpäistävissä.",
+        "what": "Yhteydet, jotka sumun randomizer merkitsee ”vaikeiksi” (ohitukset ja glitchit), lasketaan käyttökelpoisiksi, kun se tarkistaa maailman läpäistävyyden, joten maailma voi olla läpäistävissä vain niiden avulla.",
+        "affects": "Miten sumun randomizer päättää, että maailma on läpäistävissä.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä. Ilman tätä ohituksia ei oleteta."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Poistaa pomoareenalta poistumisen ehdon ”pomo kukistettu”.",
-        "what": "Teleporteista, jotka sumun satunnaistin luo pomoareenoiden uloskäynneille, poistetaan kaksi lippua, jotka sitovat poistumisen pomon kukistamiseen. Asetuksen tarkoitus on sallia pomoareenalta poistuminen voittamatta taistelua.",
+        "what": "Teleporteista, jotka sumun randomizer luo pomoareenoiden uloskäynneille, poistetaan kaksi lippua, jotka sitovat poistumisen pomon kukistamiseen. Asetuksen tarkoitus on sallia pomoareenalta poistuminen voittamatta taistelua.",
         "affects": "Pomoareenoiden uloskäynnit.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       },
       "gameLanguage": {
-        "short": "Kielikansio, johon sumun satunnaistimen lisäviestit kirjoitetaan.",
-        "what": "Sumun satunnaistin lisää peliin joitakin tapahtumaviestejä. Ne kirjoitetaan tässä valittuun kielikansioon, joten valitse kieli, jolla peli pyörii. Se kuuluu maailmaan ja sen siemenkoodiin, ja on erillinen tämän ohjelman kielestä.",
-        "affects": "Vain sumun satunnaistimen lisäämät viestit.",
+        "short": "Kielikansio, johon sumun randomizerin lisäviestit kirjoitetaan.",
+        "what": "Sumun randomizer lisää peliin joitakin tapahtumaviestejä. Ne kirjoitetaan tässä valittuun kielikansioon, joten valitse kieli, jolla peli pyörii. Se kuuluu maailmaan ja sen siemenkoodiin, ja on erillinen tämän ohjelman kielestä.",
+        "affects": "Vain sumun randomizerin lisäämät viestit.",
         "limits": "Vaatii, että ”Siirtymien ja sumun satunnaistus” on päällä."
       }
     },
@@ -481,7 +481,7 @@
         "short": "Tallentaa tekstitiedoston, jossa on täydellinen luettelo satunnaistetusta.",
         "what": "Kirjoittaa tekstitiedoston, jossa on jokainen muutettu esine, vihollinen, pomo, lahja, pudotus ja kauppa sekä se, missä se oli ennen ja jälkeen. ”Vihjelista” toimii ilman sitä. Tiedoston voi lukea kohdassa ”Luontihistoria”.",
         "affects": "Vain sitä, tallennetaanko tämä tiedosto. Se paljastaa maailman: avaa se vain, jos tulos kiinnostaa.",
-        "limits": "Se ei luettele sumun satunnaistimen yhteyksiä."
+        "limits": "Se ei luettele sumun randomizerin yhteyksiä."
       }
     }
   }

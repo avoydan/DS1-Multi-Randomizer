@@ -29,7 +29,7 @@
     "masterSeed": "Pääsiemen",
     "runId": "Ajon tunnus",
     "package": "Luotu paketti (tiedostot / koko / luettelon tiiviste)",
-    "fog": "Sumun satunnaistin",
+    "fog": "Sumun randomizer",
     "timings": "Vaiheiden ajat",
     "events": "Lokitapahtumat"
   },
