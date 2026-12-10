@@ -1,3 +1,14 @@
+## Challenge Overlay: passive game-window tracker implemented (Koffi 2.16.4), runtime QA pending (2026-12-11; branch `main`; local commits, no version bump, no tag, no push; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
+
+Spec: the owner's "CHALLENGE OVERLAY - WINDOW TRACKER IMPLEMENTATION". Details, the Koffi review, packaging and the updated runtime-QA plan: `docs/CHALLENGE_OVERLAY.md` (sections 3, 11, 12). This resolves the tracker blocker recorded below.
+
+- **Tracker:** a passive foreground-window poll (200 ms game active, 500 ms otherwise, no overlap, emits on change only) over exactly 10 Windows API functions through Koffi in the main process; the game is identified by its process image path, `OpenProcess` only with `PROCESS_QUERY_LIMITED_INFORMATION`, handles closed in `finally`. No helper EXE, no spawn, no hooks, no `SetWinEventHook`, no memory reads, no admin.
+- **Lazy:** Koffi loads only when the backend is ready, the main window is shown and the overlay is on. A load failure shows a diagnostic in the settings card and never affects the randomizer.
+- **Packaging:** Koffi 2.16.4 pinned exactly; the wrapper is vendored into the asar, `koffi.node` ships through `extraResources`; bytes are checked against `apps/desktop/scripts/koffi-pin.json` and by `release-verify`. The binary is unsigned. No package was built.
+- **Fixes:** stale UNSPOILED (TTL 3 min to 90 s, immediate refresh and in-flight-answer discard on Reveal/Apply/Restore); a language change updates an existing overlay; the overlay settings are documented as application settings in the settings inventory (not generator settings, not in the Seed Code).
+- **Verified (mocks and static checks only):** `windowsTracker.test.mjs` 28, `challengeOverlay.test.mjs` 40, `challengeOverlayWiring.test.mjs` 11, `stageKoffi.test.mjs` 7; desktop suite without the real-DPAPI test 329 pass, 1 skipped (the release verifier test skips against a stale pre-Koffi local build), 0 fail; typecheck clean; locale validation 0 errors.
+- **NOT run:** the real native tracker, real Koffi prototypes, Electron, the game, Setup, Portable, packaged QA, `package:win`, OBS, Golden 13/13. OBS Display/Window/Game Capture behaviour is not tested.
+
 ## Challenge Overlay 1.0: implemented, game-window tracker BLOCKED, runtime QA pending (2026-12-10; branch `main`; local commits, no version bump, no tag, no push; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
 
 Spec: the owner's "CHALLENGE OVERLAY 1.0 - START IMPLEMENTATION". Full description, the tracker analysis and the combined runtime-QA plan: `docs/CHALLENGE_OVERLAY.md`. No Electron, packaged build, game, engine process or real world was started.
