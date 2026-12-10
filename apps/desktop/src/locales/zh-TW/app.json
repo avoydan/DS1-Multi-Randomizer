@@ -246,7 +246,7 @@
     "opacity": "背景不透明度",
     "idMode": "識別碼",
     "idCompact": "世界 ID",
-    "idFull": "種子代碼",
+    "idFull": "種子碼",
     "watermark": "變化的微浮水印",
     "watermarkNote": "一種隨時間變化的淡淡圖案，增加偽造截圖的難度。它不是證明。",
     "tray": "關閉視窗後保留在系統匣",

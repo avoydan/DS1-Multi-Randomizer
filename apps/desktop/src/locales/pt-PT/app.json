@@ -248,14 +248,14 @@
     "opacity": "Opacidade do fundo",
     "idMode": "Identificador",
     "idCompact": "ID do mundo",
-    "idFull": "Código da seed",
+    "idFull": "Código de semente",
     "watermark": "Marca de água micro variável",
     "watermarkNote": "Um padrão ténue que muda com o tempo e dificulta a falsificação de uma captura de ecrã. Não é uma prova.",
     "tray": "Manter na área de notificação ao fechar a janela",
     "trayNote": "Sair a partir do menu da área de notificação.",
     "preview": "Pré-visualização",
     "previewNote": "Eis o aspeto do cartão com as definições atuais.",
-    "seedLabel": "Seed",
+    "seedLabel": "Semente",
     "unavailable": "Informações do mundo indisponíveis"
   }
 }

@@ -248,7 +248,7 @@
     "opacity": "Bakgrunnens ugjennomsiktighet",
     "idMode": "Identifikator",
     "idCompact": "Verdens-ID",
-    "idFull": "Seed-kode",
+    "idFull": "Seedkode",
     "watermark": "Skiftende mikrovannmerke",
     "watermarkNote": "Et svakt mønster som endrer seg over tid og gjør det vanskeligere å forfalske et skjermbilde. Det er ikke et bevis.",
     "tray": "Behold i systemstatusfeltet når vinduet lukkes",

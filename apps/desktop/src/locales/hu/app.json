@@ -248,7 +248,7 @@
     "opacity": "Háttér átlátszatlansága",
     "idMode": "Azonosító",
     "idCompact": "Világ-azonosító",
-    "idFull": "Seed-kód",
+    "idFull": "Seedkód",
     "watermark": "Változó mikro-vízjel",
     "watermarkNote": "Halvány minta, amely idővel változik, és megnehezíti a képernyőkép hamisítását. Nem bizonyíték.",
     "tray": "Maradjon az értesítési területen az ablak bezárásakor",

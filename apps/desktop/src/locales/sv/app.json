@@ -248,7 +248,7 @@
     "opacity": "Bakgrundens opacitet",
     "idMode": "Identifierare",
     "idCompact": "Värld-ID",
-    "idFull": "Seed-kod",
+    "idFull": "Seedkod",
     "watermark": "Skiftande mikrovattenmärke",
     "watermarkNote": "Ett svagt mönster som ändras över tid och försvårar förfalskning av en skärmdump. Det är inget bevis.",
     "tray": "Behåll i systemfältet när fönstret stängs",
