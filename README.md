@@ -1,8 +1,12 @@
 # DS1 Multi Randomizer
 
-DS1 Multi Randomizer is a Windows desktop app for creating one deterministic Dark Souls Remastered world with randomized items, enemies and bosses, and world transitions.
+DS1 Multi Randomizer is a Windows desktop application that combines item, enemy and boss, and Fog/world-transition randomization for Dark Souls Remastered into one guided workflow.
 
-**Version 1.1.0 brings the whole application to 24 languages** (the first stable release was 1.0.0). DS1 Multi Randomizer runs locally and does not make automatic outbound Internet connections during normal runtime.
+**One application, one configuration, one world.** Instead of configuring and running separate randomizer workflows in sequence, you set up the whole world once, in a single interface. DS1 Multi Randomizer runs the required generation stages in the correct order, passes their results from one stage to the next, validates the generated data, and automatically retries recoverable generation failures within defined limits. A world is offered for **Apply to game** only after every enabled stage has completed successfully.
+
+One master seed controls the complete randomized world, and a single Seed Code contains the settings needed to reproduce it.
+
+**Version 1.1.0 brings the whole application to 24 languages** (the first stable release was 1.0.0). DS1 Multi Randomizer runs locally on your own copy of the game and does not make automatic outbound Internet connections during normal runtime.
 
 ## Download
 
@@ -12,11 +16,15 @@ The recommended file is `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`. A portable e
 
 ## What it does
 
-- Combines item, ordinary enemy, boss, and Fog/world-transition randomization in one run.
-- Uses one master seed. A Seed Code records the settings needed to reproduce the same world and can be loaded by another player.
-- Keeps run history, presets, and a spoiler hint sheet.
+- **One application, one configuration, one world.** Item, ordinary enemy, boss, and Fog/world-transition randomization are configured together in one interface, not as separate tools that you set up and chain by hand.
+- **Automatic orchestration.** You do not need to know in which order the stages have to run or how to carry the result of one into the next: the application runs them in the right order, gives each stage what it needs from the previous one, and checks the result before going on.
+- **Validation and bounded retries.** Recoverable generation failures are retried automatically within defined limits (deterministically, so the same Seed Code still gives the same world). If the limits are used up, generation ends with a clear failure message; a partially generated or invalid world is never presented as ready to apply.
+- **One master seed, one Seed Code.** The master seed controls the whole world. A Seed Code records the settings needed to reproduce it, and another player can load it without recreating your settings by hand. The language of the application is not part of a Seed Code: the same code gives the same world in every language.
+- **A simple, guided interface.** Settings are grouped by purpose, with contextual help explaining what each randomizer option does and how it affects the generated game: click the **?** next to an option. **Advanced options** are there when you want more control.
+- **Safe apply and restore.** **Generate** creates the world in a separate workspace and does not change your game files. **Apply to game** is the step that changes the managed game files, and **Restore original game** puts the original files back from the pristine snapshot the application keeps.
+- **Run history and presets.** Earlier worlds stay in the run history: load one again from its Seed Code, regenerate its files where available, or apply it again. Settings can be saved as presets and exported or imported.
+- **Hint Sheet.** A built-in hint sheet for the generated world with three spoiler levels (Low spoilers, Progression, Full spoilers), search, and export to HTML, TXT or JSON. It never influences generation.
 - Speaks **24 languages** (English, Español, 简体中文, Português (Brasil), Türkçe, Deutsch, 한국어, Polski, Français, 繁體中文, Italiano, Українська, 日本語, Čeština, ไทย, Português (Portugal), Svenska, Suomi, Magyar, Norsk, Nederlands, Tiếng Việt, Română, Dansk). The language follows your Windows settings automatically (*Automatic*) and can be changed in the header selector at any time. The translations were produced with AI assistance and underwent semantic, terminology and UI validation; they have not all been reviewed by native speakers. Dark Souls names follow the official game localization where the game has one.
-- Generates into a workspace and can restore the original managed game files from its pristine snapshot.
 
 The **Your game** screen also has an optional, local **Skill Issue Mode** convenience. When enabled, it gives new characters an overpowered starting loadout for exploration. It is off by default, stays on this device, and does not change the randomized world or Seed Code.
 
