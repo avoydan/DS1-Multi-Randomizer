@@ -42,3 +42,16 @@ test('a manifest text is shown re-serialized without the areas; a file that is n
   assert.ok(text !== null && !text.includes('keyAreas') && !text.includes('anorlondo_building') && text.includes('"keysMoved": 16'));
   assert.equal(manifestTextWithoutPlacementAreas('not json {'), null);
 });
+
+test('every route that hands a manifest to the interface or to a reader goes through the redaction', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const root = new URL('../', import.meta.url);
+  const server = await readFile(new URL('server.ts', root), 'utf8');
+  assert.match(server, /manifest: withoutPlacementAreas\(result\.manifest\)/u, 'the generation result');
+  assert.match(server, /manifestTextWithoutPlacementAreas\(raw\)/u, 'the manifest artifact');
+  const support = await readFile(new URL('core/support.ts', root), 'utf8');
+  assert.match(support, /name: 'generation\/run-manifest\.json', content: withoutPlacementAreas\(manifest\)/u, 'the support bundle manifest');
+  assert.match(support, /keyPlacement: withoutPlacementAreas\(manifest\?\.keyPlacement\?\.summary\)/u, 'the bundle summaries');
+  const diagnostics = await readFile(new URL('core/diagnostics.ts', root), 'utf8');
+  assert.match(diagnostics, /bounded\(withoutPlacementAreas\(manifest\.keyPlacement\.summary\)\)/u, 'Diagnostics');
+});

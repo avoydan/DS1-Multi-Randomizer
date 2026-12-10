@@ -25,7 +25,7 @@ import { currentGenerationProfile, resolveGenerationProfile, supportedGeneration
 import { emptyHintDocument, hintsAvailableFor, hintsForEntry, persistHints } from './core/hintStore.js';
 import { fogConnectionsForEntry, fogHintsStateFor, fogHostLogFor, persistFogConnections } from './core/fogConnectionsStore.js';
 import { SpoilerIntegrity } from './core/spoilerIntegrity.js';
-import { manifestTextWithoutPlacementAreas } from './core/manifestRedaction.js';
+import { manifestTextWithoutPlacementAreas, withoutPlacementAreas } from './core/manifestRedaction.js';
 import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
@@ -451,7 +451,8 @@ const server = http.createServer(async (req, res) => {
           }).catch(() => null);
           operation.set({ historyId: entry?.id ?? null, packagePath: result.packagePath });
           operation.finish({ ok: true });
-          res.write(`event: result\ndata: ${JSON.stringify({ ...result, seedCode: prepared.seedCode, profile: prepared.profile.id, masterSeed: prepared.config.masterSeed, historyId: entry?.id ?? null, settings: prepared.envelope.settings, correlationId: operation.correlationId })}\n\n`);
+          // The interface needs the master seed and the file list of the manifest, not where each key went.
+          res.write(`event: result\ndata: ${JSON.stringify({ ...result, manifest: withoutPlacementAreas(result.manifest), seedCode: prepared.seedCode, profile: prepared.profile.id, masterSeed: prepared.config.masterSeed, historyId: entry?.id ?? null, settings: prepared.envelope.settings, correlationId: operation.correlationId })}\n\n`);
         } else {
           // The manifest of a failed attempt (attempts, retry reasons, validation notes) is kept next to the run so a support bundle can carry it.
           await writeFile(path.join(workspacePath, 'failed-manifest.json'), JSON.stringify(result.manifest, null, 2)).catch(() => undefined);
