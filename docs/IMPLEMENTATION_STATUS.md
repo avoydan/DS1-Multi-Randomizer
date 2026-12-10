@@ -1,3 +1,11 @@
+## Windows process-lifecycle audit follow-up and packaged-QA hardening (2026-12-10; branch `main`; local commit, no version bump, no tag, no release; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
+
+Spec: the owner's "WINDOWS DEADLOCK - FOLLOW-UP INVESTIGATION & OWNER DECISIONS". The findings (kernel dump of the 10 Dec freeze, upstream sources) are in the owner's CrashDump Doctor folder and in the audit reports, not in this repository.
+
+- **Done in the repository:** packaged-QA hardening only (`apps/desktop/scripts/qaRun.mjs`, `qaRun.test.mjs`, `packagedStorageQa.mjs`, `docs/INTERNAL_QA.md`, "Packaged QA runs"): a lock against parallel runs that a run which did not end normally keeps, one log folder per run, `app.log` and `startup.log` preserved redacted before any cleanup, a time limit, nothing deleted from an unsuccessful run, no kill by name or remembered process id. Not run against a packaged build (owner's restriction); checked by `node --check` and 10 light unit tests.
+- **Deliberately NOT changed (owner decisions):** the backend is still started by Electron main with Node `spawn` (not `detached`, so libuv's kill-on-close job and its lifecycle guarantee stay), not migrated to `utilityProcess`, no new flags, no Portable change, no dependency update. Reasons: the audit shows the Chromium Network Service launch (a separate path) is the suspected deadlocking side; those changes would only remove the libuv half.
+- **Spoiler storage:** unchanged (`2b8f02e`, `d5e207c`).
+
 ## Spoiler storage protection and integrity hardening (2026-12-10; branch `main` after `e59fd15`; local commits, no version bump, no tag, no release; generator stays `ds1tr-gen-v7`, HostVersion stays 0.7.3)
 
 Spec: the owner's "SPOILER STORAGE PROTECTION & INTEGRITY HARDENING" task. Contract and threat model: `docs/HINT_SHEET.md` section 11, `docs/SECURITY_AND_PRIVACY.md`, `docs/DIAGNOSTICS.md`.

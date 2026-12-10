@@ -50,3 +50,15 @@ Tests: `apps/backend/src/core/internalQa.test.mjs`, `solverWitness.test.mjs`, `a
 ## Old runs
 
 A run folder written by an older application (0.41.x and earlier QA builds) may already hold a `solver-witness.json`/`solver-route.md` or a `foghost.log` with FogMod's listing. A public build does not read them (no route is served, no bundle carries them). "Clear history" removes the run folders.
+
+## Packaged QA runs
+
+`apps/desktop/scripts/packagedStorageQa.mjs` drives a real packaged build (an unpacked folder or the Portable executable) and, with it, a real Windows process tree. Its bookkeeping lives in `apps/desktop/scripts/qaRun.mjs` (tests: `qaRun.test.mjs`, light, no application started):
+
+- **One run at a time.** The run takes a lock file (`.workspace/qa-runs/packaged-qa.lock`, created exclusively) before it creates or copies anything. A second run is refused (exit code 3) and nothing is started, deleted or stopped. A run that did not end normally (time limit, interruption, crash, a killed script) leaves the lock in place on purpose: the next run refuses until a person has read the previous run folder and deleted the lock by hand. The lock is never cleared automatically and no process is killed because of it (Windows may reuse a process id).
+- **One folder per run**, `.workspace/qa-runs/<runId>/` (the id is `qa-<UTC time>-<4 hex>`): `run.json` (status `running`, `passed`, `failed`, `timeout`, `interrupted` or `crashed`, times, mode, what was preserved), `results.log` (a line per check, on the disk before the next step) and `preserved/`.
+- **Logs survive.** Before the temporary user data folder is touched, `logs/app.log` and `logs/startup.log` are copied into `preserved/` (the last 2 MiB, tokens, keys and long hexadecimal or base64 values redacted; a copy that still carries spoiler markers is not written). The whole user data folder is never archived. This happens on PASS, FAIL, time limit (`DS1TR_QA_TIMEOUT_MS`, default 20 minutes), interruption and exception. A run that cannot reach its own code (the script process killed from outside) keeps `results.log` and the user data folder, which `run.json` names.
+- **Nothing of an unsuccessful run is deleted.** Only a clean PASS removes its own temporary user data folder; the copy of the game is always removed (it is a copy of the clean game, not a diagnostic).
+- **Only its own child is stopped, and only while it is running** (its handle has not exited), never by name or by a remembered process id.
+
+Run it sequentially, from a simple process tree, and never while another Electron or packaged application of this project is starting.

@@ -4,11 +4,17 @@
 // Nothing is published or installed; the user data folder is a temporary one (`--user-data-dir`), never the real application data.
 //
 // Usage: DS1TR_GOLDEN_GAME_SOURCE=<clean game copy> node apps/desktop/scripts/packagedStorageQa.mjs [<the unpacked app folder, or the Portable executable>]
+//
+// Run hygiene (docs/INTERNAL_QA.md, "Packaged QA runs"; qaRun.mjs): ONE run at a time (a lock file under .workspace/qa-runs/; a run that did not finish properly keeps it and the next run refuses to
+// start until a person has looked at the previous run folder), one log folder per run (.workspace/qa-runs/<runId>/: run.json, results.log, preserved/ with redacted copies of app.log and startup.log,
+// written BEFORE the temporary user data folder is touched), an overall time limit (DS1TR_QA_TIMEOUT_MS, default 20 minutes), and no deletion of anything from an unsuccessful run: its user data folder is
+// left where it is and named in run.json. Exit codes: 0 pass, 1 fail, 3 refused (lock held), 4 time limit, 5 interrupted or crashed.
 import { spawn } from 'node:child_process';
 import { cp, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { acquireRunLock, appendResultLine, createRunRecord, finishRunRecord, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..', '..', '..');
@@ -19,19 +25,72 @@ const { buildSettings, seedCodeForProfile } = await import(new URL('../../backen
 const { executableName, managedRoots } = await import(new URL('../../backend/dist/core/gameState.js', import.meta.url));
 
 const results = [];
-const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); };
+let runFolderPath = null;
+const check = (name, ok, detail = '') => {
+  results.push({ name, ok: Boolean(ok), detail });
+  const line = `${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`;
+  console.log(line);
+  if (runFolderPath) appendResultLine(runFolderPath, line);
+};
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const userData = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-'));
-const gameCopy = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-game-'));
-await cp(path.join(source, executableName), path.join(gameCopy, executableName));
-for (const managed of managedRoots) await cp(path.join(source, ...managed.split('/')), path.join(gameCopy, ...managed.split('/')), { recursive: true });
 // A folder (win-unpacked) or the path of a single executable (the Portable build).
 const executable = /\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (await readdir(unpacked)).find((name) => /\.exe$/iu.test(name) && !/uninstall|elevate/iu.test(name)));
+
+// One run at a time, before anything is created or copied.
+const qaRoot = path.join(repo, '.workspace', 'qa-runs');
+const runId = newRunId();
+const startedAt = new Date().toISOString();
+const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt });
+if (!lock.ok) {
+  console.error(refusalMessage(lock));
+  process.exit(3);
+}
+const { folder: runFolder } = await createRunRecord(qaRoot, runId, {
+  startedAt, mode: /\.exe$/iu.test(unpacked) ? 'single-executable' : 'unpacked-folder', executable: path.basename(executable), node: process.version, qaProcess: process.pid,
+});
+runFolderPath = runFolder;
+console.log(`QA run ${runId}; logs: ${runFolder}`);
+
+let userData = null;
+let gameCopy = null;
+/** The application process this run started (and only that one): it is stopped only while this process still holds the handle of a child that has not exited. */
+let currentChild = null;
+let concluded = false;
+/** Writes the end of the run once: the preserved logs first, then run.json, then the lock (only a normal PASS or FAIL releases it). Never deletes anything. */
+async function conclude(status, detail = {}) {
+  if (concluded) return;
+  concluded = true;
+  const preserved = userData ? await preserveLogs(userData, runFolder) : { saved: [], skipped: [] };
+  await finishRunRecord(runFolder, {
+    status, endedAt: new Date().toISOString(), checks: results.length, failed: results.filter((entry) => !entry.ok).length, preserved,
+    userDataFolder: userData ?? undefined, userDataKept: status !== 'passed', ...detail,
+  }).catch(() => undefined);
+  await lock.release(status);
+}
+async function abort(status, exitCode, why) {
+  console.error(`QA run ${status}: ${why}`);
+  if (currentChild && currentChild.exitCode === null && currentChild.signalCode === null) await stop(currentChild).catch(() => undefined);
+  await conclude(status, { reason: why });
+  process.exit(exitCode);
+}
+const timeoutMs = Number(process.env.DS1TR_QA_TIMEOUT_MS) > 0 ? Number(process.env.DS1TR_QA_TIMEOUT_MS) : 20 * 60 * 1000;
+setTimeout(() => { void abort('timeout', 4, `the time limit of ${timeoutMs} ms was reached`); }, timeoutMs).unref();
+process.on('SIGINT', () => { void abort('interrupted', 5, 'SIGINT'); });
+process.on('SIGTERM', () => { void abort('interrupted', 5, 'SIGTERM'); });
+process.on('uncaughtException', (error) => { void abort('crashed', 5, `uncaught exception: ${String(error).slice(0, 300)}`); });
+process.on('unhandledRejection', (error) => { void abort('crashed', 5, `unhandled rejection: ${String(error).slice(0, 300)}`); });
+
+userData = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-'));
+gameCopy = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-game-'));
+await finishRunRecord(runFolder, { userDataFolder: userData });
+await cp(path.join(source, executableName), path.join(gameCopy, executableName));
+for (const managed of managedRoots) await cp(path.join(source, ...managed.split('/')), path.join(gameCopy, ...managed.split('/')), { recursive: true });
 const debugPort = 9333 + Math.floor(Math.random() * 400);
 
 async function launch() {
   const child = spawn(executable, [`--user-data-dir=${userData}`, `--remote-debugging-port=${debugPort}`], { stdio: 'ignore', detached: false, windowsHide: false });
+  currentChild = child;
   for (let attempt = 0; attempt < 200; attempt += 1) {
     await sleep(500);
     try {
@@ -54,6 +113,8 @@ function evaluate(wsUrl, expression) {
 }
 
 async function stop(child) {
+  // Only the process this run started and only while it has not exited: a process id may be reused by Windows once the child is gone.
+  if (child.exitCode !== null || child.signalCode !== null) { await sleep(1500); return; }
   await new Promise((resolve) => { const killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); killer.on('exit', resolve); });
   await sleep(1500);
 }
@@ -165,10 +226,14 @@ try {
 } catch (error) {
   check('the QA run completed', false, String(error));
 } finally {
-  await rm(userData, { recursive: true, force: true }).catch(() => undefined);
+  // The game copy is only a copy of the clean game: it always goes. The user data folder (the application's own state, logs included) is deleted only after a clean PASS; otherwise it stays.
   await rm(gameCopy, { recursive: true, force: true }).catch(() => undefined);
 }
 const failed = results.filter((entry) => !entry.ok);
 console.log(failed.length === 0 ? `RESULT: PASS (${results.length} checks)` : `RESULT: FAIL (${failed.length} of ${results.length})`);
+const finalStatus = failed.length === 0 ? 'passed' : 'failed';
+await conclude(finalStatus);
+if (finalStatus === 'passed') await rm(userData, { recursive: true, force: true }).catch(() => undefined);
+else console.log(`The user data folder of this run was kept: ${userData}`);
 process.exitCode = failed.length === 0 ? 0 : 1;
 void stat;
