@@ -7,7 +7,7 @@
     "title": "Rota do solver",
     "close": "Fechar",
     "loading": "A carregar a rota do solver…",
-    "unavailable": "A rota do solver não está disponível para este mundo. Foi criado antes de a rota do solver existir, a respetiva pasta de execução já não existe ou a névoa estava desativada. Use «Regenerar ficheiros» para criar o mundo novamente.",
+    "unavailable": "A rota do solver não está disponível para este mundo. Foi criado antes de a rota do solver existir, a pasta deste mundo já não existe ou a névoa estava desativada. Use «Regenerar ficheiros» para criar o mundo novamente.",
     "warning": "Esta rota é um spoiler: indica para onde levam as portas de névoa e os objetos-chave.",
     "intro": "Esta é a rota exata que o solver usou para aceitar este mundo como possível de concluir. Siga-a no jogo; o primeiro passo que não for possível mostra onde o modelo do solver difere do jogo real.",
     "seedCode": "Código de semente",

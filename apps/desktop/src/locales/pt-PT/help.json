@@ -10,7 +10,7 @@
     "example": "Exemplo",
     "important": "Importante",
     "choices": "Escolhas",
-    "evidencePartial": "Baseado na forma como o próprio código do aleatorizador de névoa trata esta opção; o efeito exato no jogo não foi observado aqui.",
+    "evidencePartial": "Baseado na forma como o próprio código do randomizer de névoa trata esta opção; o efeito exato no jogo não foi observado aqui.",
     "selected": "Selecionada",
     "unavailable": "Não disponível",
     "jumpToSetting": "Ir para: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Defina «Substituição de bosses» como «Bosses ou inimigos comuns».",
     "needsNormalEnemiesMode": "Defina «Substituir inimigos comuns por» como «Apenas inimigos comuns» ou «Bosses ou inimigos comuns».",
     "customPoolActive": "Não disponível em conjunto com um conjunto de inimigos personalizado.",
-    "dlcWithFog": "O aleatorizador de névoa inclui sempre as zonas do DLC, por isso esta opção fica ativada enquanto ele estiver ativado.",
+    "dlcWithFog": "O randomizer de névoa inclui sempre as zonas do DLC, por isso esta opção fica ativada enquanto ele estiver ativado.",
     "warnKeysNeedWorldItems": "A colocação de chaves precisa de «Objetos espalhados pelo mapa»: ative-os, ou o mundo não pode ser criado.",
     "warnRandomStart": "Um início aleatório precisa de que as portas de névoa comuns ou as portas de névoa de boss sejam aleatorizadas."
   },
@@ -112,7 +112,7 @@
         "short": "Decide se as chaves que dão acesso às zonas são movidas.",
         "what": "As chaves são os objetos de que o jogo precisa para progredir (por exemplo a Chave da seção inferior, a Chave-mestra e o Brasão de Artorias). Os modos movem-nas para outros pontos de recolha do mapa e verificam o resultado, para que todas as zonas continuem alcançáveis e seja possível chegar ao Altar do Elo de Fogo.",
         "affects": "A colocação dos objetos-chave. A «Dificuldade dos objetos», a «Colocação da Urna do Lorde» e a «Colocação das Almas de Lorde» assentam nela.",
-        "limits": "Precisa de «Objetos espalhados pelo mapa». O «Race Mode +» tem sempre a dificuldade «Justa». Com o aleatorizador de névoa ativado, o «Race Mode +» é gerado como «Race Mode».",
+        "limits": "Precisa de «Objetos espalhados pelo mapa». O «Race Mode +» tem sempre a dificuldade «Justa». Com o randomizer de névoa ativado, o «Race Mode +» é gerado como «Race Mode».",
         "choices": {
           "vanilla": "Todas as chaves ficam onde o jogo as coloca.",
           "shuffled": "As chaves mudam para outros pontos de recolha; uma verificação de segurança mantém o mundo possível de concluir.",
@@ -124,13 +124,13 @@
         "short": "Move a Urna do Lorde para outro ponto de recolha.",
         "what": "A Urna do Lorde entra na baralhação das chaves: fica noutro ponto de recolha do mapa e Gwynevere entrega, em vez dela, outro objeto do conjunto. O Altar do Elo de Fogo continua a precisar da Urna do Lorde no inventário.",
         "affects": "A Urna do Lorde e a oferta de Gwynevere.",
-        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com as portas de névoa douradas do aleatorizador de névoa."
+        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com as portas de névoa douradas do randomizer de névoa."
       },
       "lordSouls": {
         "short": "Move as quatro Almas de Lorde para outros pontos de recolha.",
         "what": "As quatro Almas de Lorde (Berço do Caos, Nito, Seath e os Quatro Reis) entram na baralhação das chaves e podem ser encontradas noutro lugar. São recompensas de boss, por isso os combates em si ficam onde estão.",
         "affects": "Os pontos de recolha das Almas de Lorde e os objetos que lá ficam em vez delas.",
-        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com «Exigir Almas de Lorde» do aleatorizador de névoa."
+        "limits": "Precisa de uma «Colocação de chaves» diferente de «Original». Não tem relação com «Exigir Almas de Lorde» do randomizer de névoa."
       },
       "difficulty": {
         "short": "Com que força os bons objetos são mantidos afastados dos locais fáceis.",
@@ -404,15 +404,15 @@
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       },
       "majorPvp": {
-        "short": "Portas de névoa principais em locais que o aleatorizador de névoa marca como PvP.",
-        "what": "Nos dados do aleatorizador de névoa, algumas portas de névoa estão marcadas como portas PvP e algumas delas como principais (por exemplo, entre o Santuário do Elo de Fogo e o Burgo dos Mortos-vivos). Desativado, essas portas ficam onde estão e não são misturadas; ativado, participam na aleatorização como as outras portas.",
-        "affects": "As portas de névoa marcadas como PvP principais nos dados do aleatorizador de névoa.",
+        "short": "Portas de névoa principais em locais que o randomizer de névoa marca como PvP.",
+        "what": "Nos dados do randomizer de névoa, algumas portas de névoa estão marcadas como portas PvP e algumas delas como principais (por exemplo, entre o Santuário do Elo de Fogo e o Burgo dos Mortos-vivos). Desativado, essas portas ficam onde estão e não são misturadas; ativado, participam na aleatorização como as outras portas.",
+        "affects": "As portas de névoa marcadas como PvP principais nos dados do randomizer de névoa.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       },
       "minorPvp": {
-        "short": "Portas de névoa secundárias em locais que o aleatorizador de névoa marca como PvP.",
-        "what": "As restantes portas de névoa marcadas como portas PvP nos dados do aleatorizador de névoa. Desativado, ficam onde estão e não são misturadas; ativado, participam na aleatorização.",
-        "affects": "As portas de névoa marcadas como PvP secundárias nos dados do aleatorizador de névoa.",
+        "short": "Portas de névoa secundárias em locais que o randomizer de névoa marca como PvP.",
+        "what": "As restantes portas de névoa marcadas como portas PvP nos dados do randomizer de névoa. Desativado, ficam onde estão e não são misturadas; ativado, participam na aleatorização.",
+        "affects": "As portas de névoa marcadas como PvP secundárias nos dados do randomizer de névoa.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Altera os eventos do chão da arena do Berço do Caos.",
-        "what": "O aleatorizador de névoa substitui dois eventos do chão do mapa do Berço do Caos pelas suas próprias versões, para que o jogador não caia (o nome da opção no aleatorizador de névoa é No-Fall Bed of Chaos).",
+        "what": "O randomizer de névoa substitui dois eventos do chão do mapa do Berço do Caos pelas suas próprias versões, para que o jogador não caia (o nome da opção no randomizer de névoa é No-Fall Bed of Chaos).",
         "affects": "A arena do Berço do Caos.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       },
@@ -443,12 +443,12 @@
         "short": "A força dos inimigos e dos bosses acompanha a distância da zona ao início.",
         "what": "A vida e o dano dos inimigos e dos bosses de uma zona são ajustados consoante a distância a que essa zona fica do início, em comparação com o jogo original, pelo que uma zona que surge mais cedo é mais fácil e uma que surge mais tarde é mais difícil. As zonas que surgem cedo no jogo original não são tornadas mais fáceis.",
         "affects": "A força dos inimigos e dos bosses em todas as zonas.",
-        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Separada do «Ajuste da força dos inimigos» do aleatorizador de inimigos."
+        "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Separada do «Ajuste da força dos inimigos» do randomizer de inimigos."
       },
       "glitched": {
         "short": "O mundo pode exigir skips e glitches para ser concluído.",
-        "what": "As ligações que o aleatorizador de névoa marca como «difíceis» (skips e glitches) contam como utilizáveis quando verifica se o mundo pode ser concluído, pelo que um mundo pode só ser possível de concluir com eles.",
-        "affects": "Como o aleatorizador de névoa decide que um mundo pode ser concluído.",
+        "what": "As ligações que o randomizer de névoa marca como «difíceis» (skips e glitches) contam como utilizáveis quando verifica se o mundo pode ser concluído, pelo que um mundo pode só ser possível de concluir com eles.",
+        "affects": "Como o randomizer de névoa decide que um mundo pode ser concluído.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada. Sem ela, não se assume nenhum skip."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Remove a condição de «boss derrotado» para sair de uma arena de boss.",
-        "what": "Nos teletransportes que o aleatorizador de névoa cria para as saídas das arenas de boss, as duas flags que ligam a saída à derrota do boss são limpas. O objetivo da opção é permitir sair de uma arena de boss sem vencer o combate.",
+        "what": "Nos teletransportes que o randomizer de névoa cria para as saídas das arenas de boss, as duas flags que ligam a saída à derrota do boss são limpas. O objetivo da opção é permitir sair de uma arena de boss sem vencer o combate.",
         "affects": "As saídas das arenas de boss.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       },
       "gameLanguage": {
-        "short": "A pasta de idioma onde são escritas as mensagens extra do aleatorizador de névoa.",
-        "what": "O aleatorizador de névoa acrescenta algumas mensagens de evento ao jogo. São escritas na pasta de idioma que escolher aqui, por isso escolha o idioma em que o seu jogo funciona. Faz parte do mundo e do respetivo código de semente, e é independente do idioma desta aplicação.",
-        "affects": "Apenas as mensagens acrescentadas pelo aleatorizador de névoa.",
+        "short": "A pasta de idioma onde são escritas as mensagens extra do randomizer de névoa.",
+        "what": "O randomizer de névoa acrescenta algumas mensagens de evento ao jogo. São escritas na pasta de idioma que escolher aqui, por isso escolha o idioma em que o seu jogo funciona. Faz parte do mundo e do respetivo código de semente, e é independente do idioma desta aplicação.",
+        "affects": "Apenas as mensagens acrescentadas pelo randomizer de névoa.",
         "limits": "Precisa de «Aleatorização de passagens e névoa» ativada."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Inclui na aleatorização as zonas, inimigos, bosses e objetos do DLC.",
         "what": "Ativado: o conteúdo de Artorias of the Abyss participa na aleatorização. Desativado: as suas zonas, inimigos, bosses, objetos, mercadores e ofertas de NPC ficam de fora; o próprio DLC continua no seu jogo exatamente como está e apenas não é aleatorizado.",
         "affects": "Tudo o que pertence ao mapa do DLC.",
-        "limits": "Não pode ser desativada enquanto o aleatorizador de névoa estiver ativado: inclui sempre as zonas do DLC."
+        "limits": "Não pode ser desativada enquanto o randomizer de névoa estiver ativado: inclui sempre as zonas do DLC."
       },
       "spoiler": {
         "short": "Guarda um ficheiro de texto com a lista completa do que foi aleatorizado.",
-        "what": "Escreve um ficheiro de texto com cada objeto, inimigo, boss, oferta, drop e loja que foi alterado, e onde estava antes e depois. A folha de pistas funciona sem ele. O ficheiro pode ser lido no «Histórico de execuções».",
+        "what": "Escreve um ficheiro de texto com cada objeto, inimigo, boss, oferta, drop e loja que foi alterado, e onde estava antes e depois. A folha de pistas funciona sem ele. O ficheiro pode ser lido no «Histórico de mundos».",
         "affects": "Apenas se este ficheiro é guardado. Revela o mundo: abra-o só se quiser saber.",
-        "limits": "Não lista as ligações do aleatorizador de névoa."
+        "limits": "Não lista as ligações do randomizer de névoa."
       }
     }
   }

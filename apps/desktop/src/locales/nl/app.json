@@ -149,14 +149,14 @@
       "back": "Terug naar jouw spel",
       "differenceTitle": "Preset of Seedcode?",
       "presetTerm": "Preset",
-      "presetText": "Alleen instellingen. Een preset overnemen wijzigt de opties en maakt niets aan; elke generatie daarna maakt een nieuwe wereld met een nieuwe willekeurige seed.",
+      "presetText": "Alleen instellingen. Een preset overnemen wijzigt de opties en maakt niets aan; elke wereld die daarna wordt gegenereerd, krijgt een nieuwe willekeurige seed.",
       "seedTerm": "Seedcode",
       "seedText": "Eén exacte wereld: de instellingen en de seed samen. Een Seedcode laden zet de instellingen in de opties en genereert direct diezelfde wereld."
     },
     "transfer": {
       "title": "Instellingen delen",
       "note": "Zet instellingen als tekst over tussen computers, of deel en laad een exacte wereld met een Seedcode.",
-      "noSeed": "Een preset bevat nooit een seed, dus er kan nooit een bepaalde wereld mee worden nagemaakt. Gebruik daarvoor een Seedcode.",
+      "noSeed": "Een preset bevat nooit een seed, dus er kan nooit een bepaalde wereld mee opnieuw worden gemaakt. Gebruik daarvoor een Seedcode.",
       "textTitle": "Instellingen als tekst"
     },
     "seed": {

@@ -232,7 +232,7 @@
   },
   "rightCard": {
     "hintTitle": "Tipp",
-    "seedLabel": "Seedkód: {{seed}}"
+    "seedLabel": "Seed: {{seed}}"
   },
   "history": {}
 }

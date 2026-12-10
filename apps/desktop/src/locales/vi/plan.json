@@ -1,5 +1,5 @@
 {
-  "engines": { "combined": "Vật phẩm và kẻ địch", "fog": "Trình ngẫu nhiên hóa sương mù" },
+  "engines": { "combined": "Vật phẩm và kẻ địch", "fog": "Randomizer sương mù" },
   "modes": { "source": "mã nguồn", "executable": "chương trình", "missing": "thiếu" },
   "details": {
     "ready": "Đã phát hiện các tệp runtime đã đóng gói.",
@@ -17,7 +17,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Bố trí kẻ địch",
     "enemiesAndBosses": "Kẻ địch và boss",
-    "fogRandomizer": "Trình ngẫu nhiên hóa sương mù"
+    "fogRandomizer": "Randomizer sương mù"
   },
   "pools": { "worldItems": "vật phẩm trong thế giới game", "npcGifts": "quà của NPC", "enemyDrops": "vật rơi từ kẻ địch", "shops": "cửa hàng" },
   "values": {

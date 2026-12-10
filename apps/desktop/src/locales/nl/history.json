@@ -40,7 +40,7 @@
     "oldBody": "Te verwijderen items van oudere generatieprofielen: {{count}}, met hun diagnosebestanden. Werelden van het huidige profiel blijven staan.",
     "oldConfirm": "Items verwijderen: {{count}}",
     "protected": "De toegepaste wereld blijft behouden (items: {{count}}), omdat het spel die nu gebruikt en “Origineel spel herstellen” die mogelijk nodig heeft.",
-    "orphans": "Mappen die zijn achtergebleven na mislukte of onderbroken generaties worden ook verwijderd: {{count}}.",
+    "orphans": "Mappen die zijn achtergebleven na mislukte of onderbroken pogingen om een wereld te genereren, worden ook verwijderd: {{count}}.",
     "deleteTitle": "Deze wereld uit de geschiedenis verwijderen?",
     "deleteBody": "Dit item en de diagnosebestanden van deze ene wereld (pakket, spoilerbestand, hints) worden verwijderd. Andere werelden blijven ongemoeid.",
     "deleteConfirm": "Uit geschiedenis verwijderen",

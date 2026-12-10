@@ -29,7 +29,7 @@
     "masterSeed": "Semente mestra",
     "runId": "ID da execução",
     "package": "Pacote gerado (ficheiros / tamanho / hash da lista)",
-    "fog": "Aleatorizador de névoa",
+    "fog": "Randomizer de névoa",
     "timings": "Tempos das fases",
     "events": "Eventos do registo"
   },

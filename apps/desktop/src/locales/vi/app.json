@@ -4,7 +4,7 @@
     "tagline": "Ngẫu nhiên hóa vật phẩm, kẻ địch và cổng sương của Dark Souls Remastered."
   },
   "startupError": {
-    "text": "DS1 Multi Randomizer không khởi động được engine của mình. Hãy đóng rồi mở lại ứng dụng; nếu vẫn tiếp diễn, hãy tải lại ứng dụng.",
+    "text": "Không khởi động được engine của DS1 Multi Randomizer. Hãy đóng rồi mở lại ứng dụng; nếu vẫn tiếp diễn, hãy tải lại ứng dụng.",
     "details": "Chi tiết"
   },
   "sections": {
@@ -48,12 +48,12 @@
     "working": "Đang xử lý",
     "applying": "Đang áp dụng game đã ngẫu nhiên hóa",
     "restoring": "Đang khôi phục game gốc",
-    "preparingFog": "Đang chuẩn bị trình ngẫu nhiên hóa sương mù"
+    "preparingFog": "Đang chuẩn bị randomizer sương mù"
   },
   "progressAria": "Tiến độ",
   "generationFailed": {
     "title": "Không thể tạo thế giới",
-    "exhausted": "Các trình ngẫu nhiên hóa vật phẩm, kẻ địch và sương mù không tìm được cách sắp xếp khả thi sau tất cả các lần thử.",
+    "exhausted": "Các randomizer vật phẩm, kẻ địch và sương mù không tìm được cách sắp xếp khả thi sau tất cả các lần thử.",
     "hint": "Mỗi lần thử dùng một seed mới. Có thể thử lại, hoặc đổi cài đặt sương mù hay phần bố trí chìa khóa.",
     "worldKept": "Không thể tạo thế giới mới. Game đang được áp dụng hiện tại vẫn được giữ nguyên, không bị thay đổi.",
     "retry": "Thử lại"
@@ -150,11 +150,11 @@
       "presetTerm": "Preset",
       "presetText": "Chỉ gồm cài đặt. Áp dụng preset chỉ đổi các tùy chọn và không tạo ra gì; mỗi lần tạo sau đó đều ra một thế giới mới với seed ngẫu nhiên mới.",
       "seedTerm": "Mã seed",
-      "seedText": "Đúng một thế giới: gồm cả cài đặt lẫn seed. Tải mã seed sẽ đặt các cài đặt của nó vào tùy chọn và tạo ngay chính thế giới đó."
+      "seedText": "Đúng một thế giới: gồm cả cài đặt lẫn seed. Nhập mã seed sẽ đặt các cài đặt của nó vào tùy chọn và tạo ngay chính thế giới đó."
     },
     "transfer": {
       "title": "Chuyển cài đặt",
-      "note": "Chuyển cài đặt giữa các máy tính dưới dạng văn bản, hoặc chia sẻ và tải đúng một thế giới bằng mã seed.",
+      "note": "Chuyển cài đặt giữa các máy tính dưới dạng văn bản, hoặc chia sẻ và nhập đúng một thế giới bằng mã seed.",
       "noSeed": "Preset không bao giờ chứa seed nên không thể tạo lại một thế giới cụ thể. Hãy dùng mã seed cho việc đó.",
       "textTitle": "Cài đặt dạng văn bản"
     },
@@ -163,7 +163,7 @@
       "note": "Chia sẻ đúng một thế giới hoặc tạo lại thế giới đó.",
       "currentTitle": "Thế giới hiện tại",
       "none": "Chưa tạo thế giới nào. Sau khi tạo, mã seed của thế giới đó sẽ xuất hiện ở đây.",
-      "loadTitle": "Tải mã seed",
+      "loadTitle": "Nhập mã seed",
       "loadExplain": "Dán một mã. Các cài đặt của mã được đặt vào tùy chọn, và thế giới được tạo tự động (game gốc sẽ được khôi phục trước nếu cần).",
       "whatTitle": "Mã seed chứa gì",
       "whatText": "Hồ sơ tạo, seed chính và mọi cài đặt quyết định một thế giới. Mã không chứa ngôn ngữ của ứng dụng, thẻ nhóm đang mở hay thư mục game. Cùng một mã sẽ tạo ra cùng một thế giới với cùng một hồ sơ tạo."

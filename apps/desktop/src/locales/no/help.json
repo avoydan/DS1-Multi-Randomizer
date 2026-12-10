@@ -10,7 +10,7 @@
     "example": "Eksempel",
     "important": "Viktig",
     "choices": "Valg",
-    "evidencePartial": "Basert på hvordan koden til selve tåkerandomiseringen behandler dette alternativet; den nøyaktige effekten i spillet ble ikke observert her.",
+    "evidencePartial": "Basert på hvordan koden til selve tåkerandomizeren behandler dette alternativet; den nøyaktige effekten i spillet ble ikke observert her.",
     "selected": "Valgt",
     "unavailable": "Ikke tilgjengelig",
     "jumpToSetting": "Gå til: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Sett «Erstatning av bosser» til «Bosser eller vanlige fiender».",
     "needsNormalEnemiesMode": "Sett «Erstatt vanlige fiender med» til «Bare vanlige fiender» eller «Bosser eller vanlige fiender».",
     "customPoolActive": "Ikke tilgjengelig sammen med en egendefinert fiendepool.",
-    "dlcWithFog": "Tåkerandomiseringen tar alltid med DLC-områdene, så dette forblir slått på så lenge den er på.",
+    "dlcWithFog": "Tåkerandomizeren tar alltid med DLC-områdene, så dette forblir slått på så lenge den er på.",
     "warnKeysNeedWorldItems": "«Nøkkelplassering» krever «Gjenstander som ligger rundt om i spillet»: slå det på, ellers kan ikke verdenen lages.",
     "warnRandomStart": "En tilfeldig start krever at «Vanlige tåkeporter» eller «Tåkeporter til bosser» er slått på."
   },
@@ -112,7 +112,7 @@
         "short": "Bestemmer om nøklene som gir tilgang til nye områder, flyttes.",
         "what": "Nøkler er gjenstandene spillet trenger for å komme videre (for eksempel Basement Key, Master Key og Crest of Artorias). Modusene flytter dem til andre funnsteder i spillet og kontrollerer resultatet slik at alle områder forblir tilgjengelige og Firelink Altar kan nås.",
         "affects": "Plasseringen av nøkkelgjenstander. «Vanskelighetsgrad for gjenstander», «Plassering av Lordvessel» og «Plassering av Lord Soul» bygger på den.",
-        "limits": "Krever «Gjenstander som ligger rundt om i spillet». «Race Mode +» er alltid «Rettferdig». Med tåkerandomiseringen på lages «Race Mode +» som «Race Mode».",
+        "limits": "Krever «Gjenstander som ligger rundt om i spillet». «Race Mode +» er alltid «Rettferdig». Med tåkerandomizeren på lages «Race Mode +» som «Race Mode».",
         "choices": {
           "vanilla": "Hver nøkkel blir der spillet plasserer den.",
           "shuffled": "Nøkler flyttes til andre funnsteder; en sikkerhetskontroll holder verdenen mulig å fullføre.",
@@ -124,13 +124,13 @@
         "short": "Flytter Lordvessel til et annet funnsted.",
         "what": "Lordvessel blir med i nøkkelstokkingen: det ligger på et annet funnsted i spillet, og Gwynevere gir i stedet en annen gjenstand fra poolen. Firelink Altar krever fortsatt Lordvessel i inventaret.",
         "affects": "Lordvessel og gaven fra Gwynevere.",
-        "limits": "Krever en «Nøkkelplassering» annen enn «Original». Har ingenting med «Gylne Lordvessel-tåkeporter» i tåkerandomiseringen å gjøre."
+        "limits": "Krever en «Nøkkelplassering» annen enn «Original». Har ingenting med «Gylne Lordvessel-tåkeporter» i tåkerandomizeren å gjøre."
       },
       "lordSouls": {
         "short": "Flytter de fire Lord Souls til andre funnsteder.",
         "what": "De fire Lord Souls (Bed of Chaos, Nito, Seath og Four Kings) blir med i nøkkelstokkingen og kan finnes andre steder. De er bossbelønninger, så selve bosskampene blir der de er.",
         "affects": "Funnstedene til Lord Souls og gjenstandene som ligger der i stedet.",
-        "limits": "Krever en «Nøkkelplassering» annen enn «Original». Har ingenting med «Krev Lord Souls» i tåkerandomiseringen å gjøre."
+        "limits": "Krever en «Nøkkelplassering» annen enn «Original». Har ingenting med «Krev Lord Souls» i tåkerandomizeren å gjøre."
       },
       "difficulty": {
         "short": "Hvor sterkt gode gjenstander holdes unna enkle steder.",
@@ -404,15 +404,15 @@
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       },
       "majorPvp": {
-        "short": "Store tåkeporter på steder tåkerandomiseringen markerer som PvP.",
-        "what": "I dataene til tåkerandomiseringen er noen tåkeporter merket som PvP-porter, og noen av dem som store (for eksempel mellom Firelink Shrine og Undead Burg). Av blir disse portene stående og blandes ikke; på deltar de i randomiseringen som andre porter.",
-        "affects": "Tåkeporter merket som store PvP-porter i dataene til tåkerandomiseringen.",
+        "short": "Store tåkeporter på steder tåkerandomizeren markerer som PvP.",
+        "what": "I dataene til tåkerandomizeren er noen tåkeporter merket som PvP-porter, og noen av dem som store (for eksempel mellom Firelink Shrine og Undead Burg). Av blir disse portene stående og blandes ikke; på deltar de i randomiseringen som andre porter.",
+        "affects": "Tåkeporter merket som store PvP-porter i dataene til tåkerandomizeren.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       },
       "minorPvp": {
-        "short": "Små tåkeporter på steder tåkerandomiseringen markerer som PvP.",
-        "what": "De andre tåkeportene som er merket som PvP-porter i dataene til tåkerandomiseringen. Av blir de stående og blandes ikke; på deltar de i randomiseringen.",
-        "affects": "Tåkeporter merket som små PvP-porter i dataene til tåkerandomiseringen.",
+        "short": "Små tåkeporter på steder tåkerandomizeren markerer som PvP.",
+        "what": "De andre tåkeportene som er merket som PvP-porter i dataene til tåkerandomizeren. Av blir de stående og blandes ikke; på deltar de i randomiseringen.",
+        "affects": "Tåkeporter merket som små PvP-porter i dataene til tåkerandomizeren.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Endrer gulvhendelsene i arenaen til Bed of Chaos.",
-        "what": "Tåkerandomiseringen erstatter to gulvhendelser på kartet til Bed of Chaos med sine egne versjoner, så spilleren ikke faller (navnet på alternativet i tåkerandomiseringen er No-Fall Bed of Chaos).",
+        "what": "Tåkerandomizeren erstatter to gulvhendelser på kartet til Bed of Chaos med sine egne versjoner, så spilleren ikke faller (navnet på alternativet i tåkerandomizeren er No-Fall Bed of Chaos).",
         "affects": "Arenaen til Bed of Chaos.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       },
@@ -443,12 +443,12 @@
         "short": "Styrken til fiender og bosser følger hvor langt et område er fra starten.",
         "what": "Helsen og skaden til fiender og bosser i et område justeres etter hvor langt unna starten området havner sammenlignet med originalspillet, så et område som kommer tidligere, blir enklere og et som kommer senere, blir vanskeligere. Områder som kommer tidlig i originalspillet, gjøres ikke enklere.",
         "affects": "Styrken til fiender og bosser i hvert område.",
-        "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på. Atskilt fra «Skalering av fiendestyrke» i fienderandomiseringen."
+        "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på. Atskilt fra «Skalering av fiendestyrke» i fienderandomizeren."
       },
       "glitched": {
         "short": "Verdenen kan kreve skip og glitcher for å fullføres.",
-        "what": "Forbindelser som tåkerandomiseringen markerer som «hard» (skip og glitcher), regnes som brukbare når den kontrollerer at verdenen kan fullføres, så en verden kan være mulig å fullføre bare med dem.",
-        "affects": "Hvordan tåkerandomiseringen avgjør at en verden kan fullføres.",
+        "what": "Forbindelser som tåkerandomizeren markerer som «hard» (skip og glitcher), regnes som brukbare når den kontrollerer at verdenen kan fullføres, så en verden kan være mulig å fullføre bare med dem.",
+        "affects": "Hvordan tåkerandomizeren avgjør at en verden kan fullføres.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på. Uten det forutsettes ingen skip."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Fjerner vilkåret «boss beseiret» for å forlate en bossarena.",
-        "what": "I teleporteringene som tåkerandomiseringen lager for utgangene fra bossarenaer, fjernes de to flaggene som knytter det å forlate arenaen til å beseire bossen. Målet med alternativet er å gjøre det mulig å forlate en bossarena uten å vinne kampen.",
+        "what": "I teleporteringene som tåkerandomizeren lager for utgangene fra bossarenaer, fjernes de to flaggene som knytter det å forlate arenaen til å beseire bossen. Målet med alternativet er å gjøre det mulig å forlate en bossarena uten å vinne kampen.",
         "affects": "Utganger fra bossarenaer.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       },
       "gameLanguage": {
-        "short": "Språkmappen som de ekstra meldingene fra tåkerandomiseringen skrives til.",
-        "what": "Tåkerandomiseringen legger til noen hendelsesmeldinger i spillet. De skrives til språkmappen som velges her, så velg språket spillet kjører på. Det er en del av verdenen og seedkoden, og er atskilt fra språket i denne appen.",
-        "affects": "Bare meldingene som tåkerandomiseringen legger til.",
+        "short": "Språkmappen som de ekstra meldingene fra tåkerandomizeren skrives til.",
+        "what": "Tåkerandomizeren legger til noen hendelsesmeldinger i spillet. De skrives til språkmappen som velges her, så velg språket spillet kjører på. Det er en del av verdenen og seedkoden, og er atskilt fra språket i denne appen.",
+        "affects": "Bare meldingene som tåkerandomizeren legger til.",
         "limits": "Krever at «Overgangs- og tåkerandomisering» er slått på."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Tar med DLC-områder, fiender, bosser og gjenstander i randomiseringen.",
         "what": "På: innholdet fra Artorias of the Abyss deltar i randomiseringen. Av: områdene, fiendene, bossene, gjenstandene, kjøpmennene og NPC-gavene utelates; selve DLC-en blir i spillet akkurat som den er og blir bare ikke randomisert.",
         "affects": "Alt som hører til DLC-kartet.",
-        "limits": "Kan ikke slås av mens tåkerandomiseringen er på: den tar alltid med DLC-områdene."
+        "limits": "Kan ikke slås av mens tåkerandomizeren er på: den tar alltid med DLC-områdene."
       },
       "spoiler": {
         "short": "Lagrer en tekstfil med hele listen over hva som ble randomisert.",
-        "what": "Skriver en tekstfil med hver gjenstand, fiende, boss, gave, dropp og butikk som ble endret, og hvor den var før og etter. «Hintark» fungerer uten den. Filen kan leses i «Historikk over kjøringer».",
+        "what": "Skriver en tekstfil med hver gjenstand, fiende, boss, gave, dropp og butikk som ble endret, og hvor den var før og etter. «Hintark» fungerer uten den. Filen kan leses i «Historikk over verdener».",
         "affects": "Bare om denne filen lagres. Den avslører verdenen: åpne den bare hvis du vil vite resultatet.",
-        "limits": "Den viser ikke forbindelsene til tåkerandomiseringen."
+        "limits": "Den viser ikke forbindelsene til tåkerandomizeren."
       }
     }
   }

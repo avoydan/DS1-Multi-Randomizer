@@ -1,7 +1,7 @@
 {
   "engines": {
     "combined": "Objetos e inimigos",
-    "fog": "Aleatorizador de névoa"
+    "fog": "Randomizer de névoa"
   },
   "modes": {
     "source": "código-fonte",
@@ -24,7 +24,7 @@
     "laundromat": "Laundromat Mixup",
     "enemyPlacement": "Colocação de inimigos",
     "enemiesAndBosses": "Inimigos e bosses",
-    "fogRandomizer": "Aleatorizador de névoa"
+    "fogRandomizer": "Randomizer de névoa"
   },
   "pools": {
     "worldItems": "objetos do mapa",

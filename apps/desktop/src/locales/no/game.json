@@ -9,7 +9,7 @@
   },
   "problem": {
     "notComplete": "Denne mappen ser ikke ut som en komplett installasjon av Dark Souls Remastered. Sjekk etter feil i spillfilene i Steam, eller velg en annen mappe.",
-    "notVerified": "Dark Souls Remastered kunne ikke verifiseres. Hvis det er brukt andre randomiseringsverktøy på spillet, sjekk etter feil i spillfilene i Steam og prøv igjen.",
+    "notVerified": "Dark Souls Remastered kunne ikke verifiseres. Hvis det er brukt andre randomizere på spillet, sjekk etter feil i spillfilene i Steam og prøv igjen.",
     "cannotCheck": "Dark Souls Remastered kunne ikke sjekkes. Start appen på nytt og prøv igjen.",
     "invalid": "Denne mappen ser ikke ut som Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered blir sjekket.",
@@ -25,11 +25,11 @@
   "browse": "Bla gjennom",
   "useFolder": "Bruk denne mappen",
   "components": {
-    "checking": "Sjekker randomiseringsmotorene…",
-    "preparing": "Klargjør randomiseringsmotorene…",
-    "ready": "Alle randomiseringsmotorer klare",
+    "checking": "Sjekker randomizerne…",
+    "preparing": "Klargjør randomizerne…",
+    "ready": "Alle randomizerne er klare",
     "readyNote": "Alle nødvendige komponenter er tilgjengelige.",
-    "attention": "Randomiseringsmotorene krever oppmerksomhet",
+    "attention": "Randomizerne krever oppmerksomhet",
     "retry": "Prøv på nytt"
   }
 }

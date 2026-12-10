@@ -17,7 +17,7 @@
     "apply": "Importar preset",
     "exported": "Preset exportado. Copie o texto para partilhar estas definições.",
     "applied": "Preset importado. Reveja as definições e clique em «Gerar mundo».",
-    "resetDone": "Definições repostas para os valores predefinidos.",
+    "resetDone": "Definições repostas para os valores recomendados.",
     "problemsLead": "Não foi possível importar o preset. Detalhes técnicos (em inglês):"
   },
   "state": {
@@ -48,12 +48,12 @@
     "working": "A trabalhar",
     "applying": "A aplicar o jogo aleatorizado",
     "restoring": "A restaurar o jogo original",
-    "preparingFog": "A preparar o aleatorizador de névoa"
+    "preparingFog": "A preparar o randomizer de névoa"
   },
   "progressAria": "Progresso",
   "generationFailed": {
     "title": "Não foi possível criar o mundo",
-    "exhausted": "Os aleatorizadores de objetos, inimigos e névoa não encontraram uma disposição funcional depois de todas as tentativas.",
+    "exhausted": "Os randomizers de objetos, inimigos e névoa não encontraram uma disposição funcional depois de todas as tentativas.",
     "hint": "Cada tentativa usa uma nova semente. Pode tentar novamente ou alterar as definições da névoa ou a colocação de chaves.",
     "worldKept": "Não foi possível criar o novo mundo. O jogo que está aplicado neste momento ficou inalterado.",
     "retry": "Tentar novamente"

@@ -230,7 +230,7 @@
   },
   "rightCard": {
     "hintTitle": "提示",
-    "seedLabel": "种子码：{{seed}}"
+    "seedLabel": "种子：{{seed}}"
   },
   "history": {}
 }

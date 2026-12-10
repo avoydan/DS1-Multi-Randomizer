@@ -70,7 +70,7 @@ async function load(query, width, lang) {
 const failuresOf = (snapshot) => {
   const found = [];
   if (snapshot.hOverflow) found.push(`horizontal overflow ${snapshot.docW}>${snapshot.clientW}`);
-  for (const [name, list] of [['clipped', snapshot.clipped], ['offscreen', snapshot.offscreen], ['overlap', snapshot.overlaps], ['tiny', snapshot.tooSmall]]) for (const item of list) found.push(`${name}: ${item}`);
+  for (const [name, list] of [['clipped', snapshot.clipped], ['offscreen', snapshot.offscreen], ['overlap', snapshot.overlaps], ['tiny', snapshot.tooSmall], ['name-split', snapshot.brokenNames ?? []], ['stacked-button', snapshot.tallButtons ?? []]]) for (const item of list) found.push(`${name}: ${item}`);
   return found;
 };
 
@@ -122,6 +122,14 @@ try {
         entry.history[name] = await evaluate('window.__qa.snapshot()');
         for (const message of failuresOf(entry.history[name])) fail(`${where} history ${name}`, message);
         if (shots.has(lang) && width === 1266) { await evaluate(`document.querySelector('.history')?.scrollIntoView({ block: 'start' })`); await sleep(200); await shoot(`${lang}-history-${name}-${width}.png`); }
+      }
+      // readiness failures: the Retry button sits in a narrow grid column next to a long text
+      entry.readiness = {};
+      for (const [name, query] of [['missing', 'phase=ready&components=missing'], ['data-failed', 'phase=ready&components=data-failed'], ['blocked', 'phase=blocked']]) {
+        await load(query, width, lang);
+        entry.readiness[name] = await evaluate('window.__qa.snapshot()');
+        for (const message of failuresOf(entry.readiness[name])) fail(`${where} readiness ${name}`, message);
+        if (shots.has(lang) && width === 1266) await shoot(`${lang}-readiness-${name}-${width}.png`);
       }
       await load('phase=applied', width, lang);
 

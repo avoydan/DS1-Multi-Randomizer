@@ -10,7 +10,7 @@
     "example": "Ejemplo",
     "important": "Importante",
     "choices": "Valores posibles",
-    "evidencePartial": "Basado en cómo trata esta opción el propio código del aleatorizador de niebla; el efecto exacto en el juego no se observó aquí.",
+    "evidencePartial": "Basado en cómo trata esta opción el propio código del randomizer de niebla; el efecto exacto en el juego no se observó aquí.",
     "selected": "Seleccionado",
     "unavailable": "No disponible",
     "jumpToSetting": "Ir a: {{setting}}"
@@ -34,7 +34,7 @@
     "needsBossBothMode": "Pon “Reemplazo de jefes” en “Jefes o enemigos comunes”.",
     "needsNormalEnemiesMode": "Pon “Reemplazar enemigos comunes por” en “Solo enemigos comunes” o en “Jefes o enemigos comunes”.",
     "customPoolActive": "No está disponible junto con un conjunto personalizado de enemigos.",
-    "dlcWithFog": "El aleatorizador de niebla siempre incluye las zonas del DLC, así que esta opción se mantiene activada mientras el aleatorizador de niebla lo esté.",
+    "dlcWithFog": "El randomizer de niebla siempre incluye las zonas del DLC, así que esta opción se mantiene activada mientras el randomizer de niebla lo esté.",
     "warnKeysNeedWorldItems": "“Colocación de llaves” necesita “Objetos del mapa”: actívala o no se podrá crear el mundo.",
     "warnRandomStart": "Un inicio aleatorio necesita que se aleatoricen las puertas de niebla comunes o las de jefes."
   },
@@ -48,8 +48,8 @@
       },
       "worldItems": {
         "short": "Mezcla lo que hay en el suelo, en cofres y en cadáveres.",
-        "what": "El contenido de los puntos de recogida de objetos repartidos por los mapas (lo que recoges del suelo, de cofres y de cadáveres) se mezcla entre esos lugares, así que el objeto que encuentras en un sitio normalmente no es el que el juego original pone ahí.",
-        "affects": "Todos los puntos de recogida del mapa, salvo aquellos de los que depende la historia (esos se quedan donde están, salvo con una “Colocación de llaves” distinta de “Original”). No cambia lo que dan los NPC, lo que sueltan los enemigos ni lo que venden las tiendas: eso tiene sus propias opciones.",
+        "what": "Los objetos repartidos por los mapas (lo que recoges del suelo, de cofres y de cadáveres) se mezclan entre los lugares donde están, así que el objeto que encuentras en un sitio normalmente no es el que el juego original pone ahí.",
+        "affects": "Todos los objetos del mapa, salvo aquellos de los que depende la historia (esos se quedan donde están, salvo con una “Colocación de llaves” distinta de “Original”). No cambia lo que dan los NPC, lo que sueltan los enemigos ni lo que venden las tiendas: eso tiene sus propias opciones.",
         "limits": "“Colocación de llaves”, “Separar conjuntos de armadura” y las opciones de almas necesitan esta opción.",
         "example": "Las Calaveras seductoras que hay en la Parroquia de los no muertos pueden aparecer, en cambio, en los Archivos del Duque."
       },
@@ -110,27 +110,27 @@
       },
       "keyPlacement": {
         "short": "Decide si se mueven las llaves que abren el mundo.",
-        "what": "Las llaves son los objetos que el mundo necesita para avanzar (por ejemplo, la Llave del sótano, la Llave maestra y el Emblema de Artorias). Los modos las mueven a otros puntos de recogida del mapa y comprueban el resultado para que todas las zonas sigan siendo accesibles y se pueda llegar al Altar del Enlace del Fuego.",
+        "what": "Las llaves son los objetos que el mundo necesita para avanzar (por ejemplo, la Llave del sótano, la Llave maestra y el Emblema de Artorias). Los modos las mueven a otros lugares del mapa y comprueban el resultado para que todas las zonas sigan siendo accesibles y se pueda llegar al Altar del Enlace del Fuego.",
         "affects": "La colocación de los objetos clave. “Dificultad de objetos”, “Colocación de la Vasija del Señor” y “Colocación de Almas de Señor” se apoyan en ella.",
-        "limits": "Necesita “Objetos del mapa”. “Race Mode +” siempre es “Justa”. Con el aleatorizador de niebla activado, “Race Mode +” se genera como “Race Mode”.",
+        "limits": "Necesita “Objetos del mapa”. “Race Mode +” siempre es “Justa”. Con el randomizer de niebla activado, “Race Mode +” se genera como “Race Mode”.",
         "choices": {
           "vanilla": "Todas las llaves se quedan donde las pone el juego.",
-          "shuffled": "Las llaves pasan a otros puntos de recogida; una comprobación de seguridad mantiene el mundo completable.",
+          "shuffled": "Las llaves pasan a otros lugares; una comprobación de seguridad mantiene el mundo completable.",
           "race": "Como “Mezclada”, pero las llaves y las brasas solo están en recompensas de jefe, cofres y los lugares donde normalmente están las llaves. Buena para carreras.",
           "race-plus": "Como “Race Mode”, pero el mundo puede requerir skips y glitches (el Capra skip, el Seal skip…); sin ellos puedes quedarte bloqueado."
         }
       },
       "lordvessel": {
-        "short": "Mueve la Vasija del Señor a otro punto de recogida.",
-        "what": "La Vasija del Señor entra en el reparto de llaves: está en otro punto de recogida del mapa y Gwynevere entrega en su lugar otro objeto del conjunto. El Altar del Enlace del Fuego sigue necesitando la Vasija del Señor en tu inventario.",
+        "short": "Mueve la Vasija del Señor a otro lugar.",
+        "what": "La Vasija del Señor entra en el reparto de llaves: está en otro sitio del mapa y Gwynevere entrega en su lugar otro objeto del conjunto. El Altar del Enlace del Fuego sigue necesitando la Vasija del Señor en tu inventario.",
         "affects": "La Vasija del Señor y el regalo de Gwynevere.",
-        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con las puertas de niebla doradas del aleatorizador de niebla."
+        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con las puertas de niebla doradas del randomizer de niebla."
       },
       "lordSouls": {
-        "short": "Mueve las cuatro Almas de Señor a otros puntos de recogida.",
+        "short": "Mueve las cuatro Almas de Señor a otros lugares.",
         "what": "Las cuatro Almas de Señor (Lecho del caos, Nito, Seath el Descamado y los Cuatro Reyes) entran en el reparto de llaves y pueden encontrarse en otro sitio. Son recompensas de jefe, así que los combates contra los jefes se quedan donde están.",
-        "affects": "Los puntos de recogida de las Almas de Señor y los objetos que están allí en su lugar.",
-        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con “Exigir Almas de Señor” del aleatorizador de niebla."
+        "affects": "Los lugares de las Almas de Señor y los objetos que las sustituyen allí.",
+        "limits": "Necesita una “Colocación de llaves” distinta de “Original”. No tiene relación con “Exigir Almas de Señor” del randomizer de niebla."
       },
       "difficulty": {
         "short": "Cuánto se mantienen los buenos objetos fuera de los lugares fáciles.",
@@ -404,15 +404,15 @@
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       },
       "majorPvp": {
-        "short": "Puertas de niebla principales en lugares que el aleatorizador de niebla marca como PvP.",
-        "what": "En los datos del aleatorizador de niebla algunas puertas de niebla están etiquetadas como puertas PvP, y algunas de ellas como principales (por ejemplo, entre el Santuario del Enlace del Fuego y el Burgo de los no muertos). Desactivada, esas puertas se quedan donde están y no se mezclan; activada, participan en la aleatorización como las demás puertas.",
-        "affects": "Las puertas de niebla etiquetadas como PvP principales en los datos del aleatorizador de niebla.",
+        "short": "Puertas de niebla principales en lugares que el randomizer de niebla marca como PvP.",
+        "what": "En los datos del randomizer de niebla algunas puertas de niebla están etiquetadas como puertas PvP, y algunas de ellas como principales (por ejemplo, entre el Santuario del Enlace del Fuego y el Burgo de los no muertos). Desactivada, esas puertas se quedan donde están y no se mezclan; activada, participan en la aleatorización como las demás puertas.",
+        "affects": "Las puertas de niebla etiquetadas como PvP principales en los datos del randomizer de niebla.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       },
       "minorPvp": {
-        "short": "Puertas de niebla secundarias en lugares que el aleatorizador de niebla marca como PvP.",
-        "what": "Las demás puertas de niebla etiquetadas como puertas PvP en los datos del aleatorizador de niebla. Desactivada, se quedan donde están y no se mezclan; activada, participan en la aleatorización.",
-        "affects": "Las puertas de niebla etiquetadas como PvP secundarias en los datos del aleatorizador de niebla.",
+        "short": "Puertas de niebla secundarias en lugares que el randomizer de niebla marca como PvP.",
+        "what": "Las demás puertas de niebla etiquetadas como puertas PvP en los datos del randomizer de niebla. Desactivada, se quedan donde están y no se mezclan; activada, participan en la aleatorización.",
+        "affects": "Las puertas de niebla etiquetadas como PvP secundarias en los datos del randomizer de niebla.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       },
       "lordvesselGates": {
@@ -435,7 +435,7 @@
       },
       "noFall": {
         "short": "Cambia los eventos del suelo de la arena del Lecho del caos.",
-        "what": "El aleatorizador de niebla sustituye dos eventos del suelo del mapa del Lecho del caos por versiones propias, de modo que el jugador no cae (en el aleatorizador de niebla la opción se llama “No-Fall Bed of Chaos”).",
+        "what": "El randomizer de niebla sustituye dos eventos del suelo del mapa del Lecho del caos por versiones propias, de modo que el jugador no cae (en el randomizer de niebla la opción se llama “No-Fall Bed of Chaos”).",
         "affects": "La arena del Lecho del caos.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       },
@@ -443,12 +443,12 @@
         "short": "La fuerza de enemigos y jefes sigue la distancia de una zona al inicio.",
         "what": "La vida y el daño de los enemigos y jefes de una zona se ajustan según lo lejos del inicio que acaba esa zona en comparación con el juego original, de modo que una zona que llega antes es más fácil y una que llega después es más difícil. Las zonas que llegan pronto en el juego original no se vuelven más fáciles.",
         "affects": "La fuerza de enemigos y jefes en todas las zonas.",
-        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. Es independiente de “Escalado de la fuerza de enemigos” del aleatorizador de enemigos."
+        "limits": "Necesita “Aleatorización de conexiones y niebla” activada. Es independiente de “Escalado de la fuerza de enemigos” del randomizer de enemigos."
       },
       "glitched": {
         "short": "Puede que haga falta usar skips y glitches para completar el mundo.",
-        "what": "Las conexiones que el aleatorizador de niebla marca como “difíciles” (skips y glitches) cuentan como utilizables cuando comprueba que el mundo se puede completar, de modo que un mundo puede ser completable solo con ellas.",
-        "affects": "Cómo decide el aleatorizador de niebla que un mundo es completable.",
+        "what": "Las conexiones que el randomizer de niebla marca como “difíciles” (skips y glitches) cuentan como utilizables cuando comprueba que el mundo se puede completar, de modo que un mundo puede ser completable solo con ellas.",
+        "affects": "Cómo decide el randomizer de niebla que un mundo es completable.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada. Sin ella no se supone ningún skip."
       },
       "requireLordSouls": {
@@ -459,14 +459,14 @@
       },
       "pacifist": {
         "short": "Quita la condición de “jefe derrotado” para salir de una arena de jefe.",
-        "what": "En los teletransportes que el aleatorizador de niebla crea para las salidas de las arenas de jefe se borran los dos indicadores de evento que ligan la salida a derrotar al jefe. El objetivo de la opción es permitir salir de una arena de jefe sin ganar el combate.",
+        "what": "En los teletransportes que el randomizer de niebla crea para las salidas de las arenas de jefe se borran los dos indicadores de evento que ligan la salida a derrotar al jefe. El objetivo de la opción es permitir salir de una arena de jefe sin ganar el combate.",
         "affects": "Las salidas de las arenas de jefe.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       },
       "gameLanguage": {
-        "short": "La carpeta de idioma en la que se escriben los mensajes adicionales del aleatorizador de niebla.",
-        "what": "El aleatorizador de niebla añade algunos mensajes de evento al juego. Se escriben en la carpeta de idioma que elijas aquí, así que elige el idioma en el que ejecutas el juego. Forma parte del mundo y de su código de semilla, y es independiente del idioma de esta app.",
-        "affects": "Solo los mensajes que añade el aleatorizador de niebla.",
+        "short": "La carpeta de idioma en la que se escriben los mensajes adicionales del randomizer de niebla.",
+        "what": "El randomizer de niebla añade algunos mensajes de evento al juego. Se escriben en la carpeta de idioma que elijas aquí, así que elige el idioma en el que ejecutas el juego. Forma parte del mundo y de su código de semilla, y es independiente del idioma de esta app.",
+        "affects": "Solo los mensajes que añade el randomizer de niebla.",
         "limits": "Necesita “Aleatorización de conexiones y niebla” activada."
       }
     },
@@ -475,13 +475,13 @@
         "short": "Incluye en la aleatorización las zonas, enemigos, jefes y objetos del DLC.",
         "what": "Activada: el contenido de Artorias of the Abyss participa en la aleatorización. Desactivada: sus zonas, enemigos, jefes, objetos, mercaderes y regalos de NPC se dejan fuera; el DLC en sí se queda en tu juego exactamente como está y simplemente no se aleatoriza.",
         "affects": "Cada elemento que pertenece al mapa del DLC.",
-        "limits": "No se puede desactivar mientras el aleatorizador de niebla esté activado: siempre incluye las zonas del DLC."
+        "limits": "No se puede desactivar mientras el randomizer de niebla esté activado: siempre incluye las zonas del DLC."
       },
       "spoiler": {
         "short": "Guarda un archivo de texto con la lista completa de lo que se aleatorizó.",
         "what": "Escribe un archivo de texto con todos los objetos, enemigos, jefes, regalos, botines y tiendas que se cambiaron, y dónde estaban antes y después. La “Hoja de pistas” funciona sin él. Puedes leer el archivo en el “Historial de mundos”.",
         "affects": "Solo si se guarda este archivo. Revela el mundo: ábrelo solo si quieres saberlo.",
-        "limits": "No incluye las conexiones del aleatorizador de niebla."
+        "limits": "No incluye las conexiones del randomizer de niebla."
       }
     }
   }

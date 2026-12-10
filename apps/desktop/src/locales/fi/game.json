@@ -9,7 +9,7 @@
   },
   "problem": {
     "notComplete": "Tämä kansio ei näytä täydelliseltä Dark Souls Remastered -asennukselta. Tarkista pelitiedostojen eheys Steam-ohjelmassa tai valitse toinen kansio.",
-    "notVerified": "Dark Souls Remastered -peliä ei voitu varmentaa. Jos pelissä on käytetty muita satunnaistimia, tarkista pelitiedostojen eheys Steam-ohjelmassa ja yritä uudelleen.",
+    "notVerified": "Dark Souls Remastered -peliä ei voitu varmentaa. Jos pelissä on käytetty muita randomizereita, tarkista pelitiedostojen eheys Steam-ohjelmassa ja yritä uudelleen.",
     "cannotCheck": "Dark Souls Remastered -peliä ei voitu tarkistaa. Käynnistä ohjelma uudelleen ja yritä sitten uudestaan.",
     "invalid": "Tämä kansio ei näytä Dark Souls Remastered -pelin kansiolta.",
     "no-snapshot": "Dark Souls Remastered -peliä tarkistetaan.",
@@ -25,11 +25,11 @@
   "browse": "Selaa",
   "useFolder": "Käytä tätä kansiota",
   "components": {
-    "checking": "Tarkistetaan satunnaistimia…",
-    "preparing": "Valmistellaan satunnaistimia…",
-    "ready": "Kaikki satunnaistimet valmiina",
+    "checking": "Tarkistetaan randomizereita…",
+    "preparing": "Valmistellaan randomizereita…",
+    "ready": "Kaikki randomizerit valmiina",
     "readyNote": "Kaikki tarvittavat osat ovat käytettävissä.",
-    "attention": "Satunnaistimet vaativat huomiota",
+    "attention": "Randomizerit vaativat huomiota",
     "retry": "Yritä uudelleen"
   }
 }

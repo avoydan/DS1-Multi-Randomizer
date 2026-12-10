@@ -26,7 +26,7 @@
     "masterSeed": "Seed chính",
     "runId": "ID lần tạo",
     "package": "Gói đã tạo (số tệp / dung lượng / hash danh sách)",
-    "fog": "Trình ngẫu nhiên hóa sương mù",
+    "fog": "Randomizer sương mù",
     "timings": "Thời gian từng giai đoạn",
     "events": "Sự kiện nhật ký"
   },

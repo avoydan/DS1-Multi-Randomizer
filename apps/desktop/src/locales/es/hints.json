@@ -29,7 +29,7 @@
     "items": "Objetos",
     "enemies": "Enemigos",
     "bosses": "Jefes",
-    "fog": "Aleatorizador de niebla",
+    "fog": "Randomizer de niebla",
     "keyPlacement": "Colocación de llaves",
     "itemDifficulty": "Dificultad de objetos",
     "soulItems": "Almas como objetos",
@@ -43,7 +43,7 @@
   "where": {
     "world": {
       "broad": "en “{{area}}”",
-      "exact": "“{{area}}”, en el punto de recogida donde está “{{former}}” en el juego original"
+      "exact": "“{{area}}”, en el lugar donde está “{{former}}” en el juego original"
     },
     "boss": {
       "broad": "como recompensa de jefe",

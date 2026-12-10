@@ -59,6 +59,7 @@ Choose one natural word per language, put it in the language's term sheet (`.wor
 | Fair / Unfair / Very unfair | Item difficulty levels of the item randomizer. |
 | retired generator profile | A generator version (v1, v2) that no longer exists in 1.0.0 (section 8). |
 | readiness ("All randomizers ready") | One global status for the item, enemy and fog engines, not for Dark Souls itself. |
+| randomizer (the item, enemy and fog tools) | **Default: the recognisable loanword `randomizer`**, written the way the language writes foreign nouns (inflected only where that reads naturally: es/pt-PT *randomizer(s)*, fi *randomizer* + case endings, sv *randomizern* / *randomizers*, no *randomizeren*, vi *trình randomizer*). The product name already shows "Randomizer", so a native coinage next to it makes two words for one thing; players of Dark Souls know the loanword from the community tools. A native word is kept only where it is already established and is the same word the community uses: hu *randomizáló*, cs *randomizér* (decision 2026-12-10, `I18N.md` section 14). Never mix the loanword and a native word in one language. |
 | pickup / spot / slot | A pickup is an item lying in the world (or a gift, drop, shop good) that the item randomizer can change; a spot or slot is a place that holds one. Pick two plain words and keep them apart. |
 | key, key item, progression item | Keys are the items the world needs to progress (Basement Key, Master Key, Crest of Artorias, Lordvessel, Lord Souls ...). "Progression" means the safety logic that keeps every area reachable. |
 | boss arena, roaming boss | An arena is where a boss fight happens; a roaming boss walks around outside a boss room. |
@@ -89,6 +90,8 @@ Layout is part of the translation. Texts in these places have a length budget; a
 | Chips | `common.chips.*` | ≤ 14 / ≤ 6 |
 | Header tagline | `app.header.tagline` | one line at 1266 px (checked by the sweep) |
 | Option labels | `settings.*.label` | wrap to two lines at most (about 44) |
+| Seed pill label (main card) | `app.rightCard.seedLabel` | as short as the word for "seed" allows (`Seed: {{seed}}` in languages that say *seed*; uk *Сід*, zh *种子* / *種子*): the pill shows a shortened Seed Code (`DS1TR1-…`) and **truncates by design** with an ellipsis (full code in the tooltip and the copy button), so a long label pushes the `DS1TR1-` prefix out of view |
+| Readiness-row buttons (`Try again`, `Change game folder`, `Use this folder`) | `game.components.retry` `game.changeFolder` `game.useFolder` | one word per line is fine; the button may wrap to **two** lines, never three, and a product name (`Remastered`) is never cut in the middle (the text column has a 78 px floor, `styles.css` `.readiness-row`; the sweep flags `name-split` and `stacked-button`) |
 
 Full sentences (`app.state.*`, notices, help texts) have no budget; they wrap. English itself is already over the budget in `app.run.restoreShared` (31 characters): keep the action pair if you can, shorten otherwise.
 

@@ -9,7 +9,7 @@
   },
   "problem": {
     "notComplete": "Esta pasta não parece ser uma instalação completa do Dark Souls Remastered. Verifique a integridade dos ficheiros do jogo no Steam ou escolha outra pasta.",
-    "notVerified": "Não foi possível verificar o Dark Souls Remastered. Se usou outros aleatorizadores nele, verifique a integridade dos ficheiros do jogo no Steam e tente novamente.",
+    "notVerified": "Não foi possível verificar o Dark Souls Remastered. Se usou outros randomizers nele, verifique a integridade dos ficheiros do jogo no Steam e tente novamente.",
     "cannotCheck": "Não foi possível verificar o Dark Souls Remastered. Reinicie a aplicação e tente novamente.",
     "invalid": "Esta pasta não parece ser o Dark Souls Remastered.",
     "no-snapshot": "O Dark Souls Remastered está a ser verificado.",
@@ -25,11 +25,11 @@
   "browse": "Procurar",
   "useFolder": "Usar esta pasta",
   "components": {
-    "checking": "A verificar os aleatorizadores…",
-    "preparing": "A preparar os aleatorizadores…",
-    "ready": "Todos os aleatorizadores prontos",
+    "checking": "A verificar os randomizers…",
+    "preparing": "A preparar os randomizers…",
+    "ready": "Todos os randomizers prontos",
     "readyNote": "Todos os componentes necessários estão disponíveis.",
-    "attention": "Os aleatorizadores precisam de atenção",
+    "attention": "Os randomizers precisam de atenção",
     "retry": "Repetir"
   }
 }

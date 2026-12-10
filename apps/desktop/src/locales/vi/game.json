@@ -9,7 +9,7 @@
   },
   "problem": {
     "notComplete": "Thư mục này không giống một bản cài đặt Dark Souls Remastered đầy đủ. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, hoặc chọn thư mục khác.",
-    "notVerified": "Không thể xác minh Dark Souls Remastered. Nếu đã dùng các trình ngẫu nhiên hóa khác trên game này, hãy kiểm tra lại dữ liệu trò chơi trong Steam rồi thử lại.",
+    "notVerified": "Không thể xác minh Dark Souls Remastered. Nếu đã dùng các randomizer khác trên game này, hãy kiểm tra lại dữ liệu trò chơi trong Steam rồi thử lại.",
     "cannotCheck": "Không thể kiểm tra Dark Souls Remastered. Hãy khởi động lại ứng dụng rồi thử lại.",
     "invalid": "Thư mục này không giống Dark Souls Remastered.",
     "no-snapshot": "Đang kiểm tra Dark Souls Remastered.",
@@ -25,11 +25,11 @@
   "browse": "Duyệt",
   "useFolder": "Dùng thư mục này",
   "components": {
-    "checking": "Đang kiểm tra các trình ngẫu nhiên hóa...",
-    "preparing": "Đang chuẩn bị các trình ngẫu nhiên hóa...",
-    "ready": "Mọi trình ngẫu nhiên hóa đã sẵn sàng",
+    "checking": "Đang kiểm tra các randomizer...",
+    "preparing": "Đang chuẩn bị các randomizer...",
+    "ready": "Mọi randomizer đã sẵn sàng",
     "readyNote": "Tất cả thành phần cần thiết đều khả dụng.",
-    "attention": "Các trình ngẫu nhiên hóa cần được chú ý",
+    "attention": "Các randomizer cần được chú ý",
     "retry": "Thử lại"
   }
 }
