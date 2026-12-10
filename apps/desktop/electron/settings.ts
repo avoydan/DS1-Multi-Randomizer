@@ -1,3 +1,5 @@
+import type { ChallengeOverlaySettings } from '@ds1tr/contracts';
+import { normalizeOverlaySettings } from './challengeOverlaySettings.js';
 import { normalizeLanguageSetting, type LanguageSetting } from './language.js';
 
 /** Application settings kept in userData/settings.json. */
@@ -8,6 +10,8 @@ export interface StoredSettings {
   language?: LanguageSetting;
   /** Local starting-character convenience; never used by RandomizerConfig, presets, or Seed Codes. Absent means off. */
   skillIssueMode?: boolean;
+  /** The Challenge Overlay (docs/CHALLENGE_OVERLAY.md). Absent means the defaults (off). Never part of a world, a preset or a Seed Code. */
+  challengeOverlay?: ChallengeOverlaySettings;
 }
 
 /**
@@ -40,6 +44,7 @@ export function migrateSettings(raw: unknown): { settings: StoredSettings; chang
   const language = normalizeLanguageSetting(source.language);
   if (language && language !== 'auto') settings.language = language;
   if (typeof source.skillIssueMode === 'boolean') settings.skillIssueMode = source.skillIssueMode;
+  if (typeof source.challengeOverlay === 'object' && source.challengeOverlay !== null && !Array.isArray(source.challengeOverlay)) settings.challengeOverlay = normalizeOverlaySettings(source.challengeOverlay);
   const keptKeys = Object.keys(settings);
   const present = Object.keys(source).filter((key) => !REMOVED_SETTING_KEYS.includes(key));
   const changed = present.length !== keptKeys.length || present.some((key) => !keptKeys.includes(key));
