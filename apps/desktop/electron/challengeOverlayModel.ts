@@ -9,6 +9,8 @@ import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView
 export const WORLD_TTL_MS = 3 * 60 * 1000;
 /** The watermark pattern changes every bucket. */
 export const WATERMARK_BUCKET_MS = 60 * 1000;
+/** The longest Seed Code the full card shows (real codes are about 150 characters; six wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */
+export const FULL_ID_MAX_LENGTH = 300;
 export const BASE32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
 const canonicalSeed = (seedCode: string): string => String(seedCode ?? '').replace(/\s+/gu, '').toUpperCase();
@@ -70,11 +72,12 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
   if (!world.ok) return { kind: 'unavailable', reason: world.reason, world: null, watermark: null, ...base };
   if (input.now - input.fetchedAt > (input.ttlMs ?? WORLD_TTL_MS) || input.now < input.fetchedAt) return { kind: 'unavailable', reason: 'stale', world: null, watermark: null, ...base };
   const applied = world.world;
+  const idKind = settings.idMode === 'full' && applied.seedCode.length <= FULL_ID_MAX_LENGTH ? 'full' : 'compact';
   return {
     kind: 'world', reason: null, ...base,
     world: {
       title: 'DS1 Multi Randomizer', masterSeed: applied.masterSeed,
-      id: settings.idMode === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind: settings.idMode,
+      id: idKind === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind,
       profile: applied.profile, status: applied.status, firstViewedAt: applied.status === 'SPOILED' ? applied.firstViewedAt : null,
     },
     watermark: settings.dynamicWatermark ? watermarkFor({ seedCode: applied.seedCode, status: applied.status, appVersion: input.appVersion, now: input.now }) : null,

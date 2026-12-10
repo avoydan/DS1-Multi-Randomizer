@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_POSITIONS, OVERLAY_SIZES } from '@ds1tr/contracts';
 import { DEFAULTS, OPACITY_MAX, OPACITY_MIN, POSITIONS, SIZES, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
-import { BASE_CARD, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
-import { WATERMARK_BUCKET_MS, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView, watermarkFor } from '../dist-electron/challengeOverlayModel.js';
+import { BASE_CARD, BASE_CARDS, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
+import { FULL_ID_MAX_LENGTH, WATERMARK_BUCKET_MS, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView, watermarkFor } from '../dist-electron/challengeOverlayModel.js';
 import { ChallengeOverlayController, REFRESH_INTERVAL_MS } from '../dist-electron/challengeOverlayController.js';
 import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 
@@ -368,4 +368,30 @@ test('the DPI of the monitor the game is on sizes the window in physical pixels'
   h.controller.setReady(true);
   await h.game(visible({ clientRect: { x: 0, y: 0, width: 2880, height: 1620 } }));
   assert.deepEqual(h.live()[0].bounds, { x: 18, y: 18, width: 432, height: 192 });
+});
+
+// The full Seed Code is shown whole (wrapped on a taller card), never cut off; one that cannot fit is shown as the compact World ID and labeled so.
+const REAL_CODE = 'DS1TR1-06NWCQQ3-32HXEE10-CZNTCSCP-X3K2DSMN-4VKEG5H6-X8D1G60H-NHYX02YS-T7N6FA2P-7ZMEBH0G-NNZS0JR2-T8N1YT66-GQAKVR2J-CGGEP7B8-R265CF2M-N1W00N7B-0G10';
+const fullInput = (seedCode) => ({ settings: { ...DEFAULTS, idMode: 'full' }, now: 1000, fetchedAt: 1000, appVersion: '1.1.0', world: { ok: true, world: { seedCode, masterSeed: 'seed', profile: 'ds1tr-gen-v7', status: 'UNSPOILED', firstViewedAt: null, appVersion: '1.1.0' } } });
+
+test('full mode carries the whole Seed Code of a real length; an over-long one falls back to the labeled compact ID', () => {
+  assert.ok(REAL_CODE.length > 120 && REAL_CODE.length <= FULL_ID_MAX_LENGTH);
+  const full = buildOverlayView(fullInput(REAL_CODE));
+  assert.equal(full.world.idKind, 'full');
+  assert.equal(full.world.id, REAL_CODE);
+  const longCode = 'DS1TR1-' + 'A'.repeat(FULL_ID_MAX_LENGTH);
+  const fallback = buildOverlayView(fullInput(longCode));
+  assert.equal(fallback.world.idKind, 'compact');
+  assert.equal(fallback.world.id, compactWorldId(longCode));
+});
+
+test('the full card is taller and is placed and shrunk like the compact one', () => {
+  assert.ok(BASE_CARDS.full.height > BASE_CARDS.compact.height && BASE_CARDS.full.width >= BASE_CARDS.compact.width);
+  const client = { x: 0, y: 0, width: 1920, height: 1080 };
+  const result = computeOverlayPlacement({ clientRect: client, position: 'bottom-right', sizePercent: 100, scaleFactor: 1, card: 'full' });
+  assert.deepEqual(result, { visible: true, rect: { x: 1920 - MARGIN_DIP - BASE_CARDS.full.width, y: 1080 - MARGIN_DIP - BASE_CARDS.full.height, width: BASE_CARDS.full.width, height: BASE_CARDS.full.height }, scale: 1 });
+  const shrunk = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 400, height: 200 }, position: 'center', sizePercent: 100, scaleFactor: 1, card: 'full' });
+  assert.equal(shrunk.visible, true);
+  assert.ok(shrunk.rect.height < BASE_CARDS.full.height && shrunk.scale < 1 && shrunk.scale >= MIN_SHRINK);
+  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 200, height: 200 }, position: 'center', sizePercent: 100, scaleFactor: 1, card: 'full' }), { visible: false, reason: 'too-small' });
 });

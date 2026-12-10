@@ -9,8 +9,10 @@ import type { OverlayPosition } from '@ds1tr/contracts';
  */
 export interface Rect { x: number; y: number; width: number; height: number }
 
-/** The card at 100% in device-independent pixels. */
-export const BASE_CARD = { width: 288, height: 128 } as const;
+/** The card at 100% in device-independent pixels. The full Seed Code (about 150 characters, wrapped over several lines) needs a taller card than the compact World ID. */
+export const BASE_CARDS = { compact: { width: 288, height: 128 }, full: { width: 320, height: 184 } } as const;
+export const BASE_CARD = BASE_CARDS.compact;
+export type CardKind = keyof typeof BASE_CARDS;
 export const MARGIN_DIP = 12;
 export const MIN_SHRINK = 0.6;
 
@@ -21,6 +23,8 @@ export interface PlacementInput {
   sizePercent: number;
   /** DPI scale of the monitor the client area is on: 1, 1.25, 1.5, 2 ... */
   scaleFactor: number;
+  /** Which card is drawn (default compact). */
+  card?: CardKind;
 }
 
 export type Placement = { visible: true; rect: Rect; scale: number } | { visible: false; reason: 'no-client-area' | 'too-small' };
@@ -41,8 +45,9 @@ export function computeOverlayPlacement(input: PlacementInput): Placement {
   const margin = MARGIN_DIP * dpi;
   const availableWidth = client.width - 2 * margin;
   const availableHeight = client.height - 2 * margin;
-  const fullWidth = BASE_CARD.width * dpi * requested;
-  const fullHeight = BASE_CARD.height * dpi * requested;
+  const base = BASE_CARDS[input.card ?? 'compact'] ?? BASE_CARDS.compact;
+  const fullWidth = base.width * dpi * requested;
+  const fullHeight = base.height * dpi * requested;
   if (availableWidth <= 0 || availableHeight <= 0) return { visible: false, reason: 'too-small' };
   const fit = Math.min(1, availableWidth / fullWidth, availableHeight / fullHeight);
   if (fit < MIN_SHRINK) return { visible: false, reason: 'too-small' };

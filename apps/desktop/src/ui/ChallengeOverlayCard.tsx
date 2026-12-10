@@ -11,7 +11,7 @@ export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
   const when = world?.firstViewedAt ? new Date(world.firstViewedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' }) : null;
   const mark = view.watermark;
   return (
-    <div className={`overlay-card${view.kind === 'unavailable' ? ' overlay-card-unavailable' : ''}`} style={{ background: `rgba(10, 13, 19, ${view.backgroundOpacity})` }} role="status">
+    <div className={`overlay-card${view.kind === 'unavailable' ? ' overlay-card-unavailable' : ''}${world?.idKind === 'full' ? ' overlay-card-full' : ''}`} style={{ background: `rgba(10, 13, 19, ${view.backgroundOpacity})` }} role="status">
       {mark && (
         <svg className="overlay-watermark" viewBox={`0 0 ${mark.size} ${mark.size}`} aria-hidden="true" data-token={mark.token}>
           {mark.cells.map((cell, index) => <circle key={index} cx={cell.x} cy={cell.y} r={cell.radius} fill="#f3e6c6" opacity={cell.opacity} />)}
@@ -21,7 +21,9 @@ export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
         <>
           <div className="overlay-title">{world.title}</div>
           <div className="overlay-line"><span>{t('app.overlay.seedLabel')}</span><strong>{world.masterSeed}</strong></div>
-          <div className="overlay-line"><span>{world.idKind === 'full' ? t('app.overlay.idFull') : t('app.overlay.idCompact')}</span><strong className="overlay-id">{world.id}</strong></div>
+          {world.idKind === 'full'
+            ? <div className="overlay-id-block"><span>{t('app.overlay.idFull')}</span><strong className="overlay-id overlay-id-full">{world.id}</strong></div>
+            : <div className="overlay-line"><span>{t('app.overlay.idCompact')}</span><strong className="overlay-id">{world.id}</strong></div>}
           <div className="overlay-line"><span>{world.profile}</span>
             <strong className={`overlay-status overlay-status-${world.status}`}>{t(`hints.integrity.badge.${world.status}`)}</strong></div>
           {when && <div className="overlay-sub">{t('hints.integrity.firstViewed', { when })}</div>}
