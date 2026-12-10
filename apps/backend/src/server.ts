@@ -24,6 +24,7 @@ import { smokeTestWorlds } from './core/smokeTests.js';
 import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from './core/generationProfiles.js';
 import { emptyHintDocument, hintsAvailableFor, hintsForEntry, HINT_FILE_NAME, runFolderOfPackage } from './core/hintStore.js';
 import { fogConnectionsForEntry, fogHintsStateFor, fogHostLogFor } from './core/fogConnectionsStore.js';
+import { appliedWorld } from './core/appliedWorld.js';
 import { hasRunFolders, migrateRuns, purgeFailedRun, sealGeneratedRun, SEALED_RAW_SPOILER_FILE_NAME } from './core/runSpoilerFiles.js';
 import { awaitKeyHandoff, SpoilerStorage } from './core/spoilerStorage.js';
 import { SpoilerIntegrity, worldKeyOf } from './core/spoilerIntegrity.js';
@@ -241,6 +242,15 @@ const server = http.createServer(async (req, res) => {
       if (result.ok) operation.finish({ ok: true });
       else { operation.note('error', 'RESTORE', `${result.code}: ${result.message}`, result.code); operation.finish({ ok: false, code: result.code }); }
       return send(res, result.ok ? 200 : 409, { ...result, correlationId: operation.correlationId });
+    }
+
+    // The world applied to the game right now and its Spoiler Integrity status, for the Challenge Overlay (docs/CHALLENGE_OVERLAY.md). Read only; never marks anything SPOILED.
+    if (req.method === 'POST' && url.pathname === '/api/overlay/applied-world') {
+      await startupSweep;
+      const body = await readJson<{ gamePath?: string }>(req);
+      if (!body.gamePath) return send(res, 200, { ok: false, reason: 'none' });
+      const result = await appliedWorld({ entries: await history.list(), activation: await authority.readActivation(body.gamePath), integrity: (seedCode) => spoilerIntegrity.info(seedCode) }).catch(() => ({ ok: false as const, reason: 'error' as const }));
+      return send(res, 200, result);
     }
 
     if (req.method === 'POST' && url.pathname === '/api/seed/decode') {

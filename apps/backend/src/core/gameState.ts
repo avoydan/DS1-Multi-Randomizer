@@ -293,6 +293,17 @@ export class GameStateAuthority {
     return { report, snapshot, journal, current };
   }
 
+  /**
+   * The activation journal only: whether an activation finished and which package it names. One small file read, no hashing of game files, no process. `null` when there is no journal or it
+   * cannot be read. The full check is `detectState`; this one is for callers that must stay cheap (the Challenge Overlay).
+   */
+  async readActivation(gamePath: string): Promise<{ status: 'activating' | 'active'; packagePath: string } | null> {
+    try {
+      const journal = await readJson<ActivationJournal>(this.paths(path.resolve(gamePath)).journal);
+      return journal && (journal.status === 'active' || journal.status === 'activating') && typeof journal.packagePath === 'string' ? { status: journal.status, packagePath: journal.packagePath } : null;
+    } catch { return null; }
+  }
+
   /** Read-only state detection. Never writes to the game or the state root. */
   async detectState(gamePath: string): Promise<GameStateReport> {
     return (await this.inspect(gamePath)).report;
