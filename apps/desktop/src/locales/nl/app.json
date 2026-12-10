@@ -236,6 +236,7 @@
     "enable": "Overlay tonen",
     "enableDescription": "Volgt het spelvenster zolang het spel draait.",
     "trackerMissing": "Deze versie kan het spelvenster nog niet volgen, dus de overlay kan niet worden ingeschakeld.",
+    "trackerFailed": "De overlay kon niet starten (code: {{detail}}). De rest van de toepassing wordt niet beïnvloed. Zet de overlay uit en weer aan om het opnieuw te proberen.",
     "position": "Positie",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Boven",

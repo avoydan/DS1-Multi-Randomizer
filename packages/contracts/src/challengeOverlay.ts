@@ -75,9 +75,11 @@ export interface ChallengeOverlayView {
   scale: number;
 }
 
-/** What this build can do about following the game window (the window tracker, docs/CHALLENGE_OVERLAY.md). */
+/** Whether the overlay can follow the game window right now (the window tracker, docs/CHALLENGE_OVERLAY.md). */
 export interface ChallengeOverlayCapabilities {
   tracking: boolean;
-  /** A short code, for the interface and the log. */
-  reason: 'native-tracker-missing' | null;
+  /** `unsupported-platform`: not Windows x64. `native-tracker-failed`: the native binding could not be loaded or kept failing (see `detail`). */
+  reason: 'unsupported-platform' | 'native-tracker-failed' | null;
+  /** The short diagnostic code the log has too (for `native-tracker-failed`). */
+  detail: string | null;
 }

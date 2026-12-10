@@ -236,6 +236,7 @@
     "enable": "Afficher la surimpression",
     "enableDescription": "Suit la fenêtre du jeu tant que le jeu est lancé.",
     "trackerMissing": "Cette version ne sait pas encore suivre la fenêtre du jeu : la surimpression ne peut donc pas être activée.",
+    "trackerFailed": "La surimpression n’a pas pu démarrer (code : {{detail}}). Le reste de l’application n’est pas affecté. Désactivez puis réactivez la surimpression pour réessayer.",
     "position": "Position",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Haut",

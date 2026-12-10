@@ -238,6 +238,7 @@
     "enable": "Afișează suprapunerea",
     "enableDescription": "Urmărește fereastra jocului cât timp jocul rulează.",
     "trackerMissing": "Această versiune nu poate urmări încă fereastra jocului, deci suprapunerea nu poate fi activată.",
+    "trackerFailed": "Suprapunerea nu a putut porni (cod: {{detail}}). Restul aplicației nu este afectat. Dezactivează și reactivează suprapunerea pentru a reîncerca.",
     "position": "Poziție",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Sus",

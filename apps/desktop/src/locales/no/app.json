@@ -236,6 +236,7 @@
     "enable": "Vis overlegget",
     "enableDescription": "Følger spillvinduet mens spillet kjører.",
     "trackerMissing": "Denne versjonen kan ennå ikke følge spillvinduet, så overlegget kan ikke slås på.",
+    "trackerFailed": "Overlegget kunne ikke starte (kode: {{detail}}). Resten av programmet påvirkes ikke. Slå overlegget av og på igjen for å prøve på nytt.",
     "position": "Plassering",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Øverst",

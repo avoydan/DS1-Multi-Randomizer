@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parseAppliedWorldResult } from '../dist-electron/challengeOverlayModel.js';
 import { shouldHideToTray, trayWanted } from '../dist-electron/trayPolicy.js';
@@ -46,14 +46,63 @@ test('the overlay window is a click-through, non-focusable, inactive-showing, sa
   for (const forbidden of ['.focus(', 'setContentProtection', 'openDevTools', 'moveTop', 'setSkipTaskbar(false)']) assert.equal(source.includes(forbidden), false, `must not contain ${forbidden}`);
 });
 
-test('the overlay modules start no process, open no connection and use none of the forbidden techniques', () => {
-  const files = ['challengeOverlayController.ts', 'challengeOverlayGeometry.ts', 'challengeOverlayModel.ts', 'challengeOverlaySettings.ts', 'challengeOverlayTimers.ts', 'challengeOverlayWindow.ts', 'gameWindowTracker.ts', 'overlayPreload.cts', 'trayPolicy.ts'];
-  const forbidden = [/child_process/, /\bspawn\b/, /\bexec(Sync|File)?\b/, /\bfork\(/, /utilityProcess/, /(?<![#\w.])fetch\(/, /\bhttp(s)?\b/, /WebSocket/, /\bnet\b\./, /desktopCapturer/, /ffi|koffi|ref-napi|node-gyp|\.node\b/i,
-    /SetWinEventHook|WINEVENT_INCONTEXT|SetParent|SetWindowsHook|WH_KEYBOARD|WH_MOUSE|globalShortcut|uIOhook|powerShell|tasklist|wmic|Get-Process/i, /readProcessMemory|OpenProcess|CreateRemoteThread|LoadLibrary/i, /safeStorage|DPAPI|randomBytes|randomUUID|Math\.random|createHmac|createCipher|createSign|machine-?id|hostname\(|userInfo\(|networkInterfaces/i];
-  for (const file of files) {
+const OVERLAY_MODULES = ['challengeOverlayController.ts', 'challengeOverlayGeometry.ts', 'challengeOverlayModel.ts', 'challengeOverlaySettings.ts', 'challengeOverlayTimers.ts', 'challengeOverlayWindow.ts', 'gameWindowTracker.ts',
+  'overlayPreload.cts', 'trayPolicy.ts', 'win32Api.ts', 'win32Loader.ts', 'windowsGameWindowTracker.ts'];
+
+// The contract of the game window tracker (owner decision 2026-12-11), as two lists that are checked against the real sources:
+//  - APPROVED: a passive read of the foreground window and of the identity and client area of the game window, through exactly ten documented functions, in win32Api.ts only.
+//  - FORBIDDEN: everything that starts, injects, hooks, reads the memory of, changes or steers a process or a window. These stay forbidden in EVERY overlay module, win32Api.ts included.
+const APPROVED_NATIVE_FUNCTIONS = ['ClientToScreen', 'CloseHandle', 'GetClientRect', 'GetForegroundWindow', 'GetWindowThreadProcessId', 'IsIconic', 'IsWindow', 'IsWindowVisible', 'OpenProcess', 'QueryFullProcessImageNameW'];
+const FORBIDDEN = [
+  // starting or talking to processes
+  /child_process/, /\bspawn(Sync)?\b/, /\bexec(Sync|File|FileSync)?\b/, /\bfork\(/, /utilityProcess/, /powershell/i, /\btasklist\b/i, /\bwmic\b/i, /\bcmd\.exe\b/i, /Get-Process/i,
+  // the network and capture
+  /(?<![#\w.])fetch\(/, /\bhttp(s)?\b/, /WebSocket/, /desktopCapturer/,
+  // hooks, injection, the memory of another process, tokens, jobs
+  /SetWinEventHook|WINEVENT_INCONTEXT|SetWindowsHookEx|\bWH_[A-Z]+|globalShortcut|uIOhook|SetParent/, /ReadProcessMemory|WriteProcessMemory|VirtualAllocEx|VirtualQueryEx|CreateRemoteThread|LoadLibrary|PROCESS_ALL_ACCESS|PROCESS_VM_|OpenProcessToken|AdjustTokenPrivileges|CreateJobObject|AssignProcessToJobObject/,
+  // enumerating, steering, changing windows and the cursor
+  /EnumWindows|EnumProcesses|CreateToolhelp32Snapshot|Process32|FindWindow|GetWindowText|GetClassName/, /SetForegroundWindow|SetFocus|SetActiveWindow|BringWindowToTop|SetWindowPos|MoveWindow|ShowWindow|SetWindowLong|SendMessage|PostMessage|SendInput|keybd_event|mouse_event/,
+  /SetCursorPos|ClipCursor|ShowCursor|GetCursorPos|SetCapture/,
+  // secrets and identifiers (the watermark and the tracker use none)
+  /safeStorage|DPAPI|randomBytes|randomUUID|Math\.random|createHmac|createCipher|createSign|machine-?id|hostname\(|userInfo\(|networkInterfaces/i,
+];
+
+test('the overlay modules use none of the forbidden techniques: no process, network, hook, memory read, window steering, cursor or secret', () => {
+  for (const file of OVERLAY_MODULES) {
     const source = strip(read(file));
-    for (const pattern of forbidden) assert.equal(pattern.test(source), false, `${file} matches ${pattern}`);
+    for (const pattern of FORBIDDEN) assert.equal(pattern.test(source), false, `${file} matches ${pattern}`);
   }
+});
+
+test('the native functions are declared in win32Api.ts only, and they are exactly the ten approved passive ones', () => {
+  const declared = [...strip(read('win32Api.ts')).matchAll(/__stdcall (\w+)\(/g)].map((match) => match[1]).sort();
+  assert.deepEqual(declared, APPROVED_NATIVE_FUNCTIONS);
+  for (const file of OVERLAY_MODULES.filter((name) => name !== 'win32Api.ts')) assert.equal(/__stdcall|\.func\(|koffi\.load|\.load\('/.test(strip(read(file))), false, `${file} declares a native function`);
+});
+
+test('OpenProcess is called in one place and only with PROCESS_QUERY_LIMITED_INFORMATION; every handle is closed in a finally block', () => {
+  const source = strip(read('win32Api.ts'));
+  const calls = [...source.matchAll(/(?<!__stdcall )OpenProcess\(([^)]*)\)/g)].map((match) => match[1]);
+  assert.deepEqual(calls, ['PROCESS_QUERY_LIMITED_INFORMATION, 0, pid']);
+  assert.match(source, /export const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;/);
+  assert.match(source, /try \{[\s\S]*QueryFullProcessImageNameW[\s\S]*\} finally \{[\s\S]*CloseHandle\(handle\)/);
+});
+
+test('Koffi is required in one place, inside a function (lazily), and in no other file; nothing imports it at the top', () => {
+  const loader = strip(read('win32Loader.ts'));
+  assert.match(loader, /load\('koffi'\)/);
+  assert.match(loader, /load\(vendored\)/);
+  assert.match(loader, /'vendor', 'koffi', 'index\.cjs'/);
+  assert.match(loader, /const defaultRequire = \(\): unknown => \{/, 'inside a function, never at module level');
+  assert.equal(/^(const|let|var)\s+\w+\s*=\s*(load|require)/m.test(loader), false);
+  for (const file of readdirSync(new URL('.', import.meta.url)).filter((name) => /\.(ts|cts)$/.test(name) && name !== 'win32Loader.ts')) {
+    const source = strip(read(file));
+    assert.equal(/from 'koffi'|require\('koffi'\)|import\('koffi'\)/.test(source), false, `${file} loads Koffi`);
+  }
+  const main = strip(read('main.ts'));
+  assert.equal(/koffi/i.test(main), false, 'main.ts never names Koffi: it only calls the lazy loader');
+  assert.ok(main.includes('loadApi: () => loadWin32Api()'));
+  assert.equal(/^\s*(const|let)\s+\w+\s*=\s*loadWin32Api\(/m.test(main), false, 'the loader is not run at module level');
 });
 
 test('the overlay preload exposes only a one-way listener and sends nothing', () => {
@@ -61,8 +110,9 @@ test('the overlay preload exposes only a one-way listener and sends nothing', ()
   assert.equal((source.match(/exposeInMainWorld/g) ?? []).length, 1);
   assert.ok(source.includes("'overlayHost'"));
   assert.ok(source.includes('onView'));
+  assert.ok(source.includes('onLanguage'));
   assert.equal(/ipcRenderer\.(send|invoke|sendSync|postMessage)/.test(source), false);
-  assert.equal(/ipcRenderer\.on\('overlay:view'/.test(source), true);
+  assert.deepEqual([...source.matchAll(/ipcRenderer\.on\('([^']+)'/g)].map((match) => match[1]), ['overlay:view', 'overlay:language']);
 });
 
 test('main: every overlay IPC handler checks that the sender is the main window, and nothing is created before the window exists', () => {
@@ -88,7 +138,13 @@ test('main: every overlay IPC handler checks that the sender is the main window,
   assert.equal(preload.includes('overlay:view'), false);
 });
 
-test('this build has no game window tracker, so the overlay is reported as unable to follow the game', () => {
+test('main builds the tracker factory from the lazy loader and the platform check, and reports a failed tracker to the interface instead of failing', () => {
   const source = strip(read('main.ts'));
-  assert.ok(source.includes('const gameWindowTracker = noGameWindowTracker;'));
+  assert.ok(source.includes('createWindowsTrackerFactory({'));
+  assert.ok(source.includes('trackerSupported()'));
+  assert.ok(source.includes('onTrackerFailure: (reason) => { overlayTrackerFailure = reason; }'));
+  assert.ok(source.includes("'native-tracker-failed'"));
+  assert.ok(source.includes('overlay.languageChanged(currentLanguage())'));
+  // The tracker's timer is not main.ts's: main.ts still has no periodic timer of its own.
+  assert.equal(/setInterval\(/.test(source), false);
 });

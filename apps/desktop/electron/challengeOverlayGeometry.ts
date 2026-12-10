@@ -58,3 +58,36 @@ export function computeOverlayPlacement(input: PlacementInput): Placement {
   const y = Math.round(client.y + margin + fraction.y * (availableHeight - height));
   return { visible: true, rect: { x, y, width, height }, scale: requested * fit };
 }
+
+/** A monitor in PHYSICAL screen pixels (the same space as the client rectangle of the game window) with its DPI scale. */
+export interface MonitorInfo { bounds: Rect; scaleFactor: number }
+
+const overlapArea = (a: Rect, b: Rect): number => {
+  const width = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const height = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return width > 0 && height > 0 ? width * height : 0;
+};
+
+/**
+ * The DPI scale of the monitor a window belongs to: the one that holds the LARGEST part of it (the rule Windows itself uses for a window that straddles two monitors), the first of equal parts.
+ * A window that is on no monitor takes the monitor nearest to its centre. No monitor known: 1.
+ */
+export function monitorScaleAt(rect: Rect, monitors: readonly MonitorInfo[]): number {
+  const usable = monitors.filter((monitor) => Number.isFinite(monitor.scaleFactor) && monitor.scaleFactor > 0 && [monitor.bounds.x, monitor.bounds.y, monitor.bounds.width, monitor.bounds.height].every(Number.isFinite));
+  if (usable.length === 0) return 1;
+  let best = usable[0];
+  let bestArea = -1;
+  for (const monitor of usable) {
+    const area = overlapArea(rect, monitor.bounds);
+    if (area > bestArea) { best = monitor; bestArea = area; }
+  }
+  if (bestArea > 0) return best.scaleFactor;
+  const cx = rect.x + rect.width / 2;
+  const cy = rect.y + rect.height / 2;
+  const distance = (monitor: MonitorInfo): number => {
+    const dx = Math.max(monitor.bounds.x - cx, 0, cx - (monitor.bounds.x + monitor.bounds.width));
+    const dy = Math.max(monitor.bounds.y - cy, 0, cy - (monitor.bounds.y + monitor.bounds.height));
+    return dx * dx + dy * dy;
+  };
+  return usable.reduce((nearest, monitor) => (distance(monitor) < distance(nearest) ? monitor : nearest)).scaleFactor;
+}

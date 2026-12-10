@@ -234,6 +234,7 @@
     "enable": "Hiện lớp phủ",
     "enableDescription": "Đi theo cửa sổ trò chơi khi trò chơi đang chạy.",
     "trackerMissing": "Bản dựng này chưa thể theo dõi cửa sổ trò chơi nên chưa thể bật lớp phủ.",
+    "trackerFailed": "Không thể khởi động lớp phủ (mã: {{detail}}). Phần còn lại của ứng dụng không bị ảnh hưởng. Hãy tắt rồi bật lại lớp phủ để thử lại.",
     "position": "Vị trí",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Trên",

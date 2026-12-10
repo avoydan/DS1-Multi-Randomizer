@@ -236,6 +236,7 @@
     "enable": "Mostrar a sobreposição",
     "enableDescription": "Acompanha a janela do jogo enquanto o jogo está em execução.",
     "trackerMissing": "Esta versão ainda não consegue acompanhar a janela do jogo, pelo que a sobreposição não pode ser ativada.",
+    "trackerFailed": "Não foi possível iniciar a sobreposição (código: {{detail}}). O resto da aplicação não é afetado. Desative e volte a ativar a sobreposição para tentar novamente.",
     "position": "Posição",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Superior",

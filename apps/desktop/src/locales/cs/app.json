@@ -238,6 +238,7 @@
     "enable": "Zobrazit překryv",
     "enableDescription": "Sleduje okno hry, dokud hra běží.",
     "trackerMissing": "Toto sestavení zatím neumí sledovat okno hry, takže překryv nelze zapnout.",
+    "trackerFailed": "Překryv se nepodařilo spustit (kód: {{detail}}). Zbytek aplikace tím není dotčen. Chcete-li to zkusit znovu, překryv vypněte a znovu zapněte.",
     "position": "Umístění",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Nahoře",

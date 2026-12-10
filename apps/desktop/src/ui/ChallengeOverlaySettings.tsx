@@ -54,7 +54,8 @@ export function ChallengeOverlaySettingsCard() {
         <input type="checkbox" role="switch" className="switch" checked={settings.enabled} disabled={busy || (!tracking && !settings.enabled)} onChange={(event) => { void update({ enabled: event.target.checked }); }} />
         <span><strong>{t('app.overlay.enable')}</strong><small>{t('app.overlay.enableDescription')}</small></span>
       </label>
-      {!tracking && <p className="notice" role="note">{t('app.overlay.trackerMissing')}</p>}
+      {state.capabilities.reason === 'unsupported-platform' && <p className="notice" role="note">{t('app.overlay.trackerMissing')}</p>}
+      {state.capabilities.reason === 'native-tracker-failed' && <p className="notice" role="alert">{t('app.overlay.trackerFailed', { detail: state.capabilities.detail ?? '?' })}</p>}
 
       <div className="overlay-setting">
         <span className="overlay-setting-label" id="overlay-position-label">{t('app.overlay.position')}</span>

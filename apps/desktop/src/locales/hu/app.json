@@ -236,6 +236,7 @@
     "enable": "Átfedés megjelenítése",
     "enableDescription": "Követi a játék ablakát, amíg a játék fut.",
     "trackerMissing": "Ez a verzió még nem tudja követni a játék ablakát, ezért az átfedés nem kapcsolható be.",
+    "trackerFailed": "Az átfedés nem indult el (kód: {{detail}}). Az alkalmazás többi része nem érintett. Az újrapróbáláshoz kapcsold ki, majd be az átfedést.",
     "position": "Pozíció",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Fent",

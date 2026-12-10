@@ -17,11 +17,13 @@ import { createGameDirectoryPicker } from './gameDirectoryDialog.js';
 import { describeKeyState, keyFileOf, keyMessage, prepareInstallationKey, type InstallationKey } from './spoilerKey.js';
 import type { AppliedWorldResult } from '@ds1tr/contracts';
 import { ChallengeOverlayController } from './challengeOverlayController.js';
-import { realOverlayTimers } from './challengeOverlayTimers.js';
+import { realOverlayTimers, realTrackerTimers } from './challengeOverlayTimers.js';
 import { createOverlayWindow } from './challengeOverlayWindow.js';
+import { monitorScaleAt } from './challengeOverlayGeometry.js';
 import { applyOverlayChange, normalizeOverlaySettings } from './challengeOverlaySettings.js';
 import { parseAppliedWorldResult, previewView } from './challengeOverlayModel.js';
-import { noGameWindowTracker } from './gameWindowTracker.js';
+import { createWindowsTrackerFactory, GAME_EXECUTABLE } from './windowsGameWindowTracker.js';
+import { loadWin32Api, trackerSupported } from './win32Loader.js';
 import { shouldHideToTray, trayWanted } from './trayPolicy.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
@@ -269,6 +271,7 @@ ipcMain.handle('language:set', async (_event, value: unknown) => {
   settings = next === 'auto' ? rest : { ...rest, language: next };
   await saveSettings();
   desktopLog.write('info', `language set to ${next} (resolved ${currentLanguage()})`);
+  overlay.languageChanged(currentLanguage());
   return { setting: languageSetting(), resolved: currentLanguage() };
 });
 // Export a document the renderer made (hint sheet, support bundle): the person chooses where; the renderer never supplies a path.
@@ -325,11 +328,21 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
 
 // ---- Challenge Overlay (docs/CHALLENGE_OVERLAY.md) -----------------------------------------------------------------------------------------------------------------------------------------
 // Off by default. With it off there is no overlay window, no window tracker and no timer. The controller is created idle and is only configured after the backend is ready and the main window is
-// shown. Following the game window needs a GameWindowTracker; this build has none (`noGameWindowTracker`), so the overlay cannot be switched on here and never appears over the game.
+// shown. Following the game window is a passive poll of the foreground window through Koffi (win32Api.ts), loaded lazily when the overlay is switched on; a missing binding turns the overlay off with
+// a diagnostic and never affects the randomizer.
 let tray: Tray | null = null;
 /** The game folder the interface last reported with an Apply, Restore or reveal (the backend's applied-world answer is about this installation). */
 let overlayGamePath = '';
-const gameWindowTracker = noGameWindowTracker;
+/** Why the tracker cannot work (a short code), or null. It is set by the controller when the native binding fails to load or its reads keep failing. */
+let overlayTrackerFailure: string | null = null;
+// The tracker reads the foreground window passively (docs/CHALLENGE_OVERLAY.md). Nothing native is loaded here: `loadWin32Api` runs only when the overlay is switched on and the window is shown.
+const gameWindowTracker = createWindowsTrackerFactory({
+  loadApi: () => loadWin32Api(),
+  timers: realTrackerTimers,
+  now: () => Date.now(),
+  expectedExecutable: () => { const folder = overlayGamePath || settings.gamePath || ''; return folder ? path.join(folder, GAME_EXECUTABLE) : null; },
+  log: (message) => desktopLog.write('warning', message, 'OVERLAY_TRACKER'),
+}, trackerSupported());
 const overlaySettings = () => normalizeOverlaySettings(settings.challengeOverlay);
 
 /**
@@ -355,9 +368,11 @@ const overlay = new ChallengeOverlayController({
   tracker: gameWindowTracker,
   createWindow: () => createOverlayWindow({ currentDirectory, packaged: app.isPackaged, developmentUrl: process.env.VITE_DEV_SERVER_URL ?? 'http://127.0.0.1:5173', icon: iconPath(), language: currentLanguage() }),
   fetchWorld: fetchAppliedWorld,
-  scaleFactorAt: (rect) => screen.getDisplayNearestPoint(screen.screenToDipPoint({ x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2) })).scaleFactor || 1,
+  // The DPI scale of the monitor that holds most of the game window (monitors in physical pixels, like the client rectangle).
+  scaleFactorAt: (rect) => monitorScaleAt(rect, screen.getAllDisplays().map((display) => ({ bounds: screen.dipToScreenRect(null, display.bounds), scaleFactor: display.scaleFactor }))),
   now: () => Date.now(),
   ...realOverlayTimers,
+  onTrackerFailure: (reason) => { overlayTrackerFailure = reason; },
   appVersion: app.getVersion(),
   log: (message) => desktopLog.write('info', message),
 });
@@ -380,7 +395,14 @@ function syncTray(): void {
     if (mainWindow && !mainWindow.isVisible()) mainWindow.show();
   }
 }
-const overlayState = () => ({ settings: overlaySettings(), capabilities: { tracking: gameWindowTracker.available, reason: gameWindowTracker.available ? null : 'native-tracker-missing' as const } });
+const overlayState = () => ({
+  settings: overlaySettings(),
+  capabilities: {
+    tracking: gameWindowTracker.available && overlayTrackerFailure === null,
+    reason: !gameWindowTracker.available ? 'unsupported-platform' as const : overlayTrackerFailure !== null ? 'native-tracker-failed' as const : null,
+    detail: overlayTrackerFailure,
+  },
+});
 ipcMain.handle('overlay:get', (event) => (fromMainWindow(event) ? overlayState() : null));
 ipcMain.handle('overlay:set', async (event, change: unknown) => {
   if (!fromMainWindow(event)) return null;

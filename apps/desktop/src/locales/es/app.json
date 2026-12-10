@@ -236,6 +236,7 @@
     "enable": "Mostrar el overlay",
     "enableDescription": "Sigue la ventana del juego mientras este se ejecuta.",
     "trackerMissing": "Esta versión aún no puede seguir la ventana del juego, así que el overlay no se puede activar.",
+    "trackerFailed": "No se pudo iniciar el overlay (código: {{detail}}). El resto de la aplicación no se ve afectado. Desactiva y vuelve a activar el overlay para reintentarlo.",
     "position": "Posición",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Arriba",

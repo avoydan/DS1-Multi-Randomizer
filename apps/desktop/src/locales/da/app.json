@@ -236,6 +236,7 @@
     "enable": "Vis overlayet",
     "enableDescription": "Følger spilvinduet, mens spillet kører.",
     "trackerMissing": "Denne version kan endnu ikke følge spilvinduet, så overlayet kan ikke slås til.",
+    "trackerFailed": "Overlayet kunne ikke starte (kode: {{detail}}). Resten af programmet er upåvirket. Slå overlayet fra og til igen for at prøve igen.",
     "position": "Placering",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Øverst",

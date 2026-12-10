@@ -236,6 +236,7 @@
     "enable": "Näytä kerros",
     "enableDescription": "Seuraa pelin ikkunaa pelin ollessa käynnissä.",
     "trackerMissing": "Tämä versio ei vielä osaa seurata pelin ikkunaa, joten kerrosta ei voi ottaa käyttöön.",
+    "trackerFailed": "Kerrosta ei voitu käynnistää (koodi: {{detail}}). Muu sovellus ei ole vaikutettu. Yritä uudelleen kytkemällä kerros pois ja takaisin päälle.",
     "position": "Sijainti",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Ylhäällä",

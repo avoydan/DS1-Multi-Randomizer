@@ -236,6 +236,7 @@
     "enable": "Katmanı göster",
     "enableDescription": "Oyun çalışırken oyun penceresini izler.",
     "trackerMissing": "Bu sürüm oyun penceresini henüz izleyemiyor, bu yüzden katman açılamaz.",
+    "trackerFailed": "Katman başlatılamadı (kod: {{detail}}). Uygulamanın geri kalanı etkilenmez. Yeniden denemek için katmanı kapatıp tekrar açın.",
     "position": "Konum",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Üst",

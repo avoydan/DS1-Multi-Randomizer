@@ -236,6 +236,7 @@
     "enable": "Visa överlägget",
     "enableDescription": "Följer spelfönstret medan spelet körs.",
     "trackerMissing": "Den här versionen kan ännu inte följa spelfönstret, så överlägget kan inte slås på.",
+    "trackerFailed": "Överlägget kunde inte starta (kod: {{detail}}). Resten av programmet påverkas inte. Slå av och på överlägget igen för att försöka på nytt.",
     "position": "Placering",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Överst",

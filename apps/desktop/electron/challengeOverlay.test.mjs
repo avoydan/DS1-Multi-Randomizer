@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { DEFAULT_GENERATION_SETTINGS, SETTINGS } from '@ds1tr/contracts';
+import { readFileSync } from 'node:fs';
 import { DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_POSITIONS, OVERLAY_SIZES } from '@ds1tr/contracts';
 import { DEFAULTS, OPACITY_MAX, OPACITY_MIN, POSITIONS, SIZES, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
-import { BASE_CARD, BASE_CARDS, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
+import { BASE_CARD, BASE_CARDS, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
 import { FULL_ID_MAX_LENGTH, WATERMARK_BUCKET_MS, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView, watermarkFor } from '../dist-electron/challengeOverlayModel.js';
-import { ChallengeOverlayController, REFRESH_INTERVAL_MS } from '../dist-electron/challengeOverlayController.js';
+import { ChallengeOverlayController, REFRESH_INTERVAL_MS, SHOW_REFRESH_MS } from '../dist-electron/challengeOverlayController.js';
 import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 
 // Challenge Overlay (docs/CHALLENGE_OVERLAY.md). Everything here is synthetic: no Electron, no window, no game, no clock. A result here says how the code behaves on the data given; it says
@@ -175,16 +177,17 @@ test('the preview is a sample world with the person\'s own settings, never their
 
 function harness({ trackerAvailable = true, world = worldAnswer(), scale = 1 } = {}) {
   const log = [];
-  const state = { now: 1_000_000, world, windows: [], trackers: [], timers: new Map(), nextTimer: 1, fetches: 0, fetchGate: null };
+  const state = { now: 1_000_000, world, windows: [], trackers: [], timers: new Map(), nextTimer: 1, fetches: 0, fetchGate: null, failures: [] };
   const deps = {
-    tracker: { available: trackerAvailable, create: () => { const tracker = { listener: null, started: 0, stopped: 0, start(listener) { this.listener = listener; this.started += 1; }, stop() { this.stopped += 1; this.listener = null; } }; state.trackers.push(tracker); return tracker; } },
-    createWindow: () => { const window = { bounds: null, rendered: [], shown: 0, hidden: 0, destroyed: false, setPhysicalBounds(rect) { this.bounds = rect; }, render(view) { this.rendered.push(view); }, showInactive() { this.shown += 1; }, hide() { this.hidden += 1; }, destroy() { this.destroyed = true; } }; state.windows.push(window); return window; },
+    tracker: { available: trackerAvailable, create: () => { const tracker = { listener: null, onFailure: null, started: 0, stopped: 0, start(listener, onFailure) { this.listener = listener; this.onFailure = onFailure; this.started += 1; }, stop() { this.stopped += 1; this.listener = null; } }; state.trackers.push(tracker); return tracker; } },
+    createWindow: () => { const window = { bounds: null, boundsSet: 0, languages: [], rendered: [], shown: 0, hidden: 0, destroyed: false, setLanguage(language) { this.languages.push(language); }, setPhysicalBounds(rect) { this.bounds = rect; this.boundsSet += 1; }, render(view) { this.rendered.push(view); }, showInactive() { this.shown += 1; }, hide() { this.hidden += 1; }, destroy() { this.destroyed = true; } }; state.windows.push(window); return window; },
     fetchWorld: async () => { state.fetches += 1; if (state.fetchGate) await state.fetchGate; if (state.world instanceof Error) throw state.world; return state.world; },
     scaleFactorAt: () => scale,
     now: () => state.now,
     setInterval: (callback, ms) => { const id = state.nextTimer++; state.timers.set(id, { callback, ms }); return id; },
     clearInterval: (id) => { state.timers.delete(id); },
     appVersion: '1.1.0', log: (message) => log.push(message),
+    onTrackerFailure: (reason) => { state.failures.push(reason); },
   };
   const controller = new ChallengeOverlayController(deps);
   const tick = async () => { for (let i = 0; i < 6; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
@@ -394,4 +397,180 @@ test('the full card is taller and is placed and shrunk like the compact one', ()
   assert.equal(shrunk.visible, true);
   assert.ok(shrunk.rect.height < BASE_CARDS.full.height && shrunk.scale < 1 && shrunk.scale >= MIN_SHRINK);
   assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 200, height: 200 }, position: 'center', sizePercent: 100, scaleFactor: 1, card: 'full' }), { visible: false, reason: 'too-small' });
+});
+
+// ---- Controller: tracker failures, the applied world after an event, language, bounds ----------------------------------------------------------------------------------------------------------
+const lastView = (window) => window.rendered.at(-1);
+
+test('a tracker that cannot work (the binding is missing) turns the overlay off with a reason; nothing else exists; switching it off and on tries again', async () => {
+  const h = harness();
+  h.controller.configure({ ...DEFAULTS, enabled: true });
+  h.controller.setReady(true);
+  h.tracker().onFailure('koffi-load-failed: Cannot find module');
+  await h.tick();
+  assert.equal(h.controller.failure, 'koffi-load-failed: Cannot find module');
+  assert.deepEqual(h.state.failures, ['koffi-load-failed: Cannot find module']);
+  assert.deepEqual(h.controller.resources, { tracker: false, window: false, timer: false });
+  assert.ok(h.log.some((line) => line.includes('koffi-load-failed')));
+  h.controller.configure({ ...DEFAULTS, enabled: false });
+  assert.equal(h.controller.failure, null);
+  assert.deepEqual(h.state.failures, ['koffi-load-failed: Cannot find module', null]);
+  h.controller.configure({ ...DEFAULTS, enabled: true });
+  assert.equal(h.state.trackers.length, 2, 'a new tracker is made on the next switch-on');
+  assert.equal(h.controller.failure, null);
+});
+
+test('a tracker that fails while starting (synchronously) and a tracker that cannot even be made are the same failure, not a crash', async () => {
+  const h = harness();
+  h.state.trackers.length = 0;
+  const failing = { available: true, create: () => ({ start: (_listener, onFailure) => onFailure('declare-failed:IsIconic'), stop: () => undefined }) };
+  const c1 = new ChallengeOverlayController({ ...Object.assign({}, h.controller === null ? {} : {}), tracker: failing, createWindow: () => { throw new Error('no window expected'); }, fetchWorld: async () => worldAnswer(), scaleFactorAt: () => 1, now: () => 1, setInterval: () => 1, clearInterval: () => undefined, appVersion: '1', log: () => undefined, onTrackerFailure: (reason) => h.state.failures.push(reason) });
+  c1.configure({ ...DEFAULTS, enabled: true }); c1.setReady(true);
+  assert.equal(c1.failure, 'declare-failed:IsIconic');
+  assert.deepEqual(c1.resources, { tracker: false, window: false, timer: false });
+  const throwing = { available: true, create: () => { throw new TypeError('boom'); } };
+  const c2 = new ChallengeOverlayController({ tracker: throwing, createWindow: () => { throw new Error('no window expected'); }, fetchWorld: async () => worldAnswer(), scaleFactorAt: () => 1, now: () => 1, setInterval: () => 1, clearInterval: () => undefined, appVersion: '1', log: () => undefined });
+  c2.configure({ ...DEFAULTS, enabled: true }); c2.setReady(true);
+  assert.equal(c2.failure, 'create-failed:TypeError');
+});
+
+test('Applied World: a reveal while the game is in the background refreshes at once, so the card that comes back shows SPOILED, never the old UNSPOILED', async () => {
+  const h = harness({ world: worldAnswer('UNSPOILED') });
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  assert.equal(lastView(h.live()[0]).world.status, 'UNSPOILED');
+  await h.game(visible({ foreground: false }));           // alt-tab to the randomizer
+  const fetchesBefore = h.state.fetches;
+  h.state.world = worldAnswer('SPOILED', { firstViewedAt: '2026-12-11T10:00:00Z' });
+  h.controller.worldChanged();                            // the reveal
+  await h.tick();
+  assert.equal(h.state.fetches, fetchesBefore + 1, 'asked at once, although nothing is visible');
+  await h.game(visible());                                // back to the game
+  assert.equal(lastView(h.live()[0]).world.status, 'SPOILED');
+});
+
+test('Applied World: after an event the card shows no status until the new answer is in, and an answer asked for before the event is discarded', async () => {
+  const h = harness({ world: worldAnswer('UNSPOILED') });
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  const window = h.live()[0];
+  const hiddenBefore = window.hidden;
+  let release; h.state.fetchGate = new Promise((resolve) => { release = resolve; });
+  h.state.world = worldAnswer('SPOILED', { firstViewedAt: '2026-12-11T10:00:00Z' });
+  h.controller.worldChanged();
+  await h.tick();
+  assert.equal(window.hidden, hiddenBefore + 1, 'the card is hidden while the answer is pending');
+  release(); h.state.fetchGate = null;
+  await h.tick();
+  assert.equal(lastView(window).world.status, 'SPOILED');
+  assert.equal(h.live().length, 1, 'the same window comes back, it is not recreated');
+});
+
+test('Applied World: an answer that was already on its way when the world changed is thrown away and asked for again', async () => {
+  const h = harness({ world: worldAnswer('UNSPOILED') });
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  let release; h.state.fetchGate = new Promise((resolve) => { release = resolve; });
+  await h.game(visible());                                 // first fetch is now waiting on the gate (it will answer UNSPOILED)
+  h.state.world = worldAnswer('SPOILED', { firstViewedAt: '2026-12-11T10:00:00Z' });
+  h.controller.worldChanged();
+  h.state.fetchGate = null; release();
+  await h.tick(); await h.tick();
+  assert.equal(h.state.fetches, 2);
+  assert.equal(lastView(h.live()[0]).world.status, 'SPOILED', 'the pre-event answer never reached the card');
+});
+
+test('Applied World: a failed answer after an event is "unavailable" at once (no TTL wait), and the status does not come back from an old answer', async () => {
+  const h = harness({ world: worldAnswer('UNSPOILED') });
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  h.state.world = new Error('backend down');
+  h.controller.worldChanged();
+  await h.tick();
+  const view = lastView(h.live()[0]);
+  assert.equal(view.kind, 'unavailable');
+  assert.equal(view.world, null);
+});
+
+test('a card that returns after being hidden asks again when the last answer is older than SHOW_REFRESH_MS, and not before', async () => {
+  const h = harness();
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  await h.game(visible({ foreground: false }));
+  const fetches = h.state.fetches;
+  h.state.now += SHOW_REFRESH_MS - 1;
+  await h.game(visible());
+  assert.equal(h.state.fetches, fetches, 'a quick alt-tab does not ask again');
+  await h.game(visible({ foreground: false }));
+  h.state.now += 2;
+  await h.game(visible());
+  assert.equal(h.state.fetches, fetches + 1);
+});
+
+test('the window is moved only when the rectangle really changed (no repeated moves for the same geometry)', async () => {
+  const h = harness();
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  const window = h.live()[0];
+  const moves = window.boundsSet;
+  await h.game(visible({ foreground: true }));
+  await h.game(visible({ clientRect: { x: 0, y: 0, width: 1920, height: 1080 } }));
+  assert.equal(window.boundsSet, moves);
+  await h.game(visible({ clientRect: { x: 10, y: 0, width: 1920, height: 1080 } }));
+  assert.equal(window.boundsSet, moves + 1);
+});
+
+test('a change of the interface language reaches the open window and a window made later', async () => {
+  const h = harness();
+  h.controller.configure({ ...DEFAULTS, enabled: true }); h.controller.setReady(true);
+  await h.game(visible());
+  h.controller.languageChanged('pl');
+  assert.deepEqual(h.live()[0].languages, ['pl']);
+  await h.game({ kind: 'absent' });
+  await h.game(visible());
+  assert.deepEqual(h.live()[0].languages, ['pl'], 'the new window starts in the current language');
+});
+
+// ---- Monitors: scale choice for a window on one monitor, on two, and left of the primary ---------------------------------------------------------------------------------------------------
+test('the DPI scale is the one of the monitor that holds most of the game window (100%, 125%, 150%, 200%, negative coordinates, a window on the border)', () => {
+  const monitors = [
+    { bounds: { x: -2560, y: 0, width: 2560, height: 1440 }, scaleFactor: 1.5 },
+    { bounds: { x: 0, y: 0, width: 1920, height: 1080 }, scaleFactor: 1 },
+    { bounds: { x: 1920, y: -200, width: 3840, height: 2160 }, scaleFactor: 2 },
+    { bounds: { x: 0, y: 1080, width: 1600, height: 900 }, scaleFactor: 1.25 },
+  ];
+  const at = (x, y, width = 800, height = 600) => monitorScaleAt({ x, y, width, height }, monitors);
+  assert.equal(at(100, 100), 1);
+  assert.equal(at(-2000, 100), 1.5, 'a negative origin (a monitor left of the primary)');
+  assert.equal(at(2500, 0), 2);
+  assert.equal(at(100, 1100, 800, 500), 1.25);
+  assert.equal(at(1500, 100), 1, 'straddling 100% and 200%: 420 of 800 pixels are on the primary');
+  assert.equal(at(1700, 100), 2, 'straddling: most of it is on the 200% monitor');
+  assert.equal(at(-300, 100), 1, 'straddling the border at x = 0: 500 of 800 pixels are on the primary');
+  assert.equal(at(-500, 100), 1.5, 'straddling the border at x = 0: 500 of 800 pixels are on the left monitor');
+  assert.equal(at(7000, 5000), 2, 'on no monitor: the nearest one');
+  assert.equal(monitorScaleAt({ x: 0, y: 0, width: 10, height: 10 }, []), 1);
+  assert.equal(monitorScaleAt({ x: 0, y: 0, width: 10, height: 10 }, [{ bounds: { x: 0, y: 0, width: 100, height: 100 }, scaleFactor: Number.NaN }]), 1);
+});
+
+test('the same game window gets a card of the same relative size on 100%, 125%, 150% and 200% monitors, also with a negative origin', () => {
+  for (const [scaleFactor, x, y] of [[1, 0, 0], [1.25, 1920, 0], [1.5, -2880, -300], [2, 3840, 100]]) {
+    const clientRect = { x, y, width: 1920 * scaleFactor, height: 1080 * scaleFactor };
+    const placement = computeOverlayPlacement({ clientRect, position: 'top-right', sizePercent: 100, scaleFactor });
+    assert.equal(placement.visible, true);
+    assert.equal(placement.rect.width, Math.round(BASE_CARD.width * scaleFactor));
+    assert.equal(placement.rect.x + placement.rect.width, clientRect.x + clientRect.width - Math.round(MARGIN_DIP * scaleFactor), `right edge at ${scaleFactor}`);
+    assert.equal(placement.rect.y, clientRect.y + Math.round(MARGIN_DIP * scaleFactor));
+  }
+});
+
+test('the overlay settings are application settings: not in the settings registry, the generation settings, a preset, a Seed Code or the generated inventory (which says so)', () => {
+  const ids = SETTINGS.map((setting) => setting.id ?? setting.path ?? '').join(' ');
+  const generation = JSON.stringify(DEFAULT_GENERATION_SETTINGS);
+  for (const word of ['overlay', 'challengeOverlay', 'watermark', 'tray']) {
+    assert.equal(ids.toLowerCase().includes(word.toLowerCase()), false, `registry: ${word}`);
+    assert.equal(generation.toLowerCase().includes(word.toLowerCase()), false, `generation settings: ${word}`);
+  }
+  const inventory = readFileSync(new URL('../../../docs/SETTINGS_INVENTORY.md', import.meta.url), 'utf8');
+  assert.match(inventory, /Challenge Overlay settings/u, 'the inventory explains where the application settings live');
+  assert.equal(/challengeOverlay/u.test(readFileSync(new URL('../../../docs/settings-inventory.json', import.meta.url), 'utf8')), false);
 });

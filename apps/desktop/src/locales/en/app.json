@@ -236,6 +236,7 @@
     "enable": "Show the overlay",
     "enableDescription": "Follows the game window while the game is running.",
     "trackerMissing": "This build cannot follow the game window yet, so the overlay cannot be switched on.",
+    "trackerFailed": "The overlay could not start (code: {{detail}}). The rest of the application is not affected. Switch the overlay off and on again to retry.",
     "position": "Position",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Top",

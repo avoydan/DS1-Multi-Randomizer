@@ -234,6 +234,7 @@
     "enable": "显示叠加层",
     "enableDescription": "游戏运行时跟随游戏窗口。",
     "trackerMissing": "此版本尚无法跟随游戏窗口，因此无法开启叠加层。",
+    "trackerFailed": "叠加层无法启动（代码：{{detail}}）。应用程序的其他部分不受影响。关闭后重新开启叠加层即可重试。",
     "position": "位置",
     "positionAria": "{{vertical}}，{{horizontal}}",
     "top": "上",

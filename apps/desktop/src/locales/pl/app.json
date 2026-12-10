@@ -240,6 +240,7 @@
     "enable": "Pokaż nakładkę",
     "enableDescription": "Podąża za oknem gry, dopóki gra jest uruchomiona.",
     "trackerMissing": "Ta wersja nie potrafi jeszcze śledzić okna gry, więc nakładki nie można włączyć.",
+    "trackerFailed": "Nakładka nie mogła się uruchomić (kod: {{detail}}). Reszta aplikacji działa normalnie. Wyłącz i włącz nakładkę, aby spróbować ponownie.",
     "position": "Położenie",
     "positionAria": "{{vertical}}, {{horizontal}}",
     "top": "Góra",
