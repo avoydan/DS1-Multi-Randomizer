@@ -204,7 +204,7 @@ The view (Basic or Advanced), the language and the help are interface state: the
 * **Seed Code and presets:** part of the world (Seed Code, preset, history); exported and imported.
 * **Neutral value (an old record without the key means this):** `"vanilla"`.
 * **Evidence:** read from the code that does it.
-* **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/adapters/combinedRandomizerBridge.ts`, `apps/backend/src/core/manifestRedaction.ts`, `apps/backend/src/core/support.ts`.
+* **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/adapters/combinedRandomizerBridge.ts`, `apps/backend/src/core/manifestRedaction.ts`, `apps/backend/src/core/runSpoilerFiles.ts`.
 
 ### Lordvessel placement (`items.lordvessel`)
 
@@ -338,7 +338,7 @@ The view (Basic or Advanced), the language and the help are interface state: the
   * `regularEnemiesOff`: Turn on Regular enemies to change this option.
 * **Seed Code and presets:** part of the world (Seed Code, preset, history); exported and imported.
 * **Evidence:** read from the code that does it.
-* **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/adapters/combinedRandomizerBridge.ts`, `apps/backend/src/core/enemyPlacement.ts`, `engines/combined/vendor/src/core/generator.js`.
+* **Implemented in (found by search, validated in apps/backend/src/core/configValidation.ts):** `apps/backend/src/adapters/combinedRandomizerBridge.ts`, `apps/backend/src/core/enemyPlacement.ts`, `apps/backend/src/core/spoilerVault.ts`.
 
 ### Replacement chance (`enemies.replacementChance`)
 

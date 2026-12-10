@@ -686,7 +686,7 @@
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
           "apps/backend/src/core/manifestRedaction.ts",
-          "apps/backend/src/core/support.ts"
+          "apps/backend/src/core/runSpoilerFiles.ts"
         ]
       }
     },
@@ -1254,7 +1254,7 @@
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
           "apps/backend/src/core/enemyPlacement.ts",
-          "engines/combined/vendor/src/core/generator.js"
+          "apps/backend/src/core/spoilerVault.ts"
         ]
       }
     },
