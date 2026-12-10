@@ -33,6 +33,8 @@ interface WorldRecord {
   firstSurface?: SpoilerSurface;
   /** What the record was before it became SPOILED, for the report (`UNKNOWN` worlds stay distinguishable). */
   statusBeforeSpoiled?: SpoilerStatus;
+  /** Set when an UNSPOILED world turned out to have had its spoilers stored as readable files (a version before protected storage): it is UNKNOWN from then on. */
+  exposedAt?: string;
 }
 
 interface Ledger {
@@ -211,6 +213,24 @@ export class SpoilerIntegrity {
       const status: SpoilerStatus = loaded.ledger.degraded || alreadyInHistory ? 'UNKNOWN' : 'UNSPOILED';
       const ledger: Ledger = { ...loaded.ledger, worlds: { ...loaded.ledger.worlds, [key]: { status, recordedAt: this.#now() } } };
       try { await this.#write(ledger); } catch (error) { this.#problem(`the new world could not be recorded: ${String(error)}`); }
+    });
+  }
+
+  /**
+   * A world whose spoilers were stored as readable files (created by a version before protected storage) is about to be sealed. Sealing them does not show that nobody read them, so an
+   * UNSPOILED record becomes UNKNOWN, durably. SPOILED (with its times) and UNKNOWN records are not touched; a world with no record already reads UNKNOWN. Returns false when the downgrade
+   * could not be written: the caller must then leave the readable files alone, so the world is never sealed while it still reads UNSPOILED.
+   */
+  markPlaintextExposed(seedCode: string): Promise<boolean> {
+    return this.#exclusive(async () => {
+      const loaded = await this.#load();
+      if (loaded.kind !== 'ok') return true; // an unreadable ledger reads UNKNOWN for every world
+      const key = worldKeyOf(seedCode);
+      const existing = loaded.ledger.worlds[key];
+      if (!existing || existing.status !== 'UNSPOILED') return true;
+      const record: WorldRecord = { ...existing, status: 'UNKNOWN', exposedAt: this.#now() };
+      try { await this.#write({ ...loaded.ledger, worlds: { ...loaded.ledger.worlds, [key]: record } }); } catch (error) { this.#problem(`a world with readable spoiler files could not be marked UNKNOWN: ${String(error)}`); return false; }
+      return true;
     });
   }
 

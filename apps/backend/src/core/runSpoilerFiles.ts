@@ -302,7 +302,17 @@ async function rewriteManifestIfNeeded(entry: RunHistoryEntry): Promise<void> {
  * or failed generation) lose their plaintext reports. Idempotent and safe to interrupt at any point: sealed copies are written and read back before any plaintext is removed. Without a key
  * nothing is touched (the old plaintext stays, as it was, until a key exists).
  */
-export async function migrateRuns(options: { runRoot: string; entries: readonly RunHistoryEntry[]; storage: SpoilerStorage; appVersion: string }): Promise<MigrationReport> {
+export async function migrateRuns(options: {
+  runRoot: string;
+  entries: readonly RunHistoryEntry[];
+  storage: SpoilerStorage;
+  appVersion: string;
+  /**
+   * Called for a world of the history that still holds readable spoiler files, BEFORE anything of it is sealed or removed. Sealing the files does not show that nobody read them, so the
+   * caller marks the world UNKNOWN if it was UNSPOILED. When it answers false the world is left exactly as it is (counted as pending) and tried again at the next start.
+   */
+  beforeMigrate?: (entry: RunHistoryEntry) => Promise<boolean>;
+}): Promise<MigrationReport> {
   const report: MigrationReport = { skipped: null, runs: 0, migrated: 0, purged: 0, pending: 0 };
   if (!await options.storage.available()) { report.skipped = 'no-key'; return report; }
   const root = path.resolve(options.runRoot);
@@ -314,6 +324,7 @@ export async function migrateRuns(options: { runRoot: string; entries: readonly 
     report.runs += 1;
     const entry = known.get(folder.toLowerCase());
     if (entry) {
+      if (options.beforeMigrate && (await plaintextReports(folder)).length > 0 && !await options.beforeMigrate(entry).catch(() => false)) { report.pending += 1; continue; }
       const outcome = await migrateRun(entry, folder, options.storage, options.appVersion).catch((): 'pending' => 'pending');
       if (outcome === 'migrated') report.migrated += 1; else if (outcome === 'pending') report.pending += 1;
     } else {

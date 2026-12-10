@@ -70,7 +70,7 @@ const activity = new ActivityTracker();
 const runStartupSweep = (): Promise<void> => (async () => {
   await spoilerStorage.vault();
   await spoilerIntegrity.infoMany([]);
-  const report = await migrateRuns({ runRoot, entries: await history.list(), storage: spoilerStorage, appVersion: APP_VERSION });
+  const report = await migrateRuns({ runRoot, entries: await history.list(), storage: spoilerStorage, appVersion: APP_VERSION, beforeMigrate: (entry) => spoilerIntegrity.markPlaintextExposed(entry.seedCode) });
   if (report.skipped || report.migrated > 0 || report.purged > 0 || report.pending > 0) logger.info('APP', `spoiler storage sweep: ${JSON.stringify(report)}`);
 })().catch((error) => logger.warning('APP', `spoiler storage sweep failed: ${String(error)}`));
 

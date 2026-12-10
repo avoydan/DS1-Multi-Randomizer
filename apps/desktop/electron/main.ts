@@ -14,7 +14,7 @@ import { MAX_SAVE_BYTES, SAVE_KINDS, parseSaveRequest, saveBytes } from './saveF
 import { isDevToolsShortcut, parseRuntimeBuildInfo, type BuildChannel, type BuildDistribution } from './channel.js';
 import { handleWindowOpenRequest, isAllowedRendererNavigation } from './windowSecurity.js';
 import { createGameDirectoryPicker } from './gameDirectoryDialog.js';
-import { keyFileOf, keyMessage, prepareInstallationKey, type InstallationKey } from './spoilerKey.js';
+import { describeKeyState, keyFileOf, keyMessage, prepareInstallationKey, type InstallationKey } from './spoilerKey.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -115,14 +115,14 @@ async function launchBackend(): Promise<void> {
  * It goes to the backend over the private IPC channel and nowhere else: not an argument, not the environment, not a log.
  */
 let installationKey: Promise<InstallationKey> | null = null;
-const spoilerKey = (): Promise<InstallationKey> => (installationKey ??= prepareInstallationKey({ safeStorage, keyFile: keyFileOf(app.getPath('userData')) }).catch((): InstallationKey => ({ state: 'unavailable', key: null })));
+const spoilerKey = (): Promise<InstallationKey> => (installationKey ??= prepareInstallationKey({ safeStorage, keyFile: keyFileOf(app.getPath('userData')) }).catch((): InstallationKey => ({ state: 'unavailable', key: null, reason: 'unexpected-error' })));
 
 /** One attempt: the previous child (if any) is stopped and gone before the new one is spawned, so at most one backend process exists at any time. */
 async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptResult> {
   await stopBackend();
   sessionToken = randomUUID();
   const key = await spoilerKey();
-  desktopLog.write('info', `spoiler storage key: ${key.state}`);
+  desktopLog.write('info', `spoiler storage key: ${describeKeyState(key)}`);
   const entry = path.join(runtimeRoot, 'apps', 'backend', 'dist', 'server.js');
   const dataTool = path.join(runtimeRoot, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool', 'DsrDataTool.exe');
   const began = Date.now();

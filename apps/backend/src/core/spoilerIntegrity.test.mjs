@@ -370,3 +370,56 @@ test('a replaced key (the old one could not be opened) leaves the old ledger unr
     assert.equal(await integrity.degraded(), true);
   } finally { await f.cleanup(); await later.cleanup(); }
 });
+
+test('a world whose spoilers were stored as readable files becomes UNKNOWN before they are sealed: SPOILED keeps its times, UNKNOWN stays, a failed write blocks the sealing', async () => {
+  const f = await fixture();
+  try {
+    const clock = settableClock('2026-12-01T10:00:00.000Z');
+    const integrity = f.make({ now: clock });
+    await integrity.recordGenerated(A, false);
+    await integrity.recordGenerated(B, false);
+    clock.at('2026-12-02T11:00:00.000Z');
+    assert.equal((await integrity.reveal(B, 'hints')).ok, true);
+    await integrity.recordGenerated(C, true);
+    assert.deepEqual([(await integrity.info(A)).status, (await integrity.info(C)).status], ['UNSPOILED', 'UNKNOWN']);
+    clock.at('2026-12-03T12:00:00.000Z');
+    assert.equal(await integrity.markPlaintextExposed(A), true);
+    assert.equal(await integrity.markPlaintextExposed(B), true);
+    assert.equal(await integrity.markPlaintextExposed(C), true);
+    assert.equal(await integrity.markPlaintextExposed('DS1TR1-NOTRECORDED'), true, 'a world with no record already reads UNKNOWN');
+    assert.deepEqual(await integrity.info(A), { status: 'UNKNOWN' }, 'sealing the files does not show that nobody read them');
+    const spoiled = await integrity.info(B);
+    assert.deepEqual([spoiled.status, spoiled.firstViewedAt], ['SPOILED', '2026-12-02T11:00:00.000Z'], 'an existing SPOILED and its first-view time are kept');
+    assert.equal((await integrity.info(C)).status, 'UNKNOWN');
+    const record = (await f.read()).worlds[A];
+    assert.deepEqual([record.status, record.exposedAt], ['UNKNOWN', '2026-12-03T12:00:00.000Z']);
+    // Idempotent, and a regeneration of the same Seed Code does not bring UNSPOILED back.
+    assert.equal(await integrity.markPlaintextExposed(A), true);
+    await integrity.recordGenerated(A, true);
+    assert.equal((await integrity.info(A)).status, 'UNKNOWN');
+  } finally { await f.cleanup(); }
+});
+
+test('when the downgrade cannot be written, markPlaintextExposed says so (false) and the world still reads UNSPOILED, so the caller leaves its files alone; an unreadable ledger needs no downgrade', async () => {
+  const key = randomBytes(32);
+  const real = new SpoilerStorage({ state: 'ok', key });
+  let failing = false;
+  const storage = { state: () => real.state(), available: () => real.available(), vault: () => real.vault(), open: (...a) => real.open(...a), seal: async (...a) => (failing ? false : real.seal(...a)) };
+  const f = await fixture([], { key, storage });
+  try {
+    const integrity = f.make();
+    await integrity.recordGenerated(A, false);
+    failing = true;
+    assert.equal(await integrity.markPlaintextExposed(A), false);
+    assert.equal((await integrity.info(A)).status, 'UNSPOILED', 'nothing was recorded, so the world is unchanged (and its files must not be sealed)');
+    assert.ok(f.problems.some((message) => /could not be marked UNKNOWN/u.test(message)));
+    failing = false;
+    assert.equal(await integrity.markPlaintextExposed(A), true);
+    assert.equal((await integrity.info(A)).status, 'UNKNOWN');
+    // An unreadable ledger reads UNKNOWN for every world: nothing to downgrade.
+    await rm(f.ledger, { force: true });
+    await mkdir(f.ledger, { recursive: true });
+    assert.equal(await f.make().markPlaintextExposed(A), true);
+    assert.equal((await f.make().info(A)).status, 'UNKNOWN');
+  } finally { await f.cleanup(); }
+});

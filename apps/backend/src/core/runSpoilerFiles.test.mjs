@@ -338,3 +338,27 @@ test('without a key the migration touches nothing: old plaintext stays as it was
     assert.deepEqual((await leaks(world.run)).sort(), before);
   } finally { await r.cleanup(); }
 });
+
+test('beforeMigrate runs BEFORE any plaintext is sealed or removed; when it refuses, the world is left exactly as it is and is retried; a clean run does not call it', async () => {
+  const r = await root();
+  try {
+    const world = await legacyRun(r);
+    const storage = testStorage();
+    const entry = entryFor(world);
+    const before = await Promise.all((await walk(world.run)).sort().map(async (file) => [file, sha(await readFile(file))]));
+    const seen = [];
+    const refused = await migrateRuns({ runRoot: r.path, entries: [entry], storage, appVersion: '1.1.0', beforeMigrate: async (e) => { seen.push([e.seedCode, (await plaintextReports(world.run)).length > 0]); return false; } });
+    assert.deepEqual(seen, [[entry.seedCode, true]], 'called once, while the readable files were still there');
+    assert.deepEqual([refused.migrated, refused.pending], [0, 1]);
+    assert.deepEqual(await Promise.all((await walk(world.run)).sort().map(async (file) => [file, sha(await readFile(file))])), before, 'nothing was touched');
+    const thrown = await migrateRuns({ runRoot: r.path, entries: [entry], storage, appVersion: '1.1.0', beforeMigrate: async () => { throw new Error('ledger write failed'); } });
+    assert.equal(thrown.pending, 1, 'a failing callback counts as a refusal');
+    const accepted = await migrateRuns({ runRoot: r.path, entries: [entry], storage, appVersion: '1.1.0', beforeMigrate: async () => true });
+    assert.deepEqual([accepted.migrated, accepted.pending], [1, 0]);
+    assert.deepEqual(await leaks(world.run), []);
+    let calls = 0;
+    const again = await migrateRuns({ runRoot: r.path, entries: [entry], storage, appVersion: '1.1.0', beforeMigrate: async () => { calls += 1; return true; } });
+    assert.deepEqual([calls, again.migrated, again.pending], [0, 0, 0], 'a world with no readable files is not touched again');
+  } finally { await r.cleanup(); }
+});
+

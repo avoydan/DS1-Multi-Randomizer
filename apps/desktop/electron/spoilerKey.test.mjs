@@ -3,7 +3,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { keyFileOf, keyMessage, prepareInstallationKey, KEY_MESSAGE_TYPE } from '../dist-electron/spoilerKey.js';
+import { describeKeyState, errnoToken, keyFileOf, keyMessage, prepareInstallationKey, KEY_MESSAGE_TYPE } from '../dist-electron/spoilerKey.js';
 
 // The installation key (docs/HINT_SHEET.md, "Protected storage"): the logic around the wrapping, with a stand-in for `safeStorage`. The real DPAPI is tested in spoilerKeyDpapi.test.mjs.
 const pad = Buffer.from('0123456789abcdef');
@@ -83,10 +83,10 @@ test('an EMPTY key file (a write that never completed, a damaged disk) is not a 
 test('without DPAPI there is no key at all (and no file): nothing is sealed, and nothing falls back to a weaker protection', async () => {
   const d = await directory();
   try {
-    assert.deepEqual(await prepareInstallationKey({ safeStorage: fakeStorage(false), keyFile: d.file }), { state: 'unavailable', key: null });
+    assert.deepEqual(await prepareInstallationKey({ safeStorage: fakeStorage(false), keyFile: d.file }), { state: 'unavailable', key: null, reason: 'encryption-not-available' });
     assert.deepEqual(await readdir(d.root), []);
     const throwing = { isEncryptionAvailable: () => { throw new Error('boom'); }, encryptString: () => Buffer.alloc(0), decryptString: () => '' };
-    assert.equal((await prepareInstallationKey({ safeStorage: throwing, keyFile: d.file })).state, 'unavailable');
+    assert.deepEqual(await prepareInstallationKey({ safeStorage: throwing, keyFile: d.file }), { state: 'unavailable', key: null, reason: 'encryption-check-failed' });
   } finally { await d.cleanup(); }
 });
 
@@ -95,7 +95,7 @@ test('a key that cannot be kept is not used (data sealed with it could not be op
   try {
     // The key folder cannot be created: a file sits where the folder would go.
     await writeFile(path.join(d.root, 'keys'), 'in the way');
-    assert.deepEqual(await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file }), { state: 'unavailable', key: null });
+    assert.equal((await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file })).state, 'unavailable');
     // Wrapping fails.
     const broken = { ...fakeStorage(), encryptString: () => { throw new Error('no space'); } };
     const e = await directory();
@@ -125,3 +125,36 @@ test('main.ts hands the key over IPC only: not as an argument, not through the e
   assert.doesNotMatch(spawnCall, /key/iu.exec('') ? /x^/u : /\bkey\.key\b|spoilerKey\(/u, 'the spawn call does not take the key');
   assert.doesNotMatch(main.slice(main.indexOf("desktopLog.write('info', `spoiler storage key"), main.indexOf("desktopLog.write('info', `spoiler storage key") + 80), /\.key\b/u, 'only the state is logged');
 });
+
+test('when there is no key the reason is a safe code: the step and the error code, never the key, a path, a message or any file content', async () => {
+  const d = await directory();
+  try {
+    // The key folder cannot be made: a file sits where it would go.
+    await writeFile(path.join(d.root, 'keys'), 'in the way');
+    const write = await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file });
+    assert.equal(write.state, 'unavailable');
+    assert.match(write.reason, /^key-not-saved:write:[A-Z0-9_]+$/u);
+    const e = await directory();
+    const wrap = await prepareInstallationKey({ safeStorage: { ...fakeStorage(), encryptString: () => { throw Object.assign(new Error(`secret ${e.root}`), { code: 'EACCES' }); } }, keyFile: e.file });
+    assert.equal(wrap.reason, 'key-not-saved:wrap:EACCES');
+    const noMessage = await prepareInstallationKey({ safeStorage: { ...fakeStorage(), encryptString: () => { throw new Error(`secret ${e.root}`); } }, keyFile: e.file });
+    assert.equal(noMessage.reason, 'key-not-saved:wrap:ERROR', 'an error without a code gives no text at all');
+    const lossy = await prepareInstallationKey({ safeStorage: { ...fakeStorage(), decryptString: () => Buffer.alloc(32, 7).toString('base64') }, keyFile: e.file });
+    assert.equal(lossy.reason, 'key-not-saved:verify:MISMATCH');
+    await e.cleanup();
+    // A key file that cannot be read for a reason other than "not there" (a directory in its place).
+    const g = await directory();
+    await mkdir(g.file, { recursive: true });
+    const unreadable = await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: g.file });
+    assert.match(unreadable.reason, /^key-file-unreadable:[A-Z0-9_]+$/u);
+    await g.cleanup();
+    // The log line: the state, plus the reason only when there is no key.
+    assert.equal(describeKeyState({ state: 'unavailable', key: null, reason: 'key-not-saved:write:EPERM' }), 'unavailable (key-not-saved:write:EPERM)');
+    assert.equal(describeKeyState({ state: 'unavailable', key: null }), 'unavailable');
+    assert.equal(describeKeyState({ state: 'new', key: Buffer.alloc(32, 1), reason: 'ignored' }), 'new');
+    assert.equal(errnoToken(Object.assign(new Error('x'), { code: 'EPERM' })), 'EPERM');
+    assert.equal(errnoToken(Object.assign(new Error('x'), { code: 'C:\\secret\\path' })), 'ERROR');
+    for (const result of [write, wrap, noMessage, lossy, unreadable]) assert.doesNotMatch(result.reason, /[\\/]|secret|=/u);
+  } finally { await d.cleanup(); }
+});
+
