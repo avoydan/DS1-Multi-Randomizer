@@ -138,6 +138,10 @@ namespace FogHost.Tests
                 Test("internal QA switch: only exactly \"1\" enables it", InternalQaTest.VerifySwitchSemantics);
                 Test("internal QA: the witness sidecar and FogMod's route listing are behind the switch, the accepting search is not", () => InternalQaTest.VerifyRouteOutputIsBehindTheSwitch(RepoRoot()));
                 DataTest("internal QA: a host run writes no route listing unless enabled, and the same files either way", RouteListingFollowsTheSwitch);
+                Test("Fog connection list: the connections of a graph (two-way once, one-way as is, fixed flagged, unnamed map traversal left out), in stable id order", FogConnectionsTest.VerifyConnectionsOfASyntheticGraph);
+                Test("Fog connection list: independent of the order the graph is built in", FogConnectionsTest.VerifyOrderOfTheGraphDoesNotMatter);
+                Test("Fog connection list: carries nothing of the route (no cost, scaling, order, reachability, key or boss data)", FogConnectionsTest.VerifyNothingOfTheRouteIsWritten);
+                Test("Fog connection list: written for every accepted graph, not behind internal QA, and a failure to write never fails generation", () => FogConnectionsTest.VerifyItIsWrittenWithoutInternalQa(RepoRoot()));
                 if (dataRoot != null)
                 {
                     Test("v7 annotation file is the verified upstream fog.txt, with no project-only data", UpstreamV7Test.VerifyAnnotationFileIsTheVerifiedUpstreamFile);

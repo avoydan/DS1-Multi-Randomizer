@@ -199,6 +199,9 @@ namespace FogHost
                 // The route is internal QA material (docs/INTERNAL_QA.md): the search above always runs; the sidecar exists only when the backend enabled it.
                 if (InternalQa.Enabled) WriteSolverWitness(request, opt, graph, ann, accepted, witnessObserver, input.Params["ItemLotParam"]);
             }
+            // The graph is final here: every validator of the profile has accepted it. The connection list is the public World / Fog hint data (docs/HINT_SHEET.md) and holds only the connections,
+            // never a route, so unlike the witness it is not behind the internal QA switch. It reads the graph and changes nothing.
+            WriteFogConnections(request, graph);
 
             Enter("write-game-data", request.DryRun ? "Computing game data (dry run)." : "Writing game data to staging.");
             var merge = new EmevdMerge(mergeInputs);
@@ -321,6 +324,23 @@ namespace FogHost
 
         /// <summary>Sidecar next to the host log, outside the staging tree and outside the response: a failure here is logged and never fails generation.</summary>
         public const string SolverWitnessFileName = "solver-witness.json";
+
+        /// <summary>Sidecar next to the host log, like the witness: outside the staging tree and the response, and a failure is logged and never fails generation.</summary>
+        private static void WriteFogConnections(HostRequest request, Graph graph)
+        {
+            try
+            {
+                byte[] bytes = FogConnections.Serialize(FogConnections.Build(graph));
+                string target = Path.Combine(Path.GetDirectoryName(request.LogPath), FogConnections.FileName);
+                string temporary = target + ".tmp";
+                File.WriteAllBytes(temporary, bytes);
+                File.Move(temporary, target, true);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"The Fog connection list could not be written (generation is unaffected): {e.Message}");
+            }
+        }
 
         private static void WriteSolverWitness(HostRequest request, RandomizerOptions opt, Graph graph, Annotations ann, GraphChecker.CheckRecord accepted, WitnessObserver observer, SoulsFormats.PARAM itemLots)
         {
