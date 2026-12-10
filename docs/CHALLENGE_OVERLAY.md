@@ -4,7 +4,7 @@ Status: **IMPLEMENTED, tracker BLOCKED, RUNTIME QA PENDING.** Everything below t
 
 ## 1. What it is
 
-A small card above the Dark Souls Remastered window that shows the world **applied to the game right now**: the application name, the master seed, a compact World ID (or the full Seed Code), the generator profile, the Spoiler Integrity status (UNSPOILED / SPOILED / UNKNOWN), the first-reveal date (SPOILED only) and a faint, changing watermark. It is a trust indicator for challenge runs and for streams. It is not a proof (section 7).
+A small card above the Dark Souls Remastered window that shows the world **applied to the game right now**: the application name, the master seed, a compact World ID (or the full Seed Code, about 150 characters, wrapped over several lines on a taller card; a code longer than 300 characters is shown as the compact World ID, labeled as such, never cut off), the generator profile, the Spoiler Integrity status (UNSPOILED / SPOILED / UNKNOWN), the first-reveal date (SPOILED only) and a faint, changing watermark. It is a trust indicator for challenge runs and for streams. It is not a proof (section 7).
 
 It never changes the game, never reads the game's memory, never takes the keyboard, the mouse or the focus, and changes nothing about a world: the Seed Code, the RNG, the generated files and the generator profile (`ds1tr-gen-v7`) are untouched. The settings are application settings, not part of the settings registry or of any preset.
 
@@ -18,7 +18,7 @@ renderer (main window)  --IPC-->  main process  --one-way IPC-->  overlay window
 ```
 
 - `electron/challengeOverlaySettings.ts`: validation of the stored settings (a bad field takes its default, numbers are clamped).
-- `electron/challengeOverlayGeometry.ts`: placement from the game's **client area** in physical pixels (nine positions, a 12 DIP margin, size 75/100/125/150 %, a card that does not fit shrinks to 60 % and otherwise is not shown).
+- `electron/challengeOverlayGeometry.ts`: placement from the game's **client area** in physical pixels (nine positions, a 12 DIP margin, size 75/100/125/150 %, a card that does not fit shrinks to 60 % and otherwise is not shown; the compact card is 288x128 DIP, the full-Seed-Code card 320x200 DIP).
 - `electron/challengeOverlayModel.ts`: the view model (World ID, watermark, "unavailable" card, staleness limit) and the strict parser of the backend's answer.
 - `electron/challengeOverlayController.ts`: the lifecycle; every dependency (tracker, window, world source, clock, timer) is injected, so it is tested without Electron.
 - `electron/challengeOverlayWindow.ts`: the only place that touches Electron for the overlay window.
@@ -33,6 +33,8 @@ The renderer decides nothing: main computes the view, the renderer only draws an
 **Requirement.** The overlay is bound to the real Dark Souls Remastered window (not a monitor), positioned in its client area, and reacts to start/exit, move, resize, monitor change, DPI change, minimize/restore and focus loss/gain, event-driven and passive, with no helper process, no `spawn`, no polling of `tasklist`/PowerShell/WMI and no hooks that inject into the game.
 
 **Finding.** The current architecture has no passive, documented way to get this. Electron has no API for another application's window. The repository has no FFI or native module (`package-lock.json` has none; `electron-builder.yml` has no `asarUnpack` or native rebuild). A helper EXE or a `spawn` is forbidden by the deadlock-investigation constraints. `desktopCapturer` lists windows only by polling and captures their pixels, so it is rejected.
+
+**Basis of this conclusion.** The earlier full specification and the "follow game window" supplement were not available (not in the repository and not in the working transcript); this work followed only the latest specification. If the owner already approved a tracking mechanism there, the verdict below must be revisited.
 
 **Therefore:** the tracker is a BLOCKER, reported and not worked around. The overlay is built behind the `GameWindowTracker` interface. This build supplies `noGameWindowTracker`, the settings card says so, and the switch cannot be turned on (the main process also refuses `enabled: true`). Nothing is created while it is off or unavailable.
 
@@ -92,14 +94,18 @@ Optional, only while the overlay and its tray setting are both on. The menu has 
 
 ## 11. Verification status
 
+Labels: IMPLEMENTED (the code exists), VERIFIED (checked on synthetic data or by reading the code), NOT TESTED (can be tested, was not), BLOCKED BY RUNTIME QA (needs a real Windows machine, game window or tool that must not be used here).
+
 | Item | Status |
 |---|---|
-| Settings validation, placement geometry, view model, watermark, controller lifecycle, tray policy, answer parser | IMPLEMENTED and VERIFIED on synthetic data (`challengeOverlay.test.mjs`, `challengeOverlayWiring.test.mjs`) |
-| Applied World endpoint (journal + ledger) | IMPLEMENTED and VERIFIED on a synthetic game folder (`appliedWorld.test.mjs`) |
-| Static IPC and window-flag checks, no process/network/hook API in the overlay modules | VERIFIED by reading the sources (text checks, not behaviour) |
-| 24-language strings | VERIFIED by key and placeholder validation; no click-through |
-| Following the real game window | **BLOCKED** (section 3) |
-| Overlay over the real game, monitor and DPI changes, ALT+TAB, click-through on Windows, OBS, tray behaviour, RAM and CPU | **NOT TESTED**, runtime QA (section 12) |
+| Settings validation, placement geometry (compact and full card), view model, watermark, controller lifecycle, tray policy, answer parser | IMPLEMENTED, VERIFIED on synthetic data (`challengeOverlay.test.mjs`, `challengeOverlayWiring.test.mjs`) |
+| Applied World endpoint (journal + ledger) | IMPLEMENTED, VERIFIED on a synthetic game folder (`appliedWorld.test.mjs`) |
+| Static IPC and window-flag checks; no process, network or hook API in the overlay modules | IMPLEMENTED, VERIFIED by reading the sources (text checks, not behaviour) |
+| 24-language strings | IMPLEMENTED, VERIFIED by key and placeholder validation and aligned with the existing UI terms; no click-through; visual QA (EN, PL, FI, JA, TH) is pending |
+| Settings card, preview, overlay card drawing (React) | IMPLEMENTED, type-checked; NOT TESTED in a browser or in Electron |
+| Electron overlay window (`challengeOverlayWindow.ts`), tray, packaging of `overlayPreload.cjs` | IMPLEMENTED; BLOCKED BY RUNTIME QA |
+| **Game-window tracker** | **ARCHITECTURE BLOCKER: needs an owner decision** (section 3); not implemented |
+| Overlay over the real game, monitor and DPI changes, ALT+TAB, click-through on Windows, OBS, tray with the overlay on, RAM and CPU | BLOCKED by the tracker, then BLOCKED BY RUNTIME QA (section 12) |
 
 ## 12. Combined runtime-QA plan (isolated Windows; nothing here was run)
 
@@ -116,7 +122,7 @@ Optional, only while the overlay and its tray setting are both on. The menu has 
 3. Minimize, restore, ALT+TAB, focus loss and regain: the overlay hides and returns, never takes the focus, the game keeps the keyboard and the mouse (click-through).
 4. Live Spoiler Integrity: apply a world (UNSPOILED), reveal the Hint Sheet (SPOILED and the date appear without a restart), Restore vanilla (unavailable), a damaged ledger (UNKNOWN).
 5. OBS window capture and display capture show the overlay.
-6. The tray: enable, close the window (hidden), Show, Quit (the backend ends too); turn the setting off (the window returns).
+6. The tray: enable, close the window (hidden), Show, Quit (the backend ends too); turn the setting off (the window returns). Also: Windows sign-out and shutdown while the tray is active (the close handler hides the window whenever the application is not already quitting, which must not hold up the end of the session).
 7. No orphaned resources after quit or after the game exits (no overlay window, no timer); RAM and CPU while visible and hidden.
 8. Visual QA in EN, PL, FI, JA, TH (the card and the settings card).
 
