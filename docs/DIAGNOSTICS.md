@@ -26,6 +26,10 @@ Generation produces its metadata **once**: the run manifest (`run-manifest.json`
 
 *Advanced → Diagnostics and support* (and *… → Diagnostics* in a history row for that world): a **friendly summary first** (healthy / the last operation failed with its translated message and code, application, installation, signature, game state, world), **Technical details** behind a toggle (the full text), **Copy diagnostics** (the same text, labels in the app language, codes/versions/ids untouched) and **Export support bundle**. The view re-reads when the world or the game changes.
 
+**Generation artifacts.** For the chosen world the view also lists the files of its generation: the **run manifest**, the **raw combined spoiler** (`spoiler.txt` of the engine) and the **FogHost log**. The raw spoiler and the FogHost log can tell where things are, so opening one asks for the same **Spoiler Integrity confirmation** as the Hint Sheet and records the world as SPOILED first (`docs/HINT_SHEET.md`, section 8); the backend refuses them with `SPOILER_NOT_REVEALED` until then. The raw spoiler is no longer in the regular Run history menu. Diagnostics as a whole is **not** a spoiler: the summary, the technical details, *Copy diagnostics*, the manifest and the support bundle mark nothing, which is why none of them may carry a placement.
+
+**No placements in what is shown.** The run manifest of a world with shuffled keys names the area of every key item and Lord Soul (`keyPlacement.summary.keyAreas`). The manifest artifact, the Diagnostics model (and so its text and the copy) and the support bundle (`generation/run-manifest.json`, `generation/generation-summary.json`, `generation/validation-summary.json`) are made from a copy without that field (`core/manifestRedaction.ts`); the counts, checks, options, attempts and validation stay. The manifest file in the run folder and in the package is written by the generator and is not touched. A person who opens the files on their own disk can still read them: Spoiler Integrity records what the application shows, it is not a lock.
+
 ## 4. Logging
 
 * **Format:** one JSON line per event: `time, level (debug|info|warning|error), stage, message, correlationId?, code?, source?`.
@@ -37,4 +41,4 @@ Generation produces its metadata **once**: the run manifest (`run-manifest.json`
 
 ## 5. Tests (AUTOMATED VERIFIED)
 
-`operations.test.mjs` (JSON lines, redaction at write time, rotation, stage mapping, timings, counts, windows, last failure survives a success, no correlation id in seed code), `diagnosticsText.test.mjs` (the texts in both languages, no raw keys, no folder), `supportBundle.test.mjs` (diagnostics without any folder), `server.integration.test.mjs`.
+`operations.test.mjs` (JSON lines, redaction at write time, rotation, stage mapping, timings, counts, windows, last failure survives a success, no correlation id in seed code), `diagnosticsText.test.mjs` (the texts in both languages, no raw keys, no folder), `supportBundle.test.mjs` (diagnostics without any folder), `server.integration.test.mjs`, `manifestRedaction.test.mjs` and `server.spoiler.integration.test.mjs` (the manifest artifact, Diagnostics and the support bundle carry no key area; the raw spoiler and the FogHost log refuse until the reveal).
