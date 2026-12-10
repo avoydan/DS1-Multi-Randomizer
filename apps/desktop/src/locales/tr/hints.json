@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} yerleşim açıklanamadı ve listelenmedi.",
     "unhintable_other": "{{count}} yerleşim açıklanamadı ve listelenmedi."
   },
-  "noProgression": "Bu ayarlarla hiçbir anahtar veya başka ilerleme eşyası taşınmadı: hepsi oyunun koyduğu yerde duruyor. Her yerleşimi görmek için “Tam spoiler” düzeyini seçin."
+  "noProgression": "Bu ayarlarla hiçbir anahtar veya başka ilerleme eşyası taşınmadı: hepsi oyunun koyduğu yerde duruyor. Her yerleşimi görmek için “Tam spoiler” düzeyini seçin.",
+  "tabs": {
+    "label": "İpucu kategorileri",
+    "items": "Eşyalar",
+    "fog": "Dünya / Sis"
+  },
+  "items": {
+    "disabled": "Bu dünya için eşya randomizasyonu açık değildi.",
+    "unavailable": "Bu eski dünya için eşya ipuçları mevcut değil."
+  },
+  "fog": {
+    "title": "Dünya / Sis bağlantıları",
+    "intro": "Bu dünyadaki her sis kapısının veya ışınlanmanın nereye çıktığı. Bunlar, oluşturulan dünyanın bağlantılarıdır.",
+    "modes": {
+      "label": "Görünüm",
+      "connections": {
+        "name": "Bağlantılar",
+        "description": "Her kapı ve nereye çıktığı: kaynak bölge / kapıdan hedef bölge / kapıya."
+      },
+      "areas": {
+        "name": "Bölge ipuçları",
+        "description": "Kapıları belirtmeden yalnızca hangi bölgenin hangi bölgeye çıktığı."
+      }
+    },
+    "scope": {
+      "label": "Göster",
+      "randomized": "Randomize edilmiş",
+      "fixed": "Sabit",
+      "all": "Tümü"
+    },
+    "oneWayOnly": "Yalnızca tek yönlü",
+    "search": "Bağlantı ara",
+    "searchPlaceholder": "Bölge veya kapı (örneğin Anor Londo, Depths)",
+    "count": "Gösterilen: {{count}}",
+    "empty": "Bu filtrelerle gösterilecek bağlantı yok.",
+    "noMatch": "Aramayla eşleşen bir şey yok.",
+    "disabled": "Bu dünya için geçiş ve sis randomizasyonu açık değildi.",
+    "unavailable": "Bu eski dünya için sis bağlantı verileri mevcut değil. Yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
+    "twoWay": "Çift yönlü",
+    "oneWay": "Tek yönlü",
+    "fixedTag": "Sabit",
+    "technical": "Teknik ayrıntılar",
+    "exportNote": "Dışa aktarılan dosya, seçtiğiniz görünümdeki Dünya / Sis bağlantılarını da içerir."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SPOILER YOK",
+      "SPOILED": "SPOILER GÖRÜLDÜ",
+      "UNKNOWN": "BİLİNMİYOR"
+    },
+    "firstViewed": "ilk görüntüleme: {{when}}",
+    "help": {
+      "UNSPOILED": "DS1 Multi Randomizer'ın bu kurulumu üzerinden hiçbir spoiler gösterilmedi. Bu bilgi bu kurulumda her Seed kodu için ayrı izlenir; meydan okuma oyunları için bir güven göstergesidir, kanıt değildir.",
+      "SPOILED": "Bu dünyaya ait spoiler bilgileri, DS1 Multi Randomizer'ın bu kurulumu üzerinden gösterildi. Bu durum uygulamadan geri alınamaz.",
+      "UNKNOWN": "Spoiler durumu bilinmiyor: bu dünya spoiler takibi var olmadan önce oluşturulmuş ya da kaydı okunamadı. Spoiler geçmişi mevcut değil."
+    },
+    "block": {
+      "title": "Spoiler bütünlüğü",
+      "status": "Durum",
+      "firstRevealed": "İlk gösterilme",
+      "revealedThrough": "Gösterildiği yer"
+    },
+    "surface": {
+      "hints": "İpucu sayfası",
+      "raw-spoiler": "Ham spoiler günlüğü",
+      "fog-host-log": "FogHost günlüğü",
+      "export": "Dışa aktar"
+    },
+    "notRevealed": "Bu dünyanın spoiler bilgileri henüz gösterilmedi. Bu pencereyi kapatın ve önce spoiler uyarısını onaylayın.",
+    "dialog": {
+      "title": "Spoiler gösterilsin mi?",
+      "reveals": "Bu işlem, randomize edilmiş bu dünya hakkındaki bilgileri gösterecek.",
+      "permanent": "Gösterildikten sonra bu dünya, DS1 Multi Randomizer'da kalıcı olarak “Spoiler görüldü” diye işaretlenecek.",
+      "irreversible": "Bu işlem uygulamadan geri alınamaz.",
+      "confirm": "Spoiler göster",
+      "cancel": "İptal",
+      "failed": "Gösterim kaydedilemedi; bu yüzden hiçbir şey gösterilmedi ve hiçbir şey değişmedi. Tekrar deneyin."
+    }
+  }
 }

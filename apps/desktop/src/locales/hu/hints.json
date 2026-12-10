@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} elhelyezés nem írható le, ezért nincs felsorolva.",
     "unhintable_other": "{{count}} elhelyezés nem írható le, ezért nincs felsorolva."
   },
-  "noProgression": "Ezekkel a beállításokkal egyetlen kulcs vagy más haladási tárgy sem került másik helyre: ott vannak, ahová a játék teszi őket. Az összes elhelyezés megtekintéséhez válassza a „Teljes spoiler” szintet."
+  "noProgression": "Ezekkel a beállításokkal egyetlen kulcs vagy más haladási tárgy sem került másik helyre: ott vannak, ahová a játék teszi őket. Az összes elhelyezés megtekintéséhez válassza a „Teljes spoiler” szintet.",
+  "tabs": {
+    "label": "Tippkategóriák",
+    "items": "Tárgyak",
+    "fog": "Világ / Köd"
+  },
+  "items": {
+    "disabled": "Ennél a világnál nem volt bekapcsolva a tárgyak randomizálása.",
+    "unavailable": "Ehhez a régebbi világhoz nem érhetők el tárgytippek."
+  },
+  "fog": {
+    "title": "Világ / Köd kapcsolatai",
+    "intro": "Hová vezet ennek a világnak minden ködkapuja és teleportja. Ezek a legenerált világ kapcsolatai.",
+    "modes": {
+      "label": "Nézet",
+      "connections": {
+        "name": "Kapcsolatok",
+        "description": "Minden kapu és hová vezet: forrásterület / kapu, célterület / kapu."
+      },
+      "areas": {
+        "name": "Területtippek",
+        "description": "Csak az, hogy melyik terület melyikhez vezet, a kapuk megnevezése nélkül."
+      }
+    },
+    "scope": {
+      "label": "Megjelenítés",
+      "randomized": "Randomizált",
+      "fixed": "Rögzített",
+      "all": "Összes"
+    },
+    "oneWayOnly": "Csak egyirányú",
+    "search": "Kapcsolatok keresése",
+    "searchPlaceholder": "Terület vagy kapu (például Anor Londo, Depths)",
+    "count": "Megjelenítve: {{count}}",
+    "empty": "Ezekkel a szűrőkkel nincs megjeleníthető kapcsolat.",
+    "noMatch": "Nincs a keresésnek megfelelő találat.",
+    "disabled": "Ennél a világnál nem volt bekapcsolva az átjárók és ködkapuk randomizálása.",
+    "unavailable": "Ehhez a régebbi világhoz nem érhetők el a ködkapu-kapcsolatok adatai. A létrehozásukhoz használja a „Fájlok újragenerálása” gombot.",
+    "twoWay": "Kétirányú",
+    "oneWay": "Egyirányú",
+    "fixedTag": "Rögzített",
+    "technical": "Technikai részletek",
+    "exportNote": "Az exportálás a kiválasztott nézetben a Világ / Köd kapcsolatait is tartalmazza."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "NINCS SPOILER",
+      "SPOILED": "SPOILER FELFEDVE",
+      "UNKNOWN": "ISMERETLEN"
+    },
+    "firstViewed": "először megtekintve: {{when}}",
+    "help": {
+      "UNSPOILED": "A DS1 Multi Randomizer ezen telepítésén keresztül nem lettek felfedve spoilerek. Ezt a program seedkódonként követi ezen a telepítésen; bizalmi jelzés a kihívásos játékmenetekhez, nem bizonyíték.",
+      "SPOILED": "Ennek a világnak a spoilerei fel lettek fedve a DS1 Multi Randomizer ezen telepítésén keresztül. Az állapot a programból nem vonható vissza.",
+      "UNKNOWN": "A spoilerállapot ismeretlen: ez a világ a spoilerkövetés bevezetése előtt készült, vagy a nyilvántartása nem olvasható. A spoilertörténete nem érhető el."
+    },
+    "block": {
+      "title": "Spoilerintegritás",
+      "status": "Állapot",
+      "firstRevealed": "Először felfedve",
+      "revealedThrough": "Felfedve ezen keresztül"
+    },
+    "surface": {
+      "hints": "Tipplap",
+      "raw-spoiler": "Nyers spoilernapló",
+      "fog-host-log": "FogHost-napló",
+      "export": "Exportálás"
+    },
+    "notRevealed": "Ez a világ még nincs felfedve. Zárja be ezt az ablakot, és először erősítse meg a spoilerfigyelmeztetést.",
+    "dialog": {
+      "title": "Felfedi a spoilereket?",
+      "reveals": "Ez információkat fed fel erről a randomizált világról.",
+      "permanent": "A felfedés után ez a világ véglegesen felfedettként lesz megjelölve a DS1 Multi Randomizer programban.",
+      "irreversible": "Ez a programból nem vonható vissza.",
+      "confirm": "Spoilerek felfedése",
+      "cancel": "Mégse",
+      "failed": "A felfedést nem sikerült rögzíteni, ezért semmi nem jelent meg, és semmi sem változott. Próbálja újra."
+    }
+  }
 }

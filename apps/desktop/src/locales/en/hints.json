@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} placement could not be described and is not listed.",
     "unhintable_other": "{{count}} placements could not be described and are not listed."
   },
-  "noProgression": "With these settings no key or other progression item was moved: they lie where the game puts them. Choose Full spoilers to see every placement."
+  "noProgression": "With these settings no key or other progression item was moved: they lie where the game puts them. Choose Full spoilers to see every placement.",
+  "tabs": {
+    "label": "Hint categories",
+    "items": "Items",
+    "fog": "World / Fog"
+  },
+  "items": {
+    "disabled": "Item randomization was not enabled for this world.",
+    "unavailable": "Item hints are not available for this older world."
+  },
+  "fog": {
+    "title": "World / Fog connections",
+    "intro": "Where each fog gate or warp of this world leads. These are the connections of the world that was generated.",
+    "modes": {
+      "label": "View",
+      "connections": {
+        "name": "Connections",
+        "description": "Every gate and where it leads: source area / gate to destination area / gate."
+      },
+      "areas": {
+        "name": "Area hints",
+        "description": "Only which area leads to which area, without naming the gates."
+      }
+    },
+    "scope": {
+      "label": "Show",
+      "randomized": "Randomized",
+      "fixed": "Fixed",
+      "all": "All"
+    },
+    "oneWayOnly": "One-way only",
+    "search": "Search connections",
+    "searchPlaceholder": "Area or gate (for example Anor Londo, Depths)",
+    "count": "Shown: {{count}}",
+    "empty": "No connections to show with these filters.",
+    "noMatch": "Nothing matches the search.",
+    "disabled": "Fog/world-transition randomization was not enabled for this world.",
+    "unavailable": "Fog connection data is not available for this older world. Use Regenerate files to create it again.",
+    "twoWay": "Two-way",
+    "oneWay": "One-way",
+    "fixedTag": "Fixed",
+    "technical": "Technical details",
+    "exportNote": "The export also includes the World / Fog connections in the view you chose."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "UNSPOILED",
+      "SPOILED": "SPOILED",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "firstViewed": "first viewed {{when}}",
+    "help": {
+      "UNSPOILED": "No spoilers have been revealed through this installation of DS1 Multi Randomizer. This is tracked per Seed Code on this installation; it is a trust indicator for challenge runs, not a proof.",
+      "SPOILED": "Spoilers for this world have been revealed through this installation of DS1 Multi Randomizer. The status cannot be undone from the application.",
+      "UNKNOWN": "Spoiler status unknown: this world was created before spoiler tracking existed, or its record could not be read. Its spoiler history is not available."
+    },
+    "block": {
+      "title": "Spoiler integrity",
+      "status": "Status",
+      "firstRevealed": "First revealed",
+      "revealedThrough": "Revealed through"
+    },
+    "surface": {
+      "hints": "Hint Sheet",
+      "raw-spoiler": "Raw spoiler log",
+      "fog-host-log": "FogHost log",
+      "export": "Export"
+    },
+    "notRevealed": "This world has not been revealed yet. Close this window and confirm the spoiler warning first.",
+    "dialog": {
+      "title": "Reveal spoilers?",
+      "reveals": "This will reveal information about this randomized world.",
+      "permanent": "Once revealed, this world will be permanently marked as Spoiled in DS1 Multi Randomizer.",
+      "irreversible": "This cannot be undone from the application.",
+      "confirm": "Reveal spoilers",
+      "cancel": "Cancel",
+      "failed": "The reveal could not be recorded, so nothing was shown and nothing has changed. Try again."
+    }
+  }
 }

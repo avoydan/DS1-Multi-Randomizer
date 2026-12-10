@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} posizionamento non ha potuto essere descritto e non è elencato.",
     "unhintable_other": "{{count}} posizionamenti non hanno potuto essere descritti e non sono elencati."
   },
-  "noProgression": "Con queste impostazioni nessuna chiave né altro oggetto di progressione è stato spostato: si trovano dove li mette il gioco. Scegli “Spoiler completi” per vedere ogni posizionamento."
+  "noProgression": "Con queste impostazioni nessuna chiave né altro oggetto di progressione è stato spostato: si trovano dove li mette il gioco. Scegli “Spoiler completi” per vedere ogni posizionamento.",
+  "tabs": {
+    "label": "Categorie di indizi",
+    "items": "Oggetti",
+    "fog": "Mondo / Nebbia"
+  },
+  "items": {
+    "disabled": "La randomizzazione degli oggetti non era attiva per questo mondo.",
+    "unavailable": "Gli indizi sugli oggetti non sono disponibili per questo mondo più vecchio."
+  },
+  "fog": {
+    "title": "Collegamenti di mondo / nebbia",
+    "intro": "Dove porta ogni porta di nebbia o teletrasporto di questo mondo. Sono i collegamenti del mondo che è stato generato.",
+    "modes": {
+      "label": "Vista",
+      "connections": {
+        "name": "Collegamenti",
+        "description": "Ogni porta e dove porta: area / porta di partenza verso area / porta di arrivo."
+      },
+      "areas": {
+        "name": "Indizi sulle aree",
+        "description": "Solo quale area porta a quale area, senza indicare le porte."
+      }
+    },
+    "scope": {
+      "label": "Mostra",
+      "randomized": "Randomizzati",
+      "fixed": "Fissi",
+      "all": "Tutti"
+    },
+    "oneWayOnly": "Solo a senso unico",
+    "search": "Cerca collegamenti",
+    "searchPlaceholder": "Area o porta (ad esempio Anor Londo, Depths)",
+    "count": "Mostrati: {{count}}",
+    "empty": "Nessun collegamento da mostrare con questi filtri.",
+    "noMatch": "Nessun risultato per la ricerca.",
+    "disabled": "La randomizzazione di passaggi e nebbia non era attiva per questo mondo.",
+    "unavailable": "I dati sui collegamenti della nebbia non sono disponibili per questo mondo più vecchio. Usa “Rigenera i file” per crearli di nuovo.",
+    "twoWay": "Bidirezionale",
+    "oneWay": "A senso unico",
+    "fixedTag": "Fisso",
+    "technical": "Dettagli tecnici",
+    "exportNote": "L’esportazione include anche i collegamenti di mondo / nebbia nella vista scelta."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SENZA SPOILER",
+      "SPOILED": "SPOILER RIVELATI",
+      "UNKNOWN": "SCONOSCIUTO"
+    },
+    "firstViewed": "visto per la prima volta: {{when}}",
+    "help": {
+      "UNSPOILED": "Nessuno spoiler è stato rivelato tramite questa installazione di DS1 Multi Randomizer. Viene tracciato per ogni codice seed su questa installazione; è un indicatore di fiducia per le partite di sfida, non una prova.",
+      "SPOILED": "Gli spoiler di questo mondo sono stati rivelati tramite questa installazione di DS1 Multi Randomizer. Lo stato non può essere annullato dall’applicazione.",
+      "UNKNOWN": "Stato degli spoiler sconosciuto: questo mondo è stato creato prima che esistesse il tracciamento degli spoiler, oppure non è stato possibile leggerne la registrazione. La cronologia degli spoiler non è disponibile."
+    },
+    "block": {
+      "title": "Integrità degli spoiler",
+      "status": "Stato",
+      "firstRevealed": "Prima rivelazione",
+      "revealedThrough": "Rivelato tramite"
+    },
+    "surface": {
+      "hints": "Foglio degli indizi",
+      "raw-spoiler": "Log spoiler grezzo",
+      "fog-host-log": "Log di FogHost",
+      "export": "Esportazione"
+    },
+    "notRevealed": "Questo mondo non è ancora stato rivelato. Chiudi questa finestra e conferma prima l’avviso sugli spoiler.",
+    "dialog": {
+      "title": "Rivelare gli spoiler?",
+      "reveals": "Questa azione rivelerà informazioni su questo mondo randomizzato.",
+      "permanent": "Una volta rivelato, questo mondo verrà contrassegnato in modo permanente come “Spoiler rivelati” in DS1 Multi Randomizer.",
+      "irreversible": "Questa azione non può essere annullata dall’applicazione.",
+      "confirm": "Rivela spoiler",
+      "cancel": "Annulla",
+      "failed": "Non è stato possibile registrare la rivelazione, quindi non è stato mostrato nulla e non è cambiato nulla. Riprova."
+    }
+  }
 }

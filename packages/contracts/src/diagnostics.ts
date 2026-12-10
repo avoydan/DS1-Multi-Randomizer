@@ -68,6 +68,8 @@ export interface Diagnostics {
     status: RunHistoryEntry['status'];
     createdAt: string;
     runId: string | null;
+    /** The history entry of the world (Diagnostics lists its generation artifacts through it). Not the Seed Code, not a path. */
+    entryId: string;
     pristineSnapshotId: string | null;
     appVersionAtGeneration: string | null;
     settings: GenerationSettings;

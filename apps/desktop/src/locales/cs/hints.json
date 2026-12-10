@@ -104,5 +104,83 @@
     "unhintable_few": "{{count}} rozmístění nešlo popsat, proto nejsou uvedena.",
     "unhintable_other": "{{count}} rozmístění nešlo popsat, proto není uvedeno."
   },
-  "noProgression": "S těmito nastaveními nebyl přesunut žádný klíč ani jiný předmět nutný k postupu: leží tam, kam je umístila hra. Zvolte „Všechny spoilery“, aby se zobrazilo každé rozmístění."
+  "noProgression": "S těmito nastaveními nebyl přesunut žádný klíč ani jiný předmět nutný k postupu: leží tam, kam je umístila hra. Zvolte „Všechny spoilery“, aby se zobrazilo každé rozmístění.",
+  "tabs": {
+    "label": "Kategorie tipů",
+    "items": "Předměty",
+    "fog": "Svět / Mlha"
+  },
+  "items": {
+    "disabled": "Randomizace předmětů nebyla pro tento svět zapnuta.",
+    "unavailable": "Tipy k předmětům nejsou pro tento starší svět k dispozici."
+  },
+  "fog": {
+    "title": "Propojení světa / mlhy",
+    "intro": "Kam vede každá mlhová brána nebo teleport v tomto světě. Jde o propojení světa, který byl vygenerován.",
+    "modes": {
+      "label": "Zobrazení",
+      "connections": {
+        "name": "Propojení",
+        "description": "Každá brána a kam vede: z výchozí oblasti / brány do cílové oblasti / brány."
+      },
+      "areas": {
+        "name": "Tipy k oblastem",
+        "description": "Jen to, která oblast vede do které, bez pojmenování bran."
+      }
+    },
+    "scope": {
+      "label": "Zobrazit",
+      "randomized": "Randomizované",
+      "fixed": "Pevné",
+      "all": "Všechny"
+    },
+    "oneWayOnly": "Jen jednosměrné",
+    "search": "Hledat propojení",
+    "searchPlaceholder": "Oblast nebo brána (například Anor Londo, Depths)",
+    "count": "Zobrazeno: {{count}}",
+    "empty": "S těmito filtry nejsou žádná propojení k zobrazení.",
+    "noMatch": "Hledání nic nenašlo.",
+    "disabled": "Randomizace průchodů a mlhy nebyla pro tento svět zapnuta.",
+    "unavailable": "Data o propojení mlhy nejsou pro tento starší svět k dispozici. Pomocí „Znovu vytvořit soubory“ je vytvoříte znovu.",
+    "twoWay": "Obousměrné",
+    "oneWay": "Jednosměrné",
+    "fixedTag": "Pevné",
+    "technical": "Technické podrobnosti",
+    "exportNote": "Export obsahuje také propojení světa / mlhy v zobrazení, které jste zvolili."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "BEZ SPOILERŮ",
+      "SPOILED": "SPOILERY ODHALENY",
+      "UNKNOWN": "NEZNÁMO"
+    },
+    "firstViewed": "poprvé zobrazeno {{when}}",
+    "help": {
+      "UNSPOILED": "Prostřednictvím této instalace DS1 Multi Randomizer nebyly odhaleny žádné spoilery. Sleduje se to pro každý kód seedu v této instalaci; je to ukazatel důvěry pro challenge runy, ne důkaz.",
+      "SPOILED": "Prostřednictvím této instalace DS1 Multi Randomizer byly pro tento svět odhaleny spoilery. Tento stav nelze z aplikace vrátit zpět.",
+      "UNKNOWN": "Stav spoilerů je neznámý: tento svět vznikl dříve, než existovalo sledování spoilerů, nebo se jeho záznam nepodařilo přečíst. Historie spoilerů není k dispozici."
+    },
+    "block": {
+      "title": "Integrita spoilerů",
+      "status": "Stav",
+      "firstRevealed": "Poprvé odhaleno",
+      "revealedThrough": "Odhaleno prostřednictvím"
+    },
+    "surface": {
+      "hints": "Přehled tipů",
+      "raw-spoiler": "Nezpracovaný protokol spoilerů",
+      "fog-host-log": "Protokol FogHost",
+      "export": "Export"
+    },
+    "notRevealed": "Tento svět zatím nebyl odhalen. Zavřete toto okno a nejprve potvrďte upozornění na spoilery.",
+    "dialog": {
+      "title": "Odhalit spoilery?",
+      "reveals": "Tímto se odhalí informace o tomto randomizovaném světě.",
+      "permanent": "Po odhalení bude tento svět v DS1 Multi Randomizer trvale označen stavem „Spoilery odhaleny“.",
+      "irreversible": "Z aplikace to nelze vrátit zpět.",
+      "confirm": "Odhalit spoilery",
+      "cancel": "Zrušit",
+      "failed": "Odhalení se nepodařilo zaznamenat, proto nebylo nic zobrazeno a nic se nezměnilo. Zkuste to znovu."
+    }
+  }
 }

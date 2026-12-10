@@ -83,5 +83,18 @@
     "healthy": "Parece estar tudo bem.",
     "lastFailure": "A última operação falhou.",
     "forWorld": "Diagnósticos do mundo {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefactos de geração",
+    "intro": "Ficheiros técnicos deste mundo. O manifesto da execução não contém spoilers; o registo de spoilers em bruto e o registo do FogHost podem revelar onde estão as coisas, por isso pedem confirmação antes.",
+    "view": "Ver",
+    "none": "Não restam artefactos de geração para este mundo.",
+    "unreadable": "Este ficheiro já não pode ser lido.",
+    "spoilerTag": "revela spoilers",
+    "kind": {
+      "run-manifest": "Manifesto da execução",
+      "raw-spoiler": "Registo de spoilers em bruto",
+      "fog-host-log": "Registo do FogHost"
+    }
   }
 }

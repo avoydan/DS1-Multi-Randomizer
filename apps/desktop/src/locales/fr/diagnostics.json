@@ -83,5 +83,18 @@
     "healthy": "Tout semble en ordre.",
     "lastFailure": "La dernière opération a échoué.",
     "forWorld": "Diagnostic du monde {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefacts de génération",
+    "intro": "Fichiers techniques de ce monde. Le manifeste d’exécution ne contient aucun spoiler ; le journal de spoilers brut et le journal FogHost peuvent révéler où se trouvent les choses, c’est pourquoi ils demandent d’abord confirmation.",
+    "view": "Voir",
+    "none": "Il ne reste aucun artefact de génération pour ce monde.",
+    "unreadable": "Ce fichier ne peut plus être lu.",
+    "spoilerTag": "révèle des spoilers",
+    "kind": {
+      "run-manifest": "Manifeste d’exécution",
+      "raw-spoiler": "Journal de spoilers brut",
+      "fog-host-log": "Journal FogHost"
+    }
   }
 }

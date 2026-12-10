@@ -1,4 +1,5 @@
 import type { GenerationSettings } from './generation.js';
+import { areaLabel, filterFogConnections, fogAreaHints, fogArrow, gateLabel, type FogConnectionsDocument, type FogFilter, type FogGate, type FogHintMode, type FogHintsState } from './fogHints.js';
 
 /**
  * Hint sheet (docs/HINT_SHEET.md): a read-only report of where the randomizer put things in one world. It is built from the placement data the
@@ -8,7 +9,8 @@ import type { GenerationSettings } from './generation.js';
  */
 
 export const HINT_DATA_SCHEMA_VERSION = 1;
-export const HINT_EXPORT_SCHEMA_VERSION = 1;
+/** The export. 2 adds `fogConnections` (the World / Fog tab) to version 1; every field of version 1 is unchanged, so a reader of 1 that ignores unknown keys still works (docs/HINT_SHEET.md). */
+export const HINT_EXPORT_SCHEMA_VERSION = 2;
 
 export type HintLocationAcquisition = 'world pickup' | 'NPC gift' | 'boss reward' | 'enemy drop' | 'shop';
 export type HintRecordImportance = 'key' | 'lord' | 'race item' | 'progression' | 'boss soul' | 'boss soul weapon' | 'normal';
@@ -211,7 +213,43 @@ export interface HintExportInput {
   /** The language written in its own name ("Deutsch"); the code is shown when it is not given. */
   languageName?: string;
   translate: Translate;
+  /** The World / Fog tab as it is shown (mode and filter); without it the export has no Fog part. */
+  fog?: HintFogExport | null;
   /** Filter text of the viewer; the exports always contain the whole level. */
+}
+
+/** The Fog part of an export: what the World / Fog tab can show for the world, and in which view. */
+export interface HintFogExport {
+  state: FogHintsState;
+  document: FogConnectionsDocument | null;
+  mode: FogHintMode;
+  filter: FogFilter;
+}
+
+const fogSide = (gate: FogGate): string => { const label = gateLabel(gate); return label ? `${areaLabel(gate.area)} / ${label}` : areaLabel(gate.area); };
+
+/** The World / Fog part of the readable exports: a title, the view it is in, a note when there is nothing to list, and one line per connection (`Source area / gate \u2192 Destination area / gate`). */
+export function fogExportSection(fog: HintFogExport, t: Translate): { title: string; subtitle: string | null; note: string | null; lines: string[] } {
+  const title = t('hints.fog.title');
+  if (fog.state === 'disabled') return { title, subtitle: null, note: t('hints.fog.disabled'), lines: [] };
+  if (fog.state !== 'available' || !fog.document) return { title, subtitle: null, note: t('hints.fog.unavailable'), lines: [] };
+  const records = filterFogConnections(fog.document.connections, fog.filter);
+  const subtitle = `${t(`hints.fog.modes.${fog.mode}.name`)} \u00b7 ${t(`hints.fog.scope.${fog.filter.scope}`)}${fog.filter.oneWayOnly ? ` \u00b7 ${t('hints.fog.oneWayOnly')}` : ''}`;
+  const lines = fog.mode === 'areas'
+    ? fogAreaHints(records).map((hint) => `${areaLabel(hint.from)} ${fogArrow(hint.twoWay)} ${areaLabel(hint.to)}`)
+    : records.map((record) => `${fogSide(record.from)} ${fogArrow(record.twoWay)} ${fogSide(record.to)}`);
+  return { title, subtitle, note: lines.length === 0 ? t('hints.fog.empty') : null, lines };
+}
+
+/** The machine-readable Fog part of the JSON export: stable ids only (area ids, gate ids, flags), never a translated word. */
+function fogJson(fog: HintFogExport | null | undefined): Record<string, unknown> {
+  if (!fog) return { state: 'unavailable' };
+  if (fog.state !== 'available' || !fog.document) return { state: fog.state === 'disabled' ? 'disabled' : 'unavailable' };
+  const records = filterFogConnections(fog.document.connections, fog.filter);
+  return {
+    state: 'available', mode: fog.mode, scope: fog.filter.scope, oneWayOnly: fog.filter.oneWayOnly, acceptedAttempt: fog.document.acceptedAttempt,
+    ...(fog.mode === 'areas' ? { areas: fogAreaHints(records) } : { connections: records }),
+  };
 }
 
 export function escapeHtml(value: unknown): string {
@@ -282,6 +320,7 @@ export function buildHintJson(input: HintExportInput): string {
     appVersion: document.appVersion,
     settings: document.settings,
     placements: filterHints(document.records, level),
+    fogConnections: fogJson(input.fog),
   };
   return `${JSON.stringify(body, null, 2)}\n`;
 }
@@ -312,6 +351,14 @@ export function buildHintText(input: HintExportInput): string {
     }
     lines.push('');
   }
+  if (input.fog) {
+    const fog = fogExportSection(input.fog, t);
+    lines.push(fog.title, '-'.repeat(fog.title.length));
+    if (fog.subtitle) lines.push(fog.subtitle);
+    if (fog.note) lines.push(fog.note);
+    for (const line of fog.lines) lines.push(`* ${line}`);
+    lines.push('');
+  }
   lines.push(t('hints.export.footer'));
   return `${lines.join('\n')}\n`;
 }
@@ -333,7 +380,7 @@ ul.hints li { padding: 8px 2px; border-bottom: 1px solid var(--line); }
 ul.hints .item { font-weight: 650; }
 ul.hints .where { display: block; }
 ul.hints .before, ul.hints .note { display: block; color: var(--muted); font-size: 14px; }
-.empty, footer { color: var(--muted); }
+.empty, .muted, footer { color: var(--muted); }
 footer { margin-top: 32px; font-size: 14px; }
 @media print { body { background: #fff; color: #000; padding: 0; } .meta, .summary { background: #fff; } h2 { break-after: avoid; } ul.hints li { break-inside: avoid; } }
 `;
@@ -379,6 +426,13 @@ export function buildHintHtml(input: HintExportInput): string {
         + `${text.note ? `<span class="note">${e(text.note)}</span>` : ''}</li>`);
     }
     out.push('</ul>');
+  }
+  if (input.fog) {
+    const fog = fogExportSection(input.fog, t);
+    out.push(`<h2>${e(fog.title)}</h2>`);
+    if (fog.subtitle) out.push(`<p class="muted">${e(fog.subtitle)}</p>`);
+    if (fog.note) out.push(`<p class="empty">${e(fog.note)}</p>`);
+    if (fog.lines.length > 0) out.push('<ul class="hints">', ...fog.lines.map((line) => `<li><span class="where">${e(line)}</span></li>`), '</ul>');
   }
   out.push(`<footer>${e(t('hints.export.footer'))}</footer>`, '</main>', '</body>', '</html>');
   return `${out.join('\n')}\n`;

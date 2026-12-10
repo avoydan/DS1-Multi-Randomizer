@@ -11,6 +11,7 @@ import { readLogTail } from './appLog.js';
 import { type OperationStore, readOperationStore } from './operations.js';
 import { type RedactionContext, redactionContext } from './redaction.js';
 import { internalQaEnabled } from './internalQa.js';
+import { withoutPlacementAreas } from './manifestRedaction.js';
 import { locateWitnessFile } from './solverWitnessStore.js';
 import { type BundleResult, type BundleSource, BUNDLE_LIMITS, buildSupportBundle, readBundleFile } from './supportBundle.js';
 
@@ -132,7 +133,7 @@ export async function assembleSupportBundle(deps: SupportDependencies, request: 
     { name: 'README.txt', content: request.readmeText.slice(0, BUNDLE_LIMITS['README.txt']) },
     { name: 'summary.txt', content: request.summaryText.slice(0, BUNDLE_LIMITS['summary.txt']) },
     { name: 'diagnostics.json', content: diagnostics },
-    { name: 'generation/run-manifest.json', content: manifest },
+    { name: 'generation/run-manifest.json', content: withoutPlacementAreas(manifest) },
     {
       name: 'generation/generation-summary.json',
       content: {
@@ -149,7 +150,7 @@ export async function assembleSupportBundle(deps: SupportDependencies, request: 
         validation: manifest?.validation ?? [],
         attempts: manifest?.attempts ?? [],
         enemyPlacement: manifest?.enemyPlacement?.validation ?? null,
-        keyPlacement: manifest?.keyPlacement?.summary ?? null,
+        keyPlacement: withoutPlacementAreas(manifest?.keyPlacement?.summary) ?? null,
         errors: operations.generate?.errors ?? [], warnings: operations.generate?.warnings ?? [],
       },
     },

@@ -100,5 +100,83 @@
     "exportNote": "导出的内容采用此处选择的剧透等级。HTML可在任何浏览器中打开，且可离线使用。",
     "unhintable_other": "有{{count}}处放置无法描述，未列出。"
   },
-  "noProgression": "在这些设置下，没有移动任何关键道具或其他进度道具：它们都在游戏原本放置的位置。选择“完整剧透”可查看每一处放置。"
+  "noProgression": "在这些设置下，没有移动任何关键道具或其他进度道具：它们都在游戏原本放置的位置。选择“完整剧透”可查看每一处放置。",
+  "tabs": {
+    "label": "提示分类",
+    "items": "道具",
+    "fog": "世界 / 雾门"
+  },
+  "items": {
+    "disabled": "此世界未开启道具随机化。",
+    "unavailable": "此旧世界没有道具提示。"
+  },
+  "fog": {
+    "title": "世界 / 雾门连接",
+    "intro": "此世界中每个雾门或传送通向哪里。这些是已生成世界的连接。",
+    "modes": {
+      "label": "视图",
+      "connections": {
+        "name": "连接",
+        "description": "每个门及其通向的位置：起点区域 / 门，到终点区域 / 门。"
+      },
+      "areas": {
+        "name": "区域提示",
+        "description": "只显示哪个区域通向哪个区域，不列出具体的门。"
+      }
+    },
+    "scope": {
+      "label": "显示",
+      "randomized": "已随机化",
+      "fixed": "固定",
+      "all": "全部"
+    },
+    "oneWayOnly": "仅单向",
+    "search": "搜索连接",
+    "searchPlaceholder": "区域或门（例如Anor Londo, Depths）",
+    "count": "显示：{{count}}条",
+    "empty": "按当前筛选条件，没有可显示的连接。",
+    "noMatch": "没有与搜索匹配的内容。",
+    "disabled": "此世界未开启通路与雾门随机化。",
+    "unavailable": "此旧世界没有雾门连接数据。请使用“重新生成文件”再次创建。",
+    "twoWay": "双向",
+    "oneWay": "单向",
+    "fixedTag": "固定",
+    "technical": "技术详情",
+    "exportNote": "导出内容也包含所选视图中的世界 / 雾门连接。"
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "未剧透",
+      "SPOILED": "已剧透",
+      "UNKNOWN": "未知"
+    },
+    "firstViewed": "首次查看：{{when}}",
+    "help": {
+      "UNSPOILED": "通过此DS1 Multi Randomizer安装，尚未显示过任何剧透。该状态在此安装中按种子码记录；它是挑战玩法的信任指示，而不是证明。",
+      "SPOILED": "此世界的剧透已通过此DS1 Multi Randomizer安装显示过。此状态无法在程序中撤销。",
+      "UNKNOWN": "剧透状态未知：此世界创建于剧透跟踪功能出现之前，或其记录无法读取。此世界的剧透历史不可用。"
+    },
+    "block": {
+      "title": "剧透完整性",
+      "status": "状态",
+      "firstRevealed": "首次显示",
+      "revealedThrough": "显示途径"
+    },
+    "surface": {
+      "hints": "提示表",
+      "raw-spoiler": "剧透原始日志",
+      "fog-host-log": "FogHost日志",
+      "export": "导出"
+    },
+    "notRevealed": "此世界尚未显示剧透。请先关闭此窗口，并确认剧透警告。",
+    "dialog": {
+      "title": "显示剧透？",
+      "reveals": "这将显示关于此随机化世界的信息。",
+      "permanent": "一旦显示，此世界在DS1 Multi Randomizer中将被永久标记为“已剧透”。",
+      "irreversible": "此操作无法在程序中撤销。",
+      "confirm": "显示剧透",
+      "cancel": "取消",
+      "failed": "无法记录此次显示，因此没有显示任何内容，也没有任何更改。请重试。"
+    }
+  }
 }

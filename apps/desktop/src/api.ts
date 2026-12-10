@@ -1,4 +1,4 @@
-import type { SmokeExpectation, Diagnostics, HintDocument, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
+import type { SmokeExpectation, Diagnostics, FogConnectionsDocument, FogHintsState, HintDocument, SpoilerIntegrityInfo, SpoilerSurface, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
 
 export interface DetectedInstallation { gamePath: string; label: string; valid: boolean; problems: string[] }
 export interface SmokeTestList {
@@ -10,6 +10,10 @@ export interface SmokeTestList {
   checklist: string[];
   start: string;
 }
+
+/** The generation artifacts of one world that Diagnostics can show; `spoiler` ones reveal the world and are shown only after the reveal was recorded. */
+export type ArtifactKind = 'run-manifest' | 'raw-spoiler' | 'fog-host-log';
+export interface ArtifactInfo { kind: ArtifactKind; available: boolean; spoiler: boolean }
 
 export type WorldDataPreparation = { ok: true } | { ok: false; code: string; userMessage: string };
 
@@ -84,8 +88,11 @@ export const api = {
   deleteHistoryEntry: (id: string) => post<HistoryDeleteResult>('/history/delete', { id }),
   historyCleanupPreview: () => post<HistoryCleanupPreview>('/history/cleanup-preview', {}),
   clearHistory: (onlyOldProfiles: boolean) => post<HistoryCleanupResult>('/history/clear', { onlyOldProfiles }),
-  spoiler: (id: string) => post<{ ok: true; text: string } | { ok: false; code?: string; message: string }>('/history/spoiler', { id }),
-  hints: (id: string) => post<{ ok: true; document: HintDocument } | { ok: false; code: string }>('/hints/get', { id }),
+  /** Records that the world is revealed (Spoiler Integrity). Only a success may be followed by a request for spoiler data; every data endpoint checks the record again. */
+  revealSpoiler: (id: string, surface: SpoilerSurface) => post<{ ok: true; integrity: SpoilerIntegrityInfo } | { ok: false; code: string }>('/spoiler/reveal', { id, surface }),
+  hints: (id: string) => post<{ ok: true; document: HintDocument; itemsState: 'available' | 'disabled' | 'unavailable'; fog: FogConnectionsDocument | null; fogState: FogHintsState } | { ok: false; code: string; message?: string }>('/hints/get', { id }),
+  historyArtifacts: (id: string) => post<{ ok: true; spoilerIntegrity: SpoilerIntegrityInfo; artifacts: ArtifactInfo[] } | { ok: false; code: string }>('/history/artifacts', { id }),
+  historyArtifact: (id: string, kind: ArtifactKind) => post<{ ok: true; text: string } | { ok: false; code: string; message?: string }>('/history/artifact', { id, kind }),
   solverRoute: (id: string) => post<{ ok: true; document: SolverWitnessDocument; markdown: string } | { ok: false; code: string }>('/solver-route/get', { id }),
   diagnostics: (gamePath: string, language: string, worldId?: string) => post<{ ok: true; diagnostics: Diagnostics }>('/diagnostics', { gamePath, language, worldId }),
   supportBundle: (request: { gamePath: string; language: string; worldId?: string; summaryText: string; readmeText: string }) =>

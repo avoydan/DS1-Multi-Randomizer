@@ -83,5 +83,18 @@
     "healthy": "Minden rendben látszik.",
     "lastFailure": "Az utolsó művelet sikertelen volt.",
     "forWorld": "Diagnosztika a világhoz: {{seed}}"
+  },
+  "artifacts": {
+    "title": "Generálási műtermékek",
+    "intro": "A világ technikai fájljai. A futtatási jegyzék nem tartalmaz spoilereket; a nyers spoilernapló és a FogHost-napló felfedheti, hol mi található, ezért megnyitás előtt rákérdeznek.",
+    "view": "Megtekintés",
+    "none": "Ehhez a világhoz nem maradt generálási műtermék.",
+    "unreadable": "Ez a fájl már nem olvasható.",
+    "spoilerTag": "spoilereket fed fel",
+    "kind": {
+      "run-manifest": "Futtatási jegyzék",
+      "raw-spoiler": "Nyers spoilernapló",
+      "fog-host-log": "FogHost-napló"
+    }
   }
 }

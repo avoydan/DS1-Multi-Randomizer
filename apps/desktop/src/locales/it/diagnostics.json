@@ -83,5 +83,18 @@
     "healthy": "Sembra tutto a posto.",
     "lastFailure": "L’ultima operazione non è riuscita.",
     "forWorld": "Diagnostica del mondo {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefatti di generazione",
+    "intro": "File tecnici di questo mondo. Il manifest dell’esecuzione non contiene spoiler; il log spoiler grezzo e il log di FogHost possono rivelare dove si trovano le cose, quindi chiedono prima conferma.",
+    "view": "Mostra",
+    "none": "Per questo mondo non è rimasto alcun artefatto di generazione.",
+    "unreadable": "Questo file non può più essere letto.",
+    "spoilerTag": "rivela spoiler",
+    "kind": {
+      "run-manifest": "Manifest dell’esecuzione",
+      "raw-spoiler": "Log spoiler grezzo",
+      "fog-host-log": "Log di FogHost"
+    }
   }
 }

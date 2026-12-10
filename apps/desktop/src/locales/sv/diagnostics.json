@@ -83,5 +83,18 @@
     "healthy": "Allt ser bra ut.",
     "lastFailure": "Den senaste åtgärden misslyckades.",
     "forWorld": "Diagnostik för världen {{seed}}"
+  },
+  "artifacts": {
+    "title": "Genereringsartefakter",
+    "intro": "Tekniska filer för den här världen. Körningsmanifestet innehåller inga spoilers; den råa spoilerloggen och FogHost-loggen kan avslöja var saker finns, så de frågar först.",
+    "view": "Visa",
+    "none": "Inga genereringsartefakter finns kvar för den här världen.",
+    "unreadable": "Den här filen kan inte längre läsas.",
+    "spoilerTag": "avslöjar spoilers",
+    "kind": {
+      "run-manifest": "Körningsmanifest",
+      "raw-spoiler": "Rå spoilerlogg",
+      "fog-host-log": "FogHost-logg"
+    }
   }
 }

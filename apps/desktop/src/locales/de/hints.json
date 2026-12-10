@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} Platzierung konnte nicht beschrieben werden und wird nicht aufgelistet.",
     "unhintable_other": "{{count}} Platzierungen konnten nicht beschrieben werden und werden nicht aufgelistet."
   },
-  "noProgression": "Mit diesen Einstellungen wurde kein Schlüssel und kein anderer Fortschrittsgegenstand verschoben: Sie liegen dort, wo das Spiel sie platziert. „Alle Spoiler“ wählen, um jede Platzierung zu sehen."
+  "noProgression": "Mit diesen Einstellungen wurde kein Schlüssel und kein anderer Fortschrittsgegenstand verschoben: Sie liegen dort, wo das Spiel sie platziert. „Alle Spoiler“ wählen, um jede Platzierung zu sehen.",
+  "tabs": {
+    "label": "Hinweiskategorien",
+    "items": "Gegenstände",
+    "fog": "Welt / Nebel"
+  },
+  "items": {
+    "disabled": "Die Randomisierung der Gegenstände war für diese Welt nicht aktiviert.",
+    "unavailable": "Für diese ältere Welt sind keine Gegenstandshinweise verfügbar."
+  },
+  "fog": {
+    "title": "Verbindungen von Welt / Nebel",
+    "intro": "Wohin jedes Nebeltor und jeder Warp dieser Welt führt. Das sind die Verbindungen der Welt, die erzeugt wurde.",
+    "modes": {
+      "label": "Ansicht",
+      "connections": {
+        "name": "Verbindungen",
+        "description": "Jedes Tor und sein Ziel: Quellgebiet / Quelltor zu Zielgebiet / Zieltor."
+      },
+      "areas": {
+        "name": "Gebietshinweise",
+        "description": "Nur, welches Gebiet zu welchem Gebiet führt, ohne die Tore zu nennen."
+      }
+    },
+    "scope": {
+      "label": "Anzeigen",
+      "randomized": "Randomisiert",
+      "fixed": "Fest",
+      "all": "Alle"
+    },
+    "oneWayOnly": "Nur in eine Richtung",
+    "search": "Verbindungen suchen",
+    "searchPlaceholder": "Gebiet oder Tor (zum Beispiel Anor Londo, Depths)",
+    "count": "Angezeigt: {{count}}",
+    "empty": "Mit diesen Filtern gibt es keine Verbindungen zum Anzeigen.",
+    "noMatch": "Nichts passt zur Suche.",
+    "disabled": "Die Übergangs- und Nebel-Randomisierung war für diese Welt nicht aktiviert.",
+    "unavailable": "Für diese ältere Welt sind keine Nebel-Verbindungsdaten verfügbar. Mit „Dateien neu erzeugen“ lassen sie sich erneut erzeugen.",
+    "twoWay": "In beide Richtungen",
+    "oneWay": "In eine Richtung",
+    "fixedTag": "Fest",
+    "technical": "Technische Details",
+    "exportNote": "Der Export enthält auch die Verbindungen von Welt / Nebel in der gewählten Ansicht."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SPOILERFREI",
+      "SPOILED": "GESPOILERT",
+      "UNKNOWN": "UNBEKANNT"
+    },
+    "firstViewed": "erstmals angesehen: {{when}}",
+    "help": {
+      "UNSPOILED": "Über diese Installation von DS1 Multi Randomizer wurden keine Spoiler aufgedeckt. Das wird pro Seed-Code auf dieser Installation erfasst; es ist ein Vertrauensindikator für Challenge-Runs, kein Beweis.",
+      "SPOILED": "Die Spoiler dieser Welt wurden über diese Installation von DS1 Multi Randomizer aufgedeckt. Dieser Status lässt sich in der Anwendung nicht rückgängig machen.",
+      "UNKNOWN": "Spoiler-Status unbekannt: Diese Welt wurde erzeugt, bevor es die Erfassung der Spoiler gab, oder ihr Eintrag konnte nicht gelesen werden. Ihr Spoiler-Verlauf ist nicht verfügbar."
+    },
+    "block": {
+      "title": "Spoiler-Integrität",
+      "status": "Status",
+      "firstRevealed": "Erstmals aufgedeckt",
+      "revealedThrough": "Aufgedeckt über"
+    },
+    "surface": {
+      "hints": "Hinweisblatt",
+      "raw-spoiler": "Rohes Spoiler-Protokoll",
+      "fog-host-log": "FogHost-Protokoll",
+      "export": "Exportieren"
+    },
+    "notRevealed": "Diese Welt wurde noch nicht aufgedeckt. Dieses Fenster schließen und zuerst die Spoiler-Warnung bestätigen.",
+    "dialog": {
+      "title": "Spoiler aufdecken?",
+      "reveals": "Dadurch werden Informationen über diese randomisierte Welt aufgedeckt.",
+      "permanent": "Nach dem Aufdecken wird diese Welt in DS1 Multi Randomizer dauerhaft als „Gespoilert“ markiert.",
+      "irreversible": "Das lässt sich in der Anwendung nicht rückgängig machen.",
+      "confirm": "Spoiler aufdecken",
+      "cancel": "Abbrechen",
+      "failed": "Das Aufdecken konnte nicht gespeichert werden, daher wurde nichts angezeigt und nichts geändert. Noch einmal versuchen."
+    }
+  }
 }

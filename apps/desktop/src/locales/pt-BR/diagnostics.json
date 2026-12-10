@@ -62,5 +62,18 @@
     "healthy": "Está tudo certo.",
     "lastFailure": "A última operação falhou.",
     "forWorld": "Diagnóstico do mundo {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefatos de geração",
+    "intro": "Arquivos técnicos deste mundo. O manifesto da geração não contém spoilers; o log de spoilers bruto e o log do FogHost podem revelar onde as coisas estão, por isso pedem confirmação antes.",
+    "view": "Ver",
+    "none": "Não restou nenhum artefato de geração para este mundo.",
+    "unreadable": "Este arquivo não pode mais ser lido.",
+    "spoilerTag": "revela spoilers",
+    "kind": {
+      "run-manifest": "Manifesto da geração",
+      "raw-spoiler": "Log de spoilers bruto",
+      "fog-host-log": "Log do FogHost"
+    }
   }
 }

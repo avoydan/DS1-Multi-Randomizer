@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} colocação não pôde ser descrita e não está listada.",
     "unhintable_other": "{{count}} colocações não puderam ser descritas e não estão listadas."
   },
-  "noProgression": "Com estas definições, nenhuma chave nem outro objeto de progressão foi movido: ficam onde o jogo os coloca. Escolha «Spoilers completos» para ver todas as colocações."
+  "noProgression": "Com estas definições, nenhuma chave nem outro objeto de progressão foi movido: ficam onde o jogo os coloca. Escolha «Spoilers completos» para ver todas as colocações.",
+  "tabs": {
+    "label": "Categorias de pistas",
+    "items": "Objetos",
+    "fog": "Mundo / Névoa"
+  },
+  "items": {
+    "disabled": "A aleatorização de objetos não estava ativada para este mundo.",
+    "unavailable": "As pistas de objetos não estão disponíveis para este mundo mais antigo."
+  },
+  "fog": {
+    "title": "Ligações de mundo / névoa",
+    "intro": "Para onde leva cada porta de névoa ou teletransporte deste mundo. Estas são as ligações do mundo que foi gerado.",
+    "modes": {
+      "label": "Vista",
+      "connections": {
+        "name": "Ligações",
+        "description": "Cada porta e para onde leva: zona / porta de origem para zona / porta de destino."
+      },
+      "areas": {
+        "name": "Pistas de zonas",
+        "description": "Apenas que zona leva a que zona, sem nomear as portas."
+      }
+    },
+    "scope": {
+      "label": "Mostrar",
+      "randomized": "Aleatorizadas",
+      "fixed": "Fixas",
+      "all": "Todas"
+    },
+    "oneWayOnly": "Apenas unidirecionais",
+    "search": "Pesquisar ligações",
+    "searchPlaceholder": "Zona ou porta (por exemplo Anor Londo, Depths)",
+    "count": "Mostradas: {{count}}",
+    "empty": "Não há ligações para mostrar com estes filtros.",
+    "noMatch": "Nada corresponde à pesquisa.",
+    "disabled": "A aleatorização de passagens e névoa não estava ativada para este mundo.",
+    "unavailable": "Os dados das ligações de névoa não estão disponíveis para este mundo mais antigo. Use «Regenerar ficheiros» para os criar novamente.",
+    "twoWay": "Bidirecional",
+    "oneWay": "Unidirecional",
+    "fixedTag": "Fixa",
+    "technical": "Detalhes técnicos",
+    "exportNote": "A exportação inclui também as ligações de mundo / névoa na vista que escolheu."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SEM SPOILERS",
+      "SPOILED": "SPOILERS VISTOS",
+      "UNKNOWN": "DESCONHECIDO"
+    },
+    "firstViewed": "visto pela primeira vez: {{when}}",
+    "help": {
+      "UNSPOILED": "Nenhum spoiler foi revelado através desta instalação do DS1 Multi Randomizer. Isto é acompanhado por código de semente nesta instalação; é um indicador de confiança para partidas de desafio, não uma prova.",
+      "SPOILED": "Foram revelados spoilers deste mundo através desta instalação do DS1 Multi Randomizer. Este estado não pode ser anulado a partir da aplicação.",
+      "UNKNOWN": "Estado dos spoilers desconhecido: este mundo foi criado antes de existir o acompanhamento de spoilers, ou não foi possível ler o respetivo registo. O histórico de spoilers não está disponível."
+    },
+    "block": {
+      "title": "Integridade dos spoilers",
+      "status": "Estado",
+      "firstRevealed": "Primeira revelação",
+      "revealedThrough": "Revelado através de"
+    },
+    "surface": {
+      "hints": "Folha de pistas",
+      "raw-spoiler": "Registo de spoilers em bruto",
+      "fog-host-log": "Registo do FogHost",
+      "export": "Exportação"
+    },
+    "notRevealed": "Este mundo ainda não foi revelado. Feche esta janela e confirme primeiro o aviso de spoilers.",
+    "dialog": {
+      "title": "Revelar spoilers?",
+      "reveals": "Isto vai revelar informações sobre este mundo aleatorizado.",
+      "permanent": "Depois de revelado, este mundo ficará marcado de forma permanente como «Spoilers vistos» no DS1 Multi Randomizer.",
+      "irreversible": "Isto não pode ser anulado a partir da aplicação.",
+      "confirm": "Revelar spoilers",
+      "cancel": "Cancelar",
+      "failed": "Não foi possível registar a revelação, pelo que nada foi mostrado e nada mudou. Tente novamente."
+    }
+  }
 }

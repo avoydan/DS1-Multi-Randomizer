@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} plaatsing kon niet worden beschreven en staat niet in de lijst.",
     "unhintable_other": "{{count}} plaatsingen konden niet worden beschreven en staan niet in de lijst."
   },
-  "noProgression": "Met deze instellingen is geen sleutel of ander voortgangsitem verplaatst: ze liggen waar het spel ze neerlegt. Kies “Volledige spoilers” om elke plaatsing te zien."
+  "noProgression": "Met deze instellingen is geen sleutel of ander voortgangsitem verplaatst: ze liggen waar het spel ze neerlegt. Kies “Volledige spoilers” om elke plaatsing te zien.",
+  "tabs": {
+    "label": "Hintcategorieën",
+    "items": "Items",
+    "fog": "Wereld / Mist"
+  },
+  "items": {
+    "disabled": "Itemrandomisatie was niet ingeschakeld voor deze wereld.",
+    "unavailable": "Itemhints zijn niet beschikbaar voor deze oudere wereld."
+  },
+  "fog": {
+    "title": "Verbindingen van wereld / mist",
+    "intro": "Waar elke mistpoort of warp van deze wereld heen leidt. Dit zijn de verbindingen van de wereld die is gegenereerd.",
+    "modes": {
+      "label": "Weergave",
+      "connections": {
+        "name": "Verbindingen",
+        "description": "Elke poort en waar die heen leidt: brongebied / bronpoort naar doelgebied / doelpoort."
+      },
+      "areas": {
+        "name": "Gebiedshints",
+        "description": "Alleen welk gebied naar welk gebied leidt, zonder de poorten te noemen."
+      }
+    },
+    "scope": {
+      "label": "Tonen",
+      "randomized": "Gerandomiseerd",
+      "fixed": "Vast",
+      "all": "Alle"
+    },
+    "oneWayOnly": "Alleen in één richting",
+    "search": "Verbindingen zoeken",
+    "searchPlaceholder": "Gebied of poort (bijvoorbeeld Anor Londo, Depths)",
+    "count": "Getoond: {{count}}",
+    "empty": "Geen verbindingen om te tonen met deze filters.",
+    "noMatch": "Niets komt overeen met de zoekopdracht.",
+    "disabled": "Het randomiseren van doorgangen en mist was niet ingeschakeld voor deze wereld.",
+    "unavailable": "Er zijn geen mistverbindingsgegevens beschikbaar voor deze oudere wereld. Gebruik “Bestanden opnieuw aanmaken” om ze opnieuw te maken.",
+    "twoWay": "In beide richtingen",
+    "oneWay": "In één richting",
+    "fixedTag": "Vast",
+    "technical": "Technische details",
+    "exportNote": "De export bevat ook de verbindingen van wereld / mist in de gekozen weergave."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SPOILERVRIJ",
+      "SPOILED": "GESPOILD",
+      "UNKNOWN": "ONBEKEND"
+    },
+    "firstViewed": "voor het eerst bekeken {{when}}",
+    "help": {
+      "UNSPOILED": "Via deze installatie van DS1 Multi Randomizer zijn geen spoilers onthuld. Dit wordt per Seedcode op deze installatie bijgehouden; het is een vertrouwensindicator voor challenge runs, geen bewijs.",
+      "SPOILED": "De spoilers van deze wereld zijn via deze installatie van DS1 Multi Randomizer onthuld. Deze status kan niet ongedaan worden gemaakt vanuit de app.",
+      "UNKNOWN": "Spoilerstatus onbekend: deze wereld is gemaakt voordat spoilers werden bijgehouden, of het bijbehorende record kon niet worden gelezen. De spoilergeschiedenis ervan is niet beschikbaar."
+    },
+    "block": {
+      "title": "Spoilerintegriteit",
+      "status": "Status",
+      "firstRevealed": "Eerst onthuld",
+      "revealedThrough": "Onthuld via"
+    },
+    "surface": {
+      "hints": "Hintblad",
+      "raw-spoiler": "Ruwe spoilerlog",
+      "fog-host-log": "FogHost-log",
+      "export": "Exporteren"
+    },
+    "notRevealed": "Deze wereld is nog niet onthuld. Sluit dit venster en bevestig eerst de spoilerwaarschuwing.",
+    "dialog": {
+      "title": "Spoilers onthullen?",
+      "reveals": "Hiermee worden gegevens over deze gerandomiseerde wereld onthuld.",
+      "permanent": "Na het onthullen wordt deze wereld in DS1 Multi Randomizer permanent als “Gespoild” gemarkeerd.",
+      "irreversible": "Dit kan niet ongedaan worden gemaakt vanuit de app.",
+      "confirm": "Spoilers onthullen",
+      "cancel": "Annuleren",
+      "failed": "De onthulling kon niet worden vastgelegd, dus er is niets getoond en er is niets gewijzigd. Probeer het opnieuw."
+    }
+  }
 }

@@ -1,4 +1,6 @@
 import type { EnemyOptions, FogOptions, ItemOptions, RandomizerConfig } from './index.js';
+import type { FogHintsState } from './fogHints.js';
+import type { SpoilerIntegrityInfo } from './spoilerIntegrity.js';
 
 /**
  * Seed Codes, generation profiles, run history and persisted settings (docs/SEED_FORMAT.md,
@@ -211,6 +213,10 @@ export interface RunHistoryEntry {
   hintsAvailable?: boolean;
   /** Computed when the history is read: the run folder holds the solver witness (docs/SOLVER_WITNESS.md), so the Solver route can be shown. */
   solverRouteAvailable?: boolean;
+  /** Computed when the history is read: what the World / Fog tab of the Hint Sheet can show for this world (docs/HINT_SHEET.md). */
+  fogHints?: FogHintsState;
+  /** Computed when the history is read: whether this installation has revealed the world's spoilers (docs/HINT_SHEET.md, "Spoiler Integrity"). */
+  spoilerIntegrity?: SpoilerIntegrityInfo;
 }
 
 /** What a history cleanup would remove (docs/RUN_HISTORY_CLEANUP.md); nothing is changed by asking. */

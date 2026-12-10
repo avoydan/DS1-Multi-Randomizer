@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { buildDiagnosticsText, type Diagnostics, type Translate } from '@ds1tr/contracts';
 import { exportSupportBundle } from './supportBundle';
-import { api } from './api';
+import { api, type ArtifactInfo, type ArtifactKind } from './api';
+import type { SpoilerIntegrityInfo } from '@ds1tr/contracts';
+import { useSpoilerReveal } from './SpoilerReveal';
 import { ErrorNotice, useErrorText, type ErrorInfo } from './ErrorNotice';
 import { currentLanguage } from './i18n';
 import { formatDateTime } from './i18n/format';
@@ -16,13 +18,61 @@ interface Props {
   refreshKey?: string;
   /** Shown as a dialog when given (the history's "Diagnostics"); inline in Advanced otherwise. */
   onClose?: () => void;
+  /** Called after a reveal was recorded, so the run history shows the new Spoiler Integrity status. */
+  onWorldChanged?: () => unknown;
+}
+
+/**
+ * The generation artifacts of one world (docs/DIAGNOSTICS.md): the run manifest, the raw combined spoiler and the FogHost log. Diagnostics as a whole is not a spoiler and marks nothing; only
+ * opening an artifact that tells where things are asks first (the same warning as the Hint Sheet) and records the reveal. The support bundle is exported with the button below.
+ */
+function ArtifactsSection({ entryId, onWorldChanged }: { entryId: string; onWorldChanged?: () => unknown }) {
+  const { t } = useTranslation();
+  const [info, setInfo] = useState<{ spoilerIntegrity: SpoilerIntegrityInfo; artifacts: ArtifactInfo[] } | null>(null);
+  const [view, setView] = useState<{ kind: ArtifactKind; text: string } | null>(null);
+  const refresh = useCallback(async () => {
+    try { const result = await api.historyArtifacts(entryId); setInfo(result.ok ? { spoilerIntegrity: result.spoilerIntegrity, artifacts: result.artifacts } : null); } catch { setInfo(null); }
+  }, [entryId]);
+  useEffect(() => { setView(null); void refresh(); }, [refresh]);
+  const { request, dialog } = useSpoilerReveal(async () => { await refresh(); await onWorldChanged?.(); });
+  const show = async (kind: ArtifactKind) => {
+    try { const result = await api.historyArtifact(entryId, kind); setView({ kind, text: result.ok ? result.text : t('diagnostics.artifacts.unreadable') }); } catch { setView({ kind, text: t('diagnostics.artifacts.unreadable') }); }
+  };
+  const open = (artifact: ArtifactInfo) => {
+    if (!artifact.spoiler) { void show(artifact.kind); return; }
+    request({ id: entryId, status: info?.spoilerIntegrity.status }, artifact.kind === 'raw-spoiler' ? 'raw-spoiler' : 'fog-host-log', () => void show(artifact.kind));
+  };
+  const listed = info?.artifacts.filter((artifact) => artifact.available) ?? [];
+  if (!info) return null;
+  return (
+    <section className="diagnostic-artifacts">
+      <h3>{t('diagnostics.artifacts.title')}</h3>
+      <p className="field-note">{t('diagnostics.artifacts.intro')}</p>
+      <ul className="artifact-list">
+        {listed.map((artifact) => (
+          <li key={artifact.kind}>
+            <span>{t(`diagnostics.artifacts.kind.${artifact.kind}`)}{artifact.spoiler && <span className="fog-tag">{t('diagnostics.artifacts.spoilerTag')}</span>}</span>
+            <button className="secondary" onClick={() => open(artifact)}>{t('diagnostics.artifacts.view')}</button>
+          </li>
+        ))}
+        {listed.length === 0 && <li className="field-note">{t('diagnostics.artifacts.none')}</li>}
+      </ul>
+      {view && (
+        <div>
+          <div className="history-details-title"><strong>{t(`diagnostics.artifacts.kind.${view.kind}`)}</strong><button className="link-button" onClick={() => setView(null)}>{t('common.close')}</button></div>
+          <pre className="run-logs" aria-label={t(`diagnostics.artifacts.kind.${view.kind}`)}>{view.text}</pre>
+        </div>
+      )}
+      {dialog}
+    </section>
+  );
 }
 
 /**
  * Diagnostics and support (docs/DIAGNOSTICS.md, docs/SUPPORT_BUNDLE.md): a friendly summary first, the technical details behind a toggle, "Copy
  * diagnostics" and "Export support bundle". The model comes from the backend already sanitized; the texts are built here in the app language.
  */
-export function DiagnosticsPanel({ gamePath, worldId, refreshKey, onClose }: Props) {
+export function DiagnosticsPanel({ gamePath, worldId, refreshKey, onClose, onWorldChanged }: Props) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const [diagnostics, setDiagnostics] = useState<Diagnostics | null>(null);
@@ -80,6 +130,7 @@ export function DiagnosticsPanel({ gamePath, worldId, refreshKey, onClose }: Pro
             <dt>{t('diagnostics.field.world')}</dt>
             <dd>{diagnostics.world ? <><code title={diagnostics.world.seedCode}>{shortSeedCode(diagnostics.world.seedCode)}</code> ({t(`diagnostics.worldStatus.${diagnostics.world.status}`)})</> : t('diagnostics.noWorld')}</dd>
           </dl>
+          <ArtifactsSection entryId={worldId ?? diagnostics.world?.entryId ?? ''} onWorldChanged={onWorldChanged} />
           <details className="log-panel">
             <summary>{t('diagnostics.panel.technicalToggle')}</summary>
             <pre className="run-logs" aria-label={t('diagnostics.section.technical')}>{text}</pre>

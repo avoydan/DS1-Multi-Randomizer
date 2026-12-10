@@ -106,5 +106,83 @@
     "unhintable_many": "Nie udało się opisać {{count}} rozmieszczeń; nie ma ich na liście.",
     "unhintable_other": "Nie udało się opisać {{count}} rozmieszczeń; nie ma ich na liście."
   },
-  "noProgression": "Przy tych ustawieniach żaden klucz ani inny przedmiot postępu nie został przeniesiony: leżą tam, gdzie umieszcza je gra. Wybierz Pełne spoilery, aby zobaczyć każde rozmieszczenie."
+  "noProgression": "Przy tych ustawieniach żaden klucz ani inny przedmiot postępu nie został przeniesiony: leżą tam, gdzie umieszcza je gra. Wybierz Pełne spoilery, aby zobaczyć każde rozmieszczenie.",
+  "tabs": {
+    "label": "Kategorie podpowiedzi",
+    "items": "Przedmioty",
+    "fog": "Świat / Mgły"
+  },
+  "items": {
+    "disabled": "Losowanie przedmiotów nie było włączone dla tego świata.",
+    "unavailable": "Podpowiedzi o przedmiotach nie są dostępne dla tego starszego świata."
+  },
+  "fog": {
+    "title": "Połączenia świata / mgieł",
+    "intro": "Dokąd prowadzi każda brama mgły lub teleport w tym świecie. To są połączenia świata, który został wygenerowany.",
+    "modes": {
+      "label": "Widok",
+      "connections": {
+        "name": "Połączenia",
+        "description": "Każda brama i to, dokąd prowadzi: obszar i brama źródłowa, a następnie obszar i brama docelowa."
+      },
+      "areas": {
+        "name": "Podpowiedzi o obszarach",
+        "description": "Tylko to, który obszar prowadzi do którego, bez nazywania bram."
+      }
+    },
+    "scope": {
+      "label": "Pokaż",
+      "randomized": "Wylosowane",
+      "fixed": "Stałe",
+      "all": "Wszystkie"
+    },
+    "oneWayOnly": "Tylko jednokierunkowe",
+    "search": "Szukaj połączeń",
+    "searchPlaceholder": "Obszar lub brama (na przykład Anor Londo, Depths)",
+    "count": "Wyświetlono: {{count}}",
+    "empty": "Brak połączeń do pokazania przy tych filtrach.",
+    "noMatch": "Nic nie pasuje do wyszukiwania.",
+    "disabled": "Losowanie przejść i mgieł nie było włączone dla tego świata.",
+    "unavailable": "Dane o połączeniach mgły nie są dostępne dla tego starszego świata. Użyj opcji Wygeneruj pliki ponownie, aby je utworzyć jeszcze raz.",
+    "twoWay": "Dwukierunkowe",
+    "oneWay": "Jednokierunkowe",
+    "fixedTag": "Stałe",
+    "technical": "Szczegóły techniczne",
+    "exportNote": "Eksport zawiera też połączenia świata / mgieł w wybranym widoku."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "BEZ SPOILERÓW",
+      "SPOILED": "SPOILERY ODKRYTE",
+      "UNKNOWN": "NIEZNANE"
+    },
+    "firstViewed": "pierwsze odkrycie: {{when}}",
+    "help": {
+      "UNSPOILED": "Przez tę instalację DS1 Multi Randomizer nie ujawniono żadnych spoilerów. Jest to śledzone osobno dla każdego Kodu seeda w tej instalacji; to wskaźnik zaufania dla przejść wyzwań, a nie dowód.",
+      "SPOILED": "Przez tę instalację DS1 Multi Randomizer ujawniono spoilery dla tego świata. Tego statusu nie można cofnąć z poziomu aplikacji.",
+      "UNKNOWN": "Status spoilerów nieznany: ten świat powstał, zanim istniało śledzenie spoilerów, albo nie dało się odczytać jego zapisu. Historia spoilerów tego świata jest niedostępna."
+    },
+    "block": {
+      "title": "Integralność spoilerów",
+      "status": "Status",
+      "firstRevealed": "Pierwsze ujawnienie",
+      "revealedThrough": "Ujawniono przez"
+    },
+    "surface": {
+      "hints": "Arkusz podpowiedzi",
+      "raw-spoiler": "Surowy log spoilerów",
+      "fog-host-log": "Log FogHost",
+      "export": "Eksport"
+    },
+    "notRevealed": "Ten świat nie został jeszcze ujawniony. Zamknij to okno i najpierw potwierdź ostrzeżenie o spoilerach.",
+    "dialog": {
+      "title": "Ujawnić spoilery?",
+      "reveals": "To ujawni informacje o tym wylosowanym świecie.",
+      "permanent": "Po ujawnieniu ten świat zostanie na stałe oznaczony w DS1 Multi Randomizer jako ze spoilerami.",
+      "irreversible": "Tego nie można cofnąć z poziomu aplikacji.",
+      "confirm": "Ujawnij spoilery",
+      "cancel": "Anuluj",
+      "failed": "Nie udało się zapisać ujawnienia, więc nic nie pokazano i nic się nie zmieniło. Spróbuj ponownie."
+    }
+  }
 }

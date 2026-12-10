@@ -83,5 +83,18 @@
     "healthy": "Her şey yolunda görünüyor.",
     "lastFailure": "Son işlem başarısız oldu.",
     "forWorld": "Dünya tanılaması: {{seed}}"
+  },
+  "artifacts": {
+    "title": "Oluşturma çıktıları",
+    "intro": "Bu dünyanın teknik dosyaları. Oluşturma manifesti spoiler içermez; ham spoiler günlüğü ve FogHost günlüğü eşyaların nerede olduğunu ele verebilir, bu yüzden önce onay ister.",
+    "view": "Görüntüle",
+    "none": "Bu dünya için kalan oluşturma çıktısı yok.",
+    "unreadable": "Bu dosya artık okunamıyor.",
+    "spoilerTag": "spoiler gösterir",
+    "kind": {
+      "run-manifest": "Oluşturma manifesti",
+      "raw-spoiler": "Ham spoiler günlüğü",
+      "fog-host-log": "FogHost günlüğü"
+    }
   }
 }

@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { access, mkdir, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { URL } from 'node:url';
-import type { RandomizerConfig } from '@ds1tr/contracts';
+import { hintsHaveSomethingToReveal, isSpoilerSurface, type FogHintsState, type RandomizerConfig, type RunHistoryEntry } from '@ds1tr/contracts';
 import { validateInstallation } from './core/installation.js';
 import { createPipelinePlan } from './core/pipeline.js';
 import { generateRun, type GenerationRequest } from './core/generationPipeline.js';
@@ -22,7 +22,10 @@ import { prepareRun, type RunRequestBody } from './core/seededRun.js';
 import { decodeSeedCode } from './core/seedCode.js';
 import { smokeTestWorlds } from './core/smokeTests.js';
 import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from './core/generationProfiles.js';
-import { hintsAvailableFor, hintsForEntry, persistHints } from './core/hintStore.js';
+import { emptyHintDocument, hintsAvailableFor, hintsForEntry, persistHints } from './core/hintStore.js';
+import { fogConnectionsForEntry, fogHintsStateFor, fogHostLogFor, persistFogConnections } from './core/fogConnectionsStore.js';
+import { SpoilerIntegrity } from './core/spoilerIntegrity.js';
+import { manifestTextWithoutPlacementAreas } from './core/manifestRedaction.js';
 import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
@@ -43,6 +46,11 @@ const generationDependencies = {
 };
 const runRoot = path.join(defaultStateRoot(), 'runs');
 const history = new RunHistory(defaultStateRoot());
+// Spoiler Integrity (docs/HINT_SHEET.md): which worlds this installation has revealed, keyed by Seed Code, in a ledger of its own that no history cleanup touches.
+const spoilerIntegrity = new SpoilerIntegrity(defaultStateRoot(), {
+  knownSeedCodes: async () => (await history.list()).map((entry) => entry.seedCode),
+  onProblem: (message) => logger.warning('APP', `spoiler integrity: ${message}`),
+});
 // Support logging (docs/DIAGNOSTICS.md): structured lines with a stage and a correlation id, secrets removed as they are written.
 const logger = new AppLogger(path.join(defaultStateRoot(), 'logs', 'backend.log'), { redact: createRedactor(redactionContext({ directories: [] })) });
 const operations = new OperationTracker(defaultStateRoot(), logger);
@@ -68,6 +76,12 @@ async function findSpoiler(workspacePath: string, packagePath: string): Promise<
   } catch { /* no spoiler log */ }
   return null;
 }
+
+/** Whether this installation has recorded the reveal of the world (the data endpoints that can tell where things are refuse anything else). */
+async function isRevealed(entry: RunHistoryEntry): Promise<boolean> {
+  return (await spoilerIntegrity.info(entry.seedCode)).status === 'SPOILED';
+}
+const SPOILER_NOT_REVEALED = { ok: false, code: 'SPOILER_NOT_REVEALED', message: 'This world has not been revealed yet. Confirm the spoiler warning first.' } as const;
 
 const APP_VERSION = '0.46.2';
 /** The version the person sees (set by the desktop shell); recorded with every run in the history so an old QA build is recognizable. */
@@ -231,7 +245,8 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'POST' && url.pathname === '/api/history/list') {
       const entries = await history.list();
-      return send(res, 200, { entries: await Promise.all(entries.map(async (entry) => ({ ...entry, hintsAvailable: await hintsAvailableFor(entry, runRoot).catch(() => false), ...(INTERNAL_QA ? { solverRouteAvailable: await solverRouteAvailableFor(entry, runRoot).catch(() => false) } : {}) }))), supportedProfiles: supportedGenerationProfiles() });
+      const integrity = await spoilerIntegrity.infoMany(entries.map((entry) => entry.seedCode));
+      return send(res, 200, { entries: await Promise.all(entries.map(async (entry) => { const fogHints = await fogHintsStateFor(entry, runRoot).catch((): FogHintsState => 'unavailable'); return ({ ...entry, hintsAvailable: fogHints === 'available' || await hintsAvailableFor(entry, runRoot).catch(() => false), fogHints, spoilerIntegrity: integrity.get(entry.seedCode) ?? { status: 'UNKNOWN' as const }, ...(INTERNAL_QA ? { solverRouteAvailable: await solverRouteAvailableFor(entry, runRoot).catch(() => false) } : {}) }); })), supportedProfiles: supportedGenerationProfiles() });
     }
 
     // Delete one run: its record and the run folder it owns (docs/RUN_HISTORY_CLEANUP.md). The applied run is refused.
@@ -260,6 +275,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readJson<{ id?: string }>(req);
       const entry = typeof body.id === 'string' ? await history.get(body.id) : null;
       if (!entry?.spoilerPath) return send(res, 200, { ok: false, code: 'SPOILER_NONE', message: 'This world has no spoiler file.' });
+      if (!await isRevealed(entry)) return send(res, 200, SPOILER_NOT_REVEALED);
       try {
         return send(res, 200, { ok: true, text: await readFile(entry.spoilerPath, 'utf8') });
       } catch {
@@ -270,8 +286,62 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/hints/get') {
       const body = await readJson<{ id?: string }>(req);
       const entry = typeof body.id === 'string' ? await history.get(body.id) : null;
-      const document = entry ? await hintsForEntry(entry, runRoot, APP_VERSION).catch(() => null) : null;
-      return send(res, 200, document ? { ok: true, document } : { ok: false, code: 'HINTS_UNAVAILABLE' });
+      if (!entry) return send(res, 200, { ok: false, code: 'HINTS_UNAVAILABLE' });
+      // The hint data is spoilers: it leaves the backend only after this installation has recorded the reveal (a world with nothing to reveal has no spoilers to guard).
+      if (hintsHaveSomethingToReveal(entry.settings) && !await isRevealed(entry)) return send(res, 200, SPOILER_NOT_REVEALED);
+      const items = await hintsForEntry(entry, runRoot, APP_VERSION).catch(() => null);
+      const fogState = await fogHintsStateFor(entry, runRoot).catch((): FogHintsState => 'unavailable');
+      const fog = fogState === 'available' ? await fogConnectionsForEntry(entry, runRoot).catch(() => null) : null;
+      if (!items && !fog) return send(res, 200, { ok: false, code: 'HINTS_UNAVAILABLE' });
+      // A world with no item hints (Fog only, or an older world) still has a sheet: an empty one, with the reason the Items tab gives.
+      const itemsState = items ? 'available' : entry.settings.items.enabled ? 'unavailable' : 'disabled';
+      const document = items ?? emptyHintDocument(entry, APP_VERSION);
+      return send(res, 200, { ok: true, document, itemsState, fog, fogState: fog ? 'available' : fogState === 'available' ? 'unavailable' : fogState });
+    }
+
+    // The one place a world becomes SPOILED. The record is written (and flushed) first; only a success lets the caller ask for the data, and every data endpoint checks the record again.
+    if (req.method === 'POST' && url.pathname === '/api/spoiler/reveal') {
+      const body = await readJson<{ id?: string; surface?: string }>(req);
+      const entry = typeof body.id === 'string' ? await history.get(body.id) : null;
+      if (!entry) return send(res, 200, { ok: false, code: 'RUN_NOT_FOUND' });
+      if (!isSpoilerSurface(body.surface)) return send(res, 200, { ok: false, code: 'SURFACE_INVALID' });
+      const result = await spoilerIntegrity.reveal(entry.seedCode, body.surface);
+      if (!result.ok) logger.warning('APP', `spoiler reveal refused: ${result.code}`, { code: result.code });
+      return send(res, 200, result.ok ? { ok: true, integrity: result.info } : { ok: false, code: result.code });
+    }
+
+    // Generation artifacts of one world for Diagnostics: what exists, and which of them reveal the world.
+    if (req.method === 'POST' && url.pathname === '/api/history/artifacts') {
+      const body = await readJson<{ id?: string }>(req);
+      const entry = typeof body.id === 'string' ? await history.get(body.id) : null;
+      if (!entry) return send(res, 200, { ok: false, code: 'RUN_NOT_FOUND' });
+      const present = (file: string | null | undefined) => (file ? access(file).then(() => true, () => false) : Promise.resolve(false));
+      return send(res, 200, {
+        ok: true, spoilerIntegrity: await spoilerIntegrity.info(entry.seedCode),
+        artifacts: [
+          { kind: 'run-manifest', available: await present(entry.manifestPath), spoiler: false },
+          { kind: 'raw-spoiler', available: await present(entry.spoilerPath), spoiler: true },
+          { kind: 'fog-host-log', available: await present(await fogHostLogFor(entry, runRoot).catch(() => null)), spoiler: true },
+        ],
+      });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/history/artifact') {
+      const body = await readJson<{ id?: string; kind?: string }>(req);
+      const entry = typeof body.id === 'string' ? await history.get(body.id) : null;
+      if (!entry) return send(res, 200, { ok: false, code: 'RUN_NOT_FOUND' });
+      const file = body.kind === 'run-manifest' ? entry.manifestPath : body.kind === 'raw-spoiler' ? entry.spoilerPath : body.kind === 'fog-host-log' ? await fogHostLogFor(entry, runRoot).catch(() => null) : undefined;
+      if (file === undefined) return send(res, 200, { ok: false, code: 'ARTIFACT_UNKNOWN' });
+      // The manifest is shown without what tells where a key went (`manifestRedaction.ts`); the raw spoiler and the FogHost log can tell where things are, so they wait for the reveal.
+      if (body.kind !== 'run-manifest' && !await isRevealed(entry)) return send(res, 200, SPOILER_NOT_REVEALED);
+      if (!file) return send(res, 200, { ok: false, code: 'ARTIFACT_UNAVAILABLE' });
+      try {
+        // Shown in the interface, so it has been through the same redaction as the support bundle.
+        const raw = await readFile(file, 'utf8');
+        const shown = body.kind === 'run-manifest' ? manifestTextWithoutPlacementAreas(raw) : raw;
+        if (shown === null) return send(res, 200, { ok: false, code: 'ARTIFACT_UNAVAILABLE' });
+        return send(res, 200, { ok: true, text: createRedactor(supportRedaction(supportDependencies, undefined))(shown) });
+      } catch { return send(res, 200, { ok: false, code: 'ARTIFACT_UNAVAILABLE' }); }
     }
 
     if (INTERNAL_QA && req.method === 'POST' && url.pathname === '/api/solver-route/get') {
@@ -364,6 +434,10 @@ const server = http.createServer(async (req, res) => {
           const hintsPath = await persistHints(workspacePath, {
             seedCode: prepared.seedCode, profile: prepared.profile.id, createdAt: new Date().toISOString(), appVersion: APP_VERSION, settings: prepared.envelope.settings,
           }).catch(() => null);
+          // World / Fog hint data: the connection list of the ACCEPTED Fog attempt, kept next to the run (never in the package; docs/HINT_SHEET.md). Not internal QA: it holds connections only.
+          await persistFogConnections(workspacePath, { seedCode: prepared.seedCode, profile: prepared.profile.id, appVersion: APP_VERSION, attempts: result.manifest.attempts }).catch(() => null);
+          // Spoiler Integrity: a Seed Code this installation has never seen starts UNSPOILED; one already in the history (a regeneration) keeps its record. Done before the history entry exists.
+          await spoilerIntegrity.recordGenerated(prepared.seedCode, await history.hasSeed(prepared.seedCode).catch(() => true)).catch(() => undefined);
           // Internal QA only: the solver witness of the ACCEPTED Fog attempt is kept next to the run (never in the package; docs/SOLVER_WITNESS.md, docs/INTERNAL_QA.md).
           if (INTERNAL_QA) {
             await persistSolverWitness(workspacePath, {
@@ -425,6 +499,9 @@ const server = http.createServer(async (req, res) => {
     return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
   }
 });
+
+// Creates the ledger on first start, recording every world already in the history as UNKNOWN before anything new can be generated.
+void spoilerIntegrity.infoMany([]).catch(() => undefined);
 
 server.listen(PORT, HOST, () => {
   const address = server.address();

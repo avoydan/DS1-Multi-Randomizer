@@ -83,5 +83,18 @@
     "healthy": "一切看起來正常。",
     "lastFailure": "最近一次操作失敗。",
     "forWorld": "世界{{seed}}的診斷資料"
+  },
+  "artifacts": {
+    "title": "產生的檔案",
+    "intro": "此世界的技術檔案。執行資訊清單不含劇透；劇透原始記錄與FogHost記錄可能暴露各項內容的位置，因此會先請求確認。",
+    "view": "檢視",
+    "none": "此世界沒有留下任何產生的檔案。",
+    "unreadable": "已無法讀取此檔案。",
+    "spoilerTag": "含劇透",
+    "kind": {
+      "run-manifest": "執行資訊清單",
+      "raw-spoiler": "劇透原始記錄",
+      "fog-host-log": "FogHost記錄"
+    }
   }
 }

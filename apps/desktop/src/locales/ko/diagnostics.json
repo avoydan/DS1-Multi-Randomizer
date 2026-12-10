@@ -62,5 +62,18 @@
     "healthy": "모두 정상으로 보입니다.",
     "lastFailure": "마지막 작업이 실패했습니다.",
     "forWorld": "월드 {{seed}}의 진단 정보"
+  },
+  "artifacts": {
+    "title": "생성 파일",
+    "intro": "이 월드의 기술 파일입니다. 실행 매니페스트에는 스포일러가 없습니다. 스포일러 원본 로그와 FogHost 로그는 무엇이 어디에 있는지 알려 줄 수 있으므로 먼저 확인을 요청합니다.",
+    "view": "보기",
+    "none": "이 월드에 남아 있는 생성 파일이 없습니다.",
+    "unreadable": "이 파일은 더 이상 읽을 수 없습니다.",
+    "spoilerTag": "스포일러 포함",
+    "kind": {
+      "run-manifest": "실행 매니페스트",
+      "raw-spoiler": "스포일러 원본 로그",
+      "fog-host-log": "FogHost 로그"
+    }
   }
 }

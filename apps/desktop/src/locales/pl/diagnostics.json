@@ -62,5 +62,18 @@
     "healthy": "Wszystko wygląda dobrze.",
     "lastFailure": "Ostatnia operacja zakończyła się błędem.",
     "forWorld": "Diagnostyka świata {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefakty generowania",
+    "intro": "Pliki techniczne tego świata. Manifest uruchomienia nie zawiera spoilerów; surowy log spoilerów i log FogHost mogą ujawnić, gdzie co leży, więc najpierw pytają o zgodę.",
+    "view": "Pokaż",
+    "none": "Dla tego świata nie zostały żadne artefakty generowania.",
+    "unreadable": "Tego pliku nie da się już odczytać.",
+    "spoilerTag": "ujawnia spoilery",
+    "kind": {
+      "run-manifest": "Manifest uruchomienia",
+      "raw-spoiler": "Surowy log spoilerów",
+      "fog-host-log": "Log FogHost"
+    }
   }
 }
