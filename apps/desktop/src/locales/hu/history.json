@@ -11,11 +11,9 @@
   "applyPlay": "Aktiválás a játékban",
   "restoreFirst": "Előbb állítsa vissza az eredeti játékot.",
   "viewSettings": "Beállítások megtekintése",
-  "viewSpoiler": "Spoilerfájl megtekintése",
   "delete": "Törlés az előzményekből",
   "detailsTitle": {
-    "settings": "A világ beállításai",
-    "spoiler": "Spoilerfájl"
+    "settings": "A világ beállításai"
   },
   "diagnostics": "Diagnosztika",
   "clear": "Előzmények törlése",

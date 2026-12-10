@@ -11,11 +11,9 @@
   "applyPlay": "套用至遊戲",
   "restoreFirst": "請先還原原版遊戲。",
   "viewSettings": "檢視設定",
-  "viewSpoiler": "檢視劇透檔案",
   "delete": "從記錄中刪除",
   "detailsTitle": {
-    "settings": "此世界的設定",
-    "spoiler": "劇透檔案"
+    "settings": "此世界的設定"
   },
   "diagnostics": "診斷",
   "clear": "清除記錄",

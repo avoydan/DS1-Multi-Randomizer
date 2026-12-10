@@ -96,11 +96,6 @@
     "failed": "Impossible de lancer Dark Souls Remastered. Lancez-le depuis Steam.",
     "noBridge": "Lancez Dark Souls Remastered depuis Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Ce monde n’a pas de fichier de spoilers.",
-    "SPOILER_UNAVAILABLE": "Le fichier de spoilers n’est plus disponible. Utilisez « Recréer les fichiers » pour le générer de nouveau.",
-    "unreadable": "Le fichier de spoilers n’a pas pu être lu."
-  },
   "advanced": {
     "title": "Outils",
     "preview": "Aperçu du plan de randomisation",

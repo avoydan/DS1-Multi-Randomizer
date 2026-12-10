@@ -1,7 +1,7 @@
 import { backendContext, executableSha256, extendedDiagnostics, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
 import { breadcrumb, heartbeatPlan, markStartComplete, stage, startHeartbeat } from './startupLog.js';
-import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, session, shell, type IpcMainInvokeEvent } from 'electron';
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
@@ -14,6 +14,7 @@ import { MAX_SAVE_BYTES, SAVE_KINDS, parseSaveRequest, saveBytes } from './saveF
 import { isDevToolsShortcut, parseRuntimeBuildInfo, type BuildChannel, type BuildDistribution } from './channel.js';
 import { handleWindowOpenRequest, isAllowedRendererNavigation } from './windowSecurity.js';
 import { createGameDirectoryPicker } from './gameDirectoryDialog.js';
+import { keyFileOf, keyMessage, prepareInstallationKey, type InstallationKey } from './spoilerKey.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -109,10 +110,19 @@ async function launchBackend(): Promise<void> {
   breadcrumb('BACKEND_OUTCOME', outcome.ok ? 'INFO' : 'FAIL', { attempts: outcome.attempts });
 }
 
+/**
+ * The installation key of the protected spoiler storage, made or opened once per session (docs/HINT_SHEET.md). It is wrapped with Windows DPAPI (`safeStorage`); only the wrapped form is on disk.
+ * It goes to the backend over the private IPC channel and nowhere else: not an argument, not the environment, not a log.
+ */
+let installationKey: Promise<InstallationKey> | null = null;
+const spoilerKey = (): Promise<InstallationKey> => (installationKey ??= prepareInstallationKey({ safeStorage, keyFile: keyFileOf(app.getPath('userData')) }).catch((): InstallationKey => ({ state: 'unavailable', key: null })));
+
 /** One attempt: the previous child (if any) is stopped and gone before the new one is spawned, so at most one backend process exists at any time. */
 async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptResult> {
   await stopBackend();
   sessionToken = randomUUID();
+  const key = await spoilerKey();
+  desktopLog.write('info', `spoiler storage key: ${key.state}`);
   const entry = path.join(runtimeRoot, 'apps', 'backend', 'dist', 'server.js');
   const dataTool = path.join(runtimeRoot, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool', 'DsrDataTool.exe');
   const began = Date.now();
@@ -134,12 +144,15 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       DS1TR_DESKTOP_VERSION: app.getVersion(),
       DS1TR_INSTALL_MODE: installModeOf(app.isPackaged, process.env),
       DS1TR_STARTUP_CTX: backendContext(),
+      // A key is never taken from the environment of a packaged build: the backend ignores this variable there, and it is not even passed on.
+      DS1TR_DEV_SPOILER_KEY: undefined,
     },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     windowsHide: true,
   });
   const spawnReturnedMs = Date.now() - began;
   backend = child;
+  try { child.send(keyMessage(key)); } catch { /* the backend then has no key and spoiler data stays unavailable; worlds still generate */ }
   breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid: child.pid ?? null, attempt: attemptNumber, spawnCallMs: spawnReturnedMs });
   child.once('spawn', () => { timing.spawnEventMs = Date.now() - began; });
   /** The separate stages of one attempt, from the request to spawn: the call, Node's own 'spawn' event, the first byte the child wrote, and its "listening" line. */

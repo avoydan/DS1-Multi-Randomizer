@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-log",
       "export": "Exporteren"
     },
+    "unreadable": "De beveiligde spoilergegevens van deze wereld kunnen niet worden gelezen: ze zijn mogelijk beschadigd of gemaakt op een andere computer of Windows-account. De spoilerstatus blijft ongewijzigd. Gebruik “Bestanden opnieuw aanmaken” om de gegevens opnieuw te maken.",
+    "storage": {
+      "degraded": "Het record van onthulde werelden kon niet worden vertrouwd (het ontbrak, was beschadigd of is gemaakt op een andere computer of Windows-account). Eerdere werelden tonen “ONBEKEND” en nieuwe werelden kunnen niet “SPOILERVRIJ” tonen.",
+      "unavailable": "Beveiligde spoileropslag is niet beschikbaar op deze computer, dus hints en de spoilerstatus kunnen niet worden bewaard. Werelden worden nog steeds normaal gegenereerd en toegepast."
+    },
     "notRevealed": "Deze wereld is nog niet onthuld. Sluit dit venster en bevestig eerst de spoilerwaarschuwing.",
     "dialog": {
       "title": "Spoilers onthullen?",

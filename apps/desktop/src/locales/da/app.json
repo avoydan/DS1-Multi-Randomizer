@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered kunne ikke startes. Start det fra Steam.",
     "noBridge": "Start Dark Souls Remastered fra Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Denne verden har ingen spoilerfil.",
-    "SPOILER_UNAVAILABLE": "Spoilerfilen er ikke længere tilgængelig. Brug »Genskab filer« for at skabe den igen.",
-    "unreadable": "Spoilerfilen kunne ikke læses."
-  },
   "advanced": {
     "title": "Værktøjer",
     "preview": "Vis plan for randomiseringen",

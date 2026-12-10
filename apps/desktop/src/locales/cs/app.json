@@ -96,11 +96,6 @@
     "failed": "Hru Dark Souls Remastered se nepodařilo spustit. Spusťte ji prosím z aplikace Steam.",
     "noBridge": "Spusťte hru Dark Souls Remastered z aplikace Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Tento svět nemá žádný soubor se spoilery.",
-    "SPOILER_UNAVAILABLE": "Soubor se spoilery už není k dispozici. Vytvoříte jej znovu pomocí „Znovu vytvořit soubory“.",
-    "unreadable": "Soubor se spoilery se nepodařilo přečíst."
-  },
   "advanced": {
     "title": "Nástroje",
     "preview": "Náhled plánu randomizace",

@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-Protokoll",
       "export": "Exportieren"
     },
+    "unreadable": "Die geschützten Spoiler-Daten dieser Welt können nicht gelesen werden: Sie sind möglicherweise beschädigt oder wurden auf einem anderen Computer oder Windows-Konto erstellt. Der Spoiler-Status bleibt unverändert. Mit „Dateien neu erzeugen“ lassen sich die Daten neu erstellen.",
+    "storage": {
+      "degraded": "Dem Verzeichnis der aufgedeckten Welten konnte nicht vertraut werden (es fehlte, war beschädigt oder wurde auf einem anderen Computer oder Windows-Konto erstellt). Frühere Welten zeigen „UNBEKANNT“, und neue Welten können nicht „SPOILERFREI“ anzeigen.",
+      "unavailable": "Der geschützte Spoiler-Speicher ist auf diesem Computer nicht verfügbar, daher können Hinweise und der Spoiler-Status nicht gespeichert werden. Welten werden weiterhin normal erzeugt und angewendet."
+    },
     "notRevealed": "Diese Welt wurde noch nicht aufgedeckt. Dieses Fenster schließen und zuerst die Spoiler-Warnung bestätigen.",
     "dialog": {
       "title": "Spoiler aufdecken?",

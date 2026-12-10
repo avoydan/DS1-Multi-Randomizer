@@ -96,11 +96,6 @@
     "failed": "Không thể khởi chạy Dark Souls Remastered. Hãy khởi chạy từ Steam.",
     "noBridge": "Hãy khởi chạy Dark Souls Remastered từ Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Thế giới này không có tệp spoiler.",
-    "SPOILER_UNAVAILABLE": "Tệp spoiler không còn khả dụng. Dùng “Tạo lại tệp” để tạo lại.",
-    "unreadable": "Không thể đọc tệp spoiler."
-  },
   "advanced": {
     "title": "Công cụ",
     "preview": "Xem trước kế hoạch ngẫu nhiên hóa",

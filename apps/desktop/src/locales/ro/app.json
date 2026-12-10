@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered nu a putut fi pornit. Pornește-l din Steam.",
     "noBridge": "Pornește Dark Souls Remastered din Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Această lume nu are fișier cu spoilere.",
-    "SPOILER_UNAVAILABLE": "Fișierul cu spoilere nu mai este disponibil. Folosește „Regenerează fișierele” pentru a-l crea din nou.",
-    "unreadable": "Fișierul cu spoilere nu a putut fi citit."
-  },
   "advanced": {
     "title": "Instrumente",
     "preview": "Previzualizează planul de randomizare",

@@ -172,6 +172,11 @@
       "fog-host-log": "Protokol FogHost",
       "export": "Export"
     },
+    "unreadable": "Chráněná data spoilerů tohoto světa nelze přečíst: mohou být poškozená, nebo vznikla na jiném počítači či účtu Windows. Stav spoilerů se nemění. Pomocí „Znovu vytvořit soubory“ data vytvoříte znovu.",
+    "storage": {
+      "degraded": "Záznam odhalených světů nelze považovat za důvěryhodný (chyběl, byl poškozený, nebo vznikl na jiném počítači či účtu Windows). Dřívější světy zobrazují „NEZNÁMO“ a nové světy nemohou zobrazit „BEZ SPOILERŮ“.",
+      "unavailable": "Chráněné úložiště spoilerů není na tomto počítači k dispozici, takže nelze uchovávat tipy ani stav spoilerů. Světy se přesto generují a používají běžně."
+    },
     "notRevealed": "Tento svět zatím nebyl odhalen. Zavřete toto okno a nejprve potvrďte upozornění na spoilery.",
     "dialog": {
       "title": "Odhalit spoilery?",

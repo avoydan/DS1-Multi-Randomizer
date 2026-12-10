@@ -96,11 +96,6 @@
     "failed": "เปิด Dark Souls Remastered ไม่สำเร็จ ให้เปิดจาก Steam",
     "noBridge": "ให้เปิด Dark Souls Remastered จาก Steam"
   },
-  "spoiler": {
-    "SPOILER_NONE": "โลกนี้ไม่มีไฟล์สปอยล์",
-    "SPOILER_UNAVAILABLE": "ไม่มีไฟล์สปอยล์แล้ว ให้ใช้ “สร้างไฟล์โลกนี้ใหม่” เพื่อสร้างอีกครั้ง",
-    "unreadable": "อ่านไฟล์สปอยล์ไม่ได้"
-  },
   "advanced": {
     "title": "เครื่องมือ",
     "preview": "ดูตัวอย่างแผนการสุ่ม",

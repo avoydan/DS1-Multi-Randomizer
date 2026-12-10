@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remasteredを起動できませんでした。Steamから起動してください。",
     "noBridge": "SteamからDark Souls Remasteredを起動してください。"
   },
-  "spoiler": {
-    "SPOILER_NONE": "このワールドにはネタバレファイルがありません。",
-    "SPOILER_UNAVAILABLE": "ネタバレファイルはもう利用できません。「ファイルを再生成」で、もう一度作成できます。",
-    "unreadable": "ネタバレファイルを読み取れませんでした。"
-  },
   "advanced": {
     "title": "ツール",
     "preview": "ランダム化の計画をプレビュー",

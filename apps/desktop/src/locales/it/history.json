@@ -11,11 +11,9 @@
   "applyPlay": "Applica al gioco",
   "restoreFirst": "Ripristina prima il gioco originale.",
   "viewSettings": "Mostra impostazioni",
-  "viewSpoiler": "Mostra file spoiler",
   "delete": "Elimina dalla cronologia",
   "detailsTitle": {
-    "settings": "Impostazioni di questo mondo",
-    "spoiler": "File spoiler"
+    "settings": "Impostazioni di questo mondo"
   },
   "diagnostics": "Diagnostica",
   "clear": "Cancella cronologia",

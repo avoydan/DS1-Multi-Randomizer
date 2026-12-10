@@ -14,7 +14,7 @@ import { RunHistoryPanel } from './RunHistoryPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 import { SmokeTestPanel } from './SmokeTestPanel';
 import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, hintsHaveSomethingToReveal, isLoadedSeedModified, joinConfig, splitConfig } from '@ds1tr/contracts';
-import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig } from '@ds1tr/contracts';
+import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig, SpoilerStorageNotice } from '@ds1tr/contracts';
 import { api } from './api';
 import logo from './assets/branding/app-mark.png';
 import { HelpPanel, HelpProvider } from './ui/HelpPanel';
@@ -93,6 +93,7 @@ export function App() {
   const [lastRun, setLastRun] = useState<{ seedCode: string; profile: string; masterSeed: string } | null>(null);
   const [notice, setNotice] = useState<NoticeKey | null>(null);
   const [history, setHistory] = useState<RunHistoryEntry[]>([]);
+  const [spoilerStorage, setSpoilerStorage] = useState<SpoilerStorageNotice>('ready');
   const [settingsReady, setSettingsReady] = useState(false);
   const [settingsWarning, setSettingsWarning] = useState<string | null>(null);
   const [launchMessage, setLaunchMessage] = useState<LaunchKey | null>(null);
@@ -130,7 +131,7 @@ export function App() {
   useEffect(() => { setMessage(''); }, [i18n.language]);
 
   const refreshHistory = useCallback(async () => {
-    try { setHistory((await api.history()).entries); } catch { /* the list is a convenience */ }
+    try { const listed = await api.history(); setHistory(listed.entries); setSpoilerStorage(listed.spoilerStorage ?? 'ready'); } catch { /* the list is a convenience */ }
   }, []);
 
   // The Hint Sheet shows where things are, so the first time it is opened for a world the person is asked first (docs/HINT_SHEET.md, "Spoiler Integrity"); the history is refreshed afterwards so the badge is current.
@@ -579,7 +580,7 @@ export function App() {
                   </div>
                   <section className="card history-card">
                     <RunHistoryPanel
-                      entries={history} gameState={gameState} busy={busy}
+                      entries={history} spoilerStorage={spoilerStorage} gameState={gameState} busy={busy}
                       onApply={(entry) => void applyPackage(entry.packagePath)} onRegenerate={(entry) => void regenerate(entry)}
                       onCopy={(entry) => void copySeed(entry.seedCode)} onLaunch={() => void launch()}
                       onDelete={requestDelete} onClear={() => void requestClear('clear')} onRemoveOld={() => void requestClear('old')} onHints={(entry, exportFirst) => openHints(entry.id, exportFirst)} onSolverRoute={(entry) => setSolverTarget(entry.id)} onDiagnostics={(entry) => setDiagnosticsTarget(entry.id)} onSupportBundle={(entry) => void bundleOf(entry)}

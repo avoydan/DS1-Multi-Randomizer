@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost log",
       "export": "Export"
     },
+    "unreadable": "The protected spoiler data of this world cannot be read: it may be damaged, or it was made on another computer or Windows account. The Spoiler status is unchanged. Use Regenerate files to create the data again.",
+    "storage": {
+      "degraded": "The record of revealed worlds could not be trusted (it was missing, damaged, or made on another computer or Windows account). Earlier worlds show UNKNOWN, and new worlds cannot show UNSPOILED.",
+      "unavailable": "Protected spoiler storage is not available on this computer, so hints and the Spoiler status cannot be kept. Worlds still generate and apply normally."
+    },
     "notRevealed": "This world has not been revealed yet. Close this window and confirm the spoiler warning first.",
     "dialog": {
       "title": "Reveal spoilers?",

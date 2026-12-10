@@ -11,11 +11,9 @@
   "applyPlay": "ゲームに適用",
   "restoreFirst": "先に元のゲームを復元してください。",
   "viewSettings": "設定を表示",
-  "viewSpoiler": "ネタバレファイルを表示",
   "delete": "履歴から削除",
   "detailsTitle": {
-    "settings": "このワールドの設定",
-    "spoiler": "ネタバレファイル"
+    "settings": "このワールドの設定"
   },
   "diagnostics": "診断",
   "clear": "履歴を消去",

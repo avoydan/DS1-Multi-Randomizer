@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-log",
       "export": "Eksportér"
     },
+    "unreadable": "Verdenens beskyttede spoilerdata kan ikke læses: de kan være beskadiget, eller de blev oprettet på en anden computer eller Windows-konto. Spoilerstatus er uændret. Brug »Genskab filer« for at oprette dataene igen.",
+    "storage": {
+      "degraded": "Posten over afslørede verdener kunne ikke stoles på (den manglede, var beskadiget eller blev oprettet på en anden computer eller Windows-konto). Tidligere verdener viser »UKENDT«, og nye verdener kan ikke vise »SPOILERFRI«.",
+      "unavailable": "Beskyttet spoilerlagring er ikke tilgængelig på denne computer, så hints og spoilerstatus kan ikke gemmes. Verdener genereres og anvendes stadig normalt."
+    },
     "notRevealed": "Denne verden er ikke afsløret endnu. Luk dette vindue, og bekræft først spoileradvarslen.",
     "dialog": {
       "title": "Afslør spoilere?",

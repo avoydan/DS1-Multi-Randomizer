@@ -1,17 +1,25 @@
-import { access, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { FogConnectionRecord, FogConnectionsDocument, FogHintsState, RunHistoryEntry } from '@ds1tr/contracts';
 import { FOG_CONNECTIONS_SCHEMA_VERSION, isFogConnectionsDocument } from '@ds1tr/contracts';
-import { locateRunFolder } from './hintStore.js';
+import { runFolderOfPackage, type Lookup } from './hintStore.js';
+import type { SpoilerStorage } from './spoilerStorage.js';
+import { worldKeyOf } from './spoilerIntegrity.js';
 
 /**
  * Persistence of the World / Fog hint data (docs/HINT_SHEET.md). FogHost writes the connection list of the graph it ACCEPTED next to its log, inside the Fog attempt folder
- * (`<run>/fog-<combined>-<fog>/fog-connections.json`, outside the package that is hashed and applied). After a successful run the backend copies the list of the accepted attempt
- * (the last attempt of the manifest with result `success`; a rejected attempt is never read) to the run folder with the context of the world. Like `hints.json` it is never part
- * of the package, so it cannot change a world, its package digest or the files the game gets.
+ * (`<run>/fog-<combined>-<fog>/fog-connections.json`, outside the package that is hashed and applied). That file is a transient plaintext: after a successful run the backend seals the
+ * list of the accepted attempt (the last attempt of the manifest with result `success`; a rejected attempt is never read) into the run folder with the context of the world, and the
+ * plaintext copies are removed (`runSpoilerFiles.ts`). The sealed file is decrypted in memory after the reveal was recorded and never written back as plaintext. Like the hint data
+ * it is never part of the package, so it cannot change a world, its package digest or the files the game gets.
  */
-export const FOG_CONNECTIONS_FILE_NAME = 'fog-connections.json';
+export const FOG_CONNECTIONS_FILE_NAME = 'fog-connections.enc';
+/** The plaintext run-level file of 1.1.0 and earlier: only the startup migration reads it. */
+export const LEGACY_FOG_CONNECTIONS_FILE_NAME = 'fog-connections.json';
+/** What FogHost itself writes into an attempt folder (transient plaintext). */
 export const HOST_FOG_CONNECTIONS_FILE_NAME = 'fog-connections.json';
+export const HOST_LOG_FILE_NAME = 'foghost.log';
+export const SEALED_HOST_LOG_FILE_NAME = 'foghost.log.enc';
 
 const exists = (target: string): Promise<boolean> => access(target).then(() => true, () => false);
 
@@ -34,7 +42,7 @@ export const fogAttemptFolder = (workspacePath: string, attempt: Pick<FogAttempt
   path.join(workspacePath, `fog-${attempt.combinedAttempt}-${attempt.fogAttempt}`);
 
 /** What FogHost wrote: a format, a schema version and the connections (no world context). Anything else is not trusted. */
-function readHostConnections(text: string): FogConnectionRecord[] | null {
+export function readHostConnections(text: string): FogConnectionRecord[] | null {
   try {
     const parsed = JSON.parse(text) as { format?: unknown; schemaVersion?: unknown; connections?: unknown };
     if (parsed.format !== 'ds1tr-fog-connections' || parsed.schemaVersion !== FOG_CONNECTIONS_SCHEMA_VERSION || !Array.isArray(parsed.connections)) return null;
@@ -50,34 +58,30 @@ export function buildFogConnectionsDocument(source: FogConnectionsSource, connec
   };
 }
 
-async function writeAtomically(target: string, contents: string): Promise<void> {
-  const temporary = `${target}.${process.pid}.tmp`;
-  await writeFile(temporary, contents);
-  await rename(temporary, target);
-}
-
-/** Copies the connection list of the accepted attempt to the run folder; null when there is none (no Fog in the world, or a host from before the list existed). */
-export async function persistFogConnections(workspacePath: string, source: FogConnectionsSource): Promise<string | null> {
+/** Seals the connection list of the accepted attempt into the run folder; null when there is none (no Fog in the world, a host from before the list existed) or it could not be sealed. */
+export async function persistFogConnections(workspacePath: string, source: FogConnectionsSource, storage: SpoilerStorage): Promise<string | null> {
   const accepted = acceptedFogAttempt(source.attempts);
   if (!accepted) return null;
   let connections: FogConnectionRecord[] | null;
   try { connections = readHostConnections(await readFile(path.join(fogAttemptFolder(workspacePath, accepted), HOST_FOG_CONNECTIONS_FILE_NAME), 'utf8')); } catch { return null; }
   if (!connections) return null;
   const target = path.join(workspacePath, FOG_CONNECTIONS_FILE_NAME);
-  await mkdir(workspacePath, { recursive: true });
-  await writeAtomically(target, `${JSON.stringify(buildFogConnectionsDocument(source, connections, accepted), null, 2)}\n`);
-  return target;
+  const document = buildFogConnectionsDocument(source, connections, accepted);
+  return await storage.seal(target, 'fog-connections', worldKeyOf(source.seedCode), JSON.stringify(document)) ? target : null;
 }
 
-async function readStored(file: string): Promise<FogConnectionsDocument | null> {
+/** Opens a sealed connection list in memory and checks it belongs to the world it is asked for. */
+export async function readSealedFogConnections(file: string, storage: SpoilerStorage, seedCode: string): Promise<Lookup<FogConnectionsDocument>> {
+  const opened = await storage.open(file, 'fog-connections', worldKeyOf(seedCode));
+  if (!opened.ok) return opened.reason === 'missing' ? { kind: 'none' } : { kind: 'unreadable' };
   try {
-    const parsed: unknown = JSON.parse(await readFile(file, 'utf8'));
-    return isFogConnectionsDocument(parsed) ? parsed : null;
-  } catch { return null; }
+    const parsed: unknown = JSON.parse(opened.data.toString('utf8'));
+    return isFogConnectionsDocument(parsed) && worldKeyOf(parsed.seedCode) === worldKeyOf(seedCode) ? { kind: 'ok', value: parsed } : { kind: 'unreadable' };
+  } catch { return { kind: 'unreadable' }; }
 }
 
 /** The attempt folder a package lives in (`<run>/fog-N-M/game`), when it is one and lies inside the run root. */
-function attemptFolderOfPackage(packagePath: string, runRoot: string): string | null {
+export function attemptFolderOfPackage(packagePath: string, runRoot: string): string | null {
   const folder = path.dirname(path.resolve(packagePath));
   const relative = path.relative(path.resolve(runRoot), folder);
   if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) return null;
@@ -85,39 +89,26 @@ function attemptFolderOfPackage(packagePath: string, runRoot: string): string | 
 }
 
 /**
- * The Fog connections of a history entry: the file kept at generation, else the host's own list in the attempt folder the package was staged in (that attempt IS the accepted one:
- * the package is its staging folder). A world from before the list existed has neither, and nothing is invented for it.
+ * The Fog connections of a history entry, opened in memory from the sealed file of its run folder. A world from before the list existed has none, and nothing is invented for it.
  */
-export async function fogConnectionsForEntry(entry: RunHistoryEntry, runRoot: string): Promise<FogConnectionsDocument | null> {
-  if (entry.settings.fog.enabled === false) return null;
-  const runFolder = await locateRunFolder(entry.packagePath, runRoot);
-  if (runFolder) {
-    const stored = await readStored(path.join(runFolder, FOG_CONNECTIONS_FILE_NAME));
-    if (stored && stored.seedCode === entry.seedCode) return stored;
-  }
-  const attemptFolder = attemptFolderOfPackage(entry.packagePath, runRoot);
-  if (!attemptFolder) return null;
-  let connections: FogConnectionRecord[] | null;
-  try { connections = readHostConnections(await readFile(path.join(attemptFolder, HOST_FOG_CONNECTIONS_FILE_NAME), 'utf8')); } catch { return null; }
-  if (!connections) return null;
-  const match = /^fog-(\d+)-(\d+)$/u.exec(path.basename(attemptFolder));
-  return buildFogConnectionsDocument({ seedCode: entry.seedCode, profile: entry.profile, appVersion: entry.appVersion ?? '', attempts: [] }, connections,
-    match ? { combinedAttempt: Number(match[1]), fogAttempt: Number(match[2]), result: 'success' } : null);
+export async function fogConnectionsForEntry(entry: RunHistoryEntry, runRoot: string, storage: SpoilerStorage): Promise<Lookup<FogConnectionsDocument>> {
+  if (entry.settings.fog.enabled === false) return { kind: 'none' };
+  const folder = runFolderOfPackage(entry.packagePath, runRoot);
+  if (!folder) return { kind: 'none' };
+  return readSealedFogConnections(path.join(folder, FOG_CONNECTIONS_FILE_NAME), storage, entry.seedCode);
 }
 
 /** What the World / Fog tab can show for an entry: nothing when Fog was off for the world, the data when it is there, else the older-world notice. */
 export async function fogHintsStateFor(entry: RunHistoryEntry, runRoot: string): Promise<FogHintsState> {
   if (entry.settings.fog.enabled === false) return 'disabled';
-  const runFolder = await locateRunFolder(entry.packagePath, runRoot);
-  if (runFolder && await exists(path.join(runFolder, FOG_CONNECTIONS_FILE_NAME))) return 'available';
-  const attemptFolder = attemptFolderOfPackage(entry.packagePath, runRoot);
-  return attemptFolder && await exists(path.join(attemptFolder, HOST_FOG_CONNECTIONS_FILE_NAME)) ? 'available' : 'unavailable';
+  const folder = runFolderOfPackage(entry.packagePath, runRoot);
+  return folder && await exists(path.join(folder, FOG_CONNECTIONS_FILE_NAME)) ? 'available' : 'unavailable';
 }
 
-/** The FogHost log of the attempt a package was staged in, when it still exists (a technical artifact of the accepted attempt; see Diagnostics). */
+/** The sealed FogHost log of the attempt a package was staged in, when it exists (a technical artifact of the accepted attempt; see Diagnostics). */
 export async function fogHostLogFor(entry: RunHistoryEntry, runRoot: string): Promise<string | null> {
   const attemptFolder = attemptFolderOfPackage(entry.packagePath, runRoot);
   if (!attemptFolder) return null;
-  const log = path.join(attemptFolder, 'foghost.log');
+  const log = path.join(attemptFolder, SEALED_HOST_LOG_FILE_NAME);
   return await exists(log) ? log : null;
 }

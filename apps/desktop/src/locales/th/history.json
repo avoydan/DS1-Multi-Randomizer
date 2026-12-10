@@ -11,11 +11,9 @@
   "applyPlay": "นำไปใช้กับเกม",
   "restoreFirst": "คืนค่าเกมต้นฉบับก่อน",
   "viewSettings": "ดูการตั้งค่า",
-  "viewSpoiler": "ดูไฟล์สปอยล์",
   "delete": "ลบออกจากประวัติ",
   "detailsTitle": {
-    "settings": "การตั้งค่าของโลกนี้",
-    "spoiler": "ไฟล์สปอยล์"
+    "settings": "การตั้งค่าของโลกนี้"
   },
   "diagnostics": "การวินิจฉัย",
   "clear": "ล้างประวัติ",

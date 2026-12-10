@@ -11,11 +11,9 @@
   "applyPlay": "Aplică în joc",
   "restoreFirst": "Restaurează mai întâi jocul original.",
   "viewSettings": "Vezi setările",
-  "viewSpoiler": "Vezi fișierul cu spoilere",
   "delete": "Șterge din istoric",
   "detailsTitle": {
-    "settings": "Setările acestei lumi",
-    "spoiler": "Fișier cu spoilere"
+    "settings": "Setările acestei lumi"
   },
   "diagnostics": "Diagnosticare",
   "clear": "Golește istoricul",

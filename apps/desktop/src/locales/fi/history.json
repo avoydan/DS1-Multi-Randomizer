@@ -11,11 +11,9 @@
   "applyPlay": "Asenna peliin",
   "restoreFirst": "Palauta ensin alkuperäinen peli.",
   "viewSettings": "Näytä asetukset",
-  "viewSpoiler": "Näytä spoilertiedosto",
   "delete": "Poista historiasta",
   "detailsTitle": {
-    "settings": "Tämän maailman asetukset",
-    "spoiler": "Spoilertiedosto"
+    "settings": "Tämän maailman asetukset"
   },
   "diagnostics": "Diagnostiikka",
   "clear": "Tyhjennä historia",

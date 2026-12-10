@@ -11,11 +11,9 @@
   "applyPlay": "Aktiver i spillet",
   "restoreFirst": "Gjenopprett originalspillet først.",
   "viewSettings": "Vis innstillinger",
-  "viewSpoiler": "Vis spoilerfil",
   "delete": "Slett fra historikken",
   "detailsTitle": {
-    "settings": "Innstillinger for denne verdenen",
-    "spoiler": "Spoilerfil"
+    "settings": "Innstillinger for denne verdenen"
   },
   "diagnostics": "Diagnostikk",
   "clear": "Tøm historikken",

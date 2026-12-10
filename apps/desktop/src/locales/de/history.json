@@ -11,11 +11,9 @@
   "applyPlay": "Auf das Spiel anwenden",
   "restoreFirst": "Zuerst das Originalspiel wiederherstellen.",
   "viewSettings": "Einstellungen ansehen",
-  "viewSpoiler": "Spoiler-Datei ansehen",
   "delete": "Aus dem Verlauf löschen",
   "detailsTitle": {
-    "settings": "Einstellungen dieser Welt",
-    "spoiler": "Spoiler-Datei"
+    "settings": "Einstellungen dieser Welt"
   },
   "diagnostics": "Diagnose",
   "clear": "Verlauf leeren",

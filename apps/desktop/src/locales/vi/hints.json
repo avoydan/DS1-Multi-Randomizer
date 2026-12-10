@@ -168,6 +168,11 @@
       "fog-host-log": "Nhật ký FogHost",
       "export": "Xuất"
     },
+    "unreadable": "Không đọc được dữ liệu spoiler được bảo vệ của thế giới này: dữ liệu có thể bị hỏng, hoặc được tạo trên máy tính hay tài khoản Windows khác. Trạng thái spoiler không thay đổi. Hãy dùng “Tạo lại tệp” để tạo lại dữ liệu.",
+    "storage": {
+      "degraded": "Không thể tin cậy bản ghi các thế giới đã tiết lộ (bản ghi bị thiếu, bị hỏng, hoặc được tạo trên máy tính hay tài khoản Windows khác). Các thế giới trước đó hiển thị “Không rõ”, và các thế giới mới không thể hiển thị “Chưa lộ spoiler”.",
+      "unavailable": "Kho lưu trữ spoiler được bảo vệ không khả dụng trên máy tính này, nên không thể lưu gợi ý và trạng thái spoiler. Các thế giới vẫn được tạo và áp dụng bình thường."
+    },
     "notRevealed": "Thế giới này chưa được tiết lộ. Hãy đóng cửa sổ này và xác nhận cảnh báo spoiler trước.",
     "dialog": {
       "title": "Tiết lộ spoiler?",

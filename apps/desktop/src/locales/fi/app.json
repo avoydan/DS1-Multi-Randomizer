@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered -peliä ei voitu käynnistää. Käynnistä se Steam-ohjelmasta.",
     "noBridge": "Käynnistä Dark Souls Remastered Steam-ohjelmasta."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Tällä maailmalla ei ole spoilertiedostoa.",
-    "SPOILER_UNAVAILABLE": "Spoilertiedosto ei ole enää saatavilla. Luo se uudelleen painikkeella ”Luo tiedostot uudelleen”.",
-    "unreadable": "Spoilertiedostoa ei voitu lukea."
-  },
   "advanced": {
     "title": "Työkalut",
     "preview": "Esikatsele satunnaistuksen suunnitelmaa",

@@ -11,11 +11,9 @@
   "applyPlay": "게임에 적용",
   "restoreFirst": "먼저 원본 게임을 복원하십시오.",
   "viewSettings": "설정 보기",
-  "viewSpoiler": "스포일러 파일 보기",
   "delete": "기록에서 삭제",
   "detailsTitle": {
-    "settings": "이 월드의 설정",
-    "spoiler": "스포일러 파일"
+    "settings": "이 월드의 설정"
   },
   "diagnostics": "진단",
   "clear": "기록 비우기",

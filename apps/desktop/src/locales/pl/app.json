@@ -96,11 +96,6 @@
     "failed": "Nie udało się uruchomić Dark Souls Remastered. Uruchom grę ze Steam.",
     "noBridge": "Uruchom Dark Souls Remastered ze Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Ten świat nie ma pliku ze spoilerami.",
-    "SPOILER_UNAVAILABLE": "Plik ze spoilerami nie jest już dostępny. Użyj opcji Wygeneruj pliki ponownie, aby go odtworzyć.",
-    "unreadable": "Nie udało się odczytać pliku ze spoilerami."
-  },
   "advanced": {
     "title": "Narzędzia",
     "preview": "Podgląd planu losowania",

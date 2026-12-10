@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered could not be started. Please start it from Steam.",
     "noBridge": "Start Dark Souls Remastered from Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "This world has no spoiler file.",
-    "SPOILER_UNAVAILABLE": "The spoiler file is no longer available. Use Regenerate files to create it again.",
-    "unreadable": "The spoiler file could not be read."
-  },
   "advanced": {
     "title": "Tools",
     "preview": "Preview randomization plan",

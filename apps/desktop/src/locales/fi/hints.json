@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-loki",
       "export": "Vienti"
     },
+    "unreadable": "Tämän maailman suojattuja spoilereita koskevia tietoja ei voi lukea: ne voivat olla vioittuneita tai ne on luotu toisella tietokoneella tai Windows-tilillä. Spoilerien tila ei muutu. Luo tiedot uudelleen painikkeella ”Luo tiedostot uudelleen”.",
+    "storage": {
+      "degraded": "Paljastettujen maailmien tietuetta ei voitu pitää luotettavana (se puuttui, oli vioittunut tai luotiin toisella tietokoneella tai Windows-tilillä). Aiemmat maailmat näyttävät tilan ”TUNTEMATON”, eivätkä uudet maailmat voi näyttää tilaa ”EI SPOILEREITA”.",
+      "unavailable": "Suojattu spoilereiden tallennus ei ole käytettävissä tässä tietokoneessa, joten vihjeitä ja spoilerien tilaa ei voi säilyttää. Maailmat luodaan ja otetaan käyttöön silti normaalisti."
+    },
     "notRevealed": "Tätä maailmaa ei ole vielä paljastettu. Sulje tämä ikkuna ja vahvista ensin spoilerivaroitus.",
     "dialog": {
       "title": "Paljastetaanko spoilerit?",

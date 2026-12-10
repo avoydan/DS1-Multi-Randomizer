@@ -11,11 +11,9 @@
   "applyPlay": "Zastosuj do gry",
   "restoreFirst": "Najpierw przywróć oryginalne pliki gry.",
   "viewSettings": "Pokaż ustawienia",
-  "viewSpoiler": "Pokaż plik ze spoilerami",
   "delete": "Usuń z historii",
   "detailsTitle": {
-    "settings": "Ustawienia tego świata",
-    "spoiler": "Plik ze spoilerami"
+    "settings": "Ustawienia tego świata"
   },
   "diagnostics": "Diagnostyka",
   "clear": "Wyczyść historię",

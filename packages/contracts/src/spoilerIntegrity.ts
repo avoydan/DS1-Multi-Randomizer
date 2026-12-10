@@ -18,6 +18,9 @@ export type SpoilerStatus = 'UNSPOILED' | 'SPOILED' | 'UNKNOWN';
 export type SpoilerSurface = 'hints' | 'raw-spoiler' | 'fog-host-log' | 'export';
 export const SPOILER_SURFACES: readonly SpoilerSurface[] = ['hints', 'raw-spoiler', 'fog-host-log', 'export'];
 
+/** What the interface says about the protected spoiler storage of this installation: nothing when `ready`, else why spoiler data or the status of worlds cannot be relied on (docs/HINT_SHEET.md). */
+export type SpoilerStorageNotice = 'ready' | 'degraded' | 'unavailable';
+
 export interface SpoilerIntegrityInfo {
   status: SpoilerStatus;
   /** ISO 8601 UTC. Written once, never changed. */

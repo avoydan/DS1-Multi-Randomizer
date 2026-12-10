@@ -96,11 +96,6 @@
     "failed": "A Dark Souls Remastered indítása nem sikerült. Indítsa el a Steam kliensből.",
     "noBridge": "Indítsa el a Dark Souls Remastered játékot a Steam kliensből."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Ehhez a világhoz nem tartozik spoilerfájl.",
-    "SPOILER_UNAVAILABLE": "A spoilerfájl már nem érhető el. A „Fájlok újragenerálása” gombbal hozható létre újra.",
-    "unreadable": "A spoilerfájlt nem sikerült beolvasni."
-  },
   "advanced": {
     "title": "Eszközök",
     "preview": "Randomizálási terv előnézete",

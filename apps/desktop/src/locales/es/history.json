@@ -11,11 +11,9 @@
   "applyPlay": "Aplicar al juego",
   "restoreFirst": "Restaura primero el juego original.",
   "viewSettings": "Ver ajustes",
-  "viewSpoiler": "Ver archivo de spoilers",
   "delete": "Eliminar del historial",
   "detailsTitle": {
-    "settings": "Ajustes de este mundo",
-    "spoiler": "Archivo de spoilers"
+    "settings": "Ajustes de este mundo"
   },
   "diagnostics": "Diagnóstico",
   "clear": "Vaciar historial",

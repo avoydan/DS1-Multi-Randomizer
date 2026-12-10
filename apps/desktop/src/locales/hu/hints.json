@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-napló",
       "export": "Exportálás"
     },
+    "unreadable": "A világ védett spoileradatai nem olvashatók: sérültek lehetnek, vagy másik számítógépen vagy Windows-fiókban készültek. A spoilerállapot nem változik. Az adatok újbóli létrehozásához használja a „Fájlok újragenerálása” gombot.",
+    "storage": {
+      "degraded": "A felfedett világok nyilvántartása nem tekinthető megbízhatónak (hiányzott, sérült volt, vagy másik számítógépen vagy Windows-fiókban készült). A korábbi világok „ISMERETLEN” állapotot mutatnak, az új világok pedig nem mutathatnak „NINCS SPOILER” állapotot.",
+      "unavailable": "A védett spoilertároló nem érhető el ezen a számítógépen, ezért a tippek és a spoilerállapot nem őrizhetők meg. A világok továbbra is a megszokott módon generálódnak és alkalmazhatók."
+    },
     "notRevealed": "Ez a világ még nincs felfedve. Zárja be ezt az ablakot, és először erősítse meg a spoilerfigyelmeztetést.",
     "dialog": {
       "title": "Felfedi a spoilereket?",

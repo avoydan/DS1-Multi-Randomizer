@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered kon niet worden gestart. Start het spel vanuit Steam.",
     "noBridge": "Start Dark Souls Remastered vanuit Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Deze wereld heeft geen spoilerbestand.",
-    "SPOILER_UNAVAILABLE": "Het spoilerbestand is niet meer beschikbaar. Gebruik “Bestanden opnieuw aanmaken” om het opnieuw te maken.",
-    "unreadable": "Het spoilerbestand kon niet worden gelezen."
-  },
   "advanced": {
     "title": "Hulpmiddelen",
     "preview": "Randomisatieplan bekijken",

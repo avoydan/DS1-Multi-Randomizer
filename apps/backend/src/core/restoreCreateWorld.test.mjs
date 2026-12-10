@@ -7,6 +7,9 @@ import { DEFAULT_GENERATION_SETTINGS } from '@ds1tr/contracts';
 import { hintsForEntry, persistHints } from '../../dist/core/hintStore.js';
 import { RunHistory } from '../../dist/core/runHistory.js';
 import { pickWorld } from '../../dist/core/diagnostics.js';
+import { testStorage } from './storageForTests.mjs';
+
+const storage = testStorage();
 
 // "Restore and create world" (docs/HINT_SHEET.md, docs/DIAGNOSTICS.md): an applied world is restored and a new world is created with the same settings. The old
 // history entry stays intact, the new one has its own hint data and diagnostics, and nothing of the old world is shown for the new one.
@@ -22,7 +25,7 @@ async function generated(root, history, runRoot, { seedCode, area, now }) {
   await writeFile(path.join(seed, 'randomizer.json'), JSON.stringify({ placements: { items: [placement('Basement Key', area)] } }));
   await writeFile(path.join(seed, 'run-manifest.json'), JSON.stringify({ appVersion: '0.44.1', attempts: [], files: [] }));
   const settings = structuredClone(DEFAULT_GENERATION_SETTINGS);
-  const hintsPath = await persistHints(workspace, { seedCode, profile: 'ds1tr-gen-v7', createdAt: now.toISOString(), appVersion: '0.44.1', settings });
+  const hintsPath = await persistHints(workspace, { seedCode, profile: 'ds1tr-gen-v7', createdAt: now.toISOString(), appVersion: '0.44.1', settings }, storage);
   return history.addOrRefresh({ seedCode, profile: 'ds1tr-gen-v7', masterSeed: seedCode, settings, packagePath: seed, manifestPath: path.join(seed, 'run-manifest.json'), spoilerPath: null, hintsPath, now });
 }
 
@@ -52,8 +55,8 @@ test('restoring and creating a new world keeps the old entry intact and gives th
     assert.equal(pickWorld(entries).id, second.id, 'with nothing applied the newest world is described');
 
     // No stale data: each world reads its own hint data.
-    const oldHints = await hintsForEntry(oldEntry, runRoot, '0.44.1');
-    const newHints = await hintsForEntry(newEntry, runRoot, '0.44.1');
+    const oldHints = (await hintsForEntry(oldEntry, runRoot, storage)).value;
+    const newHints = (await hintsForEntry(newEntry, runRoot, storage)).value;
     assert.equal(oldHints.seedCode, 'DS1TR1-AAAA-1111');
     assert.equal(newHints.seedCode, 'DS1TR1-BBBB-2222');
     assert.equal(oldHints.records[0].randomized.area, 'Firelink Shrine');
@@ -90,6 +93,6 @@ test('an old entry without any new metadata still lists, with the actions that n
     assert.equal(listed.id, old.id);
     assert.equal(listed.packageExists, false);
     assert.equal(listed.hintsPath ?? null, null);
-    assert.equal(await hintsForEntry(listed, path.join(root, 'runs'), '0.44.1'), null);
+    assert.deepEqual(await hintsForEntry(listed, path.join(root, 'runs'), storage), { kind: 'none' });
   } finally { await rm(root, { recursive: true, force: true }); }
 });

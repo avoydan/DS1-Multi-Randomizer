@@ -96,11 +96,6 @@
     "failed": "No se pudo iniciar Dark Souls Remastered. Inícialo desde Steam.",
     "noBridge": "Inicia Dark Souls Remastered desde Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Este mundo no tiene archivo de spoilers.",
-    "SPOILER_UNAVAILABLE": "El archivo de spoilers ya no está disponible. Usa “Regenerar archivos” para crearlo de nuevo.",
-    "unreadable": "No se pudo leer el archivo de spoilers."
-  },
   "advanced": {
     "title": "Herramientas",
     "preview": "Vista previa del plan de aleatorización",

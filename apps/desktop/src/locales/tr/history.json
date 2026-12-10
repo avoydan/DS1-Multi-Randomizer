@@ -11,11 +11,9 @@
   "applyPlay": "Oyuna uygula",
   "restoreFirst": "Önce orijinal oyunu geri yükleyin.",
   "viewSettings": "Ayarları görüntüle",
-  "viewSpoiler": "Spoiler dosyasını görüntüle",
   "delete": "Geçmişten sil",
   "detailsTitle": {
-    "settings": "Bu dünyanın ayarları",
-    "spoiler": "Spoiler dosyası"
+    "settings": "Bu dünyanın ayarları"
   },
   "diagnostics": "Tanılama",
   "clear": "Geçmişi temizle",

@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered başlatılamadı. Lütfen Steam üzerinden başlatın.",
     "noBridge": "Dark Souls Remastered oyununu Steam üzerinden başlatın."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Bu dünyanın spoiler dosyası yok.",
-    "SPOILER_UNAVAILABLE": "Spoiler dosyası artık mevcut değil. Yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
-    "unreadable": "Spoiler dosyası okunamadı."
-  },
   "advanced": {
     "title": "Araçlar",
     "preview": "Randomizasyon planını önizle",

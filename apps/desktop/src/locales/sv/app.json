@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered kunde inte startas. Starta spelet från Steam.",
     "noBridge": "Starta Dark Souls Remastered från Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Den här världen har ingen spoilerfil.",
-    "SPOILER_UNAVAILABLE": "Spoilerfilen finns inte längre kvar. Använd ”Skapa filerna på nytt” för att skapa den igen.",
-    "unreadable": "Spoilerfilen gick inte att läsa."
-  },
   "advanced": {
     "title": "Verktyg",
     "preview": "Förhandsgranska slumpningsplanen",

@@ -170,6 +170,11 @@
       "fog-host-log": "Log do FogHost",
       "export": "Exportação"
     },
+    "unreadable": "Os dados de spoilers protegidos deste mundo não podem ser lidos: eles podem estar danificados ou ter sido criados em outro computador ou conta do Windows. O status dos spoilers não mudou. Use “Gerar arquivos de novo” para criar os dados outra vez.",
+    "storage": {
+      "degraded": "O registro dos mundos revelados não pôde ser considerado confiável (estava ausente, danificado ou foi criado em outro computador ou conta do Windows). Os mundos anteriores mostram “DESCONHECIDO”, e os novos mundos não podem mostrar “SEM SPOILERS”.",
+      "unavailable": "O armazenamento protegido de spoilers não está disponível neste computador, então as dicas e o status dos spoilers não podem ser mantidos. Os mundos continuam sendo gerados e aplicados normalmente."
+    },
     "notRevealed": "Este mundo ainda não foi revelado. Feche esta janela e confirme primeiro o aviso de spoilers.",
     "dialog": {
       "title": "Revelar spoilers?",

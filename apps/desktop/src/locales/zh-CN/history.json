@@ -11,11 +11,9 @@
   "applyPlay": "应用到游戏",
   "restoreFirst": "请先还原原版游戏。",
   "viewSettings": "查看设置",
-  "viewSpoiler": "查看剧透文件",
   "delete": "从记录中删除",
   "detailsTitle": {
-    "settings": "此世界的设置",
-    "spoiler": "剧透文件"
+    "settings": "此世界的设置"
   },
   "diagnostics": "诊断信息",
   "clear": "清空记录",

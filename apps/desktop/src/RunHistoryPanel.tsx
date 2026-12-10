@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CURRENT_GENERATION_PROFILE, isRetiredGenerationProfile, type GameStateReport, type RunHistoryEntry, type SpoilerIntegrityInfo } from '@ds1tr/contracts';
+import { CURRENT_GENERATION_PROFILE, isRetiredGenerationProfile, type GameStateReport, type RunHistoryEntry, type SpoilerIntegrityInfo, type SpoilerStorageNotice } from '@ds1tr/contracts';
 import { SummaryChips, shortSeedCode } from './SeedPanel';
 import { currentLanguage } from './i18n';
 import { formatDateTime } from './i18n/format';
@@ -45,6 +45,8 @@ function IntegrityBlock({ info }: { info: SpoilerIntegrityInfo | undefined }) {
 
 interface Props {
   entries: RunHistoryEntry[];
+  /** Whether the protected spoiler storage of this installation can be relied on (docs/HINT_SHEET.md): a notice is shown when it cannot. */
+  spoilerStorage?: SpoilerStorageNotice;
   gameState: GameStateReport | null;
   busy: boolean;
   onApply: (entry: RunHistoryEntry) => void;
@@ -63,7 +65,7 @@ interface Props {
 }
 
 /** Persistent run history: collapsed to one row until opened; each world shows only its quick actions, the rest is in the menu. */
-export function RunHistoryPanel({ entries, gameState, busy, onApply, onRegenerate, onCopy, onLaunch, onDelete, onClear, onRemoveOld, onHints, onSolverRoute, onDiagnostics, onSupportBundle }: Props) {
+export function RunHistoryPanel({ entries, spoilerStorage = 'ready', gameState, busy, onApply, onRegenerate, onCopy, onLaunch, onDelete, onClear, onRemoveOld, onHints, onSolverRoute, onDiagnostics, onSupportBundle }: Props) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [menuFor, setMenuFor] = useState<string | null>(null);
@@ -78,6 +80,7 @@ export function RunHistoryPanel({ entries, gameState, busy, onApply, onRegenerat
       <button className="history-toggle" aria-expanded={open} aria-controls="run-history-list" onClick={() => setOpen((value) => !value)}>
         <span>{t('history.title')}</span><span className="history-count">{entries.length}</span><span className="history-caret" aria-hidden="true">{open ? '▲' : '▼'}</span>
       </button>
+      {open && spoilerStorage !== 'ready' && <div className="notice" role="status">{spoilerStorage === 'degraded' ? t('hints.integrity.storage.degraded') : t('hints.integrity.storage.unavailable')}</div>}
       {open && entries.length > 0 && (
         <div className="history-tools">
           <button className="secondary danger-text" disabled={busy} onClick={onClear}>{t('history.clear')}</button>

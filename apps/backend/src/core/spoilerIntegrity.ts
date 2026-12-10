@@ -1,11 +1,13 @@
-import { copyFile, mkdir, open, readFile, rename } from 'node:fs/promises';
+import { copyFile, readFile, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import type { SpoilerIntegrityInfo, SpoilerStatus, SpoilerSurface } from '@ds1tr/contracts';
 import { SPOILER_LEDGER_FORMAT, SPOILER_LEDGER_SCHEMA_VERSION, isSpoilerStatus, isSpoilerSurface } from '@ds1tr/contracts';
+import type { SpoilerStorage } from './spoilerStorage.js';
 
 /**
  * The Spoiler Integrity ledger (docs/HINT_SHEET.md, "Spoiler Integrity"): which worlds this installation has revealed. It is an application-level trust indicator for challenge runs,
- * not a cryptographic proof, DRM or anti-cheat. Rules that hold everywhere in this file:
+ * not a cryptographic proof, DRM or anti-cheat. The file is sealed with a key of its own (AES-256-GCM, `spoilerVault.ts`): a text editor cannot turn SPOILED into UNSPOILED, and a file that
+ * does not authenticate (edited, damaged, made by another installation or with a lost key) is never trusted. Rules that hold everywhere in this file:
  *
  *   - The identity of a world is its full Seed Code. Not the history entry, the run folder, the package path or a time: deleting an entry, clearing the history, regenerating the files
  *     or restarting never forgets a world.
@@ -13,10 +15,14 @@ import { SPOILER_LEDGER_FORMAT, SPOILER_LEDGER_SCHEMA_VERSION, isSpoilerStatus, 
  *   - Nothing here can turn a world back into UNSPOILED. A record can become SPOILED and its first-view time is written once. A file that is missing or unreadable never reads as
  *     UNSPOILED: a world with no record, a corrupt ledger and a read error all read as UNKNOWN.
  *   - A world is UNSPOILED only when this installation generated it AFTER the ledger existed and had never seen its Seed Code. Worlds already in the history when the ledger was first
- *     created are recorded UNKNOWN (their past is not known), and so is every world generated while the ledger is degraded (it was damaged and replaced).
+ *     created are recorded UNKNOWN (their past is not known), and so is every world generated while the ledger is degraded (it was damaged, lost or replaced).
+ *   - Without a key nothing can be read or written: every world is UNKNOWN and no reveal is possible.
+ *   - What this cannot stop (docs/HINT_SHEET.md): restoring an older copy of the whole application state, deleting all of it, or a modified application.
  */
 
-export const SPOILER_LEDGER_FILE = path.join('spoiler-integrity', 'spoiler-integrity.json');
+export const SPOILER_LEDGER_FILE = path.join('spoiler-integrity', 'spoiler-integrity.enc');
+/** The plaintext ledger of the versions before protected storage (1.1.0 and earlier): read once, when the installation key is first made, then removed. */
+export const LEGACY_SPOILER_LEDGER_FILE = path.join('spoiler-integrity', 'spoiler-integrity.json');
 
 interface WorldRecord {
   status: SpoilerStatus;
@@ -44,6 +50,10 @@ export type RevealResult =
   | { ok: false; code: 'LEDGER_UNREADABLE' | 'LEDGER_WRITE_FAILED'; detail: string };
 
 export interface SpoilerIntegrityOptions {
+  /** The protected storage that seals the ledger. Without a key the ledger cannot be read or written, and every world is UNKNOWN. */
+  storage: SpoilerStorage;
+  /** Whether the application already holds worlds or run folders: a ledger that is missing next to such state was lost, so what it knew cannot be told from what it never knew. */
+  priorState?: () => Promise<boolean>;
   /** Seed Codes of the worlds the application already knows (the run history): they are recorded UNKNOWN when the ledger is first created. */
   knownSeedCodes: () => Promise<readonly string[]>;
   now?: () => Date;
@@ -79,11 +89,13 @@ function isLedger(value: unknown): value is Ledger {
 
 export class SpoilerIntegrity {
   readonly #file: string;
+  readonly #legacyFile: string;
   readonly #options: SpoilerIntegrityOptions;
   #queue: Promise<unknown> = Promise.resolve();
 
   constructor(stateRoot: string, options: SpoilerIntegrityOptions) {
     this.#file = path.join(stateRoot, SPOILER_LEDGER_FILE);
+    this.#legacyFile = path.join(stateRoot, LEGACY_SPOILER_LEDGER_FILE);
     this.#options = options;
   }
 
@@ -99,16 +111,10 @@ export class SpoilerIntegrity {
     return result;
   }
 
-  /** Atomic and durable: the data is written to a temporary file, flushed to disk and renamed over the ledger. A throw means NOTHING was recorded. */
+  /** Sealed, durable and verified: the ledger is encrypted, flushed, renamed over the old one and read back. A throw means NOTHING was recorded. */
   async #write(ledger: Ledger): Promise<void> {
-    await mkdir(path.dirname(this.#file), { recursive: true });
-    const temporary = `${this.#file}.${process.pid}.tmp`;
-    const handle = await open(temporary, 'w');
-    try {
-      await handle.writeFile(`${JSON.stringify(ledger, null, 2)}\n`);
-      await handle.sync();
-    } finally { await handle.close(); }
-    await rename(temporary, this.#file);
+    const sealed = await this.#options.storage.seal(this.#file, 'ledger', '', JSON.stringify(ledger));
+    if (!sealed) throw new Error('the ledger could not be sealed');
   }
 
   async #knownWorlds(): Promise<Record<string, WorldRecord>> {
@@ -120,25 +126,57 @@ export class SpoilerIntegrity {
     return worlds;
   }
 
+  async #fresh(degraded: boolean, worlds?: Record<string, WorldRecord>): Promise<Ledger> {
+    const ledger: Ledger = { format: SPOILER_LEDGER_FORMAT, schemaVersion: SPOILER_LEDGER_SCHEMA_VERSION, degraded, worlds: worlds ?? await this.#knownWorlds() };
+    try { await this.#write(ledger); } catch (error) { this.#problem(`the ledger could not be written yet: ${String(error)}`); }
+    return ledger;
+  }
+
+  /** There is no sealed ledger yet: a first start, an upgrade from the plaintext ledger, or a ledger that was lost. */
+  async #first(): Promise<Loaded> {
+    const state = await this.#options.storage.state();
+    let legacyText: string | null = null;
+    try { legacyText = await readFile(this.#legacyFile, 'utf8'); } catch (error) {
+      if ((error as NodeJS.ErrnoException)?.code !== 'ENOENT') { this.#problem(`the old ledger could not be read: ${String(error)}`); return { kind: 'unreadable', reason: String(error) }; }
+    }
+    if (legacyText !== null) {
+      let parsed: unknown;
+      try { parsed = JSON.parse(legacyText); } catch { parsed = null; }
+      // The plaintext ledger of an earlier version is trusted exactly once: when this very start made the installation key. Found later (a key that already existed, a replaced key) it
+      // could have been put there by hand, so it is set aside and every world reads UNKNOWN.
+      if (state === 'new' && isLedger(parsed)) {
+        const ledger = await this.#fresh(parsed.degraded, parsed.worlds);
+        if ((await this.#options.storage.open(this.#file, 'ledger', '')).ok) await rm(this.#legacyFile, { force: true }).catch(() => undefined);
+        return { kind: 'ok', ledger };
+      }
+      this.#problem('an old plaintext ledger was found next to protected storage and was not trusted');
+      try { await rename(this.#legacyFile, `${this.#legacyFile}.untrusted-${Date.now()}`); } catch { /* the evidence is best effort */ }
+      return { kind: 'ok', ledger: await this.#fresh(true) };
+    }
+    // Nothing recorded before. When this very start made the installation key, this is the first protected start (a fresh installation, or an upgrade from a version that had no ledger): the
+    // worlds already known are UNKNOWN and later ones are new. With a key that already existed, a ledger that is missing while the application holds worlds was lost, so later worlds cannot be
+    // told apart from known ones.
+    let prior = false;
+    if (state !== 'new') { try { prior = (await this.#options.priorState?.()) ?? (await this.#options.knownSeedCodes()).length > 0; } catch { prior = true; } }
+    return { kind: 'ok', ledger: await this.#fresh(prior) };
+  }
+
   /** The ledger as it is on disk, a new one when there is none yet, or a degraded replacement when the file is damaged. Never a ledger that makes anything UNSPOILED by accident. */
   async #load(): Promise<Loaded> {
-    let text: string;
-    try { text = await readFile(this.#file, 'utf8'); } catch (error) {
-      if ((error as NodeJS.ErrnoException)?.code !== 'ENOENT') { this.#problem(`the ledger could not be read: ${String(error)}`); return { kind: 'unreadable', reason: String(error) }; }
-      // No ledger yet: the worlds the application already knows have a past nobody recorded.
-      const ledger: Ledger = { format: SPOILER_LEDGER_FORMAT, schemaVersion: SPOILER_LEDGER_SCHEMA_VERSION, degraded: false, worlds: await this.#knownWorlds() };
-      try { await this.#write(ledger); } catch (writeError) { this.#problem(`the new ledger could not be written yet: ${String(writeError)}`); }
-      return { kind: 'ok', ledger };
+    if (!await this.#options.storage.available()) return { kind: 'unreadable', reason: 'there is no protected storage key on this computer' };
+    const opened = await this.#options.storage.open(this.#file, 'ledger', '');
+    if (!opened.ok) {
+      if (opened.reason === 'missing') return this.#first();
+      if (opened.reason === 'unreadable' || opened.reason === 'unavailable') { this.#problem(`the ledger could not be read: ${opened.reason}`); return { kind: 'unreadable', reason: opened.reason }; }
     }
-    let parsed: unknown;
-    try { parsed = JSON.parse(text); } catch { parsed = null; }
+    let parsed: unknown = null;
+    if (opened.ok) { try { parsed = JSON.parse(opened.data.toString('utf8')); } catch { parsed = null; } }
     if (isLedger(parsed)) return { kind: 'ok', ledger: parsed };
-    // A damaged ledger: keep the evidence, start a replacement that says so. Every world the application knows is UNKNOWN in it; none is ever UNSPOILED by this recovery.
-    this.#problem('the ledger is damaged and was replaced; its worlds read as UNKNOWN');
+    // A damaged ledger (edited, cut, made by another installation, or sealed with a key that is gone): keep the evidence, start a replacement that says so. Every world the application
+    // knows is UNKNOWN in it; none is ever UNSPOILED by this recovery.
+    this.#problem(`the ledger is damaged (${opened.ok ? 'not a ledger' : opened.reason}) and was replaced; its worlds read as UNKNOWN`);
     try { await copyFile(this.#file, `${this.#file}.damaged-${Date.now()}`); } catch { /* the evidence is best effort */ }
-    const ledger: Ledger = { format: SPOILER_LEDGER_FORMAT, schemaVersion: SPOILER_LEDGER_SCHEMA_VERSION, degraded: true, worlds: await this.#knownWorlds() };
-    try { await this.#write(ledger); } catch (writeError) { this.#problem(`the replacement ledger could not be written yet: ${String(writeError)}`); }
-    return { kind: 'ok', ledger };
+    return { kind: 'ok', ledger: await this.#fresh(true) };
   }
 
   /** The status of several worlds at once, from one read. A world with no record, or a ledger that cannot be read, is UNKNOWN. Reading never changes a status. */
@@ -149,6 +187,11 @@ export class SpoilerIntegrity {
       for (const code of seedCodes) result.set(code, loaded.kind === 'ok' ? infoOf(loaded.ledger.worlds[worldKeyOf(code)]) : { ...UNKNOWN_INFO });
       return result;
     });
+  }
+
+  /** Whether the record of this installation cannot be relied on as a whole (it was missing next to existing worlds, damaged, made with another key, or cannot be read). */
+  degraded(): Promise<boolean> {
+    return this.#exclusive(async () => { const loaded = await this.#load(); return loaded.kind !== 'ok' || loaded.ledger.degraded; });
   }
 
   async info(seedCode: string): Promise<SpoilerIntegrityInfo> {

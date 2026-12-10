@@ -1,4 +1,4 @@
-import type { SmokeExpectation, Diagnostics, FogConnectionsDocument, FogHintsState, HintDocument, SpoilerIntegrityInfo, SpoilerSurface, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
+import type { SmokeExpectation, Diagnostics, FogConnectionsDocument, FogHintsState, HintDocument, SpoilerIntegrityInfo, SpoilerStorageNotice, SpoilerSurface, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
 
 export interface DetectedInstallation { gamePath: string; label: string; valid: boolean; problems: string[] }
 export interface SmokeTestList {
@@ -84,7 +84,7 @@ export const api = {
     return response.ok ? (await response.json()) as { internalQa: boolean } : { internalQa: false };
   },
   decodeSeed: (seedCode: string) => post<DecodedSeedPayload>('/seed/decode', { seedCode }, true),
-  history: () => post<{ entries: RunHistoryEntry[] }>('/history/list', {}),
+  history: () => post<{ entries: RunHistoryEntry[]; spoilerStorage?: SpoilerStorageNotice }>('/history/list', {}),
   deleteHistoryEntry: (id: string) => post<HistoryDeleteResult>('/history/delete', { id }),
   historyCleanupPreview: () => post<HistoryCleanupPreview>('/history/cleanup-preview', {}),
   clearHistory: (onlyOldProfiles: boolean) => post<HistoryCleanupResult>('/history/clear', { onlyOldProfiles }),

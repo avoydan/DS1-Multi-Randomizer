@@ -25,6 +25,7 @@ type ItemsState = 'available' | 'disabled' | 'unavailable';
 type Status =
   | { kind: 'loading' }
   | { kind: 'unavailable' }
+  | { kind: 'unreadable' }
   | { kind: 'notRevealed' }
   | { kind: 'ready'; document: HintDocument; itemsState: ItemsState; fog: FogConnectionsDocument | null; fogState: FogHintsState };
 type Tab = 'items' | 'fog';
@@ -68,7 +69,7 @@ export function HintSheetPanel({ entryId, exportFirst = false, onClose }: Props)
           setStatus({ kind: 'ready', document: result.document, itemsState: result.itemsState, fog: result.fog, fogState: result.fogState });
           // A world without item hints opens on the part that has something to show.
           if (result.itemsState !== 'available' && result.fogState === 'available') setTab('fog');
-        } else setStatus(result.code === 'SPOILER_NOT_REVEALED' ? { kind: 'notRevealed' } : { kind: 'unavailable' });
+        } else setStatus(result.code === 'SPOILER_NOT_REVEALED' ? { kind: 'notRevealed' } : result.code === 'SPOILER_DATA_UNREADABLE' ? { kind: 'unreadable' } : { kind: 'unavailable' });
       })
       .catch(() => { if (!cancelled) setStatus({ kind: 'unavailable' }); });
     return () => { cancelled = true; };
@@ -234,6 +235,7 @@ export function HintSheetPanel({ entryId, exportFirst = false, onClose }: Props)
         {status.kind === 'loading' && <p className="field-note">{t('hints.viewer.loading')}</p>}
         {status.kind === 'unavailable' && <div className="notice">{t('hints.viewer.unavailable')}</div>}
         {status.kind === 'notRevealed' && <div className="notice">{t('hints.integrity.notRevealed')}</div>}
+        {status.kind === 'unreadable' && <div className="notice error" role="alert">{t('hints.integrity.unreadable')}</div>}
         {ready && document && (
           <>
             <p className="hint-warning">{t('hints.viewer.spoilerWarning')}</p>

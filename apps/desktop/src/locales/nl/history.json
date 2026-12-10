@@ -11,11 +11,9 @@
   "applyPlay": "Toepassen op het spel",
   "restoreFirst": "Herstel eerst het originele spel.",
   "viewSettings": "Instellingen bekijken",
-  "viewSpoiler": "Spoilerbestand bekijken",
   "delete": "Uit geschiedenis verwijderen",
   "detailsTitle": {
-    "settings": "Instellingen van deze wereld",
-    "spoiler": "Spoilerbestand"
+    "settings": "Instellingen van deze wereld"
   },
   "diagnostics": "Diagnostiek",
   "clear": "Geschiedenis wissen",

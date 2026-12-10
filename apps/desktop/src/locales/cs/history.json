@@ -11,11 +11,9 @@
   "applyPlay": "Použít ve hře",
   "restoreFirst": "Nejprve obnovte původní hru.",
   "viewSettings": "Zobrazit nastavení",
-  "viewSpoiler": "Zobrazit soubor se spoilery",
   "delete": "Odstranit z historie",
   "detailsTitle": {
-    "settings": "Nastavení tohoto světa",
-    "spoiler": "Soubor se spoilery"
+    "settings": "Nastavení tohoto světa"
   },
   "diagnostics": "Diagnostika",
   "clear": "Vymazat historii",

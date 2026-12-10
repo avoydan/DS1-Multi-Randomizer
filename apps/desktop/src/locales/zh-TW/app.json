@@ -96,11 +96,6 @@
     "failed": "無法啟動Dark Souls Remastered。請從Steam啟動。",
     "noBridge": "請從Steam啟動Dark Souls Remastered。"
   },
-  "spoiler": {
-    "SPOILER_NONE": "此世界沒有劇透檔案。",
-    "SPOILER_UNAVAILABLE": "劇透檔案已無法使用。請使用「重新產生檔案」再次建立。",
-    "unreadable": "無法讀取劇透檔案。"
-  },
   "advanced": {
     "title": "工具",
     "preview": "預覽隨機化計畫",

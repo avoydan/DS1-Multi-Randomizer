@@ -96,11 +96,6 @@
     "failed": "Impossibile avviare Dark Souls Remastered. Avvialo da Steam.",
     "noBridge": "Avvia Dark Souls Remastered da Steam."
   },
-  "spoiler": {
-    "SPOILER_NONE": "Questo mondo non ha un file spoiler.",
-    "SPOILER_UNAVAILABLE": "Il file spoiler non è più disponibile. Usa “Rigenera i file” per crearlo di nuovo.",
-    "unreadable": "Impossibile leggere il file spoiler."
-  },
   "advanced": {
     "title": "Strumenti",
     "preview": "Anteprima del piano di randomizzazione",

@@ -170,6 +170,11 @@
       "fog-host-log": "Journal FogHost",
       "export": "Exporter"
     },
+    "unreadable": "Les données de spoilers protégées de ce monde ne peuvent pas être lues : elles sont peut-être endommagées, ou ont été créées sur un autre ordinateur ou compte Windows. Le statut des spoilers reste inchangé. Utilisez « Recréer les fichiers » pour recréer les données.",
+    "storage": {
+      "degraded": "Le registre des mondes révélés n’a pas pu être jugé fiable (il était absent, endommagé ou créé sur un autre ordinateur ou compte Windows). Les mondes précédents affichent « INCONNU », et les nouveaux mondes ne peuvent pas afficher « SANS SPOILERS ».",
+      "unavailable": "Le stockage protégé des spoilers n’est pas disponible sur cet ordinateur, donc les indices et le statut des spoilers ne peuvent pas être conservés. Les mondes se génèrent et s’appliquent toujours normalement."
+    },
     "notRevealed": "Ce monde n’a pas encore été révélé. Fermez cette fenêtre et confirmez d’abord l’avertissement de spoilers.",
     "dialog": {
       "title": "Révéler les spoilers ?",

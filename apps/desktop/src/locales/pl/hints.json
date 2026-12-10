@@ -174,6 +174,11 @@
       "fog-host-log": "Log FogHost",
       "export": "Eksport"
     },
+    "unreadable": "Zabezpieczonych danych spoilerowych tego świata nie da się odczytać: mogą być uszkodzone albo powstały na innym komputerze lub koncie Windows. Status Spoiler pozostaje bez zmian. Użyj „Wygeneruj pliki ponownie”, aby odtworzyć dane.",
+    "storage": {
+      "degraded": "Rejestru odsłoniętych światów nie można uznać za wiarygodny (brakował, był uszkodzony albo powstał na innym komputerze lub koncie Windows). Wcześniejsze światy pokazują NIEZNANE, a nowe światy nie mogą pokazać BEZ SPOILERÓW.",
+      "unavailable": "Zabezpieczone przechowywanie spoilerów nie jest dostępne na tym komputerze, więc podpowiedzi i status spoilerów nie mogą być zapisywane. Światy nadal generują się i stosują normalnie."
+    },
     "notRevealed": "Ten świat nie został jeszcze ujawniony. Zamknij to okno i najpierw potwierdź ostrzeżenie o spoilerach.",
     "dialog": {
       "title": "Ujawnić spoilery?",

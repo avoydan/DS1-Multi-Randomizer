@@ -11,11 +11,9 @@
   "applyPlay": "Apply to game",
   "restoreFirst": "Restore the original game first.",
   "viewSettings": "View settings",
-  "viewSpoiler": "View spoiler file",
   "delete": "Delete from history",
   "detailsTitle": {
-    "settings": "Settings of this world",
-    "spoiler": "Spoiler file"
+    "settings": "Settings of this world"
   },
   "diagnostics": "Diagnostics",
   "clear": "Clear history",

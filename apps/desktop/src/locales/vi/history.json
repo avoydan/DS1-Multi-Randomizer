@@ -11,11 +11,9 @@
   "applyPlay": "Áp dụng vào game",
   "restoreFirst": "Hãy khôi phục game gốc trước.",
   "viewSettings": "Xem cài đặt",
-  "viewSpoiler": "Xem tệp spoiler",
   "delete": "Xóa khỏi lịch sử",
   "detailsTitle": {
-    "settings": "Cài đặt của thế giới này",
-    "spoiler": "Tệp spoiler"
+    "settings": "Cài đặt của thế giới này"
   },
   "diagnostics": "Chẩn đoán",
   "clear": "Xóa lịch sử",

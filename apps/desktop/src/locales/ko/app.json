@@ -96,11 +96,6 @@
     "failed": "Dark Souls Remastered를 시작하지 못했습니다. Steam에서 직접 실행하십시오.",
     "noBridge": "Steam에서 Dark Souls Remastered를 실행하십시오."
   },
-  "spoiler": {
-    "SPOILER_NONE": "이 월드에는 스포일러 파일이 없습니다.",
-    "SPOILER_UNAVAILABLE": "스포일러 파일을 더 이상 사용할 수 없습니다. “파일 다시 생성”을 사용해 다시 만드십시오.",
-    "unreadable": "스포일러 파일을 읽을 수 없습니다."
-  },
   "advanced": {
     "title": "도구",
     "preview": "랜덤화 계획 미리 보기",

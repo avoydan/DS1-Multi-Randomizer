@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost-logg",
       "export": "Export"
     },
+    "unreadable": "Den skyddade spoilerdatan för den här världen kan inte läsas: den kan vara skadad, eller så skapades den på en annan dator eller ett annat Windows-konto. Spoilerstatusen är oförändrad. Använd ”Skapa filerna på nytt” för att skapa datan igen.",
+    "storage": {
+      "degraded": "Registret över avslöjade världar gick inte att lita på (det saknades, var skadat eller skapades på en annan dator eller ett annat Windows-konto). Tidigare världar visar OKÄND, och nya världar kan inte visa INGA SPOILERS.",
+      "unavailable": "Skyddad spoilerlagring är inte tillgänglig på den här datorn, så ledtrådar och spoilerstatus kan inte sparas. Världar skapas och tillämpas fortfarande som vanligt."
+    },
     "notRevealed": "Den här världen har inte avslöjats än. Stäng det här fönstret och bekräfta först spoilervarningen.",
     "dialog": {
       "title": "Avslöja spoilers?",

@@ -36,7 +36,7 @@ function ArtifactsSection({ entryId, onWorldChanged }: { entryId: string; onWorl
   useEffect(() => { setView(null); void refresh(); }, [refresh]);
   const { request, dialog } = useSpoilerReveal(async () => { await refresh(); await onWorldChanged?.(); });
   const show = async (kind: ArtifactKind) => {
-    try { const result = await api.historyArtifact(entryId, kind); setView({ kind, text: result.ok ? result.text : t('diagnostics.artifacts.unreadable') }); } catch { setView({ kind, text: t('diagnostics.artifacts.unreadable') }); }
+    try { const result = await api.historyArtifact(entryId, kind); setView({ kind, text: result.ok ? result.text : result.code === 'SPOILER_DATA_UNREADABLE' ? t('hints.integrity.unreadable') : t('diagnostics.artifacts.unreadable') }); } catch { setView({ kind, text: t('diagnostics.artifacts.unreadable') }); }
   };
   const open = (artifact: ArtifactInfo) => {
     if (!artifact.spoiler) { void show(artifact.kind); return; }

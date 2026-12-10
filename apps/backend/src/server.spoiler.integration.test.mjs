@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,11 +8,17 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_GENERATION_SETTINGS } from '@ds1tr/contracts';
 import { readZip } from '../dist/core/zipWriter.js';
+import { SpoilerVault } from '../dist/core/spoilerVault.js';
+import { randomBytes } from 'node:crypto';
 
 // Spoiler Integrity through the real server (docs/HINT_SHEET.md): the data endpoints refuse until the reveal was recorded, the record survives a restart, a deleted or cleared history
 // entry, and the surfaces that are not spoilers never mark a world. The marker below sits in every spoiler-bearing file; it must never reach a response before the reveal, nor a support bundle.
 const backendRoot = fileURLToPath(new URL('..', import.meta.url));
 const MARKER = 'SPOILER-MARKER-ZX81';
+// The installation key: in the real application it comes from the desktop shell; a backend run from source takes this development stand-in (a packaged build ignores it).
+const KEY = randomBytes(32);
+const vault = new SpoilerVault(KEY);
+const sealedWith = (kind, seedCode, text) => vault.seal(kind, seedCode.replace(/\s+/gu, '').toUpperCase(), text);
 const SEED_A = 'DS1TR1-AAAAAAAA-BBBBBBBB';
 const SEED_B = 'DS1TR1-CCCCCCCC-DDDDDDDD';
 
@@ -26,7 +32,7 @@ async function freePort() {
 
 async function startServer(stateRoot, env = {}) {
   const port = await freePort();
-  const child = spawn(process.execPath, ['dist/server.js'], { cwd: backendRoot, env: { ...process.env, DS1TR_PORT: String(port), DS1TR_STATE_DIR: stateRoot, DS1TR_INTERNAL_QA: '', ...env }, stdio: 'ignore' });
+  const child = spawn(process.execPath, ['dist/server.js'], { cwd: backendRoot, env: { ...process.env, DS1TR_PORT: String(port), DS1TR_STATE_DIR: stateRoot, DS1TR_INTERNAL_QA: '', DS1TR_DEV_SPOILER_KEY: KEY.toString('hex'), ...env }, stdio: 'ignore' });
   const url = `http://127.0.0.1:${port}/api`;
   let ready = false;
   for (let attempt = 0; attempt < 200 && !ready; attempt += 1) {
@@ -48,21 +54,21 @@ async function seedState(stateRoot) {
     await mkdir(packagePath, { recursive: true });
     const settings = structuredClone(DEFAULT_GENERATION_SETTINGS);
     settings.fog.enabled = fog;
-    const hintsPath = path.join(runFolder, 'hints.json');
-    await writeFile(hintsPath, JSON.stringify({
+    const hintsPath = path.join(runFolder, 'hints.enc');
+    await writeFile(hintsPath, sealedWith('hints', seedCode, JSON.stringify({
       format: 'ds1tr-hint-data', schemaVersion: 1, seedCode, generationProfile: 'ds1tr-gen-v7', createdAt: '2026-12-01T10:00:00.000Z', appVersion: '1.1.0', settings, unhintable: 0,
       records: [{ itemId: 1, itemName: `${MARKER} Basement Key`, itemKind: 'goods', importance: 'key', keyName: 'basement_key', transposedFrom: null,
         original: { area: 'Depths', map: 'm', acquisition: 'world pickup', owner: 'Depths', lot: 1 }, randomized: { area: 'Firelink Shrine', map: 'm', acquisition: 'world pickup', owner: 'Firelink Shrine', lot: 2 } }],
-    }));
+    })));
     if (fog) {
-      await writeFile(path.join(runFolder, 'fog-connections.json'), JSON.stringify({
+      await writeFile(path.join(runFolder, 'fog-connections.enc'), sealedWith('fog-connections', seedCode, JSON.stringify({
         format: 'ds1tr-fog-connections', schemaVersion: 1, seedCode, generationProfile: 'ds1tr-gen-v7', appVersion: '1.1.0', acceptedAttempt: { combinedAttempt: 0, fogAttempt: 0 },
         connections: [{ from: { area: 'depths', id: 'o1400_0000', text: `To ${MARKER}` }, to: { area: 'blighttown', id: 'o1500_0000', text: null }, twoWay: true, fixed: false }],
-      }));
+      })));
     }
-    await writeFile(path.join(attempt, 'foghost.log'), `FogHost ${MARKER}\n`);
-    const spoilerPath = path.join(runFolder, 'combined-0', 'seed_x', 'spoiler.txt');
-    await writeFile(spoilerPath, `RAW SPOILER ${MARKER}\n`);
+    await writeFile(path.join(attempt, 'foghost.log.enc'), sealedWith('fog-host-log', seedCode, `FogHost ${MARKER}\n`));
+    const spoilerPath = path.join(runFolder, 'spoiler.enc');
+    await writeFile(spoilerPath, sealedWith('raw-spoiler', seedCode, `RAW SPOILER ${MARKER}\n`));
     const manifestPath = path.join(packagePath, 'run-manifest.json');
     // The real manifest of a world with shuffled keys names the area of every key (`keyPlacement.summary.keyAreas`); that is where things are, so no presented copy may carry it.
     await writeFile(manifestPath, JSON.stringify({ appVersion: '1.1.0', attempts: [{ combinedAttempt: 0, fogAttempt: 0, result: 'success' }], keyPlacement: { mode: 'shuffled', effectiveMode: 'shuffled', summary: { mode: 'shuffled', keysMoved: 16, completable: true, keyAreas: { basement_key: `${MARKER}_area` } } } }));
@@ -142,6 +148,12 @@ test('the data endpoints refuse until the reveal is recorded; the record outlive
   const itemsOnly = await server.post('/hints/get', { id: 'entry-1' });
   assert.deepEqual([itemsOnly.ok, itemsOnly.fogState, itemsOnly.fog], [true, 'disabled', null]);
 
+  // Revealing writes nothing readable: every file of the state folder still holds the marker only in sealed form.
+  const listing = async (dir) => (await readdir(dir, { withFileTypes: true })).flatMap((entry) => (entry.isDirectory() ? [] : [path.join(dir, entry.name)]));
+  const walkFiles = async (dir) => { const out = []; for (const entry of await readdir(dir, { withFileTypes: true })) { const full = path.join(dir, entry.name); if (entry.isDirectory()) out.push(...await walkFiles(full)); else out.push(full); } return out; };
+  for (const file of await walkFiles(stateRoot)) assert.ok(!(await readFile(file)).toString('latin1').includes(MARKER), `${path.relative(stateRoot, file)} must not hold spoilers in the clear after a reveal`);
+  void listing;
+
   // A restart keeps the record and the first time.
   await server.stop();
   server = await startServer(stateRoot);
@@ -153,7 +165,9 @@ test('the data endpoints refuse until the reveal is recorded; the record outlive
   assert.equal((await server.post('/history/delete', { id: 'entry-0' })).ok, true);
   await server.post('/history/clear', { onlyOldProfiles: false });
   assert.deepEqual((await server.post('/history/list')).entries, []);
-  const ledger = JSON.parse(await readFile(path.join(stateRoot, 'spoiler-integrity', 'spoiler-integrity.json'), 'utf8'));
+  const opened = vault.open('ledger', '', await readFile(path.join(stateRoot, 'spoiler-integrity', 'spoiler-integrity.enc')));
+  assert.equal(opened.ok, true, 'the ledger is sealed with the installation key');
+  const ledger = JSON.parse(opened.data.toString('utf8'));
   assert.equal(ledger.worlds[SEED_A].status, 'SPOILED');
   assert.equal(ledger.worlds[SEED_A].spoilerFirstViewedAt, firstViewedAt);
   assert.equal(ledger.worlds[SEED_B].status, 'SPOILED');

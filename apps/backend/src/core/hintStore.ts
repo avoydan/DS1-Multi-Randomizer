@@ -1,16 +1,24 @@
-import { access, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { GenerationSettings, HintDocument, RunHistoryEntry } from '@ds1tr/contracts';
 import { HINT_DATA_SCHEMA_VERSION } from '@ds1tr/contracts';
 import { hintRecords, type PlacementLike } from './hintData.js';
+import type { SpoilerStorage } from './spoilerStorage.js';
+import { worldKeyOf } from './spoilerIntegrity.js';
 
 /**
  * Persistence of the hint data (docs/HINT_SHEET.md). Generation produces the placement document once; the hint data is built from it right after
- * a successful run and written NEXT TO the run (never into the package, which is hashed and applied to the game). The viewer, the exports, the
- * diagnostics and the support bundle all read this one file; nothing re-reads modified game files.
+ * a successful run and written NEXT TO the run (never into the package, which is hashed and applied to the game) as a SEALED file: encrypted with the installation key and bound to the
+ * Seed Code of the world (`spoilerVault.ts`), so it is not a text anyone can open. It is decrypted in memory, for the viewer, after the reveal was recorded, and never written back as
+ * plaintext. The viewer and the exports read this one file; nothing re-reads modified game files.
  */
 
-export const HINT_FILE_NAME = 'hints.json';
+export const HINT_FILE_NAME = 'hints.enc';
+/** The plaintext file of 1.1.0 and earlier: only the startup migration reads it (`runSpoilerFiles.ts`). */
+export const LEGACY_HINT_FILE_NAME = 'hints.json';
+
+/** What a lookup of sealed data found: the data, nothing (never made, or its file is gone), or a file that cannot be opened (damaged, another installation's key, no key at all). */
+export type Lookup<T> = { kind: 'ok'; value: T } | { kind: 'none' } | { kind: 'unreadable' };
 
 const exists = (target: string): Promise<boolean> => access(target).then(() => true, () => false);
 
@@ -56,27 +64,39 @@ export function emptyHintDocument(entry: RunHistoryEntry, appVersion: string): H
   };
 }
 
-/** Writes `hints.json` into the run folder; returns its path, or null when the run has no placements document. */
-export async function persistHints(workspacePath: string, source: HintSource): Promise<string | null> {
+/** Seals the hint data into the run folder; returns the path of the sealed file, or null when the run has no placements document or the data could not be sealed (no key, no space). */
+export async function persistHints(workspacePath: string, source: HintSource, storage: SpoilerStorage): Promise<string | null> {
   const placementsFile = await findPlacementsFile(workspacePath);
   if (!placementsFile) return null;
   let document: HintDocument | null;
   try { document = buildHintDocument(source, JSON.parse(await readFile(placementsFile, 'utf8'))); } catch { return null; }
   if (!document) return null;
   const target = path.join(workspacePath, HINT_FILE_NAME);
-  const temporary = `${target}.${process.pid}.tmp`;
-  await mkdir(workspacePath, { recursive: true });
-  await writeFile(temporary, JSON.stringify(document, null, 2));
-  await rename(temporary, target);
-  return target;
+  return await storage.seal(target, 'hints', worldKeyOf(source.seedCode), JSON.stringify(document)) ? target : null;
 }
 
-export async function readHintDocument(file: string): Promise<HintDocument | null> {
+export function parseHintDocument(text: string): HintDocument | null {
   try {
-    const parsed = JSON.parse(await readFile(file, 'utf8')) as Partial<HintDocument>;
+    const parsed = JSON.parse(text) as Partial<HintDocument>;
     if (parsed.format !== 'ds1tr-hint-data' || parsed.schemaVersion !== HINT_DATA_SCHEMA_VERSION || !Array.isArray(parsed.records) || typeof parsed.seedCode !== 'string') return null;
     return parsed as HintDocument;
   } catch { return null; }
+}
+
+/** Opens a sealed hint file in memory. */
+export async function readHintDocument(file: string, storage: SpoilerStorage, seedCode: string): Promise<Lookup<HintDocument>> {
+  const opened = await storage.open(file, 'hints', worldKeyOf(seedCode));
+  if (!opened.ok) return opened.reason === 'missing' ? { kind: 'none' } : { kind: 'unreadable' };
+  const document = parseHintDocument(opened.data.toString('utf8'));
+  return document && worldKeyOf(document.seedCode) === worldKeyOf(seedCode) ? { kind: 'ok', value: document } : { kind: 'unreadable' };
+}
+
+/** The run folder of a package: the folder directly under the run root that holds it (a combined-only package is `<run>/combined-N/seed_x`, a Fog package `<run>/fog-N-M/game`). */
+export function runFolderOfPackage(packagePath: string, runRoot: string): string | null {
+  const root = path.resolve(runRoot);
+  const relative = path.relative(root, path.resolve(packagePath));
+  if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) return null;
+  return path.join(root, relative.split(path.sep)[0] ?? '');
 }
 
 /** The run folder (the one with the `combined-<n>` attempts) that a package belongs to, looking upward from the package, never above `runRoot`. */
@@ -95,29 +115,16 @@ export async function locateRunFolder(packagePath: string, runRoot: string): Pro
 }
 
 /**
- * The hint data of a history entry: the file written at generation, or, for an entry from before the hint sheet existed, built now from the
- * placements document the run folder still holds. Nothing is invented: without that document the hint sheet is simply not available.
+ * The hint data of a history entry, opened in memory from the sealed file of its run folder. A world with no such file has no hint data (a world from before the hint sheet existed whose
+ * placements are gone, or one made while this installation had no key): nothing is invented for it. Plaintext files of earlier versions are sealed or removed at startup, never served.
  */
-export async function hintsForEntry(entry: RunHistoryEntry, runRoot: string, appVersion: string): Promise<HintDocument | null> {
-  if (entry.hintsPath && await exists(entry.hintsPath)) {
-    const stored = await readHintDocument(entry.hintsPath);
-    if (stored) return stored;
-  }
-  const folder = await locateRunFolder(entry.packagePath, runRoot);
-  if (!folder) return null;
-  const stored = await readHintDocument(path.join(folder, HINT_FILE_NAME));
-  if (stored && stored.seedCode === entry.seedCode) return stored;
-  const placementsFile = await findPlacementsFile(folder);
-  if (!placementsFile) return null;
-  let manifestVersion = appVersion;
-  try { manifestVersion = (JSON.parse(await readFile(entry.manifestPath, 'utf8')) as { appVersion?: string }).appVersion ?? appVersion; } catch { /* keep the running version */ }
-  try {
-    return buildHintDocument({ seedCode: entry.seedCode, profile: entry.profile, createdAt: entry.createdAt, appVersion: manifestVersion, settings: entry.settings }, JSON.parse(await readFile(placementsFile, 'utf8')));
-  } catch { return null; }
+export async function hintsForEntry(entry: RunHistoryEntry, runRoot: string, storage: SpoilerStorage): Promise<Lookup<HintDocument>> {
+  const folder = runFolderOfPackage(entry.packagePath, runRoot);
+  if (!folder) return { kind: 'none' };
+  return readHintDocument(path.join(folder, HINT_FILE_NAME), storage, entry.seedCode);
 }
 
 export async function hintsAvailableFor(entry: RunHistoryEntry, runRoot: string): Promise<boolean> {
-  if (entry.hintsPath && await exists(entry.hintsPath)) return true;
-  const folder = await locateRunFolder(entry.packagePath, runRoot);
-  return folder !== null && await findPlacementsFile(folder) !== null;
+  const folder = runFolderOfPackage(entry.packagePath, runRoot);
+  return folder !== null && await exists(path.join(folder, HINT_FILE_NAME));
 }

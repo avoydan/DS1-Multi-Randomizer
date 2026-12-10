@@ -11,11 +11,9 @@
   "applyPlay": "Använd i spelet",
   "restoreFirst": "Återställ originalspelet först.",
   "viewSettings": "Visa inställningar",
-  "viewSpoiler": "Visa spoilerfilen",
   "delete": "Ta bort från historiken",
   "detailsTitle": {
-    "settings": "Den här världens inställningar",
-    "spoiler": "Spoilerfil"
+    "settings": "Den här världens inställningar"
   },
   "diagnostics": "Diagnostik",
   "clear": "Rensa historiken",

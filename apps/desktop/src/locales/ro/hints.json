@@ -172,6 +172,11 @@
       "fog-host-log": "Jurnal FogHost",
       "export": "Export"
     },
+    "unreadable": "Datele protejate de spoilere ale acestei lumi nu pot fi citite: pot fi deteriorate sau au fost create pe alt computer ori cont Windows. Starea spoilerelor rămâne neschimbată. Folosește „Regenerează fișierele” pentru a crea din nou datele.",
+    "storage": {
+      "degraded": "Înregistrarea lumilor dezvăluite nu a putut fi considerată de încredere (lipsea, era deteriorată sau a fost creată pe alt computer ori cont Windows). Lumile anterioare afișează NECUNOSCUT, iar lumile noi nu pot afișa FĂRĂ SPOILERE.",
+      "unavailable": "Stocarea protejată a spoilerelor nu este disponibilă pe acest computer, așa că indiciile și starea spoilerelor nu pot fi păstrate. Lumile se generează și se aplică în continuare normal."
+    },
     "notRevealed": "Această lume nu a fost încă dezvăluită. Închide această fereastră și confirmă mai întâi avertismentul despre spoilere.",
     "dialog": {
       "title": "Dezvălui spoilerele?",

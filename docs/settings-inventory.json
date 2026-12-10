@@ -61,8 +61,8 @@
         "validatedIn": "apps/backend/src/core/configValidation.ts",
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
-          "apps/backend/src/core/generationProfiles.ts",
-          "apps/backend/src/core/internalQa.ts"
+          "apps/backend/src/core/fogConnectionsStore.ts",
+          "apps/backend/src/core/generationProfiles.ts"
         ]
       }
     },
@@ -685,8 +685,8 @@
         "validatedIn": "apps/backend/src/core/configValidation.ts",
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
-          "apps/backend/src/core/support.ts",
-          "engines/combined/vendor/src/core/config.js"
+          "apps/backend/src/core/manifestRedaction.ts",
+          "apps/backend/src/core/support.ts"
         ]
       }
     },
@@ -1076,8 +1076,8 @@
         "validatedIn": "apps/backend/src/core/configValidation.ts",
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
-          "apps/backend/src/core/generationProfiles.ts",
-          "apps/backend/src/core/internalQa.ts"
+          "apps/backend/src/core/fogConnectionsStore.ts",
+          "apps/backend/src/core/generationProfiles.ts"
         ]
       }
     },
@@ -2624,8 +2624,8 @@
         "validatedIn": "apps/backend/src/core/configValidation.ts",
         "effect": [
           "apps/backend/src/adapters/combinedRandomizerBridge.ts",
-          "apps/backend/src/core/generationProfiles.ts",
-          "apps/backend/src/core/internalQa.ts"
+          "apps/backend/src/core/fogConnectionsStore.ts",
+          "apps/backend/src/core/generationProfiles.ts"
         ]
       }
     },

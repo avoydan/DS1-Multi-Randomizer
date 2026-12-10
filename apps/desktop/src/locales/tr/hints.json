@@ -170,6 +170,11 @@
       "fog-host-log": "FogHost günlüğü",
       "export": "Dışa aktar"
     },
+    "unreadable": "Bu dünyanın korumalı spoiler verileri okunamıyor: hasarlı olabilir ya da başka bir bilgisayarda veya Windows hesabında oluşturulmuş olabilir. Spoiler durumu değişmedi. Verileri yeniden oluşturmak için “Dosyaları yeniden oluştur” düğmesini kullanın.",
+    "storage": {
+      "degraded": "Gösterilen dünyaların kaydına güvenilemedi (eksikti, hasarlıydı ya da başka bir bilgisayarda veya Windows hesabında oluşturulmuştu). Önceki dünyalar BİLİNMİYOR gösterir, yeni dünyalar ise SPOILER YOK gösteremez.",
+      "unavailable": "Korumalı spoiler depolaması bu bilgisayarda kullanılamıyor; bu yüzden ipuçları ve spoiler durumu saklanamıyor. Dünyalar yine de normal şekilde oluşturulur ve uygulanır."
+    },
     "notRevealed": "Bu dünyanın spoiler bilgileri henüz gösterilmedi. Bu pencereyi kapatın ve önce spoiler uyarısını onaylayın.",
     "dialog": {
       "title": "Spoiler gösterilsin mi?",
