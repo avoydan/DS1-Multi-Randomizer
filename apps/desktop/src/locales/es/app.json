@@ -229,5 +229,33 @@
     "hintTitle": "Pista",
     "seedLabel": "Semilla: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Overlay del desafío",
+    "note": "Una pequeña tarjeta sobre la ventana de Dark Souls Remastered que muestra el mundo aplicado al juego y su estado de spoilers. Nunca modifica el juego ni toma el teclado, el ratón o el foco.",
+    "enable": "Mostrar el overlay",
+    "enableDescription": "Sigue la ventana del juego mientras este se ejecuta.",
+    "trackerMissing": "Esta versión aún no puede seguir la ventana del juego, así que el overlay no se puede activar.",
+    "position": "Posición",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Arriba",
+    "middle": "Centro",
+    "bottom": "Abajo",
+    "left": "izquierda",
+    "center": "centro",
+    "right": "derecha",
+    "size": "Tamaño",
+    "opacity": "Opacidad del fondo",
+    "idMode": "Identificador",
+    "idCompact": "ID del mundo",
+    "idFull": "Código de semilla",
+    "watermark": "Microcarácter de agua cambiante",
+    "watermarkNote": "Un patrón tenue que cambia con el tiempo y dificulta falsificar una captura. No es una prueba.",
+    "tray": "Mantener en la bandeja del sistema al cerrar la ventana",
+    "trayNote": "Salir desde el menú de la bandeja.",
+    "preview": "Vista previa",
+    "previewNote": "Así se ve la tarjeta con los ajustes actuales.",
+    "seedLabel": "Semilla",
+    "unavailable": "Información del mundo no disponible"
+  }
 }

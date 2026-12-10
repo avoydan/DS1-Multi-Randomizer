@@ -229,5 +229,33 @@
     "hintTitle": "Tips",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Utmaningsöverlägg",
+    "note": "Ett litet kort över Dark Souls Remastered-fönstret som visar världen som är tillämpad på spelet och dess spoilerstatus. Det ändrar aldrig spelet och tar aldrig över tangentbord, mus eller fokus.",
+    "enable": "Visa överlägget",
+    "enableDescription": "Följer spelfönstret medan spelet körs.",
+    "trackerMissing": "Den här versionen kan ännu inte följa spelfönstret, så överlägget kan inte slås på.",
+    "position": "Placering",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Överst",
+    "middle": "Mitten",
+    "bottom": "Nederst",
+    "left": "vänster",
+    "center": "mitten",
+    "right": "höger",
+    "size": "Storlek",
+    "opacity": "Bakgrundens opacitet",
+    "idMode": "Identifierare",
+    "idCompact": "Värld-ID",
+    "idFull": "Seed-kod",
+    "watermark": "Skiftande mikrovattenmärke",
+    "watermarkNote": "Ett svagt mönster som ändras över tid och försvårar förfalskning av en skärmdump. Det är inget bevis.",
+    "tray": "Behåll i systemfältet när fönstret stängs",
+    "trayNote": "Avsluta från menyn i systemfältet.",
+    "preview": "Förhandsgranskning",
+    "previewNote": "Så här ser kortet ut med nuvarande inställningar.",
+    "seedLabel": "Seed",
+    "unavailable": "Världsinformation är inte tillgänglig"
+  }
 }

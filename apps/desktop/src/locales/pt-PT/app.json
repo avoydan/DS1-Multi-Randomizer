@@ -229,5 +229,33 @@
     "hintTitle": "Pista",
     "seedLabel": "Semente: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Sobreposição do desafio",
+    "note": "Um pequeno cartão sobre a janela do Dark Souls Remastered que mostra o mundo aplicado ao jogo e o respetivo estado de spoilers. Nunca altera o jogo e nunca assume o teclado, o rato ou o foco.",
+    "enable": "Mostrar a sobreposição",
+    "enableDescription": "Acompanha a janela do jogo enquanto o jogo está em execução.",
+    "trackerMissing": "Esta versão ainda não consegue acompanhar a janela do jogo, pelo que a sobreposição não pode ser ativada.",
+    "position": "Posição",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Superior",
+    "middle": "Meio",
+    "bottom": "Inferior",
+    "left": "esquerda",
+    "center": "centro",
+    "right": "direita",
+    "size": "Tamanho",
+    "opacity": "Opacidade do fundo",
+    "idMode": "Identificador",
+    "idCompact": "ID do mundo",
+    "idFull": "Código da seed",
+    "watermark": "Marca de água micro variável",
+    "watermarkNote": "Um padrão ténue que muda com o tempo e dificulta a falsificação de uma captura de ecrã. Não é uma prova.",
+    "tray": "Manter na área de notificação ao fechar a janela",
+    "trayNote": "Sair a partir do menu da área de notificação.",
+    "preview": "Pré-visualização",
+    "previewNote": "Eis o aspeto do cartão com as definições atuais.",
+    "seedLabel": "Seed",
+    "unavailable": "Informações do mundo indisponíveis"
+  }
 }

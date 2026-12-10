@@ -227,5 +227,33 @@
     "hintTitle": "ヒント",
     "seedLabel": "シード：{{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "チャレンジオーバーレイ",
+    "note": "Dark Souls Remastered のウィンドウの上に表示される小さなカードで、ゲームに適用されているワールドとそのネタバレ状態を示します。ゲームを変更することはなく、キーボード、マウス、フォーカスを奪うこともありません。",
+    "enable": "オーバーレイを表示",
+    "enableDescription": "ゲームの実行中、ゲームのウィンドウに追従します。",
+    "trackerMissing": "このビルドはまだゲームのウィンドウに追従できないため、オーバーレイをオンにできません。",
+    "position": "位置",
+    "positionAria": "{{vertical}}、{{horizontal}}",
+    "top": "上",
+    "middle": "中央",
+    "bottom": "下",
+    "left": "左",
+    "center": "中央",
+    "right": "右",
+    "size": "サイズ",
+    "opacity": "背景の不透明度",
+    "idMode": "識別子",
+    "idCompact": "ワールドID",
+    "idFull": "シードコード",
+    "watermark": "変化するマイクロ透かし",
+    "watermarkNote": "時間とともに変わる薄い模様で、スクリーンショットの偽造を難しくします。証明ではありません。",
+    "tray": "ウィンドウを閉じたときにシステムトレイに残す",
+    "trayNote": "トレイのメニューから終了します。",
+    "preview": "プレビュー",
+    "previewNote": "現在の設定でのカードの見え方です。",
+    "seedLabel": "シード",
+    "unavailable": "ワールド情報は利用できません"
+  }
 }

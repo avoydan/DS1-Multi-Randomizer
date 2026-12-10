@@ -229,5 +229,33 @@
     "hintTitle": "Hint",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Challenge Overlay",
+    "note": "A small card over the Dark Souls Remastered window that shows the world applied to the game and its spoiler status. It never changes the game, and it never takes the keyboard, the mouse or the focus.",
+    "enable": "Show the overlay",
+    "enableDescription": "Follows the game window while the game is running.",
+    "trackerMissing": "This build cannot follow the game window yet, so the overlay cannot be switched on.",
+    "position": "Position",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Top",
+    "middle": "Middle",
+    "bottom": "Bottom",
+    "left": "left",
+    "center": "center",
+    "right": "right",
+    "size": "Size",
+    "opacity": "Background opacity",
+    "idMode": "Identifier",
+    "idCompact": "World ID",
+    "idFull": "Seed Code",
+    "watermark": "Changing micro watermark",
+    "watermarkNote": "A faint pattern that changes over time, as a hindrance to faking a screenshot. It is not a proof.",
+    "tray": "Keep in the system tray when the window is closed",
+    "trayNote": "Quit from the tray menu.",
+    "preview": "Preview",
+    "previewNote": "How the card looks with the current settings.",
+    "seedLabel": "Seed",
+    "unavailable": "World information unavailable"
+  }
 }

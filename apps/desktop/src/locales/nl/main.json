@@ -4,5 +4,8 @@
   "startupFailedTitle": "Opstarten van de desktop-app mislukt",
   "backendTimeout": "Het starten van de backend duurde te lang. Controleer de meegeleverde runtimebestanden.",
   "backendCannotStart": "De backend kan niet worden gestart: {{reason}}",
-  "backendExited": "De backend is gestopt met code {{code}}."
+  "backendExited": "De backend is gestopt met code {{code}}.",
+  "trayShow": "DS1 Multi Randomizer tonen",
+  "trayQuit": "Afsluiten",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

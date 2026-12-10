@@ -4,5 +4,8 @@
   "startupFailedTitle": "桌面程序启动失败",
   "backendTimeout": "后端启动超时。请检查打包的运行时文件。",
   "backendCannotStart": "无法启动后端：{{reason}}",
-  "backendExited": "后端已退出，退出代码为{{code}}。"
+  "backendExited": "后端已退出，退出代码为{{code}}。",
+  "trayShow": "显示 DS1 Multi Randomizer",
+  "trayQuit": "退出",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

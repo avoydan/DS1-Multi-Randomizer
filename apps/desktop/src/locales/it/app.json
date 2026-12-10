@@ -229,5 +229,33 @@
     "hintTitle": "Suggerimento",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Overlay della sfida",
+    "note": "Una piccola scheda sopra la finestra di Dark Souls Remastered che mostra il mondo applicato al gioco e il suo stato spoiler. Non modifica mai il gioco e non prende mai tastiera, mouse o focus.",
+    "enable": "Mostra l’overlay",
+    "enableDescription": "Segue la finestra del gioco finché il gioco è in esecuzione.",
+    "trackerMissing": "Questa versione non sa ancora seguire la finestra del gioco, quindi l’overlay non può essere attivato.",
+    "position": "Posizione",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Alto",
+    "middle": "Centro",
+    "bottom": "Basso",
+    "left": "sinistra",
+    "center": "centro",
+    "right": "destra",
+    "size": "Dimensione",
+    "opacity": "Opacità dello sfondo",
+    "idMode": "Identificatore",
+    "idCompact": "ID del mondo",
+    "idFull": "Codice seed",
+    "watermark": "Micro filigrana variabile",
+    "watermarkNote": "Un motivo tenue che cambia nel tempo e rende più difficile falsificare uno screenshot. Non è una prova.",
+    "tray": "Mantieni nell’area di notifica alla chiusura della finestra",
+    "trayNote": "Esci dal menu dell’area di notifica.",
+    "preview": "Anteprima",
+    "previewNote": "Ecco come appare la scheda con le impostazioni attuali.",
+    "seedLabel": "Seed",
+    "unavailable": "Informazioni sul mondo non disponibili"
+  }
 }

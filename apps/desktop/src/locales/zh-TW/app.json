@@ -227,5 +227,33 @@
     "hintTitle": "提示",
     "seedLabel": "種子：{{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "挑戰疊加層",
+    "note": "位於 Dark Souls Remastered 視窗上方的小卡片，顯示已套用到遊戲的世界及其劇透狀態。它不會修改遊戲，也不會搶佔鍵盤、滑鼠或焦點。",
+    "enable": "顯示疊加層",
+    "enableDescription": "遊戲執行時跟隨遊戲視窗。",
+    "trackerMissing": "此版本尚無法跟隨遊戲視窗，因此無法開啟疊加層。",
+    "position": "位置",
+    "positionAria": "{{vertical}}，{{horizontal}}",
+    "top": "上",
+    "middle": "中",
+    "bottom": "下",
+    "left": "左",
+    "center": "中",
+    "right": "右",
+    "size": "大小",
+    "opacity": "背景不透明度",
+    "idMode": "識別碼",
+    "idCompact": "世界 ID",
+    "idFull": "種子代碼",
+    "watermark": "變化的微浮水印",
+    "watermarkNote": "一種隨時間變化的淡淡圖案，增加偽造截圖的難度。它不是證明。",
+    "tray": "關閉視窗後保留在系統匣",
+    "trayNote": "從系統匣選單結束。",
+    "preview": "預覽",
+    "previewNote": "目前設定下卡片的樣子。",
+    "seedLabel": "種子",
+    "unavailable": "世界資訊無法使用"
+  }
 }

@@ -231,5 +231,33 @@
     "hintTitle": "Nápověda",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Překryv výzvy",
+    "note": "Malá karta nad oknem Dark Souls Remastered, která ukazuje svět použitý ve hře a jeho stav spoilerů. Nic ve hře nemění a nikdy nepřebírá klávesnici, myš ani zaměření.",
+    "enable": "Zobrazit překryv",
+    "enableDescription": "Sleduje okno hry, dokud hra běží.",
+    "trackerMissing": "Toto sestavení zatím neumí sledovat okno hry, takže překryv nelze zapnout.",
+    "position": "Umístění",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Nahoře",
+    "middle": "Uprostřed",
+    "bottom": "Dole",
+    "left": "vlevo",
+    "center": "na střed",
+    "right": "vpravo",
+    "size": "Velikost",
+    "opacity": "Průhlednost pozadí",
+    "idMode": "Identifikátor",
+    "idCompact": "ID světa",
+    "idFull": "Kód seedu",
+    "watermark": "Proměnný mikro vodoznak",
+    "watermarkNote": "Nenápadný vzor, který se v čase mění a ztěžuje padělání snímku obrazovky. Není to důkaz.",
+    "tray": "Ponechat v oznamovací oblasti po zavření okna",
+    "trayNote": "Ukončit z nabídky v oznamovací oblasti.",
+    "preview": "Náhled",
+    "previewNote": "Takto karta vypadá s aktuálním nastavením.",
+    "seedLabel": "Seed",
+    "unavailable": "Informace o světě nejsou k dispozici"
+  }
 }

@@ -229,5 +229,33 @@
     "hintTitle": "Hinweis",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Challenge-Overlay",
+    "note": "Eine kleine Karte über dem Fenster von Dark Souls Remastered, die die im Spiel angewendete Welt und ihren Spoiler-Status zeigt. Sie verändert das Spiel nie und übernimmt weder Tastatur noch Maus noch Fokus.",
+    "enable": "Overlay anzeigen",
+    "enableDescription": "Folgt dem Spielfenster, solange das Spiel läuft.",
+    "trackerMissing": "Diese Version kann dem Spielfenster noch nicht folgen, daher lässt sich das Overlay nicht einschalten.",
+    "position": "Position",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Oben",
+    "middle": "Mitte",
+    "bottom": "Unten",
+    "left": "links",
+    "center": "mittig",
+    "right": "rechts",
+    "size": "Größe",
+    "opacity": "Hintergrunddeckkraft",
+    "idMode": "Kennung",
+    "idCompact": "Welt-ID",
+    "idFull": "Seed-Code",
+    "watermark": "Wechselndes Mikro-Wasserzeichen",
+    "watermarkNote": "Ein schwaches Muster, das sich mit der Zeit ändert und das Fälschen eines Screenshots erschwert. Es ist kein Beweis.",
+    "tray": "Beim Schließen des Fensters im Infobereich behalten",
+    "trayNote": "Über das Menü des Infobereichs beenden.",
+    "preview": "Vorschau",
+    "previewNote": "So sieht die Karte mit den aktuellen Einstellungen aus.",
+    "seedLabel": "Seed",
+    "unavailable": "Weltinformationen nicht verfügbar"
+  }
 }

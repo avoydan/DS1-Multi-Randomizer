@@ -4,5 +4,8 @@
   "startupFailedTitle": "Nie udało się uruchomić aplikacji",
   "backendTimeout": "Uruchamianie silnika przekroczyło limit czasu. Sprawdź pliki aplikacji.",
   "backendCannotStart": "Nie można uruchomić silnika: {{reason}}",
-  "backendExited": "Silnik zakończył pracę z kodem {{code}}."
+  "backendExited": "Silnik zakończył pracę z kodem {{code}}.",
+  "trayShow": "Pokaż DS1 Multi Randomizer",
+  "trayQuit": "Zakończ",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

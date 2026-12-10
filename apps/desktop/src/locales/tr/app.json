@@ -229,5 +229,33 @@
     "hintTitle": "İpucu",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Meydan Okuma Katmanı",
+    "note": "Dark Souls Remastered penceresinin üzerinde, oyuna uygulanan dünyayı ve spoiler durumunu gösteren küçük bir kart. Oyunu asla değiştirmez; klavyeyi, fareyi veya odağı almaz.",
+    "enable": "Katmanı göster",
+    "enableDescription": "Oyun çalışırken oyun penceresini izler.",
+    "trackerMissing": "Bu sürüm oyun penceresini henüz izleyemiyor, bu yüzden katman açılamaz.",
+    "position": "Konum",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Üst",
+    "middle": "Orta",
+    "bottom": "Alt",
+    "left": "sol",
+    "center": "orta",
+    "right": "sağ",
+    "size": "Boyut",
+    "opacity": "Arka plan opaklığı",
+    "idMode": "Tanımlayıcı",
+    "idCompact": "Dünya Kimliği",
+    "idFull": "Seed Kodu",
+    "watermark": "Değişen mikro filigran",
+    "watermarkNote": "Zamanla değişen soluk bir desen; ekran görüntüsü sahteciliğini zorlaştırır. Kanıt değildir.",
+    "tray": "Pencere kapatılınca sistem tepsisinde tut",
+    "trayNote": "Tepsi menüsünden çık.",
+    "preview": "Önizleme",
+    "previewNote": "Kartın geçerli ayarlarla görünümü.",
+    "seedLabel": "Seed",
+    "unavailable": "Dünya bilgisi kullanılamıyor"
+  }
 }

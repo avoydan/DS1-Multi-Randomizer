@@ -4,5 +4,8 @@
   "startupFailedTitle": "桌面應用程式啟動失敗",
   "backendTimeout": "後端啟動逾時。請檢查封裝的執行階段檔案。",
   "backendCannotStart": "無法啟動後端：{{reason}}",
-  "backendExited": "後端已結束，結束代碼為{{code}}。"
+  "backendExited": "後端已結束，結束代碼為{{code}}。",
+  "trayShow": "顯示 DS1 Multi Randomizer",
+  "trayQuit": "結束",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

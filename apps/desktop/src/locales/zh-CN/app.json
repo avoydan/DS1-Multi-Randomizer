@@ -227,5 +227,33 @@
     "hintTitle": "提示",
     "seedLabel": "种子：{{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "挑战叠加层",
+    "note": "位于 Dark Souls Remastered 窗口上方的小卡片，显示已应用到游戏的世界及其剧透状态。它不会修改游戏，也不会抢占键盘、鼠标或焦点。",
+    "enable": "显示叠加层",
+    "enableDescription": "游戏运行时跟随游戏窗口。",
+    "trackerMissing": "此版本尚无法跟随游戏窗口，因此无法开启叠加层。",
+    "position": "位置",
+    "positionAria": "{{vertical}}，{{horizontal}}",
+    "top": "上",
+    "middle": "中",
+    "bottom": "下",
+    "left": "左",
+    "center": "中",
+    "right": "右",
+    "size": "大小",
+    "opacity": "背景不透明度",
+    "idMode": "标识符",
+    "idCompact": "世界 ID",
+    "idFull": "种子代码",
+    "watermark": "变化的微水印",
+    "watermarkNote": "一种随时间变化的淡淡图案，增加伪造截图的难度。它不是证明。",
+    "tray": "关闭窗口后保留在系统托盘",
+    "trayNote": "从托盘菜单退出。",
+    "preview": "预览",
+    "previewNote": "当前设置下卡片的样子。",
+    "seedLabel": "种子",
+    "unavailable": "世界信息不可用"
+  }
 }

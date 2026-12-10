@@ -4,5 +4,8 @@
   "startupFailedTitle": "Starten av skrivbordsappen misslyckades",
   "backendTimeout": "Starten av backend tog för lång tid. Kontrollera de paketerade körtidsfilerna.",
   "backendCannotStart": "Backend kan inte startas: {{reason}}",
-  "backendExited": "Backend avslutades med koden {{code}}."
+  "backendExited": "Backend avslutades med koden {{code}}.",
+  "trayShow": "Visa DS1 Multi Randomizer",
+  "trayQuit": "Avsluta",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

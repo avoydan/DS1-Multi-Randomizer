@@ -4,5 +4,8 @@
   "startupFailedTitle": "Avvio del desktop non riuscito",
   "backendTimeout": "Timeout nell’avvio del backend. Controlla i file di runtime inclusi nel pacchetto.",
   "backendCannotStart": "Impossibile avviare il backend: {{reason}}",
-  "backendExited": "Il backend è terminato con codice {{code}}."
+  "backendExited": "Il backend è terminato con codice {{code}}.",
+  "trayShow": "Mostra DS1 Multi Randomizer",
+  "trayQuit": "Esci",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

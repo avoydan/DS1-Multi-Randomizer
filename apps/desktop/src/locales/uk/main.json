@@ -4,5 +4,8 @@
   "startupFailedTitle": "Не вдалося запустити застосунок",
   "backendTimeout": "Час очікування запуску бекенда вичерпано. Перевірте файли середовища виконання в пакеті.",
   "backendCannotStart": "Не вдалося запустити бекенд: {{reason}}",
-  "backendExited": "Бекенд завершив роботу з кодом {{code}}."
+  "backendExited": "Бекенд завершив роботу з кодом {{code}}.",
+  "trayShow": "Показати DS1 Multi Randomizer",
+  "trayQuit": "Вийти",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

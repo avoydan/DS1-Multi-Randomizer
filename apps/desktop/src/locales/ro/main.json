@@ -4,5 +4,8 @@
   "startupFailedTitle": "Pornirea aplicației desktop a eșuat",
   "backendTimeout": "Motorul aplicației nu a pornit la timp. Verifică fișierele de execuție ale pachetului.",
   "backendCannotStart": "Motorul aplicației nu poate fi pornit: {{reason}}",
-  "backendExited": "Motorul aplicației s-a încheiat cu codul {{code}}."
+  "backendExited": "Motorul aplicației s-a încheiat cu codul {{code}}.",
+  "trayShow": "Afișează DS1 Multi Randomizer",
+  "trayQuit": "Ieșire",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

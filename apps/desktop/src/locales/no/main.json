@@ -4,5 +4,8 @@
   "startupFailedTitle": "Oppstart av skrivebordsappen mislyktes",
   "backendTimeout": "Oppstarten av backend tok for lang tid. Kontroller de medfølgende kjøretidsfilene.",
   "backendCannotStart": "Kan ikke starte backend: {{reason}}",
-  "backendExited": "Backend avsluttet med kode {{code}}."
+  "backendExited": "Backend avsluttet med kode {{code}}.",
+  "trayShow": "Vis DS1 Multi Randomizer",
+  "trayQuit": "Avslutt",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

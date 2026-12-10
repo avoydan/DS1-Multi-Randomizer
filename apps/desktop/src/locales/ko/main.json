@@ -4,5 +4,8 @@
   "startupFailedTitle": "데스크톱 앱 시작 실패",
   "backendTimeout": "백엔드 시작 시간이 초과되었습니다. 패키지에 포함된 런타임 파일을 확인하십시오.",
   "backendCannotStart": "백엔드를 시작할 수 없습니다: {{reason}}",
-  "backendExited": "백엔드가 종료되었습니다(종료 코드 {{code}})."
+  "backendExited": "백엔드가 종료되었습니다(종료 코드 {{code}}).",
+  "trayShow": "DS1 Multi Randomizer 표시",
+  "trayQuit": "종료",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

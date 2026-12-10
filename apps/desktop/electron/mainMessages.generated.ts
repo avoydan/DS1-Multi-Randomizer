@@ -8,6 +8,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Backend startup timed out. Check the packaged runtime files.',
     backendCannotStart: 'Cannot start backend: {{reason}}',
     backendExited: 'Backend exited with code {{code}}.',
+    trayShow: 'Show DS1 Multi Randomizer',
+    trayQuit: 'Quit',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   es: {
     selectGameFolder: 'Selecciona la carpeta de Dark Souls Remastered',
@@ -16,6 +19,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'El motor de la aplicación tardó demasiado en iniciarse. Revisa los archivos de ejecución incluidos en el paquete.',
     backendCannotStart: 'No se puede iniciar el motor de la aplicación: {{reason}}',
     backendExited: 'El motor de la aplicación se cerró con el código {{code}}.',
+    trayShow: 'Mostrar DS1 Multi Randomizer',
+    trayQuit: 'Salir',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   'zh-CN': {
     selectGameFolder: '选择Dark Souls Remastered文件夹',
@@ -24,6 +30,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: '后端启动超时。请检查打包的运行时文件。',
     backendCannotStart: '无法启动后端：{{reason}}',
     backendExited: '后端已退出，退出代码为{{code}}。',
+    trayShow: '显示 DS1 Multi Randomizer',
+    trayQuit: '退出',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   'pt-BR': {
     selectGameFolder: 'Selecione a pasta do Dark Souls Remastered',
@@ -32,6 +41,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Tempo esgotado ao iniciar o backend. Verifique os arquivos de runtime empacotados.',
     backendCannotStart: 'Não foi possível iniciar o backend: {{reason}}',
     backendExited: 'O backend foi encerrado com o código {{code}}.',
+    trayShow: 'Mostrar o DS1 Multi Randomizer',
+    trayQuit: 'Sair',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   tr: {
     selectGameFolder: 'Dark Souls Remastered klasörünü seçin',
@@ -40,6 +52,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Arka uç başlatma zaman aşımına uğradı. Paketlenmiş çalışma zamanı dosyalarını kontrol edin.',
     backendCannotStart: 'Arka uç başlatılamıyor: {{reason}}',
     backendExited: 'Arka uç {{code}} koduyla kapandı.',
+    trayShow: 'DS1 Multi Randomizer\'ı göster',
+    trayQuit: 'Çık',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   de: {
     selectGameFolder: 'Ordner von Dark Souls Remastered auswählen',
@@ -48,6 +63,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Zeitüberschreitung beim Start des Backends. Die mitgelieferten Laufzeitdateien prüfen.',
     backendCannotStart: 'Backend kann nicht gestartet werden: {{reason}}',
     backendExited: 'Backend wurde mit Code {{code}} beendet.',
+    trayShow: 'DS1 Multi Randomizer anzeigen',
+    trayQuit: 'Beenden',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   ko: {
     selectGameFolder: 'Dark Souls Remastered 폴더 선택',
@@ -56,6 +74,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: '백엔드 시작 시간이 초과되었습니다. 패키지에 포함된 런타임 파일을 확인하십시오.',
     backendCannotStart: '백엔드를 시작할 수 없습니다: {{reason}}',
     backendExited: '백엔드가 종료되었습니다(종료 코드 {{code}}).',
+    trayShow: 'DS1 Multi Randomizer 표시',
+    trayQuit: '종료',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   pl: {
     selectGameFolder: 'Wybierz folder Dark Souls Remastered',
@@ -64,6 +85,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Uruchamianie silnika przekroczyło limit czasu. Sprawdź pliki aplikacji.',
     backendCannotStart: 'Nie można uruchomić silnika: {{reason}}',
     backendExited: 'Silnik zakończył pracę z kodem {{code}}.',
+    trayShow: 'Pokaż DS1 Multi Randomizer',
+    trayQuit: 'Zakończ',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   fr: {
     selectGameFolder: 'Sélectionnez le dossier de Dark Souls Remastered',
@@ -72,6 +96,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Le démarrage du backend a expiré. Vérifiez les fichiers d’exécution empaquetés.',
     backendCannotStart: 'Impossible de démarrer le backend : {{reason}}',
     backendExited: 'Le backend s’est arrêté avec le code {{code}}.',
+    trayShow: 'Afficher DS1 Multi Randomizer',
+    trayQuit: 'Quitter',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   'zh-TW': {
     selectGameFolder: '選擇Dark Souls Remastered資料夾',
@@ -80,6 +107,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: '後端啟動逾時。請檢查封裝的執行階段檔案。',
     backendCannotStart: '無法啟動後端：{{reason}}',
     backendExited: '後端已結束，結束代碼為{{code}}。',
+    trayShow: '顯示 DS1 Multi Randomizer',
+    trayQuit: '結束',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   it: {
     selectGameFolder: 'Seleziona la cartella di Dark Souls Remastered',
@@ -88,6 +118,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Timeout nell’avvio del backend. Controlla i file di runtime inclusi nel pacchetto.',
     backendCannotStart: 'Impossibile avviare il backend: {{reason}}',
     backendExited: 'Il backend è terminato con codice {{code}}.',
+    trayShow: 'Mostra DS1 Multi Randomizer',
+    trayQuit: 'Esci',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   uk: {
     selectGameFolder: 'Виберіть папку Dark Souls Remastered',
@@ -96,6 +129,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Час очікування запуску бекенда вичерпано. Перевірте файли середовища виконання в пакеті.',
     backendCannotStart: 'Не вдалося запустити бекенд: {{reason}}',
     backendExited: 'Бекенд завершив роботу з кодом {{code}}.',
+    trayShow: 'Показати DS1 Multi Randomizer',
+    trayQuit: 'Вийти',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   ja: {
     selectGameFolder: 'Dark Souls Remasteredのフォルダーを選択',
@@ -104,6 +140,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'バックエンドの起動がタイムアウトしました。パッケージ内のランタイムファイルを確認してください。',
     backendCannotStart: 'バックエンドを起動できません：{{reason}}',
     backendExited: 'バックエンドがコード{{code}}で終了しました。',
+    trayShow: 'DS1 Multi Randomizer を表示',
+    trayQuit: '終了',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   cs: {
     selectGameFolder: 'Vyberte složku hry Dark Souls Remastered',
@@ -112,6 +151,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Spuštění backendu překročilo časový limit. Zkontrolujte zabalené soubory běhového prostředí.',
     backendCannotStart: 'Backend se nepodařilo spustit: {{reason}}',
     backendExited: 'Backend skončil s kódem {{code}}.',
+    trayShow: 'Zobrazit DS1 Multi Randomizer',
+    trayQuit: 'Ukončit',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   th: {
     selectGameFolder: 'เลือกโฟลเดอร์ Dark Souls Remastered',
@@ -120,6 +162,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'แบ็กเอนด์เริ่มทำงานไม่ทันเวลา ให้ตรวจสอบไฟล์รันไทม์ที่มากับแอป',
     backendCannotStart: 'เริ่มแบ็กเอนด์ไม่ได้: {{reason}}',
     backendExited: 'แบ็กเอนด์หยุดทำงานด้วยรหัส {{code}}',
+    trayShow: 'แสดง DS1 Multi Randomizer',
+    trayQuit: 'ออก',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   'pt-PT': {
     selectGameFolder: 'Selecionar a pasta do Dark Souls Remastered',
@@ -128,6 +173,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'O arranque do motor excedeu o tempo limite. Verifique os ficheiros de execução incluídos na instalação.',
     backendCannotStart: 'Não foi possível iniciar o motor: {{reason}}',
     backendExited: 'O motor terminou com o código {{code}}.',
+    trayShow: 'Mostrar o DS1 Multi Randomizer',
+    trayQuit: 'Sair',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   sv: {
     selectGameFolder: 'Välj mappen för Dark Souls Remastered',
@@ -136,6 +184,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Starten av backend tog för lång tid. Kontrollera de paketerade körtidsfilerna.',
     backendCannotStart: 'Backend kan inte startas: {{reason}}',
     backendExited: 'Backend avslutades med koden {{code}}.',
+    trayShow: 'Visa DS1 Multi Randomizer',
+    trayQuit: 'Avsluta',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   fi: {
     selectGameFolder: 'Valitse Dark Souls Remastered -kansio',
@@ -144,6 +195,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Taustajärjestelmän käynnistys aikakatkaistiin. Tarkista pakatut ajonaikaiset tiedostot.',
     backendCannotStart: 'Taustajärjestelmää ei voi käynnistää: {{reason}}',
     backendExited: 'Taustajärjestelmä päättyi koodilla {{code}}.',
+    trayShow: 'Näytä DS1 Multi Randomizer',
+    trayQuit: 'Lopeta',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   hu: {
     selectGameFolder: 'Válassza ki a Dark Souls Remastered mappát',
@@ -152,6 +206,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'A háttérszolgáltatás indítása időtúllépés miatt megszakadt. Ellenőrizze a csomagolt futtatókörnyezeti fájlokat.',
     backendCannotStart: 'A háttérszolgáltatás nem indítható: {{reason}}',
     backendExited: 'A háttérszolgáltatás kilépett a következő kóddal: {{code}}.',
+    trayShow: 'DS1 Multi Randomizer megjelenítése',
+    trayQuit: 'Kilépés',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   no: {
     selectGameFolder: 'Velg mappen til Dark Souls Remastered',
@@ -160,6 +217,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Oppstarten av backend tok for lang tid. Kontroller de medfølgende kjøretidsfilene.',
     backendCannotStart: 'Kan ikke starte backend: {{reason}}',
     backendExited: 'Backend avsluttet med kode {{code}}.',
+    trayShow: 'Vis DS1 Multi Randomizer',
+    trayQuit: 'Avslutt',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   nl: {
     selectGameFolder: 'Selecteer de map van Dark Souls Remastered',
@@ -168,6 +228,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Het starten van de backend duurde te lang. Controleer de meegeleverde runtimebestanden.',
     backendCannotStart: 'De backend kan niet worden gestart: {{reason}}',
     backendExited: 'De backend is gestopt met code {{code}}.',
+    trayShow: 'DS1 Multi Randomizer tonen',
+    trayQuit: 'Afsluiten',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   vi: {
     selectGameFolder: 'Chọn thư mục Dark Souls Remastered',
@@ -176,6 +239,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Backend khởi động quá thời gian chờ. Hãy kiểm tra các tệp runtime đã đóng gói.',
     backendCannotStart: 'Không thể khởi động backend: {{reason}}',
     backendExited: 'Backend đã thoát với mã {{code}}.',
+    trayShow: 'Hiện DS1 Multi Randomizer',
+    trayQuit: 'Thoát',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   ro: {
     selectGameFolder: 'Selectează folderul Dark Souls Remastered',
@@ -184,6 +250,9 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Motorul aplicației nu a pornit la timp. Verifică fișierele de execuție ale pachetului.',
     backendCannotStart: 'Motorul aplicației nu poate fi pornit: {{reason}}',
     backendExited: 'Motorul aplicației s-a încheiat cu codul {{code}}.',
+    trayShow: 'Afișează DS1 Multi Randomizer',
+    trayQuit: 'Ieșire',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
   da: {
     selectGameFolder: 'Vælg mappen til Dark Souls Remastered',
@@ -192,5 +261,8 @@ export const MAIN_MESSAGES = {
     backendTimeout: 'Opstarten af backend fik timeout. Kontrollér filerne i den pakkede runtime.',
     backendCannotStart: 'Backend kan ikke startes: {{reason}}',
     backendExited: 'Backend blev afsluttet med kode {{code}}.',
+    trayShow: 'Vis DS1 Multi Randomizer',
+    trayQuit: 'Afslut',
+    trayTooltip: 'DS1 Multi Randomizer',
   },
 } as const;

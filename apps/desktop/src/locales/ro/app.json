@@ -231,5 +231,33 @@
     "hintTitle": "Indiciu",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Suprapunere de provocare",
+    "note": "Un mic card deasupra ferestrei Dark Souls Remastered, care arată lumea aplicată jocului și starea ei de spoilere. Nu modifică niciodată jocul și nu preia niciodată tastatura, mouse-ul sau focalizarea.",
+    "enable": "Afișează suprapunerea",
+    "enableDescription": "Urmărește fereastra jocului cât timp jocul rulează.",
+    "trackerMissing": "Această versiune nu poate urmări încă fereastra jocului, deci suprapunerea nu poate fi activată.",
+    "position": "Poziție",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Sus",
+    "middle": "Mijloc",
+    "bottom": "Jos",
+    "left": "stânga",
+    "center": "centru",
+    "right": "dreapta",
+    "size": "Dimensiune",
+    "opacity": "Opacitatea fundalului",
+    "idMode": "Identificator",
+    "idCompact": "ID lume",
+    "idFull": "Cod seed",
+    "watermark": "Micro filigran variabil",
+    "watermarkNote": "Un model discret care se schimbă în timp și îngreunează falsificarea unei capturi de ecran. Nu este o dovadă.",
+    "tray": "Păstrează în zona de notificare la închiderea ferestrei",
+    "trayNote": "Ieșire din meniul zonei de notificare.",
+    "preview": "Previzualizare",
+    "previewNote": "Așa arată cardul cu setările curente.",
+    "seedLabel": "Seed",
+    "unavailable": "Informațiile despre lume nu sunt disponibile"
+  }
 }

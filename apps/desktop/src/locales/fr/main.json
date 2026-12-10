@@ -4,5 +4,8 @@
   "startupFailedTitle": "Échec du démarrage de l’application de bureau",
   "backendTimeout": "Le démarrage du backend a expiré. Vérifiez les fichiers d’exécution empaquetés.",
   "backendCannotStart": "Impossible de démarrer le backend : {{reason}}",
-  "backendExited": "Le backend s’est arrêté avec le code {{code}}."
+  "backendExited": "Le backend s’est arrêté avec le code {{code}}.",
+  "trayShow": "Afficher DS1 Multi Randomizer",
+  "trayQuit": "Quitter",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

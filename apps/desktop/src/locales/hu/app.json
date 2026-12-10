@@ -229,5 +229,33 @@
     "hintTitle": "Tipp",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Kihívás-átfedés",
+    "note": "Egy kis kártya a Dark Souls Remastered ablaka fölött, amely a játékra alkalmazott világot és annak spoilerállapotát mutatja. Soha nem módosítja a játékot, és nem veszi át a billentyűzetet, az egeret vagy a fókuszt.",
+    "enable": "Átfedés megjelenítése",
+    "enableDescription": "Követi a játék ablakát, amíg a játék fut.",
+    "trackerMissing": "Ez a verzió még nem tudja követni a játék ablakát, ezért az átfedés nem kapcsolható be.",
+    "position": "Pozíció",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Fent",
+    "middle": "Középen",
+    "bottom": "Lent",
+    "left": "balra",
+    "center": "középre",
+    "right": "jobbra",
+    "size": "Méret",
+    "opacity": "Háttér átlátszatlansága",
+    "idMode": "Azonosító",
+    "idCompact": "Világ-azonosító",
+    "idFull": "Seed-kód",
+    "watermark": "Változó mikro-vízjel",
+    "watermarkNote": "Halvány minta, amely idővel változik, és megnehezíti a képernyőkép hamisítását. Nem bizonyíték.",
+    "tray": "Maradjon az értesítési területen az ablak bezárásakor",
+    "trayNote": "Kilépés az értesítési terület menüjéből.",
+    "preview": "Előnézet",
+    "previewNote": "Így néz ki a kártya a jelenlegi beállításokkal.",
+    "seedLabel": "Seed",
+    "unavailable": "A világ adatai nem érhetők el"
+  }
 }

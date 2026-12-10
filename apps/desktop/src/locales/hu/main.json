@@ -4,5 +4,8 @@
   "startupFailedTitle": "Az asztali program indítása sikertelen",
   "backendTimeout": "A háttérszolgáltatás indítása időtúllépés miatt megszakadt. Ellenőrizze a csomagolt futtatókörnyezeti fájlokat.",
   "backendCannotStart": "A háttérszolgáltatás nem indítható: {{reason}}",
-  "backendExited": "A háttérszolgáltatás kilépett a következő kóddal: {{code}}."
+  "backendExited": "A háttérszolgáltatás kilépett a következő kóddal: {{code}}.",
+  "trayShow": "DS1 Multi Randomizer megjelenítése",
+  "trayQuit": "Kilépés",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

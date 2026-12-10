@@ -4,5 +4,8 @@
   "startupFailedTitle": "デスクトップアプリの起動に失敗しました",
   "backendTimeout": "バックエンドの起動がタイムアウトしました。パッケージ内のランタイムファイルを確認してください。",
   "backendCannotStart": "バックエンドを起動できません：{{reason}}",
-  "backendExited": "バックエンドがコード{{code}}で終了しました。"
+  "backendExited": "バックエンドがコード{{code}}で終了しました。",
+  "trayShow": "DS1 Multi Randomizer を表示",
+  "trayQuit": "終了",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

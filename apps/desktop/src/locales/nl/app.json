@@ -229,5 +229,33 @@
     "hintTitle": "Hint",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Uitdagingsoverlay",
+    "note": "Een kleine kaart boven het venster van Dark Souls Remastered die de op het spel toegepaste wereld en de spoilerstatus laat zien. Hij verandert het spel nooit en neemt nooit toetsenbord, muis of focus over.",
+    "enable": "Overlay tonen",
+    "enableDescription": "Volgt het spelvenster zolang het spel draait.",
+    "trackerMissing": "Deze versie kan het spelvenster nog niet volgen, dus de overlay kan niet worden ingeschakeld.",
+    "position": "Positie",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Boven",
+    "middle": "Midden",
+    "bottom": "Onder",
+    "left": "links",
+    "center": "midden",
+    "right": "rechts",
+    "size": "Grootte",
+    "opacity": "Dekking van de achtergrond",
+    "idMode": "Identificatie",
+    "idCompact": "Wereld-ID",
+    "idFull": "Seedcode",
+    "watermark": "Wisselend micro-watermerk",
+    "watermarkNote": "Een vaag patroon dat in de loop van de tijd verandert en het vervalsen van een screenshot bemoeilijkt. Het is geen bewijs.",
+    "tray": "In het systeemvak houden als het venster wordt gesloten",
+    "trayNote": "Afsluiten via het menu van het systeemvak.",
+    "preview": "Voorbeeld",
+    "previewNote": "Zo ziet de kaart eruit met de huidige instellingen.",
+    "seedLabel": "Seed",
+    "unavailable": "Wereldinformatie niet beschikbaar"
+  }
 }

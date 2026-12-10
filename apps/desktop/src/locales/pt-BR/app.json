@@ -229,5 +229,33 @@
     "hintTitle": "Dica",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Overlay do desafio",
+    "note": "Um pequeno cartão sobre a janela do Dark Souls Remastered que mostra o mundo aplicado ao jogo e seu status de spoilers. Ele nunca altera o jogo e nunca assume o teclado, o mouse ou o foco.",
+    "enable": "Mostrar o overlay",
+    "enableDescription": "Acompanha a janela do jogo enquanto o jogo está em execução.",
+    "trackerMissing": "Esta versão ainda não consegue acompanhar a janela do jogo, então o overlay não pode ser ativado.",
+    "position": "Posição",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Superior",
+    "middle": "Meio",
+    "bottom": "Inferior",
+    "left": "esquerda",
+    "center": "centro",
+    "right": "direita",
+    "size": "Tamanho",
+    "opacity": "Opacidade do fundo",
+    "idMode": "Identificador",
+    "idCompact": "ID do mundo",
+    "idFull": "Código da seed",
+    "watermark": "Microtransparência variável",
+    "watermarkNote": "Um padrão discreto que muda com o tempo e dificulta falsificar uma captura de tela. Não é uma prova.",
+    "tray": "Manter na bandeja do sistema ao fechar a janela",
+    "trayNote": "Sair pelo menu da bandeja.",
+    "preview": "Pré-visualização",
+    "previewNote": "Veja como o cartão fica com as configurações atuais.",
+    "seedLabel": "Seed",
+    "unavailable": "Informações do mundo indisponíveis"
+  }
 }

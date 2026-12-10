@@ -4,5 +4,8 @@
   "startupFailedTitle": "Työpöytäohjelman käynnistys epäonnistui",
   "backendTimeout": "Taustajärjestelmän käynnistys aikakatkaistiin. Tarkista pakatut ajonaikaiset tiedostot.",
   "backendCannotStart": "Taustajärjestelmää ei voi käynnistää: {{reason}}",
-  "backendExited": "Taustajärjestelmä päättyi koodilla {{code}}."
+  "backendExited": "Taustajärjestelmä päättyi koodilla {{code}}.",
+  "trayShow": "Näytä DS1 Multi Randomizer",
+  "trayQuit": "Lopeta",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

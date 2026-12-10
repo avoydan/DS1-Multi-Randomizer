@@ -229,5 +229,33 @@
     "hintTitle": "Vihje",
     "seedLabel": "Siemen: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Haastekerros",
+    "note": "Pieni kortti Dark Souls Remastered -ikkunan päällä, joka näyttää peliin otetun maailman ja sen spoilerien tilan. Se ei koskaan muuta peliä eikä ota näppäimistöä, hiirtä tai kohdistusta.",
+    "enable": "Näytä kerros",
+    "enableDescription": "Seuraa pelin ikkunaa pelin ollessa käynnissä.",
+    "trackerMissing": "Tämä versio ei vielä osaa seurata pelin ikkunaa, joten kerrosta ei voi ottaa käyttöön.",
+    "position": "Sijainti",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Ylhäällä",
+    "middle": "Keskellä",
+    "bottom": "Alhaalla",
+    "left": "vasen",
+    "center": "keski",
+    "right": "oikea",
+    "size": "Koko",
+    "opacity": "Taustan läpinäkymättömyys",
+    "idMode": "Tunniste",
+    "idCompact": "Maailman tunnus",
+    "idFull": "Siemenkoodi",
+    "watermark": "Vaihtuva mikrovesileima",
+    "watermarkNote": "Himmeä kuvio, joka muuttuu ajan myötä ja vaikeuttaa kuvakaappauksen väärentämistä. Se ei ole todiste.",
+    "tray": "Pidä ilmoitusalueella ikkunan sulkemisen jälkeen",
+    "trayNote": "Lopeta ilmoitusalueen valikosta.",
+    "preview": "Esikatselu",
+    "previewNote": "Näin kortti näyttää nykyisillä asetuksilla.",
+    "seedLabel": "Siemen",
+    "unavailable": "Maailman tiedot eivät ole saatavilla"
+  }
 }

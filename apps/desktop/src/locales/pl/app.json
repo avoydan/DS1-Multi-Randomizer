@@ -233,5 +233,33 @@
     "hintTitle": "Wskazówka",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Nakładka wyzwania",
+    "note": "Mała karta nad oknem Dark Souls Remastered, pokazująca świat zastosowany w grze i jego status spoilerów. Nie zmienia gry i nigdy nie przejmuje klawiatury, myszy ani fokusu.",
+    "enable": "Pokaż nakładkę",
+    "enableDescription": "Podąża za oknem gry, dopóki gra jest uruchomiona.",
+    "trackerMissing": "Ta wersja nie potrafi jeszcze śledzić okna gry, więc nakładki nie można włączyć.",
+    "position": "Położenie",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Góra",
+    "middle": "Środek",
+    "bottom": "Dół",
+    "left": "lewo",
+    "center": "środek",
+    "right": "prawo",
+    "size": "Rozmiar",
+    "opacity": "Przezroczystość tła",
+    "idMode": "Identyfikator",
+    "idCompact": "ID świata",
+    "idFull": "Kod seeda",
+    "watermark": "Zmienny mikroznak wodny",
+    "watermarkNote": "Ledwo widoczny wzór zmieniający się w czasie, utrudniający podrobienie zrzutu ekranu. To nie jest dowód.",
+    "tray": "Zostaw w zasobniku systemowym po zamknięciu okna",
+    "trayNote": "Zakończ z menu zasobnika.",
+    "preview": "Podgląd",
+    "previewNote": "Tak wygląda karta przy obecnych ustawieniach.",
+    "seedLabel": "Seed",
+    "unavailable": "Informacja o świecie niedostępna"
+  }
 }

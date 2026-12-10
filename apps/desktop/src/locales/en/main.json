@@ -4,5 +4,8 @@
   "startupFailedTitle": "Desktop startup failed",
   "backendTimeout": "Backend startup timed out. Check the packaged runtime files.",
   "backendCannotStart": "Cannot start backend: {{reason}}",
-  "backendExited": "Backend exited with code {{code}}."
+  "backendExited": "Backend exited with code {{code}}.",
+  "trayShow": "Show DS1 Multi Randomizer",
+  "trayQuit": "Quit",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

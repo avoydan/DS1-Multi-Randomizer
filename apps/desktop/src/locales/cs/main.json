@@ -4,5 +4,8 @@
   "startupFailedTitle": "Spuštění desktopové aplikace se nezdařilo",
   "backendTimeout": "Spuštění backendu překročilo časový limit. Zkontrolujte zabalené soubory běhového prostředí.",
   "backendCannotStart": "Backend se nepodařilo spustit: {{reason}}",
-  "backendExited": "Backend skončil s kódem {{code}}."
+  "backendExited": "Backend skončil s kódem {{code}}.",
+  "trayShow": "Zobrazit DS1 Multi Randomizer",
+  "trayQuit": "Ukončit",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

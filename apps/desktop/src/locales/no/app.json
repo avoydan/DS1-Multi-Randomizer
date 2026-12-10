@@ -229,5 +229,33 @@
     "hintTitle": "Hint",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Utfordringsoverlegg",
+    "note": "Et lite kort over Dark Souls Remastered-vinduet som viser verdenen som er brukt i spillet og spoilerstatusen. Det endrer aldri spillet og tar aldri over tastatur, mus eller fokus.",
+    "enable": "Vis overlegget",
+    "enableDescription": "Følger spillvinduet mens spillet kjører.",
+    "trackerMissing": "Denne versjonen kan ennå ikke følge spillvinduet, så overlegget kan ikke slås på.",
+    "position": "Plassering",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Øverst",
+    "middle": "Midt",
+    "bottom": "Nederst",
+    "left": "venstre",
+    "center": "midten",
+    "right": "høyre",
+    "size": "Størrelse",
+    "opacity": "Bakgrunnens ugjennomsiktighet",
+    "idMode": "Identifikator",
+    "idCompact": "Verdens-ID",
+    "idFull": "Seed-kode",
+    "watermark": "Skiftende mikrovannmerke",
+    "watermarkNote": "Et svakt mønster som endrer seg over tid og gjør det vanskeligere å forfalske et skjermbilde. Det er ikke et bevis.",
+    "tray": "Behold i systemstatusfeltet når vinduet lukkes",
+    "trayNote": "Avslutt fra menyen i systemstatusfeltet.",
+    "preview": "Forhåndsvisning",
+    "previewNote": "Slik ser kortet ut med gjeldende innstillinger.",
+    "seedLabel": "Seed",
+    "unavailable": "Verdensinformasjon er ikke tilgjengelig"
+  }
 }

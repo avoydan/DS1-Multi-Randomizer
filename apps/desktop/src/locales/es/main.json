@@ -4,5 +4,8 @@
   "startupFailedTitle": "No se pudo iniciar la aplicación de escritorio",
   "backendTimeout": "El motor de la aplicación tardó demasiado en iniciarse. Revisa los archivos de ejecución incluidos en el paquete.",
   "backendCannotStart": "No se puede iniciar el motor de la aplicación: {{reason}}",
-  "backendExited": "El motor de la aplicación se cerró con el código {{code}}."
+  "backendExited": "El motor de la aplicación se cerró con el código {{code}}.",
+  "trayShow": "Mostrar DS1 Multi Randomizer",
+  "trayQuit": "Salir",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

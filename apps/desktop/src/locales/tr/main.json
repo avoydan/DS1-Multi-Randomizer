@@ -4,5 +4,8 @@
   "startupFailedTitle": "Masaüstü uygulaması başlatılamadı",
   "backendTimeout": "Arka uç başlatma zaman aşımına uğradı. Paketlenmiş çalışma zamanı dosyalarını kontrol edin.",
   "backendCannotStart": "Arka uç başlatılamıyor: {{reason}}",
-  "backendExited": "Arka uç {{code}} koduyla kapandı."
+  "backendExited": "Arka uç {{code}} koduyla kapandı.",
+  "trayShow": "DS1 Multi Randomizer'ı göster",
+  "trayQuit": "Çık",
+  "trayTooltip": "DS1 Multi Randomizer"
 }

@@ -229,5 +229,33 @@
     "hintTitle": "Hint",
     "seedLabel": "Seed: {{seed}}"
   },
-  "history": {}
+  "history": {},
+  "overlay": {
+    "title": "Udfordringsoverlay",
+    "note": "Et lille kort over Dark Souls Remastered-vinduet, der viser den verden, der er anvendt i spillet, og dens spoilerstatus. Det ændrer aldrig spillet og overtager aldrig tastaturet, musen eller fokus.",
+    "enable": "Vis overlayet",
+    "enableDescription": "Følger spilvinduet, mens spillet kører.",
+    "trackerMissing": "Denne version kan endnu ikke følge spilvinduet, så overlayet kan ikke slås til.",
+    "position": "Placering",
+    "positionAria": "{{vertical}}, {{horizontal}}",
+    "top": "Øverst",
+    "middle": "Midt",
+    "bottom": "Nederst",
+    "left": "venstre",
+    "center": "midten",
+    "right": "højre",
+    "size": "Størrelse",
+    "opacity": "Baggrundens uigennemsigtighed",
+    "idMode": "Identifikator",
+    "idCompact": "Verdens-ID",
+    "idFull": "Seed-kode",
+    "watermark": "Skiftende mikrovandmærke",
+    "watermarkNote": "Et svagt mønster, der ændrer sig over tid og gør det sværere at forfalske et skærmbillede. Det er ikke et bevis.",
+    "tray": "Behold i systembakken, når vinduet lukkes",
+    "trayNote": "Afslut fra bakkemenuen.",
+    "preview": "Forhåndsvisning",
+    "previewNote": "Sådan ser kortet ud med de nuværende indstillinger.",
+    "seedLabel": "Seed",
+    "unavailable": "Verdensoplysninger er ikke tilgængelige"
+  }
 }
