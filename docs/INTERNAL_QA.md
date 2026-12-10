@@ -18,6 +18,8 @@ The **Solver Route** (`docs/SOLVER_WITNESS.md`) is a complete route to Gwyn: the
 
 What stays in every build: the **solvability check itself** (every area is reachable from the start, with FogMod's own search and the V7 GraphChecker; a layout that fails is retried with the next deterministic Fog seed exactly as before), the validation results and attempt records in the run manifest, and the summary numbers.
 
+**The public Fog connection list is not the Solver Route.** The *World / Fog* tab of the Hint Sheet (`docs/HINT_SHEET.md`, section 7) lists the connections of the final accepted graph, gate to gate, in every build. It is written by FogHost from the graph object after the validators accepted it, carries no route, order, cost, predecessor, reachability or witness, and is **not** behind this switch. The Solver Route, the Solver Witness and FogMod's route listing stay internal exactly as in the table above; nothing in the Hint Sheet, Diagnostics or the support bundle can show them in a public build.
+
 ## What does not change
 
 The mode only decides whether route diagnostics are produced and shown. For one Seed Code a public and an internal build generate **the same world**: same Seed Code, same Fog topology, same package, same replay. The accepting search (`StartReachabilityValidator.Validate` with its observer) runs in both; only the writing of the witness and the console listing is conditional. This is checked by the golden fixtures (V1-V7 verify with and without the switch) and by `tools/fog-host/tests` (`internal QA: a host run writes no route listing unless enabled, and the same files either way`).
