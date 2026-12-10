@@ -100,5 +100,83 @@
     "exportNote": "Bản xuất có mức spoiler đã chọn ở đây. HTML mở được trong mọi trình duyệt và hoạt động ngoại tuyến.",
     "unhintable_other": "{{count}} vị trí không thể mô tả nên không được liệt kê."
   },
-  "noProgression": "Với các cài đặt này, không có chìa khóa hay vật phẩm tiến trình nào được di chuyển: chúng nằm đúng chỗ game đặt. Chọn “Spoiler đầy đủ” để xem mọi vị trí."
+  "noProgression": "Với các cài đặt này, không có chìa khóa hay vật phẩm tiến trình nào được di chuyển: chúng nằm đúng chỗ game đặt. Chọn “Spoiler đầy đủ” để xem mọi vị trí.",
+  "tabs": {
+    "label": "Danh mục gợi ý",
+    "items": "Vật phẩm",
+    "fog": "Thế giới / Sương mù"
+  },
+  "items": {
+    "disabled": "Ngẫu nhiên hóa vật phẩm chưa được bật cho thế giới này.",
+    "unavailable": "Gợi ý vật phẩm không khả dụng cho thế giới cũ này."
+  },
+  "fog": {
+    "title": "Kết nối Thế giới / Sương mù",
+    "intro": "Mỗi cổng sương hoặc điểm dịch chuyển của thế giới này dẫn đến đâu. Đây là các kết nối của thế giới đã được tạo.",
+    "modes": {
+      "label": "Chế độ xem",
+      "connections": {
+        "name": "Kết nối",
+        "description": "Mọi cổng và nơi nó dẫn tới: khu vực / cổng nguồn đến khu vực / cổng đích."
+      },
+      "areas": {
+        "name": "Gợi ý khu vực",
+        "description": "Chỉ cho biết khu vực nào dẫn đến khu vực nào, không nêu tên cổng."
+      }
+    },
+    "scope": {
+      "label": "Hiển thị",
+      "randomized": "Đã ngẫu nhiên hóa",
+      "fixed": "Cố định",
+      "all": "Tất cả"
+    },
+    "oneWayOnly": "Chỉ một chiều",
+    "search": "Tìm kết nối",
+    "searchPlaceholder": "Khu vực hoặc cổng (ví dụ Anor Londo, Depths)",
+    "count": "Đang hiển thị: {{count}}",
+    "empty": "Không có kết nối nào để hiển thị với các bộ lọc này.",
+    "noMatch": "Không có kết quả khớp với tìm kiếm.",
+    "disabled": "Ngẫu nhiên hóa lối đi và sương mù chưa được bật cho thế giới này.",
+    "unavailable": "Dữ liệu kết nối sương mù không khả dụng cho thế giới cũ này. Dùng “Tạo lại tệp” để tạo lại.",
+    "twoWay": "Hai chiều",
+    "oneWay": "Một chiều",
+    "fixedTag": "Cố định",
+    "technical": "Chi tiết kỹ thuật",
+    "exportNote": "Bản xuất cũng gồm các kết nối Thế giới / Sương mù theo chế độ xem bạn đã chọn."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "Chưa lộ spoiler",
+      "SPOILED": "Đã lộ spoiler",
+      "UNKNOWN": "Không rõ"
+    },
+    "firstViewed": "xem lần đầu lúc {{when}}",
+    "help": {
+      "UNSPOILED": "Chưa có spoiler nào được tiết lộ qua bản cài đặt DS1 Multi Randomizer này. Trạng thái được theo dõi theo từng mã seed trên bản cài đặt này; đây là chỉ báo độ tin cậy cho các lần chơi thử thách, không phải bằng chứng.",
+      "SPOILED": "Spoiler của thế giới này đã được tiết lộ qua bản cài đặt DS1 Multi Randomizer này. Trạng thái này không thể hoàn tác từ trong ứng dụng.",
+      "UNKNOWN": "Không rõ trạng thái spoiler: thế giới này được tạo trước khi có tính năng theo dõi spoiler, hoặc không đọc được bản ghi của nó. Không có lịch sử spoiler của thế giới này."
+    },
+    "block": {
+      "title": "Tính toàn vẹn spoiler",
+      "status": "Trạng thái",
+      "firstRevealed": "Tiết lộ lần đầu",
+      "revealedThrough": "Tiết lộ qua"
+    },
+    "surface": {
+      "hints": "Bảng gợi ý",
+      "raw-spoiler": "Nhật ký spoiler thô",
+      "fog-host-log": "Nhật ký FogHost",
+      "export": "Xuất"
+    },
+    "notRevealed": "Thế giới này chưa được tiết lộ. Hãy đóng cửa sổ này và xác nhận cảnh báo spoiler trước.",
+    "dialog": {
+      "title": "Tiết lộ spoiler?",
+      "reveals": "Thao tác này sẽ tiết lộ thông tin về thế giới ngẫu nhiên này.",
+      "permanent": "Sau khi tiết lộ, thế giới này sẽ được đánh dấu vĩnh viễn là “Đã lộ spoiler” trong DS1 Multi Randomizer.",
+      "irreversible": "Không thể hoàn tác từ trong ứng dụng.",
+      "confirm": "Tiết lộ spoiler",
+      "cancel": "Hủy",
+      "failed": "Không thể ghi lại việc tiết lộ, nên chưa có gì được hiển thị và không có gì thay đổi. Hãy thử lại."
+    }
+  }
 }

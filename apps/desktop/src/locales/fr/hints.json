@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} placement n’a pas pu être décrit et n’est pas listé.",
     "unhintable_other": "{{count}} placements n’ont pas pu être décrits et ne sont pas listés."
   },
-  "noProgression": "Avec ces réglages, aucune clé ni aucun autre objet de progression n’a été déplacé : ils se trouvent là où le jeu les met. Choisissez « Spoilers complets » pour voir chaque placement."
+  "noProgression": "Avec ces réglages, aucune clé ni aucun autre objet de progression n’a été déplacé : ils se trouvent là où le jeu les met. Choisissez « Spoilers complets » pour voir chaque placement.",
+  "tabs": {
+    "label": "Catégories d’indices",
+    "items": "Objets",
+    "fog": "Monde / Brume"
+  },
+  "items": {
+    "disabled": "La randomisation des objets n’était pas activée pour ce monde.",
+    "unavailable": "Les indices d’objets ne sont pas disponibles pour ce monde plus ancien."
+  },
+  "fog": {
+    "title": "Connexions du monde / de la brume",
+    "intro": "Où mène chaque porte de brume ou téléportation de ce monde. Ce sont les connexions du monde qui a été généré.",
+    "modes": {
+      "label": "Affichage",
+      "connections": {
+        "name": "Connexions",
+        "description": "Chaque porte et sa destination : zone / porte d’origine vers zone / porte de destination."
+      },
+      "areas": {
+        "name": "Indices de zones",
+        "description": "Seulement quelle zone mène à quelle zone, sans nommer les portes."
+      }
+    },
+    "scope": {
+      "label": "Afficher",
+      "randomized": "Randomisées",
+      "fixed": "Fixes",
+      "all": "Toutes"
+    },
+    "oneWayOnly": "Uniquement à sens unique",
+    "search": "Rechercher des connexions",
+    "searchPlaceholder": "Zone ou porte (par exemple Anor Londo, Depths)",
+    "count": "Affichées : {{count}}",
+    "empty": "Aucune connexion à afficher avec ces filtres.",
+    "noMatch": "Aucun résultat pour cette recherche.",
+    "disabled": "La randomisation des passages et de la brume n’était pas activée pour ce monde.",
+    "unavailable": "Les données de connexions de brume ne sont pas disponibles pour ce monde plus ancien. Utilisez « Recréer les fichiers » pour les recréer.",
+    "twoWay": "À double sens",
+    "oneWay": "À sens unique",
+    "fixedTag": "Fixe",
+    "technical": "Détails techniques",
+    "exportNote": "L’export inclut aussi les connexions du monde / de la brume dans l’affichage choisi."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SANS SPOILERS",
+      "SPOILED": "SPOILERS RÉVÉLÉS",
+      "UNKNOWN": "INCONNU"
+    },
+    "firstViewed": "première consultation : {{when}}",
+    "help": {
+      "UNSPOILED": "Aucun spoiler n’a été révélé via cette installation de DS1 Multi Randomizer. Ce suivi se fait par code de seed sur cette installation ; c’est un indicateur de confiance pour les parties à défis, pas une preuve.",
+      "SPOILED": "Les spoilers de ce monde ont été révélés via cette installation de DS1 Multi Randomizer. Ce statut ne peut pas être annulé depuis l’application.",
+      "UNKNOWN": "Statut des spoilers inconnu : ce monde a été créé avant l’existence du suivi des spoilers, ou son enregistrement n’a pas pu être lu. Son historique de spoilers n’est pas disponible."
+    },
+    "block": {
+      "title": "Intégrité des spoilers",
+      "status": "Statut",
+      "firstRevealed": "Première révélation",
+      "revealedThrough": "Révélé via"
+    },
+    "surface": {
+      "hints": "Fiche d’indices",
+      "raw-spoiler": "Journal de spoilers brut",
+      "fog-host-log": "Journal FogHost",
+      "export": "Exporter"
+    },
+    "notRevealed": "Ce monde n’a pas encore été révélé. Fermez cette fenêtre et confirmez d’abord l’avertissement de spoilers.",
+    "dialog": {
+      "title": "Révéler les spoilers ?",
+      "reveals": "Cela révélera des informations sur ce monde randomisé.",
+      "permanent": "Une fois révélé, ce monde sera marqué définitivement comme « Spoilers révélés » dans DS1 Multi Randomizer.",
+      "irreversible": "Cette action ne peut pas être annulée depuis l’application.",
+      "confirm": "Révéler les spoilers",
+      "cancel": "Annuler",
+      "failed": "La révélation n’a pas pu être enregistrée : rien n’a été affiché et rien n’a changé. Réessayez."
+    }
+  }
 }

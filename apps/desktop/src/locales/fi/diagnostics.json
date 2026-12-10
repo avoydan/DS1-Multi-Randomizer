@@ -83,5 +83,18 @@
     "healthy": "Kaikki näyttää olevan kunnossa.",
     "lastFailure": "Viimeisin toiminto epäonnistui.",
     "forWorld": "Maailman {{seed}} diagnostiikka"
+  },
+  "artifacts": {
+    "title": "Luonnin artefaktit",
+    "intro": "Tämän maailman tekniset tiedostot. Ajon manifesti ei sisällä spoilereita; raaka spoileriloki ja FogHost-loki voivat paljastaa, missä asiat ovat, joten ne kysyvät ensin.",
+    "view": "Näytä",
+    "none": "Tästä maailmasta ei ole jäljellä luonnin artefakteja.",
+    "unreadable": "Tätä tiedostoa ei voi enää lukea.",
+    "spoilerTag": "paljastaa spoilereita",
+    "kind": {
+      "run-manifest": "Ajon manifesti",
+      "raw-spoiler": "Raaka spoileriloki",
+      "fog-host-log": "FogHost-loki"
+    }
   }
 }

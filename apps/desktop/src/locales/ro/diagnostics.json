@@ -83,5 +83,18 @@
     "healthy": "Totul pare în regulă.",
     "lastFailure": "Ultima operațiune a eșuat.",
     "forWorld": "Diagnosticare pentru lumea {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefacte de generare",
+    "intro": "Fișierele tehnice ale acestei lumi. Manifestul de rulare nu conține spoilere; jurnalul brut de spoilere și jurnalul FogHost pot dezvălui unde se află lucrurile, așa că cer mai întâi confirmare.",
+    "view": "Vezi",
+    "none": "Nu a rămas niciun artefact de generare pentru această lume.",
+    "unreadable": "Acest fișier nu mai poate fi citit.",
+    "spoilerTag": "dezvăluie spoilere",
+    "kind": {
+      "run-manifest": "Manifest de rulare",
+      "raw-spoiler": "Jurnal brut de spoilere",
+      "fog-host-log": "Jurnal FogHost"
+    }
   }
 }

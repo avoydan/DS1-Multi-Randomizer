@@ -62,5 +62,18 @@
     "healthy": "Everything looks fine.",
     "lastFailure": "The last operation failed.",
     "forWorld": "Diagnostics of the world {{seed}}"
+  },
+  "artifacts": {
+    "title": "Generation artifacts",
+    "intro": "Technical files of this world. The run manifest holds no spoilers; the raw spoiler log and the FogHost log can reveal where things are, so they ask first.",
+    "view": "View",
+    "none": "No generation artifacts are left for this world.",
+    "unreadable": "This file can no longer be read.",
+    "spoilerTag": "reveals spoilers",
+    "kind": {
+      "run-manifest": "Run manifest",
+      "raw-spoiler": "Raw spoiler log",
+      "fog-host-log": "FogHost log"
+    }
   }
 }

@@ -119,6 +119,11 @@ export class RunHistory {
     });
   }
 
+  /** Whether a world with this Seed Code is in the history (decides how a regenerated world is recorded in the Spoiler Integrity ledger). */
+  async hasSeed(seedCode: string): Promise<boolean> {
+    return (await this.#exclusive(() => this.#read())).some((entry) => entry.seedCode === seedCode);
+  }
+
   async get(id: string): Promise<RunHistoryEntry | null> {
     return (await this.#exclusive(() => this.#read())).find((entry) => entry.id === id) ?? null;
   }

@@ -102,5 +102,83 @@
     "unhintable_one": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}.",
     "unhintable_other": "Sijoituksia, joita ei voitu kuvata ja jotka jätettiin luettelematta: {{count}}."
   },
-  "noProgression": "Näillä asetuksilla mitään avainta tai muuta etenemisesinettä ei siirretty: ne ovat siellä, minne peli ne asettaa. Jokaisen sijoituksen näkee valitsemalla ”Kaikki spoilerit”."
+  "noProgression": "Näillä asetuksilla mitään avainta tai muuta etenemisesinettä ei siirretty: ne ovat siellä, minne peli ne asettaa. Jokaisen sijoituksen näkee valitsemalla ”Kaikki spoilerit”.",
+  "tabs": {
+    "label": "Vihjeluokat",
+    "items": "Esineet",
+    "fog": "Maailma / Sumu"
+  },
+  "items": {
+    "disabled": "Esineiden satunnaistus ei ollut käytössä tässä maailmassa.",
+    "unavailable": "Esinevihjeet eivät ole saatavilla tälle vanhemmalle maailmalle."
+  },
+  "fog": {
+    "title": "Maailma / Sumu: yhteydet",
+    "intro": "Mihin kukin tämän maailman sumuportti tai teleportti johtaa. Nämä ovat luodun maailman yhteydet.",
+    "modes": {
+      "label": "Näkymä",
+      "connections": {
+        "name": "Yhteydet",
+        "description": "Jokainen portti ja minne se johtaa: lähtöalue ja -portti sekä kohdealue ja -portti."
+      },
+      "areas": {
+        "name": "Aluevihjeet",
+        "description": "Vain se, mikä alue johtaa mihin alueeseen, ilman porttien nimiä."
+      }
+    },
+    "scope": {
+      "label": "Näytä",
+      "randomized": "Satunnaistetut",
+      "fixed": "Kiinteät",
+      "all": "Kaikki"
+    },
+    "oneWayOnly": "Vain yksisuuntaiset",
+    "search": "Hae yhteyksiä",
+    "searchPlaceholder": "Alue tai portti (esimerkiksi Anor Londo, Depths)",
+    "count": "Näytetään: {{count}}",
+    "empty": "Ei näytettäviä yhteyksiä näillä suodattimilla.",
+    "noMatch": "Mikään ei vastaa hakua.",
+    "disabled": "Siirtymien ja sumun satunnaistus ei ollut käytössä tässä maailmassa.",
+    "unavailable": "Sumuyhteyksien tietoja ei ole saatavilla tälle vanhemmalle maailmalle. Luo ne uudelleen painikkeella ”Luo tiedostot uudelleen”.",
+    "twoWay": "Kaksisuuntainen",
+    "oneWay": "Yksisuuntainen",
+    "fixedTag": "Kiinteä",
+    "technical": "Tekniset tiedot",
+    "exportNote": "Vienti sisältää myös maailman / sumun yhteydet valitsemassasi näkymässä."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "EI SPOILEREITA",
+      "SPOILED": "PALJASTETTU",
+      "UNKNOWN": "TUNTEMATON"
+    },
+    "firstViewed": "katsottu ensi kerran {{when}}",
+    "help": {
+      "UNSPOILED": "Tämän DS1 Multi Randomizer -asennuksen kautta ei ole paljastettu spoilereita. Tätä seurataan siemenkoodikohtaisesti tässä asennuksessa; se on luottamusta kuvaava merkki haastesuorituksille, ei todiste.",
+      "SPOILED": "Tämän maailman spoilereita on paljastettu tämän DS1 Multi Randomizer -asennuksen kautta. Tilaa ei voi kumota ohjelmasta.",
+      "UNKNOWN": "Spoilerien tila tuntematon: tämä maailma luotiin ennen spoilerien seurantaa, tai sen tietuetta ei voitu lukea. Spoilerihistoria ei ole saatavilla."
+    },
+    "block": {
+      "title": "Spoilerien eheys",
+      "status": "Tila",
+      "firstRevealed": "Ensimmäinen paljastus",
+      "revealedThrough": "Paljastuskanava"
+    },
+    "surface": {
+      "hints": "Vihjelista",
+      "raw-spoiler": "Raaka spoileriloki",
+      "fog-host-log": "FogHost-loki",
+      "export": "Vienti"
+    },
+    "notRevealed": "Tätä maailmaa ei ole vielä paljastettu. Sulje tämä ikkuna ja vahvista ensin spoilerivaroitus.",
+    "dialog": {
+      "title": "Paljastetaanko spoilerit?",
+      "reveals": "Tämä paljastaa tietoja tästä satunnaistetusta maailmasta.",
+      "permanent": "Paljastamisen jälkeen tämä maailma merkitään pysyvästi paljastetuksi DS1 Multi Randomizer -ohjelmassa.",
+      "irreversible": "Tätä ei voi kumota ohjelmasta.",
+      "confirm": "Paljasta spoilerit",
+      "cancel": "Peruuta",
+      "failed": "Paljastusta ei voitu tallentaa, joten mitään ei näytetty eikä mikään muuttunut. Yritä uudelleen."
+    }
+  }
 }

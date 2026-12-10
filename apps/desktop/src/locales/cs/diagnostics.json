@@ -83,5 +83,18 @@
     "healthy": "Vše vypadá v pořádku.",
     "lastFailure": "Poslední operace selhala.",
     "forWorld": "Diagnostika světa {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefakty generování",
+    "intro": "Technické soubory tohoto světa. Manifest běhu neobsahuje spoilery; nezpracovaný protokol spoilerů a protokol FogHost mohou prozradit, kde co leží, proto se nejprve zeptají.",
+    "view": "Zobrazit",
+    "none": "Pro tento svět nezůstaly žádné artefakty generování.",
+    "unreadable": "Tento soubor už nelze přečíst.",
+    "spoilerTag": "odhaluje spoilery",
+    "kind": {
+      "run-manifest": "Manifest běhu",
+      "raw-spoiler": "Nezpracovaný protokol spoilerů",
+      "fog-host-log": "Protokol FogHost"
+    }
   }
 }

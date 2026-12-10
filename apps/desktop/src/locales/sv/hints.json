@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} placering kunde inte beskrivas och visas inte.",
     "unhintable_other": "{{count}} placeringar kunde inte beskrivas och visas inte."
   },
-  "noProgression": "Med de här inställningarna har inga nycklar eller andra progressionsföremål flyttats: de ligger där spelet placerar dem. Välj ”Fullständiga spoilers” för att se alla placeringar."
+  "noProgression": "Med de här inställningarna har inga nycklar eller andra progressionsföremål flyttats: de ligger där spelet placerar dem. Välj ”Fullständiga spoilers” för att se alla placeringar.",
+  "tabs": {
+    "label": "Ledtrådskategorier",
+    "items": "Föremål",
+    "fog": "Värld / Dimma"
+  },
+  "items": {
+    "disabled": "Slumpning av föremål var inte aktiverad för den här världen.",
+    "unavailable": "Föremålsledtrådar finns inte för den här äldre världen."
+  },
+  "fog": {
+    "title": "Värld / Dimma: anslutningar",
+    "intro": "Vart varje dimport eller teleport i den här världen leder. Det här är anslutningarna i den värld som skapades.",
+    "modes": {
+      "label": "Vy",
+      "connections": {
+        "name": "Anslutningar",
+        "description": "Varje port och vart den leder: källområde / port till målområde / port."
+      },
+      "areas": {
+        "name": "Områdesledtrådar",
+        "description": "Bara vilket område som leder till vilket, utan att nämna portarna."
+      }
+    },
+    "scope": {
+      "label": "Visa",
+      "randomized": "Slumpade",
+      "fixed": "Fasta",
+      "all": "Alla"
+    },
+    "oneWayOnly": "Bara enkelriktade",
+    "search": "Sök anslutningar",
+    "searchPlaceholder": "Område eller port (till exempel Anor Londo, Depths)",
+    "count": "Visas: {{count}}",
+    "empty": "Inga anslutningar att visa med de här filtren.",
+    "noMatch": "Inget matchar sökningen.",
+    "disabled": "Slumpning av övergångar och dimma var inte aktiverad för den här världen.",
+    "unavailable": "Data om dimanslutningar finns inte för den här äldre världen. Använd ”Skapa filerna på nytt” för att skapa den igen.",
+    "twoWay": "Dubbelriktad",
+    "oneWay": "Enkelriktad",
+    "fixedTag": "Fast",
+    "technical": "Tekniska detaljer",
+    "exportNote": "Exporten innehåller också anslutningarna för värld / dimma i den vy du valde."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "INGA SPOILERS",
+      "SPOILED": "AVSLÖJAD",
+      "UNKNOWN": "OKÄND"
+    },
+    "firstViewed": "först visad {{when}}",
+    "help": {
+      "UNSPOILED": "Inga spoilers har avslöjats via den här installationen av DS1 Multi Randomizer. Det här spåras per seedkod i den här installationen; det är en förtroendeindikator för utmaningskörningar, inget bevis.",
+      "SPOILED": "Spoilers för den här världen har avslöjats via den här installationen av DS1 Multi Randomizer. Statusen kan inte ångras från appen.",
+      "UNKNOWN": "Spoilerstatus okänd: den här världen skapades innan spoilerspårning fanns, eller så gick dess post inte att läsa. Dess spoilerhistorik är inte tillgänglig."
+    },
+    "block": {
+      "title": "Spoilerintegritet",
+      "status": "Status",
+      "firstRevealed": "Först avslöjad",
+      "revealedThrough": "Avslöjad via"
+    },
+    "surface": {
+      "hints": "Ledtrådsblad",
+      "raw-spoiler": "Rå spoilerlogg",
+      "fog-host-log": "FogHost-logg",
+      "export": "Export"
+    },
+    "notRevealed": "Den här världen har inte avslöjats än. Stäng det här fönstret och bekräfta först spoilervarningen.",
+    "dialog": {
+      "title": "Avslöja spoilers?",
+      "reveals": "Det här avslöjar information om den här slumpade världen.",
+      "permanent": "När spoilers har avslöjats markeras den här världen permanent som avslöjad i DS1 Multi Randomizer.",
+      "irreversible": "Det går inte att ångra från appen.",
+      "confirm": "Avslöja spoilers",
+      "cancel": "Avbryt",
+      "failed": "Avslöjandet kunde inte registreras, så inget visades och inget har ändrats. Försök igen."
+    }
+  }
 }

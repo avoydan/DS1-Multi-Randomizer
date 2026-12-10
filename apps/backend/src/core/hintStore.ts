@@ -48,6 +48,14 @@ export function buildHintDocument(source: HintSource, placementsDocument: unknow
   };
 }
 
+/** A sheet with no item hints: what a Fog-only world (or one whose item data is gone) shows on its Items tab, so the viewer has one shape to read. */
+export function emptyHintDocument(entry: RunHistoryEntry, appVersion: string): HintDocument {
+  return {
+    format: 'ds1tr-hint-data', schemaVersion: HINT_DATA_SCHEMA_VERSION, seedCode: entry.seedCode, generationProfile: entry.profile, createdAt: entry.createdAt,
+    appVersion: entry.appVersion ?? appVersion, settings: entry.settings, records: [], unhintable: 0,
+  };
+}
+
 /** Writes `hints.json` into the run folder; returns its path, or null when the run has no placements document. */
 export async function persistHints(workspacePath: string, source: HintSource): Promise<string | null> {
   const placementsFile = await findPlacementsFile(workspacePath);

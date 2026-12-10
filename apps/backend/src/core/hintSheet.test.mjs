@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import i18next from 'i18next';
 import {
   DEFAULT_GENERATION_SETTINGS, buildHintExport, buildHintHtml, buildHintJson, buildHintText, describePlace, escapeHtml, filterHints, hintFileName, hintSections, searchHints,
-  shortSeed, summarizeWorld,
+  shortSeed, summarizeWorld, DEFAULT_FOG_FILTER, fogExportSection,
 } from '@ds1tr/contracts';
 
 // Hint sheet (docs/HINT_SHEET.md): the three spoiler levels, the sections, the exports and their safety. The texts come from the application's real
@@ -161,7 +161,7 @@ test('the text export is human-readable, not a JSON dump', () => {
 test('the JSON export has a schema version, the Seed Code, the generation profile, the level, the language, the settings and the placements, with stable ids in both languages', () => {
   const english = JSON.parse(buildHintJson({ document: document(), level: 'full', language: 'en', translate: translators.en }));
   const polish = JSON.parse(buildHintJson({ document: document(), level: 'full', language: 'pl', translate: translators.pl }));
-  assert.equal(english.schemaVersion, 1);
+  assert.equal(english.schemaVersion, 2, 'version 2 adds fogConnections to version 1; every version-1 field is unchanged');
   assert.equal(english.format, 'ds1tr-hint-sheet');
   assert.equal(english.seedCode, 'DS1TR1-06NJDCP6-ABCD-2G');
   assert.equal(english.generationProfile, 'ds1tr-gen-v7');
@@ -191,4 +191,75 @@ test('the export names its language in the language itself when the caller gives
   assert.match(html, /<html lang="zh-CN">/u);
   const bare = buildHintText({ document: document(), level: 'full', language: 'en', translate: translators.en });
   assert.match(bare, /Language: en/u);
+});
+
+// World / Fog part of the exports (docs/HINT_SHEET.md): the same connection list the viewer shows, in the view the player chose.
+const gate = (area, id = null, text = null) => ({ area, id, text });
+const fogDocument = (connections) => ({
+  format: 'ds1tr-fog-connections', schemaVersion: 1, seedCode: 'DS1TR1-06NJDCP6-ABCD-2G', generationProfile: 'ds1tr-gen-v7', appVersion: '1.1.0', acceptedAttempt: { combinedAttempt: 1, fogAttempt: 2 }, connections,
+});
+const fogConnections = [
+  { from: gate('anorlondo_main', 'AO_Gate_1', 'To Gaping Dragon'), to: gate('depths_main', 'DP_Gate_9'), twoWay: true, fixed: false },
+  { from: gate('lordran_start', 'LS_Fall'), to: gate('blighttown_main', null, 'Blighttown drop'), twoWay: false, fixed: false },
+  { from: gate('firelink_main', 'FL_Door'), to: gate('undeadburg_main', 'UB_Door'), twoWay: true, fixed: true },
+];
+const fogInput = (overrides = {}) => ({ state: 'available', document: fogDocument(fogConnections), mode: 'connections', filter: DEFAULT_FOG_FILTER, ...overrides });
+const withFog = (format, fog, language = 'en') => ({ document: document(), level: 'full', language, translate: translators[language], fog });
+
+test('the TXT export lists the randomized Fog connections as "Source area / gate -> Destination area / gate" and leaves the fixed ones out by default', () => {
+  const text = buildHintText(withFog('txt', fogInput()));
+  assert.match(text, /World \/ Fog connections/u);
+  assert.match(text, /\* Anorlondo Main \/ To Gaping Dragon ↔ Depths Main(?! \/)/u);
+  assert.match(text, /\* Lordran Start → Blighttown Main \/ Blighttown drop/u);
+  assert.ok(!text.includes('Firelink Main'), 'fixed connections are not in the default view');
+  const all = buildHintText(withFog('txt', fogInput({ filter: { scope: 'all', oneWayOnly: false } })));
+  assert.match(all, /\* Firelink Main ↔ Undeadburg Main(?! \/)/u);
+});
+
+test('the export follows the view of the viewer: area mode drops the gates, one-way keeps only the one-way connections', () => {
+  const areas = buildHintText(withFog('txt', fogInput({ mode: 'areas' })));
+  assert.match(areas, /\* Anorlondo Main ↔ Depths Main/u);
+  const areaLines = fogExportSection(fogInput({ mode: 'areas' }), translators.en).lines.join(' ');
+  assert.ok(!areaLines.includes('AO_Gate_1') && !areaLines.includes('Gaping Dragon') && !areaLines.includes('/'), 'area mode leaves the gates out');
+  const oneWay = buildHintText(withFog('txt', fogInput({ filter: { scope: 'randomized', oneWayOnly: true } })));
+  assert.match(oneWay, /Lordran Start/u);
+  assert.ok(!oneWay.includes('Anorlondo Main'), 'a two-way connection is not in the one-way view');
+});
+
+test('a world without Fog or without its Fog data says so in the export and lists nothing', () => {
+  assert.match(buildHintText(withFog('txt', { state: 'disabled', document: null, mode: 'connections', filter: DEFAULT_FOG_FILTER })), /Fog\/world-transition randomization was not enabled for this world\./u);
+  assert.match(buildHintText(withFog('txt', { state: 'unavailable', document: null, mode: 'connections', filter: DEFAULT_FOG_FILTER })), /Fog connection data is not available for this older world\./u);
+  const without = buildHintText({ document: document(), level: 'full', language: 'en', translate: translators.en });
+  assert.ok(!without.includes('World / Fog connections'), 'no fog input, no Fog section');
+});
+
+test('the HTML export has the Fog section and escapes every Fog string', () => {
+  const evil = fogDocument([{ from: gate('a', 'ID_A', '<script>alert(1)</script>'), to: gate('b', '&bad;', '"><img src=x onerror=alert(2)>'), twoWay: false, fixed: false }]);
+  const html = buildHintHtml(withFog('html', fogInput({ document: evil })));
+  assert.match(html, /World \/ Fog connections/u);
+  assert.ok(!html.includes('<script>alert(1)') && !html.includes('<img src=x'), 'the Fog strings are escaped');
+  assert.ok(html.includes('&lt;script&gt;') && html.includes('&quot;&gt;&lt;img'));
+});
+
+test('the JSON export has the Fog part with stable ids only, in every language', () => {
+  const english = JSON.parse(buildHintJson(withFog('json', fogInput())));
+  const polish = JSON.parse(buildHintJson(withFog('json', fogInput(), 'pl')));
+  assert.equal(english.fogConnections.state, 'available');
+  assert.equal(english.fogConnections.mode, 'connections');
+  assert.equal(english.fogConnections.scope, 'randomized');
+  assert.equal(english.fogConnections.connections.length, 2);
+  assert.deepEqual(english.fogConnections, polish.fogConnections, 'the Fog data never depends on the language');
+  const areas = JSON.parse(buildHintJson(withFog('json', fogInput({ mode: 'areas' }))));
+  assert.ok(Array.isArray(areas.fogConnections.areas) && areas.fogConnections.connections === undefined);
+  assert.equal(JSON.parse(buildHintJson(withFog('json', { state: 'disabled', document: null, mode: 'connections', filter: DEFAULT_FOG_FILTER }))).fogConnections.state, 'disabled');
+  assert.equal(JSON.parse(buildHintJson({ document: document(), level: 'full', language: 'en', translate: translators.en })).fogConnections.state, 'unavailable');
+});
+
+test('the Fog part of an export never carries solver or route data', () => {
+  const view = fogInput({ filter: { scope: 'all', oneWayOnly: false } });
+  const section = fogExportSection(view, translators.en);
+  const json = JSON.parse(buildHintJson(withFog('json', view))).fogConnections;
+  const parts = [section.title, section.subtitle, section.note, ...section.lines, JSON.stringify(json)].join(' ').toLowerCase();
+  for (const forbidden of ['witness', 'predecessor', 'solver', 'route', 'cost', 'scaling', 'reach', 'expr']) assert.ok(!parts.includes(forbidden), `the Fog part must not mention ${forbidden}`);
+  assert.deepEqual(Object.keys(json.connections[0]).sort(), ['fixed', 'from', 'to', 'twoWay'], 'a connection record has the sides and the two flags, nothing else');
 });

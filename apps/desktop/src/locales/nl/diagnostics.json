@@ -62,5 +62,18 @@
     "healthy": "Alles ziet er goed uit.",
     "lastFailure": "De laatste bewerking is mislukt.",
     "forWorld": "Diagnostiek van de wereld {{seed}}"
+  },
+  "artifacts": {
+    "title": "Generatieartefacten",
+    "intro": "Technische bestanden van deze wereld. Het run-manifest bevat geen spoilers; de ruwe spoilerlog en de FogHost-log kunnen verraden waar dingen liggen, dus ze vragen eerst om bevestiging.",
+    "view": "Bekijken",
+    "none": "Er zijn geen generatieartefacten meer over voor deze wereld.",
+    "unreadable": "Dit bestand kan niet meer worden gelezen.",
+    "spoilerTag": "onthult spoilers",
+    "kind": {
+      "run-manifest": "Run-manifest",
+      "raw-spoiler": "Ruwe spoilerlog",
+      "fog-host-log": "FogHost-log"
+    }
   }
 }

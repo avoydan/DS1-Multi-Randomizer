@@ -62,5 +62,18 @@
     "healthy": "Alles sieht gut aus.",
     "lastFailure": "Der letzte Vorgang ist fehlgeschlagen.",
     "forWorld": "Diagnose der Welt {{seed}}"
+  },
+  "artifacts": {
+    "title": "Artefakte der Erzeugung",
+    "intro": "Technische Dateien dieser Welt. Das Lauf-Manifest enthält keine Spoiler; das rohe Spoiler-Protokoll und das FogHost-Protokoll können verraten, wo etwas liegt, deshalb fragen sie zuerst nach.",
+    "view": "Ansehen",
+    "none": "Für diese Welt sind keine Artefakte der Erzeugung mehr übrig.",
+    "unreadable": "Diese Datei kann nicht mehr gelesen werden.",
+    "spoilerTag": "deckt Spoiler auf",
+    "kind": {
+      "run-manifest": "Lauf-Manifest",
+      "raw-spoiler": "Rohes Spoiler-Protokoll",
+      "fog-host-log": "FogHost-Protokoll"
+    }
   }
 }

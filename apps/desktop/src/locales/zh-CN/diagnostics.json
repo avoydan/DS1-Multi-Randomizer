@@ -83,5 +83,18 @@
     "healthy": "一切正常。",
     "lastFailure": "上一次操作失败。",
     "forWorld": "世界{{seed}}的诊断信息"
+  },
+  "artifacts": {
+    "title": "生成文件",
+    "intro": "此世界的技术文件。运行清单不含剧透；剧透原始日志和FogHost日志可能暴露各项内容的位置，因此会先请求确认。",
+    "view": "查看",
+    "none": "此世界没有留下生成文件。",
+    "unreadable": "无法再读取此文件。",
+    "spoilerTag": "含剧透",
+    "kind": {
+      "run-manifest": "运行清单",
+      "raw-spoiler": "剧透原始日志",
+      "fog-host-log": "FogHost日志"
+    }
   }
 }

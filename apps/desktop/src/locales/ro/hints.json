@@ -104,5 +104,83 @@
     "unhintable_few": "{{count}} plasări nu au putut fi descrise și nu sunt listate.",
     "unhintable_other": "{{count}} de plasări nu au putut fi descrise și nu sunt listate."
   },
-  "noProgression": "Cu aceste setări nicio cheie și niciun alt obiect de progres nu a fost mutat: se află unde le pune jocul. Alege „Spoilere complete” pentru a vedea fiecare plasare."
+  "noProgression": "Cu aceste setări nicio cheie și niciun alt obiect de progres nu a fost mutat: se află unde le pune jocul. Alege „Spoilere complete” pentru a vedea fiecare plasare.",
+  "tabs": {
+    "label": "Categorii de indicii",
+    "items": "Obiecte",
+    "fog": "Lume / Ceață"
+  },
+  "items": {
+    "disabled": "Randomizarea obiectelor nu a fost activată pentru această lume.",
+    "unavailable": "Indiciile despre obiecte nu sunt disponibile pentru această lume mai veche."
+  },
+  "fog": {
+    "title": "Conexiuni lume / ceață",
+    "intro": "Unde duce fiecare poartă de ceață sau teleportare din această lume. Acestea sunt conexiunile lumii care a fost generată.",
+    "modes": {
+      "label": "Vizualizare",
+      "connections": {
+        "name": "Conexiuni",
+        "description": "Fiecare poartă și unde duce: zona / poarta sursă către zona / poarta destinație."
+      },
+      "areas": {
+        "name": "Indicii despre zone",
+        "description": "Doar ce zonă duce la ce zonă, fără a numi porțile."
+      }
+    },
+    "scope": {
+      "label": "Afișează",
+      "randomized": "Randomizate",
+      "fixed": "Fixe",
+      "all": "Toate"
+    },
+    "oneWayOnly": "Doar unidirecționale",
+    "search": "Caută conexiuni",
+    "searchPlaceholder": "Zonă sau poartă (de exemplu Anor Londo, Depths)",
+    "count": "Afișate: {{count}}",
+    "empty": "Nicio conexiune de afișat cu aceste filtre.",
+    "noMatch": "Nimic nu se potrivește cu căutarea.",
+    "disabled": "Randomizarea trecerilor și a ceții nu a fost activată pentru această lume.",
+    "unavailable": "Datele despre conexiunile de ceață nu sunt disponibile pentru această lume mai veche. Folosește „Regenerează fișierele” pentru a le crea din nou.",
+    "twoWay": "Bidirecțională",
+    "oneWay": "Unidirecțională",
+    "fixedTag": "Fixă",
+    "technical": "Detalii tehnice",
+    "exportNote": "Exportul include și conexiunile lume / ceață din vizualizarea aleasă."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "FĂRĂ SPOILERE",
+      "SPOILED": "SPOILERE VĂZUTE",
+      "UNKNOWN": "NECUNOSCUT"
+    },
+    "firstViewed": "văzut prima dată {{when}}",
+    "help": {
+      "UNSPOILED": "Prin această instalare de DS1 Multi Randomizer nu au fost dezvăluite spoilere. Aceasta este urmărită pentru fiecare cod seed în această instalare; este un indicator de încredere pentru challenge run-uri, nu o dovadă.",
+      "SPOILED": "Prin această instalare de DS1 Multi Randomizer au fost dezvăluite spoilere pentru această lume. Starea nu poate fi anulată din aplicație.",
+      "UNKNOWN": "Starea spoilerelor este necunoscută: această lume a fost creată înainte să existe urmărirea spoilerelor sau înregistrarea ei nu a putut fi citită. Istoricul ei de spoilere nu este disponibil."
+    },
+    "block": {
+      "title": "Integritatea spoilerelor",
+      "status": "Stare",
+      "firstRevealed": "Prima dezvăluire",
+      "revealedThrough": "Dezvăluit prin"
+    },
+    "surface": {
+      "hints": "Fișă de indicii",
+      "raw-spoiler": "Jurnal brut de spoilere",
+      "fog-host-log": "Jurnal FogHost",
+      "export": "Export"
+    },
+    "notRevealed": "Această lume nu a fost încă dezvăluită. Închide această fereastră și confirmă mai întâi avertismentul despre spoilere.",
+    "dialog": {
+      "title": "Dezvălui spoilerele?",
+      "reveals": "Aceasta va dezvălui informații despre această lume randomizată.",
+      "permanent": "După dezvăluire, această lume va fi marcată permanent în DS1 Multi Randomizer ca „Spoilere văzute”.",
+      "irreversible": "Aceasta nu poate fi anulată din aplicație.",
+      "confirm": "Dezvăluie spoilerele",
+      "cancel": "Anulează",
+      "failed": "Dezvăluirea nu a putut fi înregistrată, așa că nu s-a afișat nimic și nimic nu s-a schimbat. Încearcă din nou."
+    }
+  }
 }

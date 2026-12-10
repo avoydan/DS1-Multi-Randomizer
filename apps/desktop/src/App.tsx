@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next';
 import { ErrorNotice, useProblemText, type ErrorInfo } from './ErrorNotice';
 import { behaviorLabel, behaviorValue } from './planText';
 import { HintSheetPanel } from './HintSheetPanel';
+import { useSpoilerReveal } from './SpoilerReveal';
 import { SolverRoutePanel } from './SolverRoutePanel';
 import { DiagnosticsPanel } from './DiagnosticsPanel';
 import { exportSupportBundle } from './supportBundle';
@@ -12,7 +13,7 @@ import { SummaryChips, shortSeedCode, type LoadedSeed } from './SeedPanel';
 import { RunHistoryPanel } from './RunHistoryPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 import { SmokeTestPanel } from './SmokeTestPanel';
-import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, isLoadedSeedModified, joinConfig, splitConfig } from '@ds1tr/contracts';
+import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, hintsHaveSomethingToReveal, isLoadedSeedModified, joinConfig, splitConfig } from '@ds1tr/contracts';
 import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig } from '@ds1tr/contracts';
 import { api } from './api';
 import logo from './assets/branding/app-mark.png';
@@ -131,6 +132,13 @@ export function App() {
   const refreshHistory = useCallback(async () => {
     try { setHistory((await api.history()).entries); } catch { /* the list is a convenience */ }
   }, []);
+
+  // The Hint Sheet shows where things are, so the first time it is opened for a world the person is asked first (docs/HINT_SHEET.md, "Spoiler Integrity"); the history is refreshed afterwards so the badge is current.
+  const { request: requestReveal, dialog: revealDialog } = useSpoilerReveal(refreshHistory);
+  const openHints = (id: string, exportFirst: boolean) => {
+    const entry = history.find((item) => item.id === id);
+    requestReveal({ id, status: entry?.spoilerIntegrity?.status, nothingToReveal: entry ? !hintsHaveSomethingToReveal(entry.settings) : false }, exportFirst ? 'export' : 'hints', () => setHintTarget({ id, exportFirst }));
+  };
 
   // Settings survive a restart: load them once the backend is up, then save every change (debounced).
   useEffect(() => {
@@ -375,13 +383,6 @@ export function App() {
     await refreshHistory();
   };
 
-  const spoilerOf = async (entry: RunHistoryEntry): Promise<string> => {
-    try {
-      const result = await api.spoiler(entry.id);
-      return result.ok ? result.text : t(`app.spoiler.${result.code === 'SPOILER_NONE' || result.code === 'SPOILER_UNAVAILABLE' ? result.code : 'unreadable'}`);
-    } catch { return t('app.spoiler.unreadable'); }
-  };
-
   /** Export support bundle for one world of the history: the result is announced in the status line, a refusal shows as an error. */
   const bundleOf = async (entry: RunHistoryEntry) => {
     setProblem(null);
@@ -484,7 +485,7 @@ export function App() {
             <PopupMenu open={runMenuOpen} onOpenChange={setRunMenuOpen} label={t('common.moreActions')} triggerClassName="icon-button" trigger={<Icon name="more" size={18} />}>
               <button role="menuitem" onClick={() => void generateRun()} disabled={generationDisabled}>{t('app.run.randomizeAgain')}</button>
               <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
-              <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setHintTarget({ id: generation.historyId, exportFirst: false }); }}>{t('hints.action.view')}</button>
+              <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) openHints(generation.historyId, false); }}>{t('hints.action.view')}</button>
               {internalQa && <button role="menuitem" disabled={!generation.historyId} onClick={() => { setRunMenuOpen(false); if (generation.historyId) setSolverTarget(generation.historyId); }}>{t('solver.action.view')}</button>}
             </PopupMenu>
           </div>
@@ -505,7 +506,7 @@ export function App() {
             {appliedEntry && <button type="button" className="icon-button" aria-label={copied ? t('common.copied') : t('common.copySeed')} title={copied ? t('common.copied') : t('common.copySeed')} onClick={() => void copySeed(appliedEntry.seedCode)}><Icon name="copy" size={18} /></button>}
             <PopupMenu open={runMenuOpen} onOpenChange={setRunMenuOpen} label={t('common.moreActions')} triggerClassName="icon-button" trigger={<Icon name="more" size={18} />}>
               <button role="menuitem" onClick={() => { setRunMenuOpen(false); setView('transfer'); }}>{t('common.loadSeed')}</button>
-              <button role="menuitem" disabled={!appliedEntry?.hintsAvailable} onClick={() => { setRunMenuOpen(false); if (appliedEntry) setHintTarget({ id: appliedEntry.id, exportFirst: false }); }}>{t('hints.action.view')}</button>
+              <button role="menuitem" disabled={!appliedEntry?.hintsAvailable} onClick={() => { setRunMenuOpen(false); if (appliedEntry) openHints(appliedEntry.id, false); }}>{t('hints.action.view')}</button>
               {/* Internal QA builds only: the backend reports the field at all only then (docs/INTERNAL_QA.md); a normal build renders nothing here. */}
               {appliedEntry?.solverRouteAvailable !== undefined && <button role="menuitem" disabled={!appliedEntry.solverRouteAvailable} title={appliedEntry.solverRouteAvailable ? '' : t('solver.action.unavailable')} onClick={() => { setRunMenuOpen(false); setSolverTarget(appliedEntry.id); }}>{t('solver.action.view')}</button>}
             </PopupMenu>
@@ -534,7 +535,7 @@ export function App() {
       </div>
       {lastRun && <p>{t('app.advanced.internalSeed', { seed: lastRun.masterSeed, profile: lastRun.profile })}</p>}
       {generation?.ok && <p>{t('app.advanced.files', { path: generation.packagePath, count: generation.manifest.files.length })}</p>}
-      <details className="log-panel" onToggle={(event) => setDiagnosticsOpen((event.currentTarget as HTMLDetailsElement).open)}><summary>{t('diagnostics.panel.title')}</summary>{diagnosticsOpen && <DiagnosticsPanel gamePath={config.gamePath} refreshKey={`${lastOperationId ?? ''}|${history.length}|${gameState?.state ?? ''}`} />}</details>
+      <details className="log-panel" onToggle={(event) => setDiagnosticsOpen((event.currentTarget as HTMLDetailsElement).open)}><summary>{t('diagnostics.panel.title')}</summary>{diagnosticsOpen && <DiagnosticsPanel gamePath={config.gamePath} refreshKey={`${lastOperationId ?? ''}|${history.length}|${gameState?.state ?? ''}`} onWorldChanged={refreshHistory} />}</details>
       {devTools && <SmokeTestPanel busy={busy} onCreate={(seed) => { setView('game'); void loadSeed(seed); }} />}
       <pre className="run-logs" aria-label={t('app.advanced.detailsAria')}>{logs.length ? logs.join('\n') : t('app.advanced.nothing')}</pre>
       {plan && (
@@ -581,7 +582,7 @@ export function App() {
                       entries={history} gameState={gameState} busy={busy}
                       onApply={(entry) => void applyPackage(entry.packagePath)} onRegenerate={(entry) => void regenerate(entry)}
                       onCopy={(entry) => void copySeed(entry.seedCode)} onLaunch={() => void launch()}
-                      onDelete={requestDelete} onClear={() => void requestClear('clear')} onRemoveOld={() => void requestClear('old')} onSpoiler={spoilerOf} onHints={(entry, exportFirst) => setHintTarget({ id: entry.id, exportFirst })} onSolverRoute={(entry) => setSolverTarget(entry.id)} onDiagnostics={(entry) => setDiagnosticsTarget(entry.id)} onSupportBundle={(entry) => void bundleOf(entry)}
+                      onDelete={requestDelete} onClear={() => void requestClear('clear')} onRemoveOld={() => void requestClear('old')} onHints={(entry, exportFirst) => openHints(entry.id, exportFirst)} onSolverRoute={(entry) => setSolverTarget(entry.id)} onDiagnostics={(entry) => setDiagnosticsTarget(entry.id)} onSupportBundle={(entry) => void bundleOf(entry)}
                     />
                   </section>
                 </div>
@@ -608,7 +609,8 @@ export function App() {
           {view === 'settings' && <AppSettingsView>{toolsCard}</AppSettingsView>}
           {view === 'about' && <AboutView version={__APP_VERSION__} logo={logo} />}
 
-          {diagnosticsTarget && <DiagnosticsPanel gamePath={config.gamePath} worldId={diagnosticsTarget} onClose={() => setDiagnosticsTarget(null)} />}
+          {diagnosticsTarget && <DiagnosticsPanel gamePath={config.gamePath} worldId={diagnosticsTarget} onClose={() => setDiagnosticsTarget(null)} onWorldChanged={refreshHistory} />}
+          {revealDialog}
           {hintTarget && <HintSheetPanel entryId={hintTarget.id} exportFirst={hintTarget.exportFirst} onClose={() => setHintTarget(null)} />}
           {internalQa && solverTarget && <SolverRoutePanel entryId={solverTarget} onClose={() => setSolverTarget(null)} />}
           {historyNote && <div className="notice" role="status">{historyNote}</div>}

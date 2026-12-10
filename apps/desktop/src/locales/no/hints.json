@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} plassering kunne ikke beskrives og er ikke oppført.",
     "unhintable_other": "{{count}} plasseringer kunne ikke beskrives og er ikke oppført."
   },
-  "noProgression": "Med disse innstillingene ble ingen nøkkel eller annen progresjonsgjenstand flyttet: de ligger der spillet plasserer dem. Velg «Full spoiler» for å se alle plasseringer."
+  "noProgression": "Med disse innstillingene ble ingen nøkkel eller annen progresjonsgjenstand flyttet: de ligger der spillet plasserer dem. Velg «Full spoiler» for å se alle plasseringer.",
+  "tabs": {
+    "label": "Hintkategorier",
+    "items": "Gjenstander",
+    "fog": "Verden / Tåke"
+  },
+  "items": {
+    "disabled": "Randomisering av gjenstander var ikke aktivert for denne verdenen.",
+    "unavailable": "Gjenstandshint er ikke tilgjengelige for denne eldre verdenen."
+  },
+  "fog": {
+    "title": "Verden / Tåke: forbindelser",
+    "intro": "Hvor hver tåkeport eller teleportering i denne verdenen fører. Dette er forbindelsene i verdenen som ble generert.",
+    "modes": {
+      "label": "Visning",
+      "connections": {
+        "name": "Forbindelser",
+        "description": "Hver port og hvor den fører: kildeområde / port til målområde / port."
+      },
+      "areas": {
+        "name": "Områdehint",
+        "description": "Bare hvilket område som fører til hvilket, uten å nevne portene."
+      }
+    },
+    "scope": {
+      "label": "Vis",
+      "randomized": "Randomiserte",
+      "fixed": "Faste",
+      "all": "Alle"
+    },
+    "oneWayOnly": "Bare enveis",
+    "search": "Søk i forbindelser",
+    "searchPlaceholder": "Område eller port (for eksempel Anor Londo, Depths)",
+    "count": "Vist: {{count}}",
+    "empty": "Ingen forbindelser å vise med disse filtrene.",
+    "noMatch": "Ingenting samsvarer med søket.",
+    "disabled": "Randomisering av overganger og tåke var ikke aktivert for denne verdenen.",
+    "unavailable": "Data om tåkeforbindelser er ikke tilgjengelig for denne eldre verdenen. Bruk «Generer filer på nytt» for å opprette den igjen.",
+    "twoWay": "Toveis",
+    "oneWay": "Enveis",
+    "fixedTag": "Fast",
+    "technical": "Tekniske detaljer",
+    "exportNote": "Eksporten inkluderer også forbindelsene for verden / tåke i visningen du valgte."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "INGEN SPOILERE",
+      "SPOILED": "AVSLØRT",
+      "UNKNOWN": "UKJENT"
+    },
+    "firstViewed": "først vist {{when}}",
+    "help": {
+      "UNSPOILED": "Ingen spoilere er avslørt gjennom denne installasjonen av DS1 Multi Randomizer. Dette spores per seedkode på denne installasjonen; det er en tillitsindikator for utfordringsløp, ikke et bevis.",
+      "SPOILED": "Spoilere for denne verdenen er avslørt gjennom denne installasjonen av DS1 Multi Randomizer. Statusen kan ikke angres fra appen.",
+      "UNKNOWN": "Spoilerstatus ukjent: denne verdenen ble laget før sporing av spoilere fantes, eller oppføringen kunne ikke leses. Spoilerhistorikken er ikke tilgjengelig."
+    },
+    "block": {
+      "title": "Spoilerintegritet",
+      "status": "Status",
+      "firstRevealed": "Først avslørt",
+      "revealedThrough": "Avslørt gjennom"
+    },
+    "surface": {
+      "hints": "Hintark",
+      "raw-spoiler": "Rå spoilerlogg",
+      "fog-host-log": "FogHost-logg",
+      "export": "Eksport"
+    },
+    "notRevealed": "Denne verdenen er ikke avslørt ennå. Lukk dette vinduet og bekreft spoilervarselet først.",
+    "dialog": {
+      "title": "Avsløre spoilere?",
+      "reveals": "Dette avslører informasjon om denne randomiserte verdenen.",
+      "permanent": "Når spoilerne er avslørt, blir denne verdenen permanent merket som avslørt i DS1 Multi Randomizer.",
+      "irreversible": "Dette kan ikke angres fra appen.",
+      "confirm": "Avslør spoilere",
+      "cancel": "Avbryt",
+      "failed": "Avsløringen kunne ikke registreres, så ingenting ble vist og ingenting er endret. Prøv igjen."
+    }
+  }
 }

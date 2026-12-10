@@ -102,5 +102,83 @@
     "unhintable_one": "{{count}} colocación no se pudo describir y no aparece en la lista.",
     "unhintable_other": "{{count}} colocaciones no se pudieron describir y no aparecen en la lista."
   },
-  "noProgression": "Con estos ajustes no se movió ninguna llave ni otro objeto de progreso: están donde los pone el juego. Elige “Spoilers completos” para ver todas las colocaciones."
+  "noProgression": "Con estos ajustes no se movió ninguna llave ni otro objeto de progreso: están donde los pone el juego. Elige “Spoilers completos” para ver todas las colocaciones.",
+  "tabs": {
+    "label": "Categorías de pistas",
+    "items": "Objetos",
+    "fog": "Mundo / Niebla"
+  },
+  "items": {
+    "disabled": "La aleatorización de objetos no estaba activada para este mundo.",
+    "unavailable": "Las pistas de objetos no están disponibles para este mundo más antiguo."
+  },
+  "fog": {
+    "title": "Conexiones de mundo / niebla",
+    "intro": "Adónde lleva cada puerta de niebla o teletransporte de este mundo. Estas son las conexiones del mundo que se generó.",
+    "modes": {
+      "label": "Vista",
+      "connections": {
+        "name": "Conexiones",
+        "description": "Cada puerta y adónde lleva: zona / puerta de origen a zona / puerta de destino."
+      },
+      "areas": {
+        "name": "Pistas de zonas",
+        "description": "Solo qué zona lleva a qué zona, sin nombrar las puertas."
+      }
+    },
+    "scope": {
+      "label": "Mostrar",
+      "randomized": "Aleatorizadas",
+      "fixed": "Fijas",
+      "all": "Todas"
+    },
+    "oneWayOnly": "Solo unidireccionales",
+    "search": "Buscar conexiones",
+    "searchPlaceholder": "Zona o puerta (por ejemplo Anor Londo, Depths)",
+    "count": "Mostradas: {{count}}",
+    "empty": "No hay conexiones que mostrar con estos filtros.",
+    "noMatch": "Nada coincide con la búsqueda.",
+    "disabled": "La aleatorización de conexiones y niebla no estaba activada para este mundo.",
+    "unavailable": "Los datos de conexiones de niebla no están disponibles para este mundo más antiguo. Usa “Regenerar archivos” para crearlos de nuevo.",
+    "twoWay": "Bidireccional",
+    "oneWay": "Unidireccional",
+    "fixedTag": "Fija",
+    "technical": "Detalles técnicos",
+    "exportNote": "La exportación también incluye las conexiones de mundo / niebla en la vista que elegiste."
+  },
+  "integrity": {
+    "badge": {
+      "UNSPOILED": "SIN SPOILERS",
+      "SPOILED": "SPOILERS VISTOS",
+      "UNKNOWN": "DESCONOCIDO"
+    },
+    "firstViewed": "visto por primera vez: {{when}}",
+    "help": {
+      "UNSPOILED": "No se ha revelado ningún spoiler a través de esta instalación de DS1 Multi Randomizer. Esto se registra por código de semilla en esta instalación; es un indicador de confianza para partidas de desafío, no una prueba.",
+      "SPOILED": "Se han revelado spoilers de este mundo a través de esta instalación de DS1 Multi Randomizer. Este estado no se puede deshacer desde la aplicación.",
+      "UNKNOWN": "Estado de spoilers desconocido: este mundo se creó antes de que existiera el seguimiento de spoilers, o no se pudo leer su registro. Su historial de spoilers no está disponible."
+    },
+    "block": {
+      "title": "Integridad de spoilers",
+      "status": "Estado",
+      "firstRevealed": "Primera revelación",
+      "revealedThrough": "Revelado a través de"
+    },
+    "surface": {
+      "hints": "Hoja de pistas",
+      "raw-spoiler": "Registro de spoilers en bruto",
+      "fog-host-log": "Registro de FogHost",
+      "export": "Exportación"
+    },
+    "notRevealed": "Este mundo aún no se ha revelado. Cierra esta ventana y confirma primero el aviso de spoilers.",
+    "dialog": {
+      "title": "¿Revelar spoilers?",
+      "reveals": "Esto revelará información sobre este mundo aleatorizado.",
+      "permanent": "Una vez revelado, este mundo quedará marcado de forma permanente como “Spoilers vistos” en DS1 Multi Randomizer.",
+      "irreversible": "Esto no se puede deshacer desde la aplicación.",
+      "confirm": "Revelar spoilers",
+      "cancel": "Cancelar",
+      "failed": "No se pudo registrar la revelación, así que no se mostró nada y nada ha cambiado. Inténtalo de nuevo."
+    }
+  }
 }

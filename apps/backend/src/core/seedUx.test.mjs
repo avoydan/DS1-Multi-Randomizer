@@ -75,10 +75,13 @@ test('Run history is collapsed by default, regenerating does not add history, an
   assert.match(panel, /useState\(false\)/u);
   assert.equal(en('history.title'), 'Run history');
   assert.ok(used(panel, 'history.title'));
-  for (const [key, label] of [['history.viewSettings', 'View settings'], ['history.viewSpoiler', 'View spoiler file'], ['history.regenerate', 'Regenerate files'], ['history.delete', 'Delete from history']]) {
+  for (const [key, label] of [['history.viewSettings', 'View settings'], ['history.regenerate', 'Regenerate files'], ['history.delete', 'Delete from history']]) {
     assert.ok(used(panel, key), key);
     assert.equal(en(key), label);
   }
+  // The raw spoiler file is a diagnostics artifact behind the Spoiler Integrity confirmation; the regular history menu no longer offers it (docs/HINT_SHEET.md).
+  assert.ok(!used(panel, 'history.viewSpoiler'), 'the regular Run History menu must not offer the raw spoiler file');
+  assert.doesNotMatch(panel, /onSpoiler|viewSpoiler|api\.spoiler|historySpoiler/u);
   // The secondary actions of Part J live in the same menu: hints, diagnostics and the support bundle.
   for (const key of ['hints.action.view', 'hints.action.export', 'history.diagnostics', 'support.ui.export']) assert.ok(used(panel, key), key);
   assert.doesNotMatch(panel, /Recreate/u);

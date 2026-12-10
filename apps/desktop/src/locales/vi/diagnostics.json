@@ -62,5 +62,18 @@
     "healthy": "Mọi thứ đều ổn.",
     "lastFailure": "Thao tác gần nhất đã thất bại.",
     "forWorld": "Chẩn đoán của thế giới {{seed}}"
+  },
+  "artifacts": {
+    "title": "Tệp của lần tạo",
+    "intro": "Các tệp kỹ thuật của thế giới này. Manifest của lần tạo không chứa spoiler; nhật ký spoiler thô và nhật ký FogHost có thể tiết lộ vị trí các thứ, nên sẽ hỏi trước.",
+    "view": "Xem",
+    "none": "Không còn tệp nào của lần tạo cho thế giới này.",
+    "unreadable": "Không thể đọc tệp này nữa.",
+    "spoilerTag": "tiết lộ spoiler",
+    "kind": {
+      "run-manifest": "Manifest của lần tạo",
+      "raw-spoiler": "Nhật ký spoiler thô",
+      "fog-host-log": "Nhật ký FogHost"
+    }
   }
 }

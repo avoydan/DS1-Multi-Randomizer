@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Diagnostics, GameStateReport, InstallMode, OperationRecord, OperationSummary, RunHistoryEntry, SigningState } from '@ds1tr/contracts';
 import { DIAGNOSTICS_SCHEMA_VERSION } from '@ds1tr/contracts';
 import type { OperationStore } from './operations.js';
+import { withoutPlacementAreas } from './manifestRedaction.js';
 
 /**
  * The diagnostics model (docs/DIAGNOSTICS.md): one structured, machine-readable description of the application, the game, the current world and the last
@@ -133,6 +134,7 @@ export function buildDiagnostics(input: DiagnosticsInput): Diagnostics {
       status: entry.status,
       createdAt: entry.createdAt,
       runId: runIdOf(entry.packagePath, runRoot),
+      entryId: entry.id,
       pristineSnapshotId: manifest?.pristineSnapshotId ?? null,
       appVersionAtGeneration: manifest?.appVersion ?? null,
       settings: entry.settings,
@@ -143,7 +145,7 @@ export function buildDiagnostics(input: DiagnosticsInput): Diagnostics {
         manifestAvailable: manifest !== null,
       },
       placementValidation: bounded(manifest?.enemyPlacement?.validation ?? null),
-      keyPlacement: manifest?.keyPlacement ? { mode: manifest.keyPlacement.mode ?? null, effectiveMode: manifest.keyPlacement.effectiveMode ?? null, summary: bounded(manifest.keyPlacement.summary) } : null,
+      keyPlacement: manifest?.keyPlacement ? { mode: manifest.keyPlacement.mode ?? null, effectiveMode: manifest.keyPlacement.effectiveMode ?? null, summary: bounded(withoutPlacementAreas(manifest.keyPlacement.summary)) } : null,
       fog: { enabled: entry.settings.fog.enabled, attempts: attempts.length, retries: { combined: failedCombined, fog: fogRetries }, engine: fogEngine },
       attempts: attempts.map(({ combinedAttempt, fogAttempt, result }) => ({ combinedAttempt, fogAttempt, result })),
       enemyPlacementSummary: bounded(manifest?.enemyPlacement?.summary ?? null),
