@@ -62,3 +62,6 @@ A run folder written by an older application (0.41.x and earlier QA builds) may 
 - **Only its own child is stopped, and only while it is running** (its handle has not exited), never by name or by a remembered process id.
 
 Run it sequentially, from a simple process tree, and never while another Electron or packaged application of this project is starting.
+
+**A kept `userData` folder is sensitive.** After an unsuccessful packaged QA run the temporary `userData` folder (`ds1tr-packaged-*` in the system temp folder, named in `run.json` and on the console) is kept on purpose. It can hold the protected installation key, sealed spoiler data and the application logs. Nothing in the repository publishes, bundles or commits it, but do not attach it to an issue, zip it for someone or copy it into the repository; look at it, then delete it by hand. Only the redacted `preserved/` copies in the run folder are meant to be shared.
+
