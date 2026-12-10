@@ -1,3 +1,13 @@
+## 1.1.0 release preparation: 24-language localization (2026-12-10; desktop, backend and contracts 1.1.0; branch `main`; at the time of writing the release commit is local, see the publication entry above once it exists)
+
+Owner decision: the 24-language localization is accepted for public release as **1.1.0**, a feature release. Scope frozen: no language added, no further semantic review, no new feature; the generator profile stays `ds1tr-gen-v7` (no v8) and the language never enters a Seed Code, so every 1.0.0 Seed Code generates the same world.
+
+- **Version:** `package.json`, `apps/desktop`, `apps/backend`, `packages/contracts` and the five matching `package-lock.json` entries are 1.1.0. Artifact names: `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`, `DS1-Multi-Randomizer-1.1.0-Portable-x64.exe`.
+- **Final layout sweep before the bump, one coherent run on the final detector:** all 24 languages × 9 widths (900, 967, 1100, 1266, 1280, 1366, 1447, 1600, 1920 px), every tab and view, run history (Regenerate files, Apply to game, Launch game, retired-profile pill), the generation-failure notice, the three readiness problem states, every popup, the seed pill, compact and wide header: **0 issues, 0 missing glyphs in every language** (`.workspace/qa/i18n-rc/final1`; HEAD `354b97d`). The seed pill truncates by design (full code in the tooltip and the copy button); see `docs/I18N.md` section 14 for what each language shows.
+- **Documentation:** `docs/release-notes/v1.1.0.md` (new), README (1.1.0, 24 languages, automatic language detection, link to the latest release; offline, unsigned and verification sections unchanged).
+- **Quality wording:** *AI-translated with semantic and UI QA*; not all translations were reviewed by native speakers. Known minor risks (sv, fi, vi, es, pt-PT, nl, no) are listed in `docs/I18N.md` sections 12 to 14 and do not block the release.
+- **Package hashes, the CI run, the tag and the publication check are recorded in a later commit** (recording them here would change the commit the packages are built from).
+
 ## 1.1.0 localization release-candidate pass (2026-12-10; branch `main` after the published 1.0.0; local commits only, nothing pushed, tagged or published; no version bump, 1.1.0 is a separate decision of the owner)
 
 The last localization cleanup before 1.1.0; scope is frozen afterwards. No language added, no key added or removed (1048 base keys per language), no new translation round. Details, method and open risks: `docs/I18N.md` section 14.
