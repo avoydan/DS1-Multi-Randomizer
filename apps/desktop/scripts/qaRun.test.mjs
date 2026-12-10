@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  LOCK_FILE_NAME, acquireRunLock, appendResultLine, createRunRecord, finishRunRecord, newRunId, preserveLogs, redactLog, refusalMessage,
+  LOCK_FILE_NAME, acquireRunLock, appendResultLine, createRunRecord, describeKeyInspection, finishRunRecord, inspectKeyFile, newRunId, preserveLogs, redactLog, refusalMessage,
 } from './qaRun.mjs';
 
 const temporary = async () => mkdtemp(path.join(os.tmpdir(), 'ds1tr-qarun-test-'));
@@ -151,3 +151,55 @@ test('the QA script takes the lock before it creates anything, keeps logs before
   assert.match(text, /child\.exitCode !== null \|\| child\.signalCode !== null/u, 'a child that has exited is never killed by its (reusable) process id');
   assert.doesNotMatch(text, /Get-Process|Stop-Process|taskkill \/IM|process\.kill\(/u, 'no kill by name or by a remembered process id');
 });
+
+test('the key-file inspection tells a present, an empty, a missing and a locked file apart, and never waits for a file that is not there', async () => {
+  const root = await temporary();
+  try {
+    const file = path.join(root, 'keys', 'installation-key.json');
+    let pauses = 0;
+    const pause = async () => { pauses += 1; };
+    // Missing: reported at once (no retry), with what the folder holds (a leftover temporary file would show here).
+    await mkdir(path.dirname(file));
+    await writeFile(`${file}.4242.ab12cd34.tmp`, '');
+    const missing = await inspectKeyFile(file, { pause });
+    assert.deepEqual([missing.status, missing.code, missing.attempts, pauses], ['missing', 'ENOENT', 1, 0]);
+    assert.match(describeKeyInspection(missing), /MISSING \(ENOENT\).*installation-key\.json\.4242\.ab12cd34\.tmp/u);
+    // Empty: a file that exists with no bytes is not "0 bytes" of something that was not there.
+    await writeFile(file, '');
+    const empty = await inspectKeyFile(file, { pause });
+    assert.deepEqual([empty.status, empty.bytes, empty.attempts, pauses], ['empty', 0, 1, 0]);
+    assert.match(describeKeyInspection(empty), /EXISTS but is EMPTY/u);
+    // Present: the text is returned for the caller's own check; the description carries only the size.
+    await writeFile(file, '{"protection":"electron-safeStorage"}\n');
+    const present = await inspectKeyFile(file, { pause });
+    assert.deepEqual([present.status, present.bytes, present.sharingErrors], ['present', 38, []]);
+    assert.equal(describeKeyInspection(present), '38 bytes');
+    assert.ok(!describeKeyInspection(present).includes('safeStorage'));
+    assert.equal(pauses, 0);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('only a sharing violation is retried (bounded), every error seen is reported even after a recovery, and any other error is a verdict', async () => {
+  const lock = (code) => Object.assign(new Error(code), { code });
+  let calls = 0;
+  let pauses = 0;
+  const flaky = async () => { calls += 1; if (calls <= 2) throw lock('EBUSY'); return 'wrapped'; };
+  const recovered = await inspectKeyFile('x', { read: flaky, pause: async () => { pauses += 1; }, attempts: 10 });
+  assert.deepEqual([recovered.status, recovered.attempts, recovered.sharingErrors, pauses], ['present', 3, ['EBUSY', 'EBUSY'], 2]);
+  assert.match(describeKeyInspection(recovered), /2 sharing error\(s\).*EBUSY/u, 'a recovery is not hidden');
+  calls = 0;
+  const stuck = await inspectKeyFile('x', { read: async () => { calls += 1; throw lock('EPERM'); }, pause: async () => undefined, attempts: 4 });
+  assert.deepEqual([stuck.status, stuck.code, calls], ['unreadable', 'EPERM', 4]);
+  assert.match(describeKeyInspection(stuck), /could not be read: EPERM after 4 attempt/u);
+  calls = 0;
+  const other = await inspectKeyFile('x', { read: async () => { calls += 1; throw lock('EIO'); }, pause: async () => { throw new Error('must not wait'); } });
+  assert.deepEqual([other.status, other.code, calls], ['unreadable', 'EIO', 1]);
+});
+
+test('the packaged QA reads the key file through the inspection, with no swallowed error and no fixed wait', async () => {
+  const script = await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'packagedStorageQa.mjs'), 'utf8');
+  assert.match(script, /await inspectKeyFile\(keyFile\)/u);
+  assert.match(script, /status === 'present'/u, 'the assertion still requires a present, wrapped key');
+  assert.doesNotMatch(script, /readFile\(keyFile, 'utf8'\)\.catch\(\(\) => ''\)/u);
+});
+

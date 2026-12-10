@@ -53,6 +53,33 @@ test('a key that cannot be opened is kept aside and replaced LOUDLY (state "repl
   } finally { await d.cleanup(); }
 });
 
+test('an EMPTY key file (a write that never completed, a damaged disk) is not a key: it is kept aside and replaced loudly, and a temporary file left by an interrupted write changes nothing', async () => {
+  const d = await directory();
+  try {
+    await mkdir(path.dirname(d.file), { recursive: true });
+    // An interrupted write: the temporary file is all that exists. The final name is only ever made by a rename AFTER the data was written and flushed, so there is no key yet.
+    await writeFile(`${d.file}.4242.ab12cd34.tmp`, '{"format":"ds1tr-installation-key","vers');
+    const afterInterrupted = await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file });
+    assert.equal(afterInterrupted.state, 'new');
+    assert.ok(JSON.parse(await readFile(d.file, 'utf8')).wrapped, 'the final file is whole');
+    // An empty final file (never produced by this code, but a disk can): not a key, and not silently "clean".
+    await writeFile(d.file, '');
+    const afterEmpty = await prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file });
+    assert.equal(afterEmpty.state, 'replaced');
+    assert.ok(!afterEmpty.key.equals(afterInterrupted.key));
+    const names = await readdir(path.dirname(d.file));
+    assert.ok(names.some((name) => name.includes('.unreadable-')), 'the empty file is kept as evidence');
+    assert.ok(names.includes('installation-key.json.4242.ab12cd34.tmp'), 'the leftover of the interrupted write is not deleted either');
+    // While a write is in progress the final name never shows partial content: a reader sees the old key or the new one, never half.
+    await rm(d.file);
+    const reads = [];
+    const racing = prepareInstallationKey({ safeStorage: fakeStorage(), keyFile: d.file });
+    for (let i = 0; i < 50; i += 1) reads.push(readFile(d.file, 'utf8').then((text) => text, () => null));
+    await racing;
+    for (const text of await Promise.all(reads)) if (text !== null) assert.ok(text.length > 100 && JSON.parse(text).format === 'ds1tr-installation-key', 'a reader never sees a partial file');
+  } finally { await d.cleanup(); }
+});
+
 test('without DPAPI there is no key at all (and no file): nothing is sealed, and nothing falls back to a weaker protection', async () => {
   const d = await directory();
   try {

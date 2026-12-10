@@ -10,7 +10,7 @@
 //   * existing run folders and diagnostic material are never deleted by this code.
 import { randomBytes } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
-import { mkdir, open, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, open, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export const LOCK_FILE_NAME = 'packaged-qa.lock';
@@ -141,3 +141,44 @@ export async function preserveLogs(userData, folder, files = PRESERVED_LOGS) {
   }
   return { saved, skipped };
 }
+
+/** Errors that mean "another program has the file open right now" (a scanner, an indexer). The only ones worth a retry; everything else is a verdict. */
+const SHARING_CODES = new Set(['EBUSY', 'EPERM', 'EACCES']);
+const defaultPause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Reads the installation key file of a run and says EXACTLY what it found: present, missing, empty or unreadable (with the error code). The application makes this file, writes it atomically and
+ * reads it back BEFORE it starts the backend (electron/spoilerKey.ts, main.ts), and a test only gets to this point after the backend is listening, so a file that is missing or empty here is a
+ * finding, never something to wait for: it is reported at once. Only a sharing violation is retried (bounded) and every error seen is returned, even when a later attempt succeeded.
+ * An earlier version swallowed every error and printed "0 bytes" for a missing, an empty and a locked file alike.
+ */
+export async function inspectKeyFile(file, { attempts = 10, delayMs = 500, pause = defaultPause, read = readFile } = {}) {
+  const sharingErrors = [];
+  let lastCode = null;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const text = await read(file, 'utf8');
+      const info = await stat(file).catch(() => null);
+      const base = { bytes: Buffer.byteLength(text), text, attempts: attempt, sharingErrors, modified: info ? info.mtime.toISOString() : null };
+      return text.length === 0 ? { ...base, status: 'empty' } : { ...base, status: 'present' };
+    } catch (error) {
+      const code = error && error.code ? String(error.code) : 'ERROR';
+      lastCode = code;
+      if (code === 'ENOENT') return { status: 'missing', code, bytes: 0, text: '', attempts: attempt, sharingErrors, siblings: await readdir(path.dirname(file)).catch(() => null) };
+      if (!SHARING_CODES.has(code)) return { status: 'unreadable', code, bytes: 0, text: '', attempts: attempt, sharingErrors };
+      sharingErrors.push(code);
+      if (attempt < attempts) await pause(delayMs);
+    }
+  }
+  return { status: 'unreadable', code: lastCode, bytes: 0, text: '', attempts, sharingErrors };
+}
+
+/** One line for a result log. Never contains the file's text. */
+export function describeKeyInspection(result) {
+  const lock = result.sharingErrors.length ? `, ${result.sharingErrors.length} sharing error(s) on the way: ${[...new Set(result.sharingErrors)].join('/')}` : '';
+  if (result.status === 'present') return `${result.bytes} bytes${lock}`;
+  if (result.status === 'empty') return `the file EXISTS but is EMPTY (0 bytes, modified ${result.modified})${lock}`;
+  if (result.status === 'missing') return `the file is MISSING (ENOENT); the folder holds: ${result.siblings ? (result.siblings.join(', ') || 'nothing') : 'unknown (no such folder)'}`;
+  return `the file could not be read: ${result.code} after ${result.attempts} attempt(s)${lock}`;
+}
+

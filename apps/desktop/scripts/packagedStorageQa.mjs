@@ -14,7 +14,7 @@ import { cp, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { acquireRunLock, appendResultLine, createRunRecord, finishRunRecord, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
+import { acquireRunLock, appendResultLine, createRunRecord, describeKeyInspection, finishRunRecord, inspectKeyFile, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..', '..', '..');
@@ -137,9 +137,10 @@ try {
   let call = api(connection);
   check('the packaged application started and exposes its backend', connection.apiBase.startsWith('http://127.0.0.1:'));
   const keyFile = path.join(userData, 'keys', 'installation-key.json');
-  let keyText = '';
-  for (let attempt = 0; attempt < 10 && keyText === ''; attempt += 1) { keyText = await readFile(keyFile, 'utf8').catch(() => ''); if (keyText === '') await sleep(500); }
-  check('the installation key file exists and holds only a DPAPI-wrapped key', /electron-safeStorage/u.test(keyText) && !/"key"/u.test(keyText), `${keyText.length} bytes`);
+  // The application writes the key file and reads it back BEFORE it starts the backend, and this point is reached only after the backend is listening: no waiting for the file. What was found is reported as it is.
+  const keyInspection = await inspectKeyFile(keyFile);
+  const keyText = keyInspection.text;
+  check('the installation key file exists and holds only a DPAPI-wrapped key', keyInspection.status === 'present' && /electron-safeStorage/u.test(keyText) && !/"key"/u.test(keyText), describeKeyInspection(keyInspection));
   const capabilities = await (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token } })).json();
   check('a public build has no Internal QA', capabilities.internalQa === false, JSON.stringify(capabilities));
 
