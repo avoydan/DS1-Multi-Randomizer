@@ -22,6 +22,9 @@ type Integrity = { status: 'UNSPOILED' | 'SPOILED' | 'UNKNOWN'; firstViewedAt: s
 const startStatus = (query.get('integrity') ?? 'unspoiled').toUpperCase() as Integrity['status'];
 const fogHints = query.get('fog') ?? 'available';
 const itemsOff = query.get('items') === 'off';
+// ?storage=degraded|unavailable shows the protected storage notice of Run history; ?hints=unreadable makes the sealed data unreadable after the reveal.
+const storageNotice = query.get('storage') ?? 'ready';
+const hintsUnreadable = query.get('hints') === 'unreadable';
 let integrity: Integrity = startStatus === 'SPOILED' ? { status: 'SPOILED', firstViewedAt: '2026-12-09T20:15:00.000Z', lastViewedAt: '2026-12-09T20:15:00.000Z', firstSurface: 'hints' } : { status: startStatus, firstViewedAt: null, lastViewedAt: null, firstSurface: null };
 const gate = (area: string, id: string | null, text: string | null) => ({ area, id, text });
 const fogConnections = [
@@ -87,13 +90,13 @@ function generateStream(): Response {
 }
 const readBody = (init?: RequestInit): { id?: string; kind?: string; surface?: string } => { try { return typeof init?.body === 'string' ? JSON.parse(init.body) : {}; } catch { return {}; } };
 const handlers: Record<string, (body: { id?: string; kind?: string; surface?: string }) => unknown> = {
-  '/history/list': () => ({ entries: (phase === 'applied' || historyFiles) ? [{ ...entry, packageExists: phase === 'applied' ? historyFiles : true, fogHints, spoilerIntegrity: integrity }] : [] }),
+  '/history/list': () => ({ entries: (phase === 'applied' || historyFiles) ? [{ ...entry, packageExists: phase === 'applied' ? historyFiles : true, fogHints, spoilerIntegrity: integrity }] : [], spoilerStorage: storageNotice }),
   '/spoiler/reveal': (body) => {
     const now = '2026-12-10T08:00:00.000Z';
     integrity = integrity.status === 'SPOILED' ? { ...integrity, lastViewedAt: now } : { status: 'SPOILED', firstViewedAt: now, lastViewedAt: now, firstSurface: body.surface ?? 'hints' };
     return { ok: true, integrity };
   },
-  '/hints/get': () => integrity.status !== 'SPOILED' ? { ok: false, code: 'SPOILER_NOT_REVEALED' } : { ok: true, document: hintDocument, itemsState: itemsOff ? 'disabled' : 'available', fog: fogHints === 'available' ? fogDocument : null, fogState: fogHints },
+  '/hints/get': () => integrity.status !== 'SPOILED' ? { ok: false, code: 'SPOILER_NOT_REVEALED' } : hintsUnreadable ? { ok: false, code: 'SPOILER_DATA_UNREADABLE' } : { ok: true, document: hintDocument, itemsState: itemsOff ? 'disabled' : 'available', fog: fogHints === 'available' ? fogDocument : null, fogState: fogHints },
   '/diagnostics': () => ({ ok: true, diagnostics: {
     format: 'ds1tr-diagnostics', schemaVersion: 1, generatedAt: '2026-12-10T08:00:00.000Z',
     application: { desktopVersion: '1.1.0', backendVersion: '1.1.0', contractsVersion: '1.1.0', generationProfile: 'ds1tr-gen-v7', engines: { combinedRandomizer: '1', foghostProject: '1', foghostHost: '0.7.3', fogModCommit: 'abc', worldDataId: 'x' }, commit: null, installMode: 'development', language: 'en', platform: { os: 'win32', arch: 'x64', node: '24' } },
@@ -103,7 +106,7 @@ const handlers: Record<string, (body: { id?: string; kind?: string; surface?: st
     release: { signing: 'unsigned', artifactVersion: null, mode: 'development', builtAt: null }, history: { entries: 1 },
   } }),
   '/history/artifacts': () => ({ ok: true, spoilerIntegrity: integrity, artifacts: [{ kind: 'run-manifest', available: true, spoiler: false }, { kind: 'raw-spoiler', available: true, spoiler: true }, { kind: 'fog-host-log', available: fogHints === 'available', spoiler: true }] }),
-  '/history/artifact': (body) => body.kind !== 'run-manifest' && integrity.status !== 'SPOILED' ? { ok: false, code: 'SPOILER_NOT_REVEALED' } : { ok: true, text: body.kind === 'run-manifest' ? '{ "preview": "run manifest" }' : 'preview artifact text' },
+  '/history/artifact': (body) => body.kind !== 'run-manifest' && integrity.status !== 'SPOILED' ? { ok: false, code: 'SPOILER_NOT_REVEALED' } : body.kind !== 'run-manifest' && hintsUnreadable ? { ok: false, code: 'SPOILER_DATA_UNREADABLE' } : { ok: true, text: body.kind === 'run-manifest' ? '{ "preview": "run manifest" }' : 'preview artifact text' },
 };
 const realFetch = window.fetch.bind(window);
 window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {

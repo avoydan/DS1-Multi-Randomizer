@@ -20,6 +20,8 @@ What stays in every build: the **solvability check itself** (every area is reach
 
 **The public Fog connection list is not the Solver Route.** The *World / Fog* tab of the Hint Sheet (`docs/HINT_SHEET.md`, section 7) lists the connections of the final accepted graph, gate to gate, in every build. It is written by FogHost from the graph object after the validators accepted it, carries no route, order, cost, predecessor, reachability or witness, and is **not** behind this switch. The Solver Route, the Solver Witness and FogMod's route listing stay internal exactly as in the table above; nothing in the Hint Sheet, Diagnostics or the support bundle can show them in a public build.
 
+**Protected storage is not Internal QA.** Sealing the Hint Sheet data, the raw spoiler and the FogHost logs (`docs/HINT_SHEET.md`, section 11) applies to every build. The plaintext solver files of an internal QA build are the only readable route material and stay as described above; a public build never writes them.
+
 ## What does not change
 
 The mode only decides whether route diagnostics are produced and shown. For one Seed Code a public and an internal build generate **the same world**: same Seed Code, same Fog topology, same package, same replay. The accepting search (`StartReachabilityValidator.Validate` with its observer) runs in both; only the writing of the witness and the console listing is conditional. This is checked by the golden fixtures (V1-V7 verify with and without the switch) and by `tools/fog-host/tests` (`internal QA: a host run writes no route listing unless enabled, and the same files either way`).

@@ -42,6 +42,10 @@ The Electron renderer is sandboxed, has context isolation enabled, and has no No
 
 The local backend API listens on `127.0.0.1` on a random port and checks a per-session token. It is not exposed to other computers on the network.
 
+## Spoiler data on disk
+
+The files that tell where things are (the Hint Sheet data, the Fog connection list, the raw spoiler and the FogHost logs) are **encrypted at rest** with AES-256-GCM. Each installation makes its own random key, protected by Windows DPAPI for the current Windows user (Electron `safeStorage`); it is never shipped, shared, derived from a Seed Code or sent anywhere, and the application needs no server for it. The data is decrypted in memory only when you confirm the spoiler warning, and the decrypted copy is not written back to disk. If DPAPI is unavailable or the key cannot be opened (for example a Portable copy moved to another computer or Windows account), the data is **unavailable** instead of being stored in the clear, and worlds show UNKNOWN. This is a reasonable local protection against reading files by accident or with a text editor. It is not DRM or anti-cheat and protects against neither a modified application, nor someone with access to your Windows account, nor restoring an older copy of the application data. Details: [Hint sheet, section 11](HINT_SHEET.md).
+
 ## Releases and verification
 
 Public releases are currently **unsigned**. A valid SHA-256 match proves that a file matches the published checksum; it does not prove who built it or certify that it is safe. The release manifest and `SHA256SUMS.txt` are published beside the files. Follow [the verification instructions](ANTIVIRUS_FALSE_POSITIVES.md) and do not disable security software or add exclusions.

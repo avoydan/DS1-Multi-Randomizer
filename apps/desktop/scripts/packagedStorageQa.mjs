@@ -3,7 +3,7 @@
 // deleted and cleared. The renderer is asked for the backend address and token through CDP (the same `window.desktop.connection()` the interface uses); everything else is the real API.
 // Nothing is published or installed; the user data folder is a temporary one (`--user-data-dir`), never the real application data.
 //
-// Usage: DS1TR_GOLDEN_GAME_SOURCE=<clean game copy> node apps/desktop/scripts/packagedStorageQa.mjs [<path to the unpacked app folder>]
+// Usage: DS1TR_GOLDEN_GAME_SOURCE=<clean game copy> node apps/desktop/scripts/packagedStorageQa.mjs [<the unpacked app folder, or the Portable executable>]
 import { spawn } from 'node:child_process';
 import { cp, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
@@ -26,8 +26,8 @@ const userData = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-'));
 const gameCopy = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-game-'));
 await cp(path.join(source, executableName), path.join(gameCopy, executableName));
 for (const managed of managedRoots) await cp(path.join(source, ...managed.split('/')), path.join(gameCopy, ...managed.split('/')), { recursive: true });
-const exe = (await readdir(unpacked)).find((name) => /\.exe$/iu.test(name) && !/uninstall|elevate/iu.test(name));
-const executable = path.join(unpacked, exe);
+// A folder (win-unpacked) or the path of a single executable (the Portable build).
+const executable = /\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (await readdir(unpacked)).find((name) => /\.exe$/iu.test(name) && !/uninstall|elevate/iu.test(name)));
 const debugPort = 9333 + Math.floor(Math.random() * 400);
 
 async function launch() {
@@ -60,6 +60,10 @@ async function stop(child) {
 
 const api = (connection) => async (route, body = {}) => (await fetch(`${connection.apiBase}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-DS1TR-Token': connection.token }, body: JSON.stringify(body) })).json();
 
+let skippedLocked = 0;
+/** Chromium keeps a few files locked while the application runs; they are counted, not hidden. */
+const readSafely = async (file) => { try { return (await readFile(file)).toString('latin1'); } catch { skippedLocked += 1; return ''; } };
+
 async function walk(directory) {
   const out = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) { const full = path.join(directory, entry.name); if (entry.isDirectory()) out.push(...await walk(full)); else out.push(full); }
@@ -72,7 +76,8 @@ try {
   let call = api(connection);
   check('the packaged application started and exposes its backend', connection.apiBase.startsWith('http://127.0.0.1:'));
   const keyFile = path.join(userData, 'keys', 'installation-key.json');
-  const keyText = await readFile(keyFile, 'utf8').catch(() => '');
+  let keyText = '';
+  for (let attempt = 0; attempt < 10 && keyText === ''; attempt += 1) { keyText = await readFile(keyFile, 'utf8').catch(() => ''); if (keyText === '') await sleep(500); }
   check('the installation key file exists and holds only a DPAPI-wrapped key', /electron-safeStorage/u.test(keyText) && !/"key"/u.test(keyText), `${keyText.length} bytes`);
   const capabilities = await (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token } })).json();
   check('a public build has no Internal QA', capabilities.internalQa === false, JSON.stringify(capabilities));
@@ -96,10 +101,10 @@ try {
   const listing = (await walk(userData)).filter((file) => !GAME.test(file) && !file.includes(`${path.sep}installs${path.sep}`) && !file.includes(`${path.sep}world-data${path.sep}`));
   const hits = [];
   for (const file of listing) {
-    const text = (await readFile(file)).toString('latin1');
+    const text = await readSafely(file);
     if (/"randomizedLocation"|"placements"\s*:\s*\{\s*"(items|gifts|shops|enemyDrops|bossRewards)"|keyAreas|"twoWay"|=== GLOBAL ITEM|ITEM AND BOSS LOCATIONS|"ds1tr-hint-data"|"ds1tr-fog-connections"/u.test(text)) hits.push(path.relative(userData, file));
   }
-  check('no spoiler-bearing plaintext in the user data folder before the reveal', hits.length === 0, hits.join(', '));
+  check('no spoiler-bearing plaintext in the user data folder before the reveal', hits.length === 0, `${listing.length} files scanned, ${skippedLocked} locked Chromium files skipped${hits.length ? `: ${hits.join(', ')}` : ''}`);
   const names = (await walk(stateRoot)).map((file) => path.basename(file));
   check('the sealed artifacts exist', ['hints.enc', 'fog-connections.enc', 'spoiler.enc', 'foghost.log.enc', 'spoiler-integrity.enc'].every((name) => names.includes(name)), names.filter((name) => name.endsWith('.enc')).join(','));
   check('no plaintext reports remain', !names.some((name) => ['hints.json', 'randomizer.json', 'spoiler.txt', 'cheat-locations.txt', 'fog-connections.json', 'foghost.log', 'spoiler-integrity.json'].includes(name)));
@@ -116,7 +121,7 @@ try {
   check('the FogHost log is decrypted', hostLog.ok);
   const afterReveal = (await walk(userData)).filter((file) => !GAME.test(file) && !file.includes(`${path.sep}installs${path.sep}`) && !file.includes(`${path.sep}world-data${path.sep}`));
   const newHits = [];
-  for (const file of afterReveal) { const text = (await readFile(file)).toString('latin1'); if (/"randomizedLocation"|"placements"\s*:\s*\{\s*"(items|gifts|shops|enemyDrops|bossRewards)"|keyAreas|"twoWay"|=== GLOBAL ITEM|"ds1tr-hint-data"/u.test(text)) newHits.push(path.relative(userData, file)); }
+  for (const file of afterReveal) { const text = await readSafely(file); if (/"randomizedLocation"|"placements"\s*:\s*\{\s*"(items|gifts|shops|enemyDrops|bossRewards)"|keyAreas|"twoWay"|=== GLOBAL ITEM|"ds1tr-hint-data"/u.test(text)) newHits.push(path.relative(userData, file)); }
   check('revealing wrote no plaintext copy', newHits.length === 0, newHits.join(', '));
 
   // Restart: the DPAPI key survives, the status and the first-view time persist, the data decrypts again.
