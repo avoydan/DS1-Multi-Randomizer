@@ -5,8 +5,8 @@ import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView
  * What the Challenge Overlay card shows, as pure functions (docs/CHALLENGE_OVERLAY.md). No clock, no file and no process is read here: the caller passes the time and the world.
  */
 
-/** A world fetched from the backend is trusted for this long. Past it the card says "unavailable": a status is never left standing without being checked again. */
-export const WORLD_TTL_MS = 3 * 60 * 1000;
+/** How long an answer is trusted when no newer one arrives: 1.5 refresh intervals, so a missed refresh (never a failed one: that shows "unavailable" at once) cannot leave an old status up for long. */
+export const WORLD_TTL_MS = 90 * 1000;
 /** The watermark pattern changes every bucket. */
 export const WATERMARK_BUCKET_MS = 60 * 1000;
 /** The longest Seed Code the full card shows (real codes are about 150 characters; seven wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */

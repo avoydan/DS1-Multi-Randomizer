@@ -37,12 +37,17 @@ export function createOverlayWindow(options: OverlayWindowOptions): OverlayWindo
   win.webContents.session.setSpellCheckerEnabled(false);
   let loaded = false;
   let pending: ChallengeOverlayView | null = null;
+  let pendingLanguage: string | null = null;
   const draw = (view: ChallengeOverlayView): void => {
     if (win.isDestroyed()) return;
     win.webContents.setZoomFactor(view.scale);
     win.webContents.send('overlay:view', view);
   };
-  win.webContents.once('did-finish-load', () => { loaded = true; if (pending) { draw(pending); pending = null; } });
+  win.webContents.once('did-finish-load', () => {
+    loaded = true;
+    if (pendingLanguage) { win.webContents.send('overlay:language', pendingLanguage); pendingLanguage = null; }
+    if (pending) { draw(pending); pending = null; }
+  });
   const language = encodeURIComponent(options.language);
   if (options.packaged) void win.loadFile(path.join(options.currentDirectory, '..', 'dist', 'index.html'), { query: { overlay: '1', lang: options.language } });
   else void win.loadURL(`${options.developmentUrl}${options.developmentUrl.includes('?') ? '&' : '?'}overlay=1&lang=${language}`);
@@ -57,5 +62,9 @@ export function createOverlayWindow(options: OverlayWindowOptions): OverlayWindo
     showInactive(): void { if (!win.isDestroyed() && !win.isVisible()) win.showInactive(); },
     hide(): void { if (!win.isDestroyed() && win.isVisible()) win.hide(); },
     destroy(): void { if (!win.isDestroyed()) win.destroy(); },
+    setLanguage(language: string): void {
+      if (win.isDestroyed()) return;
+      if (loaded) win.webContents.send('overlay:language', language); else pendingLanguage = language;
+    },
   };
 }

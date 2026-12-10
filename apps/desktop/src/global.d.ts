@@ -10,7 +10,7 @@ declare global {
 
   interface Window {
     /** Present only in the overlay window: the one-way channel that delivers the card to draw. */
-    overlayHost?: { onView(listener: (view: ChallengeOverlayView) => void): () => void };
+    overlayHost?: { onView(listener: (view: ChallengeOverlayView) => void): () => void; onLanguage(listener: (language: string) => void): () => void };
     desktop?: {
       selectGameDirectory(): Promise<string | null>;
       rememberGamePath(gamePath: string): Promise<boolean>;
