@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ErrorNotice, useProblemText, type ErrorInfo } from './ErrorNotice';
@@ -130,8 +130,18 @@ export function App() {
   // The transient status message is text in one language: drop it when the language changes (the plan preview is data and is re-rendered).
   useEffect(() => { setMessage(''); }, [i18n.language]);
 
+  const gamePathRef = useRef(config.gamePath);
+  gamePathRef.current = config.gamePath;
+  // The overlay (main process) asks for the applied world; the answer comes from this window's own loopback client. A failure is an "error" answer, never a guess.
+  useEffect(() => window.desktop?.overlay?.onWorldRequest((request) => {
+    void api.overlayAppliedWorld(request.gamePath)
+      .then((result) => window.desktop?.overlay?.answerWorld(request.id, result))
+      .catch(() => window.desktop?.overlay?.answerWorld(request.id, { ok: false, reason: 'error' }));
+  }), []);
   const refreshHistory = useCallback(async () => {
     try { const listed = await api.history(); setHistory(listed.entries); setSpoilerStorage(listed.spoilerStorage ?? 'ready'); } catch { /* the list is a convenience */ }
+    // Apply, Restore and a reveal all end here: tell the overlay (a no-op while it is off) to look at the applied world again.
+    window.desktop?.overlay?.worldChanged(gamePathRef.current);
   }, []);
 
   // The Hint Sheet shows where things are, so the first time it is opened for a world the person is asked first (docs/HINT_SHEET.md, "Spoiler Integrity"); the history is refreshed afterwards so the badge is current.

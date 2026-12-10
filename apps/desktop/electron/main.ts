@@ -1,7 +1,7 @@
 import { backendContext, executableSha256, extendedDiagnostics, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
 import { breadcrumb, heartbeatPlan, markStartComplete, stage, startHeartbeat } from './startupLog.js';
-import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, session, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, screen, session, shell, Tray, type IpcMainInvokeEvent } from 'electron';
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
@@ -15,6 +15,14 @@ import { isDevToolsShortcut, parseRuntimeBuildInfo, type BuildChannel, type Buil
 import { handleWindowOpenRequest, isAllowedRendererNavigation } from './windowSecurity.js';
 import { createGameDirectoryPicker } from './gameDirectoryDialog.js';
 import { describeKeyState, keyFileOf, keyMessage, prepareInstallationKey, type InstallationKey } from './spoilerKey.js';
+import type { AppliedWorldResult } from '@ds1tr/contracts';
+import { ChallengeOverlayController } from './challengeOverlayController.js';
+import { realOverlayTimers } from './challengeOverlayTimers.js';
+import { createOverlayWindow } from './challengeOverlayWindow.js';
+import { applyOverlayChange, normalizeOverlaySettings } from './challengeOverlaySettings.js';
+import { parseAppliedWorldResult, previewView } from './challengeOverlayModel.js';
+import { noGameWindowTracker } from './gameWindowTracker.js';
+import { shouldHideToTray, trayWanted } from './trayPolicy.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -231,6 +239,8 @@ async function createWindow(): Promise<void> {
   win.webContents.on('will-redirect', (event, url, _isInPlace, isMainFrame) => {
     if (isMainFrame && !isAllowedRendererNavigation(url, allowedRendererUrl)) event.preventDefault();
   });
+  // With the optional tray on, closing the window only hides the application; the tray menu's Quit (or any other quit) ends it completely.
+  win.on('close', (event) => { if (shouldHideToTray({ trayExists: tray !== null, quitting })) { event.preventDefault(); win.hide(); } });
   win.on('closed', () => { if (mainWindow === win) mainWindow = null; });
   win.webContents.on('did-finish-load', () => breadcrumb('RENDERER_READY', 'INFO'));
   win.webContents.on('render-process-gone', (_event, details) => breadcrumb('RENDERER_GONE', 'FAIL', { reason: details.reason, exitCode: details.exitCode }));
@@ -295,7 +305,7 @@ ipcMain.handle('runtime:connection', () => ({
   gamePath: settings.gamePath ?? '',
 }));
 // The settings bridge is a narrow surface: only the main window may call it and nothing takes a path or an address.
-const fromMainWindow = (event: IpcMainInvokeEvent): boolean => mainWindow !== null && event.sender === mainWindow.webContents;
+const fromMainWindow = (event: { sender: unknown }): boolean => mainWindow !== null && event.sender === mainWindow.webContents;
 ipcMain.handle('game-conveniences:get-skill-issue-mode', (event) => fromMainWindow(event) && settings.skillIssueMode === true);
 ipcMain.handle('game-conveniences:set-skill-issue-mode', async (event, enabled: unknown) => {
   if (!fromMainWindow(event) || typeof enabled !== 'boolean') return false;
@@ -312,6 +322,88 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
   },
   exists: (target) => access(target).then(() => true, () => false),
 }));
+
+// ---- Challenge Overlay (docs/CHALLENGE_OVERLAY.md) -----------------------------------------------------------------------------------------------------------------------------------------
+// Off by default. With it off there is no overlay window, no window tracker and no timer. The controller is created idle and is only configured after the backend is ready and the main window is
+// shown. Following the game window needs a GameWindowTracker; this build has none (`noGameWindowTracker`), so the overlay cannot be switched on here and never appears over the game.
+let tray: Tray | null = null;
+/** The game folder the interface last reported with an Apply, Restore or reveal (the backend's applied-world answer is about this installation). */
+let overlayGamePath = '';
+const gameWindowTracker = noGameWindowTracker;
+const overlaySettings = () => normalizeOverlaySettings(settings.challengeOverlay);
+
+/**
+ * The applied world is read from the backend by the interface's own loopback client (the only code that calls fetch, docs/OFFLINE.md): the main process asks the main window and checks the answer.
+ * No answer in time (no window, no backend, a hidden or busy interface) is an error answer, and the card then says "unavailable".
+ */
+const pendingWorldRequests = new Map<number, (result: AppliedWorldResult) => void>();
+let worldRequestId = 0;
+function fetchAppliedWorld(): Promise<AppliedWorldResult> {
+  const gamePath = overlayGamePath || settings.gamePath || '';
+  if (!gamePath) return Promise.resolve({ ok: false, reason: 'none' });
+  const target = mainWindow;
+  if (!target || target.isDestroyed()) return Promise.resolve({ ok: false, reason: 'error' });
+  const id = ++worldRequestId;
+  return new Promise<AppliedWorldResult>((resolve) => {
+    const timer = setTimeout(() => { pendingWorldRequests.delete(id); resolve({ ok: false, reason: 'error' }); }, 5000);
+    pendingWorldRequests.set(id, (result) => { clearTimeout(timer); pendingWorldRequests.delete(id); resolve(result); });
+    target.webContents.send('overlay:world-request', { id, gamePath });
+  });
+}
+
+const overlay = new ChallengeOverlayController({
+  tracker: gameWindowTracker,
+  createWindow: () => createOverlayWindow({ currentDirectory, packaged: app.isPackaged, developmentUrl: process.env.VITE_DEV_SERVER_URL ?? 'http://127.0.0.1:5173', icon: iconPath(), language: currentLanguage() }),
+  fetchWorld: fetchAppliedWorld,
+  scaleFactorAt: (rect) => screen.getDisplayNearestPoint(screen.screenToDipPoint({ x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2) })).scaleFactor || 1,
+  now: () => Date.now(),
+  ...realOverlayTimers,
+  appVersion: app.getVersion(),
+  log: (message) => desktopLog.write('info', message),
+});
+
+/** The tray exists only while the overlay and its tray setting are both on; with it gone a hidden window is shown again, so the application is never left running invisibly. */
+function syncTray(): void {
+  if (trayWanted(overlaySettings()) && tray === null) {
+    try {
+      tray = new Tray(iconPath());
+      tray.setToolTip(say('trayTooltip'));
+      tray.setContextMenu(Menu.buildFromTemplate([
+        { label: say('trayShow'), click: () => { mainWindow?.show(); mainWindow?.focus(); } },
+        { label: say('trayQuit'), click: () => { app.quit(); } },
+      ]));
+      tray.on('click', () => { mainWindow?.show(); mainWindow?.focus(); });
+    } catch { tray = null; desktopLog.write('error', 'The tray icon could not be created', 'TRAY_FAILED'); }
+  } else if (!trayWanted(overlaySettings()) && tray !== null) {
+    tray.destroy();
+    tray = null;
+    if (mainWindow && !mainWindow.isVisible()) mainWindow.show();
+  }
+}
+const overlayState = () => ({ settings: overlaySettings(), capabilities: { tracking: gameWindowTracker.available, reason: gameWindowTracker.available ? null : 'native-tracker-missing' as const } });
+ipcMain.handle('overlay:get', (event) => (fromMainWindow(event) ? overlayState() : null));
+ipcMain.handle('overlay:set', async (event, change: unknown) => {
+  if (!fromMainWindow(event)) return null;
+  let next = applyOverlayChange(overlaySettings(), change);
+  // The overlay cannot be switched on in a build that cannot follow the game window: it would claim to work and never appear.
+  if (!gameWindowTracker.available && next.enabled) next = { ...next, enabled: false };
+  settings = { ...settings, challengeOverlay: next };
+  await saveSettings();
+  overlay.configure(next);
+  syncTray();
+  return overlayState();
+});
+ipcMain.handle('overlay:preview', (event, change: unknown) => (fromMainWindow(event) ? previewView(applyOverlayChange(overlaySettings(), change), Date.now(), app.getVersion()) : null));
+ipcMain.on('overlay:world-answer', (event, id: unknown, result: unknown) => {
+  if (!fromMainWindow(event) || typeof id !== 'number') return;
+  pendingWorldRequests.get(id)?.(parseAppliedWorldResult(result));
+});
+ipcMain.on('overlay:world-changed', (event, gamePath: unknown) => {
+  if (!fromMainWindow(event)) return;
+  const normalized = normalizeGamePath(gamePath);
+  if (normalized) overlayGamePath = normalized;
+  overlay.worldChanged();
+});
 
 // One application instance per user data folder: a second start (a double click while the first window is still coming up, the installer's "run after finish" plus a shortcut)
 // asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/STARTUP_DIAGNOSTICS.md).
@@ -342,6 +434,10 @@ if (!singleInstance) {
     desktopLog.write('info', `DS1 Multi Randomizer ${app.getVersion()} started (${installModeOf(app.isPackaged, process.env)}, ${buildChannel} channel, ${buildDistribution} distribution), language ${currentLanguage()}`);
     await stage('BACKEND_START', startBackend);
     await stage('WINDOW_CREATE', createWindow);
+    // Only now (backend ready, main window shown) can the overlay exist; with it off nothing is created.
+    overlay.configure(overlaySettings());
+    overlay.setReady(true);
+    syncTray();
     markStartComplete(bootUserData, app.getVersion(), executableSha256);
     breadcrumb('STARTUP_COMPLETE', 'INFO', { firstRun: firstRun.firstRun, reasons: firstRun.reasons.join(',') || 'none', ...memorySnapshot() });
     // Only explicit diagnostics hash the running executable (streamed, 235 MB, 3 s after the start): a release build never rereads it.
@@ -352,6 +448,9 @@ app.on('before-quit', (event) => {
   if (quitting) return;
   event.preventDefault();
   quitting = true;
+  overlay.dispose();
+  tray?.destroy();
+  tray = null;
   void stopBackend().finally(() => app.quit());
 });
 app.on('window-all-closed', () => {

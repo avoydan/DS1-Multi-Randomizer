@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GenerationSettings } from '@ds1tr/contracts';
 import { LanguageSelect } from '../LanguageSelect';
+import { ChallengeOverlaySettingsCard } from './ChallengeOverlaySettings';
 import { SeedPanel, SummaryChips, type LoadedSeed } from '../SeedPanel';
 
 /** The destinations of the sidebar other than "Your game". They show and move text; none of them changes how a world is made. */
@@ -95,6 +96,7 @@ export function AppSettingsView({ children }: { children: ReactNode }) {
     <>
       <ViewHeader title={t('app.views.settings.title')} note={t('app.views.settings.note')} />
       <section className="card"><h2>{t('app.views.settings.languageTitle')}</h2><p>{t('app.views.settings.languageNote')}</p><LanguageSelect /></section>
+      <ChallengeOverlaySettingsCard />
       {children}
     </>
   );

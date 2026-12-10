@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayCapabilities, ChallengeOverlayView } from '@ds1tr/contracts';
 import type { AppLanguage, LanguageSetting } from './language.js';
 
 contextBridge.exposeInMainWorld('desktop', {
@@ -17,6 +18,18 @@ contextBridge.exposeInMainWorld('desktop', {
     const handler = (_event: unknown, shown: boolean) => listener(shown === true);
     ipcRenderer.on('dev-tools:changed', handler);
     return () => { ipcRenderer.removeListener('dev-tools:changed', handler); };
+  },
+  overlay: {
+    get: (): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null> => ipcRenderer.invoke('overlay:get'),
+    set: (change: Partial<ChallengeOverlaySettings>): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null> => ipcRenderer.invoke('overlay:set', change),
+    preview: (change: Partial<ChallengeOverlaySettings>): Promise<ChallengeOverlayView | null> => ipcRenderer.invoke('overlay:preview', change),
+    onWorldRequest: (listener: (request: { id: number; gamePath: string }) => void): (() => void) => {
+      const handler = (_event: unknown, request: { id: number; gamePath: string }) => listener(request);
+      ipcRenderer.on('overlay:world-request', handler);
+      return () => { ipcRenderer.removeListener('overlay:world-request', handler); };
+    },
+    answerWorld: (id: number, result: AppliedWorldResult): void => { ipcRenderer.send('overlay:world-answer', id, result); },
+    worldChanged: (gamePath: string): void => { ipcRenderer.send('overlay:world-changed', typeof gamePath === 'string' ? gamePath : ''); },
   },
   connection: (): Promise<{ apiBase: string | null; token: string; error: string | null; gamePath: string }> => ipcRenderer.invoke('runtime:connection'),
 });

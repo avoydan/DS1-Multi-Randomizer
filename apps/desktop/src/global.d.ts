@@ -1,4 +1,5 @@
 
+import type { AppliedWorldResult, ChallengeOverlayCapabilities, ChallengeOverlaySettings, ChallengeOverlayView } from '@ds1tr/contracts';
 import type { AppLanguage, LanguageSetting } from './i18n/languages';
 
 export {};
@@ -8,6 +9,8 @@ declare global {
   const __APP_VERSION__: string;
 
   interface Window {
+    /** Present only in the overlay window: the one-way channel that delivers the card to draw. */
+    overlayHost?: { onView(listener: (view: ChallengeOverlayView) => void): () => void };
     desktop?: {
       selectGameDirectory(): Promise<string | null>;
       rememberGamePath(gamePath: string): Promise<boolean>;
@@ -21,6 +24,14 @@ declare global {
       saveFile(request: { kind: 'html' | 'txt' | 'json' | 'zip'; defaultName: string; content: string }): Promise<{ ok: boolean; canceled: boolean; name?: string; code?: string }>;
       devTools(): Promise<boolean>;
       onDevTools(listener: (shown: boolean) => void): () => void;
+      overlay: {
+        get(): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null>;
+        set(change: Partial<ChallengeOverlaySettings>): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null>;
+        preview(change: Partial<ChallengeOverlaySettings>): Promise<ChallengeOverlayView | null>;
+        onWorldRequest(listener: (request: { id: number; gamePath: string }) => void): () => void;
+        answerWorld(id: number, result: AppliedWorldResult): void;
+        worldChanged(gamePath: string): void;
+      };
       connection(): Promise<{ apiBase: string | null; token: string; error: string | null; gamePath: string }>;
     };
   }
