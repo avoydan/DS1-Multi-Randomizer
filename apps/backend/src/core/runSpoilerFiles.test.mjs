@@ -254,7 +254,7 @@ async function legacyRun(r) {
   return world;
 }
 
-test('legacy migration: plaintext of an earlier version is sealed, read back, and only then removed; the statuses of the world are not its business; a second pass changes nothing', async () => {
+test('legacy migration: plaintext of an earlier version is sealed, read back, and only then removed; this function does not touch the ledger (its caller does, through beforeMigrate); a second pass changes nothing', async () => {
   const r = await root();
   try {
     const world = await legacyRun(r);
@@ -360,5 +360,10 @@ test('beforeMigrate runs BEFORE any plaintext is sealed or removed; when it refu
     const again = await migrateRuns({ runRoot: r.path, entries: [entry], storage, appVersion: '1.1.0', beforeMigrate: async () => { calls += 1; return true; } });
     assert.deepEqual([calls, again.migrated, again.pending], [0, 0, 0], 'a world with no readable files is not touched again');
   } finally { await r.cleanup(); }
+});
+
+test('server.ts binds beforeMigrate to the ledger downgrade, so a world with readable files cannot be sealed while it still reads UNSPOILED', async () => {
+  const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  assert.match(server, /migrateRuns\(\{[^}]*beforeMigrate: \(entry\) => spoilerIntegrity\.markPlaintextExposed\(entry\.seedCode\)/u);
 });
 
