@@ -65,20 +65,46 @@ There is no telemetry, analytics, account, crash reporting, or automatic support
 
 ## Credits and upstream projects
 
-DS1 Multi Randomizer is built on the work of other Dark Souls modders. They are the original authors; this project is an unofficial combination and is not endorsed by them.
+DS1 Multi Randomizer is built on the work of other Dark Souls modders. They are the original authors; this project is an unofficial combination and is not affiliated with or endorsed by them.
 
-| Project | Author | Original repository / page | Licence | What DS1 Multi Randomizer uses from it |
+DS1 Multi Randomizer does not run six separate randomizers. Its generated world is built from **two core randomization engines**: the combined **DSR Randomizer** engine (items, enemies and bosses) and **FogMod** (fog gates and world transitions). The other projects listed below are supporting libraries or behaviour references, not additional randomizers that the application runs.
+
+### Core randomizer engines
+
+These two are the engines that actually randomize the game in DS1 Multi Randomizer.
+
+| Engine | Role in DS1 Multi Randomizer | Author | Licence | Upstream and how it is included |
 | --- | --- | --- | --- | --- |
-| **DSR Randomizer** (items, enemies, bosses, starting equipment, shops) | **kellernz1** | [GitHub](https://github.com/kellernz1/ds-randomizer) · [Nexus Mods page](https://www.nexusmods.com/darksoulsremastered/mods/1430) | GPL-3.0-only | The item and enemy/boss randomization engine and the `DsrDataTool` game-data tool, **selectively vendored** at commit `f120efe` (2026-08-20) and extended with our own patches. This project is a GPL fork/derivative of that work. |
-| **FogMod** ("DS1 Fog Gate Randomizer") | **thefifthmatt** (Matthew Gruen) | [GitHub](https://github.com/thefifthmatt/FogMod) | Apache-2.0 | The fog gate / world randomization engine: selected sources vendored at commit `6e6dc78` (2020-01-21) and compiled into our `FogHost` helper (five files carry documented local modifications), plus FogMod's own `dist/fog.txt` annotation file, bundled unmodified. |
-| **SoulsIds** | **thefifthmatt** | [GitHub](https://github.com/thefifthmatt/SoulsIds) | Apache-2.0 | Helper library used by FogMod, vendored unmodified at commit `e31a6fd` (2022-02-15). |
-| **SoulsFormats** | **JKAnderson** (Joseph Anderson), distributed as `JuicerMV.SoulsFormats` by **JuicerMV** | [GitHub (original)](https://github.com/JKAnderson/SoulsFormats) · [JuicerMV fork](https://github.com/juicermv/SoulsFormats) · [NuGet](https://www.nuget.org/packages/JuicerMV.SoulsFormats) | GPL-3.0 | Reading and writing FromSoftware file formats, as the NuGet package `JuicerMV.SoulsFormats` 0.1.3 (not vendored). |
-| **Dark Souls Item Randomizer** | **HotPocketRemix** | [GitHub](https://github.com/HotPocketRemix/DarkSoulsItemRandomizer) | none stated in the repository | **Inspiration and behaviour reference only. No code, data files or binaries from it are included.** Where this project offers comparable options, they were implemented independently. |
-| **Dark Souls Enemy Randomizer** | **everKalle** (Kalle Ever) | [GitHub](https://github.com/everKalle/Dark-Souls-Enemy-Randomizer) | none stated in the repository | **Inspiration and behaviour reference only. No code, data files or binaries from it are included.** Where this project offers comparable options, they were implemented independently. |
+| **DSR Randomizer** | **Engine 1: items, enemies and bosses.** One combined engine for item placement, ordinary enemies and bosses, plus starting equipment and shops. | **kellernz1** | GPL-3.0-only | [GitHub](https://github.com/kellernz1/ds-randomizer) · [Nexus Mods page](https://www.nexusmods.com/darksoulsremastered/mods/1430). **Selectively vendored** at commit `f120efe` (2026-08-20), together with its `DsrDataTool` game-data tool, and extended with our own patches. This project is a GPL fork/derivative of that work. |
+| **FogMod** ("DS1 Fog Gate Randomizer") | **Engine 2: fog gates and world transitions.** Randomizes the fog gates, warps and the layout of the world. It runs through our own `FogHost` helper program, without FogMod's user interface. | **thefifthmatt** (Matthew Gruen) | Apache-2.0 | [GitHub](https://github.com/thefifthmatt/FogMod). Selected sources vendored at commit `6e6dc78` (2020-01-21) and compiled into `FogHost` (five files carry documented local modifications), plus FogMod's own `dist/fog.txt` annotation file, bundled unmodified. |
+
+### Supporting libraries
+
+These are technical building blocks used by the engines and helper programs. They are not randomizers and do not appear as options in the application.
+
+| Library | What it is | Author | Licence | Upstream and how it is included |
+| --- | --- | --- | --- | --- |
+| **SoulsIds** | Helper library used by FogMod (and therefore by `FogHost`). | **thefifthmatt** | Apache-2.0 | [GitHub](https://github.com/thefifthmatt/SoulsIds). Vendored unmodified at commit `e31a6fd` (2022-02-15). |
+| **SoulsFormats** | Technical library for reading and writing FromSoftware file formats. | **JKAnderson** (Joseph Anderson), distributed as `JuicerMV.SoulsFormats` by **JuicerMV** | GPL-3.0-only | [GitHub (original)](https://github.com/JKAnderson/SoulsFormats) · [JuicerMV fork](https://github.com/juicermv/SoulsFormats) · [NuGet](https://www.nuget.org/packages/JuicerMV.SoulsFormats). Used as the NuGet package `JuicerMV.SoulsFormats` 0.1.3 (not vendored). |
+
+### Behaviour references
+
+These two older randomizers inspired some of the options in DS1 Multi Randomizer. They are **not part of the application**: they are not bundled with it and it does not run them.
+
+| Project | Author | Upstream | Licence | Status |
+| --- | --- | --- | --- | --- |
+| **Dark Souls Item Randomizer** | **HotPocketRemix** | [GitHub](https://github.com/HotPocketRemix/DarkSoulsItemRandomizer) | none stated in the repository | **Behaviour reference only.** No code, data files or binaries from it are included. Where this project offers comparable options, they were implemented independently. |
+| **Dark Souls Enemy Randomizer** | **everKalle** (Kalle Ever) | [GitHub](https://github.com/everKalle/Dark-Souls-Enemy-Randomizer) | none stated in the repository | **Behaviour reference only.** No code, data files or binaries from it are included. Where this project offers comparable options, they were implemented independently. |
 
 These two older randomizers have no licence in their repositories, so no right to copy their code is assumed, and none was taken. No permission from either author is recorded in this repository; if either author prefers a different kind of credit or wants a comparable option removed, open an issue.
 
-Other components: Electron and Chromium, .NET (self-contained helper programs), React, i18next, YamlDotNet, Newtonsoft.Json and ZstdSharp.Port, each under its own permissive licence. The exact files, versions, licences and modifications are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the pinned commits are recorded in `engines/combined/vendor/UPSTREAM_PIN.md` and `tools/fog-host/vendor/UPSTREAM_PIN.md`, and the Fog data provenance is in [docs/FOG_DATA_PROVENANCE.md](docs/FOG_DATA_PROVENANCE.md). Dark Souls, Dark Souls Remastered and related names belong to FromSoftware and Bandai Namco Entertainment; no game files are included.
+### Licences and notices
+
+Other components: Electron and Chromium, .NET (self-contained helper programs), React, i18next, YamlDotNet, Newtonsoft.Json and ZstdSharp.Port, each under its own permissive licence.
+
+Exact versions, licences, pinned commits and local modifications are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The pinned upstream commits are also recorded in `engines/combined/vendor/UPSTREAM_PIN.md` and `tools/fog-host/vendor/UPSTREAM_PIN.md`, and the Fog data provenance is in [docs/FOG_DATA_PROVENANCE.md](docs/FOG_DATA_PROVENANCE.md).
+
+Dark Souls, Dark Souls Remastered and related names belong to FromSoftware and Bandai Namco Entertainment; no game files are included.
 
 ## Source and license
 
