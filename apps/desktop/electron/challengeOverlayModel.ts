@@ -9,7 +9,7 @@ import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView
 export const WORLD_TTL_MS = 3 * 60 * 1000;
 /** The watermark pattern changes every bucket. */
 export const WATERMARK_BUCKET_MS = 60 * 1000;
-/** The longest Seed Code the full card shows (real codes are about 150 characters; six wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */
+/** The longest Seed Code the full card shows (real codes are about 150 characters; seven wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */
 export const FULL_ID_MAX_LENGTH = 300;
 export const BASE32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 

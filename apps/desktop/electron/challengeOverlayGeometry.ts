@@ -10,7 +10,7 @@ import type { OverlayPosition } from '@ds1tr/contracts';
 export interface Rect { x: number; y: number; width: number; height: number }
 
 /** The card at 100% in device-independent pixels. The full Seed Code (about 150 characters, wrapped over several lines) needs a taller card than the compact World ID. */
-export const BASE_CARDS = { compact: { width: 288, height: 128 }, full: { width: 320, height: 184 } } as const;
+export const BASE_CARDS = { compact: { width: 288, height: 128 }, full: { width: 320, height: 200 } } as const;
 export const BASE_CARD = BASE_CARDS.compact;
 export type CardKind = keyof typeof BASE_CARDS;
 export const MARGIN_DIP = 12;

@@ -572,10 +572,10 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 /* Challenge Overlay (docs/CHALLENGE_OVERLAY.md): the card in the overlay window, its preview in the settings, and the settings controls. */
 :root.overlay-root, :root.overlay-root body, :root.overlay-root #root { background: transparent; overflow: hidden; margin: 0; }
 .overlay-card { position: relative; box-sizing: border-box; width: 288px; height: 128px; padding: 10px 12px; border: 1px solid rgba(240, 185, 79, .45); border-radius: 8px; color: var(--text); font-size: 12px; line-height: 1.35; overflow: hidden; user-select: none; pointer-events: none; }
-.overlay-card-full { width: 320px; height: 184px; }
+.overlay-card-full { width: 320px; height: 200px; }
 .overlay-id-block { position: relative; display: grid; gap: 1px; min-width: 0; }
 .overlay-id-block span { color: var(--muted); }
-.overlay-id-full { font-size: 10px; line-height: 12px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+.overlay-id-full { font-size: 11px; line-height: 13px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
 .overlay-watermark { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .18; pointer-events: none; }
 .overlay-title { position: relative; font-family: var(--serif); color: var(--gold-text); font-size: 13px; margin-bottom: 4px; }
 .overlay-line { position: relative; display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
