@@ -15,6 +15,7 @@
 // Nothing here signs, uploads or changes anything: it reads files, hashes them and asks Windows for their Authenticode state.
 
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { execFile } from 'node:child_process';
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
@@ -194,6 +195,17 @@ if (await exists(asarFile)) {
   const asarEntries = asar.listPackage(asarFile).map((entry) => entry.split('\\').join('/').replace(/^\//u, ''));
   if (asarEntries.some((entry) => /(^|\/)node_modules\/electron-updater\//u.test(entry))) fail('updates', 'app.asar contains the electron-updater library');
   for (const trace of findUpdaterTraces(asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
+  // The one native dependency (Koffi, the optional Challenge Overlay; docs/CHALLENGE_OVERLAY.md): exactly the pinned bytes, the wrapper inside app.asar, the native module outside it, nothing else native.
+  const koffiPin = await readJson(path.join(repositoryRoot, 'apps', 'desktop', 'scripts', 'koffi-pin.json'));
+  const wrapperPin = koffiPin.files['index.js'].sha256;
+  const nativePin = koffiPin.files['build/koffi/win32_x64/koffi.node'].sha256;
+  if (!asarEntries.includes('dist-electron/vendor/koffi/index.cjs')) fail('provenance', 'app.asar has no dist-electron/vendor/koffi/index.cjs (the Challenge Overlay could not load its native binding)');
+  else if (createHash('sha256').update(asar.extractFile(asarFile, 'dist-electron/vendor/koffi/index.cjs')).digest('hex') !== wrapperPin) fail('provenance', 'the Koffi wrapper in app.asar does not match its pin (apps/desktop/scripts/koffi-pin.json)');
+  if (asarEntries.some((entry) => /\.node$/iu.test(entry) || /(^|\/)node_modules\/koffi\//u.test(entry))) fail('provenance', 'app.asar contains a native module or a node_modules copy of Koffi (the native module belongs in resources/koffi, outside the archive)');
+  const shippedNative = path.join(unpacked, 'resources', 'koffi', 'win32_x64', 'koffi.node');
+  if (!(await exists(shippedNative))) fail('provenance', 'resources/koffi/win32_x64/koffi.node is missing');
+  else if ((await sha256File(shippedNative)) !== nativePin) fail('provenance', 'resources/koffi/win32_x64/koffi.node does not match its pin (apps/desktop/scripts/koffi-pin.json)');
+  else note('provenance', `Koffi ${koffiPin.version}: the native module and the wrapper match their pins`);
 } else fail('updates', 'resources/app.asar is missing');
 
 // ---- offline runtime (docs/SECURITY_AND_PRIVACY.md, docs/NETWORK_AUDIT.md) ----------------------------------------------------------------

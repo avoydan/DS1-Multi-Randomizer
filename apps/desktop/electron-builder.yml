@@ -23,6 +23,10 @@ extraResources:
     to: runtime
   - from: build/icon.ico
     to: icon.ico
+  # Koffi's native module (the optional Challenge Overlay, docs/CHALLENGE_OVERLAY.md), staged and hash-checked by scripts/stage-koffi.mjs. Outside app.asar, where Koffi looks for it in Electron:
+  # resources/koffi/win32_x64/koffi.node. Its JavaScript wrapper is inside app.asar (dist-electron/vendor/koffi). No asarUnpack is needed.
+  - from: release/koffi
+    to: koffi
 win:
   icon: build/icon.ico
   # The installer is the recommended download, the portable build the secondary one (docs/RELEASE_TRUST.md).

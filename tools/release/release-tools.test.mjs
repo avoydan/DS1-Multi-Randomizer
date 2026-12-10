@@ -128,6 +128,9 @@ const isCurrentBuild = async (unpacked) => {
       readFile(path.join(unpacked, 'resources', 'app.asar')),
       readFile(path.join(unpacked, 'resources', 'runtime', 'build-info.json'), 'utf8'),
     ]);
+    // A package built before the Challenge Overlay's native module was staged (resources/koffi, apps/desktop/scripts/stage-koffi.mjs) is older than the release policy and is not "current":
+    // the verifier would correctly reject it, so these checks wait for the next `package:win` instead of failing on a stale local build.
+    await readFile(path.join(unpacked, 'resources', 'koffi', 'win32_x64', 'koffi.node'));
     return Boolean(asar && JSON.parse(buildInfo).version === releaseVersion);
   } catch {
     return false;

@@ -2,6 +2,7 @@
 import { cp, mkdir, rm, writeFile, access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stageKoffi } from './stage-koffi.mjs';
 
 // Modes (docs/RELEASE_TRUST.md):
 //   npm run package:win -w @ds1tr/desktop                 development / test build: the installer and the portable build, NOT signed
@@ -128,6 +129,7 @@ for (const [source, target] of [
   // The project's own full GPL-3.0 text and the third-party notices travel with every package (GPL-3.0 sections 4 and 6; docs/PRE_NEXUS_AUDIT.md gaps G1 to G4).
   ['LICENSE', 'LICENSE-GPL-3.0.txt'],
   ['THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+  ['node_modules/koffi/LICENSE.txt', 'Koffi-MIT.txt'],
   ['node_modules/i18next/LICENSE', 'i18next-MIT.txt'],
   ['node_modules/react-i18next/LICENSE', 'react-i18next-MIT.txt'],
   ['node_modules/html-parse-stringify/LICENSE', 'html-parse-stringify-MIT.txt'],
@@ -141,7 +143,7 @@ for (const [source, target] of [
 ]) await copy(path.join(root, source), path.join(notices, target));
 await copy(path.join(root, 'engines/combined/vendor/UPSTREAM_PIN.md'), path.join(notices, 'combined-engine-upstream-pin.md'));
 const fogDataNotice = 'No distribution downloads FogMod static data or anything else at run time: v3 to v7 reconstruct their 58 inputs locally from the player’s own game files, v7 additionally reads FogMod’s unmodified fog.txt (Apache-2.0) that ships with the application. The older generation profiles v1 and v2, which needed FogMod’s own event and talk scripts, were retired in 1.0.0 together with their separate FogHost, so nothing is looked up or fetched for them.';
-await writeFile(path.join(notices, 'README.txt'), `DS1 Multi Randomizer is GPL-3.0-only: the full licence text is LICENSE-GPL-3.0.txt in this folder and THIRD_PARTY_NOTICES.md lists every component with its licence. Third-party notices and pinned source details are in this folder. Electron and Chromium licenses are in the application root. JuicerMV.SoulsFormats 0.1.3 declares GPL-3.0-only; ZstdSharp.Port 0.8.1, YamlDotNet 7.0.0, and Newtonsoft.Json 13.0.3 declare MIT. FogMod's layouts and its event and talk scripts (edited by its author) are never bundled; only its unmodified annotation file fog.txt is. ${fogDataNotice} The map and parameter files the world randomizer needs are copied from the player’s own Dark Souls Remastered installation (see world-randomizer-data-provenance.md). The .NET helper programs are published self-contained and include the .NET runtime (MIT, Microsoft; dotnet-runtime-LICENSE.txt and dotnet-runtime-THIRD-PARTY-NOTICES.txt). The renderer bundles React, i18next, react-i18next, html-parse-stringify, use-sync-external-store and @babel/runtime (MIT; their notices are in this folder). Corresponding source of every release: https://github.com/avoydan/DS1-Multi-Randomizer at the tag of that version.\n`);
+await writeFile(path.join(notices, 'README.txt'), `DS1 Multi Randomizer is GPL-3.0-only: the full licence text is LICENSE-GPL-3.0.txt in this folder and THIRD_PARTY_NOTICES.md lists every component with its licence. Third-party notices and pinned source details are in this folder. Electron and Chromium licenses are in the application root. JuicerMV.SoulsFormats 0.1.3 declares GPL-3.0-only; ZstdSharp.Port 0.8.1, YamlDotNet 7.0.0, and Newtonsoft.Json 13.0.3 declare MIT. FogMod's layouts and its event and talk scripts (edited by its author) are never bundled; only its unmodified annotation file fog.txt is. ${fogDataNotice} The map and parameter files the world randomizer needs are copied from the player’s own Dark Souls Remastered installation (see world-randomizer-data-provenance.md). The .NET helper programs are published self-contained and include the .NET runtime (MIT, Microsoft; dotnet-runtime-LICENSE.txt and dotnet-runtime-THIRD-PARTY-NOTICES.txt). The renderer bundles React, i18next, react-i18next, html-parse-stringify, use-sync-external-store and @babel/runtime (MIT; their notices are in this folder). The optional Challenge Overlay reads the state of the foreground window through Koffi 2.16.4 (MIT, Niels Martignene; Koffi-MIT.txt), a native module shipped unmodified as resources/koffi/win32_x64/koffi.node. Corresponding source of every release: https://github.com/avoydan/DS1-Multi-Randomizer at the tag of that version.\n`);
 // Build information the running application can report in its diagnostics and support bundle (docs/DIAGNOSTICS.md). The signing state is NOT recorded as a
 // fact here: a public build (--release) is only accepted after tools/release/release-verify.mjs required a trusted signature, a development build is unsigned.
 const readVersion = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8')).version;
@@ -159,6 +161,11 @@ const packageApp = path.join(desktop, 'release', 'package-app');
 await rm(packageApp, { recursive: true, force: true });
 await copy(path.join(desktop, 'dist'), path.join(packageApp, 'dist'));
 await copy(path.join(desktop, 'dist-electron'), path.join(packageApp, 'dist-electron'));
+// The one native dependency (Koffi, used only by the optional Challenge Overlay): checked against its pin, then staged without electron-builder's dependency collection (scripts/stage-koffi.mjs).
+await stageKoffi({
+  packageDirectory: path.join(root, 'node_modules', 'koffi'), pinFile: path.join(desktop, 'scripts', 'koffi-pin.json'),
+  wrapperDirectory: path.join(packageApp, 'dist-electron', 'vendor', 'koffi'), nativeDirectory: path.join(desktop, 'release', 'koffi'),
+});
 // No productName here on purpose: Electron derives the user data folder (settings, history, presets, state) from this package name, and it must not move (docs/RELEASE_TRUST.md).
 await writeFile(path.join(packageApp, 'package.json'), JSON.stringify({
   name: 'ds1-triple-randomizer-desktop', version: appVersion, main: 'dist-electron/main.js', author: { name: 'DS1 Multi Randomizer project' },

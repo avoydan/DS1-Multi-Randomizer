@@ -1,0 +1,19 @@
+{
+  "$comment": "The one native dependency of the application (docs/CHALLENGE_OVERLAY.md, 'Koffi'). Koffi 2.16.4 is pinned exactly in package.json and package-lock.json; this file pins the bytes that are shipped, so a changed or substituted file stops the packaging (scripts/stage-koffi.mjs) and the release verification (tools/release/release-verify.mjs). Updating Koffi is a deliberate change: update the version, the lockfile and this file together, and repeat the dependency review.",
+  "package": "koffi",
+  "version": "2.16.4",
+  "license": "MIT",
+  "author": "Niels Martignene",
+  "repository": "https://github.com/Koromix/koffi",
+  "source": "https://registry.npmjs.org/koffi/-/koffi-2.16.4.tgz",
+  "tarballIntegrity": "sha512-EE31wJCADvsUntlzrbWvSh9Eii6hRJRWYSREWqWnKT+f3j0PWt7cFp7Gzb6FKtEk/yBIJu/HxfzfDl+FcDp1Sg==",
+  "files": {
+    "index.js": { "sha256": "57394784afaee750dda53063798e38235a6ad394465c42df9c9edbcaeef272a9", "bytes": 20869 },
+    "LICENSE.txt": { "sha256": "48bfd53f76185bd32bb91393a7e27ab553b77b4b965245ba73f4714c11030a4a", "bytes": 1117 },
+    "build/koffi/win32_x64/koffi.node": { "sha256": "b79db60f075258ca5274e060095c3956ab153b15345dd5e4653107ca3fd7992d", "bytes": 1602048 }
+  },
+  "shipped": {
+    "wrapper": "resources/app.asar -> dist-electron/vendor/koffi/index.cjs",
+    "native": "resources/koffi/win32_x64/koffi.node"
+  }
+}

@@ -19,6 +19,7 @@
     { "path": "dxcompiler.dll", "owner": "Electron / Chromium (Dawn custom build; unsigned in Electron 44.7.0)" },
     { "path": "dxil.dll", "owner": "Microsoft (already signed)" },
     { "path": "ffmpeg.dll", "owner": "Electron / Chromium" },
+    { "path": "resources/koffi/win32_x64/koffi.node", "owner": "Koffi 2.16.4 (MIT, Niels Martignene; native module of the optional Challenge Overlay, shipped unmodified and not re-signed; pinned in apps/desktop/scripts/koffi-pin.json)" },
     { "path": "vk_swiftshader.dll", "owner": "Electron / Chromium (SwiftShader)" },
     { "path": "vulkan-1.dll", "owner": "Electron / Chromium (Vulkan loader)" }
   ],
@@ -27,6 +28,8 @@
   ],
   "requiredFiles": [
     "resources/icon.ico",
+    "resources/koffi/win32_x64/koffi.node",
+    "resources/runtime/licenses/Koffi-MIT.txt",
     "resources/app.asar",
     "resources/runtime/licenses/README.txt",
     "resources/runtime/licenses/combined-engine-GPL-3.0.txt",
