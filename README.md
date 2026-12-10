@@ -2,19 +2,20 @@
 
 DS1 Multi Randomizer is a Windows desktop app for creating one deterministic Dark Souls Remastered world with randomized items, enemies and bosses, and world transitions.
 
-**Version 1.0.0 is the first stable public release.** DS1 Multi Randomizer runs locally and does not make automatic outbound Internet connections during normal runtime.
+**Version 1.1.0 brings the whole application to 24 languages** (the first stable release was 1.0.0). DS1 Multi Randomizer runs locally and does not make automatic outbound Internet connections during normal runtime.
 
 ## Download
 
-[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.0.0`)
+[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.1.0`)
 
-The recommended file is `DS1-Multi-Randomizer-1.0.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.0.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.0.0 release notes](docs/release-notes/v1.0.0.md); earlier pre-1.0 builds are not offered, and their notes are kept only as [developer history](docs/history/release-notes/).
+The recommended file is `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.1.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.1.0 release notes](docs/release-notes/v1.1.0.md) (the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds are not offered, and their notes are kept only as [developer history](docs/history/release-notes/).
 
 ## What it does
 
 - Combines item, ordinary enemy, boss, and Fog/world-transition randomization in one run.
 - Uses one master seed. A Seed Code records the settings needed to reproduce the same world and can be loaded by another player.
-- Keeps run history, presets, and a spoiler hint sheet; supports English and Polish.
+- Keeps run history, presets, and a spoiler hint sheet.
+- Speaks **24 languages** (English, Español, 简体中文, Português (Brasil), Türkçe, Deutsch, 한국어, Polski, Français, 繁體中文, Italiano, Українська, 日本語, Čeština, ไทย, Português (Portugal), Svenska, Suomi, Magyar, Norsk, Nederlands, Tiếng Việt, Română, Dansk). The language follows your Windows settings automatically (*Automatic*) and can be changed in the header selector at any time. The translations were produced with AI assistance and underwent semantic, terminology and UI validation; they have not all been reviewed by native speakers. Dark Souls names follow the official game localization where the game has one.
 - Generates into a workspace and can restore the original managed game files from its pristine snapshot.
 
 The **Your game** screen also has an optional, local **Skill Issue Mode** convenience. When enabled, it gives new characters an overpowered starting loadout for exploration. It is off by default, stays on this device, and does not change the randomized world or Seed Code.
@@ -31,7 +32,7 @@ The **Your game** screen also has an optional, local **Skill Issue Mode** conven
 Each release includes `SHA256SUMS.txt` and a versioned release manifest. In PowerShell, calculate a file's hash with:
 
 ```powershell
-Get-FileHash .\DS1-Multi-Randomizer-1.0.0-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\DS1-Multi-Randomizer-1.1.0-Setup-x64.exe -Algorithm SHA256
 ```
 
 Compare the `Hash` value with the line for that exact filename in `SHA256SUMS.txt`. A matching hash shows that the file matches the published checksum; it is not a code signature or a safety certification.
@@ -79,7 +80,8 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
-- [Release notes 1.0.0](docs/release-notes/v1.0.0.md) and [developer history of earlier releases](docs/history/release-notes/)
+- [Release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and [developer history of earlier releases](docs/history/release-notes/)
+- [Languages and localization (how the 24 languages work, quality statement)](docs/I18N.md)
 - [Releases and distribution (the application has no in-app updates)](docs/AUTO_UPDATE.md)
 - [Release trust and executable inventory](docs/RELEASE_TRUST.md)
 - [Nexus Mods readiness dossier](docs/NEXUS_MODS.md) and [draft page text](docs/NEXUS_RELEASE_DRAFT.md)
