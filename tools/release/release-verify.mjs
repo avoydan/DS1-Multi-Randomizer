@@ -20,7 +20,7 @@ import { createRequire } from 'node:module';
 import { execFile } from 'node:child_process';
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import {
-  exists, listFiles, parseArguments, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File,
+  asarEntryProblem, exists, listFiles, parseArguments, readAsarEntry, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File,
 } from './release-lib.mjs';
 import { checkLatestYml, findSecrets, findUpdaterTraces, isConfiguredSource, parseBuilderPublish, parseFlatYaml, sha512Base64, versionOfTag } from './update-lib.mjs';
 import { FORBIDDEN_EVERYWHERE, findJsOfflineViolations } from './offline-lib.mjs';
@@ -194,13 +194,14 @@ if (await exists(asarFile)) {
   const asar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
   const asarEntries = asar.listPackage(asarFile).map((entry) => entry.split('\\').join('/').replace(/^\//u, ''));
   if (asarEntries.some((entry) => /(^|\/)node_modules\/electron-updater\//u.test(entry))) fail('updates', 'app.asar contains the electron-updater library');
-  for (const trace of findUpdaterTraces(asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
+  for (const trace of findUpdaterTraces(readAsarEntry(asar, asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
   // The one native dependency (Koffi, the optional Challenge Overlay; docs/CHALLENGE_OVERLAY.md): exactly the pinned bytes, the wrapper inside app.asar, the native module outside it, nothing else native.
   const koffiPin = await readJson(path.join(repositoryRoot, 'apps', 'desktop', 'scripts', 'koffi-pin.json'));
   const wrapperPin = koffiPin.files['index.js'].sha256;
   const nativePin = koffiPin.files['build/koffi/win32_x64/koffi.node'].sha256;
-  if (!asarEntries.includes('dist-electron/vendor/koffi/index.cjs')) fail('provenance', 'app.asar has no dist-electron/vendor/koffi/index.cjs (the Challenge Overlay could not load its native binding)');
-  else if (createHash('sha256').update(asar.extractFile(asarFile, 'dist-electron/vendor/koffi/index.cjs')).digest('hex') !== wrapperPin) fail('provenance', 'the Koffi wrapper in app.asar does not match its pin (apps/desktop/scripts/koffi-pin.json)');
+  const wrapperProblem = asarEntryProblem(asar, asarFile, 'dist-electron/vendor/koffi/index.cjs', wrapperPin);
+  if (wrapperProblem === 'missing') fail('provenance', 'app.asar has no dist-electron/vendor/koffi/index.cjs (the Challenge Overlay could not load its native binding)');
+  else if (wrapperProblem === 'mismatch') fail('provenance', 'the Koffi wrapper in app.asar does not match its pin (apps/desktop/scripts/koffi-pin.json)');
   if (asarEntries.some((entry) => /\.node$/iu.test(entry) || /(^|\/)node_modules\/koffi\//u.test(entry))) fail('provenance', 'app.asar contains a native module or a node_modules copy of Koffi (the native module belongs in resources/koffi, outside the archive)');
   const shippedNative = path.join(unpacked, 'resources', 'koffi', 'win32_x64', 'koffi.node');
   if (!(await exists(shippedNative))) fail('provenance', 'resources/koffi/win32_x64/koffi.node is missing');
@@ -213,7 +214,7 @@ if (await exists(asarFile)) {
 // world randomizer needs that is not derived from the player's own game must be inside the package. The same rules as apps/desktop/electron/offlineRuntime.test.mjs, applied to the build.
 if (await exists(asarFile)) {
   const asar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
-  const mainJs =asar.extractFile(asarFile, 'dist-electron/main.js').toString('utf8');
+  const mainJs = readAsarEntry(asar, asarFile, 'dist-electron/main.js').toString('utf8');
   for (const name of findJsOfflineViolations(mainJs)) fail('offline', `the packaged main.js has an outbound-network trace (${name})`);
   if (!/spellcheck:\s*false/u.test(mainJs) || !/setSpellCheckerEnabled\(\s*false\s*\)/u.test(mainJs)) fail('offline', 'the packaged main.js does not switch the Electron spellchecker off (it would download dictionaries from the Chromium CDN)');
   // The renderer bundle is minified and may call fetch (loopback API only): only hosts and download plumbing are checked in it.

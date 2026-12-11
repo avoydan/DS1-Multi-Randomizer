@@ -104,6 +104,25 @@ ConvertTo-Json -InputObject @($out) -Compress -Depth 3`;
 
 export const exists = (file) => stat(file).then(() => true, () => false);
 
+/**
+ * One file of an app.asar, read by the archive's OWN entry name. `@electron/asar` lists names with the platform separator (backslashes on Windows) and `extractFile` finds a nested entry only by that
+ * spelling: a forward-slash path works one directory deep ("dist-electron/main.js") and fails deeper ("dist-electron/vendor/koffi/index.cjs": not found in this archive, although listed). Returns
+ * `null` when no entry has that name; any other failure is thrown, never read as "absent".
+ */
+export function readAsarEntry(asar, asarFile, entry) {
+  const normalize = (name) => name.split('\\').join('/').replace(/^\//u, '');
+  const wanted = normalize(entry);
+  const raw = asar.listPackage(asarFile).find((name) => normalize(name) === wanted);
+  return raw === undefined ? null : asar.extractFile(asarFile, raw.replace(/^[\\/]/u, ''));
+}
+
+/** `null` when the entry exists and its SHA-256 equals `expectedSha256`; otherwise `'missing'` or `'mismatch'`. Neither is ever a pass. */
+export function asarEntryProblem(asar, asarFile, entry, expectedSha256) {
+  const bytes = readAsarEntry(asar, asarFile, entry);
+  if (bytes === null) return 'missing';
+  return createHash('sha256').update(bytes).digest('hex') === expectedSha256 ? null : 'mismatch';
+}
+
 /** Command line options: --flag, --name value, positional arguments. */
 export function parseArguments(argv) {
   const flags = new Set();

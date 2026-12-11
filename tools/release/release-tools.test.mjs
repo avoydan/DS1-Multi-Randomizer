@@ -4,7 +4,9 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { parseArguments, readSignatures, readJson, repositoryRoot } from './release-lib.mjs';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { asarEntryProblem, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot } from './release-lib.mjs';
 
 // The release tooling's own guarantees (docs/RELEASE_TRUST.md): none of these builds or signs anything.
 
@@ -150,4 +152,57 @@ test('the verifier fails an unsigned build in public mode and passes it in devel
   assert.equal(development.status, 0, development.stdout);
   assert.notEqual(strict.status, 0, 'an unsigned build must never pass public mode');
   assert.match(strict.stdout, /UNSIGNED/u);
+});
+
+// ---- reading nested entries of a REAL app.asar (the first real package with Koffi failed here: "dist-electron/vendor/koffi/index.cjs was not found in this archive" although it was listed) ----
+const asarLibrary = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
+const WRAPPER_ENTRY = 'dist-electron/vendor/koffi/index.cjs';
+const WRAPPER_BYTES = Buffer.from('module.exports = { wrapper: true };\n');
+const sha256Of = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/** An archive made by the real library, with entries one and three directories deep. */
+async function makeAsar() {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-asar-test-'));
+  const app = path.join(directory, 'app');
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir(path.join(app, 'dist-electron', 'vendor', 'koffi'), { recursive: true });
+  await writeFile(path.join(app, 'dist-electron', 'main.js'), 'console.log("main");\n');
+  await writeFile(path.join(app, 'dist-electron', 'vendor', 'koffi', 'index.cjs'), WRAPPER_BYTES);
+  const archive = path.join(directory, 'app.asar');
+  await asarLibrary.createPackage(app, archive);
+  return { directory, archive };
+}
+
+test('readAsarEntry reads a nested entry of a real asar by its own name, and the exact bytes', async () => {
+  const { directory, archive } = await makeAsar();
+  try {
+    assert.deepEqual(readAsarEntry(asarLibrary, archive, WRAPPER_ENTRY), WRAPPER_BYTES);
+    assert.deepEqual(readAsarEntry(asarLibrary, archive, 'dist-electron\\vendor\\koffi\\index.cjs'), WRAPPER_BYTES, 'either separator is accepted for the wanted name');
+    assert.equal(readAsarEntry(asarLibrary, archive, 'dist-electron/main.js').toString(), 'console.log("main");\n');
+    assert.equal(readAsarEntry(asarLibrary, archive, 'dist-electron/vendor/koffi/missing.cjs'), null, 'an entry that is not there is null, not an exception and not another file');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('asarEntryProblem: the right hash passes; a wrong hash and a missing entry are problems, never a pass', async () => {
+  const { directory, archive } = await makeAsar();
+  try {
+    assert.equal(asarEntryProblem(asarLibrary, archive, WRAPPER_ENTRY, sha256Of(WRAPPER_BYTES)), null);
+    assert.equal(asarEntryProblem(asarLibrary, archive, WRAPPER_ENTRY, sha256Of(Buffer.from('another file'))), 'mismatch');
+    assert.equal(asarEntryProblem(asarLibrary, archive, 'dist-electron/vendor/koffi/absent.cjs', sha256Of(WRAPPER_BYTES)), 'missing');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('the library behaviour this guards against: on Windows a forward-slash path finds a one-level entry but not a nested one', { skip: process.platform !== 'win32' }, async () => {
+  const { directory, archive } = await makeAsar();
+  try {
+    assert.ok(asarLibrary.extractFile(archive, 'dist-electron/main.js').length > 0);
+    assert.throws(() => asarLibrary.extractFile(archive, WRAPPER_ENTRY), /was not found in this archive/u, 'the old verifier call');
+    assert.ok(asarLibrary.listPackage(archive).some((name) => name.replace(/\\/gu, '/').endsWith(WRAPPER_ENTRY)), 'although the entry is listed');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('the verifier reads archive entries only through the helper (no extractFile with a forward-slash path)', async () => {
+  const source = await read('tools', 'release', 'release-verify.mjs');
+  assert.doesNotMatch(source, /asar\.extractFile\(asarFile, '[^']*\//u);
+  assert.match(source, /asarEntryProblem\(asar, asarFile, 'dist-electron\/vendor\/koffi\/index\.cjs'/u);
 });
