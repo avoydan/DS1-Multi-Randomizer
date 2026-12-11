@@ -4,7 +4,8 @@
 // programs and the native library from an excluded folder says little about a user whose files are all scanned. So the application under test is copied, unchanged and hash-verified, to a
 // QA root OUTSIDE every known exclusion, and the processes of the runtime stages use temp, user-data and workspace folders under that root.
 //
-//   node tools/release/qa-runtime.mjs prepare      copy win-unpacked, Setup and Portable (and the Nexus package when built) of the current commit to <runtimeRoot>/artifacts/<commit>/, verify every file by SHA-256
+//   node tools/release/qa-runtime.mjs prepare      copy win-unpacked, Setup and Portable of the current commit (never the Nexus package: it is built and verified in stage 6) to <runtimeRoot>/artifacts/<commit>/, verify every file by SHA-256
+//   node tools/release/qa-runtime.mjs verify-nexus  confirm the Nexus package in the release folder belongs to the current commit and matches its manifest (stage 6)
 //   node tools/release/qa-runtime.mjs context      print the coverage of the planned runtime locations (no copying)
 //
 // Configuration is local and git-ignored: .workspace/final-qa/config.json
@@ -87,6 +88,27 @@ async function copyVerified(source, target) {
   return { kind: 'file', bytes: info.size, sha256: a };
 }
 
+/** Stage 6: is the Nexus package in the release folder the one of THIS candidate? Returns a list of problems (empty = it belongs to `commit`). Never trusts a file name or a folder date. */
+export async function nexusProblems({ commit, version, release = path.join(repositoryRoot, 'apps', 'desktop', 'release') }) {
+  const folder = path.join(release, 'nexus');
+  if (!(await exists(folder))) return [`there is no Nexus package folder: build it first (package:win:nexus)`];
+  const manifestFile = path.join(folder, `release-manifest-${version}-nexus.json`);
+  if (!(await exists(manifestFile))) return [`there is no release-manifest-${version}-nexus.json: the folder holds no ${version} Nexus build`];
+  const manifest = await readJson(manifestFile);
+  const problems = [];
+  if (manifest.provenance?.gitCommit !== commit) problems.push(`the Nexus manifest belongs to commit ${String(manifest.provenance?.gitCommit).slice(0, 12)}, not ${commit.slice(0, 12)}`);
+  if (manifest.provenance?.workingTreeClean !== true) problems.push('the Nexus manifest says the build was made from a tree with uncommitted changes');
+  if (manifest.version !== version || manifest.distribution !== 'nexus') problems.push(`the Nexus manifest is for ${manifest.version}/${manifest.distribution}, not ${version}/nexus`);
+  const artifacts = Array.isArray(manifest.artifacts) ? manifest.artifacts : [];
+  if (artifacts.length === 0) problems.push('the Nexus manifest lists no files');
+  for (const artifact of artifacts) {
+    const file = path.join(folder, String(artifact.file));
+    if (!(await exists(file))) { problems.push(`${artifact.file} is listed in the manifest but missing`); continue; }
+    if ((await sha256File(file)) !== artifact.sha256) problems.push(`${artifact.file} does not match the SHA-256 in the manifest`);
+  }
+  return problems;
+}
+
 /** Copies the built artifacts of `commit` to the QA root. Refuses a root inside the repository or under a known exclusion, and a build that is not the one of this commit. */
 export async function prepareRuntime({ commit, version, config, release = path.join(repositoryRoot, 'apps', 'desktop', 'release') }) {
   const root = config.runtimeRoot;
@@ -108,12 +130,11 @@ export async function prepareRuntime({ commit, version, config, release = path.j
   const copied = {};
   try {
     for (const name of wanted) copied[name] = await copyVerified(path.join(release, name), path.join(layout.artifacts, name));
-    if (await exists(path.join(release, 'nexus'))) copied.nexus = await copyVerified(path.join(release, 'nexus'), path.join(layout.artifacts, 'nexus'));
   } catch (error) {
     await rm(layout.artifacts, { recursive: true, force: true });
     throw error;
   }
-  const record = { schema: 1, commit, version, createdAt: new Date().toISOString(), verified: 'every file compared by SHA-256 between the source and the copy', nexusIncluded: 'nexus' in copied, entries: copied };
+  const record = { schema: 1, commit, version, createdAt: new Date().toISOString(), verified: 'every file compared by SHA-256 between the source and the copy', nexusIncluded: false, nexus: 'not part of the stage 1 artifacts: built and verified in stage 6', entries: copied };
   await writeFile(path.join(layout.artifacts, 'ARTIFACTS.json'), `${JSON.stringify(record, null, 2)}\n`);
   return { layout, record };
 }
@@ -128,10 +149,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { layout, record } = await prepareRuntime({ commit, version, config });
     console.log(`Prepared ${layout.artifacts}`);
     for (const [name, entry] of Object.entries(record.entries)) console.log(`  ${entry.kind === 'directory' ? `${entry.files} files` : `${entry.bytes} bytes`}  ${name}`);
-    console.log(`Every copied file was compared by SHA-256 with its source.${record.nexusIncluded ? '' : ' The Nexus package is not built yet (stage 6); it is copied when it exists.'}`);
+    console.log(`Every copied file was compared by SHA-256 with its source.The Nexus package is not part of this set: it is built and verified in stage 6.`);
+  } else if (command === 'verify-nexus') {
+    const problems = await nexusProblems({ commit, version });
+    if (problems.length > 0) { for (const problem of problems) console.error(`FAIL  ${problem}`); process.exit(1); }
+    console.log(`Nexus package: built from commit ${commit.slice(0, 12)}, clean tree, every listed file matches its SHA-256.`);
   } else if (command === 'context') {
     const layout = runtimeLayout(config.runtimeRoot ?? path.join(os.tmpdir(), 'ds1tr-qa'), commit.slice(0, 12));
     console.log(JSON.stringify(describeRuntimeContext({ components: { artifacts: layout.artifacts, temp: layout.temp, userdata: layout.userdata, workspace: layout.workspace, installed: layout.installed }, antivirus: config.antivirus }), null, 2));
-  } else { console.error('usage: qa-runtime.mjs prepare | context'); process.exit(2); }
+  } else { console.error('usage: qa-runtime.mjs prepare | verify-nexus | context'); process.exit(2); }
 }
 void fileURLToPath;

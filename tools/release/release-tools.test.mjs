@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { coveringExclusion, describeRuntimeContext, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
+import { coveringExclusion, describeRuntimeContext, nexusProblems, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
 import { asarEntryProblem, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot } from './release-lib.mjs';
 
 // The release tooling's own guarantees (docs/RELEASE_TRUST.md): none of these builds or signs anything.
@@ -244,5 +244,63 @@ test('the QA root is refused inside the repository, under a known exclusion, and
     await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(os.tmpdir(), 'ds1tr-qa-root-x')), release }), /leftover of another build/u);
     await writeFile(path.join(release, 'release-manifest.json'), JSON.stringify({ provenance: { gitCommit: 'a'.repeat(40), workingTreeClean: false } }));
     await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(os.tmpdir(), 'ds1tr-qa-root-x')), release }), /uncommitted changes/u);
+  } finally { await rm(release, { recursive: true, force: true }); }
+});
+
+/** A fake release folder of `commit`, with the files stage 1 produces and (optionally) a leftover Nexus build of an older commit. */
+async function fakeRelease(commit, { staleNexus = false } = {}) {
+  const release = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-release-test-'));
+  await mkdir(path.join(release, 'win-unpacked'));
+  await writeFile(path.join(release, 'win-unpacked', 'app.txt'), 'app');
+  for (const name of ['DS1-Multi-Randomizer-1.2.0-Setup-x64.exe', 'DS1-Multi-Randomizer-1.2.0-Setup-x64.exe.blockmap', 'DS1-Multi-Randomizer-1.2.0-Portable-x64.exe']) await writeFile(path.join(release, name), name);
+  await writeFile(path.join(release, 'release-manifest.json'), JSON.stringify({ provenance: { gitCommit: commit, workingTreeClean: true } }));
+  if (staleNexus) {
+    const folder = path.join(release, 'nexus');
+    await mkdir(path.join(folder, 'win-unpacked'), { recursive: true });
+    await writeFile(path.join(folder, 'DS1-Multi-Randomizer-1.1.0-Nexus-Setup-x64.exe'), 'old nexus');
+    await writeFile(path.join(folder, 'release-manifest-1.1.0-nexus.json'), JSON.stringify({ version: '1.1.0', distribution: 'nexus', provenance: { gitCommit: 'c'.repeat(40), workingTreeClean: true }, artifacts: [] }));
+  }
+  return release;
+}
+
+test('a leftover Nexus build of an older commit cannot enter the stage 1 artifact set of the QA root', async () => {
+  const commit = 'a'.repeat(40);
+  const release = await fakeRelease(commit, { staleNexus: true });
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-qa-root-test-'));
+  try {
+    const { layout, record } = await prepareRuntime({ commit, version: '1.2.0', config: { runtimeRoot: root, antivirus: {} }, release });
+    assert.deepEqual((await readdir(layout.artifacts)).sort(), ['ARTIFACTS.json', 'DS1-Multi-Randomizer-1.2.0-Portable-x64.exe', 'DS1-Multi-Randomizer-1.2.0-Setup-x64.exe', 'DS1-Multi-Randomizer-1.2.0-Setup-x64.exe.blockmap', 'release-manifest.json', 'win-unpacked']);
+    assert.equal(record.nexusIncluded, false);
+    assert.ok(!('nexus' in record.entries), 'ARTIFACTS.json does not list a Nexus entry');
+    const written = JSON.parse(await readFile(path.join(layout.artifacts, 'ARTIFACTS.json'), 'utf8'));
+    assert.deepEqual(Object.keys(written.entries).sort(), Object.keys(record.entries).sort(), 'ARTIFACTS.json lists exactly what was copied');
+  } finally { await rm(release, { recursive: true, force: true }); await rm(root, { recursive: true, force: true }); }
+});
+
+test('stage 1 purges the Nexus output of earlier builds, and stage 6 accepts a Nexus package only when it is the build of this commit', async () => {
+  const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  assert.match(text, /const purge = [^\n]*'apps\/desktop\/release\/nexus'/u, 'the purge step removes the managed Nexus output folder');
+  const commit = 'a'.repeat(40);
+  const release = await fakeRelease(commit);
+  try {
+    assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /no Nexus package folder/u);
+    const folder = path.join(release, 'nexus');
+    await mkdir(folder);
+    const file = 'DS1-Multi-Randomizer-1.2.0-Nexus-Setup-x64.exe';
+    await writeFile(path.join(folder, file), 'nexus bytes');
+    const sha256 = createHash('sha256').update('nexus bytes').digest('hex');
+    const manifest = (extra = {}) => JSON.stringify({ version: '1.2.0', distribution: 'nexus', provenance: { gitCommit: commit, workingTreeClean: true }, artifacts: [{ kind: 'installer', file, sha256 }], ...extra });
+    await writeFile(path.join(folder, 'release-manifest-1.2.0-nexus.json'), manifest());
+    assert.deepEqual(await nexusProblems({ commit, version: '1.2.0', release }), []);
+    assert.match((await nexusProblems({ commit: 'b'.repeat(40), version: '1.2.0', release })).join(' '), /not bbbbbbbbbbbb/u, 'a build of another commit is refused');
+    await writeFile(path.join(folder, 'release-manifest-1.2.0-nexus.json'), manifest({ provenance: { gitCommit: commit, workingTreeClean: false } }));
+    assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /uncommitted changes/u);
+    await writeFile(path.join(folder, 'release-manifest-1.2.0-nexus.json'), manifest());
+    await writeFile(path.join(folder, file), 'tampered');
+    assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /does not match the SHA-256/u);
+    await rm(path.join(folder, file));
+    assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /missing/u);
+    await rm(path.join(folder, 'release-manifest-1.2.0-nexus.json'));
+    assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /holds no 1\.2\.0 Nexus build/u, 'an older version\'s manifest is not accepted');
   } finally { await rm(release, { recursive: true, force: true }); }
 });

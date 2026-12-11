@@ -3,6 +3,7 @@
 //   node tools/release/final-qa.mjs status                       the table of stages for the current commit
 //   node tools/release/final-qa.mjs run [--from=N] [--only=N]    run the stages in order, from the first one that has not passed, and stop at the first one that is not PASS
 //   node tools/release/final-qa.mjs mark <N> PASS|FAIL --note "what was observed"    record the verdict of a stage that a person judges (4, the manual part of 6, 7)
+//   node tools/release/final-qa.mjs verify-nexus               stage 6: confirm the Nexus package in the release folder was built from this commit (manifest commit, clean tree, file hashes)
 //   node tools/release/final-qa.mjs prepare-runtime            copy the built artifacts of this commit to the isolated QA root and verify every file (needs stage 1 PASS)
 //   Options: --variant=default (runtime stages without redirecting TEMP, user data and workspace), --allow-repo-runtime (run from the repository build folder; recorded as such), --game=<clean game copy> (or DS1TR_GOLDEN_GAME_SOURCE, or "gameSource" in .workspace/final-qa/config.json), --allow-dirty (the run is then marked dirty and never counts as release evidence)
 //
@@ -63,7 +64,7 @@ const helperEnv = () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource, DS1TR_FOG_HOST:
 /** The processes of a runtime stage get their temp, user-data and workspace folders under the QA root (the supported --user-data-dir / TEMP routes; no production code is involved). variant=default leaves them as the system has them. */
 const runtimeEnv = () => (layout && variant === 'isolated' ? { TEMP: layout.temp, TMP: layout.temp, DS1TR_QA_USERDATA_ROOT: layout.userdata, DS1TR_QA_WORKSPACE_ROOT: layout.workspace, DS1TR_STATE_DIR: path.join(layout.workspace, 'golden-state') } : {});
 const cleanEnv = () => { const e = { ...process.env }; for (const k of GAME_ENV) delete e[k]; return e; };
-const purge = `${node} -e "for (const d of ['packages/contracts/dist','apps/backend/dist','apps/desktop/dist','apps/desktop/dist-electron']) require('fs').rmSync(d,{recursive:true,force:true})"`;
+const purge = `${node} -e "for (const d of ['packages/contracts/dist','apps/backend/dist','apps/desktop/dist','apps/desktop/dist-electron','apps/desktop/release/nexus']) require('fs').rmSync(d,{recursive:true,force:true})"`;
 const desktopTests = `${node} -e "const s=require('./package.json').scripts.test.replace(/^node --test /,'').split(' ').filter(f=>!f.includes('spoilerKeyDpapi'));process.exit(require('child_process').spawnSync(process.execPath,['--test',...s],{stdio:'inherit'}).status??1)"`;
 
 const tempFolder = () => runtimeEnv().TEMP ?? os.tmpdir();
@@ -102,7 +103,7 @@ const STAGES = [
     step('Golden: regenerate every fixture world and compare', `${node} apps/backend/scripts/goldenCompatibility.mjs verify`, { env: helperEnv, minutes: 180 }),
     step('no fixture differs from the commit', 'git diff --exit-code --stat -- apps/backend/fixtures'),
   ] },
-  { id: 6, title: 'Packages one at a time: Portable here; Setup and Nexus by a person', needsGame: true, runtime: () => ({ 'Portable executable': artifactRoot(), 'Portable extraction and temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder() }), manual: 'Install and run the Setup build, and build and run the Nexus package (docs/RELEASING.md), then: final-qa.mjs mark 6 PASS|FAIL --note "..."', steps: [
+  { id: 6, title: 'Packages one at a time: Portable here; Setup and Nexus by a person', needsGame: true, runtime: () => ({ 'Portable executable': artifactRoot(), 'Portable extraction and temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder() }), manual: 'Install and run the Setup build, and build and run the Nexus package (docs/RELEASING.md); before running it confirm it is this candidate\'s own build: final-qa.mjs verify-nexus; then: final-qa.mjs mark 6 PASS|FAIL --note "..."', steps: [
     step('Portable: 2 start/close cycles', () => `${node} apps/desktop/scripts/startCloseCycles.mjs "${portable()}" --cycles=2`, { minutes: 15 }),
     step('Portable: packaged storage QA', () => `${node} apps/desktop/scripts/packagedStorageQa.mjs "${portable()}"`, { env: () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource }), minutes: 25 }),
   ] },
@@ -151,7 +152,12 @@ if (command === 'prepare-runtime') {
   console.log(child.stdout.trim()); if (child.status !== 0) console.error(child.stderr.trim());
   process.exit(child.status ?? 1);
 }
-if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime'); process.exit(2); }
+if (command === 'verify-nexus') {
+  const child = spawnSync(process.execPath, [path.join(root, 'tools', 'release', 'qa-runtime.mjs'), 'verify-nexus'], { cwd: root, encoding: 'utf8' });
+  console.log(`${child.stdout}${child.stderr}`.trim());
+  process.exit(child.status ?? 1);
+}
+if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime | verify-nexus'); process.exit(2); }
 
 if (dirty && !flag('allow-dirty')) { console.error('The working tree is not clean. Commit first so that the evidence names a commit, or pass --allow-dirty (the record is then marked as no release evidence).'); process.exit(2); }
 if (dirty) state.dirty = true;
