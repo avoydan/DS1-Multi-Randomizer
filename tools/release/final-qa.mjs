@@ -245,7 +245,7 @@ for (const stage of STAGES) {
     if (result.code !== 0) { failed = true; break; }
   }
   record.seconds = Math.round((Date.now() - began) / 1000);
-  if (failed) { record.status = 'FAIL'; save(); printStatus(); console.error(`Stage ${stage.id} FAILED. Nothing is retried. Read the log, fix, commit, run again.`); process.exit(1); }
+  if (failed) { record.status = 'FAIL'; save(); printStatus(); console.error(`Stage ${stage.id} FAILED. Nothing is retried. ${(await openIncidents(incidentsFolder)).length > 0 ? 'An incident is OPEN (see above): the STOP lock refuses every run until the owner resolves it; do not run again before that.' : 'Read the log, fix, commit, run again.'}`); process.exit(1); }
   record.automatic = 'PASS';
   if (stage.manual) { record.status = 'SKIP'; record.reason = 'automatic part passed; needs a person'; save(); printStatus(); console.log(`\nSTAGE ${stage.id} NEEDS A PERSON: ${stage.manual}`); process.exit(3); }
   record.status = 'PASS'; save();

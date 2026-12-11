@@ -14,7 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-11T18:00:00.000Z');
 
 /** A mock of everything the driver touches. Time is virtual: `sleep` only moves the clock. `offsets` are milliseconds after each launch. */
-function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true } = {}) {
+function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true, launchTakes = 0 } = {}) {
   let t = BASE;
   let launches = 0;
   let spawnedAt = BASE;
@@ -29,6 +29,7 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
     makeUserData: async () => `userdata-${launches + 1}`,
     launch() {
       launches += 1; spawnedAt = t; closed = false;
+      t += launchTakes; // a blocking spawn() moves the clock
       events.push(`launch ${launches}`);
       let resolveExit;
       const exited = new Promise((resolve) => { resolveExit = resolve; });
@@ -148,6 +149,16 @@ test('a failed functional check is TEST_FAILED (not a stop), after a controlled 
   assert.match(orphan.result.checks.at(-1).name, /no orphan/u);
 });
 
+test('a spawn() that blocks is a process-creation stall (phase "launch"), never mistaken for the driver\'s own polling standing still', async () => {
+  const long = await run({ offsets: NORMAL, launchTakes: 100_000 });
+  assert.equal(long.result.outcome.class, 'SUSPECTED_PROCESS_START_STALL');
+  assert.match(long.result.outcome.summary, /phase "launch"/u);
+  assert.deepEqual(long.result.leftRunning, [{ role: 'application', pid: 1001 }]);
+  const slow = await run({ offsets: NORMAL, launchTakes: 30_000, interactiveAfter: 31_500 });
+  assert.equal(slow.result.outcome.class, 'PASSED', 'a launch call of 30 s is an observation');
+  assert.ok(slow.result.observations.some((entry) => /launch call itself took 30\.0 s/u.test(entry)));
+});
+
 test('the driver\'s own polling standing still is a suspected system stall (a STOP), not a slow start', async () => {
   const { result } = await run({ offsets: { first: 600 }, interactiveAfter: 1e12, jump: { atMs: 3_000, byMs: 120_000 } });
   assert.equal(result.outcome.class, 'SUSPECTED_SYSTEM_STALL');
@@ -171,7 +182,8 @@ test('the log lines carry the outcome class, and a missing startup log does not 
 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const kill = (pid) => { try { process.kill(pid); } catch { /* already gone */ } };
+/** Ends a synthetic process this test started, only if it is alive right now (the synthetic processes also end by themselves after 15 s, so nothing outlives a test run that crashed). */
+const kill = (pid) => { if (alive(pid)) { try { process.kill(pid); } catch { /* already gone */ } } };
 
 /** Starts a synthetic QA driver (a script that uses the library's real launcher on a sleeping `node -e`) and returns it with the id of the synthetic application it started. */
 async function startSyntheticDriver(directory, mode) {
@@ -182,11 +194,11 @@ import { spawn } from 'node:child_process';
 import { launchDetached, leaveRunning, withTimeout } from ${JSON.stringify(library)};
 const mode = process.argv[2];
 let app;
-if (mode === 'attached') { const child = spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { stdio: 'ignore', windowsHide: true }); child.unref(); app = { pid: child.pid }; }
-else app = launchDetached(process.execPath, ['-e', 'setTimeout(()=>{},60000)']);
+if (mode === 'attached') { const child = spawn(process.execPath, ['-e', 'setTimeout(()=>{},15000)'], { stdio: 'ignore', windowsHide: true }); child.unref(); app = { pid: child.pid }; }
+else app = launchDetached(process.execPath, ['-e', 'setTimeout(()=>{},15000)']);
 console.log('APP ' + app.pid);
 if (mode === 'leave') { await withTimeout(new Promise(() => {}), 150); leaveRunning(app); }
-if (mode === 'hang') setInterval(() => {}, 1000);
+if (mode === 'hang') setTimeout(() => process.exit(0), 20000);
 `);
   const driver = spawn(process.execPath, [script, mode], { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
   const exited = new Promise((resolve) => { driver.once('exit', (code) => resolve(code)); });
@@ -241,7 +253,7 @@ test('why the application is started detached: a child in the ordinary job of it
     assert.notEqual(await withTimeout(started.exited, 10_000), TIMED_OUT);
     await pause(700);
     assert.equal(alive(started.appPid), false, 'an attached child does not outlive its driver: nothing could be left for inspection');
-  } finally { if (started) { kill(started.appPid); kill(started.driver.pid); } await rm(directory, { recursive: true, force: true }); }
+  } finally { await rm(directory, { recursive: true, force: true }); } // nothing to end: the driver and its attached child are both gone
 });
 
 test('the launcher is detached and the driver ends every path through one explicit exit', async () => {
@@ -252,6 +264,8 @@ test('the launcher is detached and the driver ends every path through one explic
   assert.match(driver, /leaveRunning\(result\.leftHandle\)/u);
   assert.doesNotMatch(driver, /taskkill|process\.kill|Get-Process|tasklist|Stop-Process/u, 'the driver never ends or looks for a process');
   assert.doesNotMatch(library, /taskkill|process\.kill|Get-Process|tasklist|Stop-Process/u);
+  assert.match(driver, /LAUNCHED  cycle \$\{entry\.cycle\} application \$\{entry\.pid\}/u, 'every started application is written down at once (synchronously)');
+  assert.match(driver, /kind: 'driver-crashed'/u, 'a crashed or interrupted driver opens an incident that names the applications it started');
   assert.match(driver, /usage: startCloseCycles\.mjs <the unpacked app folder/u, 'the application is a required argument: no default into the repository');
 });
 

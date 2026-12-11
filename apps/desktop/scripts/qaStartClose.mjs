@@ -18,7 +18,7 @@
 import { spawn } from 'node:child_process';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { START_LIMITS, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog } from './qaStartup.mjs';
 
 export const TIMED_OUT = Symbol('timed out');
 
@@ -70,11 +70,20 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       break;
     }
     const roles = (measured) => [{ role: 'application', pid: handle.pid }, ...(Number.isInteger(measured?.backendPid) ? [{ role: 'backend', pid: measured.backendPid }] : [])];
+    // The launch call itself is timed on its own: a spawn() that blocks is a process-creation stall, and it is NOT the driver's own polling standing still (the clock of that starts after the call returns).
+    const launchMs = io.now() - spawnedAt;
     let measured = {};
     let probe = null;
     let evaluation = null;
     let snapshot = null;
-    let lastPoll = spawnedAt;
+    let lastPoll = io.now();
+    if (launchMs >= OBSERVE_ABOVE_MS) observations.push(`cycle ${cycle}: the launch call itself took ${seconds(launchMs)}; ${SLOW_PHASE_NOTE}`);
+    if (launchMs >= limits.firstLineMs) {
+      check(`cycle ${cycle}: the application started and exposes its backend`, false, `the launch call itself did not return for ${seconds(launchMs)}; process ${handle.pid}`);
+      cycleRecords.push({ cycle, ready: false, timeout: { phase: 'launch', elapsedMs: launchMs, limitMs: limits.firstLineMs, classification: 'SUSPECTED_PROCESS_START_STALL', backendReady: false } });
+      stop('SUSPECTED_PROCESS_START_STALL', `cycle ${cycle}: phase "launch": the call that creates the process took ${seconds(launchMs)} (limit ${seconds(limits.firstLineMs)}); the application is left running`, { leave: roles(measured), handle });
+      break;
+    }
     let ended = null;
     let stalled = false;
     let faultsNoted = false;

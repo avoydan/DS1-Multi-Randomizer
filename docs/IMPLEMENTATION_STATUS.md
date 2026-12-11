@@ -53,7 +53,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 
 ## Next steps to 1.2.0
 
-1. Run `docs/RELEASE_GATE.md` by its execution plan on the main computer: seven stages, one at a time, through `node tools/release/final-qa.mjs run`; section A is blocking, section B is optional. First the existing dumps are preserved by the owner. Nothing of it has been run.
+1. Run `docs/RELEASE_GATE.md` by its execution plan on the main computer: seven stages, one at a time, through `node tools/release/final-qa.mjs run`; section A is blocking, section B is optional. First the existing dumps are preserved by the owner. State: stage 1 (build and automated checks) passes; stage 2 stopped under the STOP procedure and its incident is **unresolved**, so a persistent STOP lock refuses every further QA run until the owner resolves it (`docs/RELEASE_GATE.md`, "When a run must stop"); stages 3 to 7 have not been run.
 2. Fix only what the gate finds (a fix is a new commit and a new QA record); finish the verification status in the release notes from the QA record.
 3. CI dry run from a candidate branch (`create_draft` off), then the real draft with the golden attestation of the commit that passed stage 5.
 4. Release by `docs/RELEASING.md` (the owner pushes, tags and publishes). Nexus is a separate decision.

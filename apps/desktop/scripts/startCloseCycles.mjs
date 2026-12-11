@@ -45,6 +45,18 @@ console.log(`Application under test: ${executable}`);
 
 const report = (line) => { console.log(line); appendResultLine(runFolder, line); };
 const io = createRealIo({ executable, userDataRoot: process.env.DS1TR_QA_USERDATA_ROOT ?? os.tmpdir() });
+// Every application this run starts is written to results.log AT ONCE (a synchronous append), so that a crash of this driver still leaves its process id on the disk: the application is detached and
+// outlives the driver.
+const started = [];
+const launchApplication = io.launch.bind(io);
+io.launch = (userData) => {
+  const handle = launchApplication(userData);
+  const entry = { cycle: started.length + 1, pid: handle.pid, userData, ended: false };
+  started.push(entry);
+  handle.exited.then(() => { entry.ended = true; });
+  appendResultLine(runFolder, `LAUNCHED  cycle ${entry.cycle} application ${entry.pid} userData ${userData}`);
+  return handle;
+};
 let userDataFolders = [];
 let concluded = false;
 async function conclude(status, detail = {}) {
@@ -59,10 +71,23 @@ async function conclude(status, detail = {}) {
   await finishRunRecord(runFolder, { status, endedAt: new Date().toISOString(), preserved, userDataFolders: status === 'passed' ? undefined : userDataFolders, ...detail }).catch(() => undefined);
   await lock.release(status);
 }
-// An interrupted or crashed driver keeps the run lock (qaRun.mjs) and leaves anything it started running: it kills nothing.
-process.on('SIGINT', () => { void conclude('interrupted', { reason: 'SIGINT' }).then(() => exitNow(5)); });
-process.on('uncaughtException', (error) => { void conclude('crashed', { reason: String(error).slice(0, 300) }).then(() => exitNow(5)); });
-process.on('unhandledRejection', (error) => { void conclude('crashed', { reason: String(error).slice(0, 300) }).then(() => exitNow(5)); });
+// An interrupted or crashed driver keeps the run lock (qaRun.mjs) and leaves anything it started running: it kills nothing. When an application it started is not known to have ended, it opens an incident
+// that names the process ids, because nothing else would remember them.
+async function endAbnormally(status, reason) {
+  const running = started.filter((entry) => !entry.ended);
+  if (running.length > 0) {
+    await openIncident(incidentsFolder, {
+      kind: 'driver-crashed', summary: `the QA driver ended abnormally (${reason}) while an application it started was not known to have ended`, stage: 'start-close-cycles', runId,
+      processes: [{ role: 'qa-driver', pid: process.pid }, ...running.map((entry) => ({ role: `application (cycle ${entry.cycle})`, pid: entry.pid }))],
+      evidence: { runFolder, resultsLog: path.join(runFolder, 'results.log'), userDataFolders: running.map((entry) => entry.userData) },
+    }).catch(() => undefined);
+  }
+  await conclude(status, { reason, startedProcesses: started });
+  await exitNow(5);
+}
+process.on('SIGINT', () => { void endAbnormally('interrupted', 'SIGINT'); });
+process.on('uncaughtException', (error) => { void endAbnormally('crashed', String(error).slice(0, 300)); });
+process.on('unhandledRejection', (error) => { void endAbnormally('crashed', String(error).slice(0, 300)); });
 
 const result = await runCycles({ cycles, io, limits: START_LIMITS, report });
 userDataFolders = result.userDataFolders;
@@ -93,7 +118,7 @@ if (stopped) {
   report(`LEFT RUNNING FOR INSPECTION  ${result.leftRunning.map((entry) => `${entry.role} ${entry.pid}`).join(', ') || 'nothing'}; this script is ending by itself and kills nothing`);
   if (result.leftHandle) leaveRunning(result.leftHandle);
 }
-await conclude(status, { outcome: result.outcome, ...summary });
+await conclude(status, { outcome: result.outcome, startedProcesses: started, ...summary });
 if (passed) for (const folder of userDataFolders) await rm(folder, { recursive: true, force: true }).catch(() => undefined);
 else console.log(`The user data folders of this run were kept: ${userDataFolders.join(', ')}`);
 await exitNow(passed ? 0 : stopped ? 6 : 1);
