@@ -3,6 +3,7 @@
 //   node tools/release/final-qa.mjs status                       the table of stages for the current commit
 //   node tools/release/final-qa.mjs run [--from=N] [--only=N]    run the stages in order, from the first one that has not passed, and stop at the first one that is not PASS
 //   node tools/release/final-qa.mjs mark <N> PASS|FAIL --note "what was observed"    record the verdict of a stage that a person judges (4, the manual part of 6, 7)
+//   node tools/release/final-qa.mjs diagnostic-cycle          ONE start/close cycle of win-unpacked from the QA copy, recorded as a diagnostic: it does NOT count as stage 2 (stage 2 stays NOT RUN until its three cycles pass)
 //   node tools/release/final-qa.mjs incidents                  the persistent STOP lock: every incident and whether it is open (an open one refuses `run` and `prepare-runtime`, and the drivers)
 //   node tools/release/final-qa.mjs register-incident --kind=<kind> --summary="..." [--stage=N] [--run=<run id>] [--ref="..."] [--evidence=<path>]    open an incident by hand (the owner's decision)
 //   node tools/release/final-qa.mjs resolve-incident <id> --decision="why QA may resume" --reference="..." --owner-confirmed    end a diagnostic session; ONLY on the owner's instruction
@@ -199,9 +200,24 @@ if (command === 'mark') {
   save(); printStatus(); process.exit(verdict === 'PASS' ? 0 : 1);
 }
 // The persistent STOP lock: nothing below this line runs while an incident is open, whatever the commit.
-if (command === 'run' || command === 'prepare-runtime') {
+if (command === 'run' || command === 'prepare-runtime' || command === 'diagnostic-cycle') {
   const open = await openIncidents(incidentsFolder);
   if (open.length > 0) { console.error(refusalText(open)); process.exit(4); }
+}
+if (command === 'diagnostic-cycle') {
+  // One cycle with the same driver, the same limits and the same lock as stage 2, recorded under `diagnostics` and NEVER as stage 2.
+  if (state.stages[1]?.status !== 'PASS') { console.error('Stage 1 has not passed on this commit.'); process.exit(2); }
+  if (!(layout && existsSync(path.join(layout.artifacts, 'ARTIFACTS.json')))) { console.error('The artifacts are not copied to the QA root yet: run "final-qa.mjs prepare-runtime".'); process.exit(2); }
+  const pseudo = { id: 'diag', runtime: true, steps: [] };
+  const diagnostic = { startedAt: new Date().toISOString(), kind: 'single start/close cycle of win-unpacked (not stage 2)', runtime: describeRuntimeContext({ components: { 'application, backend, helpers and native library (win-unpacked)': unpacked, temp: tempFolder(), 'user data': userDataFolder() }, antivirus: config.antivirus, variant }) };
+  writeFileSync(path.join(folder, 'runtime-context-diagnostic.json'), `${JSON.stringify(diagnostic.runtime, null, 2)}\n`);
+  console.log(`  runtime context: ${diagnostic.runtime.verdict}`);
+  const result = await runStep(step('1 start/close cycle of win-unpacked (diagnostic)', null, { argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', unpacked, '--cycles=1'], inspectable: true, minutes: runnerMinutes(1) }), pseudo);
+  state.diagnostics = [...(state.diagnostics ?? []), { ...diagnostic, ...result, endedAt: new Date().toISOString(), runtime: undefined, countsAsStage2: false }];
+  save();
+  console.log(`  ${result.code === 0 ? 'PASS' : 'FAIL'}  ${result.name}  (${result.seconds} s, ${result.log})  [diagnostic: stage 2 is unchanged]`);
+  printStatus(); await printIncidents();
+  process.exit(result.code === 0 ? 0 : 1);
 }
 if (command === 'prepare-runtime') {
   if (state.stages[1]?.status !== 'PASS') { console.error('Stage 1 has not passed on this commit; the artifacts to copy do not exist yet.'); process.exit(2); }
@@ -215,7 +231,7 @@ if (command === 'verify-nexus') {
   console.log(`${child.stdout}${child.stderr}`.trim());
   process.exit(child.status ?? 1);
 }
-if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime | verify-nexus'); process.exit(2); }
+if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime | diagnostic-cycle | verify-nexus | incidents | register-incident | resolve-incident'); process.exit(2); }
 
 if (dirty && !flag('allow-dirty')) { console.error('The working tree is not clean. Commit first so that the evidence names a commit, or pass --allow-dirty (the record is then marked as no release evidence).'); process.exit(2); }
 if (dirty) state.dirty = true;

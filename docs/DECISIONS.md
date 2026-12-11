@@ -1842,3 +1842,12 @@ Why: the long accordion was tiring; most disabled rows were noise; the combat se
 What stays: the settings registry, `settingState` and `applySetting` (rules, resets, help, reasons), the configuration, Seed Codes and generation are untouched; an undrawn option keeps its value; a group that is hidden names the option that unlocks it; a custom value inside a collapsed block is counted on its header and opens it. This reverses the earlier rule "nothing is hidden without a word" in `docs/UI_ARCHITECTURE.md`: it is now "nothing is hidden without a word *where it matters*": the reason is shown as one line for the group, not as a disabled row for each option.
 
 How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the registry, never a second registry) and extend `layout.test.mjs` when an option is added.
+
+# QA drivers start the application detached, and a stop leaves it running (2026-12-11, owner decision)
+
+**Status: ACTIVE.**
+
+1. **Decision.** The QA driver for start/close cycles (`apps/desktop/scripts/startCloseCycles.mjs`, library `qaStartClose.mjs`) starts the application *detached*. Reason: Node puts an ordinary child in a job object that ends it when the driver exits, so an application could not be left running for inspection by a driver that ends by itself. Measured on synthetic processes: an attached child is gone after its parent exits, a detached one is alive (also through the runner, a shell and the driver).
+2. **Scope.** QA tooling only. The application's own launch of its backend and of any other process is unchanged and is not covered by this decision.
+3. **Representativeness limits (not to be forgotten when reading a result).** The driver no longer assigns the application to its own job object; that is the operation the historical Windows stall dumps showed, so a detached run does not exercise it from the QA side. The application's own backend spawn still does. A detached launch is closer to starting the program from Explorer, but it is not the topology of the runs that froze, and a pass of the driver says nothing about the earlier stalls. A start launched by hand from Explorer is a separate scenario of the release QA (Portable especially).
+4. **Consequences.** A stopped run records the ids of what it left running, never kills it, and opens an incident (the persistent STOP lock, `docs/RELEASE_GATE.md`). `packagedStorageQa.mjs` (stages 3 and 6) still launches attached and stops its application with a process-tree kill; converting it is required before stage 3.

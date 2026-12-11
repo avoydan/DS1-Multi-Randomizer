@@ -59,7 +59,7 @@ test('the lock sits outside the per-commit folder and every entry point passes i
     assert.match(text, /incidentsFolder[^\n]*\.workspace[^\n]*final-qa[^\n]*incidents|path\.join\(repo, '\.workspace', 'final-qa', 'incidents'\)/u, `${name} gates on the same folder`);
     assert.match(text, /acquireRunLock\([^\n]*incidentsFolder/u, `${name} passes the folder to the run lock`);
   }
-  assert.match(entry, /command === 'run' \|\| command === 'prepare-runtime'[\s\S]{0,200}openIncidents\(incidentsFolder\)/u);
+  assert.match(entry, /command === 'run' \|\| command === 'prepare-runtime' \|\| command === 'diagnostic-cycle'[\s\S]{0,200}openIncidents\(incidentsFolder\)/u);
 });
 
 test('the run lock of a driver refuses to start while an incident is open: nothing is created', async () => {

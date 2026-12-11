@@ -98,11 +98,12 @@ test('backend ready but no window: STARTUP_PHASE_TIMEOUT, the backend is not bla
 });
 
 test('nothing from the application within the first-line limit: SUSPECTED_PROCESS_START_STALL', async () => {
-  const { result } = await run({ offsets: {}, interactiveAfter: 1e12, firstLog: true });
+  const { result, events } = await run({ offsets: {}, interactiveAfter: 1e12, firstLog: true });
   assert.equal(result.outcome.class, 'SUSPECTED_PROCESS_START_STALL');
   assert.equal(result.incident.kind, 'suspected-process-start-stall');
   assert.match(result.outcome.summary, /first-line/u);
   assert.deepEqual(result.leftRunning, [{ role: 'application', pid: 1001 }]);
+  assert.equal(events.includes('snapshot'), false, 'a suspected process-start stall asks nothing more of the machine: no DevTools snapshot');
 });
 
 test('a backend spawn that does not return in its limit is a suspected process start stall; the cycle count does not matter', async () => {

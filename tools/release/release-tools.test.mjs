@@ -283,14 +283,14 @@ test('every runtime stage hands its executable to the driver explicitly, so a dr
   assert.ok(text.includes("argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', unpacked, '--cycles=3']"), 'stage 2 passes the win-unpacked of the QA copy');
   assert.ok(text.includes("argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', portable(), '--cycles=2']"), 'stage 6 passes the Portable of the QA copy');
   const lines = text.split(/\r?\n/u).filter((line) => line.includes('step(') && /startCloseCycles\.mjs|packagedStorageQa\.mjs/u.test(line));
-  assert.equal(lines.length, 4);
+  assert.equal(lines.length, 5, 'four stage steps and the diagnostic cycle');
   for (const line of lines) assert.ok(/\$\{(unpacked|portable\(\))\}|, (unpacked|portable\(\)),/u.test(line), line.slice(0, 120));
 });
 
 test('the runner stops only the driver it started, with its own id and without a process tree, and gives it more time than its worst case', async () => {
   const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
   const driverSteps = text.split(/\r?\n/u).filter((line) => line.includes('step(') && line.includes('inspectable: true'));
-  assert.equal(driverSteps.length, 2, 'both start/close driver steps are marked as steps whose application may be left running');
+  assert.equal(driverSteps.length, 3, 'the stage 2 step, the stage 6 step and the diagnostic cycle are marked as steps whose application may be left running');
   for (const line of driverSteps) assert.match(line, /argv: \(\) =>[\s\S]*minutes: runnerMinutes\(\d\)/u, 'no shell, and a limit derived from the driver\'s own worst case');
   const limit = text.slice(text.indexOf('const limit = setTimeout'), text.indexOf("child.on('exit'"));
   const inspectable = limit.slice(limit.indexOf('if (s.inspectable)'), limit.indexOf('} else {'));
@@ -302,12 +302,27 @@ test('the runner stops only the driver it started, with its own id and without a
   assert.ok(runnerMinutes(3) * 60_000 > driverWorstCaseMs(3));
 });
 
+test('the single diagnostic cycle uses the same driver, lock and limits, runs one cycle, and never counts as stage 2', async () => {
+  const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  const start = text.indexOf("if (command === 'diagnostic-cycle') {");
+  assert.ok(start > 0);
+  const block = text.slice(start, text.indexOf("if (command === 'prepare-runtime') {"));
+  assert.ok(text.indexOf("command === 'run' || command === 'prepare-runtime' || command === 'diagnostic-cycle'") < start, 'the STOP lock gate comes before the cycle');
+  assert.match(block, /startCloseCycles\.mjs', unpacked, '--cycles=1'/u, 'one cycle, the win-unpacked of the QA copy');
+  assert.match(block, /inspectable: true/u, 'the application may be left running for inspection, exactly as in stage 2');
+  assert.match(block, /Stage 1 has not passed/u);
+  assert.match(block, /ARTIFACTS\.json/u, 'real artifacts of the current commit, copied and verified');
+  assert.match(block, /countsAsStage2: false/u);
+  assert.doesNotMatch(block, /state\.stages\[2\]|state\.stages\[stage/u, 'the record of stage 2 is never written by it');
+  assert.match(text, /argv: \(\) => \['apps\/desktop\/scripts\/startCloseCycles\.mjs', unpacked, '--cycles=3'\]/u, 'stage 2 itself still needs three cycles');
+});
+
 test('final-qa refuses `run` and `prepare-runtime` while an incident is open, and the incident commands exist', async () => {
   const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
-  assert.match(text, /if \(command === 'run' \|\| command === 'prepare-runtime'\) \{\s*const open = await openIncidents\(incidentsFolder\);\s*if \(open\.length > 0\) \{[^}]*process\.exit\(4\)/u);
+  assert.match(text, /if \(command === 'run' \|\| command === 'prepare-runtime' \|\| command === 'diagnostic-cycle'\) \{\s*const open = await openIncidents\(incidentsFolder\);\s*if \(open\.length > 0\) \{[^}]*process\.exit\(4\)/u);
   for (const name of ['incidents', 'register-incident', 'resolve-incident']) assert.match(text, new RegExp(`command === '${name}'`, 'u'));
   assert.match(text, /ownerConfirmed: flag\('owner-confirmed'\)/u);
-  assert.ok(text.indexOf("command === 'resolve-incident'") < text.indexOf("command === 'run' || command === 'prepare-runtime'"), 'the commands that manage the lock are reachable while it is closed');
+  assert.ok(text.indexOf("command === 'resolve-incident'") < text.indexOf("command === 'run' || command === 'prepare-runtime' || command === 'diagnostic-cycle'"), 'the commands that manage the lock are reachable while it is closed');
 });
 
 test('stage 1 purges the Nexus output of earlier builds, and stage 6 accepts a Nexus package only when it is the build of this commit', async () => {

@@ -108,7 +108,9 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       evaluation = evaluateStartup({ milestones, nowMs, limits });
       if (!faultsNoted && parsed.faults.length > 0) { faultsNoted = true; observations.push(`cycle ${cycle}: the application logged ${[...new Set(parsed.faults.map((fault) => fault.p))].join(', ')}`); }
       if (evaluation.state === 'ready') break;
-      if (evaluation.state === 'timeout') { snapshot = await io.snapshotTargets(handle).catch(() => null); break; }
+      // One look at the application's own debugging endpoint, ONLY for a phase after the application's own first steps (the window, the renderer, interaction). A suspected process-start stall may be a
+      // system-level problem: there nothing more is asked of the machine (no endpoint request, no diagnostics), the application is simply left as it is.
+      if (evaluation.state === 'timeout') { if (evaluation.timeout.classification === 'STARTUP_PHASE_TIMEOUT') snapshot = await io.snapshotTargets(handle).catch(() => null); break; }
     }
 
     if (stalled) {
