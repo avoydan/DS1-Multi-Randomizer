@@ -14,7 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-11T18:00:00.000Z');
 
 /** A mock of everything the driver touches. Time is virtual: `sleep` only moves the clock. `offsets` are milliseconds after each launch. */
-function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true, launchTakes = 0 } = {}) {
+function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true, launchTakes = 0, askResult = true, backendLingers = false } = {}) {
   let t = BASE;
   let launches = 0;
   let spawnedAt = BASE;
@@ -53,7 +53,8 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
     probe: async () => (t - spawnedAt >= interactiveAfter ? { connection: { apiBase: 'http://127.0.0.1:1', token: 't' }, browserSocket: 'ws://x' } : null),
     backendAnswers: async () => !closed || orphan,
     capabilities: async () => ({ internalQa }),
-    askClose: async () => { events.push('close asked'); if (!closeBlocked) handles[handles.length - 1].end(); return true; },
+    askClose: async () => { events.push('close asked'); if (!closeBlocked) handles[handles.length - 1].end(); return askResult; },
+    processEnded: async (pid) => closed && !(backendLingers && pid === 9000 + launches),
     readKey: async () => key,
     snapshotTargets: async () => { events.push('snapshot'); return [{ type: 'browser', title: '' }]; },
   };
@@ -147,7 +148,7 @@ test('a failed functional check is TEST_FAILED (not a stop), after a controlled 
   assert.equal(internal.result.outcome.class, 'TEST_FAILED');
   const orphan = await run({ offsets: NORMAL, orphan: true });
   assert.equal(orphan.result.outcome.class, 'TEST_FAILED');
-  assert.match(orphan.result.checks.at(-1).name, /no orphan/u);
+  assert.deepEqual(orphan.result.checks.filter((check) => !check.ok).map((check) => check.name.replace(/^cycle 1: /u, '')), ['the backend no longer answers (no orphan)']);
 });
 
 test('a spawn() that blocks is a process-creation stall (phase "launch"), never mistaken for the driver\'s own polling standing still', async () => {
@@ -173,10 +174,12 @@ test('a short hiccup of the driver is an observation only', async () => {
   assert.ok(result.observations.some((entry) => /polling was .* late/u.test(entry)));
 });
 
-test('the log lines carry the outcome class, and a missing startup log does not hide a ready application', async () => {
+test('a missing startup log does not hide a ready application, but the end of the backend process then cannot be confirmed: that check fails, nothing is claimed', async () => {
   const { lines, result } = await run({ offsets: NORMAL, firstLog: false });
-  assert.equal(result.outcome.class, 'PASSED', 'with no readable log the page and the backend still decide');
-  assert.ok(lines.some((line) => /^OUTCOME  PASSED/u.test(line)));
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.deepEqual(result.checks.filter((check) => !check.ok).map((check) => check.name.replace(/^cycle 1: /u, '')), ['the backend process has ended']);
+  assert.equal(result.checks[0].ok, true, 'the application did start and expose its backend: the page and the backend decide that');
+  assert.ok(lines.some((line) => /^OUTCOME  TEST_FAILED/u.test(line)));
 });
 
 // ---- the lifecycle on real, tiny synthetic processes ----
@@ -264,7 +267,10 @@ test('the launcher is detached and the driver ends every path through one explic
   assert.match(driver, /const exitNow = /u);
   assert.match(driver, /leaveRunning\(result\.leftHandle\)/u);
   assert.doesNotMatch(driver, /taskkill|process\.kill|Get-Process|tasklist|Stop-Process/u, 'the driver never ends or looks for a process');
-  assert.doesNotMatch(library, /taskkill|process\.kill|Get-Process|tasklist|Stop-Process/u);
+  // The only use of process.kill is signal 0: an existence probe of one known id, which ends nothing and lists nothing.
+  assert.equal((library.match(/process\.kill\(/gu) ?? []).length, 1);
+  assert.match(library, /process\.kill\(pid, 0\)/u);
+  assert.doesNotMatch(library.replace('process.kill(pid, 0)', ''), /taskkill|process\.kill|Get-Process|tasklist|Stop-Process/u);
   assert.match(driver, /LAUNCHED  cycle \$\{entry\.cycle\} application \$\{entry\.pid\}/u, 'every started application is written down at once (synchronously)');
   assert.match(driver, /kind: 'driver-crashed'/u, 'a crashed or interrupted driver opens an incident that names the applications it started');
   assert.match(driver, /usage: startCloseCycles\.mjs <the unpacked app folder/u, 'the application is a required argument: no default into the repository');
@@ -279,4 +285,29 @@ test('a launcher the test started can be ended by id, and withTimeout leaves no 
   } finally { kill(handle.pid); await withTimeout(handle.exited, 5_000); }
   assert.notEqual(handle.exitCode(), null);
   assert.equal(await readFile(path.join(here, 'qaStartClose.mjs'), 'utf8').then((text) => text.length > 0), true);
+});
+
+test('a close request that was not confirmed as delivered, although the process ended, is a FAILED check and never PASSED (no PASSED with failed: 1)', async () => {
+  const { result, lines } = await run({ offsets: NORMAL, askResult: false });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.equal(result.checks.filter((check) => !check.ok).length, 1);
+  assert.match(result.checks.find((check) => !check.ok).name, /ended after a close request/u);
+  assert.equal(lines.some((line) => /OUTCOME\s+PASSED/u.test(line)), false);
+  assert.deepEqual(result.leftRunning, [], 'the application did end: nothing is left running');
+});
+
+test('a backend process that is still alive after the application ended fails the cycle, and a backend id that is not in the startup log cannot be confirmed', async () => {
+  const lingering = await run({ offsets: NORMAL, backendLingers: true });
+  assert.equal(lingering.result.outcome.class, 'TEST_FAILED');
+  assert.match(lingering.result.checks.find((check) => !check.ok).name, /backend process has ended/u);
+  const unknown = await run({ offsets: { ...NORMAL, spawned: undefined } });
+  assert.equal(unknown.result.outcome.class, 'TEST_FAILED');
+  assert.match(unknown.result.checks.find((check) => !check.ok).detail, /not in the startup log/u);
+});
+
+test('the outcome PASSED and the failed-check count agree in every passing run', async () => {
+  const { result } = await run({ offsets: NORMAL }, 3);
+  assert.equal(result.outcome.class, 'PASSED');
+  assert.equal(result.checks.filter((check) => !check.ok).length, 0);
+  assert.equal(result.checks.filter((check) => /backend process has ended/u.test(check.name)).length, 3);
 });

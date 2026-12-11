@@ -147,7 +147,8 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     const exit = await withTimeout(handle.exited, limits.closeMs);
     const closeMs = io.now() - closeBegan;
     const closed = exit !== TIMED_OUT;
-    check(`cycle ${cycle}: the application ended after a close request`, asked && closed, closed ? `${closeMs} ms` : `NOT ENDED within ${limits.closeMs} ms; process ${handle.pid} is left running`);
+    // The assertion stays strict: the request must have reached the application AND its process must have ended. A failed close check is a failed check of the cycle, whatever else follows.
+    functional = check(`cycle ${cycle}: the application ended after a close request`, asked && closed, closed ? `${closeMs} ms${asked ? '' : '; the request was not confirmed as delivered'}` : `NOT ENDED within ${limits.closeMs} ms; process ${handle.pid} is left running`) && functional;
     if (!closed) {
       cycleRecords.push({ cycle, ready: true, readyMs, closeMs: null, blockedClose: true, phases: compactPhases(evaluation.phases) });
       stop('CLOSE_BLOCKED', `cycle ${cycle}: no end within ${seconds(limits.closeMs)} after a controlled close request; the application is left running`, { leave: roles(measured), handle });
@@ -156,9 +157,15 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     await io.sleep(1_000);
     const orphan = await io.backendAnswers(probe.connection).catch(() => false);
     functional = check(`cycle ${cycle}: the backend no longer answers (no orphan)`, !orphan) && functional;
+    // The backend is a separate process: its end is checked by its own id (from the application's startup log), never by listing processes. An unknown id cannot be confirmed, so it is a failed check.
+    const backendEnded = Number.isInteger(measured.backendPid) ? await io.processEnded(measured.backendPid).catch(() => false) : false;
+    functional = check(`cycle ${cycle}: the backend process has ended`, backendEnded, Number.isInteger(measured.backendPid) ? `process ${measured.backendPid}` : 'the backend process id is not in the startup log') && functional;
     cycleRecords.push({ cycle, ready: true, readyMs, closeMs, blockedClose: false, phases: compactPhases(evaluation.phases) });
     if (!functional) { stop('TEST_FAILED', `cycle ${cycle}: a functional check failed in an application that started and closed in control`); break; }
   }
+  // PASSED is claimed only when no check failed: the outcome and the failed-check count can never disagree.
+  const failedChecks = checks.filter((entry) => !entry.ok).length;
+  if (outcome === null && failedChecks > 0) stop('TEST_FAILED', `${failedChecks} check(s) failed`);
   if (outcome === null) { outcome = { class: 'PASSED', summary: `${cycles} cycle(s): every check passed` }; report(`OUTCOME  PASSED  ${outcome.summary}`); }
   return { outcome, incident, leftRunning, leftHandle, checks, cycles: cycleRecords, observations, userDataFolders };
 }
@@ -183,13 +190,18 @@ const cdpEvaluate = (wsUrl, expression) => new Promise((resolve, reject) => {
   socket.onerror = () => { clearTimeout(timer); reject(new Error('CDP error')); };
   socket.onclose = () => clearTimeout(timer);
 });
-const cdpClose = (wsUrl) => new Promise((resolve) => {
-  const socket = new WebSocket(wsUrl);
+/**
+ * Asks the browser to close (CDP Browser.close, the path of closing the window). True when the request was SENT: a browser that quits resets the connection, so an error AFTER the request went out is
+ * how a delivered close looks (it was seen with a real application); an error before it is a failure. Whether the application really ended is judged by its process, never by this socket.
+ */
+export const cdpClose = (wsUrl, Socket = WebSocket) => new Promise((resolve) => {
+  const socket = new Socket(wsUrl);
+  let sent = false;
   const timer = setTimeout(() => { socket.close(); resolve(false); }, 10_000);
-  socket.onopen = () => socket.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+  socket.onopen = () => { socket.send(JSON.stringify({ id: 1, method: 'Browser.close' })); sent = true; };
   socket.onmessage = () => { clearTimeout(timer); resolve(true); };
-  socket.onclose = () => { clearTimeout(timer); resolve(true); };
-  socket.onerror = () => { clearTimeout(timer); resolve(false); };
+  socket.onclose = () => { clearTimeout(timer); resolve(sent); };
+  socket.onerror = () => { clearTimeout(timer); resolve(sent); };
 });
 
 /** The real input and output: the application's own startup.log, its own CDP endpoint and its own backend. It never lists or searches processes. */
@@ -220,6 +232,8 @@ export function createRealIo({ executable, userDataRoot }) {
     backendAnswers: async (connection) => { try { return (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(2_000) })).ok; } catch { return false; } },
     capabilities: async (connection) => (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(5_000) })).json(),
     askClose: cdpClose,
+    // Signal 0 only asks whether the id still exists (no process table is listed); a process that is not ours (EPERM) still exists.
+    processEnded: async (pid) => { try { process.kill(pid, 0); return false; } catch (error) { return error.code === 'ESRCH'; } },
     readKey: (userData) => readFile(path.join(userData, 'keys', 'installation-key.json'), 'utf8').catch(() => ''),
     // One look at the application's OWN debugging endpoint at the moment of a timeout: which targets exist (type and title only). Not a process listing.
     async snapshotTargets(handle) {

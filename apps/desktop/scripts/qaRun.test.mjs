@@ -148,8 +148,8 @@ test('the QA script takes the lock before it creates anything, keeps logs before
   assert.ok(at('acquireRunLock(') < at('userData = await mkdtemp('), 'the lock comes before the first folder is created');
   assert.ok(at('await conclude(finalStatus)') < at('await rm(userData'), 'the logs are preserved before the user data folder is deleted');
   assert.match(text, /if \(finalStatus === 'passed'\) await rm\(userData/u, 'the user data folder of an unsuccessful run is kept');
-  assert.match(text, /child\.exitCode !== null \|\| child\.signalCode !== null/u, 'a child that has exited is never killed by its (reusable) process id');
-  assert.doesNotMatch(text, /Get-Process|Stop-Process|taskkill \/IM|process\.kill\(/u, 'no kill by name or by a remembered process id');
+  assert.match(text, /if \(child\.exitCode\(\) !== null\)/u, 'a child that has exited is not asked to close again');
+  assert.doesNotMatch(text, /Get-Process|Stop-Process|taskkill|process\.kill\(|\.kill\(/u, 'nothing is ever ended by force: no kill by name, by a remembered process id or as a tree');
 });
 
 test('the key-file inspection tells a present, an empty, a missing and a locked file apart, and never waits for a file that is not there', async () => {

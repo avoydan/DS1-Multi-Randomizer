@@ -8,12 +8,17 @@
 // Run hygiene (docs/INTERNAL_QA.md, "Packaged QA runs"; qaRun.mjs): ONE run at a time (a lock file under .workspace/qa-runs/; a run that did not finish properly keeps it and the next run refuses to
 // start until a person has looked at the previous run folder), one log folder per run (.workspace/qa-runs/<runId>/: run.json, results.log, preserved/ with redacted copies of app.log and startup.log,
 // written BEFORE the temporary user data folder is touched), an overall time limit (DS1TR_QA_TIMEOUT_MS, default 20 minutes), and no deletion of anything from an unsuccessful run: its user data folder is
-// left where it is and named in run.json. Exit codes: 0 pass, 1 fail, 3 refused (lock held), 4 time limit, 5 interrupted or crashed.
-import { spawn } from 'node:child_process';
+// left where it is and named in run.json. Exit codes: 0 pass, 1 fail, 3 refused (lock held or an unresolved incident), 4 time limit, 5 interrupted or crashed, 6 stopped (an incident was opened).
+//
+// The application is started DETACHED and this script NEVER kills it (qaAppControl.mjs, docs/RELEASE_GATE.md): it asks it to close itself and waits for its process to end. An application that does not end,
+// or one that is still running when this script times out, is crashed or is interrupted, is LEFT RUNNING for inspection: an incident (the persistent STOP lock) names its process id and the script ends by itself.
 import { cp, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openIncident } from './qaIncidents.mjs';
+import { CloseBlockedError, browserSocketOf, closeControlled } from './qaAppControl.mjs';
+import { launchDetached } from './qaStartClose.mjs';
 import { acquireRunLock, appendResultLine, createRunRecord, describeKeyInspection, finishRunRecord, inspectKeyFile, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -39,9 +44,10 @@ const executable = /\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (a
 
 // One run at a time, before anything is created or copied.
 const qaRoot = path.join(repo, '.workspace', 'qa-runs');
+const incidentsFolder = path.join(repo, '.workspace', 'final-qa', 'incidents');
 const runId = newRunId();
 const startedAt = new Date().toISOString();
-const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt }, { incidentsFolder: path.join(repo, '.workspace', 'final-qa', 'incidents') });
+const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt }, { incidentsFolder });
 if (!lock.ok) {
   console.error(refusalMessage(lock));
   process.exit(3);
@@ -54,7 +60,7 @@ console.log(`QA run ${runId}; logs: ${runFolder}`);
 
 let userData = null;
 let gameCopy = null;
-/** The application process this run started (and only that one): it is stopped only while this process still holds the handle of a child that has not exited. */
+/** The application process this run started (and only that one), as a detached handle: { pid, exited, exitCode(), unref() }. It is never killed. */
 let currentChild = null;
 let concluded = false;
 /** Writes the end of the run once: the preserved logs first, then run.json, then the lock (only a normal PASS or FAIL releases it). Never deletes anything. */
@@ -68,9 +74,24 @@ async function conclude(status, detail = {}) {
   }).catch(() => undefined);
   await lock.release(status);
 }
+/** An application this run started that is not known to have ended is LEFT RUNNING: an incident names it (nothing else would remember its id) and its handle is released so that this script can end. */
+async function leaveForInspection(kind, why) {
+  const running = currentChild && currentChild.exitCode() === null ? currentChild : null;
+  if (!running) return null;
+  const incident = await openIncident(incidentsFolder, {
+    kind, summary: `${why}; the application it started is left running for inspection`, stage: 'packaged-storage-qa', runId,
+    processes: [{ role: 'qa-driver', pid: process.pid }, { role: 'application', pid: running.pid }],
+    evidence: { runFolder, runRecord: path.join(runFolder, 'run.json'), resultsLog: path.join(runFolder, 'results.log'), userDataFolders: userData ? [userData] : [] },
+  }).catch(() => null);
+  running.unref();
+  const line = `LEFT RUNNING FOR INSPECTION  application ${running.pid}${incident ? `; incident ${incident.id} (${kind}): QA is locked until the owner resolves it` : ''}; this script kills nothing`;
+  console.error(line);
+  appendResultLine(runFolder, line);
+  return incident;
+}
 async function abort(status, exitCode, why) {
   console.error(`QA run ${status}: ${why}`);
-  if (currentChild && currentChild.exitCode === null && currentChild.signalCode === null) await stop(currentChild).catch(() => undefined);
+  await leaveForInspection(status === 'timeout' ? 'driver-timeout' : 'driver-crashed', `the QA run ${status} (${why})`);
   await conclude(status, { reason: why });
   process.exit(exitCode);
 }
@@ -89,8 +110,9 @@ for (const managed of managedRoots) await cp(path.join(source, ...managed.split(
 const debugPort = 9333 + Math.floor(Math.random() * 400);
 
 async function launch() {
-  const child = spawn(executable, [`--user-data-dir=${userData}`, `--remote-debugging-port=${debugPort}`], { stdio: 'ignore', detached: false, windowsHide: false });
+  const child = launchDetached(executable, [`--user-data-dir=${userData}`, `--remote-debugging-port=${debugPort}`]);
   currentChild = child;
+  appendResultLine(runFolder, `LAUNCHED  application ${child.pid} userData ${userData}`);
   for (let attempt = 0; attempt < 200; attempt += 1) {
     await sleep(500);
     try {
@@ -112,10 +134,12 @@ function evaluate(wsUrl, expression) {
   });
 }
 
+/** A controlled close of the application this run started: the request goes through its own endpoint and nothing is killed. An application that does not end raises CloseBlockedError and is left running. */
 async function stop(child) {
-  // Only the process this run started and only while it has not exited: a process id may be reused by Windows once the child is gone.
-  if (child.exitCode !== null || child.signalCode !== null) { await sleep(1500); return; }
-  await new Promise((resolve) => { const killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); killer.on('exit', resolve); });
+  if (child.exitCode() !== null) { await sleep(1500); return; }
+  const result = await closeControlled({ handle: child, browserSocket: () => browserSocketOf(debugPort) });
+  check('the application ended after a controlled close request', result.asked && result.closed, result.closed ? `${result.ms} ms${result.asked ? '' : '; the request was not confirmed as delivered'}` : `NOT ENDED within the limit; process ${child.pid} is left running`);
+  if (!result.closed) throw new CloseBlockedError(child.pid, result.ms);
   await sleep(1500);
 }
 
@@ -226,15 +250,19 @@ try {
   await stop(child);
 } catch (error) {
   check('the QA run completed', false, String(error));
+  // A failure with the application still running (an error in the middle, an application that never came up): one controlled close; one that does not end is left running, not killed.
+  if (currentChild && currentChild.exitCode() === null && !(error instanceof CloseBlockedError)) await stop(currentChild).catch(() => undefined);
 } finally {
   // The game copy is only a copy of the clean game: it always goes. The user data folder (the application's own state, logs included) is deleted only after a clean PASS; otherwise it stays.
   await rm(gameCopy, { recursive: true, force: true }).catch(() => undefined);
 }
 const failed = results.filter((entry) => !entry.ok);
-console.log(failed.length === 0 ? `RESULT: PASS (${results.length} checks)` : `RESULT: FAIL (${failed.length} of ${results.length})`);
-const finalStatus = failed.length === 0 ? 'passed' : 'failed';
+// An application that is still running at the end did not close in control: it is left for inspection, which is a STOP (an incident), not an ordinary failure.
+const stopped = (await leaveForInspection('close-blocked', 'the application did not end after a controlled close request')) !== null;
+console.log(failed.length === 0 && !stopped ? `RESULT: PASS (${results.length} checks)` : `RESULT: ${stopped ? 'STOP' : 'FAIL'} (${failed.length} of ${results.length})`);
+const finalStatus = failed.length === 0 && !stopped ? 'passed' : stopped ? 'stopped' : 'failed';
 await conclude(finalStatus);
 if (finalStatus === 'passed') await rm(userData, { recursive: true, force: true }).catch(() => undefined);
 else console.log(`The user data folder of this run was kept: ${userData}`);
-process.exitCode = failed.length === 0 ? 0 : 1;
+process.exitCode = finalStatus === 'passed' ? 0 : stopped ? 6 : 1;
 void stat;
