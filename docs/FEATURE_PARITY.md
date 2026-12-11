@@ -33,12 +33,12 @@ a scratch directory for this audit only. The commit ids above are the revisions 
 
 | | Count |
 |---|---|
-| Original options audited (Item 11 + Enemy 27 + FogMod 16) | **54** |
-| FULL | 40 (2 in Part H: Lordvessel and Lord Souls placement; Soul items I5 counted FULL since Transposed; 3 in Part E1: Boss chance for normal-enemy slots, Roaming boss souls, Roaming boss respawn; 34 = 21 + 4 in Batch 1 + 3 in Batch 2 + 1 Second Gargoyle + 2 in Part A: Placement fit, Replacement chance + 2 in Part B: Difficulty mode, Difficulty strictness + 1 in Part C1: Type replacement) |
-| UI_ONLY (engine gap) | 3 (14 before Part E1, 11 before Part E2, 10 before Part F1, 8 before Part H, 5 before Part I) |
-| PARTIAL | 8 (I11 hintsheet; I3 Difficulty and I8 Laundromat Mixup, added in Part I: safe subsets with DS1TR-derived tiers and NPC pieces; I4 Key placement, added in Part H: Shuffled, and Race / Race + as a safe subset in Part I; E2 Normal enemy replacement, added in Part A; E22 Custom enemy pool, added in Part C2: regular enemies only; E9 Boss chance for boss slots, added in Part E2: three of 24 boss encounters; E20 Hostile NPCs, added in Part F1: three of the four legacy NPC models) |
-| INTENTIONALLY_UNSUPPORTED | 2 (E3 NPC replacement, by decision in Part F) |
-| DUPLICATE | 1 |
+| Original options audited (Item 11 + Enemy 27 + FogMod 16) | **54** (the counts below were recomputed from the rows of the tables on 2026-12-11) |
+| FULL | 41 |
+| UI_ONLY (engine gap) | 1 (E12) |
+| PARTIAL | 9 (I3, I4, I8, I11, E1, E2, E9, E20, E22; the per-option reasons are in the table below) |
+| INTENTIONALLY_UNSUPPORTED | 2 (I2 PTDE, by scope; E3 NPC replacement, by decision in Part F) |
+| DUPLICATE | 1 (E24) |
 | Newly wired in the audit task | 2 (settings preset import/export; restore default settings) |
 | Newly wired in Batch 1 | 4 (Fashion Souls, Replace mimics, Replace respawning mosquitoes, Prevent same enemy) |
 | Newly wired in Batch 2 | 4 (Soul items: Shuffled and Replaced; Starting items; Pinwheel Chaos; Gwyn nerf) |
@@ -159,8 +159,8 @@ traversable fog gates; DS1TR enforces the same rule in `configValidation.ts`.
 | World items | `items.randomizeWorldItems` | FULL |
 | Protected items | `items.randomizeProtectedItems` | INTENTIONALLY_UNSUPPORTED: the engine implements it, but the backend rejects it ("blocked until progression safety is proven") and the UI draws no control. Enabling is a product-safety decision, not wiring. |
 | Progression safeguards | `items.progressionLogic` | FULL |
-| Guaranteed early weapon | `items.guaranteeEarlyWeapon` | OBSOLETE (LEGACY DEAD / NO-OP): **not a feature of the original randomizers** (the Item Randomizer `f7cabbd` and the Enemy Randomizer `83f008d` have no such option); it is a flag of the vendored combined engine whose only implementation works on the engine's placeholder data set and is unreachable with real game data (`docs/EARLY_OPTIONS_AUDIT.md`). The field is accepted, stored and part of old Seed Codes (default true), the real pipeline writes identical files with it on and off, and the interface draws no control for it. An earlier revision of this row said FULL; that was wrong. |
-| Balanced early loot | `items.balancedEarlyLoot` | OBSOLETE (LEGACY DEAD / NO-OP): same as above (`docs/EARLY_OPTIONS_AUDIT.md`). Its nearest real equivalents are **Item difficulty** (`items.itemDifficulty`, which keeps desirable items out of early areas) and **Starting weapon types** (`items.startingItems`). No control is drawn. |
+| Guaranteed early weapon | `items.guaranteeEarlyWeapon` | OBSOLETE (LEGACY DEAD / NO-OP): **not a feature of the original randomizers** (the Item Randomizer `f7cabbd` and the Enemy Randomizer `83f008d` have no such option); it is a flag of the vendored combined engine whose only implementation works on the engine's placeholder data set and is unreachable with real game data (`docs/FEATURE_PARITY.md`). The field is accepted, stored and part of old Seed Codes (default true), the real pipeline writes identical files with it on and off, and the interface draws no control for it. An earlier revision of this row said FULL; that was wrong. |
+| Balanced early loot | `items.balancedEarlyLoot` | OBSOLETE (LEGACY DEAD / NO-OP): same as above (`docs/FEATURE_PARITY.md`). Its nearest real equivalents are **Item difficulty** (`items.itemDifficulty`, which keeps desirable items out of early areas) and **Starting weapon types** (`items.startingItems`). No control is drawn. |
 | Starting class | `items.randomizeStartingClass` | FULL |
 | Starting equipment | `items.randomizeStartingEquipment` | FULL |
 | NPC gifts | `items.randomizeGifts` | FULL |
@@ -368,3 +368,18 @@ presets migrate to the values that reproduce their old output.
 | Support bundle (allowlist, redaction, leak scan) | AUTOMATED VERIFIED + the packaged backend's bundle searched for the user name, the folders and the live token |
 | Installer in English and Polish | Polish wizard seen on a Polish Windows; English by default elsewhere (STATICALLY VERIFIED by configuration) |
 | Localized game-content names, more languages | **DEFERRED** |
+
+## 9. Early-weapon and balanced-early-loot options (audit, 2026-10-08)
+
+Merged from the former `FEATURE_PARITY.md`. Question: are `items.guaranteeEarlyWeapon` and `items.balancedEarlyLoot` dead legacy configuration, or real functionality that was not ported? **Neither option ever worked on real game data, in any of the lineages this project draws from. Nothing was lost in the port, so nothing was restored.**
+
+| Option | Legacy Item Randomizer `f7cabbd` | Legacy Enemy Randomizer `83f008d` | Upstream engine `f120efe` (vendored) | Classification |
+|---|---|---|---|---|
+| `guaranteeEarlyWeapon` | no such option | no such option | flag + checkbox; implemented only for the placeholder data set | LEGACY DEAD / NO-OP |
+| `balancedEarlyLoot` | no such option | no such option | flag + checkbox; implemented only for the placeholder data set | LEGACY DEAD / NO-OP |
+
+- **Legacy sources.** The complete Item Randomizer option set is the one its GUI builds (`randomizer_gui.py`) and its `RandomizerOptions` constructor: Difficulty, Key Difficulty, Soul Items, Starting Items, Fashion Souls, Laundromat Mixup, Senile Gwynevere (Lordvessel), Senile Primordial Serpents (Lord Souls) and the game version. A search of every `.py` file and both READMEs for the early-loot concepts found nothing. The Enemy Randomizer has only enemy and boss options. (Audited revisions were read from GitHub into a scratch directory; no source was copied.)
+- **Where the flags come from.** The vendored combined engine (`kellernz1/ds-randomizer`, pin `f120efe`) declares both (default true) and exposes them as checkboxes, but implements them only in `randomizeItems(config)`, which works on its placeholder data set (eight toy items and locations with a `sphere`) and is called only when no game data was extracted. With real data the engine calls `randomizeExtractedItemLots`, which never reads either flag and has no notion of `sphere`. This project always runs the engine with real extracted data and refuses a placeholder result (`combinedRandomizerBridge.ts`, `result.dataStatus !== 'extracted'`), so the only code that reads the flags is unreachable.
+- **Defaults.** Both flags default to true everywhere (engine, `DEFAULT_GENERATION_SETTINGS`, the canonical Seed Code text, every golden fixture and preset). Making them functional would change essentially every world and would need a new generation profile.
+- **Decision.** No engine, generation, Seed Code, preset or fixture change. `apps/backend/src/adapters/combinedEarlyOptions.test.mjs` proves that all four on/off combinations write identical placements and hashes and that the flags are read only by the placeholder function. The controls stay hidden (`hidden: 'no-effect'` in the settings registry); the fields stay in the configuration, presets and Seed Codes, so old codes keep their text. An early-game guarantee would have to be a **new** feature designed from the real item and area data, with its own option key and a new generation profile; it is not a port.
+

@@ -1305,7 +1305,7 @@ replacement (Part F) is untouched.
 **Generation-profile behavior (2026-10-12).** These roaming-boss options were already public, so the original destination behavior is frozen in
 `ds1tr-gen-v1` (`protected-v1`). New runs use `ds1tr-gen-v2` (`safe-handlers-v2`): the four G-15..G-18 destinations use the proven ordinary-replacement handlers,
 and `both` + 100% skips a normal assignment that the boss pass would discard. V1 continues to exclude those destinations and keeps the historical assignment
-order. The Seed Code format and `RANDOMIZER_VERSION` 0.5.66 salt do not change. See `GENERATION_COMPATIBILITY.md` and `BOSSES_ONLY_AUDIT.md`.
+order. The Seed Code format and `RANDOMIZER_VERSION` 0.5.66 salt do not change. See `GENERATION_COMPATIBILITY.md` and `ENEMY_PLACEMENT_MODEL.md`.
 
 #### Legacy semantics (pinned Enemy Randomizer `83f008d`; reconstructed, not copied)
 
@@ -1319,6 +1319,18 @@ order. The Seed Code format and `RANDOMIZER_VERSION` 0.5.66 salt do not change. 
 | Difficulty, Placement fit, Prevent same | Apply to the boss draw like to any draw (size class of the boss against the slot, curve class, own model). |
 | Unique bosses | Only the boss-replaces-boss draw (step 7); not the boss-in-normal-slot draw. |
 | Boss-in-normal-slot restrictions | None beyond the generic ones; the hard-coded pair rejections concern boss *destinations* (Gwyndolin, Capra, Iron Golem, Stray Demon, Pinwheel, Ceaseless Discharge slots). |
+
+#### Legacy "Bosses only" behaviour (audited 2026-10-08; kept from the former `ENEMY_PLACEMENT_MODEL.md`)
+
+Reconstructed, not copied, from the pinned Enemy Randomizer `83f008d` (`randomizer_rng.py`):
+
+- Per ordinary creature: `if randint(1, 100) <= replaceChance` (the participation draw), then mode 1 ("replace with bosses only") calls `GetBossEnemy(..., canBeNormal=False)`; mode 2 `GetNormalEnemy`; mode 3 `GetNormalOrBossEnemy` (a boss with probability `bossChance`, otherwise a normal enemy).
+- **No count limit on bosses.** The only limit is the number of distinct replacement models per map, `MAX_UNIQUE` (30; 50 in Blighttown on the Remaster); beyond it the choice is made from the bosses already used in that map, so the same boss is reused as often as it comes up. With about 22 boss models the limit is never reached under "Bosses only".
+- A slot where no boss is found is **left unchanged**; with `canBeNormal=False` there is no fallback to a normal enemy (mode 3 has one).
+- Size: `maxCreatureSize = creatureSize` under "fit", else 5 (any). Difficulty: `getDifficultyList` for the curve modes; Easy Asylum only for map `m18_01_00_00` and the twelve `EASYASYLUM_TARGETS`, which get one of the hardcoded Asylum lists (`HARDCODED_ASYLUM_BOSSES = [8, 9, 118]` with Bosses only).
+- So legacy "Bosses only" at 100 % gives every ordinary slot a boss, reuses bosses freely and leaves a slot unchanged only when nothing fits.
+
+What the audit found in this project's pipeline before the correction (all fixed or documented since; the profile history is in `docs/GENERATION_COMPATIBILITY.md`): a fixed cap of 10 roaming bosses per map (an interim guardrail, not a game constraint); the dragon plan permuting ordinary dragon-class enemies among themselves regardless of the "Replace regular enemies with" choice; and Easy Asylum keeping all 26 eligible Asylum slots vanilla, whereas the legacy puts Capra, Taurus or the Bell Gargoyles into twelve of them (the difference is unreviewed, `docs/GENERATION_GUARD_AUDIT.md`, G-12b).
 
 #### What DS1TR builds
 
@@ -1336,7 +1348,7 @@ pass only *overrides* slots, so a slot that gets no boss keeps exactly the place
 (proved by the sweeps: every slot outside the pass is byte-identical to the same world with `normals`/`none`). Per map, in stable slot order (a Type
 replacement group in `enabled`): (1) participation = the first draw of the slot's / group's existing stream (replacement chance); (2) category: `bosses`
 always, `both` a draw from the named stream `roaming:slot:<id>` / `roaming:type:<map>:<model>` against the boss chance; (3) ~~per-map limit of 10 roaming
-bosses~~ (removed in backend 0.45.5: there is no limit on the number of bosses of a map, `docs/BOSSES_ONLY_AUDIT.md`); (4) candidates: fit, Prevent same, the difficulty class(es) of the curve, the Easy Asylum rule, uniform draw with list
+bosses~~ (removed in backend 0.45.5: there is no limit on the number of bosses of a map, `docs/ENEMY_PLACEMENT_MODEL.md`); (4) candidates: fit, Prevent same, the difficulty class(es) of the curve, the Easy Asylum rule, uniform draw with list
 shrink from the same stream; (5) **model budget** admission: the boss is accepted only if the final model set of the map (fixed models and the final model
 of every slot) stays within `max(30, its size before the pass)` - the non-worsening rule, **no** Custom Pool grace. A group with a member that cannot take
 a boss (protected slot) stays whole. New streams are derived under `enemy-placement-v1` with names that did not exist before, so no earlier draw moves.
@@ -1360,7 +1372,7 @@ boss-death event (a regular slot has none).
 
 **Deliberate deviations.** (1) *Respawn is a field, not an event.* (The row is a copy of the boss row, whose `disableRespawn` is already 1; since backend 0.35.1 the bit is written for both values of the option. Before that, "stay dead off" did not clear it: `GENERATION_COMPATIBILITY.md`, "Recorded exception".) The roaming boss that stays dead was played in the real game and stayed dead after the reset; the respawning variant is statically verified and not played yet. The game's `NpcParam.disableRespawn` bit exists in the paramdef; setting it on the
 scaled row needs no custom event (legacy writes an event per entity). It has not been seen working in the game - treat "stay dead" as unverified.
-(2) ~~The per-map limit of 10 is DS1TR's (legacy has none; `bosses` at 100% would otherwise place a boss in every slot).~~ **Removed in backend 0.45.5**: the limit was a conservative guardrail of Part E1, not a game constraint; it made "Bosses only" at 100% change about one ordinary enemy in ten (`docs/BOSSES_ONLY_AUDIT.md`). The limits that remain are the real ones: the model budget (distinct models) and the candidates a destination can take. (3) The exclusion list above.
+(2) ~~The per-map limit of 10 is DS1TR's (legacy has none; `bosses` at 100% would otherwise place a boss in every slot).~~ **Removed in backend 0.45.5**: the limit was a conservative guardrail of Part E1, not a game constraint; it made "Bosses only" at 100% change about one ordinary enemy in ten (`docs/ENEMY_PLACEMENT_MODEL.md`). The limits that remain are the real ones: the model budget (distinct models) and the candidates a destination can take. (3) The exclusion list above.
 (4) Difficulty class of a boss uses the regular formula (map tier and HP rank); a boss's HP is above every regular enemy, so bosses are class 3-7 and the
 curve modes keep them out of the earliest maps and the Easy Asylum rule keeps them out of the Asylum. (5) The budget is the non-worsening rule of 10.3.
 (6) Unique bosses does not apply to roaming bosses (as in the legacy). (7) Placement fit uses an authored size class for the Moonlight Butterfly (class 3, `roamingSizeClassOverrides`) instead of the class of its 0.4 x 0.2 hit capsule: the capsule of a flier does not describe its body, and without the override "only where they fit" would put the Butterfly into almost every slot (27 of 31 roaming bosses in the first smoke world).
@@ -1391,7 +1403,7 @@ All on the real extracted catalog of a clean Dark Souls Remastered copy; zero un
 | Compatibility | all 15 earlier golden fixtures of `ds1tr-gen-v1` verify byte for byte with the Part E engine and data tool; 3 new fixtures pin roaming worlds |
 | Tests | backend 393 tests (391 pass, 2 skipped by design), desktop 6/6 |
 
-**Current v2 real-catalog evidence (2026-10-12).** Three seeds per core chance case cover Bosses only 0/50/100 and Both 0/50/100. At 100%, both modes selected all 1,716 eligible destinations per seed (5,148/5,148 across three seeds); Both made zero normal draws and neither had budget, fit, difficulty, protection or event-limit leftovers. Stay-dead did not change counts; representative fit/curve/Prevent-same/Type-replacement and Fog ON/OFF cases also generated with deterministic reruns and clean event-owner audits. One full output audit compared all 1,716 planned boss models with the final MSB/parameter rows. Full details and local golden-verifier limitations are in `BOSSES_ONLY_AUDIT.md`.
+**Current v2 real-catalog evidence (2026-10-12).** Three seeds per core chance case cover Bosses only 0/50/100 and Both 0/50/100. At 100%, both modes selected all 1,716 eligible destinations per seed (5,148/5,148 across three seeds); Both made zero normal draws and neither had budget, fit, difficulty, protection or event-limit leftovers. Stay-dead did not change counts; representative fit/curve/Prevent-same/Type-replacement and Fog ON/OFF cases also generated with deterministic reruns and clean event-owner audits. One full output audit compared all 1,716 planned boss models with the final MSB/parameter rows. Full details and local golden-verifier limitations are in `ENEMY_PLACEMENT_MODEL.md`.
 
 **Not verified by playing:** wake-up, navigation, killability, souls, "stay dead", textures, grounding, cramped geometry, reload behavior and performance at this density (up to 198 bosses in one map in the real-catalog matrix). The six Part E worlds under Advanced, Test worlds for playtesting (`docs/SMOKE_TESTS.md`) remain gameplay tests; the placement-count bug does not require launching the game to close.
 

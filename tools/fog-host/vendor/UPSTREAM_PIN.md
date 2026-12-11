@@ -12,8 +12,8 @@ some are LF, and some are mixed.
   randomizer support"). This is the last DS1-only commit.
 - **Not `28711c3`** (current `master`): its DS3 update broke DS1R. Entrance
   keying changed to `Area_ID`, and the DS1 connector loop never exits. The
-  breakage was verified at runtime (`docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md`
-  §0).
+  breakage was verified at runtime on 10 seeds (details below, "Why not
+  `28711c3`").
 - License: Apache-2.0, `FogMod/LICENSE`, taken from the repository root at
   the pin. There is no NOTICE file.
 
@@ -175,3 +175,14 @@ the raw bytes.
 git hash-object tools/fog-host/vendor/FogMod/*.cs tools/fog-host/vendor/FogMod/LICENSE
 git hash-object tools/fog-host/vendor/SoulsIds/*
 ```
+
+## Why not `28711c3`, and the rejected alternatives
+
+(From the former `FOGHOST_IMPLEMENTATION_CHECKLIST.md`.)
+
+- **FogMod `28711c3` cannot generate DS1R.** Its DS3 update broke the DS1 path in two places: `Entrance.FullName` became `Area + "_" + ID`, while DS1 annotations and the DS1 writer look entrances up by name (`o2920_0000`, `o5869_0000`, `1702901`), giving a `KeyNotFoundException` in `Graph.Construct`; and even with that patched, `GraphConnector.Connect` only exits its loop inside a DS3-only branch (`g.Areas.ContainsKey("firelink_cemetery")`), so every DS1 seed throws `Could not find edge into unreachable areas []`. The DS1 path is already broken at `76ab1ef` (2020-07, the first DS3 commit). `6e6dc78` has the same `dist/DS1R` tree and the same `GameDataWriter.cs` logic with only identifier renames; `28711c3` may be kept for reference only, never vendored.
+- **SoulsIds `e31a6fd`** is the commit that compiles with both FogMod commits and the modern SoulsFormats; later SoulsIds commits target `SoulsFormatsNEXT`, so never use SoulsIds `master`. SoulsIds pins Newtonsoft.Json `12.0.3`, which has advisory GHSA-5crp-9r3c-p9vr (High); `13.0.3` is used.
+- **SoulsFormats alternatives rejected:** thefifthmatt's fork `106e54a` has no licence text; JKAnderson's repository had only a joke licence (`44ffed4`) until the GPL-3.0 `LICENSE` in `9c0da6b` (2025); `JuicerMV.SoulsFormats` avoids both problems.
+- **Apache-2.0 section 4(b):** every modified FogMod file carries a prominent change notice at the top (`// Modified by ds1-triple-randomizer: <summary>. Original: thefifthmatt/FogMod@6e6dc78.`).
+- **Project settings that matter:** `<EnableDefaultItems>false</EnableDefaultItems>` (otherwise vendored `*.resx` files are globbed in and the build fails with MSB3822), `<Nullable>disable</Nullable>`, `<LangVersion>latest</LangVersion>`, and `<CheckForOverflowUnderflow>` off because FogMod uses unchecked `Seed - 1` and `Seed + tries`. The 28 CS0612 warnings (obsolete `PARAM.Layout` in SoulsIds/ItemReader) are suppressed in the csproj.
+

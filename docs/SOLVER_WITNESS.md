@@ -46,6 +46,10 @@ Gate descriptions are the catalog's own `Text` (project transition ids such as `
 3. A boss completion is derived only from a directed arrival through the boss encounter entrance; the game sets the real flag only when the boss dies.
 4. Two-way / one-way is what the graph has.
 
+Model assumptions that real worlds put to the test (from two suspect routes studied in 2026-11): a boss arena entered through its boss-encounter side is followed by an in-map link out of the arena that the solver allows as soon as the arena was **reached**, without requiring the boss to be defeated; a randomized **warp** (Painted World return, Catacombs coffin, Tomb of the Giants return, Firelink crow) is assumed triggerable at that moment; the Lordvessel gate, the Kiln link (four Lord Souls and the Lordvessel) and Gwyn's fog are reached at the end through Firelink.
+
+**Closed experiment.** A V5-era "physical witness" study (an offline reconstruction of which Fog transitions are physically walkable, run over 331 worlds) produced no positive physical witness and was closed; it never changed production behaviour. Its notes were removed from the tree and remain in Git history.
+
 ## Where it appears
 
 - Desktop: **Solver route** in the run menu after a successful generation (generated state), in the applied state, and in the history row menu. A modal shows the context, the route, an optional full proof tree and **Copy route** (the copied text is `solver-route.md`).
@@ -64,4 +68,4 @@ Same Seed Code + profile + world data -> the same witness bytes (fixed key order
 
 ## Not fixed here
 
-The witness exposes the solver's reasoning; it does not correct it. Suspect routes are listed with their findings in `docs/SOLVER_WITNESS_SUSPECT_ROUTES.md` and must be tested in the game before any change.
+The witness exposes the solver's reasoning; it does not correct it. Suspect routes are listed with their findings in this document and must be tested in the game before any change.

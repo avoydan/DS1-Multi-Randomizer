@@ -1,6 +1,31 @@
-# Retired GitHub Release entries
+# Release history and provenance records
 
-Recorded 2026-11-08 immediately before the Release entries and assets below were removed from GitHub, after `v0.42.0` was public and verified. **The Git tags were kept** (a tag is a pointer to a commit and carries no binaries); every build can be reproduced from its tag. All were pre-releases. Hashes are SHA-256 of the assets as published (GitHub's own digest).
+The authoritative record of what was published, with sizes and SHA-256 hashes, so that a downloaded file can be checked against the repository. The release notes of the two current releases are `docs/release-notes/v1.0.0.md` and `v1.1.0.md`; the procedure is `docs/RELEASING.md`.
+
+## Current public releases
+
+Both are stable GitHub Releases built by the `Release (draft)` workflow in CI (not locally), unsigned, with GitHub build provenance attestations for all six files (`gh attestation verify`, see the README). **Nexus Mods is not published.** The golden fixtures cannot run in CI; the 13/13 PASS of each release (v3 1, v4 3, v5 2, v6 4, v7 3) was run locally on the release commit on a clean game copy. Builds are not claimed to be reproducible: the local rehearsal bytes of the same commit differ from the CI bytes, and only the CI bytes were published.
+
+| | 1.1.0 | 1.0.0 |
+|---|---|---|
+| Published | 2026-12-10 (24-language localization) | 2026-12-09 (first stable release) |
+| Release commit | `5c0be22221826b1e753c2ad0456e8261d02839b7` | `3a70df8df1001685e73e230ae3a3fe08d73ba46b` |
+| Annotated tag object | `v1.1.0` = `4561dd9efd2581eec7e8f89eb54b0cec0a6dd4bf` | `v1.0.0` = `e092325fb9124999cd84dc9bad1bc8ebc612f7b8` |
+| Workflow run | 48467304627 | 48233422851 |
+| Setup | 160,993,356 bytes, `621f997459683f563d32d00105b6fb4074ecb38825e70156a59bda53ae662644` | 160,551,838 bytes, `30cbeec1b263614b2a57ae0268f29ac31f4212c967555e9a2cd774e1beba5085` |
+| Portable | 160,356,626 bytes, `3da0d0769c7b9f0864dbbbfa431d682a4a6a7af0307b25ac4c1a496b707320c1` | 159,915,124 bytes, `2f63b4ede5dc1c770850f021b4749f0d8838a53d5d93222d9050c31a1775005a` |
+
+The other four assets of each release are the Setup `.blockmap`, `latest.yml` (inert electron-builder metadata; the application has no updater that reads it), `release-manifest-X.Y.Z.json` (commit, `workingTreeClean: true`, `UNSIGNED`, `ds1tr-gen-v7`) and `SHA256SUMS.txt`.
+
+Verified after each publication (anonymously): `/releases/latest` redirects to the new tag, every asset downloads at its expected size, `sha256sum -c SHA256SUMS.txt` passes, the attestation verifies for all six files, the release body equals the notes file in this repository. No downloaded executable was run.
+
+The 1.1.0 Nexus-edition files built for rehearsal (not uploaded, not signed, no attestation): `DS1-Multi-Randomizer-1.1.0-Nexus-Setup-x64.exe` 160,979,660 bytes `b84516dc28f1e3b4a489413c72ff82019262a5f66411af6462458cd0d7efbfde`, `DS1-Multi-Randomizer-1.1.0-Nexus-Portable-x64.exe` 160,342,941 bytes `dcf8a5b2dc304b475cc2da6849ab7e282b643f1153999d335ed0243308fd2ef5`.
+
+## Withdrawn pre-1.0 builds
+
+Before 1.0.0 the project published development pre-releases. They were withdrawn: the GitHub Release entries and assets of 0.37.0 to 0.41.0 were removed on 2026-11-08 after v0.42.0 was public; `v0.42.0` (commit `74bc582`; Setup `c41171bc...b411`, Portable `28963370...f7d`) and `v0.43.0` (commit `4d8f7da`, 2026-12-08, Setup 183,763,901 bytes `271429bb6c372cfbea9148c6ac488e54cdc73dee1294e31357220c7365b33229`, Portable 183,127,175 bytes `d683e032b00f20238d32c4ebd9196aeb2efeeba17cf84cbdd61ca196ba18e0ef`) were deleted before 1.0.0 was published. **Every `v0.x.x` Git tag was deleted as well; only `v1.0.0` and `v1.1.0` exist.** History was not rewritten and no force push was used, so the commits are still reachable by hash (they are named in the table below). The earlier per-version notes were removed from the tree; what mattered: 0.37.0 the first published build, with the in-app update checker; 0.38.x layout and update-checker fixes; 0.38.4 Electron 34 to 44; 0.39.2 generation profile v4; 0.40.0 v5 with the Ceaseless route rule (it showed 24.8 % end-to-end success); 0.41.0 v6 start-reachability Fog (the Asylum hard-lock fix); 0.42.0 v7 from the original FogMod annotation; 0.43.0 the redesigned interface, the removal of the update checker and the free-cursor helper (`docs/DECISIONS.md`).
+
+Hashes below are SHA-256 of the assets as originally published (GitHub's own digest) for the withdrawn 0.37.0 to 0.41.0 entries.
 
 | Version | Tag | Commit | Published | Asset | SHA-256 |
 |---|---|---|---|---|---|

@@ -1,258 +1,137 @@
 # Architecture
 
+The current architecture of DS1 Multi Randomizer. Why decisions were taken: `docs/DECISIONS.md`. What works today and what is pending: `docs/IMPLEMENTATION_STATUS.md`.
+
 ## Goal
-One coherent Dark Souls Remastered randomizer providing:
-- items
-- enemies/bosses
-- fog/world
-- deterministic seeds
-- safe activation/restore
-- automatic compatibility handling
 
-## Approved direction
-Initial idea:
+One Windows desktop application for Dark Souls Remastered that randomizes items, enemies/bosses and the fog/world in one guided workflow, with:
 
-legacy Item + legacy Enemy + FogMod
+- one master seed and one Seed Code per world;
+- deterministic, reproducible output;
+- generation in a separate workspace, activation only on request, one restore authority;
+- automatic, bounded and recorded retries;
+- no outbound network connection at runtime.
 
-Approved direction after additional research:
+## The two core engines
 
-new combined DSR randomizer (items + enemies) + FogMod
+The generated world is built by **two** engines (the legacy Item and Enemy randomizers are behaviour references only; nothing of them is run or copied; `docs/FEATURE_PARITY.md`):
 
-The primary engine is a pinned GPL-3.0-only fork of
-`kellernz1/ds-randomizer`.
+| Engine | Role | How it is included |
+|---|---|---|
+| Combined DSR randomizer (fork of `kellernz1/ds-randomizer`, GPL-3.0-only) | items, enemies, bosses, starting equipment, shops | selectively vendored at a pinned commit with numbered local patches and its `DsrDataTool` (`engines/combined/vendor/UPSTREAM_PIN.md`) |
+| FogMod (`thefifthmatt/FogMod`, Apache-2.0) | fog gates and world transitions | selected sources vendored at a pinned commit and compiled into our own `FogHost` helper, no GUI (`tools/fog-host/vendor/UPSTREAM_PIN.md`) |
 
-It already overlaps heavily with infrastructure we planned to build.
+Both are called as executables with fixed paths and JSON in/out. Boundaries, merge rules and invariants of FogHost: `docs/FOGHOST_INTEGRATION.md`.
 
-## High-level architecture
+## Layers
 
 ```text
-Electron + React + TypeScript + Vite
-                |
-                v
-        typed application boundary
-                |
-                v
-        Multi Randomizer Core
-          /             \
-         v               v
-Combined DSR engine    Fog adapter
-(items + enemies)      (FogMod C#)
-          \             /
-           v           v
-            Validation
-                |
-                v
-        Generated package
-                |
-                v
-            Activation
+Electron main  --- typed IPC/preload --->  React renderer (Vite)
+     |                                          |
+     | spawns, loopback API + per-session token |
+     v                                          v
+Backend (Node, apps/backend)  <----  typed contracts (packages/contracts)
+     |
+     +--> Combined engine adapter  --> DsrDataTool.exe
+     +--> Fog adapter              --> FogHost.exe
+     +--> Validation, manifest, activation, restore, diagnostics
 ```
 
-Legacy Item/Enemy projects remain references/fallbacks.
+- **Renderer** (`apps/desktop/src`): settings, progress, history, hint sheet, diagnostics display. It does not edit game files, start processes, own backup/restore or contain randomization logic; its only network client is the loopback API client in `src/api.ts` (a test pins that `fetch` appears nowhere else).
+- **Electron main** (`apps/desktop/electron`): window, language, the backend process, dialogs, the support-bundle save, the tray, the Challenge Overlay and its game-window tracker.
+- **Backend** (`apps/backend/src`): DSR verification, pristine import, workspace, seed derivation, pipeline orchestration, adapters, validation, retries, activation, restore, logs, manifests, spoiler storage, Spoiler Integrity ledger. It listens on `127.0.0.1` on a **random port** (the main process starts it with `DS1TR_PORT=0`) and requires a per-session token.
+- **Contracts** (`packages/contracts`): the typed DTOs and the settings registry shared by all of the above.
+- **Tools** (`tools/`): FogHost, release scripts, i18n tools, diagnostics scripts, development-only analysis tools.
 
-## Frontend responsibilities
-- game directory selection
-- configuration
-- master seed
-- progress
-- logs
-- run history
-- restore controls
-- preset import/export
-- spoiler log access
-
-Frontend must not edit game files or implement randomization logic.
-
-## Backend/application responsibilities
-- installation verification
-- pristine import/snapshot
-- workspace creation
-- seed derivation
-- engine orchestration
-- retry logic
-- validation
-- run manifest
-- activation
-- restore
-
-## Suggested modules
-
-```text
-apps/
-  desktop/
-    electron/
-    renderer/
-
-packages/
-  contracts/
-  application/
-  core/
-  game-state/
-  engines/
-    combined/
-    fog/
-  infrastructure/
-
-tools/
-  fog-host/
-```
-
-Exact folders may differ; boundaries matter more than names.
+Process model and the privacy rules that follow from it: `docs/SECURITY_AND_PRIVACY.md`. UI structure: `docs/UI_ARCHITECTURE.md`.
 
 ## Generation lifecycle
 
 ```text
-VERIFY INSTALLATION
-        |
-LOAD PRISTINE SOURCE
-        |
-CREATE RUN WORKSPACE
-        |
-DERIVE SEEDS
-        |
-GENERATE ITEMS + ENEMIES
-        |
-VALIDATE UPSTREAM DATA
-        |
-GENERATE FOG WORLD
-        |
-    success?
-     /   \
-   yes    no
-    |      |
-    |   classify failure
-    |   deterministic retry
-    +------+
-        |
-FINAL VALIDATION
-        |
-WRITE MANIFEST
-        |
-ACTIVATE PACKAGE
+VERIFY INSTALLATION -> LOAD PRISTINE SOURCE -> CREATE RUN WORKSPACE -> DERIVE SEEDS
+  -> GENERATE ITEMS + ENEMIES (combined engine) -> VALIDATE
+  -> GENERATE FOG WORLD (FogHost) -> success? -- no --> classify, deterministic retry
+  -> FINAL VALIDATION -> WRITE MANIFEST        (generation ends here)
+  -> [user presses Apply] ACTIVATE PACKAGE     (separate step)
 ```
 
-Activation should remain separate from generation if practical.
+Activation is separate from generation. A generation never writes to the game folder.
 
-## Master seed
-Use a stable cross-version algorithm, preferably SHA-256.
+### A generation is atomic
 
-The combined engine receives a named SHA-256 derivation of the master seed:
-the first 32 lowercase hex characters of
-`SHA-256("ds1-triple-randomizer:v1:<trimmed master seed>:combined")`. This
-satisfies upstream's `/^[\w.-]{1,64}$/` seed charset for any free-text master
-seed. The combined engine owns its versioned internal item/enemy streams from
-that token. Derive Fog and retry streams in the application with stable
-SHA-256 namespaces. Record both derivation versions.
+A generation ends in exactly one of two states and never in a mix of them:
 
-> Superseded (2026-09-28, Task 6): this section previously said to pass the
-> normalized master seed directly to the combined engine. See
-> `docs/DECISIONS.md` — "The combined-engine seed is a named SHA-256
-> derivation of the master seed".
+| | SUCCESS | FAILURE |
+|---|---|---|
+| Result | a world: Seed Code, package folder, `run-manifest.json` | nothing |
+| History entry | added (or refreshed) | none |
+| Apply | possible | impossible (a failed run folder has no `run-manifest.json`, so activation refuses it with `PACKAGE_INVALID`) |
+| Applied game | unchanged until the person presses Apply | unchanged |
+| Error visible | none | one, after the last allowed attempt |
 
-## Seed Codes and generation profiles (backend 0.30.0)
-The user-visible identity of a world is a **Seed Code** (`DS1TR1-...`), not the master seed. The code carries the generation
-profile id, the internal master seed (the derivation above runs from it unchanged) and the complete canonical settings
-(`docs/SEED_FORMAT.md`). The backend owns encode/decode, settings persistence and run history; the renderer only displays
-them. A **generation profile** (`ds1tr-gen-v7` is current; v1 and v2 are retired, `docs/GENERATION_COMPATIBILITY.md`; `apps/backend/src/core/generationProfiles.ts`) is an immutable compatibility
-contract naming the exact deterministic components (seed derivation, retry bounds, combined engine version, FogHost/FogMod
-commit/world data, item tracking rules); the application version is not part of it and is only recorded in the manifest. The
-pipeline takes derivation and bounds from the profile and stops with `GENERATION_PROFILE_MISMATCH` if an engine it ran is not on
-the profile's list. Rules for when a new profile is required: `docs/GENERATION_COMPATIBILITY.md`; permanent golden fixtures:
-`apps/backend/fixtures/golden/`.
+`generationPipeline.ts` writes `run-manifest.json` only in `finish()`; `fail()` is the only place that emits an error event. `server.ts` adds a history entry only for a success and keeps the manifest of a failed attempt as `failed-manifest.json` next to the run (for a support bundle). `GameStateAuthority.activate()` reads the package's `run-manifest.json` first and refuses a package without one.
 
-## Retry derivation
-Retries must remain reproducible.
+### Retries are not errors
 
-Examples:
-- `SHA256(master + ":combined-retry:" + attempt)`
-- `SHA256(master + ":fog-retry:" + attempt)`
+The engines may reject an attempt (Fog: `FOG_SEED_UNSOLVABLE`; combined: an infeasible placement or an unsatisfiable key placement). The pipeline re-seeds deterministically and tries again within fixed bounds (`defaultFogRetryBounds`: 3 combined x 5 fog attempts, part of the generation profile). A rejected attempt:
 
-The manifest stores the attempt used.
+- is recorded in `manifest.attempts` and nowhere else;
+- emits no error event, so it never counts as an error in the operation record or reaches the interface as one;
+- when a later attempt is accepted, is logged once as information (`Fog generation succeeded after N attempts (N-1 rejected and retried).`).
+
+`FOG_RETRIES_EXHAUSTED`, `FOG_KEY_CONFLICT` and `COMBINED_RETRIES_EXHAUSTED` exist only for a generation whose every allowed attempt failed.
+
+### Active error and history
+
+`diagnostics/last-run.json` keeps one record per kind of operation (generate, apply, restore) plus `lastFailure` (the **active** failure: the latest one no later success has made good, shown as "The last operation failed") and `resolvedFailure` (made good by a later success; history for the support bundle, never a current problem). A success makes good: a generation, an earlier failed generation; an Apply, an earlier failed Apply; a restore, an earlier failed restore **and** a failed Apply. Nothing else does. A running operation is not a result. The old error stays in the logs as it happened.
+
+### What the person sees
+
+- **Success after rejected attempts:** the same screen as any success; no error text.
+- **Failure after every attempt** (`ui/GenerationFailedNotice.tsx`): a title, one sentence, a hint, and the primary action "Try again" (a new generation with a fresh seed); the code and the backend's own text only under technical details. Nothing is "ready to apply".
+- **A world is applied and a new generation fails:** the notice says the applied game is unchanged, and the run area stays that of the applied game.
+- **The next generation starts clean** (`startGeneration()` in `ui/generationState.ts`). **Apply** is offered only for `canApplyGeneration(generation)` and `activate()` repeats the check.
+
+Pinned by `generationPipeline.test.mjs` ("state: ..."), `operations.test.mjs`, `diagnosticsText.test.mjs` and `apps/desktop/src/ui/generationState.test.mjs`.
+
+## Seeds, Seed Codes and generation profiles
+
+- **Master seed.** The combined engine receives the first 32 lowercase hex characters of `SHA-256("ds1-triple-randomizer:v1:<trimmed master seed>:combined")` (it satisfies upstream's `/^[\w.-]{1,64}$/`); the Fog seed is the first 32 bits of the `fog` stream. No `hash()` of Python or `GetHashCode()` of .NET is ever used. Retries use the named streams `combined-retry:<n>` and `fog-retry:<n>` (attempt 0 is the plain derivation; the two counters are independent). The code is in `apps/backend/src/core/seeds.ts`.
+- **Seed Code** (`DS1TR1-...`) is the user-visible identity: generation profile id, the internal master seed and the complete canonical settings (`docs/SEED_FORMAT.md`). The application version and the language are not part of it.
+- **Generation profile** (`ds1tr-gen-v7` is current; v1 and v2 are retired; `docs/GENERATION_COMPATIBILITY.md`, `apps/backend/src/core/generationProfiles.ts`) is an immutable compatibility contract naming the deterministic components (seed derivation, retry bounds, combined engine version, FogHost/FogMod commit and world data, item tracking rules). The pipeline stops with `GENERATION_PROFILE_MISMATCH` if an engine it ran is not on the profile's list. Permanent golden fixtures: `apps/backend/fixtures/golden/`.
 
 ## Run manifest
-Conceptual schema:
 
-```json
-{
-  "masterSeed": "123456",
-  "appVersion": "0.2.0",
-  "game": "DSR",
-  "engines": {
-    "combined": {
-      "version": "...",
-      "inputSeed": "<32-hex combined derivation of masterSeed>",
-      "attempt": 0
-    },
-    "fog": {
-      "version": "...",
-      "seed": 456,
-      "attempt": 0
-    }
-  },
-  "options": {},
-  "validation": {},
-  "files": []
-}
-```
+Written once per successful generation next to the package and read back by activation. It records the master seed, the derived seeds, the profile, the app version, engine and world-data versions, the options, every attempt (with its reason), validation results and the generated files with their hashes. The authoritative type is in `packages/contracts/src/generation.ts`.
 
-## Fog integration
-Do not automate WinForms.
+## Combined engine bridge
 
-Preferred host:
+(Design facts kept from the former integration log; the code is `apps/backend/src/adapters/combinedRandomizer*.ts`.) The backend loads the vendored JavaScript core in-process and runs `DsrDataTool` (`scan`, `patch-enemies`) as a subprocess on a **workspace**, never on the live game folder:
 
 ```text
-FogHost.exe generate --request request.json --response response.json
+<workspace>/dsr-catalog.json          written by `scan`
+<workspace>/seed_<sanitized seed>/    randomizer.json, config.json, spoiler.txt, patch-manifest.json,
+                                      mod/  (map/MapStudio/*.msb, event, param, ...)  written by `patch-enemies`
 ```
 
-or stdin/stdout JSON.
+- **Forbidden by construction:** `DsrDataTool install` and `restore` (they write into the game and own a second backup authority) and upstream's `ui`/`server` modes. `combinedRandomizerWorkspace.ts` has no function that can build their argument vectors. The game directory is read-only for `scan` and `patch-enemies`.
+- **Load-bearing order:** (1) normalize the config before planning the workspace (upstream trims the seed and derives the directory from the normalized value; the directory it reports must equal the planned one, else `OUTPUT_LAYOUT_MISMATCH`); (2) reject `dataStatus !== "extracted"` before writing or spawning anything, so a prototype package can never reach an installable directory; (3) check `schemaVersion` before `generate()` so an obsolete catalog is an actionable error; (4) load the core and validate the config before any filesystem or process work.
+- The combined seed is a 32-hex token that satisfies upstream's seed charset (see Seeds above).
 
-Host should:
-- force DS1 Remastered explicitly
-- build `RandomizerOptions`
-- invoke FogMod engine
-- emit structured success/failure data
-- preserve raw diagnostics in backend logs
+## Fog integration
 
-## Backup/restore
-Application-level concepts:
-- PristineSnapshot
-- RunWorkspace
-- GeneratedPackage
-- ActivePackage
+FogMod's GUI is never automated. `FogHost.exe` takes a JSON request, forces DS1 Remastered, builds `RandomizerOptions`, calls the FogMod engine and returns structured success or failure; raw diagnostics go to the backend logs. For `ds1tr-gen-v7` the world model is the original FogMod's own annotation (`docs/V7_UPSTREAM_PARITY.md`); the Compact profiles v3 to v6 are frozen (`docs/COMPACT_FULL_FOG_V3.md`). Data provenance and licensing of the bundled annotation: `docs/FOG_DATA_PROVENANCE.md`.
 
-Legacy adapter backups, if unavoidable, are temporary implementation details only.
+## Backup and restore
 
-## Migration from current prototype
-Do not discard a working frontend/backend split.
+One backup authority: the pristine snapshot of the player's own game files (`<state>/installs/<id>/pristine`, `snapshot.json`, `activation.json`). Generated package -> activation (journal) -> Restore from the snapshot. Legacy tools' own `.bak` chains are never authoritative. The backend refuses destructive actions when the state is unknown. Run-history cleanup never touches this data (`docs/SEED_FORMAT.md`, "Run history").
 
-Instead:
-1. keep React/Vite/Electron structure
-2. keep typed contracts
-3. add one `CombinedRandomizerAdapter` for both capabilities
-4. pin a GPL fork of `kellernz1/ds-randomizer`
-5. keep legacy Python projects as behavior references only
-6. build FogHost separately
-7. decide after feature-parity testing
+## Features built on top
 
-## First meaningful milestone
-1. Electron + React app starts.
-2. DSR path can be selected and verified.
-3. pristine game data can be imported safely.
-4. master seed is deterministic.
-5. combined item/enemy engine generates into a workspace.
-6. run manifest is created.
-7. live game files remain untouched during generation.
-
-Then integrate FogMod.
-
-## Language, hints, diagnostics and the support bundle (desktop 0.32, backend 0.44, contracts 0.30)
-
-* **Language** (`docs/I18N.md`): the main process resolves the language (saved choice, else the operating system) before the first render; the renderer uses i18next with bundled `locales/en|pl/*.json` (English canonical, type-checked keys); the backend sends stable codes and structured keys, never sentences to be parsed. The language is not part of the Seed Code, the settings, any hash or the history's world identity.
-* **Hint sheet** (`docs/HINT_SHEET.md`): generation writes `hints.json` once next to the run (never into the package); `filterHints` in the contracts is the one pure spoiler filter used by the viewer and the three exports; exports are built with the export language's resources and saved through a main-process dialog.
-* **Diagnostics and logging** (`docs/DIAGNOSTICS.md`): structured JSON logs with stages and a correlation id per operation, operation records that survive failures, one `Diagnostics` model shared by the backend, the interface and the bundle.
-* **Support bundle** (`docs/SUPPORT_BUNDLE.md`): an allowlist of named entries, redaction (known values and patterns), a leak scan over the finished content, size limits and a ZIP read-back; works after failed generation or Apply and with no world.
-* **Data ownership:** the manifest, the placements document, `hints.json`, `diagnostics/last-run.json` and the logs are written once by the backend; the interface only reads them (through the API) and never re-reads game files.
-
-## DLC content switch (backend 0.45.0, contracts 0.31.0, desktop 0.33.0)
-
-`output.includeDlc` (default `true`) decides whether the DLC map (`m12_01_00_00`) takes part in the randomization. The renderer only offers the switch (locked on while the fog randomizer is on). The backend validates the combination (`configValidation`), passes `includeDlc` to the combined adapter, and the adapter bridge filters the scanned catalog (`adapters/dlcExclusion.ts`) before `core.generate`; with the switch on the catalog is passed through untouched. The engine and the data tool's writing are unchanged: what the engine does not know, it cannot place, and the data tool writes only what was placed, so the DLC files stay byte-identical to the clean game. Details, the audit of every subsystem and the evidence: `docs/DLC_AUDIT.md`; the decision: `docs/DECISIONS.md`.
+- **Language** (`docs/I18N.md`): 24 languages. The main process resolves the language (saved choice, else the operating system) before the first render; the renderer uses i18next with bundled `locales/<code>/*.json` (English canonical); the backend sends stable codes and structured keys, never sentences. The language is not part of the Seed Code, the settings or any hash.
+- **Hint Sheet** (`docs/HINT_SHEET.md`): `hints.json` is written once next to the run (never into the package); `filterHints` in the contracts is the one pure spoiler filter used by the viewer and the exports.
+- **Spoiler Integrity and spoiler storage** (`docs/HINT_SHEET.md`, `docs/SECURITY_AND_PRIVACY.md`): a ledger records whether a world's spoilers were opened; spoiler files are encrypted at rest with a per-installation key protected by Windows DPAPI.
+- **Challenge Overlay and window tracker** (`docs/CHALLENGE_OVERLAY.md`): an optional card over the game window; the tracker reads the foreground window through Koffi inside the Electron main process.
+- **Diagnostics and logging** (`docs/DIAGNOSTICS.md`), **support bundle** (`docs/SUPPORT_BUNDLE.md`), **Internal QA mode** (`docs/INTERNAL_QA.md`).
+- **DLC switch** (`output.includeDlc`, default on): the adapter bridge filters the scanned catalog (`adapters/dlcExclusion.ts`) before the engine runs, so DLC files stay byte-identical to the clean game when it is off (`docs/DLC_AUDIT.md`).
+- **Data ownership.** The manifest, the placements document, `hints.json`, `diagnostics/last-run.json` and the logs are written once by the backend; the interface only reads them through the API and never re-reads game files.

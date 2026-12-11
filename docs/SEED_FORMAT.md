@@ -4,11 +4,10 @@ A **Seed Code** names one exact world: it contains everything needed to generate
 version of the application that still supports its generation profile (`docs/GENERATION_COMPATIBILITY.md`).
 
 ```
-DS1TR1-06NJDCP6-977WYJ81-9FM6D9H6-MP6XCEN3-PQ76HB9K-BBNGS2TT-0W030W1B-2G
+DS1TR1-06NWCQQ3-K2HXEE79-Z4WJJR09-VQ985RMJ-MBAC8Q6X-JAHCS0MW-TK8GMT5M-08DAV026-5EG62M81-040CE0GZ-GC
 ```
 
-(Items + Enemies + Bosses + world randomizer with every default. A broad configuration with a custom enemy pool is about 200
-characters.)
+(A code of the current profile `ds1tr-gen-v7`; it is the first world of the golden fixture `apps/backend/fixtures/golden/ds1tr-gen-v7.upstream-fog.json`. A broad configuration with a custom enemy pool is about 200 characters. Codes of the retired profiles v1 and v2, for example the earliest ones shown in old notes, are refused with `RETIRED_PROFILE`.)
 
 ## What a code contains
 
@@ -16,7 +15,7 @@ characters.)
 |---|---|
 | seed format version (the `1` of `DS1TR1`) | the container itself can evolve without breaking old codes |
 | generation profile id (`ds1tr-gen-v7` for new worlds) | selects the exact deterministic behavior (engines, seed derivation, retries) |
-| internal master seed | the existing named seed derivation runs from it unchanged (`SHA256(master + ":items")`, ...) |
+| internal master seed | the named seed derivation runs from it unchanged: the `combined` and `fog` streams and the `combined-retry:<n>` / `fog-retry:<n>` retry streams of `docs/ARCHITECTURE.md` |
 | the **complete resolved settings** | every generation-affecting option, explicitly; **not** a difference from today's defaults |
 | checksum | detects typos and truncation before any work is done |
 
@@ -120,4 +119,25 @@ The **default** of a new configuration changed: a first start, "Restore defaults
 * **Test worlds** (`docs/SMOKE_TESTS.md`) are built from their own frozen base (`SMOKE_TEST_BASE_SETTINGS`), not from the product default, so their codes do not move.
 * The UI names are "Sampling (recommended)" and "Classic permutation"; the serialized values (`sampling-v1`, `permutation-v1`) are unchanged. The sampling-only controls are shown only with sampling.
 
-No generation profile changed (`ds1tr-gen-v1`): a default is not part of a code. `apps/backend/src/core/placementDefault.test.mjs` pins all of the above.
+No generation profile changed by that default change: a default is not part of a code. `apps/backend/src/core/placementDefault.test.mjs` pins all of the above.
+
+### What a run owns and what the cleanup never touches
+
+| Where | What | Owned by the run |
+|---|---|---|
+| `<state>/history/runs.json` | one record: id, time, Seed Code, profile, master seed, settings, status, `appVersion` (since 0.42.0), paths | yes |
+| `<state>/runs/<uuid>/` | the run folder: the package (`fog-N-M/game`, `run-manifest.json`), the attempt folders (`combined-N`), the encrypted spoiler data, `hints.json`, `failed-manifest.json` of a failed attempt (and in Internal QA builds only `solver-witness.json`, `solver-route.md`; `docs/INTERNAL_QA.md`) | yes |
+
+Never touched by a cleanup: `<state>/installs/<id>/pristine`, `snapshot.json` and `activation.json` (the one backup authority; **Restore needs only these**), `<state>/world-data/`, the Dark Souls installation and its saves, the user's settings and Skill Issue preferences, support bundles, release artifacts, the application and its logs.
+
+**Actions** (`apps/backend/src/core/historyCleanup.ts`, tested on real folders in `historyCleanup.test.mjs`):
+
+- **Clear history** asks the backend for a preview (how many entries go, how many stay, how many run folders nobody points at), confirms with those numbers, and only then removes every unprotected entry, the run folders those entries own, and the folders no entry points at (failed or interrupted runs older than ten minutes, so a generation still writing is never touched).
+- **Remove old runs** (shown only when such runs exist) is the same restricted to runs whose profile is not the current one; folders without a record are left alone.
+- **Delete from history** removes one record and its run folder (kept if another record still points into it).
+
+**The applied run is protected:** an entry is protected when its status is `applied` or its package is the one an installation's activation journal names (or lies inside its run folder). A clear never removes it and a single delete is refused ("Restore the original files first"), so Restore can never be affected.
+
+**Safety properties (each is a test):** nothing changes before the person confirms; a folder is deleted only when it is a direct child of the run root (a record pointing elsewhere loses its record but never an outside folder); the record is removed first, so an undeletable folder never leaves a dead record; shared data is identical before and after.
+
+Each run in the list shows the application version it was made with (older entries: "version unknown") and the generation profile, with a quiet "older profile" label that does not mean the Seed Code is invalid: older profiles replay as before.
