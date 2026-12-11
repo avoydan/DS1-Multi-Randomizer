@@ -81,8 +81,8 @@ process.on('SIGTERM', () => { void abort('interrupted', 5, 'SIGTERM'); });
 process.on('uncaughtException', (error) => { void abort('crashed', 5, `uncaught exception: ${String(error).slice(0, 300)}`); });
 process.on('unhandledRejection', (error) => { void abort('crashed', 5, `unhandled rejection: ${String(error).slice(0, 300)}`); });
 
-userData = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-'));
-gameCopy = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-packaged-game-'));
+userData = await mkdtemp(path.join(process.env.DS1TR_QA_USERDATA_ROOT ?? os.tmpdir(), 'ds1tr-packaged-'));
+gameCopy = await mkdtemp(path.join(process.env.DS1TR_QA_WORKSPACE_ROOT ?? os.tmpdir(), 'ds1tr-packaged-game-'));
 await finishRunRecord(runFolder, { userDataFolder: userData });
 await cp(path.join(source, executableName), path.join(gameCopy, executableName));
 for (const managed of managedRoots) await cp(path.join(source, ...managed.split('/')), path.join(gameCopy, ...managed.split('/')), { recursive: true });

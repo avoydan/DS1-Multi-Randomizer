@@ -17,11 +17,25 @@ The one place that lists every check that must pass before the next release (1.2
 - **Game copy and paths by configuration**: the clean game copy is given with `--game=<folder>`, `DS1TR_GOLDEN_GAME_SOURCE` or `.workspace/final-qa/config.json` (`{"gameSource": "<folder>", "env": {...}}`, git-ignored). Never the live Steam folder; no game file enters the repository.
 - **Evidence stays local.** Logs go to `.workspace/` (git-ignored) and may hold paths or user names; nothing is uploaded automatically. What is shared is text the owner has looked at: `summary.md` (statuses and durations only), `results.log` and `run.json` of a run.
 
+**Where runtime tests run (security-product exclusions)**
+
+A security product can be configured with excluded folders, and the repository and its build output are usually among them. A test that starts the application, its backend, the helpers and the native library from an excluded folder says little about a user whose files are all scanned. So:
+
+- **Building, `npm ci`, typecheck, unit tests and packaging stay in the repository** (stage 1). They start no application.
+- **Runtime stages (2, 3, 5, 6) run a copy of the built artifacts under a separate QA root outside every known exclusion.** `final-qa.mjs prepare-runtime` (after a passing stage 1) copies `win-unpacked`, the Setup, the Portable (and the Nexus package once it is built) of the current commit **unchanged** to `<QA root>/artifacts/<commit>/` and compares every file with its source by SHA-256. Backend, engines, FogHost, DsrDataTool and the native library are inside `win-unpacked/resources`, so they run from the copy. A QA build made only to get around a configuration is not tested: the candidate itself is.
+- The QA root has `artifacts/`, `temp/`, `userdata/`, `workspace/` and `installed/`. The runtime steps get `TEMP` and `TMP` (`temp/`), the throw-away user-data folders of the packaged QA scripts (`userdata/`, through `--user-data-dir`), the game copy and the generated worlds (`workspace/`), and the Setup installation directory chosen by hand (`installed/`). Only supported routes are used (`--user-data-dir`, the temp variables, the installer's folder choice); no production code is changed for QA.
+- **The variant `--variant=default` runs the same steps without redirecting temp, user data and workspace**, so that the default behaviour of the application, of Portable (it extracts to the temp folder) and of Setup (per-user installation folder) is also exercised. The real, default user-data folder of an installed application is **not** touched by automated steps (it would be the owner's real profile): it is used only in the manual parts of stage 6 and 7, with an installation the owner accepts to use.
+- **Configuration is local and git-ignored** (`.workspace/final-qa/config.json`): `runtimeRoot` (a folder outside every exclusion; never inside the repository), `gameSource`, and `antivirus` with the product name, its attested state and the exclusion list **as the owner wrote it down**. The tool never reads or changes the product's own settings and the list is never copied into the repository, the documents or `summary.md`.
+- **Every runtime result carries its context** (`runtime-context-stage<N>.json`, and a path-free table in `summary.md`): where the artifacts, temp, user data, workspace and drivers really are, whether a known exclusion covers each, whether the product is attested active, and a verdict. Test drivers and the headless Electron of the DPAPI test still run from the repository; the context then says **PARTLY NOT REPRESENTATIVE** and names them.
+- **What the verdicts mean.** "Under a known exclusion" says only that a listed pattern matches the folder; it does not prove the product skipped the file. "Not under a known exclusion" does not prove the product scanned it: that is the product's decision and is not measured here. No result is called representative of users without exclusions unless this is checked; a result whose runtime components include an excluded one is not.
+- **Known limits of the isolation.** The default user-data folder of an installed application and of a Portable build without `--user-data-dir` is in the roaming profile, which may be excluded; Setup's default installation folder and the Portable extraction folder are outside the QA root unless chosen or redirected. The checks that must run there are documented and recorded as default-variant results, with their coverage, not as isolated ones.
+
 **The entry point**
 
 ```
 node tools/release/final-qa.mjs status
-node tools/release/final-qa.mjs run [--from=N] [--only=N] [--game=<clean game copy>]
+node tools/release/final-qa.mjs run [--from=N] [--only=N] [--game=<clean game copy>] [--variant=default] [--allow-repo-runtime]
+node tools/release/final-qa.mjs prepare-runtime
 node tools/release/final-qa.mjs mark <4|6|7> PASS|FAIL --note "what was observed"
 ```
 

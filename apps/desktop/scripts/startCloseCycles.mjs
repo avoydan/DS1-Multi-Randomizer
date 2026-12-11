@@ -81,7 +81,7 @@ const answers = async (url, token) => { try { return (await fetch(`${url}/capabi
 
 let stopped = false;
 for (let cycle = 1; cycle <= cycles && !stopped; cycle += 1) {
-  const userData = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-cycle-'));
+  const userData = await mkdtemp(path.join(process.env.DS1TR_QA_USERDATA_ROOT ?? os.tmpdir(), 'ds1tr-cycle-'));
   userDataFolders.push(userData);
   const debugPort = 9333 + Math.floor(Math.random() * 400);
   const began = Date.now();

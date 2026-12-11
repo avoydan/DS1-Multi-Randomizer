@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { coveringExclusion, describeRuntimeContext, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
 import { asarEntryProblem, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot } from './release-lib.mjs';
 
 // The release tooling's own guarantees (docs/RELEASE_TRUST.md): none of these builds or signs anything.
@@ -205,4 +206,43 @@ test('the verifier reads archive entries only through the helper (no extractFile
   const source = await read('tools', 'release', 'release-verify.mjs');
   assert.doesNotMatch(source, /asar\.extractFile\(asarFile, '[^']*\//u);
   assert.match(source, /asarEntryProblem\(asar, asarFile, 'dist-electron\/vendor\/koffi\/index\.cjs'/u);
+});
+
+// ---- the isolated runtime-QA environment (tools/release/qa-runtime.mjs): synthetic folders only ----
+const EXCLUSIONS = ['X:\\Work\\*', 'X:\\Scratch\\app-data\\*', 'X:\\Temp\\tool\\*'];
+
+test('a known exclusion covers its folder and everything below it, nothing else (case-insensitive, no partial names)', () => {
+  assert.equal(coveringExclusion('X:\\Work\\repo\\build', EXCLUSIONS), 'X:\\Work\\*');
+  assert.equal(coveringExclusion('x:\\work', EXCLUSIONS), 'X:\\Work\\*');
+  assert.equal(coveringExclusion('X:\\Workshop\\a', EXCLUSIONS), null, 'a folder that only starts with the same letters is not covered');
+  assert.equal(coveringExclusion('X:\\Temp\\other', EXCLUSIONS), null);
+  assert.equal(coveringExclusion('X:\\Temp\\tool\\run1', EXCLUSIONS), 'X:\\Temp\\tool\\*');
+  assert.equal(coveringExclusion('Y:\\QA\\artifacts', []), null);
+});
+
+test('the runtime context says what is under a known exclusion and never claims more than that', () => {
+  const layout = runtimeLayout('Y:\\QA', 'abc123abc123');
+  const attested = { product: 'Product', state: 'active (attested by the owner)', exclusions: EXCLUSIONS };
+  const clean = describeRuntimeContext({ components: { application: layout.artifacts, temp: layout.temp }, antivirus: attested });
+  assert.ok(clean.components.every((row) => !row.underKnownExclusion));
+  assert.match(clean.verdict, /NO KNOWN EXCLUSION COVERS ANY RUNTIME COMPONENT/u);
+  assert.match(clean.verdict, /not measured/u, 'not being excluded is not presented as scanned');
+  const mixed = describeRuntimeContext({ components: { application: layout.artifacts, 'test drivers': 'X:\\Work\\repo' }, antivirus: attested });
+  assert.match(mixed.verdict, /PARTLY NOT REPRESENTATIVE: under a known exclusion: test drivers/u);
+  assert.match(describeRuntimeContext({ components: { application: layout.artifacts }, antivirus: { exclusions: EXCLUSIONS } }).verdict, /NOT ASSESSED/u, 'no attested product: nothing is claimed');
+  assert.match(describeRuntimeContext({ components: { application: layout.artifacts }, antivirus: { product: 'Product', state: 'active' } }).verdict, /UNKNOWN COVERAGE/u);
+});
+
+test('the QA root is refused inside the repository, under a known exclusion, and for a build that is not the one of this commit', async () => {
+  const config = (runtimeRoot, exclusions = []) => ({ runtimeRoot, antivirus: { product: 'Product', state: 'active', exclusions } });
+  await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(repositoryRoot, '.workspace', 'qa-root')) }), /inside the repository/u);
+  await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(os.tmpdir(), 'ds1tr-qa-root'), [`${os.tmpdir()}\\*`]) }), /under a known exclusion/u);
+  await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: {} }), /runtimeRoot is not configured/u);
+  const release = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-release-test-'));
+  try {
+    await writeFile(path.join(release, 'release-manifest.json'), JSON.stringify({ provenance: { gitCommit: 'b'.repeat(40), workingTreeClean: true } }));
+    await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(os.tmpdir(), 'ds1tr-qa-root-x')), release }), /leftover of another build/u);
+    await writeFile(path.join(release, 'release-manifest.json'), JSON.stringify({ provenance: { gitCommit: 'a'.repeat(40), workingTreeClean: false } }));
+    await assert.rejects(prepareRuntime({ commit: 'a'.repeat(40), version: '1.2.0', config: config(path.join(os.tmpdir(), 'ds1tr-qa-root-x')), release }), /uncommitted changes/u);
+  } finally { await rm(release, { recursive: true, force: true }); }
 });
