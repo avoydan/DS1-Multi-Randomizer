@@ -277,6 +277,15 @@ test('a leftover Nexus build of an older commit cannot enter the stage 1 artifac
   } finally { await rm(release, { recursive: true, force: true }); await rm(root, { recursive: true, force: true }); }
 });
 
+test('every runtime stage hands its executable to the driver explicitly, so a driver cannot fall back to the build folder of the repository', async () => {
+  const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  assert.ok(text.includes('startCloseCycles.mjs "${unpacked}" --cycles=3'), 'stage 2 passes the win-unpacked of the QA copy');
+  assert.ok(text.includes('startCloseCycles.mjs "${portable()}" --cycles=2'), 'stage 6 passes the Portable of the QA copy');
+  const lines = text.split(/\r?\n/u).filter((line) => line.includes('step(') && /startCloseCycles\.mjs|packagedStorageQa\.mjs/u.test(line));
+  assert.equal(lines.length, 4);
+  for (const line of lines) assert.ok(line.includes('"${unpacked}"') || line.includes('"${portable()}"'), line.slice(0, 120));
+});
+
 test('stage 1 purges the Nexus output of earlier builds, and stage 6 accepts a Nexus package only when it is the build of this commit', async () => {
   const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
   assert.match(text, /const purge = [^\n]*'apps\/desktop\/release\/nexus'/u, 'the purge step removes the managed Nexus output folder');

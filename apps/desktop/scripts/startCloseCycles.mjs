@@ -35,6 +35,7 @@ const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt }
 if (!lock.ok) { console.error(refusalMessage(lock)); process.exit(3); }
 const { folder: runFolder } = await createRunRecord(qaRoot, runId, { startedAt, kind: 'start-close-cycles', cycles, executable: path.basename(executable), node: process.version, qaProcess: process.pid });
 console.log(`Start/close cycles ${runId}; logs: ${runFolder}`);
+console.log(`Application under test: ${executable}`);
 
 const results = [];
 const check = (name, ok, detail = '') => {

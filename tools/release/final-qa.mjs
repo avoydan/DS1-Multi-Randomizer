@@ -85,7 +85,7 @@ const STAGES = [
     step('package: public channel, unsigned (win-unpacked, Setup, Portable) and release verification', `${npm} run package:win:github -w @ds1tr/desktop -- --channel=public --unsigned-release`, { minutes: 60 }),
   ] },
   { id: 2, title: 'win-unpacked, overlay OFF: sequential start/close cycles', needsGame: false, runtime: () => ({ 'application, backend, helpers and native library (win-unpacked)': unpacked, 'temp': tempFolder(), 'user data': userDataFolder() }), steps: [
-    step('3 start/close cycles of win-unpacked', `${node} apps/desktop/scripts/startCloseCycles.mjs --cycles=3`, { minutes: 20 }),
+    step('3 start/close cycles of win-unpacked', () => `${node} apps/desktop/scripts/startCloseCycles.mjs "${unpacked}" --cycles=3`, { minutes: 20 }),
   ] },
   { id: 3, title: 'Spoiler Storage Protection (real DPAPI, win-unpacked)', needsGame: true, runtime: () => ({ 'application, backend, helpers and native library (win-unpacked)': unpacked, 'temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder(), 'headless Electron of the DPAPI test and test drivers (repository)': root }), steps: [
     step('real-DPAPI test (headless Electron)', `${node} --test electron/spoilerKeyDpapi.test.mjs`, { cwd: 'apps/desktop' }),
