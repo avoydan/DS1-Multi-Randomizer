@@ -115,7 +115,7 @@
     "quick-roaming-repeated": {
       "title": "Wędrujący boss - trzech naraz",
       "purpose": "Ten sam boss w trzech sąsiednich slotach: osobne ciała, osobne walki, nic wspólnego między nimi.",
-      "gameplayNote": "Trzech niezależnych bossów. Grane przed poprawką odradzania (backend 0.35.1). Ta poprawka zmieniła paczkę tego świata w jednej komórce: wiersze wędrujących bossów mają teraz disableRespawn = 0 tam, gdzie wcześniej miały odziedziczone 1. Świata nie grano ponownie.",
+      "gameplayNote": "WYMAGA PONOWNEJ WALIDACJI pod profilem generacji v7: ten świat przypięto pod wycofanym profilem v1, a pod v7 slot c2500_0006 niesie Super Smougha (12,500 dusz), a nie podanego tu Executioner Smougha (5,000 dusz), więc opisy celu i dusz powyżej mogą być błędne, dopóki świat nie zostanie zwalidowany ponownie. Wcześniejszy wynik, na świecie v1: trzech niezależnych bossów. Grane przed poprawką odradzania (backend 0.35.1). Ta poprawka zmieniła paczkę tego świata w jednej komórce: wiersze wędrujących bossów mają teraz disableRespawn = 0 tam, gdzie wcześniej miały odziedziczone 1. Świata nie grano ponownie.",
       "observe": {
         "0": "Trzech Executioner Smoughów stoi w bloku cel, 8,7, 11,4 i 33,2 m od startu.",
         "1": "Każdy budzi się, rusza i atakuje na własną rękę; zabicie jednego nie wpływa na pozostałych.",

@@ -204,7 +204,7 @@ The same boss in three neighbouring slots: separate bodies, separate fights, not
 
 **Needs a reset or reload:** no
 
-**Earlier gameplay result (played on the world of the earlier Seed Code of the generation profile `ds1tr-gen-v1`, retired in 1.0.0; the world of the code below is made by `ds1tr-gen-v7` and has not been played):** passed in the real game on 2026-10-06 (played by hand). Three independent bosses. Played before the respawn fix (backend 0.35.1). That fix changed this world's package in one cell only: the roaming rows now carry disableRespawn = 0 where they carried an inherited 1. The world has not been played again.
+**Earlier gameplay result (played on the world of the earlier Seed Code of the generation profile `ds1tr-gen-v1`, retired in 1.0.0; the world of the code below is made by `ds1tr-gen-v7` and has not been played):** passed in the real game on 2026-10-06 (played by hand). REQUIRES RE-VALIDATION under generation profile v7: this world was pinned under the retired profile v1, and under v7 slot c2500_0006 was found to carry a Super Smough (12,500 souls), not the Executioner Smough (5,000 souls) stated here, so the target and souls lines above may be wrong until the world is validated again. Earlier result, on the v1 world: three independent bosses. Played before the respawn fix (backend 0.35.1). That fix changed this world's package in one cell only: the roaming rows now carry disableRespawn = 0 where they carried an inherited 1. The world has not been played again.
 
 **Check**
 

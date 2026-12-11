@@ -396,7 +396,7 @@ export const SMOKE_SCENARIOS: readonly SmokeScenario[] = [
       { kind: 'roaming-boss', map: 'm18_01_00_00', mapName: 'Undead Asylum', slot: 'c2500_0007', replacedModel: 'c2500', replacedName: 'Hollow', model: 'c2360', name: 'Executioner Smough', meters: 11.4, up: 0, souls: 5000, disableRespawn: false, wakeUpEvent: true },
       { kind: 'roaming-boss', map: 'm18_01_00_00', mapName: 'Undead Asylum', slot: 'c2500_0005', replacedModel: 'c2500', replacedName: 'Hollow', model: 'c2360', name: 'Executioner Smough', meters: 33.2, up: 0.9, souls: 5000, disableRespawn: false, wakeUpEvent: true },
     ],
-    gameplay: { result: 'passed', date: '2026-10-06', note: "Three independent bosses. Played before the respawn fix (backend 0.35.1). That fix changed this world's package in one cell only: the roaming rows now carry disableRespawn = 0 where they carried an inherited 1. The world has not been played again." },
+    gameplay: { result: 'passed', date: '2026-10-06', note: "REQUIRES RE-VALIDATION under generation profile v7: this world was pinned under the retired profile v1, and under v7 slot c2500_0006 was found to carry a Super Smough (12,500 souls), not the Executioner Smough (5,000 souls) stated here, so the target and souls lines above may be wrong until the world is validated again. Earlier result, on the v1 world: three independent bosses. Played before the respawn fix (backend 0.35.1). That fix changed this world's package in one cell only: the roaming rows now carry disableRespawn = 0 where they carried an inherited 1. The world has not been played again." },
     estimateSeconds: 35,
     observe: [
       'Three Executioner Smoughs stand in the cell block, 8.7, 11.4 and 33.2 m from the start.',
