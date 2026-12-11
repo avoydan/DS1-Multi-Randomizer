@@ -2,7 +2,9 @@
 setlocal
 set "TOOL_DIR=%~dp0"
 set "TOOL_DLL=%TOOL_DIR%bin\QA-0.5.0\QaTelemetry.dll"
-set "DOTNET=C:\Users\Adam\dn8sdk\dotnet.exe"
+rem The .NET 8 SDK: DS1TR_DOTNET if set, else the project SDK in .workspace\sdk, else dotnet on PATH (below).
+set "DOTNET=%DS1TR_DOTNET%"
+if "%DOTNET%"=="" set "DOTNET=%TOOL_DIR%..\..\.workspace\sdk\dotnet.exe"
 
 title DS1 Triple Randomizer - vanilla telemetry calibration
 echo Exact-build telemetry calibration on the clean vanilla QA runtime

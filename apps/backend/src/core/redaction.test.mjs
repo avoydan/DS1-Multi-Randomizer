@@ -5,13 +5,13 @@ import { createRedactor, findLeaks, redactJson } from '../../dist/core/redaction
 // Redaction (docs/SUPPORT_BUNDLE.md): synthetic secrets and personal values are planted in realistic text and JSON; none of them may survive, and the data
 // a support person needs (Seed Codes, hashes, versions, timestamps) must.
 const context = {
-  userName: 'Adam',
+  userName: 'Ada',
   hostName: 'DESKTOP-ZX81Q',
   directories: [
-    { path: 'C:\\Users\\Adam\\AppData\\Roaming\\DS1 Triple Randomizer', label: '<USER_DATA>' },
+    { path: 'C:\\Users\\Ada\\AppData\\Roaming\\DS1 Triple Randomizer', label: '<USER_DATA>' },
     { path: 'D:\\Games\\Steam\\steamapps\\common\\DARK SOULS REMASTERED', label: '<GAME_DIR>' },
-    { path: 'C:\\Users\\Adam\\AppData\\Local\\Temp', label: '<TEMP>' },
-    { path: 'C:\\Users\\Adam', label: 'C:\\Users\\<USER>' },
+    { path: 'C:\\Users\\Ada\\AppData\\Local\\Temp', label: '<TEMP>' },
+    { path: 'C:\\Users\\Ada', label: 'C:\\Users\\<USER>' },
   ],
   secrets: ['6f1c2d9e-aaaa-4bbb-8ccc-0123456789ab'],
 };
@@ -30,16 +30,16 @@ const planted = [
   'Cookie: sid=abc123; theme=dark',
   'ghp_abcdefghijklmnopqrstuvwxyz0123456789',
   'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijk',
-  'C:\\Users\\Adam\\Documents\\cert\\signing.pfx',
+  'C:\\Users\\Ada\\Documents\\cert\\signing.pfx',
   'CSC_KEY_PASSWORD=correct-horse-battery',
   'MAC 00:1A:2B:3C:4D:5E and {4D36E972-E325-11CE-BFC1-08002BE10318} and 192.168.1.20 and fe80::1ff:fe23:4567:890a',
-  'mail me at adam@example.org',
+  'mail me at ada@example.org',
 ];
 
 test('every planted secret and identifier is gone from the text', () => {
   const out = redact(planted.join('\n'));
   for (const needle of ['sk-ant-api03', 'hunter2', 'abcd1234efgh', 'abcdefghijklmnop12345', 's3ss10n', 'my secret passphrase', '6f1c2d9e', 'p4ssw0rd', 'zzzzzzzzzzzz', 'sid=abc123',
-    'ghp_abcdef', 'eyJhbGci', 'signing.pfx', 'correct-horse', '00:1A:2B', '4D36E972', '192.168.1.20', 'fe80::', 'adam@example.org']) {
+    'ghp_abcdef', 'eyJhbGci', 'signing.pfx', 'correct-horse', '00:1A:2B', '4D36E972', '192.168.1.20', 'fe80::', 'ada@example.org']) {
     assert.ok(!out.includes(needle), `${needle} must be redacted`);
   }
   assert.ok(out.includes('ANTHROPIC_API_KEY=<REDACTED>'));
@@ -49,10 +49,10 @@ test('every planted secret and identifier is gone from the text', () => {
 
 test('paths are normalized in every spelling, keeping the tail and the separator style', () => {
   const out = redact([
-    'C:\\Users\\Adam\\AppData\\Roaming\\DS1 Triple Randomizer\\state\\runs\\abc',
-    'c:/users/adam/appdata/roaming/ds1 triple randomizer/state',
-    '{"path":"C:\\\\Users\\\\Adam\\\\AppData\\\\Roaming\\\\DS1 Triple Randomizer\\\\logs\\\\app.log"}',
-    'file:///C:/Users/Adam/AppData/Local/Temp/x',
+    'C:\\Users\\Ada\\AppData\\Roaming\\DS1 Triple Randomizer\\state\\runs\\abc',
+    'c:/users/ada/appdata/roaming/ds1 triple randomizer/state',
+    '{"path":"C:\\\\Users\\\\Ada\\\\AppData\\\\Roaming\\\\DS1 Triple Randomizer\\\\logs\\\\app.log"}',
+    'file:///C:/Users/Ada/AppData/Local/Temp/x',
     'D:\\Games\\Steam\\steamapps\\common\\DARK SOULS REMASTERED\\param\\GameParam\\GameParam.parambnd.dcx',
     'C:\\Users\\Someone Else\\Desktop\\a.txt',
     '/home/bob/.config/x',
@@ -64,16 +64,16 @@ test('paths are normalized in every spelling, keeping the tail and the separator
   assert.ok(out.includes('<GAME_DIR>\\param\\GameParam\\GameParam.parambnd.dcx'));
   assert.ok(out.includes('C:\\Users\\<USER>\\Desktop\\a.txt'));
   assert.ok(out.includes('/home/<USER>/.config/x'));
-  assert.ok(!/adam/iu.test(out) && !out.includes('Someone Else') && !out.includes('bob'));
-  JSON.parse(`{"p":"${'C:\\\\Users\\\\Adam\\\\x'.replace(/Adam/u, 'Adam')}"}`);
-  assert.doesNotThrow(() => JSON.parse(redact('{"path":"C:\\\\Users\\\\Adam\\\\AppData\\\\Roaming\\\\DS1 Triple Randomizer\\\\logs\\\\app.log","n":1}')), 'redacted JSON stays valid JSON');
+  assert.ok(!/ada/iu.test(out) && !out.includes('Someone Else') && !out.includes('bob'));
+  JSON.parse(`{"p":"${'C:\\\\Users\\\\Ada\\\\x'.replace(/Ada/u, 'Ada')}"}`);
+  assert.doesNotThrow(() => JSON.parse(redact('{"path":"C:\\\\Users\\\\Ada\\\\AppData\\\\Roaming\\\\DS1 Triple Randomizer\\\\logs\\\\app.log","n":1}')), 'redacted JSON stays valid JSON');
 });
 
 test('the user name and host name are replaced as whole words only (an item called Adamantite is not touched)', () => {
-  const out = redact('Hello Adam, this is DESKTOP-ZX81Q. Adamantite Twin Greatsword; adam!');
+  const out = redact('Hello Ada, this is DESKTOP-ZX81Q. Adamantite Twin Greatsword; ada!');
   assert.equal(out, 'Hello <USER>, this is <HOST>. Adamantite Twin Greatsword; <USER>!');
   assert.deepEqual(findLeaks('Adamantite Twin Greatsword', context), [], 'the leak check uses the same word boundaries');
-  assert.deepEqual(findLeaks('see C:\\Users\\Adam\\x', context), ['user name', 'folder C:\\Users\\<USER>']);
+  assert.deepEqual(findLeaks('see C:\\Users\\Ada\\x', context), ['user name', 'folder C:\\Users\\<USER>']);
 });
 
 test('what a support person needs survives: Seed Codes, hashes, versions, timestamps, run ids', () => {
@@ -91,7 +91,7 @@ test('a user name inside a Seed Code is not corrupted', () => {
 
 test('redactJson redacts values and keys, keeps structure, and leaves version strings alone', () => {
   const out = redactJson({
-    path: 'C:\\Users\\Adam\\x', 'C:\\Users\\Adam': 1, nested: [{ apiKey: 'sk-1234567890abcdefghijkl', ok: true, n: 3 }], fileVersion: '0.1.0.0', note: 'ip 10.0.0.1',
+    path: 'C:\\Users\\Ada\\x', 'C:\\Users\\Ada': 1, nested: [{ apiKey: 'sk-1234567890abcdefghijkl', ok: true, n: 3 }], fileVersion: '0.1.0.0', note: 'ip 10.0.0.1',
   }, redact);
   assert.equal(out.path, 'C:\\Users\\<USER>\\x');
   assert.deepEqual(Object.keys(out).slice(0, 2), ['path', 'C:\\Users\\<USER>']);

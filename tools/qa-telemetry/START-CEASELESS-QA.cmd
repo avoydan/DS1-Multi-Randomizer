@@ -2,8 +2,12 @@
 setlocal
 set "TOOL_DIR=%~dp0"
 set "TOOL_DLL=%TOOL_DIR%bin\QA-0.5.0\QaTelemetry.dll"
-set "CASE=%TEMP%\ds1tr-ceaseless-certified-v2-lord-souls-off-05634a7e78b443e6910b317721e86b50\sweep-1-certified-lord-souls-off-1\qa-telemetry\case-runtime.json"
-set "DOTNET=C:\Users\Adam\dn8sdk\dotnet.exe"
+rem The case descriptor of the certified package: DS1TR_QA_CASE if set, else the one the sweep wrote under %TEMP%.
+set "CASE=%DS1TR_QA_CASE%"
+if "%CASE%"=="" set "CASE=%TEMP%\ds1tr-ceaseless-certified-v2-lord-souls-off-05634a7e78b443e6910b317721e86b50\sweep-1-certified-lord-souls-off-1\qa-telemetry\case-runtime.json"
+rem The .NET 8 SDK: DS1TR_DOTNET if set, else the project SDK in .workspace\sdk, else dotnet on PATH (below).
+set "DOTNET=%DS1TR_DOTNET%"
+if "%DOTNET%"=="" set "DOTNET=%TOOL_DIR%..\..\.workspace\sdk\dotnet.exe"
 
 title DS1 Triple Randomizer - isolated Ceaseless QA
 echo Ceaseless exact-build telemetry
