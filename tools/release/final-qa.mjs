@@ -3,6 +3,9 @@
 //   node tools/release/final-qa.mjs status                       the table of stages for the current commit
 //   node tools/release/final-qa.mjs run [--from=N] [--only=N]    run the stages in order, from the first one that has not passed, and stop at the first one that is not PASS
 //   node tools/release/final-qa.mjs mark <N> PASS|FAIL --note "what was observed"    record the verdict of a stage that a person judges (4, the manual part of 6, 7)
+//   node tools/release/final-qa.mjs incidents                  the persistent STOP lock: every incident and whether it is open (an open one refuses `run` and `prepare-runtime`, and the drivers)
+//   node tools/release/final-qa.mjs register-incident --kind=<kind> --summary="..." [--stage=N] [--run=<run id>] [--ref="..."] [--evidence=<path>]    open an incident by hand (the owner's decision)
+//   node tools/release/final-qa.mjs resolve-incident <id> --decision="why QA may resume" --reference="..." --owner-confirmed    end a diagnostic session; ONLY on the owner's instruction
 //   node tools/release/final-qa.mjs verify-nexus               stage 6: confirm the Nexus package in the release folder was built from this commit (manifest commit, clean tree, file hashes)
 //   node tools/release/final-qa.mjs prepare-runtime            copy the built artifacts of this commit to the isolated QA root and verify every file (needs stage 1 PASS)
 //   Options: --variant=default (runtime stages without redirecting TEMP, user data and workspace), --allow-repo-runtime (run from the repository build folder; recorded as such), --game=<clean game copy> (or DS1TR_GOLDEN_GAME_SOURCE, or "gameSource" in .workspace/final-qa/config.json), --allow-dirty (the run is then marked dirty and never counts as release evidence)
@@ -12,13 +15,17 @@
 //
 // Everything is kept per commit under .workspace/final-qa/<commit>/ (git-ignored): state.json (rewritten after every step), one log file per step attempt (written as the output arrives, so a crash keeps
 // it), and summary.md (statuses and durations only, no paths: the only file meant to be shared). A new commit starts a new record: a fix after a PASS is re-validated by running again, and the
-// release record names the commit that really passed. Nothing is published, uploaded, pushed or tagged, and no process is killed except the step this script itself started when its time limit ends.
-// STOP RULE: if the computer shows freeze symptoms, stop here by hand: do not run this script again until the system is healthy and the dump and logs have been secured.
+// release record names the commit that really passed. Nothing is published, uploaded, pushed or tagged. The time limit of an ordinary step (build, tests) ends the step's process tree; the time limit of a driver
+// that starts the APPLICATION ends only the driver (never a tree, never the application it left running for inspection) and opens an incident.
+// STOP RULE: if the computer shows freeze symptoms, stop here by hand: do not run this script again until the system is healthy and the dump and logs have been secured. The persistent STOP lock
+// (apps/desktop/scripts/qaIncidents.mjs) keeps it: an unresolved incident refuses every run, whatever the commit.
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INCIDENT_KINDS, listIncidents, openIncident, openIncidents, refusalText, resolveIncident } from '../../apps/desktop/scripts/qaIncidents.mjs';
+import { runnerMinutes } from '../../apps/desktop/scripts/qaStartup.mjs';
 import { describeRuntimeContext, runtimeLayout } from './qa-runtime.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -30,6 +37,8 @@ const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' })
 const commit = git('rev-parse', 'HEAD');
 const dirty = git('status', '--porcelain').length > 0;
 const base = path.join(root, '.workspace', 'final-qa');
+/** The persistent STOP lock: outside the per-commit folder, so a new commit cannot clear it. */
+const incidentsFolder = path.join(base, 'incidents');
 const folder = path.join(base, commit.slice(0, 12));
 const statePath = path.join(folder, 'state.json');
 mkdirSync(folder, { recursive: true });
@@ -85,7 +94,7 @@ const STAGES = [
     step('package: public channel, unsigned (win-unpacked, Setup, Portable) and release verification', `${npm} run package:win:github -w @ds1tr/desktop -- --channel=public --unsigned-release`, { minutes: 60 }),
   ] },
   { id: 2, title: 'win-unpacked, overlay OFF: sequential start/close cycles', needsGame: false, runtime: () => ({ 'application, backend, helpers and native library (win-unpacked)': unpacked, 'temp': tempFolder(), 'user data': userDataFolder() }), steps: [
-    step('3 start/close cycles of win-unpacked', () => `${node} apps/desktop/scripts/startCloseCycles.mjs "${unpacked}" --cycles=3`, { minutes: 20 }),
+    step('3 start/close cycles of win-unpacked', null, { argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', unpacked, '--cycles=3'], inspectable: true, minutes: runnerMinutes(3) }),
   ] },
   { id: 3, title: 'Spoiler Storage Protection (real DPAPI, win-unpacked)', needsGame: true, runtime: () => ({ 'application, backend, helpers and native library (win-unpacked)': unpacked, 'temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder(), 'headless Electron of the DPAPI test and test drivers (repository)': root }), steps: [
     step('real-DPAPI test (headless Electron)', `${node} --test electron/spoilerKeyDpapi.test.mjs`, { cwd: 'apps/desktop' }),
@@ -104,7 +113,7 @@ const STAGES = [
     step('no fixture differs from the commit', 'git diff --exit-code --stat -- apps/backend/fixtures'),
   ] },
   { id: 6, title: 'Packages one at a time: Portable here; Setup and Nexus by a person', needsGame: true, runtime: () => ({ 'Portable executable': artifactRoot(), 'Portable extraction and temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder() }), manual: 'Install and run the Setup build, and build and run the Nexus package (docs/RELEASING.md); before running it confirm it is this candidate\'s own build: final-qa.mjs verify-nexus; then: final-qa.mjs mark 6 PASS|FAIL --note "..."', steps: [
-    step('Portable: 2 start/close cycles', () => `${node} apps/desktop/scripts/startCloseCycles.mjs "${portable()}" --cycles=2`, { minutes: 15 }),
+    step('Portable: 2 start/close cycles', null, { argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', portable(), '--cycles=2'], inspectable: true, minutes: runnerMinutes(2) }),
     step('Portable: packaged storage QA', () => `${node} apps/desktop/scripts/packagedStorageQa.mjs "${portable()}"`, { env: () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource }), minutes: 25 }),
   ] },
   { id: 7, title: 'A normal usage session (a person)', manual: 'Generate, Apply, launch the game, overlay, Restore, regenerate, restart; note the start times and the resource use; then: final-qa.mjs mark 7 PASS|FAIL --note "..."', steps: [] },
@@ -113,7 +122,9 @@ const STAGES = [
 const runStep = (s, stage) => new Promise((resolve) => {
   const attempt = `${stage.id}-${String(stage.steps.indexOf(s) + 1).padStart(2, '0')}-${new Date().toISOString().replace(/[:.]/gu, '-')}.log`;
   const log = path.join(folder, attempt);
-  const cmd = typeof s.cmd === 'function' ? s.cmd() : s.cmd;
+  // A driver step names its program and arguments (`argv`) and runs WITHOUT a shell: the process this script starts is the driver itself, never a shell around it.
+  const direct = typeof s.argv === 'function' ? s.argv() : s.argv;
+  const cmd = direct ? `"${process.execPath}" ${direct.map((a) => (/\s/u.test(a) ? `"${a}"` : a)).join(' ')}` : (typeof s.cmd === 'function' ? s.cmd() : s.cmd);
   const extra = { ...(typeof s.env === 'function' ? s.env() : s.env ?? {}), ...(stage.runtime ? runtimeEnv() : {}) };
   const sdk = path.join(root, '.workspace', 'sdk');
   const sdkEnv = existsSync(path.join(sdk, 'dotnet.exe')) ? { PATH: `${sdk}${path.delimiter}${process.env.PATH}`, DOTNET_ROOT: sdk } : {};
@@ -121,11 +132,34 @@ const runStep = (s, stage) => new Promise((resolve) => {
   appendFileSync(log, `# ${s.name}\n# ${new Date().toISOString()}  commit ${commit}  cwd ${s.cwd ?? '.'}\n# ${cmd}\n\n`);
   console.log(`  ... ${s.name}`);
   const started = Date.now();
-  const child = spawn(cmd, { cwd: path.join(root, s.cwd ?? '.'), env, shell: true, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = direct
+    ? spawn(process.execPath, direct, { cwd: path.join(root, s.cwd ?? '.'), env, shell: false, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+    : spawn(cmd, { cwd: path.join(root, s.cwd ?? '.'), env, shell: true, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   const write = (chunk) => appendFileSync(log, chunk);
   child.stdout.on('data', write); child.stderr.on('data', write);
-  const limit = setTimeout(() => { appendFileSync(log, '\n# TIME LIMIT REACHED: stopping this step (the process this script started)\n'); spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F']); }, (s.minutes ?? 10) * 60_000);
-  child.on('exit', (code) => { clearTimeout(limit); const seconds = Math.round((Date.now() - started) / 1000); appendFileSync(log, `\n# exit ${code} after ${seconds} s\n`); resolve({ name: s.name, code, seconds, log: path.relative(folder, log) }); });
+  let driverTimedOut = false;
+  const limit = setTimeout(() => {
+    if (s.inspectable) {
+      // The driver starts the APPLICATION and may leave it running for inspection: stop ONLY the driver, by its own id and without its process tree, and leave everything else alone.
+      driverTimedOut = true;
+      appendFileSync(log, `\n# TIME LIMIT REACHED (${s.minutes} min, longer than the driver's own worst case): the runner stops ONLY the QA driver it started (process ${child.pid}; no process tree) and leaves every other process alone\n`);
+      try { process.kill(child.pid); } catch { /* already gone */ }
+    } else {
+      appendFileSync(log, '\n# TIME LIMIT REACHED: stopping this step (the process this script started)\n'); spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F']);
+    }
+  }, (s.minutes ?? 10) * 60_000);
+  child.on('exit', async (code) => {
+    clearTimeout(limit);
+    const seconds = Math.round((Date.now() - started) / 1000);
+    appendFileSync(log, `\n# exit ${code} after ${seconds} s\n`);
+    if (driverTimedOut) {
+      const incident = await openIncident(incidentsFolder, { kind: 'driver-timeout', summary: `the driver of "${s.name}" did not end by itself within ${s.minutes} min (its own worst case is shorter); the runner stopped only the driver`, commit, stage: String(stage.id), processes: [{ role: 'qa-driver', pid: child.pid }], evidence: { stepLog: log }, observations: ['processes the driver started were NOT stopped by the runner'] }).catch(() => null);
+      appendFileSync(log, `# incident ${incident ? incident.id : 'COULD NOT BE WRITTEN'}\n`);
+      resolve({ name: s.name, code: code ?? 1, seconds, log: path.relative(folder, log) });
+      return;
+    }
+    resolve({ name: s.name, code, seconds, log: path.relative(folder, log) });
+  });
   child.on('error', (error) => { clearTimeout(limit); appendFileSync(log, `\n# spawn error: ${error}\n`); resolve({ name: s.name, code: 1, seconds: 0, log: path.relative(folder, log) }); });
 });
 
@@ -135,7 +169,26 @@ function printStatus() {
   console.log(`Logs: ${folder}`);
 }
 
-if (command === 'status') { printStatus(); process.exit(0); }
+const printIncidents = async () => {
+  const all = await listIncidents(incidentsFolder);
+  if (all.length === 0) { console.log('Incidents: none'); return; }
+  console.log(`Incidents (the persistent STOP lock; ${all.filter((i) => i.status === 'open').length} open):`);
+  for (const i of all) console.log(`  ${i.status.toUpperCase().padEnd(8)} ${i.id}  ${i.classification ?? i.kind}: ${i.summary}${i.resolution ? `\n           resolved ${i.resolution.resolvedAt}: ${i.resolution.decision} [${i.resolution.reference}]` : ''}`);
+};
+if (command === 'status') { printStatus(); await printIncidents(); process.exit(0); }
+if (command === 'incidents') { await printIncidents(); process.exit(0); }
+if (command === 'register-incident') {
+  const kind = option('kind'); const summary = option('summary');
+  if (!INCIDENT_KINDS.includes(kind) || !summary) { console.error(`usage: register-incident --kind=<${INCIDENT_KINDS.join('|')}> --summary="..." [--stage=N] [--run=<run id>] [--ref="..."] [--evidence=<path>]`); process.exit(2); }
+  const incident = await openIncident(incidentsFolder, { kind, summary, commit, stage: option('stage') ?? null, runId: option('run') ?? null, references: option('ref') ? [option('ref')] : [], evidence: option('evidence') ? { note: option('evidence') } : {}, observations: ['registered by hand on the owner\'s decision'] });
+  console.log(`Opened ${incident.id} (${incident.kind}). QA is locked until it is resolved on the owner's instruction.`); process.exit(0);
+}
+if (command === 'resolve-incident') {
+  try {
+    const record = await resolveIncident(incidentsFolder, argv[1], { decision: option('decision'), reference: option('reference'), ownerConfirmed: flag('owner-confirmed') });
+    console.log(`Resolved ${record.id} at ${record.resolvedAt}: ${record.decision} [${record.reference}]`); process.exit(0);
+  } catch (error) { console.error(String(error.message ?? error)); process.exit(2); }
+}
 if (command === 'mark') {
   const id = Number(argv[1]); const verdict = String(argv[2]).toUpperCase(); const note = option('note');
   const stage = STAGES.find((s) => s.id === id);
@@ -144,6 +197,11 @@ if (command === 'mark') {
   if (verdict === 'PASS' && stage.steps.length > 0 && automatic !== 'PASS') { console.error(`Stage ${id}: its automatic part has not passed on this commit; run it first.`); process.exit(2); }
   state.stages[id] = { ...state.stages[id], status: verdict, note, markedAt: new Date().toISOString() };
   save(); printStatus(); process.exit(verdict === 'PASS' ? 0 : 1);
+}
+// The persistent STOP lock: nothing below this line runs while an incident is open, whatever the commit.
+if (command === 'run' || command === 'prepare-runtime') {
+  const open = await openIncidents(incidentsFolder);
+  if (open.length > 0) { console.error(refusalText(open)); process.exit(4); }
 }
 if (command === 'prepare-runtime') {
   if (state.stages[1]?.status !== 'PASS') { console.error('Stage 1 has not passed on this commit; the artifacts to copy do not exist yet.'); process.exit(2); }

@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { coveringExclusion, describeRuntimeContext, nexusProblems, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
@@ -279,11 +280,34 @@ test('a leftover Nexus build of an older commit cannot enter the stage 1 artifac
 
 test('every runtime stage hands its executable to the driver explicitly, so a driver cannot fall back to the build folder of the repository', async () => {
   const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
-  assert.ok(text.includes('startCloseCycles.mjs "${unpacked}" --cycles=3'), 'stage 2 passes the win-unpacked of the QA copy');
-  assert.ok(text.includes('startCloseCycles.mjs "${portable()}" --cycles=2'), 'stage 6 passes the Portable of the QA copy');
+  assert.ok(text.includes("argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', unpacked, '--cycles=3']"), 'stage 2 passes the win-unpacked of the QA copy');
+  assert.ok(text.includes("argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', portable(), '--cycles=2']"), 'stage 6 passes the Portable of the QA copy');
   const lines = text.split(/\r?\n/u).filter((line) => line.includes('step(') && /startCloseCycles\.mjs|packagedStorageQa\.mjs/u.test(line));
   assert.equal(lines.length, 4);
-  for (const line of lines) assert.ok(line.includes('"${unpacked}"') || line.includes('"${portable()}"'), line.slice(0, 120));
+  for (const line of lines) assert.ok(/\$\{(unpacked|portable\(\))\}|, (unpacked|portable\(\)),/u.test(line), line.slice(0, 120));
+});
+
+test('the runner stops only the driver it started, with its own id and without a process tree, and gives it more time than its worst case', async () => {
+  const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  const driverSteps = text.split(/\r?\n/u).filter((line) => line.includes('step(') && line.includes('inspectable: true'));
+  assert.equal(driverSteps.length, 2, 'both start/close driver steps are marked as steps whose application may be left running');
+  for (const line of driverSteps) assert.match(line, /argv: \(\) =>[\s\S]*minutes: runnerMinutes\(\d\)/u, 'no shell, and a limit derived from the driver\'s own worst case');
+  const limit = text.slice(text.indexOf('const limit = setTimeout'), text.indexOf("child.on('exit'"));
+  const inspectable = limit.slice(limit.indexOf('if (s.inspectable)'), limit.indexOf('} else {'));
+  assert.match(inspectable, /process\.kill\(child\.pid\)/u);
+  assert.doesNotMatch(inspectable, /taskkill|\/T/u, 'the driver\'s tree (and whatever it left) is never touched');
+  assert.match(text, /direct\s*\?\s*spawn\(process\.execPath, direct, \{[^}]*shell: false/u, 'a driver step runs without a shell: the child is the driver itself');
+  assert.match(text, /kind: 'driver-timeout'/u, 'the runner opens an incident when it has to stop a driver');
+  const { runnerMinutes, driverWorstCaseMs } = await import(pathToFileURL(path.join(repositoryRoot, 'apps', 'desktop', 'scripts', 'qaStartup.mjs')).href);
+  assert.ok(runnerMinutes(3) * 60_000 > driverWorstCaseMs(3));
+});
+
+test('final-qa refuses `run` and `prepare-runtime` while an incident is open, and the incident commands exist', async () => {
+  const text = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  assert.match(text, /if \(command === 'run' \|\| command === 'prepare-runtime'\) \{\s*const open = await openIncidents\(incidentsFolder\);\s*if \(open\.length > 0\) \{[^}]*process\.exit\(4\)/u);
+  for (const name of ['incidents', 'register-incident', 'resolve-incident']) assert.match(text, new RegExp(`command === '${name}'`, 'u'));
+  assert.match(text, /ownerConfirmed: flag\('owner-confirmed'\)/u);
+  assert.ok(text.indexOf("command === 'resolve-incident'") < text.indexOf("command === 'run' || command === 'prepare-runtime'"), 'the commands that manage the lock are reachable while it is closed');
 });
 
 test('stage 1 purges the Nexus output of earlier builds, and stage 6 accepts a Nexus package only when it is the build of this commit', async () => {

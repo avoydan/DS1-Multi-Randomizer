@@ -12,6 +12,7 @@ import { randomBytes } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdir, open, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { openIncidents, refusalText } from './qaIncidents.mjs';
 
 export const LOCK_FILE_NAME = 'packaged-qa.lock';
 export const PRESERVED_LOGS = ['logs/app.log', 'logs/startup.log'];
@@ -34,7 +35,12 @@ export const runFolder = (root, runId) => path.join(root, runId);
  * Takes the lock or reports who holds it. Never removes an existing lock: a lock that is still there means the previous run did not finish properly (or is still running).
  * @returns {Promise<{ ok: true, release: (status: string) => Promise<void> } | { ok: false, lockFile: string, held: object | null }>}
  */
-export async function acquireRunLock(root, run) {
+export async function acquireRunLock(root, run, { incidentsFolder } = {}) {
+  // The persistent STOP lock comes first: an unresolved incident refuses the run before anything is created (docs/RELEASE_GATE.md). A driver passes the folder explicitly; there is no default.
+  if (incidentsFolder) {
+    const incidents = await openIncidents(incidentsFolder);
+    if (incidents.length > 0) return { ok: false, lockFile: null, held: null, incidents };
+  }
   await mkdir(root, { recursive: true });
   const lockFile = path.join(root, LOCK_FILE_NAME);
   const content = JSON.stringify({ runId: run.runId, pid: run.pid, startedAt: run.startedAt, runFolder: runFolder(root, run.runId) }, null, 2);
@@ -52,7 +58,7 @@ export async function acquireRunLock(root, run) {
   try { await handle.writeFile(content); } finally { await handle.close(); }
   return {
     ok: true,
-    /** Releases the lock only for a run that ended normally (`passed` or `failed`) and only if the lock is still this run's. Any other ending keeps it. */
+    /** Releases the lock only for a run that ended normally (`passed` or `failed`) and only if the lock is still this run's. Any other ending (`stopped`, `interrupted`, `crashed`) keeps it. */
     async release(status) {
       if (status !== 'passed' && status !== 'failed') return;
       try {
@@ -64,6 +70,7 @@ export async function acquireRunLock(root, run) {
 }
 
 export function refusalMessage(refusal) {
+  if (refusal.incidents?.length > 0) return refusalText(refusal.incidents);
   const held = refusal.held;
   return [
     'Packaged QA refused to start: another run is in progress, or the previous run did not finish properly.',

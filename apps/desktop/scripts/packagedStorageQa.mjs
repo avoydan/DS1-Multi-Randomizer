@@ -41,7 +41,7 @@ const executable = /\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (a
 const qaRoot = path.join(repo, '.workspace', 'qa-runs');
 const runId = newRunId();
 const startedAt = new Date().toISOString();
-const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt });
+const lock = await acquireRunLock(qaRoot, { runId, pid: process.pid, startedAt }, { incidentsFolder: path.join(repo, '.workspace', 'final-qa', 'incidents') });
 if (!lock.ok) {
   console.error(refusalMessage(lock));
   process.exit(3);
