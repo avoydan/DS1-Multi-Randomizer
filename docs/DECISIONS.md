@@ -8,6 +8,8 @@ This file keeps decisions and their reasoning; it is not a changelog and Git his
 - **DEFERRED**: considered and postponed on purpose; not implemented.
 - **REJECTED**: considered and refused; do not bring it back without a new decision.
 
+A status may say "in part": the entry then names which part is replaced and which part stays in force.
+
 The entries are not strictly in date order (the newest cluster is at the top, the rest follows roughly newest first, with some late additions at the end). A feature that an entry describes but a later entry removed (the free cursor, the in-app updater, the download of Fog data) must not be restored from the older text. The current facts are in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_STATUS.md`.
 
 ## Challenge Overlay window tracker: passive foreground polling with Koffi 2.16.4 in the main process (2026-12-10)
@@ -91,7 +93,7 @@ The owner needs to see why a world is believed solvable. Decisions: (1) the proo
 
 ## Free cursor helper runs only during a Dark Souls Remastered session; releases come only from the workflow (2026-10-31)
 
-**Status: SUPERSEDED.** The free-cursor feature was removed on 2026-12-05. Do not restore it.
+**Status: SUPERSEDED (in part).** The free-cursor feature and its helper were removed on 2026-12-05; do not restore them. The rule in the last paragraph, that public releases come only from the `Release (draft)` workflow, remains ACTIVE (`docs/RELEASING.md`).
 
 *Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see "The free-cursor feature and its helper are removed (2026-12-05)"). The text below is history.*
 
@@ -947,7 +949,7 @@ aware) or a product rule for enemies + Fog; that is an open decision.
 
 ## FogHost 0.2.0: instruction-level EMEVD merge, unannotated-collision scaling fix, bosses off by default
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** The host version in the title is historical; the mechanism is part of the current FogHost.
 
 Date: 2026-09-28. User chose option (B) for regular enemies + Fog.
 
@@ -1042,7 +1044,7 @@ decision; the rules were not changed.
 
 ## FogHost 0.3.0: derived SKIP-count adjustments are not control-flow edits; bridge reads nested placements
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** The host version in the title is historical; the mechanism is part of the current FogHost.
 
 Date: 2026-09-29. User-approved narrowing of merge rules 3 (overlap/adjacency) and 4
 (control flow). Details: `docs/FOGHOST_INTEGRATION.md`, "Derived skip-count adjustment".
@@ -1088,7 +1090,7 @@ Stock FogMod does the same, so it is pre-existing FogMod behavior.
 
 ## FogHost 0.3.1: FogMod's boss-trigger rewrite keeps enclosing SKIP counts consistent
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** The host version in the title is historical; the mechanism is part of the current FogHost.
 
 Date: 2026-09-29. Correctness fix in the vendored FogMod engine (patch 7), not a merge
 workaround.
@@ -1122,7 +1124,7 @@ workaround.
 
 ## Boss randomization + Fog: a whitelisted boss-event overlay on FogMod's event (FogHost 0.5.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** The version in the title is historical (the frozen FogHost 0.5.0 was retired in 1.0.0); the boss-event overlay itself lives on in the current FogHost (`tools/fog-host/src/BossOverlay.cs`).
 
 Date: 2026-09-29. User-approved. Boss randomization + Fog is now supported; the
 `FOG_BOSS_RANDOMIZATION_UNSUPPORTED` rejection is removed (backend 0.17.0), and the
@@ -1355,7 +1357,7 @@ Date: 2026-10-06.
 
 ## Seed Codes and immutable generation profiles (backend 0.30.0, desktop 0.17.0, contracts 0.13.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** The rule (a Seed Code names an immutable profile; a change of output needs a new profile) is in force. Its examples describe profile `ds1tr-gen-v1` and FogHost 0.5.0 as they were in 0.30.0; both were retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Date: 2026-10-06.
 
@@ -1443,7 +1445,7 @@ narrow, proven; `docs/GENERATION_COMPATIBILITY.md`, "Recorded exception"). A six
 
 ## Smoke tests: quick worlds by seed search, no forced placements (backend 0.35.0, desktop 0.22.0, contracts 0.20.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Date: 2026-10-06.
 
@@ -1463,7 +1465,7 @@ Date: 2026-10-06.
 
 ## Roaming bosses: bosses in regular enemy slots, Part E1 (backend 0.34.0, desktop 0.21.0, contracts 0.19.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Date: 2026-10-06.
 
@@ -1488,7 +1490,7 @@ Date: 2026-10-06.
 
 ## Boss sampling (Part D) and extension keys (backend 0.32.0, desktop 0.19.0, contracts 0.16.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Date: 2026-10-06.
 
@@ -1580,7 +1582,7 @@ Date: 2026-10-07.
 
 ## Key placement, Lordvessel and Lord Souls (Part H; backend 0.40.0, contracts 0.26.0, desktop 0.28.0, FogHost project 0.6.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** References to FogHost 0.5.0 are historical (retired in 1.0.0).
 
 Date: 2026-10-07. Full description: `docs/ITEM_PROGRESSION_MODEL.md` sections 5 to 8.
 
@@ -1610,7 +1612,7 @@ Date: 2026-10-07. Full description: `docs/RACE_MODE.md`, `docs/ITEM_DIFFICULTY_M
 
 ## Language, hint sheet, diagnostics and the support bundle (desktop 0.32.x, backend 0.44.x, contracts 0.30.x)
 
-**Status: ACTIVE.**
+**Status: SUPERSEDED (in part).** The interface languages (English and Polish only) were replaced by the 24-language decision at the top of this file. The hint sheet, diagnostics, support-bundle and installer-language decisions remain ACTIVE.
 
 1. **i18next + react-i18next, resources bundled, English canonical.** Reasons: mature plural rules (Polish one/few/many/other), typed keys, runtime switching, no server. Resources are files per area bundled as one namespace so keys are type-checked.
 2. **Language lives in the presentation layer only.** Not in the Seed Code, settings, hashes, run manifest identity or history identity (a stored status enum is rendered at display time). Consequence: the in-game text language of FogMod stays a separate world setting, relabelled *In-game text language*.
@@ -1623,7 +1625,7 @@ Date: 2026-10-07. Full description: `docs/RACE_MODE.md`, `docs/ITEM_DIFFICULTY_M
 
 ## DLC content switch (backend 0.45.0, contracts 0.31.0, desktop 0.33.0)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Date: 2026-10-08. Full audit: `docs/DLC_AUDIT.md`.
 
@@ -1638,7 +1640,7 @@ Date: 2026-10-08. Full audit: `docs/DLC_AUDIT.md`.
 
 ## UI / UX product cleanup (desktop 0.35.0, contracts 0.32.0, backend 0.45.4; 2026-10-08)
 
-**Status: ACTIVE.**
+**Status: SUPERSEDED (in part).** The Basic / Advanced two-view layout was replaced by "Main view: category tabs and conditional reveal (2026-11-08)". The settings registry, the option help and the other decisions here remain ACTIVE.
 
 Full description: `docs/UI_ARCHITECTURE.md`; every option: `docs/SETTINGS_INVENTORY.md`.
 
@@ -1662,7 +1664,7 @@ Full evidence: `docs/FEATURE_PARITY.md`.
 
 ## Bosses only (2026-10-08, backend 0.45.5)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 Full evidence: `docs/ENEMY_PLACEMENT_MODEL.md`.
 
@@ -1674,7 +1676,7 @@ Full evidence: `docs/ENEMY_PLACEMENT_MODEL.md`.
 
 ## Unit participation: the large regular enemies obey Replacement chance and "Nothing" (2026-10-09, backend 0.45.6)
 
-**Status: ACTIVE.**
+**Status: ACTIVE.** Profile names in this entry (`ds1tr-gen-v1`) are those of the time; profile v1 was retired in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`).
 
 1. **One decision per logical unit, taken at its root.** The dragon-class units, the hydras and the Mass of Souls groups take part in their exchange when the mode lets an ordinary enemy replace an ordinary enemy (`normals`, `both`) and the first draw of the root slot's stream is within the Replacement chance: the draw the regular sampler and the roaming pass already make. No new stream, no extra draw, so nothing else moves. Parts and helper records follow the root.
 2. **The structural planners stay.** The exchange, the parts, the synthetic heads, the static bridge and the Titanite Demon rule are unchanged; only who takes part changed. A unit that does not take part is reserved (never an ordinary enemy of the regular pool) and emits nothing.
@@ -1741,7 +1743,7 @@ Full evidence: `docs/ENEMY_PLACEMENT_MODEL.md`.
 
 # GitHub build provenance attestations for future releases (2026-11-01)
 
-**Status: ACTIVE.** Delivered in the 1.0.0 and 1.1.0 releases; the procedure is in `docs/RELEASING.md`.
+**Status: ACTIVE.** Delivered in the 1.0.0 and 1.1.0 releases; the procedure is in `docs/RELEASING.md`. The remark that the updater is unchanged is historical: the in-app updater was removed ("The in-app update check is removed (2026-12-08)").
 
 1. The release workflow attests the six staged release files with `actions/attest` v4.2.2 (pinned to full SHA `1e69f48acb82d1966a394da916b4c1698aa569d6`; GitHub's current recommendation, `attest-build-provenance` v4 being a wrapper around it) after verification and staging and before the draft is created, only when `create_draft` is true. Free for this public repository; no certificate, subscription, secret or third-party service is added.
 2. Job permissions grow from `contents: write` to `contents: write`, `id-token: write`, `attestations: write`. Workflow-level permissions stay `contents: read`. `artifact-metadata: write` is not requested: storage records exist only with `push-to-registry` (container images).
@@ -1751,7 +1753,7 @@ Full evidence: `docs/ENEMY_PLACEMENT_MODEL.md`.
 
 # Nexus Mods readiness, trust presentation and SBOM (2026-11-01)
 
-**Status: ACTIVE.** The Nexus edition is prepared but NOT published; the statement about legacy v1/v2 Fog Seed Codes is superseded by their retirement; building and attesting the Nexus package in the workflow stays DEFERRED.
+**Status: ACTIVE.** The Nexus edition is prepared but NOT published. Superseded parts: the statements that the GitHub distribution checks GitHub for updates (no edition does since the in-app update check was removed on 2026-12-08) and that legacy v1/v2 Fog Seed Codes are refused (the profiles are retired). Building and attesting the Nexus package in the workflow stays DEFERRED.
 
 1. Nexus Mods hosts only the **Nexus distribution** (`package:win:nexus`): no updater is loaded, no network request is made, nothing is downloaded (legacy v1/v2 Fog Seed Codes are refused there). The GitHub distribution, which checks GitHub for updates, is never uploaded to Nexus. No code was changed for this: the Nexus mode already existed; this work audited it (code review, local package, 42 s live connection observation) and corrected documents that still said Fog data is downloaded "when needed" (true only for legacy v1/v2 GitHub builds).
 2. Nexus files are uploaded as plain ZIPs (Setup = Main file, Portable = Optional file) because Nexus recommends ZIP or 7z; the executable inside must be byte-identical to the one whose SHA-256 is published. No RAR, no password, no nested archive.
