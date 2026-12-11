@@ -428,7 +428,7 @@ ipcMain.on('overlay:world-changed', (event, gamePath: unknown) => {
 });
 
 // One application instance per user data folder: a second start (a double click while the first window is still coming up, the installer's "run after finish" plus a shortcut)
-// asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/STARTUP_DIAGNOSTICS.md).
+// asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/DIAGNOSTICS.md).
 const singleInstance = app.requestSingleInstanceLock();
 breadcrumb('SINGLE_INSTANCE_LOCK', 'INFO', { acquired: singleInstance });
 app.on('child-process-gone', (_event, details) => breadcrumb('CHILD_PROCESS_GONE', 'FAIL', { type: details.type, reason: details.reason, exitCode: details.exitCode }));

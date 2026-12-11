@@ -1,5 +1,5 @@
 /**
- * Bounded start of the backend (docs/STARTUP_DIAGNOSTICS.md).
+ * Bounded start of the backend (docs/DIAGNOSTICS.md).
  *
  * The first start of a new installation can find the backend's files held by something else for a while (an antivirus scanning freshly written files, a search indexer):
  * Node then cannot open `server.js` and the backend exits at once with EBUSY, EPERM or EACCES. Failing for good on the first such answer would turn a delay of a few seconds

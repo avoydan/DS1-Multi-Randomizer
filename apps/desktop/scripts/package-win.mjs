@@ -11,14 +11,14 @@ import { stageKoffi } from './stage-koffi.mjs';
 //                                                          Windows store such as a hardware token, or DS1TR_ARTIFACT_SIGNING=1 with the Azure variables); without
 //                                                          them the build stops before it starts. Nothing is ever read from the repository.
 //   npm run package:win -w @ds1tr/desktop -- --channel=public --unsigned-release
-//                                                          an UNSIGNED build meant to be published (docs/AUTO_UPDATE.md): public channel, the update source must be set, and the
+//                                                          an UNSIGNED build meant to be published (docs/RELEASING.md): public channel, the update source must be set, and the
 //                                                          release verification runs with --publication. It is never reported as signed; the owner decides whether to publish it.
 const releaseMode = process.argv.includes('--release');
 const unsignedRelease = process.argv.includes('--unsigned-release');
 const distributionFlag = process.argv.find((argument) => argument.startsWith('--distribution='))?.slice('--distribution='.length);
 if (distributionFlag !== undefined && distributionFlag !== 'github' && distributionFlag !== 'nexus') throw new Error('--distribution must be github or nexus.');
 const distribution = distributionFlag ?? 'github';
-// The CHANNEL decides what internal tools the interface shows and which GitHub releases the updater can inspect (docs/AUTO_UPDATE.md): `public` hides internal test worlds and ignores prereleases; `internal` shows them and opts into prerelease checks for QA. It is independent of signing: a --release build is always
+// The CHANNEL decides what internal tools the interface shows and which GitHub releases the updater can inspect (docs/RELEASING.md): `public` hides internal test worlds and ignores prereleases; `internal` shows them and opts into prerelease checks for QA. It is independent of signing: a --release build is always
 // public; unsigned publication builds must also pass --channel=public. The channel never reaches a world.
 const channelFlag = process.argv.find((argument) => argument.startsWith('--channel='))?.slice('--channel='.length);
 if (channelFlag !== undefined && channelFlag !== 'public' && channelFlag !== 'internal') throw new Error('--channel must be public or internal.');

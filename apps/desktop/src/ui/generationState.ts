@@ -1,5 +1,5 @@
 /**
- * The state of a world generation as the person sees it (docs/GENERATION_STATE.md). Pure, so the rules are pinned by a test and not by the shape of a component.
+ * The state of a world generation as the person sees it (docs/ARCHITECTURE.md). Pure, so the rules are pinned by a test and not by the shape of a component.
  *
  * A generation is ATOMIC: it ends as a complete SUCCESS (a world, a Seed Code, Apply) or as a FAILURE (no world, no Apply). The attempts the engines rejected before an accepted one
  * are retries that worked: they never reach this module (the backend reports one result per generation), so a success after N attempts shows no error. A failure is reported once, after every

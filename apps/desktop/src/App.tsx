@@ -178,7 +178,7 @@ export function App() {
   }, [settingsReady, settingsKey, config.output.generateSpoilerLog]);
 
   const appliedEntry = history.find((entry) => entry.status === 'applied') ?? null;
-  // Apply exists only for a generation that finished as a complete success (docs/GENERATION_STATE.md).
+  // Apply exists only for a generation that finished as a complete success (docs/ARCHITECTURE.md).
   const phase = deriveRunPhase({ busy, gameState: gameState?.state ?? null, hasGeneratedWorld: canApplyGeneration(generation) });
 
   const enabledCount = useMemo(

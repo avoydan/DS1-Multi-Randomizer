@@ -1,4 +1,4 @@
-// 1.0.0 UI gate: the state of a world generation (docs/GENERATION_STATE.md). A generation is atomic - a complete success or a failure, never both, never a half of either - and
+// 1.0.0 UI gate: the state of a world generation (docs/ARCHITECTURE.md). A generation is atomic - a complete success or a failure, never both, never a half of either - and
 // the interface follows that: Apply only after a complete success, a failure shown once after every attempt failed, the applied game untouched, and a later generation starting clean.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';

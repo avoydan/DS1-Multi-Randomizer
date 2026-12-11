@@ -1,4 +1,4 @@
-# READ-ONLY check of the manual kernel-dump preparation (docs/incidents/MANUAL_KERNEL_DUMP.md). Changes nothing, needs no Administrator, never reboots or crashes anything.
+# READ-ONLY check of the manual kernel-dump preparation (tools/diagnostics/README.md). Changes nothing, needs no Administrator, never reboots or crashes anything.
 # Reports: which keyboard driver path(s) are in use, CrashOnCtrlScroll state, dump type / path, pagefile state, and whether a restart is still needed.
 # Exit code: 0 = configured and active since the last boot; 10 = configured but a restart is still required; 20 = not configured; 30 = configured only partly.
 #

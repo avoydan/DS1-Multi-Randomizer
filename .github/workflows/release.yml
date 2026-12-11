@@ -1,4 +1,4 @@
-# DS1 Multi Randomizer - release workflow (docs/AUTO_UPDATE.md).
+# DS1 Multi Randomizer - release workflow (docs/RELEASING.md).
 #
 # It is started BY HAND (workflow_dispatch) and it NEVER publishes: at most it creates a DRAFT GitHub release. Nobody sees a draft except people with write access to the
 # repository. After review, publish it as a GitHub prerelease by default; public clients remain stable-only while internal QA builds can inspect prereleases.
@@ -79,7 +79,7 @@ jobs:
         run: |
           packaged="$(node -p "require('./apps/desktop/package.json').version")"
           [ "$packaged" = "$VERSION" ] || { echo "::error::apps/desktop/package.json says $packaged, the request says $VERSION. A release carries the version that is packaged."; exit 1; }
-          expected="$(node tools/release/update-source.mjs)" || { echo "::error::The update source is not set (see docs/AUTO_UPDATE.md, One-time setup)."; exit 1; }
+          expected="$(node tools/release/update-source.mjs)" || { echo "::error::The update source is not set (see docs/RELEASING.md, Repository settings)."; exit 1; }
           [ "$expected" = "$TARGET_REPO" ] || { echo "::error::Installed clients follow $expected, but this workflow would upload to $TARGET_REPO."; exit 1; }
           echo "Releasing $VERSION to $TARGET_REPO"
 

@@ -1,4 +1,4 @@
-// Stages the exact set of files of a GitHub release (docs/AUTO_UPDATE.md) after verifying that they belong together.
+// Stages the exact set of files of a GitHub release (docs/RELEASING.md) after verifying that they belong together.
 //
 //   node tools/release/release-assets.mjs --tag v0.36.0 [--stage <folder>]
 //

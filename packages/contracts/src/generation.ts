@@ -219,7 +219,7 @@ export interface RunHistoryEntry {
   spoilerIntegrity?: SpoilerIntegrityInfo;
 }
 
-/** What a history cleanup would remove (docs/RUN_HISTORY_CLEANUP.md); nothing is changed by asking. */
+/** What a history cleanup would remove (docs/SEED_FORMAT.md); nothing is changed by asking. */
 export interface HistoryCleanupPreview {
   total: number;
   /** Entries a full clear removes. */

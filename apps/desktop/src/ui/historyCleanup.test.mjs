@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-// Run history cleanup (docs/RUN_HISTORY_CLEANUP.md): wiring checks over the sources. The deletion rules themselves (applied-run protection, run-owned files only, shared data kept)
+// Run history cleanup (docs/SEED_FORMAT.md): wiring checks over the sources. The deletion rules themselves (applied-run protection, run-owned files only, shared data kept)
 // are tested against real folders in apps/backend/src/core/historyCleanup.test.mjs.
 const desktop = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (relative) => readFileSync(path.join(desktop, relative), 'utf8');

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     FogHost: headless DS1R host around pinned FogMod engine sources.
-    Contract: docs/FOGHOST_INTEGRATION.md; build notes: docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md.
+    Contract: docs/FOGHOST_INTEGRATION.md; build notes: tools/fog-host/vendor/UPSTREAM_PIN.md.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// i18n audit (docs/I18N.md, docs/I18N_AUDIT.md). Read-only: it reports, it never edits.
+// i18n audit (docs/I18N.md, docs/I18N.md). Read-only: it reports, it never edits.
 //   node tools/i18n/audit.mjs            human-readable report
 //   node tools/i18n/audit.mjs --json     machine-readable report (counts + lists)
 // It answers: how many keys per language, which keys are missing/extra (plural forms counted as ONE key), which keys are really used

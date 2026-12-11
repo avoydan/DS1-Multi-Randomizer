@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
  *
  * This module only loads and shape-checks the core. It does not call
  * `generate()` or `writeOutput()`; see
- * docs/COMBINED_ENGINE_INTEGRATION.md ("JS core vendor proof").
+ * docs/ARCHITECTURE.md ("JS core vendor proof").
  */
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));

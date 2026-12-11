@@ -180,7 +180,7 @@ export async function generateRun(
     onEvent({ type: 'progress', stage, progress: value, message });
   /**
    * The run is accepted. A run is atomic: it is either this success (a written run-manifest.json) or `fail` (none). The attempts the engines rejected before the accepted one were
-   * RETRIES that worked: they are information for the log, never an error, and never visible to the person as one (docs/GENERATION_STATE.md).
+   * RETRIES that worked: they are information for the log, never an error, and never visible to the person as one (docs/ARCHITECTURE.md).
    */
   const succeeded = (result: GenerationResult): GenerationResult => {
     const attempts = manifest.attempts.length;

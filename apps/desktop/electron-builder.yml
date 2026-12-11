@@ -2,7 +2,7 @@ appId: com.ds1tr.desktop
 productName: DS1 Multi Randomizer
 copyright: Copyright © 2026 DS1 Multi Randomizer project
 artifactName: DS1-Multi-Randomizer-${version}-${arch}.${ext}
-# Release metadata (docs/AUTO_UPDATE.md). The application has no in-app updates: `publish` only names the GitHub repository the release workflow publishes to. electron-builder writes
+# Release metadata (docs/RELEASING.md). The application has no in-app updates: `publish` only names the GitHub repository the release workflow publishes to. electron-builder writes
 # resources/app-update.yml and generates latest.yml (+ the .blockmap) from the SAME build as the installer (inert for the application; the release tools still cross-check latest.yml with the installer). Nothing is uploaded by the
 # builder (package-win.mjs passes --publish never): the release workflow creates a DRAFT release and the owner publishes it. `node tools/release/update-source.mjs` prints owner/repo from this block;
 # the placeholder REPLACE_WITH_GITHUB_OWNER would mean "not chosen yet": such a build cannot be published.
@@ -65,7 +65,7 @@ nsis:
   shortcutName: DS1 Multi Randomizer
   uninstallDisplayName: DS1 Multi Randomizer
   deleteAppDataOnUninstall: false
-  # The finish page does NOT offer to start the application and the installer never starts it (0.42.3, docs/STARTUP_DIAGNOSTICS.md): a new executable can be held for about
+  # The finish page does NOT offer to start the application and the installer never starts it (0.42.3, docs/DIAGNOSTICS.md): a new executable can be held for about
   # half a minute by protection software right after it is written, and an automatic launch in the same second only adds to that. The person starts it from the shortcut when ready.
   # (An update installed by the updater still restarts the application: that goes through `--force-run`, not through this option.)
   runAfterFinish: false

@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * Crash-resistant startup breadcrumbs (docs/STARTUP_DIAGNOSTICS.md).
+ * Crash-resistant startup breadcrumbs (docs/DIAGNOSTICS.md).
  *
  * `<userData>/logs/startup.log` is append-only JSON lines. Every breadcrumb is written, flushed to the disk (fsync) and closed before the call returns, so the last
  * line survives a crash, a killed process and a hard reset of the PC. It records WHEN each stage of the start began and ended, in which process, and how the machine

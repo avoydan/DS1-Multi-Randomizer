@@ -572,5 +572,5 @@ test('the overlay settings are application settings: not in the settings registr
   }
   const inventory = readFileSync(new URL('../../../docs/SETTINGS_INVENTORY.md', import.meta.url), 'utf8');
   assert.match(inventory, /Challenge Overlay settings/u, 'the inventory explains where the application settings live');
-  assert.equal(/challengeOverlay/u.test(readFileSync(new URL('../../../docs/settings-inventory.json', import.meta.url), 'utf8')), false);
+  assert.equal(/challengeOverlay|overlay\./u.test(inventory.replace(/Challenge Overlay settings/gu, '')), false, 'no overlay setting is listed as a generator setting');
 });

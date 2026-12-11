@@ -9,7 +9,7 @@
 // --allow-untrusted-root exists to test the signing pipeline with a throwaway certificate: it accepts a signature that is cryptographically
 // intact but chains to no trusted root and labels the result TEST-SIGNED, never TRUSTED SIGNED.
 //
-// --publication: the build is going to be PUBLISHED (unsigned or not). The update checks (docs/AUTO_UPDATE.md) then become failures: the update source must be set, the
+// --publication: the build is going to be PUBLISHED (unsigned or not). The update checks (docs/RELEASING.md) then become failures: the update source must be set, the
 // channel must be public, latest.yml must match the installer. --require-signature implies it. --tag vX.Y.Z fails unless the tag is the packaged version.
 //
 // Nothing here signs, uploads or changes anything: it reads files, hashes them and asks Windows for their Authenticode state.

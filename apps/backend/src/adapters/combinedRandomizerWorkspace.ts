@@ -6,7 +6,7 @@ import path from 'node:path';
  * constructs arguments for upstream `install`/`restore` — only `scan` and
  * `patch-enemies`, the two upstream DsrDataTool commands confirmed to write
  * exclusively under a caller-supplied output directory, never under
- * `--game`. See docs/COMBINED_ENGINE_INTEGRATION.md ("Workspace execution
+ * `--game`. See docs/ARCHITECTURE.md ("Workspace execution
  * proof") for the upstream evidence behind this boundary.
  */
 

@@ -62,7 +62,7 @@ const spoilerIntegrity = new SpoilerIntegrity(defaultStateRoot(), {
 // Support logging (docs/DIAGNOSTICS.md): structured lines with a stage and a correlation id, secrets removed as they are written.
 const logger = new AppLogger(path.join(defaultStateRoot(), 'logs', 'backend.log'), { redact: createRedactor(redactionContext({ directories: [] })) });
 const operations = new OperationTracker(defaultStateRoot(), logger);
-// What is working on files right now: the desktop shell asks before it restarts to install an update (docs/AUTO_UPDATE.md).
+// What is working on files right now: the desktop shell asks before it restarts to install an update (docs/RELEASING.md).
 const activity = new ActivityTracker();
 /**
  * Startup pass over the run folders the application owns: plaintext reports of earlier versions or of an interrupted generation are sealed (read back first) and removed, the ledger of an
@@ -144,7 +144,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://${HOST}:${PORT}`);
     const activityKind = req.method === 'POST' ? ACTIVITY_ROUTES.get(url.pathname) : undefined;
     if (activityKind) res.once('close', activity.begin(activityKind));
-    // The routes that touch the game or take long leave START / DONE breadcrumbs (docs/STARTUP_DIAGNOSTICS.md); the rest are not worth a flushed line.
+    // The routes that touch the game or take long leave START / DONE breadcrumbs (docs/DIAGNOSTICS.md); the rest are not worth a flushed line.
     if (activityKind || BREADCRUMB_ROUTES.has(url.pathname)) res.once('close', trackRequest(url.pathname));
 
     if (req.method === 'GET' && url.pathname === '/api/health') {
@@ -272,7 +272,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { entries: await Promise.all(entries.map(async (entry) => { const fogHints = await fogHintsStateFor(entry, runRoot).catch((): FogHintsState => 'unavailable'); return ({ ...entry, hintsAvailable: fogHints === 'available' || await hintsAvailableFor(entry, runRoot).catch(() => false), fogHints, spoilerIntegrity: integrity.get(entry.seedCode) ?? { status: 'UNKNOWN' as const }, ...(INTERNAL_QA ? { solverRouteAvailable: await solverRouteAvailableFor(entry, runRoot).catch(() => false) } : {}) }); })), supportedProfiles: supportedGenerationProfiles(), spoilerStorage: await spoilerStorageNotice() });
     }
 
-    // Delete one run: its record and the run folder it owns (docs/RUN_HISTORY_CLEANUP.md). The applied run is refused.
+    // Delete one run: its record and the run folder it owns (docs/SEED_FORMAT.md). The applied run is refused.
     if (req.method === 'POST' && url.pathname === '/api/history/delete') {
       const body = await readJson<{ id?: string }>(req);
       if (typeof body.id !== 'string') return send(res, 200, { ok: false, code: 'RUN_NOT_FOUND', message: 'This run is no longer in the history.' });

@@ -1,4 +1,4 @@
-# Starts the application N times with a throwaway user data folder, samples its processes and memory, and prints the startup breadcrumbs (docs/STARTUP_DIAGNOSTICS.md).
+# Starts the application N times with a throwaway user data folder, samples its processes and memory, and prints the startup breadcrumbs (docs/DIAGNOSTICS.md).
 # Safe to run: it never touches the real user data folder or the game. Everything it starts is stopped at the end.
 #   .\tools\diagnostics\startup-probe.ps1 -Exe "<path to DS1 Multi Randomizer.exe>" -Launches 3
 param(

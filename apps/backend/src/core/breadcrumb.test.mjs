@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-// The backend's startup breadcrumbs (docs/STARTUP_DIAGNOSTICS.md). The module reads DS1TR_USER_DATA when it loads, like the packaged backend gets it from the shell.
+// The backend's startup breadcrumbs (docs/DIAGNOSTICS.md). The module reads DS1TR_USER_DATA when it loads, like the packaged backend gets it from the shell.
 const dir = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-backend-crumb-'));
 process.env.DS1TR_USER_DATA = dir;
 process.env.DS1TR_STARTUP_CTX = JSON.stringify({ v: '0.42.1-qa.2', kind: 'portable', exe: 'abcdef012345' });

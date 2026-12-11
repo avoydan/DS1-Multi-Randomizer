@@ -1,4 +1,4 @@
-# READ-ONLY post-reboot collector for a system-wide stall that ended in a manual kernel dump or a hard reset (docs/incidents/MANUAL_KERNEL_DUMP.md).
+# READ-ONLY post-reboot collector for a system-wide stall that ended in a manual kernel dump or a hard reset (tools/diagnostics/README.md).
 # Changes nothing on the system, starts no application, needs no Administrator (a few sources may then be unreadable; that is recorded, not hidden).
 # It does NOT copy the memory dump: only path, size, times and SHA-256 of dump files are recorded. Everything is written to one local folder; nothing is uploaded.
 #

@@ -1,4 +1,4 @@
-# Repeated-launch test (docs/STARTUP_DIAGNOSTICS.md): what happens when a person starts the application again and again while the first start is held before any of our code runs.
+# Repeated-launch test (docs/DIAGNOSTICS.md): what happens when a person starts the application again and again while the first start is held before any of our code runs.
 #
 # The long hold that protection software can put on the first start of new files (27-36 s observed) is emulated by SUSPENDING the freshly created first process (NtSuspendProcess)
 # before it runs a line of JavaScript, then launching more copies during the hold, then resuming the first. Everything uses a throwaway --user-data-dir; nothing is installed,

@@ -1,4 +1,4 @@
-# Shared helpers of enable-/disable-/check-manual-kernel-dump.ps1 (docs/incidents/MANUAL_KERNEL_DUMP.md). Dot-sourced; not meant to be run on its own.
+# Shared helpers of enable-/disable-/check-manual-kernel-dump.ps1 (tools/diagnostics/README.md). Dot-sourced; not meant to be run on its own.
 # Nothing here reboots the machine or crashes it.
 
 # The registry values this tooling manages. Everything else (Overwrite, AutoReboot, LogEvent, DumpFile, pagefile) is only READ.
@@ -105,7 +105,7 @@ function Get-MkdDumpEnvironment {
   }
 }
 
-# Heuristic documented in docs/incidents/MANUAL_KERNEL_DUMP.md: a kernel dump is written into the pagefile of the boot volume first.
+# Heuristic documented in tools/diagnostics/README.md: a kernel dump is written into the pagefile of the boot volume first.
 # Sufficient = a pagefile exists on the system drive that is at least 2 GB and at least twice the kernel memory in use now, and the drive has room for the dump file (4 x kernel memory, minimum 8 GB).
 function Test-MkdPagefileSufficient($Env) {
   $kernel = if ($Env.KernelMemoryMB) { $Env.KernelMemoryMB } else { 4096 }

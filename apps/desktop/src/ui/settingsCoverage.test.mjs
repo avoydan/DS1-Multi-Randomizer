@@ -328,7 +328,6 @@ test('the settings inventory in docs/ is generated from the registry and is up t
   const { buildInventory, buildMarkdown } = await import('../../scripts/settings-inventory.mjs');
   const docs = path.join(here, '..', '..', '..', '..', 'docs');
   const inventory = buildInventory();
-  assert.equal(readFileSync(path.join(docs, 'settings-inventory.json'), 'utf8').replace(/\r\n/gu, '\n'), `${JSON.stringify(inventory, null, 2)}\n`);
   assert.equal(readFileSync(path.join(docs, 'SETTINGS_INVENTORY.md'), 'utf8').replace(/\r\n/gu, '\n'), buildMarkdown(inventory));
   assert.deepEqual([inventory.counts.total, inventory.counts.drawn, inventory.counts.hidden], [SETTINGS.length, VISIBLE_SETTINGS.length, HIDDEN.length]);
 });

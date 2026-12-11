@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, RunHistoryEntry } from '@ds1tr/contracts';
 
 /**
- * Run history cleanup (docs/RUN_HISTORY_CLEANUP.md).
+ * Run history cleanup (docs/SEED_FORMAT.md).
  *
  * What a run owns: one folder `<state>/runs/<uuid>/` that the generation wrote into (the package, the attempt folders, the spoiler, the hint data, the solver witness and route, the manifest,
  * a failed-run manifest) plus one record in `<state>/history/runs.json`. That is everything a cleanup may delete.

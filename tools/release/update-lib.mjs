@@ -4,7 +4,7 @@
 // What is checked, and why: an installed client trusts exactly two things about an update, the repository it follows and the metadata (latest.yml) of the release
 // it finds there. So the release must (1) name the same repository in the code, in electron-builder.yml and in the packaged app-update.yml, (2) carry a latest.yml
 // generated from the SAME build as the installer (version, file name, size and sha512 match the installer byte for byte), (3) carry the blockmap of that installer
-// and (4) be the version that was asked for (the tag). None of it replaces a code-signing certificate; see docs/AUTO_UPDATE.md, "Unsigned builds".
+// and (4) be the version that was asked for (the tag). None of it replaces a code-signing certificate; see docs/RELEASING.md, "Unsigned builds".
 
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';

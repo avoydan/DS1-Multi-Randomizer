@@ -9,6 +9,8 @@ export const COMPACT_FOG_CATALOG_V1_VERSION = 'ds1tr-compact-full-fog-v1';
 export const COMPACT_FOG_CATALOG_V1_FINGERPRINT = '8c03fd3de1cd7c772d5c933753ae54eab35f9e8b70a1aef2954322330d0002d4';
 export const COMPACT_FOG_CATALOG_V2_VERSION = 'ds1tr-compact-full-fog-v2';
 export const COMPACT_FOG_CATALOG_V2_FINGERPRINT = '73f3c842d51490d45a836a489105b37f57d702eaa2ffda084f42781e5aaef00f';
+/** Semantic fingerprint of the Compact V2 projection, used by the FogHost end-to-end attestation (moved verbatim from the retired V2 document). */
+export const COMPACT_FOG_CATALOG_V2_SEMANTIC_FINGERPRINT = '6c73ee8777629c43759403d0c156cd928107cfcc8d21439ca5f1eff09686e5f0';
 export const COMPACT_FOG_CATALOG_V3_VERSION = 'ds1tr-compact-full-fog-v3';
 export const COMPACT_FOG_CATALOG_V3_FINGERPRINT = 'f2775c4a80f0ee41e4ccc0bf50fff4ea3714e11da73339c140cb3d6c6fe254a5';
 // Backward-compatible names for callers that specifically mean the historical v1 catalog.

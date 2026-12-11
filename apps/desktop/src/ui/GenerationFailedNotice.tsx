@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * A world generation that failed after every allowed attempt (docs/GENERATION_STATE.md). Shown once, as a failure of the generation, never as the state of the application:
+ * A world generation that failed after every allowed attempt (docs/ARCHITECTURE.md). Shown once, as a failure of the generation, never as the state of the application:
  * no world exists, there is nothing to apply, and the game stays exactly as it was. The code and the backend's own text are only in the technical details.
  */
 export function GenerationFailedNotice({ failure, error, onRetry, retryDisabled }: Props) {

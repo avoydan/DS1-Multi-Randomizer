@@ -643,7 +643,7 @@ test('with the fog randomizer off, exhausted key placement retries report the ke
 }));
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-// Generation state semantics (1.0.0 gate, docs/GENERATION_STATE.md): a generation is atomic. A run that succeeds after rejected attempts is a plain success; only a run whose every
+// Generation state semantics (1.0.0 gate, docs/ARCHITECTURE.md): a generation is atomic. A run that succeeds after rejected attempts is a plain success; only a run whose every
 // allowed attempt failed is a failure, and then there is no world, no package, no Apply and the applied game is untouched. A later success makes an earlier failure history.
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 const gsVanilla = {

@@ -6,7 +6,7 @@ import {
 } from './startupLog.js';
 
 /**
- * The very first module of the main process (imported before everything else, docs/STARTUP_DIAGNOSTICS.md): it opens the startup breadcrumb log, records how long the
+ * The very first module of the main process (imported before everything else, docs/DIAGNOSTICS.md): it opens the startup breadcrumb log, records how long the
  * operating system took to run our first line (`loaderDelayMs`), identifies the executable that is running and decides whether this is the first start of this
  * installation. Nothing here does any work beyond a few stat calls, one system-memory call and one flushed line each.
  *

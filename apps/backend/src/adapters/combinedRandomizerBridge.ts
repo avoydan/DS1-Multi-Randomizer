@@ -45,7 +45,7 @@ import {
  * Activation of a generated package into the live game is deliberately not
  * part of this bridge — it belongs to the backend's own single backup
  * authority, a separate and later stage. See
- * docs/COMBINED_ENGINE_INTEGRATION.md ("Execution bridge proof").
+ * docs/ARCHITECTURE.md ("Execution bridge proof").
  */
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -55,7 +55,7 @@ const repositoryRoot = process.env.DS1TR_RUNTIME_ROOT ?? path.resolve(currentDir
 
 /**
  * Built `DsrDataTool` artifact produced by the documented vendored build
- * (docs/COMBINED_ENGINE_INTEGRATION.md, "Vendored build proof"). Gitignored
+ * (docs/ARCHITECTURE.md, "Vendored build proof"). Gitignored
  * build output, so its absence is an expected, reportable condition rather
  * than a defect.
  */

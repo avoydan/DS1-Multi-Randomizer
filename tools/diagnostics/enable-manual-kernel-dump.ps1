@@ -1,4 +1,4 @@
-# Prepares this PC to capture a KERNEL MEMORY DUMP by hand if the system-wide stall happens again (docs/incidents/MANUAL_KERNEL_DUMP.md).
+# Prepares this PC to capture a KERNEL MEMORY DUMP by hand if the system-wide stall happens again (tools/diagnostics/README.md).
 #
 # What it changes (HKLM, Administrator required; every change is printed and read back):
 #   1. Services\kbdhid\Parameters\CrashOnCtrlScroll    = 1 (DWORD)  USB/HID keyboards  -> hold RIGHT CTRL + press SCROLL LOCK twice = bugcheck 0xE2

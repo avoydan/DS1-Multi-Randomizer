@@ -32,7 +32,7 @@ test('desktop API exposes typed state and generation failure without touching a 
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
   assert.equal(ready, true, 'backend starts');
-  // Nothing is running: the desktop shell may restart to install an update (docs/AUTO_UPDATE.md).
+  // Nothing is running: the desktop shell may restart to install an update (docs/RELEASING.md).
   const idle = await (await fetch(`${url}/activity`)).json();
   assert.deepEqual(idle, { ok: true, busy: false, active: [] });
   const denied = await fetch(`${url}/game/restore`, {

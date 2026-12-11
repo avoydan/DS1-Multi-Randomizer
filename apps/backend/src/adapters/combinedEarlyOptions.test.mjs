@@ -1,4 +1,4 @@
-// "Guarantee early weapon" (`guaranteeEarlyWeapon`) and "Balanced early loot" (`balancedEarlyLoot`): docs/EARLY_OPTIONS_AUDIT.md.
+// "Guarantee early weapon" (`guaranteeEarlyWeapon`) and "Balanced early loot" (`balancedEarlyLoot`): docs/FEATURE_PARITY.md.
 // Neither the Item Randomizer (HotPocketRemix f7cabbd) nor the Enemy Randomizer (everKalle 83f008d) has such an option. The flags come from the vendored engine
 // (kellernz1/ds-randomizer f120efe), where they are implemented ONLY for its placeholder data (`randomizeItems`, `src/data/prototype-data.js`); the real-data path
 // (`randomizeExtractedItemLots`) never reads them. These tests pin that fact, so a future change that makes them work (or breaks the isolation) is a deliberate one.

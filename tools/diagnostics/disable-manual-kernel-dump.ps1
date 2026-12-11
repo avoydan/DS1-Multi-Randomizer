@@ -1,4 +1,4 @@
-# Undoes exactly what enable-manual-kernel-dump.ps1 changed (docs/incidents/MANUAL_KERNEL_DUMP.md).
+# Undoes exactly what enable-manual-kernel-dump.ps1 changed (tools/diagnostics/README.md).
 # Reads %ProgramData%\DS1TripleRandomizer\manual-kernel-dump\state.json and, for every value that the enable script itself wrote, restores the recorded original
 # (or removes the value if it did not exist before; removes a key only if the enable script created it and it is now empty).
 # A value that someone else changed since (it no longer holds what enable wrote) is left alone and reported. Values the enable script did not write are never touched.

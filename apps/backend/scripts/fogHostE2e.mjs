@@ -34,16 +34,13 @@ import { GameStateAuthority, executableName, managedRoots } from '../dist/core/g
 import { generateRun } from '../dist/core/generationPipeline.js';
 import { currentGenerationProfile } from '../dist/core/generationProfiles.js';
 import { defaultFogHostExecutable, defaultWorldDataCacheRoot } from '../dist/adapters/fogPrerequisites.js';
-import { COMPACT_FOG_CATALOG_V2_FINGERPRINT } from '../dist/adapters/compactFogProjection.js';
+import { COMPACT_FOG_CATALOG_V2_FINGERPRINT, COMPACT_FOG_CATALOG_V2_SEMANTIC_FINGERPRINT } from '../dist/adapters/compactFogProjection.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const backendPackage = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const generationProfile = currentGenerationProfile();
 const attestationDirectory = process.env.DS1TR_E2E_ATTEST_DIR ? path.resolve(process.env.DS1TR_E2E_ATTEST_DIR) : null;
-const compactFogDoc = await readFile(path.join(repoRoot, 'docs', 'COMPACT_FULL_FOG_V2.md'), 'utf8');
-const semanticFingerprintMatch = compactFogDoc.match(/old\/current semantic fingerprints are `([0-9a-f]{64})` and `([0-9a-f]{64})`/u);
-if (!semanticFingerprintMatch) throw new Error('Could not resolve the current Compact Fog V2 semantic fingerprint from docs/COMPACT_FULL_FOG_V2.md.');
-const compactFogSemanticFingerprint = semanticFingerprintMatch[2];
+const compactFogSemanticFingerprint = COMPACT_FOG_CATALOG_V2_SEMANTIC_FINGERPRINT;
 function projectVersion(text, label) {
   const match = text.match(/<Version>([^<]+)<\/Version>/u);
   if (!match) throw new Error(`Could not resolve ${label} project version.`);

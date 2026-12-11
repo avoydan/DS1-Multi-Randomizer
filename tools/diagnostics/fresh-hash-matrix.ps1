@@ -1,4 +1,4 @@
-# Fresh-hash matrix (docs/STARTUP_DIAGNOSTICS.md): does an executable that this PC has never run start measurably slower, before our code, than the same file the second time?
+# Fresh-hash matrix (docs/DIAGNOSTICS.md): does an executable that this PC has never run start measurably slower, before our code, than the same file the second time?
 #
 # For each sample it makes a Portable build whose main executable differs from every earlier one only by one version-information string (rcedit, a legitimate PE resource
 # edit: new SHA-256, same code and behaviour), checks that the hash is new, records the system state, starts the Portable once (FIRST start), closes it normally and starts the

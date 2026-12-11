@@ -1,5 +1,5 @@
 /**
- * What the backend is doing to files right now (docs/AUTO_UPDATE.md, "An update never interrupts a game-file operation").
+ * What the backend is doing to files right now (docs/RELEASING.md, "An update never interrupts a game-file operation").
  *
  * The desktop shell asks `GET /api/activity` before it restarts the application to install an update: a generation, an Apply, a Restore, the import of the
  * pristine copy, the preparation of the world data, a support bundle or the deletion of a run must not be cut off half-way. The tracker only counts the

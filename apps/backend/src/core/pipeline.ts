@@ -16,7 +16,7 @@ const adapters = {
     // The vendored combined engine has no CLI entry point and no portable
     // executable: `src/cli.js` is deliberately excluded from the vendor set,
     // and `DsrDataTool.dll` is a .NET assembly run through a dotnet host.
-    // See docs/COMBINED_ENGINE_INTEGRATION.md ("JS core vendor proof").
+    // See docs/ARCHITECTURE.md ("JS core vendor proof").
     expectedSource: 'vendor/src/core/generator.js',
     expectedExecutable: process.env.DS1TR_RUNTIME_ROOT ? 'vendor/tools/DsrDataTool/DsrDataTool.exe' : 'vendor/tools/DsrDataTool/bin/Release/net8.0/DsrDataTool.dll',
   }),

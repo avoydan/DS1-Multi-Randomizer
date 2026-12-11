@@ -2,7 +2,7 @@ import { closeSync, fsyncSync, mkdirSync, openSync, writeSync } from 'node:fs';
 import path from 'node:path';
 
 /**
- * The backend's side of the crash-resistant startup breadcrumbs (docs/STARTUP_DIAGNOSTICS.md); the desktop shell writes the same file in the same format
+ * The backend's side of the crash-resistant startup breadcrumbs (docs/DIAGNOSTICS.md); the desktop shell writes the same file in the same format
  * (`<userData>/logs/startup.log`, JSON lines, each line flushed to the disk and closed). Only active when the desktop shell passed DS1TR_USER_DATA. Records stages,
  * request durations of the heavy routes and child processes (name, pid, exit code): never paths of the game, settings, tokens or the environment. Never throws.
  */

@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { breadcrumb, cachedExecutableSha, classifyExecution, detectFirstRun, initStartupLog, markStartComplete, memoryFields, setLogContext, sha256File, stage, startHeartbeat } from '../dist-electron/startupLog.js';
 
-// Startup breadcrumbs and the first-run marker (docs/STARTUP_DIAGNOSTICS.md).
+// Startup breadcrumbs and the first-run marker (docs/DIAGNOSTICS.md).
 const electronDir = path.dirname(fileURLToPath(import.meta.url));
 const lines = async (file) => (await readFile(file, 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
 

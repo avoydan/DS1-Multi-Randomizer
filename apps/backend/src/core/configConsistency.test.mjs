@@ -1,5 +1,16 @@
-// Configuration consistency audit (docs/FINAL_CONFIG_AUDIT.md): every setting that decides a world is the same thing in every place that knows about it, and the settings
+// Configuration consistency: every setting that decides a world is the same thing in every place that knows about it, and the settings
 // that are not part of a world never reach the generation. A setting that is added to one place and forgotten in another fails here.
+//
+// Neutral-setting invariants (a neutral value equals what an old world meant, equals a fresh installation's value, and never appears in the Seed Code text);
+// every leaf of a configuration must also be classified in GENERATION_FIELD_POLICY (docs/SEED_FORMAT.md):
+//   DLC content                 on (output.includeDlc = true)         seedCode.test.mjs, golden
+//   Laundromat Mixup            off                                   this file, golden item-modes
+//   Hostile NPCs                off                                   this file, golden hostile-npcs
+//   Bosses in regular slots / normal enemies in boss slots   bossReplacement: classic   this file, golden roaming-bosses, encounter-bodies
+//   Race / Race +               keyPlacement: vanilla                 this file, golden key-placement, item-modes
+//   Item difficulty             Fair (no draw)                        this file, golden item-modes
+//   Spoiler log, game path      not part of the world                 this file (same envelope and Seed Code whatever they are)
+//   Interface language, hint level, diagnostics, support bundle: not an input of any seed (no such word in the canonical settings)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';

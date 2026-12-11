@@ -1,4 +1,4 @@
-# Collects what Windows and DS1 Multi Randomizer recorded around a freeze, AFTER the PC has been restarted (docs/STARTUP_DIAGNOSTICS.md).
+# Collects what Windows and DS1 Multi Randomizer recorded around a freeze, AFTER the PC has been restarted (docs/DIAGNOSTICS.md).
 # Read-only. Run it in a normal (not elevated) PowerShell window:  .\collect-freeze-evidence.ps1
 # It writes one folder, DS1TR-freeze-evidence-<time>, to the Desktop (and a zip of it); send the zip back.
 # It contains no game files, no settings values and no secrets: logs of this application, event headlines, and file names/sizes/times of the installation.

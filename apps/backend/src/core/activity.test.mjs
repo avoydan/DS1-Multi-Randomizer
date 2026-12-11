@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ACTIVITY_ROUTES, ActivityTracker } from '../../dist/core/activity.js';
 
-// What the backend is doing to files right now (docs/AUTO_UPDATE.md): the desktop shell asks before it restarts to install an update.
+// What the backend is doing to files right now (docs/RELEASING.md): the desktop shell asks before it restarts to install an update.
 
 test('the tracker is idle, busy while an activity runs, and idle again when it ends (ending twice is harmless)', () => {
   const tracker = new ActivityTracker(() => new Date('2026-10-10T10:00:00.000Z'));
