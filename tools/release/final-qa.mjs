@@ -70,7 +70,7 @@ const repoRelease = path.join(root, 'apps', 'desktop', 'release');
 const artifactRoot = () => (layout && !flag('allow-repo-runtime') ? layout.artifacts : repoRelease);
 const unpacked = path.join(artifactRoot(), 'win-unpacked');
 const portable = () => readdirSync(artifactRoot()).filter((n) => n.includes(`-${state.version}-Portable-x64.exe`)).map((n) => path.join(artifactRoot(), n))[0];
-const helperEnv = () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource, DS1TR_FOG_HOST: find(unpacked, 'FogHost.exe') ?? undefined, DS1TR_DATA_TOOL_EXE: find(unpacked, 'DsrDataTool.exe') ?? undefined, FOGHOST_EXE: find(unpacked, 'FogHost.exe') ?? undefined, DS1TR_TEST_GAME_ROOT: gameSource, DS1TR_STATE_DIR: path.join(folder, 'golden-state'), ...config.env });
+const helperEnv = () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource, DS1TR_FOG_HOST: find(unpacked, 'FogHost.exe') ?? undefined, DS1TR_DATA_TOOL_EXE: find(unpacked, 'DsrDataTool.exe') ?? undefined, DS1TR_DOTNET_PATH: find(unpacked, 'DsrDataTool.exe') ?? undefined, FOGHOST_EXE: find(unpacked, 'FogHost.exe') ?? undefined, DS1TR_TEST_GAME_ROOT: gameSource, DS1TR_STATE_DIR: path.join(folder, 'golden-state'), ...config.env });
 /** The processes of a runtime stage get their temp, user-data and workspace folders under the QA root (the supported --user-data-dir / TEMP routes; no production code is involved). variant=default leaves them as the system has them. */
 const runtimeEnv = () => (layout && variant === 'isolated' ? { TEMP: layout.temp, TMP: layout.temp, DS1TR_QA_USERDATA_ROOT: layout.userdata, DS1TR_QA_WORKSPACE_ROOT: layout.workspace, DS1TR_STATE_DIR: path.join(layout.workspace, 'golden-state') } : {});
 const cleanEnv = () => { const e = { ...process.env }; for (const k of GAME_ENV) delete e[k]; return e; };

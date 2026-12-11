@@ -352,3 +352,14 @@ test('stage 1 purges the Nexus output of earlier builds, and stage 6 accepts a N
     assert.match((await nexusProblems({ commit, version: '1.2.0', release })).join(' '), /holds no 1\.2\.0 Nexus build/u, 'an older version\'s manifest is not accepted');
   } finally { await rm(release, { recursive: true, force: true }); }
 });
+
+test('the helper environment of the engine stages names the packaged DsrDataTool as BOTH the tool and the host, exactly as the application does (a missing host made the leak test run `dotnet scan` and fail with DATA_TOOL_FAILED)', async () => {
+  const qa = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  const helper = qa.split('\n').find((line) => line.startsWith('const helperEnv = '));
+  assert.ok(helper, 'helperEnv exists');
+  assert.match(helper, /DS1TR_DATA_TOOL_EXE: find\(unpacked, 'DsrDataTool\.exe'\)/u);
+  assert.match(helper, /DS1TR_DOTNET_PATH: find\(unpacked, 'DsrDataTool\.exe'\)/u);
+  // the packaged application sets both variables to the same executable (main.ts); the QA must not differ from it
+  const main = await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron', 'main.ts'), 'utf8');
+  assert.match(main, /DS1TR_DOTNET_PATH: dataTool,\s+DS1TR_DATA_TOOL_EXE: dataTool/u);
+});
