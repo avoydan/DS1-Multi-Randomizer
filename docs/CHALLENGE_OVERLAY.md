@@ -48,7 +48,7 @@ Not used: `PROCESS_ALL_ACCESS`, `PROCESS_VM_READ`, memory reads, `EnumWindows`, 
 
 ### 3.2 Polling
 
-- Game in the foreground: 200 ms. Game not in the foreground: 500 ms. Overlay off: no polling and no timer. The numbers are the starting values; final values come after the CPU measurement (section 12 B).
+- Game in the foreground: 200 ms. Game not in the foreground: 500 ms. Overlay off: no polling and no timer. The numbers are the starting values; final values come after the CPU measurement (`docs/RELEASE_GATE.md`).
 - A recursive `setTimeout` chain: a poll never overlaps the previous one. Changes are emitted only when the state changed; the controller does not call `setBounds` when the geometry key is unchanged. There is no render loop.
 - The process image path is **not** queried on every tick. Identity is `{hwnd, pid, verifiedAt}`:
   - HWND/PID reuse is checked every tick with `IsWindow` and `GetWindowThreadProcessId` (the pid must still be the one verified);
@@ -104,7 +104,7 @@ The package does not rely on electron-builder collecting `node_modules` (the bui
 
 A separate section in the application settings. Defaults: off, top right, 100 %, background 85 %, compact World ID, watermark on, tray off. Controls: enable switch (disabled with an explanation on a platform without the tracker; a tracker that failed to load shows the diagnostic), a 3x3 position selector, size 75/100/125/150 %, background opacity (20 to 100 %), World ID or full Seed Code, watermark switch, "keep in the system tray", and a preview computed by the main process from the current settings (it draws the same card; it needs no game window). There is no monitor selector.
 
-**Settings inventory.** These are application settings, stored in the application's own settings file like the language and Skill Issue Mode. They are not generator settings: not in the settings registry, in `docs/settings-inventory.json`, in a preset or in the Seed Code (a test checks this). `docs/SETTINGS_INVENTORY.md` says where application settings live and refers here.
+**Settings inventory.** These are application settings, stored in the application's own settings file like the language and Skill Issue Mode. They are not generator settings: not in the settings registry, in `docs/SETTINGS_INVENTORY.md`, in a preset or in the Seed Code (a test checks this). `docs/SETTINGS_INVENTORY.md` says where application settings live and refers here.
 
 ## 5. Applied World and Spoiler Integrity
 
@@ -122,7 +122,7 @@ Shown: only the world that is actually applied. Never the last generated world a
 ## 6. Window and lifecycle
 
 - Created only after the backend is ready and the main window exists (the controller is configured after the `WINDOW_CREATE` stage). Created only when the game window is visible and in the foreground; hidden when it is minimized or not in the foreground; destroyed when the game window is gone. A tracker failure leaves the overlay off and reports it to the settings card.
-- A standard `BrowserWindow`: transparent, frameless, `focusable: false`, `skipTaskbar`, always on top, click-through (`setIgnoreMouseEvents(true)`), `showInactive` only (never `focus`), no developer tools, navigation and new windows denied, sandbox and context isolation on. No content protection (`setContentProtection` is not used). That does **not** by itself guarantee that OBS sees it: Display Capture and Window Capture are expected to show a normal topmost window, while Game Capture hooks the game's graphics and is expected **not** to include a separate window. These are expectations from how the capture modes work, **not tested**; compatibility is not declared before a real OBS test (section 12 B).
+- A standard `BrowserWindow`: transparent, frameless, `focusable: false`, `skipTaskbar`, always on top, click-through (`setIgnoreMouseEvents(true)`), `showInactive` only (never `focus`), no developer tools, navigation and new windows denied, sandbox and context isolation on. No content protection (`setContentProtection` is not used). That does **not** by itself guarantee that OBS sees it: Display Capture and Window Capture are expected to show a normal topmost window, while Game Capture hooks the game's graphics and is expected **not** to include a separate window. These are expectations from how the capture modes work, **not tested**; compatibility is not declared before a real OBS test (`docs/RELEASE_GATE.md`).
 - Bounds are set in physical pixels through `screen.screenToDipRect`; the zoom factor carries the size setting.
 - Off means off: no `BrowserWindow`, no tracker, no timer, no subscription (`controller.resources` reports it and a test checks it). Quit disposes the controller and the tray.
 - No render loop. The card is redrawn only when its content changes (a JSON key avoids redundant redraws); the watermark changes once per 60 s time bucket.
@@ -141,7 +141,7 @@ Optional, only while the overlay and its tray setting are both on. The menu has 
 - **DPI:** the game may be DPI-unaware and its coordinates virtualized. Whether the tracker's rectangle and Electron's DIP conversion agree on several monitors with different scaling is a runtime QA item.
 - **Polling latency:** a move is noticed within one poll (up to 200 ms in the foreground), so the card may lag a fast window drag slightly.
 - **Unsigned `koffi.node`:** an antivirus may flag it.
-- Capture: no content protection is set; whether OBS Display, Window or Game Capture shows the overlay is untested (section 6 and section 12 B).
+- Capture: no content protection is set; whether OBS Display, Window or Game Capture shows the overlay is untested (section 6 and `docs/RELEASE_GATE.md`).
 
 ## 10. Security and privacy
 
@@ -168,34 +168,10 @@ Labels: IMPLEMENTED (the code exists), VERIFIED (checked on synthetic data or by
 | 24-language strings | IMPLEMENTED, VERIFIED by key and placeholder validation and aligned with the existing UI terms; no click-through; visual QA (EN, PL, FI, JA, TH) is pending |
 | Settings card, preview, overlay card drawing (React) | IMPLEMENTED, type-checked; NOT TESTED in a browser or in Electron |
 | Electron overlay window (`challengeOverlayWindow.ts`), tray, packaging of `overlayPreload.cjs` | IMPLEMENTED; BLOCKED BY RUNTIME QA |
-| Overlay over the real game, monitor and DPI changes, ALT+TAB, click-through on Windows, OBS, tray, RAM and CPU | BLOCKED BY RUNTIME QA (section 12) |
+| Overlay over the real game, monitor and DPI changes, ALT+TAB, click-through on Windows, OBS, tray, RAM and CPU | BLOCKED BY RUNTIME QA (`docs/RELEASE_GATE.md`) |
 
 Disclosed: `tools/release/release-tools.test.mjs` skips its package-verifier test when the local `apps/desktop/release` build predates Koffi (it is a stale, git-ignored pre-Koffi build); the verifier changes are checked by static tests instead.
 
-## 12. Combined runtime-QA plan (isolated Windows; nothing here was run)
+## 12. Runtime QA
 
-**A. Remaining Spoiler Storage requirements**
-1. Real DPAPI: `spoilerKeyDpapi.test.mjs` (headless Electron) and `server.storageLeak.realworld.test.mjs`.
-2. The Portable QA "installation key 0 bytes" FAIL: repeat the Portable run with the new key diagnostic; the log line `spoiler storage key: ...` names the reason if there is no key. Compare Setup and Portable.
-3. Migration: an older install with readable plaintext worlds. Those worlds become UNKNOWN (never UNSPOILED), SPOILED keeps its timestamps, the plaintext is sealed and removed.
-4. No spoiler leaks in the run folder, package, logs and exports; the manifest and package digest match.
-5. Setup, Portable and the Nexus archive each start, generate, apply and restore.
-
-**B. Challenge Overlay and tracker**
-1. First real load: Koffi loads from the packaged `resources/koffi/win32_x64/koffi.node` (and from `node_modules` in development) and all 10 prototypes declare and run; a failure shows the diagnostic and the randomizer still works. Confirm that with the overlay off, Koffi is not loaded.
-2. The overlay over the real game: windowed and borderless; exclusive fullscreen is expected not to show it (record what happens). Appears after game start and activation; disappears on game exit.
-3. Move and resize the game window; move it between monitors; different DPI on each monitor; change the scaling while running; change the resolution; a window on the border of two monitors. **Check DPI-unaware virtualization** (section 3.4).
-4. Minimize, restore, ALT+TAB, focus loss and regain: the overlay hides and returns, never takes the focus, the game keeps the keyboard and the mouse (click-through).
-5. Live Spoiler Integrity: apply a world (UNSPOILED), reveal the Hint Sheet (SPOILED and the date appear without a restart), Restore vanilla (unavailable), a damaged ledger (UNKNOWN); stop the status source and confirm "unavailable" within 90 s. A language change updates a visible overlay.
-6. OBS: Display Capture, Window Capture and Game Capture, each tested separately and recorded; do not declare compatibility from one mode.
-7. The tray: enable, close the window (hidden), Show, Quit (the backend ends too); turn the setting off (the window returns). With the main window hidden, Reveal/Apply still reach the overlay (renderer throttling). Windows sign-out and shutdown while the tray is active (the close handler hides the window whenever the application is not already quitting, which must not hold up the end of the session).
-8. Handle count of the process during a long run (no growth); CPU of the polling in the foreground (200 ms) and in the background (500 ms) to settle the final intervals; RAM visible and hidden; no orphaned overlay window, timer or handle after quit or after the game exits.
-9. Antivirus behaviour (Windows Defender at least) with the unsigned `koffi.node`, in Setup, Portable and Nexus.
-10. `npm ci` on the CI runner: the Koffi install script (`cnoke --prebuild`) behaves and the build passes.
-11. Visual QA in EN, PL, FI, JA, TH (the card and the settings card).
-
-**C. New QA infrastructure** (not built here)
-- A helper for the packaged-QA run that reports the overlay window count and the tracker state, and a fake game window (a plain test window with a known client rectangle) so that B.2 to B.4 can be repeated without the real game.
-
-**D. Final generator compatibility**
-- Golden 13/13 on the final commit, `ds1tr-gen-v7` unchanged, HostVersion 0.7.3, the same Seed Code and the same game files for the same inputs as before the overlay.
+The runtime-QA plan for this feature (real Koffi load, tracking, DPI and monitors, ALT+TAB, click-through, live Spoiler Integrity, tray, handles and CPU, antivirus, OBS) is part of the single release gate: **`docs/RELEASE_GATE.md`**, sections A5 and B. Nothing in it has been run.
