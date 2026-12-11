@@ -12,7 +12,7 @@ One master seed controls the complete randomized world, and a single Seed Code c
 
 [Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.1.0`)
 
-The recommended file is `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.1.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.1.0 release notes](docs/release-notes/v1.1.0.md) (the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds are not offered, and their notes are kept only as [developer history](docs/history/release-notes/).
+The recommended file is `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.1.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.1.0 release notes](docs/release-notes/v1.1.0.md) (the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds were withdrawn and are not offered ([release history](docs/RELEASE_HISTORY.md)).
 
 ## What it does
 
@@ -114,10 +114,9 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
-- [Release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and [developer history of earlier releases](docs/history/release-notes/)
+- [Release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and the [release history with hashes](docs/RELEASE_HISTORY.md)
 - [Languages and localization (how the 24 languages work, quality statement)](docs/I18N.md)
-- [Releases and distribution (the application has no in-app updates)](docs/AUTO_UPDATE.md)
+- [Documentation index](docs/README.md)
+- [Releasing and distribution (the application has no in-app updates)](docs/RELEASING.md)
 - [Release trust and executable inventory](docs/RELEASE_TRUST.md)
-- [Nexus Mods readiness dossier](docs/NEXUS_MODS.md) and [draft page text](docs/NEXUS_RELEASE_DRAFT.md)
-- [Publication checklist](docs/PUBLICATION_CHECKLIST.md)
 - [Security policy](SECURITY.md)
