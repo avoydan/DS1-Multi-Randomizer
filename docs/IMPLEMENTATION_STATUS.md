@@ -36,7 +36,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 ## Verification state (this commit)
 
 - **Run in the last full pass** (before the documentation cleanup): typecheck clean; desktop suite 329 passed, 1 skipped (the release verifier test skips against a stale pre-Koffi local build), 0 failed, without the real-DPAPI test; locale validation 0 errors; settings inventory up to date.
-- **Golden compatibility 13/13** was last run on the 1.1.0 release commit `5c0be22`. It has **not** been re-run on the commits since, and determinism is **not freshly verified**. The generator, Seed Code derivation and generated files are believed unchanged (no change to their code was made), but that is a reading of the diff, not a test.
+- **Golden compatibility 13/13** was last run on the 1.1.0 release commit `5c0be22`. It has **not** been re-run on the commits since, and determinism is **not freshly verified**. Seed Code derivation, profiles and the combined engine are unchanged in code since then. **FogHost's source did change** (the Fog-connections sidecar for the Hint Sheet, `FogConnections.cs` and a call in `HostRunner.cs`, written after every validator and never failing generation), so the shipped FogHost executable differs from 1.1.0's. That generated files are unchanged is a reading of the diff, not a test; the golden run on the final commit is the evidence (`docs/RELEASE_GATE.md`, check 1.7 and 1.8).
 - **Not run since 1.1.0:** the real native tracker and Koffi, Electron, the game, Setup, Portable, packaged QA, FogHost and DsrDataTool, world generation, the production build, the full backend suite, `npm ci` with Koffi. All of it is in `docs/RELEASE_GATE.md`.
 
 ## Known limits and open items
@@ -45,7 +45,8 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 - **Windows system stalls** around launching the application are **unexplained**; nothing claims a fix. `docs/DIAGNOSTICS.md`, section 7 (libuv #5458 and the Chromium network-service sandbox are tracked there as things to re-check at each Electron update).
 - **Portable QA "installation key 0 bytes" FAIL:** cause unknown, not reproduced by analysis; the key diagnostic was added to find it (`docs/RELEASE_GATE.md`, A4).
 - **Challenge Overlay limits:** exclusive fullscreen cannot show it; DPI-unaware window virtualization is unverified; OBS capture behaviour is untested and no compatibility is claimed.
-- **Smoke world `quick-roaming-repeated`** fails its static check under v7 (an open owner decision: ship with a note, hide it, or re-pin it; `docs/SMOKE_TESTS.md`). The test worlds have not been played on v7.
+- **Smoke world `quick-roaming-repeated`** fails its static check under v7 (a QA-aid scenario, **not a release blocker**; the owner chooses between shipping it with the existing note, hiding it, or re-pinning it; `docs/RELEASE_GATE.md`, section C; `docs/SMOKE_TESTS.md`). The test worlds have not been played on v7.
+- **`tools/qa-telemetry`** (the owner-only Ceaseless QA tool) holds fixed paths of the owner's QA runtime in its constants and two `.cmd` launchers. It is not built by CI, not packaged and not referenced by the application, so it is not a runtime dependency; the paths are test data of a retired QA procedure.
 - **Retired Seed Codes:** v1 and v2 codes are refused (a documented break at 1.0.0).
 - **Coverage reduced at 1.0.0:** the removed v1/v2 goldens were the only goldens for several combined-engine option sets (item modes, soul items, hostile NPCs, DLC off, event window, encounter bodies, key placement); the engine is shared, but those option sets have no golden.
 - The published 1.0.0 notes still mention releases that no longer exist (historical wording, deliberately left).
@@ -53,6 +54,6 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 ## Next steps to 1.2.0
 
 1. Finish the documentation cleanup (this page, `docs/README.md`, `AGENTS.md`).
-2. Run `docs/RELEASE_GATE.md` on an isolated Windows machine: section A is blocking, section B is optional compatibility.
+2. Run `docs/RELEASE_GATE.md` by its execution plan (CI dry run, an isolated Windows VM, one session on the real computer): section A is blocking, section B is optional compatibility. Nothing of it has been set up or run.
 3. Fix only what the gate finds; bump the versions; write `docs/release-notes/v1.2.0.md` (it must keep the system-stall limit and say the overlay needs the game in windowed or borderless mode).
 4. Release by `docs/RELEASING.md` (the owner pushes, tags and publishes). Nexus is a separate decision.
