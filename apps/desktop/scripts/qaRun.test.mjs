@@ -145,7 +145,7 @@ test('a log that carries spoiler-bearing text is not copied at all', async () =>
 test('the QA script takes the lock before it creates anything, keeps logs before it deletes, and only stops a child it started', async () => {
   const text = await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'packagedStorageQa.mjs'), 'utf8');
   const at = (needle) => { const index = text.indexOf(needle); assert.notEqual(index, -1, needle); return index; };
-  assert.ok(at('acquireRunLock(') < at('mkdtemp(path.join(os.tmpdir(), \'ds1tr-packaged-\')'), 'the lock comes before the first folder is created');
+  assert.ok(at('acquireRunLock(') < at('userData = await mkdtemp('), 'the lock comes before the first folder is created');
   assert.ok(at('await conclude(finalStatus)') < at('await rm(userData'), 'the logs are preserved before the user data folder is deleted');
   assert.match(text, /if \(finalStatus === 'passed'\) await rm\(userData/u, 'the user data folder of an unsuccessful run is kept');
   assert.match(text, /child\.exitCode !== null \|\| child\.signalCode !== null/u, 'a child that has exited is never killed by its (reusable) process id');
