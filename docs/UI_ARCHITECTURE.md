@@ -6,7 +6,7 @@ The interface is a view of the configuration. It never decides what a world is: 
 
 * `packages/contracts/src/settingsRegistry.ts` is the single description of every option: its field (`items.randomizeWorldItems`), its kind (toggle, select, range, pool), its section, whether the Basic view shows it, when it is available and **why not** (`settingState`), what changes together with it (`applySetting`) and which advanced values differ from the recommended ones (`customAdvancedSettings`). It is pure and tested in node; the generation never reads it, the backend validates the same combinations on its own (`configValidation.ts`).
 * Labels and help live in the translation resources under the same id: `settings.<id>.label`, `settings.<id>.options.<value>`, `help.settings.<id>.{short,what,affects,limits,example,choices.<value>}`, `help.reasons.<reasonId>`. English is canonical, Polish is complete (`i18n/locales.test.mjs`).
-* `docs/SETTINGS_INVENTORY.md` and `docs/settings-inventory.json` are generated from the registry, the resources and the defaults (`apps/desktop/scripts/settings-inventory.mjs`; `--check` and a test fail when they are out of date).
+* `docs/SETTINGS_INVENTORY.md` and `docs/SETTINGS_INVENTORY.md` are generated from the registry, the resources and the defaults (`apps/desktop/scripts/settings-inventory.mjs`; `--check` and a test fail when they are out of date).
 * The coupled resets are the ones the product always applied, now in one place (`applySetting`): the placement method puts the sampling-only options to that method's defaults, leaving the key modes turns Lordvessel / Lord Soul placement off, Race Mode + sets Fair, leaving a boss mode puts its chance / souls / stay-dead back, a custom pool turns hostile NPCs off, the fog randomizer puts the DLC back in. Nothing else is ever rewritten, and nothing is reset because a view or a language changed.
 
 ## Navigation (sidebar)
@@ -67,7 +67,7 @@ Every drawn option has a `?` button next to its name. Hover or keyboard focus sh
 
 ## Options that are not drawn
 
-`items.guaranteeEarlyWeapon` ("Guarantee early weapon") and `items.balancedEarlyLoot` ("Balanced early loot") have **no effect** and never had any with real game data (not features of the original randomizers either: `docs/EARLY_OPTIONS_AUDIT.md`): the extracted-data path of the combined engine never reads them; the real pipeline produces identical files with them on and off (`apps/backend/scripts/settingEffectReal.mjs`). `items.randomizeProtectedItems` is refused by validation. The fields stay in the configuration, in presets and in Seed Codes, so an old code means what it always meant; only the control is not drawn. The audit also found that "Progressive" enemy scaling produces the same files as "By area"; the choice stays and says so.
+`items.guaranteeEarlyWeapon` ("Guarantee early weapon") and `items.balancedEarlyLoot` ("Balanced early loot") have **no effect** and never had any with real game data (not features of the original randomizers either: `docs/FEATURE_PARITY.md`): the extracted-data path of the combined engine never reads them; the real pipeline produces identical files with them on and off (`apps/backend/scripts/settingEffectReal.mjs`). `items.randomizeProtectedItems` is refused by validation. The fields stay in the configuration, in presets and in Seed Codes, so an old code means what it always meant; only the control is not drawn. The audit also found that "Progressive" enemy scaling produces the same files as "By area"; the choice stays and says so.
 
 ## Build channels
 

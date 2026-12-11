@@ -115,7 +115,7 @@ Full sentences (`app.state.*`, notices, help texts) have no budget; they wrap. E
 
 ## 9. Developer-only text
 
-`smoke.json` is the text of the in-app test panel. It is shown only in internal/developer builds, never in a public build, and exists for `en` and `pl` only; every other language falls back to English there. The completeness test exempts this area explicitly (decision recorded in `DECISIONS.md`).
+`smoke.json` is the text of the in-app test panel. It is shown in internal builds, and in a public build only after a hidden developer shortcut, and exists for `en` and `pl` only; every other language falls back to English there. The completeness test exempts this area explicitly (decision recorded in `DECISIONS.md`).
 
 ## 10. Handing a language in
 

@@ -10,7 +10,7 @@ We do not recommend disabling protection, adding antivirus exclusions, bypassing
 2. In PowerShell, compute the SHA-256 of the exact file:
 
    ```powershell
-   Get-FileHash .\DS1-Multi-Randomizer-0.38.3-Setup-x64.exe -Algorithm SHA256
+   Get-FileHash .\DS1-Multi-Randomizer-X.Y.Z-Setup-x64.exe -Algorithm SHA256
    ```
 
 3. Compare it with the same filename in that release's `SHA256SUMS.txt`. Also compare the versioned release manifest if you need the build commit and executable inventory. The sums file covers the five staged release payload files; it does not contain its own hash.
@@ -31,7 +31,7 @@ Use Norton's official [file or URL submission portal](https://support.norton.com
 
 ## Suggested report text
 
-> I am reporting a possible false positive for DS1 Multi Randomizer v0.38.3, a public GPL-3.0-only Windows application. The file was downloaded from https://github.com/avoydan/DS1-Multi-Randomizer/releases/tag/v0.38.3. Filename: [exact file]. SHA-256: [hash]. Detection: [name and alert/definition ID]. The source code and release manifest are available at the matching public tag. The current release is unsigned. The program randomizes a user's own Dark Souls Remastered data after an explicit Apply action. Please review this exact sample and advise whether it is incorrectly classified.
+> I am reporting a possible false positive for DS1 Multi Randomizer vX.Y.Z, a public GPL-3.0-only Windows application. The file was downloaded from https://github.com/avoydan/DS1-Multi-Randomizer/releases/tag/vX.Y.Z. Filename: [exact file]. SHA-256: [hash]. Detection: [name and alert/definition ID]. The source code and release manifest are available at the matching public tag. The current release is unsigned. The program randomizes a user's own Dark Souls Remastered data after an explicit Apply action. Please review this exact sample and advise whether it is incorrectly classified.
 
 Do not claim that a vendor has cleared the file until the vendor confirms that exact sample/detection.
 

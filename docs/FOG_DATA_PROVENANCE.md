@@ -5,6 +5,8 @@ FogHost (the Fog engine of DS1 Multi Randomizer, around FogMod `6e6dc7886d0f8bcc
 the player find and select that folder. It is now prepared by the application itself (`apps/backend/src/adapters/worldData.ts`);
 this document records where every file comes from and why it is handled the way it is.
 
+**Current state (read this first).** Since 1.0.0 the legacy 59-file set belongs to retired profiles and nothing is downloaded. Profile v7 bundles exactly one FogMod file, `dist/fog.txt`, unmodified (its redistribution basis is the Apache-2.0 decision of 2026-11-05 below); every other FogMod `dist` file is rebuilt or copied locally from the player's own game. The older sections (the 2026-10-11 decision, the inventory and the 59-file tables) are kept as the provenance record of those files and describe how they were handled for profiles v1 and v2; where they say "fetched", the fetch no longer exists.
+
 ## Method
 
 Each file's SHA-256 (text files after CRLF -> LF normalization, as FogHost does) is the one pinned in `DataRoot.cs`. The
@@ -49,19 +51,18 @@ On 2026-11-05 the owner decided that V7 must work offline in every distribution 
 
 The V7 data set is therefore: the bundled `fog.txt` + 19 files copied from the installed game + 39 files rebuilt from it. Nothing is downloaded, no cache from V1/V2 is needed, and the Nexus build is unchanged (offline, updater-free). The earlier statement that DS1TR bundles none of the 59 files is superseded for `dist/fog.txt` only.
 
-## Redistribution decision
+## Redistribution decision (2026-10-11; `fog.txt` part superseded by the 2026-11-05 update)
 
-On 2026-10-11, the user declined contacting the FogMod maintainer and directed
-the project to author an independent equivalent for `fog.txt`. Until that
-source exists and passes parity checks, the license scope remains unresolved,
-the reference annotation stays development-only, and the production fetch path
-is unchanged.
+On 2026-10-11, the owner declined contacting the FogMod maintainer and directed
+the project to author an independent equivalent for `fog.txt`. At that date the
+license scope of `fog.txt` was unresolved. **It was resolved on 2026-11-05**
+(see the update above: the file is directly authored upstream metadata under the
+Apache-2.0 licence and is bundled unmodified for profile v7). The part of this
+decision about the layout, event and talk files stands: they are not bundled.
 
-- DS1TR bundles **none** of the 59 files. Event and talk scripts are FromSoftware-derived and are not ours to redistribute.
-  `fog.txt` is annotation data stored at `dist/fog.txt`. The repository has an Apache-2.0 license under the sibling
-  `FogMod/` directory, but the available evidence does not establish that this license covers `dist/fog.txt`; its
-  redistribution status is unresolved. The authorship and license scope for the layout XML files are also not separately
-  stated, so they are not bundled.
+- For the legacy set, DS1TR bundled **none** of the 59 files (profile v7 bundles `fog.txt` only). Event and talk scripts are FromSoftware-derived and are not ours to redistribute.
+  `fog.txt` is annotation data stored at `dist/fog.txt`; as of 2026-11-05 it is the one exception and is bundled (see above).
+  The authorship and license scope for the layout XML files are not separately stated, so they are not bundled.
 - **Historical (superseded 2026-12-08, see the last section):** the 40 non-derivable files used to be fetched by the player's own computer,
   once, over HTTPS, from the FogMod repository at the pinned commit, each checked against its pinned SHA-256 and cached. That download no
   longer exists in any build. DS1TR hosts nothing and ships nothing from FogMod's `dist` except the unmodified `fog.txt` of profile v7.

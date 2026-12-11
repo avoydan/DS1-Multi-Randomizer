@@ -2,13 +2,13 @@
 
 ## One location, one repository
 
-The only project location is `C:\Users\Adam\VisualStudioProjects\ds1-triple-randomizer-v5-isolation` (the folder name is historical and is not to be renamed). It is a **standalone Git repository**: its `.git` is the real git directory (`git rev-parse --git-common-dir` prints `.git`), not a pointer into another checkout, and it has no linked worktrees. History, branches, tags and the `origin` remote are the repository's; nothing lives in a sibling folder.
+The project lives in exactly one folder on a developer's machine (`<project>`; the repository folder name `ds1-triple-randomizer-v5-isolation` is historical and is not to be renamed). It is a **standalone Git repository**: its `.git` is the real git directory (`git rev-parse --git-common-dir` prints `.git`), not a pointer into another checkout, and it has no linked worktrees. History, branches, tags and the `origin` remote are the repository's; nothing lives in a sibling folder.
 
 Consequences, as policy:
 
-- **No sibling copies.** No `…-backup-…`, `…-pre-…`, `…-v5-…` or similar folders next to the project, and no extra clones, anywhere under `C:\Users\Adam\`. A snapshot of old source is a Git commit, tag or branch, not a copied directory.
+- **No sibling copies.** No `…-backup-…`, `…-pre-…`, `…-v5-…` or similar folders next to the project, and no extra clones, anywhere in the user profile. A snapshot of old source is a Git commit, tag or branch, not a copied directory.
 - **Parallel development uses branches.** If a second working tree is ever needed, use `git worktree add .workspace/worktrees/<name> <branch>` (inside the project, git-ignored) and remove it with `git worktree remove` when done; never a clone or a copied folder.
-- **Project-owned temp, QA, tooling and archive material lives inside the project**, under `.workspace/`. Nothing of the project is kept in the user profile (no `ds1tr-*`, `dn8sdk*`, `fog-host*`, `fogmod*` folders under `C:\Users\Adam\`). Genuinely ephemeral files a test creates and deletes itself may use the OS temp folder.
+- **Project-owned temp, QA, tooling and archive material lives inside the project**, under `.workspace/`. Nothing of the project is kept in the user profile (no `ds1tr-*`, `dn8sdk*`, `fog-host*`, `fogmod*` folders in the user profile). Genuinely ephemeral files a test creates and deletes itself may use the OS temp folder.
 - Before a destructive cleanup, make a temporary `git bundle create <file> --all`, verify it, and delete it once the result is verified; do not leave a second full copy beside the project.
 
 ## `.workspace` (git-ignored)
@@ -30,4 +30,4 @@ A new machine: clone the repository, install the SDK into `.workspace/sdk` (`dot
 
 ## What was retired (2026-11-08)
 
-The former main checkout `ds1-triple-randomizer` (it held the git directory the project was a worktree of), the two dated backup folders and the QA/tooling folders in the user profile (`ds1tr-qa`, `ds1tr-ui`, `dn8sdk*`) were folded into this layout. Older documents (`docs/IMPLEMENTATION_STATUS.md`, `docs/CEASELESS_QA_TELEMETRY.md`, audits) still quote the old absolute paths as the record of what was run; they are history, not instructions. The Ceaseless telemetry tool (`tools/qa-telemetry`) now points at `.workspace/qa/...`; its two 7 GB game copies were not kept (they are regenerable build output of that investigation; the attestations were).
+The former main checkout `ds1-triple-randomizer` (it held the git directory the project was a worktree of), the two dated backup folders and the QA/tooling folders in the user profile (`ds1tr-qa`, `ds1tr-ui`, `dn8sdk*`) were folded into this layout. Older documents and audits may still quote the old absolute paths as the record of what was run; they are history, not instructions. The Ceaseless telemetry tool (`tools/qa-telemetry`) now points at `.workspace/qa/...`; its two 7 GB game copies were not kept (they are regenerable build output of that investigation; the attestations were).

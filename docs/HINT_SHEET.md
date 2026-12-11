@@ -14,7 +14,7 @@ Three kinds of spoiler-bearing material exist, and they are kept apart (section 
 
 ## 2. Spoiler levels (names exist only in the translation resources)
 
-| Level | English / Polish | Shows | Does not show |
+| Level | English / Polish (labels shown here; the interface has 24 languages) | Shows | Does not show |
 |---|---|---|---|
 | `low` | Low spoilers / Mało spoilerów | only the important progression items (keys, Lordvessel, Lord Souls, race items), each with the **broad area** (the map-level area for a world pickup) or just the **kind of place** (a boss reward, an NPC gift, an enemy drop, a shop) | which slot (the clean-game item of a boss reward, gift, drop or shop slot), the item that lay there, map ids, the source, key names |
 | `progression` | Progression / Progresja | **every progression item** (those plus the fog-tracked and other progression-critical items) with the **exact named place**: area and the item that lies there in the clean game for a world pickup; for a boss reward, NPC gift, enemy drop or shop slot, the slot named by the item it holds in the clean game | the clean-game source of the item, map ids |
@@ -34,7 +34,7 @@ Sections: **Key items**, **Lordvessel and Lord Souls**, **Other progression item
 
 ## 4. Exports
 
-Made in the interface with the **export language** you pick (current app language, English or Polski) at the level shown. Saved through a main-process save dialog (`file:save`); the renderer never chooses a path. Names: `DS1TR-<short-seed>-hints-<level>.<ext>` (`short-seed` = letters and digits only).
+Made in the interface with the **export language** you pick (the current app language or any of the 24 interface languages) at the level shown. Saved through a main-process save dialog (`file:save`); the renderer never chooses a path. Names: `DS1TR-<short-seed>-hints-<level>.<ext>` (`short-seed` = letters and digits only).
 
 * **HTML** – one self-contained file: a `Content-Security-Policy` that allows nothing but inline style, **no script, no remote resource, no link, no network**; responsive (`viewport`), light/dark, printable (`@media print`), Seed Code, spoiler level, language, generation profile, creation time, the world settings, the sections; **every dynamic value is HTML-escaped** (`escapeHtml`; test with `<script>`, `&`, quotes, backticks and an `<img onerror>` in item names, areas, seed, profile, version).
 * **TXT** – human readable top to bottom (headings, one `* item: where` line per hint, an indented "In the clean game: …" line in Full), not a JSON dump.

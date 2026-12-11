@@ -45,7 +45,7 @@ Questions: (1) is there DLC content in the subsystem; (2) can it be a source; (3
 | Smoke tests (SmokeVerify) | audits read the final package | new `dlc-untouched` command; the other audits are unchanged | matrix `dlc-off` |
 | Seed Code | `output.includeDlc` was already part of the canonical settings | OFF is a different code; a code or preset without the field means ON | `seedCode.test.mjs`, `preset.test.mjs` |
 | Presets | `output.includeDlc` is exported | OFF round-trips; with Fog it is refused | `preset.test.mjs` |
-| Run history | settings are stored with the run | Load Seed / Regenerate files / Restore-and-create-world reproduce the world with its DLC choice | `seedPersistence` test (Recreate, Regenerate files and the persisted settings with DLC off); Load seed and Restore-and-create-world in the packaged app (`FINAL_CONFIG_AUDIT.md`); `restoreCreateWorld.test.mjs` itself was not extended |
+| Run history | settings are stored with the run | Load Seed / Regenerate files / Restore-and-create-world reproduce the world with its DLC choice | `seedPersistence` test (Recreate, Regenerate files and the persisted settings with DLC off); Load seed and Restore-and-create-world in the packaged app; `restoreCreateWorld.test.mjs` itself was not extended |
 | Renderer | the switch | enabled, default ON; locked ON with a short note when Fog is on; EN + PL | `locales.test.mjs`, UI audit |
 
 ## Results (AUTOMATED VERIFIED)

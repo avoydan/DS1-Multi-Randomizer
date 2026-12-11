@@ -25,4 +25,4 @@ Corrected 2026-11-08 from the owner's statement.
 
 - The artwork shows a burning sword planted in a fire among ruins, and ruined-city scenery. Its subject resembles the bonfire motif of the Dark Souls series; the project is unofficial and says so (README, THIRD_PARTY_NOTICES.md, installer).
 - Rights: the output was produced for the owner by a generative model; the project treats it as an asset the owner may use and distribute under the project's licence terms, subject to the image tool's terms of use (not reproduced here).
-- **Nexus AI disclosure:** AI-generated visual material ships inside the mod and on its page. Together with the AI-written code it supports the tags **AI-Generated Content** and **AI Media** (`docs/PRE_NEXUS_AUDIT.md` section 7; wording in `docs/NEXUS_RELEASE_DRAFT.md`).
+- **Nexus AI disclosure:** AI-generated visual material ships inside the mod and on its page. Together with the AI-written code it supports the tags **AI-Generated Content** and **AI Media** (`docs/PRE_NEXUS_AUDIT.md` section 7 and `docs/RELEASING.md`, Nexus edition).

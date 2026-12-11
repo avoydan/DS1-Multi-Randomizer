@@ -1,5 +1,7 @@
 # Final gameplay QA
 
+> **Scope and status.** An owner playtest checklist written for the v3 era: the test worlds of section 2 are the app's current internal test worlds, and the six full-playthrough Seed Codes of section 4 are generation profile `ds1tr-gen-v3` (supported and frozen; they still decode and regenerate). It is not the release gate: the gate before 1.2.0 is `docs/RELEASE_GATE.md`. Nothing here has been played since this note was written, and nothing in it is a claim of gameplay success for any profile.
+
 A checklist for the owner. **The application has not been played for this document**: the automated checks (golden fixtures, real-pipeline sweeps, static verification of the generated files) are in `docs/IMPLEMENTATION_STATUS.md`. Everything below that is not marked as verified by you is **GAMEPLAY UNVERIFIED**.
 
 Play **offline**. Use a copy of the game or a save you do not mind losing; the app can always put the original files back with **Restore original game**.

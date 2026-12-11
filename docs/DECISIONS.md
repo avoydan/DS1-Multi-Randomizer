@@ -1,8 +1,38 @@
 # Decisions
 
+This file keeps decisions and their reasoning; it is not a changelog and Git history is the full log. Every entry carries one status:
+
+- **ACTIVE**: in force today.
+- **SUPERSEDED**: replaced by a later decision (named in the entry); do not act on it.
+- **HISTORICAL**: describes a frozen profile, a retired engine version or finished work; kept for the reasoning. Read it as a record, not as an instruction.
+- **DEFERRED**: considered and postponed on purpose; not implemented.
+- **REJECTED**: considered and refused; do not bring it back without a new decision.
+
+The entries are not strictly in date order (the newest cluster is at the top, the rest follows roughly newest first, with some late additions at the end). A feature that an entry describes but a later entry removed (the free cursor, the in-app updater, the download of Fog data) must not be restored from the older text. The current facts are in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_STATUS.md`.
+
+## Challenge Overlay window tracker: passive foreground polling with Koffi 2.16.4 in the main process (2026-12-10)
+
+**Status: ACTIVE.** Unreleased work on `main` after 1.1.0; runtime QA pending (`docs/RELEASE_GATE.md`).
+
+The overlay follows the game window by polling the foreground window from the Electron main process through Koffi. Details and the dependency review are in `docs/CHALLENGE_OVERLAY.md`, section 3.
+
+- **Approved:** Koffi in the main process, exactly the ten Win32 calls listed there, `PROCESS_QUERY_LIMITED_INFORMATION` only, lazy initialisation, fail-hidden behaviour. Koffi is pinned to 2.16.4 with the binary hashes in `apps/desktop/scripts/koffi-pin.json`.
+- **REJECTED:** a helper EXE, a custom C/C++ addon, memory reads, window or process enumeration, hooks and anything that injects into or reads the game process; Koffi 3.5.0 (too new, a recent leak regression, a different distribution layout).
+- **DEFERRED:** `SetWinEventHook` instead of polling; reconsider only after the runtime QA of the polling tracker.
+
+## Windows system stalls: no cause is established and no fix is claimed (2026-12)
+
+**Status: ACTIVE** for the limits below; the investigation itself is open (`docs/DIAGNOSTICS.md`, section 7).
+
+- The backend stays started by Electron's main process with Node `spawn` (not `detached`). **DEFERRED:** `utilityProcess` for the backend, `detached` spawning, enabling Chromium's network-service sandbox. **REJECTED:** `NetworkServiceInProcess`, a custom Electron/Chromium build, weakening the sandbox.
+- The application never presents an unconfirmed cause as a fact, and the release notes keep saying the stalls are unexplained. libuv PR #5458 is checked at every Electron update.
+- The Portable edition stays; publication proceeds with the limit stated (owner decision, 2026-12-08).
+
 ## Localization: 24 languages, official game names where they exist, static bundling, developer-only text exempt (2026-12-09; unreleased work on `main` after 1.0.0, no version bump)
 
-Owner mission: the whole interface in 24 languages (en, es, zh-CN, pt-BR, tr, de, ko, pl, fr, zh-TW, it, uk, ja, cs, th, pt-PT, sv, fi, hu, no, nl, vi, ro, da), nothing else about the product changes. Decisions taken while doing it (`docs/I18N.md`, `docs/I18N_AUDIT.md`, `docs/I18N_STYLE_GUIDE.md`, `docs/I18N_GLOSSARY.md`):
+**Status: ACTIVE.**
+
+Owner mission: the whole interface in 24 languages (en, es, zh-CN, pt-BR, tr, de, ko, pl, fr, zh-TW, it, uk, ja, cs, th, pt-PT, sv, fi, hu, no, nl, vi, ro, da), nothing else about the product changes. Decisions taken while doing it (`docs/I18N.md`, `docs/I18N.md`, `docs/I18N_STYLE_GUIDE.md`, `docs/I18N_GLOSSARY.md`):
 
 - **The language never reaches generation.** Not in the Seed Code, the settings, a hash, the manifest or history identity. Generator, seed derivation, fog, RNG, `ds1tr-gen-v7` and every golden fixture are untouched (a diff of those paths since the pushed base is empty). The only backend change is the English wording of user messages.
 - **Official Dark Souls Remastered names wherever the game is localized in that language** (es, fr, it, de, pt-BR, pl, ja, ko, zh-CN, zh-TW; pt-PT takes the Brazilian names, the only Portuguese the game has). **Polish changed policy:** it used to keep English names like every language; it now uses the official Polish names, from the game's own text files (`docs/I18N_GLOSSARY.md`). Where the game has no localization (tr, uk, cs, th, sv, fi, hu, no, nl, vi, ro, da) proper names stay English and only the words around them are translated: no invented local names for bosses, places, items or mechanics. Runtime game names (hint sheet, plan preview) arrive as parameters in English and are framed in quotation marks; localized lookup is a possible later step.
@@ -17,6 +47,8 @@ Owner mission: the whole interface in 24 languages (en, es, zh-CN, pt-BR, tr, de
 
 ## 1.0.0: the generator profiles v1 and v2 and the frozen FogHost 0.5.0 are retired; the Seed Code break is intentional (2026-12-08)
 
+**Status: ACTIVE.**
+
 Owner decision (DS1 1.0.0 stable offline release). The previous decision (below) removed the download but left the legacy profiles runnable only with a data folder the player would have to supply. 1.0.0 removes them instead, so that nothing in the product needs external FogMod data, a cache or an override.
 
 - **Retired:** profiles `ds1tr-gen-v1` and `ds1tr-gen-v2`; the frozen FogHost 0.5.0 (wire schema 2) with its packaging, self-check, allowlists and release inventory entries (`tools/fog-host-legacy/`); `DS1TR_FOG_DATA_ROOT` (application and backend), the world-data cache read, `WORLD_DATA_LEGACY_UNAVAILABLE`, the legacy tracked-items module and the v1/v2 branches of the progression model and prerequisites; the twelve golden fixture files of v1/v2 and the parity harness `fogRuntimeParity.mjs`.
@@ -27,6 +59,8 @@ Owner decision (DS1 1.0.0 stable offline release). The previous decision (below)
 - **Orphan data:** a cache folder `f394fa536ba9b66d` from an earlier GitHub build is neither read nor deleted.
 
 ## The shipped runtime makes no automatic outbound Internet connection: the legacy Fog data download is removed (2026-12-08)
+
+**Status: ACTIVE.**
 
 Owner decision. DS1 Multi Randomizer runs fully locally. The one remaining runtime download, the GitHub edition's fetch of 40 FogMod static files for legacy generation profiles v1/v2 from `raw.githubusercontent.com` (`defaultFetchBytes`, `download()`, `allowUpstreamDownloads` in `worldData.ts`/`fogPrerequisites.ts`, gated by `DS1TR_DISTRIBUTION=github`), is **removed completely**, not disabled: no download function, no retry, no remote hash verification, no cache write of downloaded files, no GitHub-versus-Nexus distinction for data, no dormant path. The statement the project now stands behind: *DS1 Multi Randomizer does not make automatic outbound Internet connections during normal runtime* (loopback between the window and its own backend is not Internet; links the person clicks are not automatic). Evidence and its limits: `docs/NETWORK_AUDIT.md`.
 
@@ -39,19 +73,27 @@ Owner decision. DS1 Multi Randomizer runs fully locally. The one remaining runti
 
 ## The in-app update check is removed: the application is offline-only for updates (2026-12-08)
 
-Owner decision. DS1 Multi Randomizer has **no built-in mechanism for checking for or installing updates**: the "Updates" section of Application settings (the check button, the automatic-check switch, "last checked", the notice line and the card in About), the update settings (`updates.autoCheck`, `lastCheckAt`, `lastCheckOk`), the main-process updater (`updater.ts`, `updateRuntime.ts`, `githubReleaseApi.ts`, `updateSource.ts`, the 20 s start check, the 6 h timer, the `updates:*` IPC calls, the preload `updates` API, the browser-preview stub), and the `electron-updater` library with its staging step are removed, not hidden or disabled. Reason: the shipped application was meant to be offline-only (the Nexus Mods rule on network connections was the reason for that design); a section that sends a request to GitHub is a regression against it. A new version is downloaded by hand from the official distribution page. This claims nothing about Nexus policy beyond what docs/NEXUS_MODS.md and docs/PRE_NEXUS_AUDIT.md already record. Compatibility: an old `settings.json` that still holds the `updates` object is read without an error, the key is ignored (`REMOVED_SETTING_KEYS` in `electron/settings.ts`), and the file is NOT rewritten because of it. Not changed: the GitHub release flow (`release.yml`, `release-assets.mjs`, `latest.yml`, the blockmap and `resources/app-update.yml` are still produced and cross-checked as inert release metadata that nothing in the application reads; the release repository is now read from the `publish` block of `electron-builder.yml` instead of `updateSource.ts`), the generator, Fog, Seed Codes, Apply and Restore, the backend process management and the version (0.43.0, unreleased). `release-verify.mjs` now fails any package whose `main.js`, source or `app.asar` holds a trace of an update mechanism or the updater library. The one remaining outbound request of the shipped runtime is not an update check: the GitHub edition may download FogMod static data for the legacy generation profiles v1/v2 when the files are missing (hash-verified; never in the Nexus edition). The earlier update decisions below are history and are superseded by this one. Dropping the `publish` block and the metadata files is a separate decision for the owner.
+**Status: ACTIVE.**
+
+Owner decision. DS1 Multi Randomizer has **no built-in mechanism for checking for or installing updates**: the "Updates" section of Application settings (the check button, the automatic-check switch, "last checked", the notice line and the card in About), the update settings (`updates.autoCheck`, `lastCheckAt`, `lastCheckOk`), the main-process updater (`updater.ts`, `updateRuntime.ts`, `githubReleaseApi.ts`, `updateSource.ts`, the 20 s start check, the 6 h timer, the `updates:*` IPC calls, the preload `updates` API, the browser-preview stub), and the `electron-updater` library with its staging step are removed, not hidden or disabled. Reason: the shipped application was meant to be offline-only (the Nexus Mods rule on network connections was the reason for that design); a section that sends a request to GitHub is a regression against it. A new version is downloaded by hand from the official distribution page. This claims nothing about Nexus policy beyond what docs/RELEASING.md and docs/PRE_NEXUS_AUDIT.md already record. Compatibility: an old `settings.json` that still holds the `updates` object is read without an error, the key is ignored (`REMOVED_SETTING_KEYS` in `electron/settings.ts`), and the file is NOT rewritten because of it. Not changed: the GitHub release flow (`release.yml`, `release-assets.mjs`, `latest.yml`, the blockmap and `resources/app-update.yml` are still produced and cross-checked as inert release metadata that nothing in the application reads; the release repository is now read from the `publish` block of `electron-builder.yml` instead of `updateSource.ts`), the generator, Fog, Seed Codes, Apply and Restore, the backend process management and the version (0.43.0, unreleased). `release-verify.mjs` now fails any package whose `main.js`, source or `app.asar` holds a trace of an update mechanism or the updater library. The one remaining outbound request of the shipped runtime is not an update check: the GitHub edition may download FogMod static data for the legacy generation profiles v1/v2 when the files are missing (hash-verified; never in the Nexus edition). The earlier update decisions below are history and are superseded by this one. Dropping the `publish` block and the metadata files is a separate decision for the owner.
 
 ## The free-cursor feature and its helper are removed (2026-12-05)
 
-Owner decision. The optional "free cursor in menus" convenience (`freeCursorInMenus` and `freeCursorShortcut` in `settings.json`, the card in "Your game", the IPC calls, the Electron `CursorHelper` watcher with its periodic `tasklist.exe` probe, and the self-contained `GameCursorHelper.exe` with its project, packaging, release policy and verifier entries) is removed from the product, not hidden or disabled. **Feature removed as unnecessary process-management complexity during the system-stall investigation.** It is NOT claimed to have caused the stall: the root cause is unproven (docs/incidents/2026-11-08-system-stall.md; the kernel dumps show the class WrPushLock / job object / process creation / process enumeration with Norton kernel drivers on the blocked stacks, and a build without the probe, the diagnostic A/B build of 2026-11-09, did not remove it). It was the only user of `GameCursorHelper.exe` (checked: no other reference in the source, the build or the package), so the helper is removed with it; the temporary diagnostic guard `DIAGNOSTIC_CURSOR_PROBE_DISABLED` of that experiment is gone too. Compatibility: an old `settings.json` that still holds either key is read without an error, the keys are ignored, and the file is NOT rewritten because of them (they disappear when the file is saved for another reason). Not changed: the backend's `tasklist` check before Apply and Restore (`gameState.ts`), `reg query`, the backend spawn, and Skill Issue Mode (the other local game convenience). The earlier decisions below about the helper are history and are superseded by this one. Version stays 0.43.0 (not released).
+**Status: ACTIVE.**
+
+Owner decision. The optional "free cursor in menus" convenience (`freeCursorInMenus` and `freeCursorShortcut` in `settings.json`, the card in "Your game", the IPC calls, the Electron `CursorHelper` watcher with its periodic `tasklist.exe` probe, and the self-contained `GameCursorHelper.exe` with its project, packaging, release policy and verifier entries) is removed from the product, not hidden or disabled. **Feature removed as unnecessary process-management complexity during the system-stall investigation.** It is NOT claimed to have caused the stall: the root cause is unproven (docs/incidents/2026-11-08-system-stall.md; a kernel dump showed process creation and a security driver on the blocked stacks, which is an observation, not a cause (`docs/DIAGNOSTICS.md`, section 7), and a build without the probe, the diagnostic A/B build of 2026-11-09, did not remove it). It was the only user of `GameCursorHelper.exe` (checked: no other reference in the source, the build or the package), so the helper is removed with it; the temporary diagnostic guard `DIAGNOSTIC_CURSOR_PROBE_DISABLED` of that experiment is gone too. Compatibility: an old `settings.json` that still holds either key is read without an error, the keys are ignored, and the file is NOT rewritten because of them (they disappear when the file is saved for another reason). Not changed: the backend's `tasklist` check before Apply and Restore (`gameState.ts`), `reg query`, the backend spawn, and Skill Issue Mode (the other local game convenience). The earlier decisions below about the helper are history and are superseded by this one. Version stays 0.43.0 (not released).
 
 ## The solver witness observes the accepting search and lives next to the run (2026-11-04)
 
-The owner needs to see why a world is believed solvable. Decisions: (1) the proof is recorded **inside** the search that accepts the world (an optional, read-only `WitnessObserver` parameter of `GraphChecker.Check`, null for every other caller), never rebuilt afterwards and never from `NodeRecord` state that later paths rewrite; (2) FogHost writes `solver-witness.json` as a sidecar next to its log, outside `game/` and outside the response schema (the backend parses the response strictly and the package is hashed), and a failure to write it is logged and never fails generation; (3) the backend keeps the accepted attempt's witness plus the run context in the run folder (like `hints.json`), renders `solver-route.md` from it, and exposes it through one typed route and one panel; (4) nothing about generation changes: no profile, no Seed Code, no V7, `HostVersion` stays `0.7.3` because profiles pin it (only the FogHost project version moved); (5) the witness reports metadata only: an edge kind is named only if the catalog data supports it (the compact catalog has no ladder, drop or elevator tag, so none is shown), and gate descriptions are the catalog's own text. Findings about suspicious routes are recorded in `docs/SOLVER_WITNESS_SUSPECT_ROUTES.md` and are not fixed until the owner has tried the route in the game.
+**Status: ACTIVE.**
+
+The owner needs to see why a world is believed solvable. Decisions: (1) the proof is recorded **inside** the search that accepts the world (an optional, read-only `WitnessObserver` parameter of `GraphChecker.Check`, null for every other caller), never rebuilt afterwards and never from `NodeRecord` state that later paths rewrite; (2) FogHost writes `solver-witness.json` as a sidecar next to its log, outside `game/` and outside the response schema (the backend parses the response strictly and the package is hashed), and a failure to write it is logged and never fails generation; (3) the backend keeps the accepted attempt's witness plus the run context in the run folder (like `hints.json`), renders `solver-route.md` from it, and exposes it through one typed route and one panel; (4) nothing about generation changes: no profile, no Seed Code, no V7, `HostVersion` stays `0.7.3` because profiles pin it (only the FogHost project version moved); (5) the witness reports metadata only: an edge kind is named only if the catalog data supports it (the compact catalog has no ladder, drop or elevator tag, so none is shown), and gate descriptions are the catalog's own text. Findings about suspicious routes are recorded in `docs/SOLVER_WITNESS.md` and are not fixed until the owner has tried the route in the game.
 
 ## Free cursor helper runs only during a Dark Souls Remastered session; releases come only from the workflow (2026-10-31)
 
-*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see the first decision of this file). The text below is history.*
+**Status: SUPERSEDED.** The free-cursor feature was removed on 2026-12-05. Do not restore it.
+
+*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see "The free-cursor feature and its helper are removed (2026-12-05)"). The text below is history.*
 
 The saved `freeCursorInMenus` preference used to start `GameCursorHelper.exe` at every application start, and the helper installed a global `WH_KEYBOARD_LL` hook before it checked for the game. Electron now only arms a light check (one `tasklist` call every 10 s while the setting is on); it spawns at most one helper per game session when `DarkSoulsRemastered.exe` exists, whether the game was started from the app's Steam button or directly from Steam, and stops it when the game is gone or the setting is off. The helper additionally exits without a hook when the game is not running and runs as one instance per Windows session. This reduces an unnecessary startup hook; it does not make the helper trusted and is not an antivirus remedy.
 
@@ -59,11 +101,15 @@ Public releases are produced only by the `Release (draft)` workflow (hosted buil
 
 ## V3/V4 Compact Fog runs on the shipped FogHost; V5 goldens refreshed (2026-10-31)
 
+**Status: ACTIVE.**
+
 `ds1tr-gen-v3` and `ds1tr-gen-v4` now list FogHost `0.7.3` next to `0.6.0`. The 0.6.0 build no longer ships, so v3/v4 Seed Codes with Fog were refused with `GENERATION_PROFILE_MISMATCH`. Admission is justified only by proof of byte-identical output: the frozen v3 golden and an 11-world differential against a 0.6.0 host built from `eaa8b68` (see `docs/GENERATION_COMPATIBILITY.md`). No profile, catalog or fixture of v1-v4 changed.
 
 The two pre-release V5 goldens were re-recorded because later accepted V5 fixes (`15e58e9`, `0992b8e`, `abc6a52`) legitimately changed the graph a Fog seed produces. The Ceaseless validator and the five-attempt Fog budget are unchanged; a world the conservative validator rejects remains an accepted limitation, and the full-triple golden now uses a deterministic accepted master seed (`golden-v5-route-search-7`) instead of a rejected one.
 
 ## Keep the Ceaseless fixed-route safety gate pending itinerary proof (2026-10-26)
+
+**Status: SUPERSEDED.** By the `ds1tr-gen-v6` entry ("fix the start trap at its root"); profile v5 keeps the gate frozen.
 
 The V5 catalog fingerprint was updated only after a semantic comparison showed that all changes were previously approved boss-fog actionability and Ceaseless route work, with zero unexplained changes, and independent exports reproduced the new value. This reconciles the unpublished profile pin; it does not loosen Fog validation. V1-V4 remain frozen.
 
@@ -71,6 +117,8 @@ A real backend study over 1,000 deterministic master seeds found a 24.8% generat
 
 
 ## V5 boss-gated routes require the encounter's physical exit (2026-10-23)
+
+**Status: HISTORICAL.** Describes frozen profile v5; v6 and v7 supersede it for new runs.
 
 Compact Fog V2 must prove a boss-gated destination is physically reachable
 after the boss is defeated. Global graph reachability is insufficient because
@@ -89,10 +137,12 @@ actionability expansion changes the randomized pool, so that attempt result is
 historical, not a current V5 generation guarantee. Current retry outcomes are
 recorded in `docs/IMPLEMENTATION_STATUS.md`.
 This is a pre-release correction to V5; V1–V4 remain unchanged. Details and
-real-format verification are recorded in `docs/COMPACT_FULL_FOG_V2.md` and
+real-format verification are recorded in `docs/COMPACT_FULL_FOG_V3.md` and
 `docs/IMPLEMENTATION_STATUS.md`.
 
 ## V5 boss fog actionability follows each gate's lifecycle state (2026-10-25)
+
+**Status: HISTORICAL.** Describes frozen profile v5; v6 and v7 supersede it for new runs.
 
 Compact Fog V2 must create a randomized source action for every active boss
 fog side and preserve the verified source-state flags. A visible MSB fog object
@@ -109,6 +159,8 @@ entrances and do not use that fixed-route postcondition. This policy is limited
 to Compact V2 and does not change V1–V4.
 
 ## Restore FogMod default Ceaseless landing for pre-release V5 (2026-10-22)
+
+**Status: HISTORICAL.** A pre-release V5 correction; the profile is frozen.
 
 Owner gameplay QA showed that the trigger-region-centered spawn used by the
 initial V5 implementation fell below the map. The pinned FogMod Entrance
@@ -127,6 +179,8 @@ unreleased V5 output; V1-V4 behavior and fixtures remain frozen. It does not
 claim successful gameplay until owner in-game QA passes.
 
 ## Compact Fog V2 uses explicit boss-completion progression in profile v5 (2026-10-21)
+
+**Status: HISTORICAL.** Describes frozen profile v5; catalog details are in `docs/COMPACT_FULL_FOG_V3.md`.
 
 The owner selected Path A: represent boss completion as a typed V5-only graph
 condition rather than restore the unconditional Ceaseless/lava shortcut or
@@ -158,9 +212,11 @@ short-warp operations but no `InitializeEvent`/`InitializeEventNoSkip` caller
 in any pristine DSR EMEVD archive; the target fields are placeholders and no
 runtime source/destination can be resolved. The actual encounter-start event
 is `11415371`. Upstream FogMod records were comparison-only and did not define
-the V5 policy. Details and evidence are in `docs/COMPACT_FULL_FOG_V2.md`.
+the V5 policy. Details and evidence are in `docs/COMPACT_FULL_FOG_V3.md`.
 
 ## Skill Issue Mode is a local post-generation convenience
+
+**Status: ACTIVE.**
 
 Date: 2026-10-20
 
@@ -170,6 +226,8 @@ The actual DSR `CHARACTER_INIT_PARAM` definition maps displayed Resistance to `b
 
 ## Skill Issue Mode final QA loadout is limited by the start-kit table (2026-11-03; the missing items are delivered by the one-time grant below)
 
+**Status: ACTIVE.**
+
 The start kit the game reads from `CharaInitParam` can carry exactly ten goods (`item_01` to `item_10` with a quantity), one weapon per hand slot (four), four armor pieces and two usable rings (`equip_Accessory03` to `05` exist but the game has two ring slots; they stay empty). Equipped pieces enter the inventory; nothing else does. The overlay therefore adds what that table can carry without a new mechanism, and everything else stays out:
 
 - Added: a Skull Lantern (a lantern-class weapon, goods-less, `1396000`) in the second left-hand slot (vanilla class rows already keep catalyst-class weapons in the second hand slots; it is not the active item), and nine consumables at 99 each, the game's own `maxNum`: Humanity (goods `500`, the consumable that item lots use; goods `350` of the same name is not it), Twin Humanities, Divine Blessing, Homeward Bone, Green Blossom, Purging Stone, Blooming Purple Moss Clump, Transient Curse and Repair Powder. Slot 1 stays Twinkling Titanite x10, the rest of the existing loadout is unchanged.
@@ -178,6 +236,8 @@ The start kit the game reads from `CharaInitParam` can carry exactly ten goods (
 - Versions are not bumped: this is a loadout adjustment within the unreleased 0.41.0 and changes no generation profile.
 
 ## Skill Issue Mode one-time grant for the items the start kit cannot carry (2026-11-03)
+
+**Status: ACTIVE.**
 
 The owner wants the Sunlight Maggot, the three Pinwheel masks, the Dark Wood Grain Ring, Havel's Ring, the Rusted Iron Ring, the Slumbering Dragoncrest Ring and Prism Stone x99. They cannot be in the start kit, so the Skill Issue overlay (and only the overlay) adds a minimal grant:
 
@@ -191,6 +251,8 @@ The owner wants the Sunlight Maggot, the three Pinwheel masks, the Dark Wood Gra
 
 ## Owner-approved roaming-boss fit is scoped to generation profile v4
 
+**Status: ACTIVE.**
+
 Date: 2026-10-15
 
 The updated fit classifications and Pinwheel Chaos roaming-candidate behavior change generated enemy placements. They therefore belong to `ds1tr-gen-v4`; v1, v2, and v3 explicitly select the pre-change candidate exclusions and fit classes. This preserves all three existing profile contracts, including local v3 Seed Codes, while making the owner-approved rules the behavior for new worlds. V4 inherits v3's Compact Fog runtime and data contract. The `RANDOMIZER_VERSION` salt and canonical user settings stay unchanged; the profile supplies the internal policy.
@@ -198,6 +260,8 @@ The updated fit classifications and Pinwheel Chaos roaming-candidate behavior ch
 Three existing v2 golden outputs changed when the owner-approved rules were first applied globally. The change was not released. The profile-aware behavior restores those golden outputs and records the new v4 results in a separate fixture file; no existing golden is modified. Intermediate unreleased worlds created under the transient global behavior while labeled v3 cannot be inferred from their Seed Codes and must be recreated under v4 if their exact output matters.
 
 ## Compact Fog uses a new offline generation profile
+
+**Status: HISTORICAL.** The statements about profiles v1/v2 are superseded by their 1.0.0 retirement; profile v3 itself remains supported and frozen.
 
 Date: 2026-10-14
 
@@ -209,11 +273,15 @@ The v3 generation profile pins FogHost 0.6.0, the Compact catalog fingerprint, o
 
 ## Nexus packages do not download legacy Fog data
 
+**Status: HISTORICAL.** Profiles v1/v2 and every download were removed in 1.0.0.
+
 Date: 2026-10-14
 
 The Nexus build receives its immutable distribution from packaged build metadata and passes it to the backend at process start. Only the explicit `github` distribution may download missing upstream Fog inputs. Nexus reuses a complete, hash-verified v1/v2 legacy cache when present; if that cache is cold or invalid, the request fails with a localized explanation and leaves the cache untouched. It never substitutes Compact v3 data for an older Seed Code. V3 remains fully local through its 58-input reconstruction path. This preserves old-profile behavior while honoring the Nexus no-download requirement; cold Nexus installs cannot run v1/v2 Fog codes unless a valid legacy cache already exists.
 
 ## Compact Fog catalog reuses the typed adapter and fails closed until complete
+
+**Status: HISTORICAL.** The design record of the Compact catalog adapter (frozen profiles v3 to v6).
 
 Date: 2026-10-13 (development decision; superseded 2026-10-14)
 
@@ -221,7 +289,9 @@ Compact Full Fog V1 compiles pristine DSR facts and project-owned rules into the
 
 ## Free cursor is a local launcher preference with an owned Windows watcher
 
-*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see the first decision of this file). The text below is history.*
+**Status: SUPERSEDED.** The free-cursor feature was removed on 2026-12-05. Do not restore it.
+
+*Superseded on 2026-12-05: the free-cursor feature and its helper were removed (see "The free-cursor feature and its helper are removed (2026-12-05)"). The text below is history.*
 
 Date: 2026-10-12
 
@@ -229,13 +299,17 @@ The free-cursor option is stored only in Electron's `userData/settings.json`; it
 
 ## Roaming-boss safety changes use a new generation profile
 
+**Status: HISTORICAL.** The profile it created (`ds1tr-gen-v2`) was retired in 1.0.0.
+
 Date: 2026-10-12
 
-The roaming-boss modes were already available in public prerelease 0.38.4, so changing their output under `ds1tr-gen-v1` would break the published Seed Code contract. New runs use `ds1tr-gen-v2`; v1 explicitly retains its protected destination set. V2 enables the four audited safe destination handlers and avoids making a discarded normal assignment before `both` at 100% boss chance. The Seed Code envelope and format stay the same, and the combined engine's 0.5.66 seed-stream salt stays pinned. Profile compatibility is selected by a validated internal engine config field, not a user setting. Evidence and frozen fixtures are recorded in `docs/GENERATION_COMPATIBILITY.md` and `docs/BOSSES_ONLY_AUDIT.md`.
+The roaming-boss modes were already available in public prerelease 0.38.4, so changing their output under `ds1tr-gen-v1` would break the published Seed Code contract. New runs use `ds1tr-gen-v2`; v1 explicitly retains its protected destination set. V2 enables the four audited safe destination handlers and avoids making a discarded normal assignment before `both` at 100% boss chance. The Seed Code envelope and format stay the same, and the combined engine's 0.5.66 seed-stream salt stays pinned. Profile compatibility is selected by a validated internal engine config field, not a user setting. Evidence and frozen fixtures are recorded in `docs/GENERATION_COMPATIBILITY.md` and `docs/ENEMY_PLACEMENT_MODEL.md`.
 
 ## Distribution is an immutable build capability, independent of update channel
 
-*Superseded on 2026-12-08: the in-app update check was removed (see the first decision of this file). The text below is history.*
+**Status: SUPERSEDED.** In part: the in-app update check was removed on 2026-12-08; the `distribution` field of the build metadata remains.
+
+*Superseded on 2026-12-08: the in-app update check was removed (see "The in-app update check is removed (2026-12-08)"). The text below is history.*
 
 Date: 2026-10-10
 
@@ -247,7 +321,9 @@ The variants share `appId`, product metadata, user-data identity, runtime, and s
 
 ## GitHub prerelease updates are limited to the internal build channel
 
-*Superseded on 2026-12-08: the in-app update check was removed (see the first decision of this file). The text below is history.*
+**Status: SUPERSEDED.** The in-app update check was removed on 2026-12-08. Do not restore it.
+
+*Superseded on 2026-12-08: the in-app update check was removed (see "The in-app update check is removed (2026-12-08)"). The text below is history.*
 
 Date: 2026-10-09
 
@@ -256,6 +332,8 @@ The updater remains stable-only in every public build (`allowPrerelease = false`
 This reuses the existing `public` / `internal` build-channel distinction and adds no user setting, server, telemetry or persistent QA enrollment. The release workflow continues to package only `--channel=public`.
 
 ## Enemy placement: a second, explicit sampling algorithm beside a frozen permutation
+
+**Status: ACTIVE.**
 
 Date: 2026-10-05
 
@@ -307,6 +385,8 @@ the Easy Asylum rule, and the in-game behavior of respawning roaming bosses.
 
 ## Replace second Gargoyle follows the legacy tool; three engine values; no FogHost overlay
 
+**Status: ACTIVE.**
+
 Date: 2026-10-05
 
 Product decision (user): the authoritative target is the original Enemy Randomizer behavior, not the
@@ -337,6 +417,8 @@ combined engine's earlier approximation. This supersedes the Batch 1 stop for th
   the game; that is the one accepted residual risk.
 
 ## Legacy-parity Batch 2: legacy product defaults, behavior-preserving engine defaults, honest scope
+
+**Status: ACTIVE.**
 
 Date: 2026-10-05
 
@@ -369,6 +451,8 @@ the vendored core (`patches/0003-legacy-parity-batch-2.patch`, same policy as Ba
   is medium work and cannot cover Fog.
 
 ## Legacy-parity Batch 1 extends the vendored core, with legacy defaults and a stop at the Gargoyle
+
+**Status: ACTIVE.**
 
 Date: 2026-10-05
 
@@ -403,6 +487,8 @@ to parity features and is recorded here.
 
 ## Settings presets are a backend-validated JSON document, not the legacy config string
 
+**Status: ACTIVE.**
+
 Date: 2026-10-05
 
 DS1TR exports and imports settings as a versioned JSON document (`ds1tr-preset`, version 1)
@@ -414,6 +500,8 @@ placement" workflow is superseded by the deterministic master seed plus a preset
 full option audit is in `docs/FEATURE_PARITY.md`.
 
 ## The Windows desktop ships a portable Electron payload with a separate packaged runtime
+
+**Status: ACTIVE.**
 
 Date: 2026-09-29
 
@@ -435,11 +523,13 @@ alone. Keep entries short; link to the analysis doc that has the detail.
 
 ## Workspace containment is enforced before any upstream call, not only by upstream itself
 
+**Status: ACTIVE.**
+
 Date: 2026-09-27
 
 `kellernz1/ds-randomizer`'s `patch-enemies` already refuses to write
 outside a caller-supplied output directory into the live game directory
-(`docs/COMBINED_ENGINE_INTEGRATION.md`, "Workspace execution proof"). We do
+(`docs/ARCHITECTURE.md`, "Workspace execution proof"). We do
 not rely on that upstream guard alone. `planCombinedRandomizerWorkspace()`
 (`apps/backend/src/adapters/combinedRandomizerWorkspace.ts`) independently
 rejects a workspace path equal to, or nested inside, the game directory in
@@ -457,10 +547,12 @@ and are intentionally not called from generation.
 
 ## Vendor upstream selectively, and build with a local SDK outside the repo path
 
+**Status: ACTIVE.**
+
 Date: 2026-09-27
 
 Two related decisions made while vendoring `kellernz1/ds-randomizer` and
-building `DsrDataTool.dll` (`docs/COMBINED_ENGINE_INTEGRATION.md`,
+building `DsrDataTool.dll` (`docs/ARCHITECTURE.md`,
 "Vendored build proof"):
 
 1. **Selective vendor, not a full mirror.** Only the files required to
@@ -493,10 +585,12 @@ building `DsrDataTool.dll` (`docs/COMBINED_ENGINE_INTEGRATION.md`,
 
 ## The vendored JS core is loaded by computed dynamic `import()`, and includes `writeOutput`
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28
 
 Three choices made while vendoring the upstream JavaScript generation core
-(`docs/COMBINED_ENGINE_INTEGRATION.md`, "JS core vendor proof"):
+(`docs/ARCHITECTURE.md`, "JS core vendor proof"):
 
 1. **`writeOutput` is part of the vendored boundary, not just `generate`.**
    `generate()` alone is the pure core, but `patch-enemies --placements`
@@ -541,13 +635,15 @@ is out of scope; only the `"type": "module"` declaration is reproduced.
 
 ## The workspace is planned from the normalized upstream seed, and the package layout is asserted
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28
 
 `executeCombinedGeneration()`
 (`apps/backend/src/adapters/combinedRandomizerBridge.ts`) calls
 `normalizeConfig` **before** `planCombinedRandomizerWorkspace()`, and plans
 with `config.seed` rather than `request.combinedSeed`
-(`docs/COMBINED_ENGINE_INTEGRATION.md`, "Execution bridge proof").
+(`docs/ARCHITECTURE.md`, "Execution bridge proof").
 
 Why: two independent pieces of code derive the same `seed_<...>` directory
 name. The planner applies `sanitizeUpstreamSeed()` to the seed it is given;
@@ -581,11 +677,13 @@ recorded manifest seed differ from the seed the user typed.
 
 ## The combined-engine seed is a named SHA-256 derivation of the master seed
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28
 
 Status: **accepted** (user confirmed option A, 2026-09-28). Supersedes the
 earlier direction in `docs/ARCHITECTURE.md` § Master seed and
-`docs/source-analysis.md` of passing the normalized master seed directly to
+the original analysis (Git history) of passing the normalized master seed directly to
 the combined engine; the rejected alternative was keeping pass-through and
 restricting master seeds to upstream's ASCII charset.
 
@@ -619,6 +717,8 @@ Consequences:
 
 ## A reused catalog that does not match the game directory is a hard failure, never an automatic rescan
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28
 
 Before generating, `executeCombinedGeneration()` verifies a **reused**
@@ -646,6 +746,8 @@ import/backup authority. `patch-enemies` independently re-checks the hashes
 of the files it touches; this check exists to fail early and explain why.
 
 ## FogHost compiles pinned FogMod engine sources with a minimal patch set, behind a file-based JSON boundary
+
+**Status: ACTIVE.**
 
 Date: 2026-09-28
 
@@ -681,6 +783,8 @@ Consequences: the fog probe in `apps/backend/src/core/pipeline.ts` and
 question. Building the host is not yet assigned to any task.
 
 ## Combined -> Fog bridge: three-way EMEVD merge, preserved NpcParam rows, composed scaling, backend-owned retry table
+
+**Status: ACTIVE.**
 
 Date: 2026-09-28
 
@@ -736,6 +840,8 @@ host exists and the both-sides conflict set (e.g. `11810310`) is measured.
 
 ## One backend-owned activation/restore authority with a hash-verified pristine snapshot and a pre-write journal
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28
 
 `apps/backend/src/core/gameState.ts` (`GameStateAuthority`) is the only code
@@ -790,6 +896,8 @@ in-game marker) are needed to close this.
 
 ## FogHost v1: FogMod re-pinned to 6e6dc78; user-supplied data root; no Fog rescaling of combined rows; boss randomization + Fog rejected
 
+**Status: HISTORICAL.** Records the first FogHost; the pin is still `6e6dc78` (see `tools/fog-host/vendor/UPSTREAM_PIN.md`), the rest is superseded by later FogHost entries.
+
 Date: 2026-09-28. Implemented in `tools/fog-host` (FogHost 0.1.0), backend 0.16.0.
 
 1. **FogMod pin `6e6dc78`, not `28711c3`.** `28711c3`'s DS3 update breaks DS1R:
@@ -839,6 +947,8 @@ aware) or a product rule for enemies + Fog; that is an open decision.
 
 ## FogHost 0.2.0: instruction-level EMEVD merge, unannotated-collision scaling fix, bosses off by default
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28. User chose option (B) for regular enemies + Fog.
 
 1. **Instruction-level merge for events edited by both engines.** The merge
@@ -887,6 +997,8 @@ user decision.
 
 ## DsrDataTool keeps DS1 skip counts consistent (local vendored modification)
 
+**Status: ACTIVE.**
+
 Date: 2026-09-28. User-authorized correctness fix to the combined engine, not a Fog workaround.
 
 - **Removals and insertions.** `RemoveEventInstruction` and `InsertEventInstruction` now
@@ -929,6 +1041,8 @@ count-changing edits in its range would be a change to rule 4. That is an open u
 decision; the rules were not changed.
 
 ## FogHost 0.3.0: derived SKIP-count adjustments are not control-flow edits; bridge reads nested placements
+
+**Status: ACTIVE.**
 
 Date: 2026-09-29. User-approved narrowing of merge rules 3 (overlap/adjacency) and 4
 (control flow). Details: `docs/FOGHOST_INTEGRATION.md`, "Derived skip-count adjustment".
@@ -974,6 +1088,8 @@ Stock FogMod does the same, so it is pre-existing FogMod behavior.
 
 ## FogHost 0.3.1: FogMod's boss-trigger rewrite keeps enclosing SKIP counts consistent
 
+**Status: ACTIVE.**
+
 Date: 2026-09-29. Correctness fix in the vendored FogMod engine (patch 7), not a merge
 workaround.
 
@@ -1005,6 +1121,8 @@ workaround.
   change notice in `GameDataWriter.cs`.
 
 ## Boss randomization + Fog: a whitelisted boss-event overlay on FogMod's event (FogHost 0.5.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-09-29. User-approved. Boss randomization + Fog is now supported; the
 `FOG_BOSS_RANDOMIZATION_UNSUPPORTED` rejection is removed (backend 0.17.0), and the
@@ -1063,6 +1181,8 @@ range defined as `[p+1, p+n]`, and event-0 initialization removal.
 
 ## Enemy placement algorithm is explicit; sampling-v1 infrastructure exists but cannot run (Part 0)
 
+**Status: SUPERSEDED.** By the "sampling-v1 for regular enemy slots (Part A)" entry, which made the algorithm runnable.
+
 Decision: the enemy placement algorithm is a typed, versioned part of the configuration
 (`enemies.placement.algorithm`: `permutation-v1` | `sampling-v1`), and presets move to version 5 to state it.
 
@@ -1090,6 +1210,8 @@ already in place.
 
 ## sampling-v1 for regular enemy slots (Part A): scope, classes and what is deliberately not decided
 
+**Status: ACTIVE.**
+
 - `sampling-v1` is implemented for regular enemy slots only and is opt-in; the default stays `permutation-v1`.
   Slots that are not replaced get no placement. Everything else is planned by the unchanged code.
 - Presets move to version 6 (`enemies.placement` = algorithm, `replacementChance`, `normalReplacement`, `fit`);
@@ -1103,6 +1225,8 @@ already in place.
   trimming the reserve, with the fallback ladder as the safety net.
 
 ## sampling-v1 model budget is non-worsening (Part A, decided 2026-10-05)
+
+**Status: ACTIVE.**
 
 Decision: sampling-v1 uses a non-worsening model-budget policy. The normal target is 30 distinct models per map. If out-of-scope/fixed plans already require more than 30, that unavoidable baseline becomes the effective cap. The regular sampler may preserve or reduce that overflow but may not increase it.
 
@@ -1126,6 +1250,8 @@ Decision: sampling-v1 uses a non-worsening model-budget policy. The normal targe
 
 ## sampling-v1 difficulty: derived classes, authored curve, map-local retries (Part B)
 
+**Status: ACTIVE.**
+
 - Difficulty mode and strictness keep the legacy values and meanings (modes 1-4, strictness 0-2, strictness only in the
   curve modes); new sampling configurations default to the legacy defaults (random + easy Asylum, a bit loose);
   `permutation-v1` requires `random` / `loose`. Presets move to version 7.
@@ -1143,6 +1269,8 @@ Decision: sampling-v1 uses a non-worsening model-budget policy. The normal targe
 
 ## sampling-v1 Type replacement: map-level groups, injectivity yields to the model budget (Part C1)
 
+**Status: ACTIVE.**
+
 - Type replacement keeps the legacy values and default (disabled; `permutation-v1` requires disabled). Presets move to
   version 8. For regular enemies "enabled, except roaming bosses" behaves as "enabled" (no boss source exists yet).
 - The group is the original model within one map (the original resets its type map per map), decided once from its own
@@ -1157,6 +1285,8 @@ Decision: sampling-v1 uses a non-worsening model-budget policy. The normal targe
 - A custom enemy pool enters through `createCandidatePool` / `candidateFilter` (implemented in Part C2, below).
 
 ## sampling-v1 custom enemy pool: restricts replacements, provable validation, one-model grace (Part C2)
+
+**Status: ACTIVE.**
 
 - The pool is a set of model ids for **regular enemies**; the original's boss and NPC entries are a documented gap (parity
   PARTIAL). It restricts replacement candidates only: unselected enemies stay in the game and may be the vanilla fallback;
@@ -1176,6 +1306,8 @@ Decision: sampling-v1 uses a non-worsening model-budget policy. The normal targe
   Parish 32-33 baseline risk stays a separate item. Use of the grace is recorded per map in the diagnostics.
 
 ## The world randomizer data is prepared by the application; helpers are self-contained (backend 0.29.0, desktop 0.16.0)
+
+**Status: HISTORICAL.** The legacy data download and cache it describes were removed in 1.0.0; the preparation of locally rebuilt data remains.
 
 Date: 2026-10-05. Supersedes point 2 of "FogHost v1: ... user-supplied data root" (the data root is no longer chosen by the
 player) and the "Fog data root" blocker of the packaging notes.
@@ -1202,6 +1334,8 @@ player) and the "Fog data root" blocker of the packaging notes.
 
 ## The item shuffle keeps FogMod's key items where FogMod can follow them (backend 0.29.1)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-06.
 
 1. **Cause, not seed luck.** FogMod derives the logic area of a key item from the annotated item lot that holds it
@@ -1220,6 +1354,8 @@ Date: 2026-10-06.
    the log and the manifest. The case should no longer occur.
 
 ## Seed Codes and immutable generation profiles (backend 0.30.0, desktop 0.17.0, contracts 0.13.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-06.
 
@@ -1248,6 +1384,8 @@ Date: 2026-10-06.
 
 ## Event owners: one resolver for which event file serves a map (backend 0.37.1)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-07.
 
 1. **The bug.** The Darkroot Basin has no event file; custom events for its parts were silently dropped (roaming bosses, hostile NPCs, deferred and disabled entities, model-specific locks). Proven from the game data: it shares the Garden's 108 entity IDs and the Garden's file names 96 of them.
@@ -1257,6 +1395,8 @@ Date: 2026-10-07.
 5. **A guard that fails on the old behavior.** `SmokeVerify audit` runs in every matrix world and every quick-world check.
 
 ## Hostile NPCs: a body in a regular slot, owned by the slot; NPC replacement not built (Part F1; backend 0.37.0, desktop 0.25.0, contracts 0.23.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-07.
 
@@ -1272,6 +1412,8 @@ Date: 2026-10-07.
 7. **No talk file.** No ESD is read or written by Part F; the package file list has none.
 
 ## A regular enemy as the body of a boss encounter: a safe subset of three (Part E2; backend 0.36.0, desktop 0.24.0, contracts 0.22.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-07.
 
@@ -1293,11 +1435,15 @@ Date: 2026-10-07.
 
 ## Roaming boss respawn bit written for both values (backend 0.35.1)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-06. The roaming-boss row inherits `disableRespawn = 1` from the boss row, so only writing the bit when stay dead is on left "stay dead off" without effect. DsrDataTool now writes
 the bit for every roaming row (1 for stay dead, 0 otherwise) and asserts it. Only roaming worlds with stay dead off change, in one cell of `GameParam`; no new generation profile (pre-release,
 narrow, proven; `docs/GENERATION_COMPATIBILITY.md`, "Recorded exception"). A sixth quick test (`quick-roaming-respawn`) exercises the respawning variant; the stay-dead variant was played and passed.
 
 ## Smoke tests: quick worlds by seed search, no forced placements (backend 0.35.0, desktop 0.22.0, contracts 0.20.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-06.
 
@@ -1316,6 +1462,8 @@ Date: 2026-10-06.
    extended (Undead Burg). The "except roaming bosses" behavior (each slot decides) is what the three-Smough quick world runs under.
 
 ## Roaming bosses: bosses in regular enemy slots, Part E1 (backend 0.34.0, desktop 0.21.0, contracts 0.19.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-06.
 
@@ -1339,6 +1487,8 @@ Date: 2026-10-06.
    `enabled-except-roaming-bosses` lets every slot of the kind decide on its own - the legacy distinction.
 
 ## Boss sampling (Part D) and extension keys (backend 0.32.0, desktop 0.19.0, contracts 0.16.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-06.
 
@@ -1364,6 +1514,8 @@ Date: 2026-10-06.
 
 ## Event windows reserve fixed IDs (backend 0.32.1)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-06.
 
 1. **Root cause, not a retry.** The `Randomizer event ID is already used: 11419980` failure came from the allocator, not from a seed: the
@@ -1377,6 +1529,8 @@ Date: 2026-10-06.
 
 ## A chosen game folder wins over detection (desktop 0.19.1)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-06.
 
 1. A folder the person chose by hand and that passed the installation check is saved as machine-local state and used at the next start,
@@ -1389,6 +1543,8 @@ Date: 2026-10-06.
 
 ## Legacy-style sampling is the default of new configurations (Part G, desktop 0.26.0)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-07.
 
 1. **Decision.** A new configuration (first start, "Restore defaults", the base of a new preset) uses `sampling-v1` with the legacy defaults. Reason: Parts A-F made the sampler complete for the safe subsets, the legacy defaults are what people expect from the original tool, and the classic permutation stays one click away ("Classic permutation").
@@ -1400,6 +1556,8 @@ Date: 2026-10-07.
 
 ## Release trust: unsigned until the owner supplies a trusted certificate (desktop 0.26.0)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-07.
 
 1. **Primary download is the installer** (per-user NSIS, no administrator, `requestedExecutionLevel asInvoker`); the portable executable is the secondary download. The installer is not claimed to prevent antivirus reports.
@@ -1410,6 +1568,8 @@ Date: 2026-10-07.
 
 ## Soul items Transposed and the boss reward catalog (Part H, backend 0.38.0 -> 0.39.0, contracts 0.25.0)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-07.
 
 1. **Boss rewards belong to the encounter, not to the body.** They are awarded by the shared common event 970 (a trigger flag, three item lots), never by an NPC row. The scan records them as `bossRewards` (27, with the chain of rows awarded with each lot, the map that sets the trigger flag and the DLC flag) and fails with a typed scan error when event 970 changes shape or an NPC row names a reward lot. Boss sampling, roaming bosses, encounter bodies, the Second Gargoyle and Pinwheel Chaos cannot move, duplicate or delete a reward: the data tool never writes event 970 or its initialisations (asserted on every generated package, `SmokeVerify lots`).
@@ -1419,6 +1579,8 @@ Date: 2026-10-07.
 5. **includeDlc stays a fixed `true`** (decision C, section 7 of `docs/ITEM_PROGRESSION_MODEL.md`): no source has such an option; excluding the DLC is a separate phase.
 
 ## Key placement, Lordvessel and Lord Souls (Part H; backend 0.40.0, contracts 0.26.0, desktop 0.28.0, FogHost project 0.6.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-07. Full description: `docs/ITEM_PROGRESSION_MODEL.md` sections 5 to 8.
 
@@ -1433,6 +1595,8 @@ Date: 2026-10-07. Full description: `docs/ITEM_PROGRESSION_MODEL.md` sections 5 
 
 ## Race Mode, Race Mode +, item difficulty and the Laundromat Mixup (Part I; backend 0.41.0, contracts 0.27.0, desktop 0.29.0)
 
+**Status: ACTIVE.**
+
 Date: 2026-10-07. Full description: `docs/RACE_MODE.md`, `docs/ITEM_DIFFICULTY_MODEL.md`, `docs/LAUNDROMAT_MIXUP.md`.
 
 1. **The modes are strategies of one planner, not a second engine.** `KEY_PLACEMENT_STRATEGIES` (`keys.js`) says, per mode, which destinations are allowed, which model variant the fill reasons over and whether the race items are held to the race destinations; the assumed fill, the pairing of the displaced items, the typed failures, the final check and the streams are shared. A world that needs the skips of Race Mode + is produced by evaluating the *same* graph with the skip edges added (`FogHost progression-model --variant race-plus`, one more option of the one model), never by a second reachability implementation.
@@ -1446,6 +1610,8 @@ Date: 2026-10-07. Full description: `docs/RACE_MODE.md`, `docs/ITEM_DIFFICULTY_M
 
 ## Language, hint sheet, diagnostics and the support bundle (desktop 0.32.x, backend 0.44.x, contracts 0.30.x)
 
+**Status: ACTIVE.**
+
 1. **i18next + react-i18next, resources bundled, English canonical.** Reasons: mature plural rules (Polish one/few/many/other), typed keys, runtime switching, no server. Resources are files per area bundled as one namespace so keys are type-checked.
 2. **Language lives in the presentation layer only.** Not in the Seed Code, settings, hashes, run manifest identity or history identity (a stored status enum is rendered at display time). Consequence: the in-game text language of FogMod stays a separate world setting, relabelled *In-game text language*.
 3. **Codes, not sentences.** The backend keeps its English text as fallback/log but every user-visible failure has a stable code; the renderer translates by code; unknown codes show a localized generic message with the technical text expandable. Plan lines carry keys.
@@ -1456,6 +1622,8 @@ Date: 2026-10-07. Full description: `docs/RACE_MODE.md`, `docs/ITEM_DIFFICULTY_M
 8. **Installer languages** limited to English and Polish (`nsis.installerLanguages`), chosen by the Windows display language; no language dialog.
 
 ## DLC content switch (backend 0.45.0, contracts 0.31.0, desktop 0.33.0)
+
+**Status: ACTIVE.**
 
 Date: 2026-10-08. Full audit: `docs/DLC_AUDIT.md`.
 
@@ -1470,6 +1638,8 @@ Date: 2026-10-08. Full audit: `docs/DLC_AUDIT.md`.
 
 ## UI / UX product cleanup (desktop 0.35.0, contracts 0.32.0, backend 0.45.4; 2026-10-08)
 
+**Status: ACTIVE.**
+
 Full description: `docs/UI_ARCHITECTURE.md`; every option: `docs/SETTINGS_INVENTORY.md`.
 
 1. **One registry describes every option.** `packages/contracts/src/settingsRegistry.ts` is the single source for the interface, the tests and the generated inventory: the field, the kind, the section, the Basic placement, when an option is available and why not, and the resets that belong to a change. The generation never reads it; the backend validates the same combinations on its own. Labels and help are translation resources under the same id, so a new option without a name, a help text and every choice explained in both languages fails a test.
@@ -1482,7 +1652,9 @@ Full description: `docs/UI_ARCHITECTURE.md`; every option: `docs/SETTINGS_INVENT
 
 ## Early-weapon / balanced-early-loot audit (2026-10-08; no code change)
 
-Full evidence: `docs/EARLY_OPTIONS_AUDIT.md`.
+**Status: HISTORICAL.** An audit with no code change; the findings moved to `docs/FEATURE_PARITY.md`, section 9.
+
+Full evidence: `docs/FEATURE_PARITY.md`.
 
 1. **They are not legacy features that were lost.** Neither the Item Randomizer (`f7cabbd`) nor the Enemy Randomizer (`83f008d`) has an early-weapon or early-loot option. The flags come from the vendored engine (`f120efe`), which implements them only for its placeholder data set (`randomizeItems`, a toy catalog with a `sphere` per location); with real game data it never reads them, in upstream's own product too.
 2. **No behavior is restored and nothing is invented.** The condition for a port (legacy code proves meaningful behavior that DS1TR lacks) is not met. Both flags default to true in every configuration, preset, Seed Code and golden fixture, so making them functional would change every world and need a new generation profile; a new early-game guarantee would be a new feature designed from real item and area data, not a port.
@@ -1490,7 +1662,9 @@ Full evidence: `docs/EARLY_OPTIONS_AUDIT.md`.
 
 ## Bosses only (2026-10-08, backend 0.45.5)
 
-Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
+**Status: ACTIVE.**
+
+Full evidence: `docs/ENEMY_PLACEMENT_MODEL.md`.
 
 1. **There is no limit on the number of roaming bosses of a map.** The cap of ten (E1) was a guardrail, not a game constraint, and the legacy tool has none; the limits that remain are the real ones: distinct models per map (the model budget, which counts models, never instances) and the candidates a destination can take. At 100% "Bosses only" gives every eligible ordinary destination a boss; a destination that cannot take one stays as it is, with a counted reason, and is never given an ordinary enemy (legacy `canBeNormal=False`).
 2. **Ordinary dragon-class enemies are ordinary destinations.** Titanite Demons, Drakes and the other dragon-class bodies without linked parts take bosses in the roaming modes; the dragon plan keeps the bridge Hellkite, the Anor Londo gargoyles, the hydras and everything with linked parts, and with the ordinary modes it is unchanged.
@@ -1500,6 +1674,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 ## Unit participation: the large regular enemies obey Replacement chance and "Nothing" (2026-10-09, backend 0.45.6)
 
+**Status: ACTIVE.**
+
 1. **One decision per logical unit, taken at its root.** The dragon-class units, the hydras and the Mass of Souls groups take part in their exchange when the mode lets an ordinary enemy replace an ordinary enemy (`normals`, `both`) and the first draw of the root slot's stream is within the Replacement chance: the draw the regular sampler and the roaming pass already make. No new stream, no extra draw, so nothing else moves. Parts and helper records follow the root.
 2. **The structural planners stay.** The exchange, the parts, the synthetic heads, the static bridge and the Titanite Demon rule are unchanged; only who takes part changed. A unit that does not take part is reserved (never an ordinary enemy of the regular pool) and emits nothing.
 3. **A lone unit keeps itself; a Titanite Demon that a subset cannot place stays.** Both are counted. They are the honest limits of exchanging whole units (the Mass of Souls pair exchanges only when both groups take part).
@@ -1507,6 +1683,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 5. **The help states it.** "Nothing" and Replacement chance now say that the large regular enemies follow them (EN and PL), and the limits of "Bosses only" name the units with linked parts.
 
 ## Offline Fog annotation model (in progress, 2026-10-11; baseline 0.39.0 retained)
+
+**Status: HISTORICAL.** An in-progress design of the Compact catalogs (profiles v3 to v6); profile v7 takes its Fog data from the original FogMod instead.
 
 1. **Keep the proven FogMod graph and writer; adapt in memory.** The project-owned typed catalog will create a fresh `AnnotationData.Annotations` DTO per run. This keeps FogMod's established graph and output behavior while YAML is removed from production input.
 2. **Model warps and ordinary entrances separately.** Their active fields differ by section and side: warps use cutscenes and player/region destinations, while ordinary entrances use event flags, action regions, boss triggers and custom geometry. Separate types prevent unused fields from entering authored policy.
@@ -1517,6 +1695,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 ## Fog project-policy authoring V1 (in progress, 2026-10-13; desktop 0.39.0 retained)
 
+**Status: HISTORICAL.** An in-progress authoring policy of the Compact catalogs (profiles v3 to v6); profile v7 supersedes it for new runs.
+
 1. **Policy membership and values are project-owned.** Pristine MSB/EMEVD/GameParam/English FMG facts validate authored values; `fog.txt` is consulted only after the project inventory is fixed. A mismatch with the reference is not by itself a reason to remove a valid project rule.
 2. **Promote boss collision mappings only with explicit stable anchors.** `DefaultFlagCols` entries name the expected completion event and declare whether the anchor is the same-collision boss enemy, the encoded negative `PlayRegionID`, or both. The resolver validates the unique event-970 completion flag. The 3 independently anchored project-only collision cases are retained as intentional B policy; no event is guessed when an anchor is ambiguous.
 3. **Separate item identity from progression placement.** A typed identity with exact GameParam ID, FMG name, and pristine possession-check events is useful progress, but does not make a full Fog `KeyItem`; default Area and required/random-only/hard intent are separate authored fields. ESD/ObjAct progression inventory remains open.
@@ -1525,11 +1705,15 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 ## Nexus generation preflight and frozen Fog profiles (2026-10-14)
 
+**Status: HISTORICAL.** Profiles v1/v2 and the frozen FogHost 0.5.0 were retired in 1.0.0.
+
 1. `/api/world-data/prepare` resolves the generation profile from a supplied Seed Code; without one it uses the current profile. This keeps prerequisite preparation aligned with the exact Fog data/provider selected for the run.
 2. Nexus does not download upstream Fog data. The current v3 path reconstructs its 58 inputs from the verified local DSR snapshot. Legacy v1/v2 still require their hash-verified Fog data cache.
 3. Keep the v1/v2 FogHost compatibility gate at 0.5.0. Golden verification found output drift with 0.6.0, so the newer host must not be admitted under frozen Seed Codes. The current Nexus package contains only 0.6.0; legacy Fog support is a release blocker until a separately verified compatible host path is packaged. Do not rewrite fixtures or disguise a changed host as 0.5.0.
 
 ## Frozen FogHost runtime routing (2026-10-15)
+
+**Status: HISTORICAL.** The frozen FogHost 0.5.0 was retired in 1.0.0; routing among supported hosts is described in `docs/FOGHOST_INTEGRATION.md`.
 
 1. Keep the exact historical FogHost 0.5.0 tree as a pinned build input, not as a hand-maintained source fork. The source identity is commit `b2ba7d6148810b367bd01d955688364cad30c845`, subtree `tools/fog-host`, tree `438b66455982060760419a755283acaa23997979`; `tools/fog-host-legacy/source-pin.json` is the versioned identity record.
 2. Select the generation executable and wire schema from the frozen Seed Code profile components. `ds1tr-gen-v1/v2` use 0.5.0/schema 2 and the legacy 59-file world data plus legacy item tracking. `ds1tr-gen-v3/v4` use 0.6.0/schema 3 and Compact data plus Compact item tracking. Missing selected hosts fail closed; there is no cross-version fallback.
@@ -1538,13 +1722,17 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # Owner-authored roaming boss minimum fit classes (2026-10-15)
 
+**Status: ACTIVE.**
+
 1. Keep the existing class-based fit model and interpret a boss class as its minimum destination class. The owner sets Artorias, Capra Demon, Pinwheel, and Dark Sun Gwyndolin to class 0, and Taurus Demon to class 2. No other boss classification or explicit exclusion changes; Moonlight Butterfly keeps its authored class-3 override.
-2. The old local classification is preserved before mutation in `docs/placement-audits/boss-fit-classification-pre-nexus-2026-10-15.md` and `.json`, with the real-catalog before/after evidence in `boss-fit-validation-2026-10-15.json`. Do not treat this local pre-Nexus snapshot as a generation input.
+2. The old local classification and its real-catalog before/after evidence (`docs/placement-audits/boss-fit-*-2026-10-15`) were removed from the tree after the profile-scoped `legacy-v1` rule made them redundant; they remain in Git history. Do not treat that pre-Nexus snapshot as a generation input.
 3. Pinwheel Chaos remains an arena encounter option. Its gate still applies to arena boss sources, but roaming boss candidate construction includes Pinwheel independently of that gate.
 4. Gwyndolin uses the generic roaming implementation: destination-team override, scaled NpcParam, cloned destination-perception ThinkParam, generated wake-up event, ordinary soul scaling and stay-dead policy. No arena EMEVD or arena object dependency was found in the output path. In-game movement/collision safety is unproven until owner QA.
 5. No geometry engine is introduced. No Seed Code or profile encoding changes; the RNG salt is unchanged. Since this is before the first Nexus release and the old fit behavior has no external Nexus users, the current worktree applies the corrected classes without retaining the old local output as a compatibility mode.
 
 # Separate executable telemetry calibration from gameplay session identity (2026-10-29; QaTelemetry 0.5.0)
+
+**Status: HISTORICAL.** Owner-only Ceaseless QA tooling (`tools/qa-telemetry`), not a product feature; the Ceaseless gameplay trace belongs to profile v5.
 
 1. Calibrate exact-build memory fields only in the pinned clean QA runtime, using vanilla Asylum-to-Firelink progression. Do not use the randomized Ceaseless package to calibrate base map, coordinate, transition, or flag semantics.
 2. A reusable executable telemetry profile is compatible by exact executable SHA-256, telemetry-definition hash (signature patterns plus candidate pointer/field structures and flag layout), tool version, and completed owner calibration evidence. Calibration provenance records the clean manifest hash. The profile does not bind gameplay runtime, package, run manifest, or Seed Code.
@@ -1553,6 +1741,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # GitHub build provenance attestations for future releases (2026-11-01)
 
+**Status: ACTIVE.** Delivered in the 1.0.0 and 1.1.0 releases; the procedure is in `docs/RELEASING.md`.
+
 1. The release workflow attests the six staged release files with `actions/attest` v4.2.2 (pinned to full SHA `1e69f48acb82d1966a394da916b4c1698aa569d6`; GitHub's current recommendation, `attest-build-provenance` v4 being a wrapper around it) after verification and staging and before the draft is created, only when `create_draft` is true. Free for this public repository; no certificate, subscription, secret or third-party service is added.
 2. Job permissions grow from `contents: write` to `contents: write`, `id-token: write`, `attestations: write`. Workflow-level permissions stay `contents: read`. `artifact-metadata: write` is not requested: storage records exist only with `push-to-registry` (container images).
 3. The single-job workflow is kept on purpose: the first real run is the next release, and splitting build and attestation across jobs would add untested artifact hand-offs. **Accepted limitation / follow-up:** the attesting job also runs `npm ci` and the build, so the attestation proves workflow, repository and commit, not that the dependency tree was benign. Moving attestation to a separate job without build dependencies is a recorded hardening option.
@@ -1560,6 +1750,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 5. Verification instruction: `gh attestation verify <file> --repo avoydan/DS1-Multi-Randomizer --signer-workflow avoydan/DS1-Multi-Randomizer/.github/workflows/release.yml`; maintainers add `--source-digest <commit>`. `--source-ref refs/tags/...` is not used because the workflow runs on a branch and the tag is created at publish.
 
 # Nexus Mods readiness, trust presentation and SBOM (2026-11-01)
+
+**Status: ACTIVE.** The Nexus edition is prepared but NOT published; the statement about legacy v1/v2 Fog Seed Codes is superseded by their retirement; building and attesting the Nexus package in the workflow stays DEFERRED.
 
 1. Nexus Mods hosts only the **Nexus distribution** (`package:win:nexus`): no updater is loaded, no network request is made, nothing is downloaded (legacy v1/v2 Fog Seed Codes are refused there). The GitHub distribution, which checks GitHub for updates, is never uploaded to Nexus. No code was changed for this: the Nexus mode already existed; this work audited it (code review, local package, 42 s live connection observation) and corrected documents that still said Fog data is downloaded "when needed" (true only for legacy v1/v2 GitHub builds).
 2. Nexus files are uploaded as plain ZIPs (Setup = Main file, Portable = Optional file) because Nexus recommends ZIP or 7z; the executable inside must be byte-identical to the one whose SHA-256 is published. No RAR, no password, no nested archive.
@@ -1570,6 +1762,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # Generation profile ds1tr-gen-v6: fix the start trap at its root, retire the Ceaseless route check (2026-11-01)
 
+**Status: ACTIVE.**
+
 1. The original Fog hard-lock was a start trap, not a Ceaseless post-boss problem: the Asylum starting hallway's only randomized exit (`o8952_0000`) paired with a dead-end pocket, and the project's own v1/v2 catalog gave the hallway two unconditional fixed exits (to the Asylum exterior and to Firelink) that upstream FogMod does not have, so the solver accepted it. Evidence and numbers: `docs/COMPACT_FULL_FOG_V3.md`.
 2. A new profile, not an edit: V6 adds annotation source `compact-v3`, catalog `ds1tr-compact-full-fog-v3` (the hallway exits are conditioned on the interior, the hallway-owned Firelink route is removed), and the `StartReachabilityValidator` postcondition (every Area reachable from the start; retryable `FOG_SEED_UNSOLVABLE`). V1-V5, their fingerprints, world data ids and goldens are untouched; V5 keeps its frozen Ceaseless validator.
 3. The rule lives in the graph. A runtime predicate stricter than the graph would be invisible to FogMod's connector (100 repair tries) and could only reject. The validator therefore only re-asserts reachability.
@@ -1579,12 +1773,16 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # V6 in place: lava crossing and Sen's cage (2026-11-02)
 
+**Status: ACTIVE.**
+
 1. The 11-route audit found two release-blocking model defects in the V6 catalog: both Lost Izalith lava entries were unconditional although upstream gates them on the Orange Charred Ring, and the Sen's cage was unlocked and chained `sens_mid` to `sens_upper` (a list-order artifact of `AddLocalSequence`). V6 is unreleased, so they are corrected in place (new catalog fingerprint, V6 goldens re-recorded), not in a V7. V1-V5, their fingerprints and goldens are untouched.
 2. Ring: modeled as the key `orange_charred_ring` required on both lava entries (exits stay free), found in `demonruins_centipede` (lot 2670 is awarded when the whole Centipede Demon encounter, collision `h0062B1`, is dead; lot 4030 is a dormant relief treasure). Cage: `sens_mid > sens_cage` needs `cage_key_goods_2003`, found in `sens_upper` (lot 1500150, a treasure on a roof collision); the cage keeps its way back and loses both links to the roof.
 3. Physical necessity of the ring is not proven from game data (no accessory param layout); the correction only restricts layouts. The cage-to-roof transit is removed because no data supports it (upstream, the project's own gate-pair policy and the key's pickup collision all contradict it), not merely because upstream models the area differently.
 4. Not changed: the upper Burg residence route (key lot and area data inconclusive; low severity), the F2 west route (a deliberate stand-in for the unrandomized Asylum Demon door; conditioning it recreates the start trap), the other audited routes (no layout of 1000 depends on them) and the 157 project-only routes.
 
 # V6 in place: boss arenas have no free way back in (2026-11-02)
+
+**Status: ACTIVE.**
 
 1. The owner's V6 world (Fog seed 4038375671, catalog fingerprint `6849fb69...`) was accepted although the only route onward went through the back of Quelaag's boss fog with Quelaag alive. Cause: `AddLocalRoute` is two-way, so every boss Area that owns a post-encounter route also got the unconditional reverse link from that neighbour back into the arena, against the policy that "an ordinary Area.To edge cannot bypass its entrance". Demon Ruins reached the bell room by a fixed route, the bell room walked into the arena, and the arena's randomized boss-side fog led to the world. The catalog the owner's build ran is the one of the commit before this correction, so the trap was not already fixed.
 2. V6 is unreleased, so the correction is made in place in catalog v3 (new fingerprint, V6 goldens re-recorded), not in a V7. V1-V5, their fingerprints and goldens are untouched; the retry budget and the frozen V5 Ceaseless validator are untouched.
@@ -1597,12 +1795,16 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # V6 in place: the Gaping Dragon arena is entered through its own fog (2026-11-02)
 
+**Status: ACTIVE.**
+
 1. The residual of the boss-arena rule was real. The project's v1 segmentation labelled the far side of the Depths wall `o1420_0000` as `depths_gaping`; upstream FogMod has both sides in `depths`. The wall is on collision `h0035B0`, about 25 m from the arena collision `h0074B0` (boss fog `o1400_0000`, the Gaping Dragon), so arriving through it does not put the player in the arena. The graph nevertheless counted the arena, the Depths key inside it and the arena's boss-side fog exit (flag 2) as reached; 131 of 300 accepted layouts depended on that. The boss-side exit is not traversable before Gaping dies (upstream annotation flag 2, enforced by the generated events).
 2. V6 is unreleased, so the correction is made in place in catalog v3 (both wall sides `depths`, new fingerprint, V6 goldens re-recorded), not in a V7. V1-V5 are untouched; retries and the frozen V5 Ceaseless validator are untouched. The visible-fog actionability of `o1400_0000` and its completion rule are unchanged.
 3. Chosen over a directional boss-exit rule in the checker: the wall labelling was the cause, the correction is one field in the catalog (so the connector repairs layouts during connection), and with the arena entered through its own fog the boss-side exit only leads back to the arrival partner. The hard-logic drop stays (off by default, deliberate glitched route). Gwyndolin and the Pinwheel PvP gate are upstream's own extra ways in and are not changed.
 4. The bug class is closed for this release: Quelaag (owner-confirmed), the twelve back-entries and the Gaping Dragon arena. No further arena search is planned.
 
 # V7 takes the physical Fog model from the original FogMod, not from map metadata (2026-11-05, approved by the owner)
+
+**Status: ACTIVE.**
 
 1. **Upstream is the source of truth.** The pinned `dist/fog.txt` defines Areas, links, Entrances, sides, Warps, conditions and key items for generation profile `ds1tr-gen-v7`. No transition may count toward solvability because of `ConnectCollision`, `Area.To` alone, a matching map name or map adjacency. V1-V6 stay frozen.
 2. **Thin adapter.** FogHost source `upstream-v7` loads the file unchanged (hash-pinned), runs FogMod's own graph, connector and checker, skips the Compact event reconstructions, and adds only the start-reachability check and the solver witness with provenance.
@@ -1612,11 +1814,15 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 
 # Fog runtime parity with the original generator, and history cleanup scope (2026-11-05)
 
+**Status: ACTIVE.**
+
 1. **Fog runtime comes from FogMod's writer.** The original generator is `GameDataWriter` (vendored, unmodified by V7); there is no FogMod code that derives its `dist` inputs from a pristine game, so those inputs are rebuilt locally and the rebuild is measured against the original files with a harness that runs the frozen original generator and V7 on the same Fog seed and compares every written file. The V7 rebuild follows FogMod's own layout (`--upstream-layout`); the Compact rebuild is not changed.
 2. **Packaging versus behavior.** A difference that is only the DCX compression encoder is documented as packaging; any other difference in a Fog-owned file is a defect.
 3. **History cleanup removes only what a run owns** (its record and its run folder) and keeps the applied run; shared data and the pristine snapshot are never part of it.
 
 # The Solver Route is internal QA only (2026-11-08, owner decision after the full V7 playthrough)
+
+**Status: ACTIVE.**
 
 1. **Not a product feature.** The route is a complete spoiler of the world and a developer aid. A normal build does not show, serve, write or bundle it (`docs/INTERNAL_QA.md`): no menu items, viewer or Copy; no `/api/solver-route/get`; no `solverRouteAvailable` field; no `solver-witness.json`/`solver-route.md` in the run folder; no FogHost sidecar; no route entries in a support bundle (they are outside `BUNDLE_ALLOWLIST`; a public bundle refuses them).
 2. **It is not only the file.** FogMod prints a predecessor listing ("From X (gate) to Y", per Area) unconditionally into the host log, which is a route too. The listing in the vendored `GraphConnector.cs` is now behind the same switch (a marked change to the Apache-2.0 file; nothing else in it changed). Hiding it with CSS would have left it in `foghost.log`.
@@ -1624,6 +1830,8 @@ Full evidence: `docs/BOSSES_ONLY_AUDIT.md`.
 4. **Generation is untouched.** The accepting search runs in both builds; only the writing of diagnostics is conditional. Same Seed Code, same world, same package, same replay (goldens V1-V7 verify with and without the switch). The solvability check stays in every build.
 
 ## Main view: category tabs and conditional reveal (2026-11-08)
+
+**Status: ACTIVE.**
 
 Decision (owner request, mockup-based redesign): the main view shows **one category at a time** behind six header tabs, the Basic / Advanced mode switch is replaced by a collapsible "Advanced options" block per category, the sidebar loses its redundant entries (Seed Code and Import / Export become one *Settings transfer* view, Presets become *Saved settings*), and **options that cannot do anything are not drawn** instead of being shown disabled with a reason.
 

@@ -32,7 +32,7 @@ Every part that ships in the runtime, by search for `fetch(`, `http(s).request/g
 | Renderer (`apps/desktop/src`, `index.html`, CSS) | `fetch` only in `src/api.ts`, every call to the loopback API base. No external script, style, font or image. The GPL link is an anchor the person clicks. |
 | Backend (`apps/backend/src`) | No `fetch`, no HTTP client, no socket client. One loopback HTTP **server**. World data is prepared from the package, the player's game and an existing local cache only. |
 | Contracts (`packages/contracts`), vendored Node engine (`engines/combined/vendor/src`) | No network code. |
-| .NET helpers: DsrDataTool, FogHost (current and frozen legacy 0.5.0 source pin), the linked reconstruction sources | No `HttpClient`, `WebClient`, `WebRequest`, socket or `System.Net` use. The only URL literal is the text of a FogHost diagnostic message naming where the data originates. |
+| .NET helpers: DsrDataTool, FogHost, the linked reconstruction sources | No `HttpClient`, `WebClient`, `WebRequest`, socket or `System.Net` use. The only URL literal is the text of a FogHost diagnostic message naming where the data originates. |
 | Production dependencies (`react`, `react-dom`, `i18next`, `react-i18next`, `@ds1tr/contracts`; NuGet: SoulsFormats, YamlDotNet, Newtonsoft.Json) | None is a network client. No updater library. |
 | Installer metadata | `resources/app-update.yml`, `latest.yml` and the blockmap are inert files for the manual release flow; nothing in the application reads them. |
 | Not shipped | `tools/qa-telemetry` (developer tool; its source cites a reference URL as evidence text), documentation, tests. |
@@ -45,5 +45,7 @@ Every part that ships in the runtime, by search for `fetch(`, `http(s).request/g
 - A new URL or network client in shipped code fails these checks until it is justified here and in the allowlist.
 
 ## Evidence and its limits
+
+A live observation was made once, on build 0.40.0 (before the in-app update check was removed): a 42-second idle sample of the process tree's TCP and UDP endpoints taken every 3 seconds showed only loopback traffic between the window and the local backend. It was short, idle (it did not exercise generation) and could miss short-lived connections, and it concerned an earlier build. It is not repeated for 1.x and is not the basis of the claim.
 
 Established by code search, dependency review, regression tests, the package scan above and a run of the generation test suite and golden fixtures with every outbound Node network primitive (connect, DNS lookup, `fetch`) trapped and refused except loopback. Not established by a packet capture of the finished package: this audit did not launch the application. Chromium's own network behavior is not audited beyond switching the spellchecker off (Electron ships no component updater, Safe Browsing, sync or translate service). A live observation of a built package (connection tables of the whole process tree while it starts and generates) is the natural next confirmation and is left to the owner.

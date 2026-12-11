@@ -1,3 +1,7 @@
+# FogHost integration: verification log
+
+A log of how the FogHost (the C# host of FogMod) integration was audited and verified, kept for its evidence and numbers. The current design is in `docs/ARCHITECTURE.md` and `docs/V7_UPSTREAM_PARITY.md`; this file is not an instruction set.
+
 > **1.0.0 note:** the generation profiles `ds1tr-gen-v1` / `ds1tr-gen-v2`, their golden fixtures and FogHost 0.5.0 cited in this log were retired and removed in 1.0.0 (`docs/GENERATION_COMPATIBILITY.md`, "Retired profiles"); `DS1TR_FOG_DATA_ROOT` is read only by the C# test harness. This document is kept as the historical record of that work.
 
 ## Night Shift harness and Compact V2 differential results (2026-10-26)
@@ -71,15 +75,15 @@ Regression tiers: normal CI should use a small deterministic differential smoke 
 
 ## V5 fingerprint reconciliation and rejection sample (2026-10-26)
 
-The backend profile was reconciled to the deterministic project-owned Compact V2 projection (`73f3c842d51490d45a836a489105b37f57d702eaa2ffda084f42781e5aaef00f`; world-data id `ef625777d6aa5abf`). The full semantic diff and deterministic export proof are in `docs/COMPACT_FULL_FOG_V2.md`.
+The backend profile was reconciled to the deterministic project-owned Compact V2 projection (`73f3c842d51490d45a836a489105b37f57d702eaa2ffda084f42781e5aaef00f`; world-data id `ef625777d6aa5abf`). The full semantic diff and deterministic export proof are in `docs/COMPACT_FULL_FOG_V3.md`.
 
-To investigate the dominant end-to-end rejection, 20 distinct failed raw Fog seeds were selected at evenly spaced positions from the 4,241 Ceaseless rejections in the 1,000-master study. Each was run through pinned FogMod commit `6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f` and project Compact V2 with the same raw seed and options. The read-only upstream checkout was `C:\Users\Adam\AppData\Local\Temp\FogMod-pvp-audit-6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f`; `git rev-parse HEAD` matched the pin and its status was clean. Upstream files were evidence only, never runtime inputs.
+To investigate the dominant end-to-end rejection, 20 distinct failed raw Fog seeds were selected at evenly spaced positions from the 4,241 Ceaseless rejections in the 1,000-master study. Each was run through pinned FogMod commit `6e6dc7886d0f8bcc53c1800d95c9e859d1f2f87f` and project Compact V2 with the same raw seed and options. The read-only upstream checkout was a temporary local clone; `git rev-parse HEAD` matched the pin and its status was clean. Upstream files were evidence only, never runtime inputs.
 
 Sample raw seeds: `2523019318, 1419856727, 1601858271, 1921150979, 2881388170, 2148038623, 2504885823, 2863148536, 1403912807, 1423837092, 825675921, 3853363190, 838554256, 487350443, 3904732990, 838461611, 2980667340, 630547729, 1691606682, 590893233`.
 
 Classification: all 20 are `INTENTIONAL_V5_POLICY` divergences because the project rule requires a fixed post-boss route; whether any individual case is physically unsolvable or a false-positive rejection is unproven. Results: 20/20 were `UPSTREAM_ONLY_ACCEPT`, 20/20 were rejected by the expected V5 post-boss physical-route rule for event `11410410`, and there were zero unexplained solvability or topology differences. The exact Compact rejection says the exit `o4961_0000` from `demonruins_ceaseless` leads to a destination that cannot reach `demonruins_lava` using fixed physical routes; another randomized entrance would be required. Relevant comparison evidence was pinned `dist/fog.txt`, `FogMod/Graph.cs`, `GraphChecker.cs`, and `GameDataWriter.cs`. The upstream graph checker does not establish actual physical landing/actionability, so upstream acceptance alone is insufficient to call these cases safe or validator false positives.
 
-The compressed differential sample is retained locally at `C:\Users\Adam\AppData\Local\Temp\ds1tr-v5-rejection-differential-20.jsonl.gz` (SHA-256 `79E0BAC7A206CB9A9C2552175B88CC25B8613DCF68198E66D0DD678234EDCE56`). It is not committed because it contains game-derived graph facts. The 1,000-master logs and their hashes are recorded in `docs/IMPLEMENTATION_STATUS.md`.
+The compressed differential sample was kept only on the developer's machine, outside the repository (SHA-256 `79E0BAC7A206CB9A9C2552175B88CC25B8613DCF68198E66D0DD678234EDCE56`). It is not committed because it contains game-derived graph facts. The 1,000-master logs and their hashes are recorded in `docs/IMPLEMENTATION_STATUS.md`.
 
 
 ## V5 visible boss fogs without a prompt (2026-10-25)
@@ -194,7 +198,7 @@ the end is authoritative. Pins and patches: `tools/fog-host/vendor/UPSTREAM_PIN.
 > (its DS3 update broke entrance keying and the DS1 connector loop; verified
 > at runtime). The host must use `6e6dc78`, whose `dist/DS1R` and
 > `GameDataWriter.cs` logic and line numbers match the audit below. See
-> `docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md` §0 and §12.
+> `tools/fog-host/vendor/UPSTREAM_PIN.md`.
 
 - FogMod: `https://github.com/thefifthmatt/FogMod`, commit
   `28711c3f8b1f7f8c1f329ef9a7f4d9c1e55ce526` ("DS3 update", current `master`
@@ -290,7 +294,7 @@ builds touch the same MSB/EMEVD/param files:
 - the SoulsFormats and SoulsIds revisions used by FogHost must be pinned to
   exact commits when the host is vendored (the upstream csproj pins none);
 - SoulsIds is Apache-2.0 (verified 2026-09-28; pin `e31a6fd`, see
-  `docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md`);
+  `tools/fog-host/vendor/UPSTREAM_PIN.md`);
 - because MSB/param round-trips cross libraries, Task 11 must re-verify the
   combined enemy placements (MSB `ModelName`/`NPCParamID`/`ThinkParamID`,
   model declarations) after FogHost writes.
@@ -390,7 +394,7 @@ bridge (Task 11)".
   explicitly; nothing is derived from `GameSpec` defaults.
 - `mode`: `"dryRun"` sets FogMod's `dryrun` flag (graph solved, nothing
   written) — this is the Fog dry-run stage of the retry flow in
-  `docs/source-analysis.md`. `"write"` runs the full writer.
+  the original FogMod analysis (Git history). `"write"` runs the full writer.
 - `seed`: uint32 (`DerivedSeeds.fog`, or the Fog retry derivation). Cast
   unchecked to `int` for `opt.Seed`, as `Program.cs` does; `opt.DisplaySeed`
   echoes it back as uint.
@@ -561,7 +565,7 @@ for any key item not found there (unless tagged `randomonly`/`hard`).
 Combined placements in shops, starting equipment, gifts outside annotated
 lots, or enemy drops therefore fail the Fog run, and FogMod's key-item
 logic cannot see where the combined engine put progression items. This is
-`docs/MOD_ANALYSIS.md` gate 4 ("pass explicit key-location data").
+the original analysis gate 4 ("pass explicit key-location data"; Git history).
 
 ### Safe pass-through
 
@@ -632,7 +636,7 @@ unchanged here and replaced by Task 10.
    takes `fogDataRoot` as an input path.
 3. **Resolved:** SoulsIds `e31a6fd`, `JuicerMV.SoulsFormats` 0.1.3. Original: **Dependency pins**: SoulsIds is pinned to `e31a6fd` (Apache-2.0); the
    SoulsFormats revision is still to be chosen
-   (`docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md` §3).
+   (`tools/fog-host/vendor/UPSTREAM_PIN.md`).
 4. **Legacy-modified installs** (Task 8 finding 1) also affect FogMod: its
    carry-over code actively imports legacy Enemy Randomizer events from the
    game EMEVD. Staging must be built only from verified pristine data.
@@ -888,14 +892,14 @@ Attempt seeds come from `deriveAttemptSeeds(master, c, f)`:
    Fog is unproven** until the host exists and the conflict set has been
    measured.
 6. ~~It is unverified whether FogMod removes enemy parts from MSBs.~~
-   Resolved: it does not (`docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md` §9).
+   Resolved: it does not (`tools/fog-host/vendor/UPSTREAM_PIN.md` §9).
 7. The key-item retry rate is unmeasured. If combined placements often put
    key items outside annotated lots, the combined retry budget runs out.
    The remedy would be to constrain combined key-item locations when Fog is
    enabled, which is a product decision.
 8. **Read 2026-09-28: the hypothesis below is wrong.** FogMod skips
    non-vanilla rows and re-points `NPCParamID` to clone rows; see
-   `docs/FOGHOST_IMPLEMENTATION_CHECKLIST.md` §9 for the facts and the
+   `tools/fog-host/vendor/UPSTREAM_PIN.md` §9 for the facts and the
    pending decision. Original text: **FogMod's `scale` mechanism is unread.** The composition rule and
    invariants 1 and 3 assume that FogMod scales by editing NpcParam rows in
    place. If it instead creates tier rows and re-points each part's
@@ -1173,4 +1177,4 @@ requires event `11410410`. There is no local edge between
 encounter through its actual `o4961_0000` boundary and fixed routes fails with
 retryable `FOG_SEED_UNSOLVABLE` at `solve-graph`; the backend may try the next
 deterministic Fog seed. The exact reproduction and real-format evidence are
-recorded in `docs/COMPACT_FULL_FOG_V2.md`.
+recorded in `docs/COMPACT_FULL_FOG_V3.md`.

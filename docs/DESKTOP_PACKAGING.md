@@ -29,7 +29,7 @@ First run: the app looks for Dark Souls Remastered through Steam (registry, libr
 it, imports the clean snapshot and, when the world randomizer is switched on, prepares its data, showing plain progress
 ("Dark Souls Remastered found", "World randomizer ready"). Only when the game cannot be found does it ask for the game
 folder, and a choice is offered when several copies exist. Failures are phrased for players and the exact reason is kept
-under Advanced and in the run manifest. A backend startup failure is shown in the app. The builds are unsigned; public GPL corresponding source and a matching release tag remain prerequisites before any external release.
+under Advanced and in the run manifest. A backend startup failure is shown in the app. The builds are unsigned (`docs/RELEASE_TRUST.md`); a release is built by the workflow from a tagged commit, and the GPL corresponding source is that tagged commit (`docs/LICENSING.md`).
 
 The build uses a minimal staged Electron app with no runtime npm dependencies: React is bundled by Vite, and the backend is separate in `extraResources`. The full source repository and its pre-existing orchestrator files are not copied into the package.
 
@@ -37,15 +37,15 @@ The backend imports `@ds1tr/contracts` at run time. electron-builder never copie
 
 ## Language, build information and the installer (desktop 0.32.x)
 
-* `package-win.mjs` writes `runtime/build-info.json` (version, git commit, `development | public`, component versions, build time). The application reads it for the diagnostics (the signature state is derived from the mode: a public build is only made after the release verification demanded a trusted signature; a development build is unsigned).
-* `electron-builder.yml` -> `nsis.installerLanguages: [en_US, pl_PL]`: the NSIS installer and uninstaller follow the Windows display language (Polish -> Polish, otherwise English); `displayLanguageSelector` stays off. Verified on this Polish Windows: the wizard opens in Polish ("Instalator DS1 Triple Randomizer", "Wybierz opcje instalacji", "Dalej >", "Anuluj"). The English wizard is the NSIS default for any other language and was not shown here (the Windows display language was not changed).
+* `package-win.mjs` writes `runtime/build-info.json` (version, git commit, `development | public`, component versions, build time). The application reads it for the diagnostics (the diagnostics report the signature state; no build of this project is Authenticode-signed, `docs/RELEASE_TRUST.md`).
+* `electron-builder.yml` -> `nsis.installerLanguages: [en_US, pl_PL]`: the NSIS installer and uninstaller follow the Windows display language (Polish -> Polish, otherwise English); `displayLanguageSelector` stays off. The installer wizard is therefore English or Polish only; the application's own 24 interface languages (`docs/I18N.md`) apply after it starts.
 * The main process starts the backend with `DS1TR_USER_DATA`, `DS1TR_APP_LOG`, `DS1TR_DESKTOP_VERSION` and `DS1TR_INSTALL_MODE` (`installed | portable | development`, from `PORTABLE_EXECUTABLE_DIR`) for the diagnostics; none of them influences generation.
 
-## Updates (desktop 0.37.x)
+## Updates: none
 
 * The packaged shell has no runtime npm dependency (there is no updater library): `release/package-app/package.json` lists none. `beforeBuild` returns `false` (dependencies are not handled by electron-builder). `release-verify.mjs` fails a package whose `app.asar` holds the updater library or any trace of an update mechanism in `main.js`.
-* `electron-builder.yml` `publish:` (explicit `provider: github`, owner, repo) makes electron-builder write `latest.yml` + `.blockmap` next to the installer and `resources/app-update.yml` into the GitHub package; the application does not read any of them (it has no in-app updates, docs/AUTO_UPDATE.md); nothing is uploaded by the builder (`--publish never`).
-* Release steps: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md); the release flow and the removed in-app updater: [AUTO_UPDATE.md](AUTO_UPDATE.md).
+* `electron-builder.yml` `publish:` (explicit `provider: github`, owner, repo) makes electron-builder write `latest.yml` + `.blockmap` next to the installer and `resources/app-update.yml` into the GitHub package; the application does not read any of them (it has no in-app updates, docs/RELEASING.md); nothing is uploaded by the builder (`--publish never`).
+* Release steps and the removed in-app updater: [RELEASING.md](RELEASING.md).
 
 ## Versioned Fog runtime (desktop 0.39.2)
 
