@@ -3,6 +3,9 @@
 # It is started BY HAND (workflow_dispatch) and it NEVER publishes: at most it creates a DRAFT GitHub release. Nobody sees a draft except people with write access to the
 # repository. After review, publish it as a GitHub prerelease by default; public clients remain stable-only while internal QA builds can inspect prereleases.
 #
+# DRY RUN: start it from a candidate branch (the workflow runs the code of the branch it is started from) with create_draft OFF and golden_attestation empty. It then builds, tests and
+# verifies exactly like a real run, keeps the files as a 14-day workflow artifact, and creates nothing: no attestation, no draft, no tag. A real draft still needs the golden attestation.
+#
 # Nothing here runs on push, on a pull request, on a schedule or on a tag. Hosted runners have no copy of Dark Souls Remastered, so the golden fixtures
 # (goldenCompatibility.mjs verify, which need a clean game copy) are verified by the owner on his computer; the workflow asks for the short hash of the commit he verified
 # and refuses to continue unless it is the commit being built.
@@ -25,8 +28,9 @@ on:
         required: true
         type: string
       golden_attestation:
-        description: 'The first 7 characters of the commit you verified on your computer with goldenCompatibility.mjs verify (every golden case PASS: its last line reads RESULT: PASS with the case count). It must be the commit being built.'
-        required: true
+        description: 'The first 7 characters of the commit you verified on your computer with goldenCompatibility.mjs verify (every golden case PASS: its last line reads RESULT: PASS with the case count). It must be the commit being built. Required when create_draft is on; for a dry run (create_draft off) leave it empty.'
+        required: false
+        default: ''
         type: string
       create_draft:
         description: 'Create the DRAFT release. Untick to build and verify only; the files then stay a workflow artifact for 14 days.'
@@ -61,10 +65,16 @@ jobs:
         shell: bash
         env:
           ATTESTATION: ${{ inputs.golden_attestation }}
+          CREATE_DRAFT: ${{ inputs.create_draft }}
         run: |
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The version must look like 0.36.0: three numbers, no leading v, no suffix."; exit 1; }
-          [[ "$ATTESTATION" =~ ^[0-9a-f]{7}$ ]] || { echo "::error::golden_attestation must be the first 7 characters of a commit hash."; exit 1; }
-          [ "${ATTESTATION}" = "${GITHUB_SHA:0:7}" ] || { echo "::error::golden_attestation ${ATTESTATION} is not the commit being built (${GITHUB_SHA:0:7}). Verify the golden fixtures on THIS commit first."; exit 1; }
+          if [ "$CREATE_DRAFT" = "true" ]; then
+            [[ "$ATTESTATION" =~ ^[0-9a-f]{7}$ ]] || { echo "::error::golden_attestation must be the first 7 characters of a commit hash."; exit 1; }
+            [ "${ATTESTATION}" = "${GITHUB_SHA:0:7}" ] || { echo "::error::golden_attestation ${ATTESTATION} is not the commit being built (${GITHUB_SHA:0:7}). Verify the golden fixtures on THIS commit first."; exit 1; }
+          else
+            # Dry run: nothing is attested and nothing is created, so no golden claim is needed (and none is invented). Anything typed here is ignored and never accepted as a claim.
+            echo "::notice::Dry run (create_draft is off): build and verify only; no draft, no attestation, no golden claim."
+          fi
 
       - name: Check out the commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -107,11 +117,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Interface text (locales)
+        run: node tools/i18n/validate.mjs all
+
       - name: Desktop tests
         shell: bash
         run: |
           npm run build -w @ds1tr/desktop
           npm test -w @ds1tr/desktop
+
+      - name: Koffi loads for real (no game files, no interactive desktop)
+        # The only native dependency. Declares the ten passive Win32 prototypes of the window tracker and calls them against this very process (docs/CHALLENGE_OVERLAY.md).
+        run: npm run koffi:smoke -w @ds1tr/desktop
 
       - name: Package (public channel, unsigned)
         run: npm run package:win:github -w @ds1tr/desktop -- --channel=public --unsigned-release
