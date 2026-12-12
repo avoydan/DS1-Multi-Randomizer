@@ -134,10 +134,14 @@ export function App() {
   gamePathRef.current = config.gamePath;
   // The overlay (main process) asks for the applied world; the answer comes from this window's own loopback client. A failure is an "error" answer, never a guess.
   useEffect(() => window.desktop?.overlay?.onWorldRequest((request) => {
-    void api.overlayAppliedWorld(request.gamePath)
+    // This window's own installation (the one it validated) wins over the path main sends: a path remembered long ago must never decide which installation is read.
+    void api.overlayAppliedWorld(gamePathRef.current || request.gamePath)
       .then((result) => window.desktop?.overlay?.answerWorld(request.id, result))
       .catch(() => window.desktop?.overlay?.answerWorld(request.id, { ok: false, reason: 'error' }));
   }), []);
+  // Once the installation passed its check, the overlay is told which one this is (the tracker recognizes the game by it and the applied-world request reads its journal).
+  const gameChecked = gameState !== null;
+  useEffect(() => { if (config.gamePath && gameChecked) window.desktop?.overlay?.gamePath(config.gamePath); }, [config.gamePath, gameChecked]);
   const refreshHistory = useCallback(async () => {
     try { const listed = await api.history(); setHistory(listed.entries); setSpoilerStorage(listed.spoilerStorage ?? 'ready'); } catch { /* the list is a convenience */ }
     // Apply, Restore and a reveal all end here: tell the overlay (a no-op while it is off) to look at the applied world again.

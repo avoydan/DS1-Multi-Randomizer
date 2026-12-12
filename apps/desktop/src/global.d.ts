@@ -30,6 +30,8 @@ declare global {
         preview(change: Partial<ChallengeOverlaySettings>): Promise<ChallengeOverlayView | null>;
         onWorldRequest(listener: (request: { id: number; gamePath: string }) => void): () => void;
         answerWorld(id: number, result: AppliedWorldResult): void;
+        /** The installation the interface validated and works with (the overlay follows it, not an old remembered path). */
+        gamePath(gamePath: string): void;
         worldChanged(gamePath: string): void;
       };
       connection(): Promise<{ apiBase: string | null; token: string; error: string | null; gamePath: string }>;

@@ -5,6 +5,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, screen, session
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { migrateSettings, normalizeGamePath, type StoredSettings } from './settings.js';
@@ -25,6 +26,7 @@ import { parseAppliedWorldResult, previewView } from './challengeOverlayModel.js
 import { createWindowsTrackerFactory, GAME_EXECUTABLE } from './windowsGameWindowTracker.js';
 import { loadWin32Api, trackerSupported } from './win32Loader.js';
 import { shouldHideToTray, trayWanted } from './trayPolicy.js';
+import { chooseOverlayGameFolder } from './overlayGameFolder.js';
 import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguage, type LanguageSetting, type MainMessageKey } from './language.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -331,8 +333,14 @@ ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof ga
 // shown. Following the game window is a passive poll of the foreground window through Koffi (win32Api.ts), loaded lazily when the overlay is switched on; a missing binding turns the overlay off with
 // a diagnostic and never affects the randomizer.
 let tray: Tray | null = null;
-/** The game folder the interface last reported with an Apply, Restore or reveal (the backend's applied-world answer is about this installation). */
+/** The game folder the interface works with (reported once it validated the installation, and again with every Apply, Restore or reveal); the backend's applied-world answer is about this installation. */
 let overlayGamePath = '';
+/** The remembered folder counts only while it holds the game executable (checked once per value, never on a poll). */
+const rememberedFolderCheck = { folder: '', ok: false };
+const overlayGameFolder = (): string => chooseOverlayGameFolder({
+  reported: overlayGamePath, remembered: settings.gamePath ?? '',
+  hasExecutable: (folder) => { if (rememberedFolderCheck.folder !== folder) { rememberedFolderCheck.folder = folder; rememberedFolderCheck.ok = existsSync(path.join(folder, GAME_EXECUTABLE)); } return rememberedFolderCheck.ok; },
+});
 /** Why the tracker cannot work (a short code), or null. It is set by the controller when the native binding fails to load or its reads keep failing. */
 let overlayTrackerFailure: string | null = null;
 // The tracker reads the foreground window passively (docs/CHALLENGE_OVERLAY.md). Nothing native is loaded here: `loadWin32Api` runs only when the overlay is switched on and the window is shown.
@@ -340,7 +348,7 @@ const gameWindowTracker = createWindowsTrackerFactory({
   loadApi: () => loadWin32Api(),
   timers: realTrackerTimers,
   now: () => Date.now(),
-  expectedExecutable: () => { const folder = overlayGamePath || settings.gamePath || ''; return folder ? path.join(folder, GAME_EXECUTABLE) : null; },
+  expectedExecutable: () => { const folder = overlayGameFolder(); return folder ? path.join(folder, GAME_EXECUTABLE) : null; },
   log: (message) => desktopLog.write('warning', message, 'OVERLAY_TRACKER'),
 }, trackerSupported());
 const overlaySettings = () => normalizeOverlaySettings(settings.challengeOverlay);
@@ -352,7 +360,7 @@ const overlaySettings = () => normalizeOverlaySettings(settings.challengeOverlay
 const pendingWorldRequests = new Map<number, (result: AppliedWorldResult) => void>();
 let worldRequestId = 0;
 function fetchAppliedWorld(): Promise<AppliedWorldResult> {
-  const gamePath = overlayGamePath || settings.gamePath || '';
+  const gamePath = overlayGameFolder();
   if (!gamePath) return Promise.resolve({ ok: false, reason: 'none' });
   const target = mainWindow;
   if (!target || target.isDestroyed()) return Promise.resolve({ ok: false, reason: 'error' });
@@ -419,6 +427,15 @@ ipcMain.handle('overlay:preview', (event, change: unknown) => (fromMainWindow(ev
 ipcMain.on('overlay:world-answer', (event, id: unknown, result: unknown) => {
   if (!fromMainWindow(event) || typeof id !== 'number') return;
   pendingWorldRequests.get(id)?.(parseAppliedWorldResult(result));
+});
+// The interface reports the installation it validated and works with (once its check passed, and whenever it changes): from then on the tracker and the world request use it, whatever an old
+// settings.json remembers. A change of the folder is a change of the applied world; the same folder again is not (no flicker, no needless request).
+ipcMain.on('overlay:game-path', (event, gamePath: unknown) => {
+  if (!fromMainWindow(event)) return;
+  const normalized = normalizeGamePath(gamePath);
+  if (!normalized || normalized === overlayGamePath || !existsSync(path.join(normalized, GAME_EXECUTABLE))) return;
+  overlayGamePath = normalized;
+  overlay.worldChanged();
 });
 ipcMain.on('overlay:world-changed', (event, gamePath: unknown) => {
   if (!fromMainWindow(event)) return;

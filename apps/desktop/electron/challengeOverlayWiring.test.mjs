@@ -118,7 +118,7 @@ test('the overlay preload exposes only a one-way listener and sends nothing', ()
 test('main: every overlay IPC handler checks that the sender is the main window, and nothing is created before the window exists', () => {
   const source = strip(read('main.ts'));
   const handlers = [...source.matchAll(/ipcMain\.(?:handle|on)\('(overlay:[a-z-]+)'[\s\S]*?\n\}?\)?;?\n?/g)].map((match) => match[1]);
-  assert.deepEqual(handlers.sort(), ['overlay:get', 'overlay:preview', 'overlay:set', 'overlay:world-answer', 'overlay:world-changed']);
+  assert.deepEqual(handlers.sort(), ['overlay:game-path', 'overlay:get', 'overlay:preview', 'overlay:set', 'overlay:world-answer', 'overlay:world-changed']);
   for (const name of handlers) {
     const start = source.indexOf(`'${name}'`);
     const chunk = source.slice(start, start + 400);
@@ -147,4 +147,23 @@ test('main builds the tracker factory from the lazy loader and the platform chec
   assert.ok(source.includes('overlay.languageChanged(currentLanguage())'));
   // The tracker's timer is not main.ts's: main.ts still has no periodic timer of its own.
   assert.equal(/setInterval\(/.test(source), false);
+});
+
+test('regression: the overlay follows the folder the interface validated, never a stale remembered path (the card vanished after a restart)', async () => {
+  const { chooseOverlayGameFolder } = await import('../dist-electron/overlayGameFolder.js');
+  const real = 'C:\\Games\\DARK SOULS REMASTERED';
+  const stale = 'C:\\Games\\DARK SOULS REMASTERED\\facegen';
+  const holds = (folder) => folder === real;
+  assert.equal(chooseOverlayGameFolder({ reported: real, remembered: stale, hasExecutable: holds }), real, 'the reported folder wins');
+  assert.equal(chooseOverlayGameFolder({ reported: '', remembered: stale, hasExecutable: holds }), '', 'a remembered subfolder without the executable is not used (before the interface reported)');
+  assert.equal(chooseOverlayGameFolder({ reported: '', remembered: real, hasExecutable: holds }), real, 'a remembered folder that holds the executable is a valid fallback');
+  assert.equal(chooseOverlayGameFolder({ reported: '', remembered: '', hasExecutable: holds }), '');
+  const main = strip(read('main.ts'));
+  assert.doesNotMatch(main.slice(main.indexOf('const gameWindowTracker'), main.indexOf('const overlaySettings')), /settings\.gamePath/u, 'the tracker does not read the remembered path directly');
+  assert.match(main, /const gamePath = overlayGameFolder\(\);/u, 'the world request uses the chosen folder');
+  assert.match(main, /ipcMain\.on\('overlay:game-path'/u);
+  assert.match(strip(read('preload.cts')), /gamePath: \(gamePath: string\)/u);
+  const app = strip(readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'));
+  assert.match(app, /overlay\?\.gamePath\(config\.gamePath\)/u, 'the interface reports its validated installation');
+  assert.match(app, /overlayAppliedWorld\(gamePathRef\.current \|\| request\.gamePath\)/u, 'the interface answers about its own installation');
 });

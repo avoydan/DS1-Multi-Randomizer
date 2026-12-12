@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('desktop', {
       return () => { ipcRenderer.removeListener('overlay:world-request', handler); };
     },
     answerWorld: (id: number, result: AppliedWorldResult): void => { ipcRenderer.send('overlay:world-answer', id, result); },
+    gamePath: (gamePath: string): void => { ipcRenderer.send('overlay:game-path', typeof gamePath === 'string' ? gamePath : ''); },
     worldChanged: (gamePath: string): void => { ipcRenderer.send('overlay:world-changed', typeof gamePath === 'string' ? gamePath : ''); },
   },
   connection: (): Promise<{ apiBase: string | null; token: string; error: string | null; gamePath: string }> => ipcRenderer.invoke('runtime:connection'),

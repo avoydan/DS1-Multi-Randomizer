@@ -48,3 +48,21 @@ test('the route is wired to the journal reader and the ledger, read only', async
   const reader = state.slice(state.indexOf('async readActivation'), state.indexOf('async detectState'));
   assert.doesNotMatch(reader, /hash|spawn|execFile|tasklist|withLock/iu, 'one small file read');
 });
+
+test('the activation journal belongs to the installation folder: a subfolder of the game (an old remembered path) has none, so the overlay needs the real folder', async () => {
+  const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const path = await import('node:path');
+  const { GameStateAuthority } = await import('../../dist/core/gameState.js');
+  const base = await mkdtemp(path.join(tmpdir(), 'ds1tr-journal-'));
+  try {
+    const authority = new GameStateAuthority({ stateRoot: path.join(base, 'state'), isGameRunning: async () => false });
+    const game = path.join(base, 'DARK SOULS REMASTERED');
+    const journal = authority.installDirectory(game);
+    await mkdir(journal, { recursive: true });
+    await writeFile(path.join(journal, 'activation.json'), JSON.stringify({ schemaVersion: 1, status: 'active', snapshotId: 's', packagePath: 'C:\\runs\\a', masterSeed: 'm', startedAt: 'x', completedAt: 'y', files: [] }));
+    assert.deepEqual(await authority.readActivation(game), { status: 'active', packagePath: 'C:\\runs\\a' });
+    assert.equal(await authority.readActivation(path.join(game, 'facegen')), null, 'regression: the folder remembered by an old pick (a subfolder) finds no journal, which is why the card never appeared after a restart');
+    assert.deepEqual(await authority.readActivation(game.toUpperCase()), { status: 'active', packagePath: 'C:\\runs\\a' }, 'the key ignores the case of the path');
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
