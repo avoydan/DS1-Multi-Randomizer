@@ -32,6 +32,8 @@ import { parentChannel } from './core/parentChannel.js';
 import { SpoilerIntegrity, worldKeyOf } from './core/spoilerIntegrity.js';
 import { manifestTextWithoutPlacementAreas, withoutPlacementAreas } from './core/manifestRedaction.js';
 import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
+import { endChildren } from './core/childRegistry.js';
+import { installShutdown } from './core/gracefulShutdown.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
 import { AppLogger, LOG_STAGES, type LogLevel, type LogStage } from './core/appLog.js';
@@ -144,6 +146,8 @@ backendBoot();
 const BREADCRUMB_ROUTES: ReadonlySet<string> = new Set(['/api/installation/validate', '/api/game/detect', '/api/game/state', '/api/pipeline/plan']);
 
 const server = http.createServer(async (req, res) => {
+  // A backend that is stopping takes no new work (docs/ARCHITECTURE.md, "Stopping the backend").
+  if (shutdown.refuse(res)) return;
   // The packaged renderer has a null file origin; Vite uses its local dev origin.
   // Reject ordinary web pages before they can call game-mutating endpoints.
   const origin = req.headers.origin;
@@ -579,8 +583,16 @@ server.listen(PORT, HOST, () => {
   breadcrumb('BACKEND_LISTENING', 'INFO', { port: typeof address === 'object' && address ? address.port : PORT });
   console.log(`[backend] http://${HOST}:${typeof address === 'object' && address ? address.port : PORT}`);
 });
-shellChannel.on('message', (message) => {
-  if (message !== 'shutdown') return;
-  breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event: 'requested' });
-  server.close(() => { breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event: 'closed' }); process.exit(0); });
+/** The one stop path: no new work, requests in flight finish or are cut after a fixed limit, helper processes are ended, exit code 0. Every step leaves a record; a stop that cut work says so. */
+const shutdown = installShutdown(server, {
+  log: (event, fields) => breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event, ...fields }),
+  exit: (code) => process.exit(code),
+  endChildren,
 });
+const onShellMessage = (message: unknown): void => {
+  if (message !== 'shutdown') return;
+  // The channel has done its last job: nothing more is read from it.
+  shellChannel.off?.('message', onShellMessage);
+  shutdown.begin('shell-request');
+};
+shellChannel.on('message', onShellMessage);

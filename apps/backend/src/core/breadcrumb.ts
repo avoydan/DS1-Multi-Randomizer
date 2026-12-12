@@ -1,3 +1,4 @@
+import { rememberChild, type HelperProcess } from './childRegistry.js';
 import { closeSync, fsyncSync, mkdirSync, openSync, writeSync } from 'node:fs';
 import path from 'node:path';
 
@@ -35,8 +36,12 @@ export function trackRequest(route: string): () => void {
   return () => breadcrumb('REQUEST', 'DONE', { route, n, ms: Date.now() - began });
 }
 
-/** Records the start, the pid and the exit of a child process of the backend. `child` is anything that has a pid and emits `close`. */
-export function trackChild(name: string, child: { pid?: number; once: (event: 'close', listener: (code: number | null) => void) => unknown }): void {
+/**
+ * Records the start, the pid and the exit of a child process of the backend, and remembers the process until it ends so that a stop of the backend can end it (childRegistry.ts).
+ * `child` is anything that has a pid and emits `close`.
+ */
+export function trackChild(name: string, child: { pid?: number; once: (event: 'close', listener: (code: number | null) => void) => unknown; kill?: () => boolean }): void {
+  rememberChild(child as HelperProcess);
   breadcrumb('CHILD_PROCESS', 'INFO', { name, event: 'spawned', childPid: child.pid ?? null });
   child.once('close', (code) => breadcrumb('CHILD_PROCESS', 'INFO', { name, event: 'exit', childPid: child.pid ?? null, code }));
 }
