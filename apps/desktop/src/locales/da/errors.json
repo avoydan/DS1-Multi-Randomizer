@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Tågerandomizeren stoppede uventet. Spillet blev ikke ændret. Prøv igen; hvis det fortsætter, så slå tågerandomizeren fra.",
     "FOG_HOST_TIMEOUT": "Tågerandomizeren brugte for lang tid og blev stoppet. Spillet blev ikke ændret. Prøv igen, eller prøv en anden seed.",
     "FOG_MERGE_CONFLICT": "Tågerandomizeren og den anden randomisering kunne ikke kombineres for denne seed. Spillet blev ikke ændret. Prøv en anden seed.",
-    "FOG_DATA_MISSING": "Tågerandomizerens data er endnu ikke klar. Vent, til forberedelsen er færdig, eller klik på »Prøv igen«."
+    "FOG_DATA_MISSING": "Tågerandomizerens data er endnu ikke klar. Vent, til forberedelsen er færdig, eller klik på »Prøv igen«.",
+    "SNAPSHOT_MISMATCH": "De gemte originalfiler stemmer ikke overens med det kendte originalspil. Bekræft spilfilernes integritet i Steam, og gem derefter originalfilerne igen.",
+    "SNAPSHOT_UNVERIFIED": "De gemte originalfiler er aldrig blevet verificeret. Åbn Originale spilfiler for at verificere eller bekræfte dem.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Disse spilfiler kan ikke sammenlignes med et kendt original. Bekræft, at de er originale, for at gemme dem.",
+    "SNAPSHOT_INCONSISTENT": "Det blev afbrudt, da originalfilerne skulle gemmes, og det kunne ikke gennemføres. Genstart appen. Hvis det fortsætter, skal du gemme originalfilerne igen.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Det blev afbrudt, da originalfilerne skulle gemmes. Det gennemføres automatisk, næste gang spillet kontrolleres.",
+    "ACTIVE_WORLD_PRESENT": "En randomiseret verden er anvendt i spillet. Gendan først originalspillet.",
+    "GAME_STATE_AMBIGUOUS": "Kun nogle af filerne fra en anvendt verden findes i spillet. Gendan først originalspillet, eller bekræft spilfilernes integritet i Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Spilfilerne blev ændret, mens de blev gemt. Intet blev erstattet. Prøv igen.",
+    "GENERATION_UNSUPPORTED_VERSION": "Denne version af Dark Souls Remastered understøttes ikke af randomizerne. Du kan stadig gendanne originalfilerne."
   },
   "problems": {
     "notJson": "Teksten er ikke en gyldig forudindstilling (den er ikke læsbar JSON).",

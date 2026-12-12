@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Tåkerandomizeren stoppet uventet. Spillet ble ikke endret. Prøv igjen; hvis det gjentar seg, slå av «Overgangs- og tåkerandomisering».",
     "FOG_HOST_TIMEOUT": "Tåkerandomizeren brukte for lang tid og ble stoppet. Spillet ble ikke endret. Prøv igjen, eller prøv en annen seed.",
     "FOG_MERGE_CONFLICT": "Tåkerandomizeren og den andre randomiseringen kunne ikke kombineres for denne seeden. Spillet ble ikke endret. Prøv en annen seed.",
-    "FOG_DATA_MISSING": "Dataene til tåkerandomizeren er ikke klare ennå. Vent til de er klargjort, eller klikk «Prøv på nytt»."
+    "FOG_DATA_MISSING": "Dataene til tåkerandomizeren er ikke klare ennå. Vent til de er klargjort, eller klikk «Prøv på nytt».",
+    "SNAPSHOT_MISMATCH": "De lagrede originalfilene samsvarer ikke med det kjente originalspillet. Sjekk etter feil i spillfilene i Steam, og lagre deretter originalfilene på nytt.",
+    "SNAPSHOT_UNVERIFIED": "De lagrede originalfilene er aldri blitt verifisert. Åpne Originale spillfiler for å verifisere eller bekrefte dem.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Disse spillfilene kan ikke sammenlignes med et kjent original. Bekreft at de er originale for å lagre dem.",
+    "SNAPSHOT_INCONSISTENT": "Lagringen av originalfilene ble avbrutt og kunne ikke fullføres. Start appen på nytt. Hvis dette vedvarer, lagrer du originalfilene på nytt.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Lagringen av originalfilene ble avbrutt. Den fullføres automatisk neste gang spillet sjekkes.",
+    "ACTIVE_WORLD_PRESENT": "En randomisert verden er aktivert i spillet. Gjenopprett originalspillet først.",
+    "GAME_STATE_AMBIGUOUS": "Bare noen av filene til en aktivert verden finnes i spillet. Gjenopprett originalspillet eller verifiser spillfilene i Steam først.",
+    "GAME_CHANGED_DURING_SAVE": "Spillfilene endret seg mens de ble lagret. Ingenting ble erstattet. Prøv igjen.",
+    "GENERATION_UNSUPPORTED_VERSION": "Denne versjonen av Dark Souls Remastered støttes ikke av randomizerne. Du kan fortsatt gjenopprette originalfilene."
   },
   "problems": {
     "notJson": "Teksten er ikke en gyldig forhåndsinnstilling (den er ikke lesbar JSON).",

@@ -24,7 +24,7 @@
     "vanilla": "遊戲為原版，可進行隨機化。",
     "active": "已套用隨機化遊戲。若要產生新的世界，請先還原原版遊戲。",
     "interrupted": "先前的變更被中斷。請按一下「還原原版遊戲」進行修復。",
-    "version-changed": "Dark Souls Remastered已更新。請先還原原版遊戲檔案，然後再試一次。",
+    "version-changed": "Dark Souls Remastered已更新。請在Steam中驗證遊戲檔案的完整性，然後重新儲存原版檔案。",
     "modified": "部分遊戲檔案已被其他工具變更。請先在Steam中驗證遊戲檔案的完整性。",
     "invalid": "此資料夾不是Dark Souls Remastered的安裝資料夾。",
     "no-snapshot": "正在檢查遊戲…",

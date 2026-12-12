@@ -24,7 +24,7 @@
     "vanilla": "Jocul este original și gata de randomizat.",
     "active": "Un joc randomizat este aplicat. Restaurează jocul original înainte de a crea un joc randomizat nou.",
     "interrupted": "O modificare anterioară a fost întreruptă. Apasă „Restaurează jocul original” pentru a o repara.",
-    "version-changed": "Dark Souls Remastered a fost actualizat. Restaurează fișierele originale ale jocului, apoi încearcă din nou.",
+    "version-changed": "Dark Souls Remastered a fost actualizat. Verifică integritatea fișierelor jocului în Steam, apoi salvează din nou fișierele originale.",
     "modified": "Unele fișiere ale jocului au fost modificate de alt instrument. Verifică mai întâi integritatea fișierelor jocului în Steam.",
     "invalid": "Acest folder nu conține o instalare a jocului Dark Souls Remastered.",
     "no-snapshot": "Se verifică jocul…",

@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Le randomizer de brume s’est arrêté de façon inattendue. Votre jeu n’a pas été modifié. Réessayez ; si le problème persiste, désactivez « Randomisation des passages et de la brume ».",
     "FOG_HOST_TIMEOUT": "Le randomizer de brume a pris trop de temps et a été arrêté. Votre jeu n’a pas été modifié. Réessayez, ou essayez une autre seed.",
     "FOG_MERGE_CONFLICT": "Le randomizer de brume et l’autre randomisation n’ont pas pu être combinés pour cette seed. Votre jeu n’a pas été modifié. Essayez une autre seed.",
-    "FOG_DATA_MISSING": "Les données du randomizer de brume ne sont pas encore prêtes. Attendez qu’elles soient préparées, ou cliquez sur « Réessayer »."
+    "FOG_DATA_MISSING": "Les données du randomizer de brume ne sont pas encore prêtes. Attendez qu’elles soient préparées, ou cliquez sur « Réessayer ».",
+    "SNAPSHOT_MISMATCH": "Les fichiers d’origine enregistrés ne correspondent pas au jeu d’origine connu. Vérifiez l’intégrité des fichiers du jeu dans Steam, puis enregistrez à nouveau les fichiers d’origine.",
+    "SNAPSHOT_UNVERIFIED": "Les fichiers d’origine enregistrés n’ont jamais été vérifiés. Ouvrez Fichiers d’origine du jeu pour les vérifier ou les confirmer.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Ces fichiers du jeu ne peuvent pas être comparés à un original connu. Confirmez qu’ils sont d’origine pour les enregistrer.",
+    "SNAPSHOT_INCONSISTENT": "L’enregistrement des fichiers d’origine a été interrompu et n’a pas pu être terminé. Redémarrez l’application. Si le problème persiste, enregistrez à nouveau les fichiers d’origine.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "L’enregistrement des fichiers d’origine a été interrompu. Il sera terminé automatiquement lors du prochain contrôle du jeu.",
+    "ACTIVE_WORLD_PRESENT": "Un monde randomisé est appliqué au jeu. Restaurez d’abord le jeu d’origine.",
+    "GAME_STATE_AMBIGUOUS": "Seuls certains fichiers d’un monde appliqué se trouvent dans le jeu. Restaurez d’abord le jeu d’origine ou vérifiez l’intégrité des fichiers du jeu dans Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Les fichiers du jeu ont changé pendant leur enregistrement. Rien n’a été remplacé. Réessayez.",
+    "GENERATION_UNSUPPORTED_VERSION": "Cette version de Dark Souls Remastered n’est pas prise en charge par les randomizers. Vous pouvez tout de même restaurer les fichiers d’origine."
   },
   "problems": {
     "notJson": "Le texte n’est pas un préréglage valide (ce n’est pas du JSON lisible).",

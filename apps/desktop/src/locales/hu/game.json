@@ -13,9 +13,14 @@
     "cannotCheck": "Nem sikerült ellenőrizni a Dark Souls Remastered játékot. Indítsa újra a programot, majd próbálja újra.",
     "invalid": "Ez a mappa nem tűnik Dark Souls Remastered mappának.",
     "no-snapshot": "A Dark Souls Remastered ellenőrzése folyamatban van.",
-    "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
+    "version-changed": "A Dark Souls Remastered frissült. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd mentse el újra az eredeti fájlokat az „Eredeti játékfájlok” részben.",
     "interrupted": "A játék egy korábbi módosítása megszakadt. A javításhoz használja a „Visszaállítás az eredetire” gombot.",
-    "modified": "Néhány játékfájlt egy másik eszköz módosított. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd próbálja újra."
+    "modified": "Néhány játékfájlt egy másik eszköz módosított. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd próbálja újra.",
+    "needsRestorePoint": "Ezek a Dark Souls Remastered fájlok nem vethetők össze egy ismert eredetivel. Nyissa meg az „Eredeti játékfájlok” részt, hogy megerősítse őket, és mentsen egy visszaállítási pontot.",
+    "snapshotMismatch": "A mentett eredeti fájlok nem egyeznek az ismert eredeti játékkal. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd mentse el újra az eredeti fájlokat az „Eredeti játékfájlok” részben.",
+    "snapshotUnverified": "A mentett eredeti fájlokat még soha nem ellenőrizték. Nyissa meg az „Eredeti játékfájlok” részt, hogy ellenőrizze vagy megerősítse őket.",
+    "unsupportedVersion": "A Dark Souls Remastered ezt a verzióját a randomizálók nem támogatják. Az eredeti fájlokat továbbra is visszaállíthatja.",
+    "snapshotProblem": "Az eredeti fájlok mentése megszakadt. Indítsa újra a programot. Ha ez az üzenet továbbra is látható, mentse el újra az eredeti fájlokat az „Eredeti játékfájlok” részben."
   },
   "useCopy": "A másolat használata itt: {{path}}",
   "selectFolder": "Játékmappa kiválasztása",
@@ -31,5 +36,101 @@
     "readyNote": "Minden szükséges összetevő elérhető.",
     "attention": "A randomizálók figyelmet igényelnek",
     "retry": "Újrapróbálás"
+  },
+  "files": {
+    "title": "Eredeti játékfájlok",
+    "chip": {
+      "reference": "Referenciával ellenőrizve",
+      "user-confirmed": "Ön megerősítette",
+      "unverified": "Nem ellenőrzött",
+      "mismatch": "Nem egyezik",
+      "none": "Nincs visszaállítási pont",
+      "damaged": "A másolat sérült"
+    },
+    "check": "Fájlok ellenőrzése",
+    "checking": "A játékfájlok ellenőrzése...",
+    "restore": "Eredeti fájlok visszaállítása",
+    "verifySteam": "Ellenőrzés a Steamben",
+    "verifySteamNote": "Az ellenőrzés elindítása nem jelenti azt, hogy be is fejeződött. Ha a Steam végzett, nyomja meg a Fájlok ellenőrzése gombot.",
+    "steamOpenFailed": "A Steam nem indítható el. Használja az alábbi kézi lépéseket.",
+    "howTitle": "A fájlok ellenőrzése a Steamben",
+    "how1": "Zárja be a Dark Souls Remastered játékot.",
+    "how2": "A Steamben nyissa meg a Könyvtárat, kattintson jobb gombbal a Dark Souls: Remastered játékra, és válassza a Tulajdonságok menüpontot.",
+    "how3": "Nyissa meg a Telepített fájlok lapot, és kattintson a Játékfájlok épségének ellenőrzése gombra. Várja meg, amíg a Steam végez.",
+    "how4": "A Steam nem távolítja el a más modok által hozzáadott fájlokat. Az itt felsorolt felesleges fájlokat törölje kézzel.",
+    "how5": "Térjen vissza ide, nyomja meg a Fájlok ellenőrzése gombot, és szükség esetén mentse el újra az eredeti fájlokat.",
+    "recreate": "Eredeti fájlok mentése újra...",
+    "row": {
+      "state": "Játékfájlok",
+      "installed": "Telepített játék",
+      "restorePoint": "Visszaállítási pont",
+      "source": "Ellenőrzés",
+      "integrity": "Mentett másolat",
+      "files": "Fájlok",
+      "size": "Méret",
+      "version": "Verzió",
+      "randomizers": "Randomizálók"
+    },
+    "recognition": {
+      "known": "Ismert eredeti (referencia: {{id}})",
+      "known-modified": "Ismert verzió módosított fájlokkal (referencia: {{id}})",
+      "partial": "A játékadatok eredetiek, a futtatható fájl nem ismert",
+      "new-build": "Újabb verzió, amelyet ez a program nem ismer",
+      "unknown": "Olyan verzió, amelyet ez a program nem ismer"
+    },
+    "buildId": "Steam Build ID: {{id}}",
+    "buildUnknown": "A Steam Build ID nem érhető el",
+    "referenceId": "Referencia: {{id}}",
+    "noRestorePoint": "Még nincs mentett visszaállítási pont",
+    "created": "Mentve: {{date}}",
+    "level": {
+      "reference": "Referenciával ellenőrizve: a fájlok megegyeznek egy ismert eredeti játékkal, amelyet ez a program ellenőrzött.",
+      "user-confirmed": "Ön megerősítette: Ön nyilvánította eredetinek ezeket a fájlokat. Ezt semmilyen független ellenőrzés nem igazolja.",
+      "unverified": "Nem ellenőrzött: egy korábbi verzió mentette, az eredetük nem erősíthető meg."
+    },
+    "mismatchNote": "A mentett fájlok nem egyeznek az ismert eredeti játékkal.",
+    "integrity": {
+      "intact": "Ép",
+      "damaged": "Sérült, fájlok: {{count}}"
+    },
+    "counts": "egyező: {{matching}}, eltérő: {{differing}}, hiányzó: {{missing}}, felesleges: {{extra}}",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Ugyanaz a verzió, mint a visszaállítási pontnál",
+      "different": "A játék a visszaállítási pont mentése óta megváltozott",
+      "unknown": "Nem hasonlítható össze"
+    },
+    "randomizers": {
+      "supported": "Támogatott",
+      "unsupported": "Ehhez a verzióhoz nem támogatott"
+    },
+    "fix": {
+      "title": "Javítandó fájlok",
+      "note": "A Steam nem távolítja el a más eszközök által hozzáadott fájlokat. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd az itt felsorolt felesleges fájlokat törölje kézzel. A program soha nem törli őket.",
+      "changed": "Módosított",
+      "missing": "Hiányzó",
+      "extra": "Felesleges"
+    },
+    "blocked": {
+      "known-modified": "Ezek a fájlok eltérnek az ismert eredetitől. Először ellenőrizze a játékfájlok épségét a Steam kliensben.",
+      "active-world": "Egy randomizált világ van alkalmazva. Először állítsa vissza az eredeti játékot.",
+      "legacy-artifacts": "Más eszközök biztonsági mentéseit vagy ideiglenes fájljait találtuk. Először ellenőrizze a játékfájlok épségét a Steam kliensben, és törölje őket.",
+      "snapshot-problem": "Egy korábbi mentés megszakadt. Először indítsa újra a programot.",
+      "invalid": "Ez a mappa nem teljes Dark Souls Remastered telepítés."
+    },
+    "dialog": {
+      "title": "Újra elmenti az eredeti fájlokat?",
+      "reference": "A játékfájlok megegyeznek egy ismert eredeti verzióval. Ezek lesznek az új visszaállítási pont. A korábbi visszaállítási pontot a program egyszer megőrzi. A világai, előbeállításai és seedkódjai érintetlenek maradnak.",
+      "confirmation": "Ezek a fájlok nem vethetők össze egy ismert eredetivel, ezért a program nem tudja megállapítani, hogy eredetiek-e. Csak akkor lesznek az új visszaállítási pont, ha megerősíti őket. A világai, előbeállításai és seedkódjai érintetlenek maradnak. Ettől a randomizálók még nem fognak támogatni egy ismeretlen verziót.",
+      "checks": "A program ellenőrzi:",
+      "closed": "A Dark Souls Remastered be van zárva",
+      "noWorld": "Egyetlen randomizált világ sincs alkalmazva",
+      "clean": "Nincsenek más eszközök biztonsági mentésfájljai",
+      "agree": "Megerősítem, hogy ezek a fájlok eredetiek: friss telepítés vagy Steam-ellenőrzés, modok és más randomizálók nélkül.",
+      "save": "Mentés",
+      "saving": "Mentés...",
+      "cancel": "Mégse"
+    },
+    "saved": "Az eredeti fájlok elmentve."
   }
 }

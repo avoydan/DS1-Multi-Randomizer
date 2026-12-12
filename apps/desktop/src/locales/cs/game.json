@@ -13,9 +13,14 @@
     "cannotCheck": "Hru Dark Souls Remastered se nepodařilo zkontrolovat. Restartujte aplikaci a zkuste to znovu.",
     "invalid": "Tato složka nevypadá jako hra Dark Souls Remastered.",
     "no-snapshot": "Hra Dark Souls Remastered se právě kontroluje.",
-    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
+    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Ověřte integritu souborů hry v aplikaci Steam a poté znovu uložte původní soubory v části „Původní soubory hry“.",
     "interrupted": "Předchozí změna hry byla přerušena. Opravíte ji tlačítkem „Obnovit původní hru“.",
-    "modified": "Některé herní soubory změnil jiný nástroj. Ověřte integritu souborů hry v aplikaci Steam a zkuste to znovu."
+    "modified": "Některé herní soubory změnil jiný nástroj. Ověřte integritu souborů hry v aplikaci Steam a zkuste to znovu.",
+    "needsRestorePoint": "Tyto soubory hry Dark Souls Remastered nelze porovnat se známým originálem. Otevřete část „Původní soubory hry“, potvrďte je a uložte bod obnovení.",
+    "snapshotMismatch": "Uložené původní soubory neodpovídají známé původní hře. Ověřte integritu souborů hry v aplikaci Steam a poté znovu uložte původní soubory v části „Původní soubory hry“.",
+    "snapshotUnverified": "Uložené původní soubory nebyly nikdy ověřeny. Otevřete část „Původní soubory hry“, kde je můžete ověřit nebo potvrdit.",
+    "unsupportedVersion": "Tato verze hry Dark Souls Remastered není randomizéry podporována. Původní soubory můžete stále obnovit.",
+    "snapshotProblem": "Ukládání původních souborů bylo přerušeno. Restartujte aplikaci. Pokud tato zpráva zůstane, uložte původní soubory znovu v části „Původní soubory hry“."
   },
   "useCopy": "Použít kopii ve složce {{path}}",
   "selectFolder": "Vybrat složku hry",
@@ -31,5 +36,101 @@
     "readyNote": "Všechny potřebné součásti jsou k dispozici.",
     "attention": "Randomizéry vyžadují pozornost",
     "retry": "Zkusit znovu"
+  },
+  "files": {
+    "title": "Původní soubory hry",
+    "chip": {
+      "reference": "Ověřeno podle reference",
+      "user-confirmed": "Potvrzeno vámi",
+      "unverified": "Neověřeno",
+      "mismatch": "Neodpovídá",
+      "none": "Žádný bod obnovení",
+      "damaged": "Kopie je poškozená"
+    },
+    "check": "Zkontrolovat soubory",
+    "checking": "Kontrola souborů hry...",
+    "restore": "Obnovit původní soubory",
+    "verifySteam": "Ověřit ve Steamu",
+    "verifySteamNote": "Spuštění ověření nepotvrzuje, že skončilo. Až Steam dokončí práci, stiskněte Zkontrolovat soubory.",
+    "steamOpenFailed": "Steam se nepodařilo spustit. Použijte ruční postup níže.",
+    "howTitle": "Jak ověřit soubory ve Steamu",
+    "how1": "Zavřete hru Dark Souls Remastered.",
+    "how2": "Ve Steamu otevřete Knihovnu, klikněte pravým tlačítkem na Dark Souls: Remastered a vyberte Vlastnosti.",
+    "how3": "Otevřete Nainstalované soubory a klikněte na Ověřit integritu herních souborů. Počkejte, až Steam skončí.",
+    "how4": "Steam neodstraňuje soubory, které přidaly jiné mody. Zbytečné soubory uvedené zde smažte ručně.",
+    "how5": "Vraťte se sem, stiskněte Zkontrolovat soubory a podle potřeby znovu uložte původní soubory.",
+    "recreate": "Znovu uložit původní soubory...",
+    "row": {
+      "state": "Soubory hry",
+      "installed": "Nainstalovaná hra",
+      "restorePoint": "Bod obnovení",
+      "source": "Ověření",
+      "integrity": "Uložená kopie",
+      "files": "Soubory",
+      "size": "Velikost",
+      "version": "Verze",
+      "randomizers": "Randomizéry"
+    },
+    "recognition": {
+      "known": "Známý originál (reference {{id}})",
+      "known-modified": "Známá verze se změněnými soubory (reference {{id}})",
+      "partial": "Herní data jsou původní, spustitelný soubor není známý",
+      "new-build": "Novější verze, kterou tato aplikace nezná",
+      "unknown": "Verze, kterou tato aplikace nezná"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID není k dispozici",
+    "referenceId": "Reference {{id}}",
+    "noRestorePoint": "Zatím není uložen žádný bod obnovení",
+    "created": "Uloženo {{date}}",
+    "level": {
+      "reference": "Ověřeno podle reference: soubory se shodují se známou původní hrou, kterou tato aplikace zkontrolovala.",
+      "user-confirmed": "Potvrzeno vámi: prohlásili jste tyto soubory za původní. Nic nezávislého to nedokazuje.",
+      "unverified": "Neověřeno: uloženo dřívější verzí, jejich původ nelze potvrdit."
+    },
+    "mismatchNote": "Uložené soubory neodpovídají známé původní hře.",
+    "integrity": {
+      "intact": "Neporušená",
+      "damaged": "Poškozená, souborů: {{count}}"
+    },
+    "counts": "shodných: {{matching}}, odlišných: {{differing}}, chybějících: {{missing}}, nadbytečných: {{extra}}",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Stejná verze jako u bodu obnovení",
+      "different": "Hra se od uložení bodu obnovení změnila",
+      "unknown": "Nelze porovnat"
+    },
+    "randomizers": {
+      "supported": "Podporováno",
+      "unsupported": "Pro tuto verzi nepodporováno"
+    },
+    "fix": {
+      "title": "Soubory k opravě",
+      "note": "Steam neodstraňuje soubory, které přidaly jiné nástroje. Ověřte integritu souborů hry v aplikaci Steam a poté ručně smažte nadbytečné soubory uvedené zde. Aplikace je nikdy nemaže.",
+      "changed": "Změněné",
+      "missing": "Chybějící",
+      "extra": "Nadbytečné"
+    },
+    "blocked": {
+      "known-modified": "Tyto soubory se liší od známého originálu. Nejprve ověřte integritu souborů hry v aplikaci Steam.",
+      "active-world": "Je použit randomizovaný svět. Nejprve obnovte původní hru.",
+      "legacy-artifacts": "Byly nalezeny záložní nebo dočasné soubory jiných nástrojů. Nejprve ověřte integritu souborů hry v aplikaci Steam a smažte je.",
+      "snapshot-problem": "Předchozí ukládání bylo přerušeno. Nejprve restartujte aplikaci.",
+      "invalid": "Tato složka není úplnou instalací hry Dark Souls Remastered."
+    },
+    "dialog": {
+      "title": "Znovu uložit původní soubory?",
+      "reference": "Soubory hry odpovídají známé původní verzi. Stanou se novým bodem obnovení. Předchozí bod obnovení se jednou ponechá. Vaše světy, předvolby a kódy seedu zůstanou nedotčeny.",
+      "confirmation": "Tyto soubory nelze porovnat se známým originálem, takže aplikace nedokáže posoudit, zda jsou původní. Novým bodem obnovení se stanou, jen když je potvrdíte. Vaše světy, předvolby a kódy seedu zůstanou nedotčeny. Randomizéry tím nezískají podporu pro neznámou verzi.",
+      "checks": "Aplikace kontroluje:",
+      "closed": "Hra Dark Souls Remastered je zavřená",
+      "noWorld": "Není použit žádný randomizovaný svět",
+      "clean": "Žádné záložní soubory jiných nástrojů",
+      "agree": "Potvrzuji, že tyto soubory jsou původní: čistá instalace nebo ověření ve Steamu, bez modů a jiných randomizérů.",
+      "save": "Uložit",
+      "saving": "Ukládání...",
+      "cancel": "Zrušit"
+    },
+    "saved": "Původní soubory byly uloženy."
   }
 }

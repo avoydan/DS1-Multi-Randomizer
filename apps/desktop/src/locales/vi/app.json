@@ -24,7 +24,7 @@
     "vanilla": "Game ở trạng thái gốc, sẵn sàng để ngẫu nhiên hóa.",
     "active": "Đang áp dụng một game đã ngẫu nhiên hóa. Hãy khôi phục game gốc trước khi tạo game ngẫu nhiên hóa mới.",
     "interrupted": "Một thay đổi trước đó đã bị gián đoạn. Nhấn “Khôi phục game gốc” để sửa chữa.",
-    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy khôi phục tệp game gốc, rồi thử lại.",
+    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi lưu lại các tệp gốc.",
     "modified": "Một số tệp game đã bị công cụ khác thay đổi. Trước tiên hãy kiểm tra lại dữ liệu trò chơi trong Steam.",
     "invalid": "Thư mục này không phải bản cài đặt Dark Souls Remastered.",
     "no-snapshot": "Đang kiểm tra game...",

@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "The fog randomizer stopped unexpectedly. Your game was not changed. Try again; if it keeps happening, switch off the fog randomizer.",
     "FOG_HOST_TIMEOUT": "The fog randomizer took too long and was stopped. Your game was not changed. Try again, or try another seed.",
     "FOG_MERGE_CONFLICT": "The fog randomizer and the other randomization could not be combined for this seed. Your game was not changed. Try another seed.",
-    "FOG_DATA_MISSING": "The fog randomizer data is not ready yet. Wait until it has been prepared, or click Retry."
+    "FOG_DATA_MISSING": "The fog randomizer data is not ready yet. Wait until it has been prepared, or click Retry.",
+    "SNAPSHOT_MISMATCH": "The saved original files do not match the known original game. Verify the game files in Steam, then save the original files again.",
+    "SNAPSHOT_UNVERIFIED": "The saved original files were never verified. Open Original game files to verify or confirm them.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "These game files cannot be checked against a known original. Confirm that they are original to save them.",
+    "SNAPSHOT_INCONSISTENT": "Saving the original files was interrupted and could not be completed. Restart the application. If this stays, save the original files again.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Saving the original files was interrupted. It is completed automatically the next time the game is checked.",
+    "ACTIVE_WORLD_PRESENT": "A randomized world is applied to the game. Restore the original game first.",
+    "GAME_STATE_AMBIGUOUS": "Only some files of an applied world are in the game. Restore the original game or verify the game files in Steam first.",
+    "GAME_CHANGED_DURING_SAVE": "The game files changed while they were being saved. Nothing was replaced. Try again.",
+    "GENERATION_UNSUPPORTED_VERSION": "This version of Dark Souls Remastered is not supported by the randomizers. You can still restore the original files."
   },
   "problems": {
     "notJson": "The text is not a valid preset (it is not readable JSON).",

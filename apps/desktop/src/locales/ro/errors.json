@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Randomizerul de ceață s-a oprit neașteptat. Jocul tău nu a fost modificat. Încearcă din nou; dacă problema se repetă, dezactivează randomizerul de ceață.",
     "FOG_HOST_TIMEOUT": "Randomizerul de ceață a durat prea mult și a fost oprit. Jocul tău nu a fost modificat. Încearcă din nou sau încearcă alt seed.",
     "FOG_MERGE_CONFLICT": "Randomizerul de ceață și cealaltă randomizare nu au putut fi combinate pentru acest seed. Jocul tău nu a fost modificat. Încearcă alt seed.",
-    "FOG_DATA_MISSING": "Datele randomizerului de ceață nu sunt încă gata. Așteaptă până când sunt pregătite sau apasă „Reîncearcă”."
+    "FOG_DATA_MISSING": "Datele randomizerului de ceață nu sunt încă gata. Așteaptă până când sunt pregătite sau apasă „Reîncearcă”.",
+    "SNAPSHOT_MISMATCH": "Fișierele originale salvate nu se potrivesc cu jocul original cunoscut. Verifică integritatea fișierelor jocului în Steam, apoi salvează din nou fișierele originale.",
+    "SNAPSHOT_UNVERIFIED": "Fișierele originale salvate nu au fost niciodată verificate. Deschide secțiunea „Fișiere originale ale jocului” ca să le verifici sau să le confirmi.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Aceste fișiere ale jocului nu pot fi comparate cu un original cunoscut. Confirmă că sunt originale ca să le salvezi.",
+    "SNAPSHOT_INCONSISTENT": "Salvarea fișierelor originale a fost întreruptă și nu a putut fi finalizată. Repornește aplicația. Dacă problema persistă, salvează din nou fișierele originale.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Salvarea fișierelor originale a fost întreruptă. Va fi finalizată automat la următoarea verificare a jocului.",
+    "ACTIVE_WORLD_PRESENT": "În joc este aplicată o lume randomizată. Mai întâi restaurează jocul original.",
+    "GAME_STATE_AMBIGUOUS": "În joc se află doar o parte din fișierele unei lumi aplicate. Mai întâi restaurează jocul original sau verifică integritatea fișierelor jocului în Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Fișierele jocului s-au schimbat în timpul salvării. Nu a fost înlocuit nimic. Încearcă din nou.",
+    "GENERATION_UNSUPPORTED_VERSION": "Această versiune de Dark Souls Remastered nu este acceptată de randomizere. Poți restaura în continuare fișierele originale."
   },
   "problems": {
     "notJson": "Textul nu este o presetare validă (nu este JSON care se poate citi).",

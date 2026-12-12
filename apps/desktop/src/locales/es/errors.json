@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "El randomizer de niebla se detuvo de forma inesperada. Tu juego no se modificó. Inténtalo de nuevo; si sigue ocurriendo, desactiva “Aleatorización de conexiones y niebla”.",
     "FOG_HOST_TIMEOUT": "El randomizer de niebla tardó demasiado y se detuvo. Tu juego no se modificó. Inténtalo de nuevo o prueba con otra semilla.",
     "FOG_MERGE_CONFLICT": "No se pudieron combinar el randomizer de niebla y la otra aleatorización para esta semilla. Tu juego no se modificó. Prueba con otra semilla.",
-    "FOG_DATA_MISSING": "Los datos del randomizer de niebla aún no están listos. Espera a que se preparen o haz clic en “Reintentar”."
+    "FOG_DATA_MISSING": "Los datos del randomizer de niebla aún no están listos. Espera a que se preparen o haz clic en “Reintentar”.",
+    "SNAPSHOT_MISMATCH": "Los archivos originales guardados no coinciden con el juego original conocido. Verifica la integridad de los archivos del juego en Steam y vuelve a guardar los archivos originales.",
+    "SNAPSHOT_UNVERIFIED": "Los archivos originales guardados nunca se verificaron. Abre Archivos originales del juego para verificarlos o confirmarlos.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Estos archivos del juego no se pueden comprobar con un original conocido. Confirma que son originales para guardarlos.",
+    "SNAPSHOT_INCONSISTENT": "Se interrumpió el guardado de los archivos originales y no se pudo completar. Reinicia la aplicación. Si sigue igual, vuelve a guardar los archivos originales.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Se interrumpió el guardado de los archivos originales. Se completará automáticamente la próxima vez que se compruebe el juego.",
+    "ACTIVE_WORLD_PRESENT": "Hay un mundo aleatorizado aplicado al juego. Primero restaura el juego original.",
+    "GAME_STATE_AMBIGUOUS": "En el juego solo hay algunos archivos de un mundo aplicado. Primero restaura el juego original o verifica la integridad de los archivos del juego en Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Los archivos del juego cambiaron mientras se guardaban. No se reemplazó nada. Inténtalo de nuevo.",
+    "GENERATION_UNSUPPORTED_VERSION": "Los randomizers no admiten esta versión de Dark Souls Remastered. Aun así, puedes restaurar los archivos originales."
   },
   "problems": {
     "notJson": "El texto no es un preset válido (no es un JSON legible).",

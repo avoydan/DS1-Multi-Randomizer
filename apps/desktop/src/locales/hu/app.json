@@ -24,7 +24,7 @@
     "vanilla": "A játék eredeti állapotú, és készen áll a randomizálásra.",
     "active": "Egy randomizált játék aktiválva van. Új létrehozása előtt állítsa vissza az eredeti játékot.",
     "interrupted": "Egy korábbi módosítás megszakadt. A javításhoz kattintson a „Visszaállítás az eredetire” gombra.",
-    "version-changed": "A Dark Souls Remastered frissült. Állítsa vissza az eredeti játékfájlokat, majd próbálja újra.",
+    "version-changed": "A Dark Souls Remastered frissült. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd mentse el újra az eredeti fájlokat.",
     "modified": "Néhány játékfájlt egy másik eszköz módosított. Először ellenőrizze a játékfájlok épségét a Steam kliensben.",
     "invalid": "Ez a mappa nem Dark Souls Remastered telepítés.",
     "no-snapshot": "A játék ellenőrzése…",

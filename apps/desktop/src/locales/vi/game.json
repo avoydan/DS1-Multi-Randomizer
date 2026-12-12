@@ -13,9 +13,14 @@
     "cannotCheck": "Không thể kiểm tra Dark Souls Remastered. Hãy khởi động lại ứng dụng rồi thử lại.",
     "invalid": "Thư mục này không giống Dark Souls Remastered.",
     "no-snapshot": "Đang kiểm tra Dark Souls Remastered.",
-    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy khôi phục tệp game gốc, rồi thử lại.",
+    "version-changed": "Dark Souls Remastered đã được cập nhật. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi lưu lại các tệp gốc trong “Tệp game gốc”.",
     "interrupted": "Một thay đổi trước đó đối với game đã bị gián đoạn. Dùng “Khôi phục game gốc” để sửa chữa.",
-    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi thử lại."
+    "modified": "Một số tệp game đã bị công cụ khác thay đổi. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi thử lại.",
+    "needsRestorePoint": "Không thể đối chiếu các tệp Dark Souls Remastered này với bản gốc đã biết. Hãy mở “Tệp game gốc” để xác nhận chúng và lưu một điểm khôi phục.",
+    "snapshotMismatch": "Các tệp gốc đã lưu không khớp với game gốc đã biết. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi lưu lại các tệp gốc trong “Tệp game gốc”.",
+    "snapshotUnverified": "Các tệp gốc đã lưu chưa từng được xác minh. Hãy mở “Tệp game gốc” để xác minh hoặc xác nhận.",
+    "unsupportedVersion": "Các randomizer không hỗ trợ phiên bản Dark Souls Remastered này. Bạn vẫn có thể khôi phục các tệp gốc.",
+    "snapshotProblem": "Việc lưu các tệp gốc đã bị gián đoạn. Hãy khởi động lại ứng dụng. Nếu thông báo này vẫn còn, hãy lưu lại các tệp gốc trong “Tệp game gốc”."
   },
   "useCopy": "Dùng bản trong {{path}}",
   "selectFolder": "Chọn thư mục game",
@@ -31,5 +36,101 @@
     "readyNote": "Tất cả thành phần cần thiết đều khả dụng.",
     "attention": "Các randomizer cần được chú ý",
     "retry": "Thử lại"
+  },
+  "files": {
+    "title": "Tệp game gốc",
+    "chip": {
+      "reference": "Đã đối chiếu tham chiếu",
+      "user-confirmed": "Bạn đã xác nhận",
+      "unverified": "Chưa xác minh",
+      "mismatch": "Không khớp",
+      "none": "Chưa có điểm khôi phục",
+      "damaged": "Bản sao bị hỏng"
+    },
+    "check": "Kiểm tra tệp",
+    "checking": "Đang kiểm tra các tệp game...",
+    "restore": "Khôi phục tệp gốc",
+    "verifySteam": "Kiểm tra trong Steam",
+    "verifySteamNote": "Việc bắt đầu kiểm tra không xác nhận rằng quá trình đã hoàn tất. Khi Steam xong, hãy nhấn “Kiểm tra tệp”.",
+    "steamOpenFailed": "Không thể khởi động Steam. Hãy làm theo các bước thủ công bên dưới.",
+    "howTitle": "Cách kiểm tra các tệp trong Steam",
+    "how1": "Đóng Dark Souls Remastered.",
+    "how2": "Trong Steam, mở “Thư viện”, nhấp chuột phải vào Dark Souls: Remastered rồi chọn “Thuộc tính”.",
+    "how3": "Mở “Tệp đã cài đặt” rồi nhấp “Kiểm tra tính toàn vẹn của tệp game”. Hãy đợi đến khi Steam hoàn tất.",
+    "how4": "Steam không xóa các tệp do mod khác thêm vào. Hãy tự xóa các tệp thừa được liệt kê ở đây.",
+    "how5": "Quay lại đây, nhấn “Kiểm tra tệp” và nếu cần, hãy lưu lại các tệp gốc.",
+    "recreate": "Lưu lại các tệp gốc...",
+    "row": {
+      "state": "Tệp game",
+      "installed": "Game đã cài đặt",
+      "restorePoint": "Điểm khôi phục",
+      "source": "Xác minh",
+      "integrity": "Bản sao đã lưu",
+      "files": "Tệp",
+      "size": "Dung lượng",
+      "version": "Phiên bản",
+      "randomizers": "Randomizer"
+    },
+    "recognition": {
+      "known": "Bản gốc đã biết (tham chiếu {{id}})",
+      "known-modified": "Bản dựng đã biết nhưng có tệp bị thay đổi (tham chiếu {{id}})",
+      "partial": "Dữ liệu game là bản gốc, nhưng tệp thực thi không phải bản đã biết",
+      "new-build": "Bản dựng mới hơn mà ứng dụng này không biết",
+      "unknown": "Phiên bản mà ứng dụng này không biết"
+    },
+    "buildId": "ID bản dựng Steam {{id}}",
+    "buildUnknown": "Không có ID bản dựng Steam",
+    "referenceId": "Tham chiếu {{id}}",
+    "noRestorePoint": "Chưa lưu điểm khôi phục nào",
+    "created": "Đã lưu {{date}}",
+    "level": {
+      "reference": "Đã đối chiếu tham chiếu: các tệp trùng với game gốc đã biết mà ứng dụng này đã kiểm tra.",
+      "user-confirmed": "Bạn đã xác nhận: bạn tuyên bố các tệp này là bản gốc. Không có gì độc lập chứng minh điều đó.",
+      "unverified": "Chưa xác minh: được lưu bởi phiên bản cũ hơn, không thể xác nhận nguồn gốc."
+    },
+    "mismatchNote": "Các tệp đã lưu không khớp với game gốc đã biết.",
+    "integrity": {
+      "intact": "Nguyên vẹn",
+      "damaged": "Bị hỏng, số tệp: {{count}}"
+    },
+    "counts": "{{matching}} khớp, {{differing}} khác, {{missing}} thiếu, {{extra}} thừa",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Cùng phiên bản với điểm khôi phục",
+      "different": "Game đã thay đổi kể từ khi lưu điểm khôi phục",
+      "unknown": "Không thể so sánh"
+    },
+    "randomizers": {
+      "supported": "Được hỗ trợ",
+      "unsupported": "Không hỗ trợ cho phiên bản này"
+    },
+    "fix": {
+      "title": "Các tệp cần sửa",
+      "note": "Steam không xóa các tệp do công cụ khác thêm vào. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi tự xóa các tệp thừa được liệt kê ở đây. Ứng dụng không bao giờ xóa chúng.",
+      "changed": "Đã thay đổi",
+      "missing": "Thiếu",
+      "extra": "Thừa"
+    },
+    "blocked": {
+      "known-modified": "Các tệp này khác với bản gốc đã biết. Trước tiên hãy kiểm tra lại dữ liệu trò chơi trong Steam.",
+      "active-world": "Đang áp dụng một thế giới ngẫu nhiên hóa. Hãy khôi phục game gốc trước.",
+      "legacy-artifacts": "Tìm thấy tệp sao lưu hoặc tệp tạm của các công cụ khác. Hãy kiểm tra lại dữ liệu trò chơi trong Steam và xóa chúng trước.",
+      "snapshot-problem": "Lần lưu trước đã bị gián đoạn. Trước tiên hãy khởi động lại ứng dụng.",
+      "invalid": "Thư mục này không phải là bản cài đặt Dark Souls Remastered đầy đủ."
+    },
+    "dialog": {
+      "title": "Lưu lại các tệp gốc?",
+      "reference": "Các tệp game khớp với một bản dựng gốc đã biết. Chúng sẽ trở thành điểm khôi phục mới. Điểm khôi phục trước đó được giữ lại một lần. Thế giới, preset và mã seed của bạn không bị ảnh hưởng.",
+      "confirmation": "Không thể đối chiếu các tệp này với bản gốc đã biết, nên ứng dụng không thể biết chúng có phải bản gốc hay không. Chúng chỉ trở thành điểm khôi phục mới nếu bạn xác nhận. Thế giới, preset và mã seed của bạn không bị ảnh hưởng. Việc này không làm các randomizer hỗ trợ một phiên bản không xác định.",
+      "checks": "Ứng dụng kiểm tra:",
+      "closed": "Dark Souls Remastered đã đóng",
+      "noWorld": "Không có thế giới ngẫu nhiên hóa nào đang được áp dụng",
+      "clean": "Không có tệp sao lưu của công cụ khác",
+      "agree": "Tôi xác nhận các tệp này là bản gốc: cài đặt mới hoặc đã kiểm tra bằng Steam, không có mod hay randomizer nào khác.",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "cancel": "Hủy"
+    },
+    "saved": "Đã lưu các tệp gốc."
   }
 }

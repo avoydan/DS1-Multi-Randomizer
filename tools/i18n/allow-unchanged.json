@@ -15,7 +15,8 @@
       "diagnostics.field.installMode"
     ],
     "ro": [
-      "app.nav.transferNote"
+      "app.nav.transferNote",
+      "app.overlay.layoutVertical"
     ],
     "da": [
       "diagnostics.field.installMode"

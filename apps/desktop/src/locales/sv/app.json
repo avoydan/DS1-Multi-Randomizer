@@ -24,7 +24,7 @@
     "vanilla": "Spelet är i originalskick och redo att slumpas.",
     "active": "Ett slumpat spel används. Återställ originalspelet innan du skapar ett nytt.",
     "interrupted": "En tidigare ändring avbröts. Klicka på ”Återställ originalspelet” för att reparera.",
-    "version-changed": "Dark Souls Remastered har uppdaterats. Återställ spelets originalfiler och försök sedan igen.",
+    "version-changed": "Dark Souls Remastered har uppdaterats. Verifiera integriteten hos spelfiler i Steam och spara sedan originalfilerna igen.",
     "modified": "Vissa spelfiler har ändrats av ett annat verktyg. Verifiera integriteten hos spelfiler i Steam först.",
     "invalid": "Mappen är ingen installation av Dark Souls Remastered.",
     "no-snapshot": "Kontrollerar spelet…",

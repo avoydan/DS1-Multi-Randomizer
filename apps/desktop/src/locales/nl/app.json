@@ -24,7 +24,7 @@
     "vanilla": "Het spel is origineel en klaar om te worden gerandomiseerd.",
     "active": "Er is een gerandomiseerd spel toegepast. Herstel het originele spel voordat een nieuw gerandomiseerd spel wordt gemaakt.",
     "interrupted": "Een eerdere wijziging is onderbroken. Klik op “Origineel spel herstellen” om dit te repareren.",
-    "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
+    "version-changed": "Dark Souls Remastered is bijgewerkt. Controleer de integriteit van de spelbestanden in Steam en sla daarna de originele bestanden opnieuw op.",
     "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Controleer eerst de integriteit van de spelbestanden in Steam.",
     "invalid": "Deze map is geen installatie van Dark Souls Remastered.",
     "no-snapshot": "Het spel wordt gecontroleerd…",

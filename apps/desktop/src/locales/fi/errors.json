@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Sumun randomizer pysähtyi odottamatta. Peliä ei muutettu. Yritä uudelleen; jos ongelma toistuu, kytke pois päältä ”Siirtymien ja sumun satunnaistus”.",
     "FOG_HOST_TIMEOUT": "Sumun randomizer kesti liian kauan ja se pysäytettiin. Peliä ei muutettu. Yritä uudelleen tai kokeile toista siementä.",
     "FOG_MERGE_CONFLICT": "Sumun randomizeria ja muuta satunnaistusta ei voitu yhdistää tälle siemenelle. Peliä ei muutettu. Kokeile toista siementä.",
-    "FOG_DATA_MISSING": "Sumun randomizerin data ei ole vielä valmis. Odota, kunnes se on valmisteltu, tai napsauta ”Yritä uudelleen”."
+    "FOG_DATA_MISSING": "Sumun randomizerin data ei ole vielä valmis. Odota, kunnes se on valmisteltu, tai napsauta ”Yritä uudelleen”.",
+    "SNAPSHOT_MISMATCH": "Tallennetut alkuperäiset tiedostot eivät vastaa tunnettua alkuperäistä peliä. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja tallenna sitten alkuperäiset tiedostot uudelleen.",
+    "SNAPSHOT_UNVERIFIED": "Tallennettuja alkuperäisiä tiedostoja ei ole koskaan varmennettu. Avaa Alkuperäiset pelitiedostot varmentaaksesi tai vahvistaaksesi ne.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Näitä pelitiedostoja ei voi verrata tunnettuun alkuperäiseen. Vahvista, että ne ovat alkuperäisiä, jotta ne voidaan tallentaa.",
+    "SNAPSHOT_INCONSISTENT": "Alkuperäisten tiedostojen tallennus keskeytyi, eikä sitä voitu viimeistellä. Käynnistä ohjelma uudelleen. Jos ongelma pysyy, tallenna alkuperäiset tiedostot uudelleen.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Alkuperäisten tiedostojen tallennus keskeytyi. Se viimeistellään automaattisesti, kun peli tarkistetaan seuraavan kerran.",
+    "ACTIVE_WORLD_PRESENT": "Peliin on otettu käyttöön satunnaistettu maailma. Palauta ensin alkuperäinen peli.",
+    "GAME_STATE_AMBIGUOUS": "Pelissä on vain osa käyttöön otetun maailman tiedostoista. Palauta ensin alkuperäinen peli tai tarkista pelitiedostojen eheys Steam-ohjelmassa.",
+    "GAME_CHANGED_DURING_SAVE": "Pelitiedostot muuttuivat tallennuksen aikana. Mitään ei korvattu. Yritä uudelleen.",
+    "GENERATION_UNSUPPORTED_VERSION": "Randomizerit eivät tue tätä Dark Souls Remastered -versiota. Voit silti palauttaa alkuperäiset tiedostot."
   },
   "problems": {
     "notJson": "Teksti ei ole kelvollinen esiasetus (se ei ole luettavaa JSON-dataa).",

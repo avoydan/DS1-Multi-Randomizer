@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered nu a putut fi verificat. Repornește aplicația și încearcă din nou.",
     "invalid": "Acest folder nu pare să conțină Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered este în curs de verificare.",
-    "version-changed": "Dark Souls Remastered a fost actualizat. Restaurează fișierele originale ale jocului, apoi încearcă din nou.",
+    "version-changed": "Dark Souls Remastered a fost actualizat. Verifică integritatea fișierelor jocului în Steam, apoi salvează din nou fișierele originale în secțiunea „Fișiere originale ale jocului”.",
     "interrupted": "O modificare anterioară a jocului a fost întreruptă. Folosește „Restaurează jocul original” pentru a o repara.",
-    "modified": "Unele fișiere ale jocului au fost modificate de alt instrument. Verifică integritatea fișierelor jocului în Steam, apoi încearcă din nou."
+    "modified": "Unele fișiere ale jocului au fost modificate de alt instrument. Verifică integritatea fișierelor jocului în Steam, apoi încearcă din nou.",
+    "needsRestorePoint": "Aceste fișiere Dark Souls Remastered nu pot fi comparate cu un original cunoscut. Deschide secțiunea „Fișiere originale ale jocului” ca să le confirmi și să salvezi un punct de restaurare.",
+    "snapshotMismatch": "Fișierele originale salvate nu se potrivesc cu jocul original cunoscut. Verifică integritatea fișierelor jocului în Steam, apoi salvează din nou fișierele originale în secțiunea „Fișiere originale ale jocului”.",
+    "snapshotUnverified": "Fișierele originale salvate nu au fost niciodată verificate. Deschide secțiunea „Fișiere originale ale jocului” ca să le verifici sau să le confirmi.",
+    "unsupportedVersion": "Această versiune de Dark Souls Remastered nu este acceptată de randomizere. Poți restaura în continuare fișierele originale.",
+    "snapshotProblem": "Salvarea fișierelor originale a fost întreruptă. Repornește aplicația. Dacă mesajul rămâne, salvează din nou fișierele originale în secțiunea „Fișiere originale ale jocului”."
   },
   "useCopy": "Folosește copia din {{path}}",
   "selectFolder": "Selectează folderul jocului",
@@ -31,5 +36,101 @@
     "readyNote": "Toate componentele necesare sunt disponibile.",
     "attention": "Randomizerele necesită atenție",
     "retry": "Reîncearcă"
+  },
+  "files": {
+    "title": "Fișiere originale ale jocului",
+    "chip": {
+      "reference": "Verificat prin referință",
+      "user-confirmed": "Confirmat de tine",
+      "unverified": "Neverificat",
+      "mismatch": "Nu se potrivește",
+      "none": "Fără punct de restaurare",
+      "damaged": "Copie deteriorată"
+    },
+    "check": "Verifică fișierele",
+    "checking": "Se verifică fișierele jocului...",
+    "restore": "Restaurează fișierele originale",
+    "verifySteam": "Verifică în Steam",
+    "verifySteamNote": "Pornirea verificării nu confirmă că s-a terminat. Când Steam termină, apasă Verifică fișierele.",
+    "steamOpenFailed": "Steam nu a putut fi pornit. Folosește pașii manuali de mai jos.",
+    "howTitle": "Cum verifici fișierele în Steam",
+    "how1": "Închide Dark Souls Remastered.",
+    "how2": "În Steam, deschide Biblioteca, fă clic dreapta pe Dark Souls: Remastered și alege Proprietăți.",
+    "how3": "Deschide Fișiere instalate și fă clic pe Verifică integritatea fișierelor jocului. Așteaptă până când Steam termină.",
+    "how4": "Steam nu șterge fișierele adăugate de alte moduri. Șterge manual fișierele în plus afișate aici.",
+    "how5": "Revino aici, apasă Verifică fișierele și, dacă e nevoie, salvează din nou fișierele originale.",
+    "recreate": "Salvează din nou fișierele originale...",
+    "row": {
+      "state": "Fișierele jocului",
+      "installed": "Jocul instalat",
+      "restorePoint": "Punct de restaurare",
+      "source": "Verificare",
+      "integrity": "Copia salvată",
+      "files": "Fișiere",
+      "size": "Dimensiune",
+      "version": "Versiune",
+      "randomizers": "Randomizere"
+    },
+    "recognition": {
+      "known": "Original cunoscut (referință {{id}})",
+      "known-modified": "Versiune cunoscută, cu fișiere modificate (referință {{id}})",
+      "partial": "Datele jocului sunt originale, dar executabilul nu este cunoscut",
+      "new-build": "O versiune mai nouă, necunoscută acestei aplicații",
+      "unknown": "O versiune necunoscută acestei aplicații"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID indisponibil",
+    "referenceId": "Referință {{id}}",
+    "noRestorePoint": "Nu a fost salvat încă niciun punct de restaurare",
+    "created": "Salvat la {{date}}",
+    "level": {
+      "reference": "Verificat prin referință: fișierele sunt identice cu un joc original cunoscut, verificat de această aplicație.",
+      "user-confirmed": "Confirmat de tine: ai declarat că aceste fișiere sunt originale. Nimic independent nu dovedește acest lucru.",
+      "unverified": "Neverificat: salvate de o versiune anterioară, originea lor nu poate fi confirmată."
+    },
+    "mismatchNote": "Fișierele salvate nu se potrivesc cu jocul original cunoscut.",
+    "integrity": {
+      "intact": "Intactă",
+      "damaged": "Deteriorată, fișiere: {{count}}"
+    },
+    "counts": "potrivite: {{matching}}, diferite: {{differing}}, lipsă: {{missing}}, în plus: {{extra}}",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Aceeași versiune ca punctul de restaurare",
+      "different": "Jocul s-a schimbat de când a fost salvat punctul de restaurare",
+      "unknown": "Nu poate fi comparată"
+    },
+    "randomizers": {
+      "supported": "Acceptate",
+      "unsupported": "Neacceptate pentru această versiune"
+    },
+    "fix": {
+      "title": "Fișiere de remediat",
+      "note": "Steam nu șterge fișierele adăugate de alte instrumente. Verifică integritatea fișierelor jocului în Steam, apoi șterge manual fișierele în plus afișate aici. Aplicația nu le șterge niciodată.",
+      "changed": "Modificate",
+      "missing": "Lipsă",
+      "extra": "În plus"
+    },
+    "blocked": {
+      "known-modified": "Aceste fișiere diferă de originalul cunoscut. Mai întâi verifică integritatea fișierelor jocului în Steam.",
+      "active-world": "O lume randomizată este aplicată. Mai întâi restaurează jocul original.",
+      "legacy-artifacts": "Au fost găsite fișiere de rezervă sau temporare ale altor instrumente. Mai întâi verifică integritatea fișierelor jocului în Steam și șterge-le.",
+      "snapshot-problem": "O salvare anterioară a fost întreruptă. Mai întâi repornește aplicația.",
+      "invalid": "Acest folder nu este o instalare completă a jocului Dark Souls Remastered."
+    },
+    "dialog": {
+      "title": "Salvezi din nou fișierele originale?",
+      "reference": "Fișierele jocului corespund unei versiuni originale cunoscute. Ele devin noul punct de restaurare. Punctul de restaurare anterior este păstrat o singură dată. Lumile, presetările și codurile seed rămân neatinse.",
+      "confirmation": "Aceste fișiere nu pot fi comparate cu un original cunoscut, așa că aplicația nu poate spune dacă sunt originale. Ele devin noul punct de restaurare numai dacă le confirmi. Lumile, presetările și codurile seed rămân neatinse. Asta nu face ca randomizerele să accepte o versiune necunoscută.",
+      "checks": "Aplicația verifică:",
+      "closed": "Dark Souls Remastered este închis",
+      "noWorld": "Nu este aplicată nicio lume randomizată",
+      "clean": "Nu există fișiere de rezervă ale altor instrumente",
+      "agree": "Confirm că aceste fișiere sunt originale: o instalare nouă sau o verificare în Steam, fără moduri sau alte randomizere.",
+      "save": "Salvează",
+      "saving": "Se salvează...",
+      "cancel": "Anulează"
+    },
+    "saved": "Fișierele originale au fost salvate."
   }
 }

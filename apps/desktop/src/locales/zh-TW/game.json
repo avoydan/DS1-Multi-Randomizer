@@ -13,9 +13,14 @@
     "cannotCheck": "無法檢查Dark Souls Remastered。請重新啟動應用程式後再試一次。",
     "invalid": "此資料夾看起來不是Dark Souls Remastered。",
     "no-snapshot": "正在檢查Dark Souls Remastered。",
-    "version-changed": "Dark Souls Remastered已更新。請先還原原版遊戲檔案，然後再試一次。",
+    "version-changed": "Dark Souls Remastered已更新。請在Steam中驗證遊戲檔案的完整性，然後在「原版遊戲檔案」中重新儲存原版檔案。",
     "interrupted": "先前對遊戲的變更被中斷。請使用「還原原版遊戲」進行修復。",
-    "modified": "部分遊戲檔案已被其他工具變更。請在Steam中驗證遊戲檔案的完整性，然後再試一次。"
+    "modified": "部分遊戲檔案已被其他工具變更。請在Steam中驗證遊戲檔案的完整性，然後再試一次。",
+    "needsRestorePoint": "無法將這些Dark Souls Remastered檔案與已知的原版比對。請開啟「原版遊戲檔案」確認它們，並儲存一個還原點。",
+    "snapshotMismatch": "已儲存的原版檔案與已知的原版遊戲不一致。請在Steam中驗證遊戲檔案的完整性，然後在「原版遊戲檔案」中重新儲存原版檔案。",
+    "snapshotUnverified": "已儲存的原版檔案從未經過驗證。請開啟「原版遊戲檔案」進行驗證或確認。",
+    "unsupportedVersion": "隨機化工具不支援此版本的Dark Souls Remastered。你仍可還原原版檔案。",
+    "snapshotProblem": "儲存原版檔案的過程被中斷。請重新啟動應用程式。若此訊息仍然出現，請在「原版遊戲檔案」中重新儲存原版檔案。"
   },
   "useCopy": "使用{{path}}中的副本",
   "selectFolder": "選擇遊戲資料夾",
@@ -31,5 +36,101 @@
     "readyNote": "所有必要元件皆可使用。",
     "attention": "隨機化工具需要處理",
     "retry": "重試"
+  },
+  "files": {
+    "title": "原版遊戲檔案",
+    "chip": {
+      "reference": "已比對參考驗證",
+      "user-confirmed": "你已確認",
+      "unverified": "未驗證",
+      "mismatch": "不一致",
+      "none": "無還原點",
+      "damaged": "副本已損毀"
+    },
+    "check": "檢查檔案",
+    "checking": "正在檢查遊戲檔案…",
+    "restore": "還原原版檔案",
+    "verifySteam": "在Steam中驗證",
+    "verifySteamNote": "開始驗證並不代表驗證已完成。Steam完成後，請按「檢查檔案」。",
+    "steamOpenFailed": "無法啟動Steam。請依照下方的手動步驟操作。",
+    "howTitle": "如何在Steam中驗證檔案",
+    "how1": "關閉Dark Souls Remastered。",
+    "how2": "在Steam中開啟「收藏庫」，在Dark Souls: Remastered上按一下滑鼠右鍵，然後選擇「內容」。",
+    "how3": "開啟「已安裝檔案」，按一下「驗證遊戲檔案的完整性」。請等到Steam完成。",
+    "how4": "Steam不會刪除其他模組新增的檔案。請手動刪除此處列出的多餘檔案。",
+    "how5": "回到這裡，按「檢查檔案」，必要時再重新儲存原版檔案。",
+    "recreate": "重新儲存原版檔案…",
+    "row": {
+      "state": "遊戲檔案",
+      "installed": "已安裝的遊戲",
+      "restorePoint": "還原點",
+      "source": "驗證方式",
+      "integrity": "已儲存的副本",
+      "files": "檔案",
+      "size": "大小",
+      "version": "版本",
+      "randomizers": "隨機化工具"
+    },
+    "recognition": {
+      "known": "已知的原版（參考{{id}}）",
+      "known-modified": "已知的版本，但檔案已被變更（參考{{id}}）",
+      "partial": "遊戲資料為原版，但執行檔不是已知的版本",
+      "new-build": "此應用程式不認識的較新版本",
+      "unknown": "此應用程式不認識的版本"
+    },
+    "buildId": "Steam建置ID {{id}}",
+    "buildUnknown": "無法取得Steam建置ID",
+    "referenceId": "參考{{id}}",
+    "noRestorePoint": "尚未儲存還原點",
+    "created": "儲存於{{date}}",
+    "level": {
+      "reference": "已比對參考驗證：這些檔案與此應用程式比對過的已知原版遊戲一致。",
+      "user-confirmed": "你已確認：這些檔案是你自行宣告的原版，沒有任何獨立依據可以證明。",
+      "unverified": "未驗證：由較早的版本儲存，無法確認其來源。"
+    },
+    "mismatchNote": "已儲存的檔案與已知的原版遊戲不一致。",
+    "integrity": {
+      "intact": "完好",
+      "damaged": "已損毀，檔案數：{{count}}"
+    },
+    "counts": "{{matching}}個相符、{{differing}}個不同、{{missing}}個缺少、{{extra}}個多餘",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "與還原點的版本相同",
+      "different": "自儲存還原點後，遊戲已有變動",
+      "unknown": "無法比較"
+    },
+    "randomizers": {
+      "supported": "支援",
+      "unsupported": "此版本不支援"
+    },
+    "fix": {
+      "title": "需要修正的檔案",
+      "note": "Steam不會刪除其他工具新增的檔案。請先在Steam中驗證遊戲檔案的完整性，再手動刪除此處列出的多餘檔案。此應用程式絕不會刪除它們。",
+      "changed": "已變更",
+      "missing": "缺少",
+      "extra": "多餘"
+    },
+    "blocked": {
+      "known-modified": "這些檔案與已知的原版不同。請先在Steam中驗證遊戲檔案的完整性。",
+      "active-world": "已套用隨機化的世界。請先還原原版遊戲。",
+      "legacy-artifacts": "發現其他工具留下的備份或暫存檔案。請先在Steam中驗證遊戲檔案的完整性，並將它們刪除。",
+      "snapshot-problem": "先前的儲存被中斷。請先重新啟動應用程式。",
+      "invalid": "此資料夾不是完整的Dark Souls Remastered安裝。"
+    },
+    "dialog": {
+      "title": "重新儲存原版檔案？",
+      "reference": "遊戲檔案與已知的原版建置一致，它們將成為新的還原點。先前的還原點會保留一份。你的世界、預設集和種子碼不會受到影響。",
+      "confirmation": "無法將這些檔案與已知的原版比對，因此此應用程式無法判斷它們是否為原版。只有在你確認後，它們才會成為新的還原點。你的世界、預設集和種子碼不會受到影響。這不會讓隨機化工具支援未知的版本。",
+      "checks": "應用程式會檢查：",
+      "closed": "Dark Souls Remastered已關閉",
+      "noWorld": "沒有套用任何隨機化的世界",
+      "clean": "沒有其他工具的備份檔案",
+      "agree": "我確認這些檔案是原版：全新安裝或已透過Steam驗證，沒有任何模組或其他隨機化工具。",
+      "save": "儲存",
+      "saving": "正在儲存…",
+      "cancel": "取消"
+    },
+    "saved": "原版檔案已儲存。"
   }
 }

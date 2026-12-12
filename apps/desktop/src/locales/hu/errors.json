@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "A ködkapu-randomizáló váratlanul leállt. A játék nem módosult. Próbálja újra; ha ez ismétlődik, kapcsolja ki az „Átjárók és ködkapuk randomizálása” opciót.",
     "FOG_HOST_TIMEOUT": "A ködkapu-randomizáló túl sokáig tartott, ezért leállították. A játék nem módosult. Próbálja újra, esetleg másik seeddel.",
     "FOG_MERGE_CONFLICT": "A ködkapu-randomizáló és a másik randomizálás nem volt összeegyeztethető ehhez a seedhez. A játék nem módosult. Próbálja újra másik seeddel.",
-    "FOG_DATA_MISSING": "A ködkapu-randomizáló adatai még nem állnak készen. Várja meg, amíg előkészülnek, vagy kattintson az „Újrapróbálás” gombra."
+    "FOG_DATA_MISSING": "A ködkapu-randomizáló adatai még nem állnak készen. Várja meg, amíg előkészülnek, vagy kattintson az „Újrapróbálás” gombra.",
+    "SNAPSHOT_MISMATCH": "A mentett eredeti fájlok nem egyeznek az ismert eredeti játékkal. Ellenőrizze a játékfájlok épségét a Steam kliensben, majd mentse el újra az eredeti fájlokat.",
+    "SNAPSHOT_UNVERIFIED": "A mentett eredeti fájlokat még soha nem ellenőrizték. Nyissa meg az „Eredeti játékfájlok” részt, hogy ellenőrizze vagy megerősítse őket.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Ezek a játékfájlok nem vethetők össze egy ismert eredetivel. A mentéshez erősítse meg, hogy eredetiek.",
+    "SNAPSHOT_INCONSISTENT": "Az eredeti fájlok mentése megszakadt, és nem fejezhető be. Indítsa újra a programot. Ha a hiba továbbra is fennáll, mentse el újra az eredeti fájlokat.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Az eredeti fájlok mentése megszakadt. A játék következő ellenőrzésekor automatikusan befejeződik.",
+    "ACTIVE_WORLD_PRESENT": "A játékra egy randomizált világ van alkalmazva. Először állítsa vissza az eredeti játékot.",
+    "GAME_STATE_AMBIGUOUS": "Az alkalmazott világ fájljainak csak egy része van a játékban. Először állítsa vissza az eredeti játékot, vagy ellenőrizze a játékfájlok épségét a Steam kliensben.",
+    "GAME_CHANGED_DURING_SAVE": "A játékfájlok a mentés közben megváltoztak. Semmi sem lett lecserélve. Próbálja újra.",
+    "GENERATION_UNSUPPORTED_VERSION": "A Dark Souls Remastered ezt a verzióját a randomizálók nem támogatják. Az eredeti fájlokat továbbra is visszaállíthatja."
   },
   "problems": {
     "notJson": "A szöveg nem érvényes előbeállítás (nem olvasható JSON).",

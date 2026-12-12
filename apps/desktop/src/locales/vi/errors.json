@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Randomizer sương mù đã dừng đột ngột. Game không bị thay đổi. Hãy thử lại; nếu vẫn tiếp diễn, hãy tắt ngẫu nhiên hóa sương mù.",
     "FOG_HOST_TIMEOUT": "Randomizer sương mù chạy quá lâu nên đã bị dừng. Game không bị thay đổi. Hãy thử lại, hoặc thử seed khác.",
     "FOG_MERGE_CONFLICT": "Không thể kết hợp randomizer sương mù với phần ngẫu nhiên hóa còn lại cho seed này. Game không bị thay đổi. Hãy thử seed khác.",
-    "FOG_DATA_MISSING": "Dữ liệu của randomizer sương mù chưa sẵn sàng. Hãy đợi đến khi dữ liệu được chuẩn bị xong, hoặc nhấn “Thử lại”."
+    "FOG_DATA_MISSING": "Dữ liệu của randomizer sương mù chưa sẵn sàng. Hãy đợi đến khi dữ liệu được chuẩn bị xong, hoặc nhấn “Thử lại”.",
+    "SNAPSHOT_MISMATCH": "Các tệp gốc đã lưu không khớp với game gốc đã biết. Hãy kiểm tra lại dữ liệu trò chơi trong Steam, rồi lưu lại các tệp gốc.",
+    "SNAPSHOT_UNVERIFIED": "Các tệp gốc đã lưu chưa từng được xác minh. Hãy mở “Tệp game gốc” để xác minh hoặc xác nhận.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Không thể đối chiếu các tệp game này với bản gốc đã biết. Hãy xác nhận chúng là bản gốc để lưu.",
+    "SNAPSHOT_INCONSISTENT": "Việc lưu các tệp gốc đã bị gián đoạn và không thể hoàn tất. Hãy khởi động lại ứng dụng. Nếu vẫn như vậy, hãy lưu lại các tệp gốc.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Việc lưu các tệp gốc đã bị gián đoạn. Nó sẽ tự động hoàn tất vào lần kiểm tra game tiếp theo.",
+    "ACTIVE_WORLD_PRESENT": "Một thế giới ngẫu nhiên hóa đang được áp dụng vào game. Hãy khôi phục game gốc trước.",
+    "GAME_STATE_AMBIGUOUS": "Trong game chỉ có một số tệp của thế giới đã áp dụng. Hãy khôi phục game gốc hoặc kiểm tra lại dữ liệu trò chơi trong Steam trước.",
+    "GAME_CHANGED_DURING_SAVE": "Các tệp game đã thay đổi trong lúc đang lưu. Không có gì bị thay thế. Hãy thử lại.",
+    "GENERATION_UNSUPPORTED_VERSION": "Các randomizer không hỗ trợ phiên bản Dark Souls Remastered này. Bạn vẫn có thể khôi phục các tệp gốc."
   },
   "problems": {
     "notJson": "Văn bản này không phải preset hợp lệ (không phải JSON đọc được).",

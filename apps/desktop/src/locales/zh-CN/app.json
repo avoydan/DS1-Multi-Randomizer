@@ -24,7 +24,7 @@
     "vanilla": "游戏为原版，可以进行随机化。",
     "active": "已应用随机化游戏。创建新的世界前，请先还原原版游戏。",
     "interrupted": "上一次更改被中断。请点击“还原原版游戏”进行修复。",
-    "version-changed": "Dark Souls Remastered已更新。请先还原原版游戏文件，然后重试。",
+    "version-changed": "Dark Souls Remastered已更新。请在Steam中验证游戏文件的完整性，然后重新保存原版文件。",
     "modified": "部分游戏文件已被其他工具更改。请先在Steam中验证游戏文件完整性。",
     "invalid": "此文件夹不是Dark Souls Remastered的安装目录。",
     "no-snapshot": "正在检查游戏……",

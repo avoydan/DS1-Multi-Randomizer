@@ -13,9 +13,14 @@
     "cannotCheck": "Non è stato possibile controllare Dark Souls Remastered. Riavvia l’app e riprova.",
     "invalid": "Questa cartella non sembra Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered è in fase di controllo.",
-    "version-changed": "Dark Souls Remastered è stato aggiornato. Ripristina i file originali del gioco, poi riprova.",
+    "version-changed": "Dark Souls Remastered è stato aggiornato. Verifica l’integrità dei file di gioco su Steam, poi salva di nuovo i file originali in File originali del gioco.",
     "interrupted": "Una modifica precedente al gioco è stata interrotta. Usa “Ripristina gioco originale” per riparare il gioco.",
-    "modified": "Alcuni file del gioco sono stati modificati da un altro strumento. Verifica l’integrità dei file di gioco su Steam, poi riprova."
+    "modified": "Alcuni file del gioco sono stati modificati da un altro strumento. Verifica l’integrità dei file di gioco su Steam, poi riprova.",
+    "needsRestorePoint": "Questi file di Dark Souls Remastered non possono essere confrontati con un originale noto. Apri File originali del gioco per confermarli e salvare un punto di ripristino.",
+    "snapshotMismatch": "I file originali salvati non corrispondono al gioco originale noto. Verifica l’integrità dei file di gioco su Steam, poi salva di nuovo i file originali in File originali del gioco.",
+    "snapshotUnverified": "I file originali salvati non sono mai stati verificati. Apri File originali del gioco per verificarli o confermarli.",
+    "unsupportedVersion": "Questa versione di Dark Souls Remastered non è supportata dai randomizer. Puoi comunque ripristinare i file originali.",
+    "snapshotProblem": "Il salvataggio dei file originali è stato interrotto. Riavvia l’applicazione. Se questo messaggio persiste, salva di nuovo i file originali in File originali del gioco."
   },
   "useCopy": "Usa la copia in {{path}}",
   "selectFolder": "Seleziona la cartella del gioco",
@@ -31,5 +36,101 @@
     "readyNote": "Tutti i componenti necessari sono disponibili.",
     "attention": "I randomizer richiedono attenzione",
     "retry": "Riprova"
+  },
+  "files": {
+    "title": "File originali del gioco",
+    "chip": {
+      "reference": "Riferimento verificato",
+      "user-confirmed": "Confermato da te",
+      "unverified": "Non verificato",
+      "mismatch": "Non corrisponde",
+      "none": "Nessun punto di ripristino",
+      "damaged": "Copia danneggiata"
+    },
+    "check": "Controlla file",
+    "checking": "Controllo dei file di gioco…",
+    "restore": "Ripristina file originali",
+    "verifySteam": "Verifica su Steam",
+    "verifySteamNote": "Avviare la verifica non conferma che sia terminata. Quando Steam ha finito, premi Controlla file.",
+    "steamOpenFailed": "Non è stato possibile avviare Steam. Segui i passaggi manuali qui sotto.",
+    "howTitle": "Come verificare i file su Steam",
+    "how1": "Chiudi Dark Souls Remastered.",
+    "how2": "In Steam apri la Libreria, fai clic con il pulsante destro su Dark Souls: Remastered e scegli Proprietà.",
+    "how3": "Apri File installati e clicca su Verifica l’integrità dei file di gioco. Attendi che Steam abbia finito.",
+    "how4": "Steam non rimuove i file aggiunti da altre mod. Elimina a mano i file in più elencati qui.",
+    "how5": "Torna qui, premi Controlla file e, se serve, salva di nuovo i file originali.",
+    "recreate": "Salva di nuovo i file originali…",
+    "row": {
+      "state": "File di gioco",
+      "installed": "Gioco installato",
+      "restorePoint": "Punto di ripristino",
+      "source": "Verifica",
+      "integrity": "Copia salvata",
+      "files": "File",
+      "size": "Dimensione",
+      "version": "Versione",
+      "randomizers": "Randomizer"
+    },
+    "recognition": {
+      "known": "Originale noto (riferimento {{id}})",
+      "known-modified": "Una build nota con file modificati (riferimento {{id}})",
+      "partial": "I dati di gioco sono originali, ma l’eseguibile non è tra quelli noti",
+      "new-build": "Una build più recente che questa applicazione non conosce",
+      "unknown": "Una versione che questa applicazione non conosce"
+    },
+    "buildId": "ID build Steam {{id}}",
+    "buildUnknown": "ID build Steam non disponibile",
+    "referenceId": "Riferimento {{id}}",
+    "noRestorePoint": "Non è ancora stato salvato alcun punto di ripristino",
+    "created": "Salvato il {{date}}",
+    "level": {
+      "reference": "Riferimento verificato: i file coincidono con un gioco originale noto, controllato da questa applicazione.",
+      "user-confirmed": "Confermato da te: hai dichiarato che questi file sono originali. Nulla di indipendente lo dimostra.",
+      "unverified": "Non verificato: salvato da una versione precedente, la sua origine non può essere confermata."
+    },
+    "mismatchNote": "I file salvati non corrispondono al gioco originale noto.",
+    "integrity": {
+      "intact": "Integra",
+      "damaged": "Danneggiata, file: {{count}}"
+    },
+    "counts": "{{matching}} corrispondono, {{differing}} differiscono, {{missing}} mancano, {{extra}} in più",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Stessa versione del punto di ripristino",
+      "different": "Il gioco è cambiato da quando è stato salvato il punto di ripristino",
+      "unknown": "Impossibile confrontare"
+    },
+    "randomizers": {
+      "supported": "Supportato",
+      "unsupported": "Non supportato per questa versione"
+    },
+    "fix": {
+      "title": "File da correggere",
+      "note": "Steam non rimuove i file aggiunti da altri strumenti. Verifica i file su Steam, poi elimina a mano i file in più elencati qui. L’applicazione non li elimina mai.",
+      "changed": "Modificati",
+      "missing": "Mancanti",
+      "extra": "In più"
+    },
+    "blocked": {
+      "known-modified": "Questi file differiscono dall’originale noto. Prima verifica l’integrità dei file di gioco su Steam.",
+      "active-world": "È applicato un mondo randomizzato. Prima ripristina il gioco originale.",
+      "legacy-artifacts": "Sono stati trovati file di backup o temporanei di altri strumenti. Prima verifica l’integrità dei file di gioco su Steam ed eliminali.",
+      "snapshot-problem": "Un salvataggio precedente è stato interrotto. Prima riavvia l’applicazione.",
+      "invalid": "Questa cartella non è un’installazione completa di Dark Souls Remastered."
+    },
+    "dialog": {
+      "title": "Salvare di nuovo i file originali?",
+      "reference": "I file di gioco corrispondono a una build originale nota. Diventano il nuovo punto di ripristino. Il punto di ripristino precedente viene conservato una volta. I tuoi mondi, preset e codici seed non vengono toccati.",
+      "confirmation": "Questi file non possono essere confrontati con un originale noto, quindi l’applicazione non può stabilire se siano originali. Diventano il nuovo punto di ripristino solo se li confermi. I tuoi mondi, preset e codici seed non vengono toccati. Questo non fa sì che i randomizer supportino una versione sconosciuta.",
+      "checks": "L’applicazione controlla che:",
+      "closed": "Dark Souls Remastered sia chiuso",
+      "noWorld": "Non sia applicato alcun mondo randomizzato",
+      "clean": "Non ci siano file di backup di altri strumenti",
+      "agree": "Confermo che questi file sono originali: un’installazione pulita o una verifica di Steam, senza mod né altri randomizer.",
+      "save": "Salva",
+      "saving": "Salvataggio…",
+      "cancel": "Annulla"
+    },
+    "saved": "I file originali sono stati salvati."
   }
 }

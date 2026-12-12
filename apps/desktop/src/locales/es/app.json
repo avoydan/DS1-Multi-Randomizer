@@ -24,7 +24,7 @@
     "vanilla": "Tu juego está en su estado original y listo para aleatorizarse.",
     "active": "Hay un juego aleatorizado aplicado. Restaura el juego original antes de crear otro.",
     "interrupted": "Un cambio anterior se interrumpió. Haz clic en “Restaurar juego original” para repararlo.",
-    "version-changed": "Dark Souls Remastered se actualizó. Restaura los archivos originales del juego y vuelve a intentarlo.",
+    "version-changed": "Dark Souls Remastered se actualizó. Verifica la integridad de los archivos del juego en Steam y vuelve a guardar los archivos originales.",
     "modified": "Otra herramienta cambió algunos archivos del juego. Primero verifica la integridad de los archivos del juego en Steam.",
     "invalid": "Esta carpeta no es una instalación de Dark Souls Remastered.",
     "no-snapshot": "Comprobando tu juego…",

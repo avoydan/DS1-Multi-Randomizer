@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered kontrol edilemedi. Uygulamayı yeniden başlatıp tekrar deneyin.",
     "invalid": "Bu klasör bir Dark Souls Remastered kurulumuna benzemiyor.",
     "no-snapshot": "Dark Souls Remastered kontrol ediliyor.",
-    "version-changed": "Dark Souls Remastered güncellendi. Orijinal oyun dosyalarını geri yükleyin, ardından yeniden deneyin.",
+    "version-changed": "Dark Souls Remastered güncellendi. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından orijinal dosyaları “Orijinal oyun dosyaları” bölümünde yeniden kaydedin.",
     "interrupted": "Oyunda yapılan önceki bir değişiklik yarıda kaldı. Onarmak için “Orijinal oyunu geri yükle” düğmesini kullanın.",
-    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından yeniden deneyin."
+    "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından yeniden deneyin.",
+    "needsRestorePoint": "Bu Dark Souls Remastered dosyaları bilinen bir orijinalle karşılaştırılamıyor. Dosyaları onaylamak ve bir geri yükleme noktası kaydetmek için “Orijinal oyun dosyaları” bölümünü açın.",
+    "snapshotMismatch": "Kaydedilen orijinal dosyalar bilinen orijinal oyunla eşleşmiyor. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından orijinal dosyaları “Orijinal oyun dosyaları” bölümünde yeniden kaydedin.",
+    "snapshotUnverified": "Kaydedilen orijinal dosyalar hiç doğrulanmadı. Bunları doğrulamak veya onaylamak için “Orijinal oyun dosyaları” bölümünü açın.",
+    "unsupportedVersion": "Bu Dark Souls Remastered sürümü randomizer'lar tarafından desteklenmiyor. Orijinal dosyaları yine de geri yükleyebilirsiniz.",
+    "snapshotProblem": "Orijinal dosyaların kaydedilmesi yarıda kaldı. Uygulamayı yeniden başlatın. Bu mesaj kalırsa orijinal dosyaları “Orijinal oyun dosyaları” bölümünde yeniden kaydedin."
   },
   "useCopy": "Şuradaki kopyayı kullan: {{path}}",
   "selectFolder": "Oyun klasörünü seç",
@@ -31,5 +36,101 @@
     "readyNote": "Gerekli tüm bileşenler mevcut.",
     "attention": "Randomizer bileşenleri dikkat gerektiriyor",
     "retry": "Yeniden dene"
+  },
+  "files": {
+    "title": "Orijinal oyun dosyaları",
+    "chip": {
+      "reference": "Referansla doğrulandı",
+      "user-confirmed": "Siz onayladınız",
+      "unverified": "Doğrulanmamış",
+      "mismatch": "Eşleşmiyor",
+      "none": "Geri yükleme noktası yok",
+      "damaged": "Kopya hasarlı"
+    },
+    "check": "Dosyaları kontrol et",
+    "checking": "Oyun dosyaları kontrol ediliyor...",
+    "restore": "Orijinal dosyaları geri yükle",
+    "verifySteam": "Steam'de doğrula",
+    "verifySteamNote": "Doğrulamanın başlatılması işlemin tamamlandığı anlamına gelmez. Steam bitirdiğinde “Dosyaları kontrol et” düğmesine basın.",
+    "steamOpenFailed": "Steam başlatılamadı. Aşağıdaki manuel adımları kullanın.",
+    "howTitle": "Dosyalar Steam'de nasıl doğrulanır",
+    "how1": "Dark Souls Remastered oyununu kapatın.",
+    "how2": "Steam'de Kütüphane'yi açın, Dark Souls: Remastered üzerine sağ tıklayın ve Özellikler'i seçin.",
+    "how3": "Yüklü Dosyalar sekmesini açın ve Oyun dosyalarının bütünlüğünü doğrula düğmesine tıklayın. Steam bitirene kadar bekleyin.",
+    "how4": "Steam, diğer modların eklediği dosyaları silmez. Burada listelenen fazla dosyaları elle silin.",
+    "how5": "Buraya dönün, “Dosyaları kontrol et” düğmesine basın ve gerekirse orijinal dosyaları yeniden kaydedin.",
+    "recreate": "Orijinal dosyaları yeniden kaydet...",
+    "row": {
+      "state": "Oyun dosyaları",
+      "installed": "Yüklü oyun",
+      "restorePoint": "Geri yükleme noktası",
+      "source": "Doğrulama",
+      "integrity": "Kaydedilen kopya",
+      "files": "Dosyalar",
+      "size": "Boyut",
+      "version": "Sürüm",
+      "randomizers": "Randomizer'lar"
+    },
+    "recognition": {
+      "known": "Bilinen orijinal (referans {{id}})",
+      "known-modified": "Dosyaları değiştirilmiş bilinen bir sürüm (referans {{id}})",
+      "partial": "Oyun verileri orijinal, çalıştırılabilir dosya ise bilinen bir sürüm değil",
+      "new-build": "Bu uygulamanın tanımadığı daha yeni bir sürüm",
+      "unknown": "Bu uygulamanın tanımadığı bir sürüm"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID mevcut değil",
+    "referenceId": "Referans {{id}}",
+    "noRestorePoint": "Henüz kaydedilmiş bir geri yükleme noktası yok",
+    "created": "Kaydedildi: {{date}}",
+    "level": {
+      "reference": "Referansla doğrulandı: dosyalar, bu uygulamanın kontrol ettiği bilinen bir orijinal oyunla aynı.",
+      "user-confirmed": "Siz onayladınız: bu dosyaların orijinal olduğunu siz beyan ettiniz. Bunu bağımsız olarak kanıtlayan hiçbir şey yok.",
+      "unverified": "Doğrulanmamış: önceki bir sürüm tarafından kaydedildi, kaynağı doğrulanamıyor."
+    },
+    "mismatchNote": "Kaydedilen dosyalar bilinen orijinal oyunla eşleşmiyor.",
+    "integrity": {
+      "intact": "Sağlam",
+      "damaged": "Hasarlı, dosya sayısı: {{count}}"
+    },
+    "counts": "{{matching}} eşleşiyor, {{differing}} farklı, {{missing}} eksik, {{extra}} fazla",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Geri yükleme noktasıyla aynı sürüm",
+      "different": "Oyun, geri yükleme noktası kaydedildikten sonra değişti",
+      "unknown": "Karşılaştırılamıyor"
+    },
+    "randomizers": {
+      "supported": "Destekleniyor",
+      "unsupported": "Bu sürüm için desteklenmiyor"
+    },
+    "fix": {
+      "title": "Düzeltilecek dosyalar",
+      "note": "Steam, başka araçların eklediği dosyaları silmez. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından burada listelenen fazla dosyaları elle silin. Uygulama bu dosyaları asla silmez.",
+      "changed": "Değiştirilmiş",
+      "missing": "Eksik",
+      "extra": "Fazla"
+    },
+    "blocked": {
+      "known-modified": "Bu dosyalar bilinen orijinalden farklı. Önce oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın.",
+      "active-world": "Randomize edilmiş bir dünya uygulanmış durumda. Önce orijinal oyunu geri yükleyin.",
+      "legacy-artifacts": "Başka araçlara ait yedek veya geçici dosyalar bulundu. Önce oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın ve bu dosyaları silin.",
+      "snapshot-problem": "Önceki bir kaydetme işlemi yarıda kaldı. Önce uygulamayı yeniden başlatın.",
+      "invalid": "Bu klasör eksiksiz bir Dark Souls Remastered kurulumu değil."
+    },
+    "dialog": {
+      "title": "Orijinal dosyalar yeniden kaydedilsin mi?",
+      "reference": "Oyun dosyaları bilinen bir orijinal sürümle eşleşiyor. Bu dosyalar yeni geri yükleme noktası olacak. Önceki geri yükleme noktası bir kez saklanır. Dünyalarınıza, ön ayarlarınıza ve Seed kodlarınıza dokunulmaz.",
+      "confirmation": "Bu dosyalar bilinen bir orijinalle karşılaştırılamıyor; bu yüzden uygulama bunların orijinal olup olmadığını söyleyemez. Yalnızca siz onaylarsanız yeni geri yükleme noktası olacaklar. Dünyalarınıza, ön ayarlarınıza ve Seed kodlarınıza dokunulmaz. Bu işlem, randomizer'ların bilinmeyen bir sürümü desteklemesini sağlamaz.",
+      "checks": "Uygulama şunları kontrol eder:",
+      "closed": "Dark Souls Remastered kapalı",
+      "noWorld": "Randomize edilmiş hiçbir dünya uygulanmamış",
+      "clean": "Başka araçlara ait yedek dosya yok",
+      "agree": "Bu dosyaların orijinal olduğunu onaylıyorum: temiz bir kurulum veya Steam doğrulaması, mod ya da başka randomizer yok.",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor...",
+      "cancel": "İptal"
+    },
+    "saved": "Orijinal dosyalar kaydedildi."
   }
 }

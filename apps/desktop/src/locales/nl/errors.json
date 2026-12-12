@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "De mistrandomizer is onverwacht gestopt. Het spel is niet gewijzigd. Probeer het opnieuw; blijft het gebeuren, schakel dan de mistrandomizer uit.",
     "FOG_HOST_TIMEOUT": "De mistrandomizer deed er te lang over en is gestopt. Het spel is niet gewijzigd. Probeer het opnieuw, of probeer een andere seed.",
     "FOG_MERGE_CONFLICT": "De mistrandomizer en de andere randomisatie konden voor deze seed niet worden gecombineerd. Het spel is niet gewijzigd. Probeer een andere seed.",
-    "FOG_DATA_MISSING": "De gegevens van de mistrandomizer zijn nog niet klaar. Wacht tot ze zijn voorbereid, of klik op “Opnieuw proberen”."
+    "FOG_DATA_MISSING": "De gegevens van de mistrandomizer zijn nog niet klaar. Wacht tot ze zijn voorbereid, of klik op “Opnieuw proberen”.",
+    "SNAPSHOT_MISMATCH": "De opgeslagen originele bestanden komen niet overeen met het bekende originele spel. Controleer de integriteit van de spelbestanden in Steam en sla daarna de originele bestanden opnieuw op.",
+    "SNAPSHOT_UNVERIFIED": "De opgeslagen originele bestanden zijn nooit geverifieerd. Open Originele spelbestanden om ze te verifiëren of te bevestigen.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Deze spelbestanden kunnen niet met een bekend origineel worden vergeleken. Bevestig dat ze origineel zijn om ze op te slaan.",
+    "SNAPSHOT_INCONSISTENT": "Het opslaan van de originele bestanden is onderbroken en kon niet worden voltooid. Start de app opnieuw. Blijft dit zo, sla de originele bestanden dan opnieuw op.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Het opslaan van de originele bestanden is onderbroken. Het wordt automatisch voltooid zodra het spel de volgende keer wordt gecontroleerd.",
+    "ACTIVE_WORLD_PRESENT": "Er is een gerandomiseerde wereld op het spel toegepast. Herstel eerst het originele spel.",
+    "GAME_STATE_AMBIGUOUS": "Slechts een deel van de bestanden van een toegepaste wereld staat in het spel. Herstel eerst het originele spel of controleer de integriteit van de spelbestanden in Steam.",
+    "GAME_CHANGED_DURING_SAVE": "De spelbestanden zijn gewijzigd terwijl ze werden opgeslagen. Er is niets vervangen. Probeer het opnieuw.",
+    "GENERATION_UNSUPPORTED_VERSION": "Deze versie van Dark Souls Remastered wordt niet ondersteund door de randomizers. Je kunt de originele bestanden nog wel herstellen."
   },
   "problems": {
     "notJson": "De tekst is geen geldige preset (het is geen leesbare JSON).",

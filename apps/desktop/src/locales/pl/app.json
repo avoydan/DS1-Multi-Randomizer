@@ -24,7 +24,7 @@
     "vanilla": "Twoja gra jest oryginalna i gotowa do zrandomizowania.",
     "active": "Zastosowano zrandomizowaną grę. Przywróć oryginalne pliki, zanim stworzysz nową.",
     "interrupted": "Poprzednia zmiana została przerwana. Kliknij „Przywróć oryginalne pliki”, aby ją naprawić.",
-    "version-changed": "Dark Souls Remastered zostało zaktualizowane. Przywróć oryginalne pliki gry, a potem spróbuj ponownie.",
+    "version-changed": "Dark Souls Remastered zostało zaktualizowane. Sprawdź spójność plików gry w Steam, a potem zapisz oryginalne pliki ponownie.",
     "modified": "Niektóre pliki gry zostały zmienione przez inne narzędzie. Najpierw sprawdź spójność plików gry w Steam.",
     "invalid": "Ten folder nie jest instalacją Dark Souls Remastered.",
     "no-snapshot": "Sprawdzanie Twojej gry...",

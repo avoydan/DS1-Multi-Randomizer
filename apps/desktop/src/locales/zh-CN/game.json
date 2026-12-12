@@ -13,9 +13,14 @@
     "cannotCheck": "无法检查Dark Souls Remastered。请重新启动程序后重试。",
     "invalid": "此文件夹看起来不是Dark Souls Remastered。",
     "no-snapshot": "正在检查Dark Souls Remastered。",
-    "version-changed": "Dark Souls Remastered已更新。请先还原原版游戏文件，然后重试。",
+    "version-changed": "Dark Souls Remastered已更新。请在Steam中验证游戏文件的完整性，然后在“原版游戏文件”中重新保存原版文件。",
     "interrupted": "上一次对游戏的更改被中断。请使用“还原原版游戏”进行修复。",
-    "modified": "部分游戏文件已被其他工具更改。请在Steam中验证游戏文件完整性，然后重试。"
+    "modified": "部分游戏文件已被其他工具更改。请在Steam中验证游戏文件完整性，然后重试。",
+    "needsRestorePoint": "无法对照已知原版检查这些Dark Souls Remastered文件。请打开“原版游戏文件”确认它们，并保存一个还原点。",
+    "snapshotMismatch": "已保存的原版文件与已知的原版游戏不一致。请在Steam中验证游戏文件的完整性，然后在“原版游戏文件”中重新保存原版文件。",
+    "snapshotUnverified": "已保存的原版文件从未经过验证。请打开“原版游戏文件”进行验证或确认。",
+    "unsupportedVersion": "随机器不支持此版本的Dark Souls Remastered。你仍可还原原版文件。",
+    "snapshotProblem": "保存原版文件的过程被中断。请重新启动程序。如果此提示仍然出现，请在“原版游戏文件”中重新保存原版文件。"
   },
   "useCopy": "使用{{path}}中的副本",
   "selectFolder": "选择游戏文件夹",
@@ -31,5 +36,101 @@
     "readyNote": "所有必需的组件均可用。",
     "attention": "随机器需要处理",
     "retry": "重试"
+  },
+  "files": {
+    "title": "原版游戏文件",
+    "chip": {
+      "reference": "已对照参考验证",
+      "user-confirmed": "你已确认",
+      "unverified": "未验证",
+      "mismatch": "不匹配",
+      "none": "无还原点",
+      "damaged": "副本已损坏"
+    },
+    "check": "检查文件",
+    "checking": "正在检查游戏文件……",
+    "restore": "还原原版文件",
+    "verifySteam": "在Steam中验证",
+    "verifySteamNote": "启动验证并不代表验证已完成。Steam完成后，请点击“检查文件”。",
+    "steamOpenFailed": "无法启动Steam。请按下面的手动步骤操作。",
+    "howTitle": "如何在Steam中验证文件",
+    "how1": "关闭Dark Souls Remastered。",
+    "how2": "在Steam中打开“库”，右键点击Dark Souls: Remastered，然后选择“属性”。",
+    "how3": "打开“已安装文件”，点击“验证游戏文件的完整性”。请等待Steam完成。",
+    "how4": "Steam不会删除其他模组添加的文件。请手动删除此处列出的多余文件。",
+    "how5": "回到这里，点击“检查文件”，如有需要，请重新保存原版文件。",
+    "recreate": "重新保存原版文件……",
+    "row": {
+      "state": "游戏文件",
+      "installed": "已安装的游戏",
+      "restorePoint": "还原点",
+      "source": "验证方式",
+      "integrity": "已保存的副本",
+      "files": "文件",
+      "size": "大小",
+      "version": "版本",
+      "randomizers": "随机器"
+    },
+    "recognition": {
+      "known": "已知原版（参考{{id}}）",
+      "known-modified": "已知版本，但文件已被更改（参考{{id}}）",
+      "partial": "游戏数据为原版，但可执行文件不是已知版本",
+      "new-build": "本程序不认识的较新版本",
+      "unknown": "本程序不认识的版本"
+    },
+    "buildId": "Steam构建ID {{id}}",
+    "buildUnknown": "无法获取Steam构建ID",
+    "referenceId": "参考{{id}}",
+    "noRestorePoint": "尚未保存还原点",
+    "created": "保存于{{date}}",
+    "level": {
+      "reference": "已对照参考验证：这些文件与本程序核对过的已知原版游戏一致。",
+      "user-confirmed": "你已确认：这些文件是你自行声明的原版，没有任何独立依据可以证明。",
+      "unverified": "未验证：由早期版本保存，无法确认其来源。"
+    },
+    "mismatchNote": "已保存的文件与已知的原版游戏不一致。",
+    "integrity": {
+      "intact": "完好",
+      "damaged": "已损坏，文件数：{{count}}"
+    },
+    "counts": "{{matching}}个匹配，{{differing}}个不同，{{missing}}个缺失，{{extra}}个多余",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "与还原点的版本相同",
+      "different": "自保存还原点以来，游戏已发生变化",
+      "unknown": "无法比较"
+    },
+    "randomizers": {
+      "supported": "支持",
+      "unsupported": "此版本不支持"
+    },
+    "fix": {
+      "title": "需要修复的文件",
+      "note": "Steam不会删除其他工具添加的文件。请先在Steam中验证游戏文件的完整性，然后手动删除此处列出的多余文件。本程序绝不会删除它们。",
+      "changed": "已更改",
+      "missing": "缺失",
+      "extra": "多余"
+    },
+    "blocked": {
+      "known-modified": "这些文件与已知原版不同。请先在Steam中验证游戏文件的完整性。",
+      "active-world": "已应用随机化世界。请先还原原版游戏。",
+      "legacy-artifacts": "发现其他工具留下的备份或临时文件。请先在Steam中验证游戏文件的完整性，并将它们删除。",
+      "snapshot-problem": "之前的保存被中断。请先重新启动程序。",
+      "invalid": "此文件夹不是完整的Dark Souls Remastered安装目录。"
+    },
+    "dialog": {
+      "title": "重新保存原版文件？",
+      "reference": "游戏文件与已知的原版一致，它们将成为新的还原点。上一个还原点会保留一份。你的世界、预设和种子码不受影响。",
+      "confirmation": "无法对照已知原版检查这些文件，因此本程序无法判断它们是否为原版。只有在你确认后，它们才会成为新的还原点。你的世界、预设和种子码不受影响。这不会让随机器支持未知版本。",
+      "checks": "本程序会检查：",
+      "closed": "Dark Souls Remastered已关闭",
+      "noWorld": "未应用任何随机化世界",
+      "clean": "没有其他工具的备份文件",
+      "agree": "我确认这些文件是原版：全新安装或已通过Steam验证，没有任何模组或其他随机器。",
+      "save": "保存",
+      "saving": "正在保存……",
+      "cancel": "取消"
+    },
+    "saved": "原版文件已保存。"
   }
 }

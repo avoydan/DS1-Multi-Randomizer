@@ -24,7 +24,7 @@
     "vanilla": "Peli on alkuperäinen ja valmis satunnaistettavaksi.",
     "active": "Satunnaistettu peli on asennettu. Palauta alkuperäinen peli ennen uuden luomista.",
     "interrupted": "Aiempi muutos keskeytyi. Korjaa se napsauttamalla ”Palauta alkuperäinen peli”.",
-    "version-changed": "Dark Souls Remastered päivitettiin. Palauta alkuperäiset pelitiedostot ja yritä sitten uudelleen.",
+    "version-changed": "Dark Souls Remastered päivitettiin. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja tallenna sitten alkuperäiset tiedostot uudelleen.",
     "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Tarkista ensin pelitiedostojen eheys Steam-ohjelmassa.",
     "invalid": "Tämä kansio ei ole Dark Souls Remastered -asennus.",
     "no-snapshot": "Tarkistetaan peliä…",

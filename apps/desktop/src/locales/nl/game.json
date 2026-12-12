@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered kon niet worden gecontroleerd. Start de app opnieuw en probeer het nog eens.",
     "invalid": "Deze map lijkt geen Dark Souls Remastered te bevatten.",
     "no-snapshot": "Dark Souls Remastered wordt gecontroleerd.",
-    "version-changed": "Dark Souls Remastered is bijgewerkt. Herstel de originele spelbestanden en probeer het daarna opnieuw.",
+    "version-changed": "Dark Souls Remastered is bijgewerkt. Controleer de integriteit van de spelbestanden in Steam en sla daarna de originele bestanden opnieuw op onder Originele spelbestanden.",
     "interrupted": "Een eerdere wijziging aan het spel is onderbroken. Gebruik “Origineel spel herstellen” om dit te repareren.",
-    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Controleer de integriteit van de spelbestanden in Steam en probeer het daarna opnieuw."
+    "modified": "Sommige spelbestanden zijn door een ander programma gewijzigd. Controleer de integriteit van de spelbestanden in Steam en probeer het daarna opnieuw.",
+    "needsRestorePoint": "Deze bestanden van Dark Souls Remastered kunnen niet met een bekend origineel worden vergeleken. Open Originele spelbestanden om ze te bevestigen en een herstelpunt op te slaan.",
+    "snapshotMismatch": "De opgeslagen originele bestanden komen niet overeen met het bekende originele spel. Controleer de integriteit van de spelbestanden in Steam en sla daarna de originele bestanden opnieuw op onder Originele spelbestanden.",
+    "snapshotUnverified": "De opgeslagen originele bestanden zijn nooit geverifieerd. Open Originele spelbestanden om ze te verifiëren of te bevestigen.",
+    "unsupportedVersion": "Deze versie van Dark Souls Remastered wordt niet ondersteund door de randomizers. Je kunt de originele bestanden nog wel herstellen.",
+    "snapshotProblem": "Het opslaan van de originele bestanden is onderbroken. Start de app opnieuw. Blijft deze melding staan, sla de originele bestanden dan opnieuw op onder Originele spelbestanden."
   },
   "useCopy": "De kopie in {{path}} gebruiken",
   "selectFolder": "Spelmap selecteren",
@@ -31,5 +36,101 @@
     "readyNote": "Alle benodigde onderdelen zijn beschikbaar.",
     "attention": "Randomizers vragen aandacht",
     "retry": "Opnieuw proberen"
+  },
+  "files": {
+    "title": "Originele spelbestanden",
+    "chip": {
+      "reference": "Referentie geverifieerd",
+      "user-confirmed": "Door jou bevestigd",
+      "unverified": "Niet geverifieerd",
+      "mismatch": "Komt niet overeen",
+      "none": "Geen herstelpunt",
+      "damaged": "Kopie beschadigd"
+    },
+    "check": "Bestanden controleren",
+    "checking": "De spelbestanden worden gecontroleerd…",
+    "restore": "Originele bestanden herstellen",
+    "verifySteam": "Verifiëren in Steam",
+    "verifySteamNote": "Dat de verificatie is gestart, betekent niet dat ze klaar is. Als Steam klaar is, druk je op Bestanden controleren.",
+    "steamOpenFailed": "Steam kon niet worden gestart. Volg de handmatige stappen hieronder.",
+    "howTitle": "Zo verifieer je de bestanden in Steam",
+    "how1": "Sluit Dark Souls Remastered.",
+    "how2": "Open in Steam je Bibliotheek, klik met de rechtermuisknop op Dark Souls: Remastered en kies Eigenschappen.",
+    "how3": "Open Geïnstalleerde bestanden en klik op Integriteit van gamebestanden verifiëren. Wacht tot Steam klaar is.",
+    "how4": "Steam verwijdert geen bestanden die andere mods hebben toegevoegd. Verwijder de extra bestanden die hier staan handmatig.",
+    "how5": "Kom hier terug, druk op Bestanden controleren en sla de originele bestanden zo nodig opnieuw op.",
+    "recreate": "Originele bestanden opnieuw opslaan...",
+    "row": {
+      "state": "Spelbestanden",
+      "installed": "Geïnstalleerd spel",
+      "restorePoint": "Herstelpunt",
+      "source": "Verificatie",
+      "integrity": "Opgeslagen kopie",
+      "files": "Bestanden",
+      "size": "Grootte",
+      "version": "Versie",
+      "randomizers": "Randomizers"
+    },
+    "recognition": {
+      "known": "Bekend origineel (referentie {{id}})",
+      "known-modified": "Een bekende versie met gewijzigde bestanden (referentie {{id}})",
+      "partial": "De spelgegevens zijn origineel, maar het uitvoerbare bestand is niet bekend",
+      "new-build": "Een nieuwere versie die deze app niet kent",
+      "unknown": "Een versie die deze app niet kent"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID niet beschikbaar",
+    "referenceId": "Referentie {{id}}",
+    "noRestorePoint": "Er is nog geen herstelpunt opgeslagen",
+    "created": "Opgeslagen op {{date}}",
+    "level": {
+      "reference": "Referentie geverifieerd: de bestanden zijn gelijk aan een bekend origineel spel waartegen deze app ze heeft gecontroleerd.",
+      "user-confirmed": "Door jou bevestigd: je hebt verklaard dat deze bestanden origineel zijn. Niets onafhankelijks bewijst dat.",
+      "unverified": "Niet geverifieerd: opgeslagen door een eerdere versie, de herkomst kan niet worden bevestigd."
+    },
+    "mismatchNote": "De opgeslagen bestanden komen niet overeen met het bekende originele spel.",
+    "integrity": {
+      "intact": "Intact",
+      "damaged": "Beschadigd, bestanden: {{count}}"
+    },
+    "counts": "{{matching}} komen overeen, {{differing}} wijken af, {{missing}} ontbreken, {{extra}} extra",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Dezelfde versie als het herstelpunt",
+      "different": "Het spel is gewijzigd sinds het herstelpunt is opgeslagen",
+      "unknown": "Kan niet worden vergeleken"
+    },
+    "randomizers": {
+      "supported": "Ondersteund",
+      "unsupported": "Niet ondersteund voor deze versie"
+    },
+    "fix": {
+      "title": "Te herstellen bestanden",
+      "note": "Steam verwijdert geen bestanden die andere hulpmiddelen hebben toegevoegd. Verifieer de bestanden in Steam en verwijder daarna de extra bestanden die hier staan handmatig. De app verwijdert ze nooit.",
+      "changed": "Gewijzigd",
+      "missing": "Ontbreekt",
+      "extra": "Extra"
+    },
+    "blocked": {
+      "known-modified": "Deze bestanden wijken af van het bekende origineel. Verifieer eerst de spelbestanden in Steam.",
+      "active-world": "Er is een gerandomiseerde wereld toegepast. Herstel eerst het originele spel.",
+      "legacy-artifacts": "Er zijn back-up- of tijdelijke bestanden van andere hulpmiddelen gevonden. Verifieer de spelbestanden in Steam en verwijder ze eerst.",
+      "snapshot-problem": "Een eerdere opslag is onderbroken. Start eerst de app opnieuw.",
+      "invalid": "Deze map is geen complete installatie van Dark Souls Remastered."
+    },
+    "dialog": {
+      "title": "De originele bestanden opnieuw opslaan?",
+      "reference": "De spelbestanden komen overeen met een bekende originele versie. Ze worden het nieuwe herstelpunt. Het vorige herstelpunt wordt eenmalig bewaard. Je werelden, presets en Seedcodes blijven ongemoeid.",
+      "confirmation": "Deze bestanden kunnen niet met een bekend origineel worden vergeleken, dus de app kan niet vaststellen of ze origineel zijn. Ze worden alleen het nieuwe herstelpunt als je ze bevestigt. Je werelden, presets en Seedcodes blijven ongemoeid. Hierdoor ondersteunen de randomizers nog geen onbekende versie.",
+      "checks": "De app controleert:",
+      "closed": "Dark Souls Remastered is gesloten",
+      "noWorld": "Er is geen gerandomiseerde wereld toegepast",
+      "clean": "Geen back-upbestanden van andere hulpmiddelen",
+      "agree": "Ik bevestig dat deze bestanden origineel zijn: een verse installatie of een Steam-verificatie, zonder mods of andere randomizers.",
+      "save": "Opslaan",
+      "saving": "Opslaan...",
+      "cancel": "Annuleren"
+    },
+    "saved": "De originele bestanden zijn opgeslagen."
   }
 }

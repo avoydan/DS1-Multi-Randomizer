@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "O randomizador de névoa parou inesperadamente. O jogo não foi alterado. Tente de novo; se continuar acontecendo, desative o randomizador de névoa.",
     "FOG_HOST_TIMEOUT": "O randomizador de névoa demorou demais e foi interrompido. O jogo não foi alterado. Tente de novo ou use outra seed.",
     "FOG_MERGE_CONFLICT": "Não foi possível combinar o randomizador de névoa e a outra randomização para esta seed. O jogo não foi alterado. Tente outra seed.",
-    "FOG_DATA_MISSING": "Os dados do randomizador de névoa ainda não estão prontos. Aguarde até que sejam preparados ou clique em “Tentar de novo”."
+    "FOG_DATA_MISSING": "Os dados do randomizador de névoa ainda não estão prontos. Aguarde até que sejam preparados ou clique em “Tentar de novo”.",
+    "SNAPSHOT_MISMATCH": "Os arquivos originais salvos não correspondem ao jogo original conhecido. Verifique a integridade dos arquivos do jogo na Steam e salve os arquivos originais de novo.",
+    "SNAPSHOT_UNVERIFIED": "Os arquivos originais salvos nunca foram verificados. Abra Arquivos originais do jogo para verificá-los ou confirmá-los.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Estes arquivos do jogo não podem ser comparados com um original conhecido. Confirme que são originais para salvá-los.",
+    "SNAPSHOT_INCONSISTENT": "O salvamento dos arquivos originais foi interrompido e não pôde ser concluído. Reinicie o aplicativo. Se continuar assim, salve os arquivos originais de novo.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "O salvamento dos arquivos originais foi interrompido. Ele será concluído automaticamente na próxima vez que o jogo for verificado.",
+    "ACTIVE_WORLD_PRESENT": "Um mundo randomizado está aplicado ao jogo. Primeiro restaure o jogo original.",
+    "GAME_STATE_AMBIGUOUS": "Só alguns arquivos de um mundo aplicado estão no jogo. Primeiro restaure o jogo original ou verifique a integridade dos arquivos do jogo na Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Os arquivos do jogo mudaram enquanto eram salvos. Nada foi substituído. Tente de novo.",
+    "GENERATION_UNSUPPORTED_VERSION": "Esta versão do Dark Souls Remastered não é compatível com os randomizadores. Você ainda pode restaurar os arquivos originais."
   },
   "problems": {
     "notJson": "O texto não é uma predefinição válida (não é um JSON legível).",

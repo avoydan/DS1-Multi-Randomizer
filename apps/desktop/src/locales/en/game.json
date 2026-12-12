@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered could not be checked. Restart the app and try again.",
     "invalid": "This folder does not look like Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered is being checked.",
-    "version-changed": "Dark Souls Remastered was updated. Restore the original game files, then try again.",
+    "version-changed": "Dark Souls Remastered was updated. Verify the game files in Steam, then save the original files again in Original game files.",
     "interrupted": "A previous change to the game was interrupted. Use \"Restore original game\" to repair it.",
-    "modified": "Some game files were changed by another tool. Verify the game files in Steam, then try again."
+    "modified": "Some game files were changed by another tool. Verify the game files in Steam, then try again.",
+    "needsRestorePoint": "These Dark Souls Remastered files cannot be checked against a known original. Open Original game files to confirm them and save a restore point.",
+    "snapshotMismatch": "The saved original files do not match the known original game. Verify the game files in Steam, then save the original files again in Original game files.",
+    "snapshotUnverified": "The saved original files were never verified. Open Original game files to verify or confirm them.",
+    "unsupportedVersion": "This version of Dark Souls Remastered is not supported by the randomizers. You can still restore the original files.",
+    "snapshotProblem": "Saving the original files was interrupted. Restart the application. If this message stays, save the original files again in Original game files."
   },
   "useCopy": "Use the copy in {{path}}",
   "selectFolder": "Select game folder",
@@ -31,5 +36,101 @@
     "readyNote": "All required components are available.",
     "attention": "Randomizers need attention",
     "retry": "Retry"
+  },
+  "files": {
+    "title": "Original game files",
+    "chip": {
+      "reference": "Reference verified",
+      "user-confirmed": "Confirmed by you",
+      "unverified": "Unverified",
+      "mismatch": "Does not match",
+      "none": "No restore point",
+      "damaged": "Copy damaged"
+    },
+    "check": "Check files",
+    "checking": "Checking the game files...",
+    "restore": "Restore original files",
+    "verifySteam": "Verify in Steam",
+    "verifySteamNote": "Starting the verification does not confirm that it has finished. When Steam is done, press Check files.",
+    "steamOpenFailed": "Steam could not be started. Use the manual steps below.",
+    "howTitle": "How to verify the files in Steam",
+    "how1": "Close Dark Souls Remastered.",
+    "how2": "In Steam, open your Library, right-click Dark Souls: Remastered and choose Properties.",
+    "how3": "Open Installed Files and click Verify integrity of game files. Wait until Steam has finished.",
+    "how4": "Steam does not remove files that other mods added. Delete any extra files listed here by hand.",
+    "how5": "Come back here, press Check files and, if needed, save the original files again.",
+    "recreate": "Save original files again...",
+    "row": {
+      "state": "Game files",
+      "installed": "Installed game",
+      "restorePoint": "Restore point",
+      "source": "Verification",
+      "integrity": "Saved copy",
+      "files": "Files",
+      "size": "Size",
+      "version": "Version",
+      "randomizers": "Randomizers"
+    },
+    "recognition": {
+      "known": "Known original (reference {{id}})",
+      "known-modified": "A known build with changed files (reference {{id}})",
+      "partial": "Game data is original, the executable is not a known one",
+      "new-build": "A newer build that this application does not know",
+      "unknown": "A version this application does not know"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID not available",
+    "referenceId": "Reference {{id}}",
+    "noRestorePoint": "No restore point is saved yet",
+    "created": "Saved {{date}}",
+    "level": {
+      "reference": "Reference verified: the files equal a known original game checked by this application.",
+      "user-confirmed": "Confirmed by you: you declared these files original. Nothing independent proves it.",
+      "unverified": "Unverified: saved by an earlier version, its origin cannot be confirmed."
+    },
+    "mismatchNote": "The saved files do not match the known original game.",
+    "integrity": {
+      "intact": "Intact",
+      "damaged": "Damaged, files: {{count}}"
+    },
+    "counts": "{{matching}} match, {{differing}} differ, {{missing}} missing, {{extra}} extra",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Same version as the restore point",
+      "different": "The game changed since the restore point was saved",
+      "unknown": "Cannot be compared"
+    },
+    "randomizers": {
+      "supported": "Supported",
+      "unsupported": "Not supported for this version"
+    },
+    "fix": {
+      "title": "Files to fix",
+      "note": "Steam does not remove files that other tools added. Verify the files in Steam, then delete the extra files listed here by hand. The application never deletes them.",
+      "changed": "Changed",
+      "missing": "Missing",
+      "extra": "Extra"
+    },
+    "blocked": {
+      "known-modified": "These files differ from the known original. Verify the game files in Steam first.",
+      "active-world": "A randomized world is applied. Restore the original game first.",
+      "legacy-artifacts": "Backup or temporary files of other tools were found. Verify the game files in Steam and delete them first.",
+      "snapshot-problem": "An earlier save was interrupted. Restart the application first.",
+      "invalid": "This folder is not a complete Dark Souls Remastered installation."
+    },
+    "dialog": {
+      "title": "Save the original files again?",
+      "reference": "The game files match a known original build. They become the new restore point. The previous restore point is kept once. Your worlds, presets and Seed Codes are not touched.",
+      "confirmation": "These files cannot be checked against a known original, so the application cannot tell whether they are original. They become the new restore point only if you confirm them. Your worlds, presets and Seed Codes are not touched. This does not make the randomizers support an unknown version.",
+      "checks": "The application checks:",
+      "closed": "Dark Souls Remastered is closed",
+      "noWorld": "No randomized world is applied",
+      "clean": "No backup files of other tools",
+      "agree": "I confirm these files are original: a fresh install or a Steam verification, with no mods or other randomizers.",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel"
+    },
+    "saved": "The original files were saved."
   }
 }

@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered -peliä ei voitu tarkistaa. Käynnistä ohjelma uudelleen ja yritä sitten uudestaan.",
     "invalid": "Tämä kansio ei näytä Dark Souls Remastered -pelin kansiolta.",
     "no-snapshot": "Dark Souls Remastered -peliä tarkistetaan.",
-    "version-changed": "Dark Souls Remastered päivitettiin. Palauta alkuperäiset pelitiedostot ja yritä sitten uudelleen.",
+    "version-changed": "Dark Souls Remastered päivitettiin. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja tallenna sitten alkuperäiset tiedostot uudelleen kohdassa Alkuperäiset pelitiedostot.",
     "interrupted": "Aiempi pelin muutos keskeytyi. Korjaa se toiminnolla ”Palauta alkuperäinen peli”.",
-    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja yritä sitten uudelleen."
+    "modified": "Toinen työkalu on muuttanut joitakin pelitiedostoja. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja yritä sitten uudelleen.",
+    "needsRestorePoint": "Näitä Dark Souls Remastered -tiedostoja ei voi verrata tunnettuun alkuperäiseen. Avaa Alkuperäiset pelitiedostot, vahvista ne ja tallenna palautuspiste.",
+    "snapshotMismatch": "Tallennetut alkuperäiset tiedostot eivät vastaa tunnettua alkuperäistä peliä. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja tallenna sitten alkuperäiset tiedostot uudelleen kohdassa Alkuperäiset pelitiedostot.",
+    "snapshotUnverified": "Tallennettuja alkuperäisiä tiedostoja ei ole koskaan varmennettu. Avaa Alkuperäiset pelitiedostot varmentaaksesi tai vahvistaaksesi ne.",
+    "unsupportedVersion": "Randomizerit eivät tue tätä Dark Souls Remastered -versiota. Voit silti palauttaa alkuperäiset tiedostot.",
+    "snapshotProblem": "Alkuperäisten tiedostojen tallennus keskeytyi. Käynnistä ohjelma uudelleen. Jos tämä viesti ei poistu, tallenna alkuperäiset tiedostot uudelleen kohdassa Alkuperäiset pelitiedostot."
   },
   "useCopy": "Käytä kopiota: {{path}}",
   "selectFolder": "Valitse pelikansio",
@@ -31,5 +36,101 @@
     "readyNote": "Kaikki tarvittavat osat ovat käytettävissä.",
     "attention": "Randomizerit vaativat huomiota",
     "retry": "Yritä uudelleen"
+  },
+  "files": {
+    "title": "Alkuperäiset pelitiedostot",
+    "chip": {
+      "reference": "Varmennettu viitteellä",
+      "user-confirmed": "Sinun vahvistamasi",
+      "unverified": "Varmentamaton",
+      "mismatch": "Ei täsmää",
+      "none": "Ei palautuspistettä",
+      "damaged": "Kopio vahingoittunut"
+    },
+    "check": "Tarkista tiedostot",
+    "checking": "Tarkistetaan pelitiedostoja…",
+    "restore": "Palauta alkuperäiset tiedostot",
+    "verifySteam": "Vahvista Steamissa",
+    "verifySteamNote": "Vahvistuksen käynnistyminen ei tarkoita, että se on valmis. Kun Steam on valmis, paina Tarkista tiedostot.",
+    "steamOpenFailed": "Steamia ei voitu käynnistää. Noudata alla olevia manuaalisia vaiheita.",
+    "howTitle": "Tiedostojen vahvistaminen Steamissa",
+    "how1": "Sulje Dark Souls Remastered.",
+    "how2": "Avaa Steamissa Kirjasto, napsauta Dark Souls: Remastered hiiren kakkospainikkeella ja valitse Ominaisuudet.",
+    "how3": "Avaa Asennetut tiedostot ja napsauta Vahvista pelitiedostojen eheys. Odota, kunnes Steam on valmis.",
+    "how4": "Steam ei poista tiedostoja, jotka muut modit ovat lisänneet. Poista tässä luetellut ylimääräiset tiedostot käsin.",
+    "how5": "Palaa tänne, paina Tarkista tiedostot ja tallenna tarvittaessa alkuperäiset tiedostot uudelleen.",
+    "recreate": "Tallenna alkuperäiset tiedostot uudelleen...",
+    "row": {
+      "state": "Pelitiedostot",
+      "installed": "Asennettu peli",
+      "restorePoint": "Palautuspiste",
+      "source": "Varmennus",
+      "integrity": "Tallennettu kopio",
+      "files": "Tiedostot",
+      "size": "Koko",
+      "version": "Versio",
+      "randomizers": "Randomizerit"
+    },
+    "recognition": {
+      "known": "Tunnettu alkuperäinen (viite {{id}})",
+      "known-modified": "Tunnettu versio, jonka tiedostoja on muutettu (viite {{id}})",
+      "partial": "Pelidata on alkuperäistä, mutta suoritettava tiedosto ei ole tunnettu",
+      "new-build": "Uudempi versio, jota tämä ohjelma ei tunne",
+      "unknown": "Versio, jota tämä ohjelma ei tunne"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID ei saatavilla",
+    "referenceId": "Viite {{id}}",
+    "noRestorePoint": "Palautuspistettä ei ole vielä tallennettu",
+    "created": "Tallennettu {{date}}",
+    "level": {
+      "reference": "Varmennettu viitteellä: tiedostot vastaavat tunnettua alkuperäistä peliä, johon tämä ohjelma on ne verrannut.",
+      "user-confirmed": "Sinun vahvistamasi: olet ilmoittanut näiden tiedostojen olevan alkuperäisiä. Mikään riippumaton taho ei todista sitä.",
+      "unverified": "Varmentamaton: aiemman version tallentama, alkuperää ei voi vahvistaa."
+    },
+    "mismatchNote": "Tallennetut tiedostot eivät vastaa tunnettua alkuperäistä peliä.",
+    "integrity": {
+      "intact": "Ehjä",
+      "damaged": "Vahingoittunut, tiedostoja: {{count}}"
+    },
+    "counts": "{{matching}} täsmää, {{differing}} poikkeaa, {{missing}} puuttuu, {{extra}} ylimääräistä",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Sama versio kuin palautuspisteessä",
+      "different": "Peli on muuttunut palautuspisteen tallentamisen jälkeen",
+      "unknown": "Ei voi verrata"
+    },
+    "randomizers": {
+      "supported": "Tuettu",
+      "unsupported": "Ei tuettu tässä versiossa"
+    },
+    "fix": {
+      "title": "Korjattavat tiedostot",
+      "note": "Steam ei poista tiedostoja, jotka muut työkalut ovat lisänneet. Vahvista tiedostot Steamissa ja poista sitten tässä luetellut ylimääräiset tiedostot käsin. Ohjelma ei koskaan poista niitä.",
+      "changed": "Muutettu",
+      "missing": "Puuttuu",
+      "extra": "Ylimääräinen"
+    },
+    "blocked": {
+      "known-modified": "Nämä tiedostot poikkeavat tunnetusta alkuperäisestä. Tarkista ensin pelitiedostojen eheys Steam-ohjelmassa.",
+      "active-world": "Satunnaistettu maailma on käytössä. Palauta ensin alkuperäinen peli.",
+      "legacy-artifacts": "Löytyi muiden työkalujen varmuuskopio- tai väliaikaistiedostoja. Tarkista pelitiedostojen eheys Steam-ohjelmassa ja poista ne ensin.",
+      "snapshot-problem": "Aiempi tallennus keskeytyi. Käynnistä ensin ohjelma uudelleen.",
+      "invalid": "Tämä kansio ei ole täydellinen Dark Souls Remastered -asennus."
+    },
+    "dialog": {
+      "title": "Tallennetaanko alkuperäiset tiedostot uudelleen?",
+      "reference": "Pelitiedostot vastaavat tunnettua alkuperäistä versiota. Niistä tulee uusi palautuspiste. Edellinen palautuspiste säilytetään yhden kerran. Maailmoihisi, esiasetuksiisi ja siemenkoodeihisi ei kosketa.",
+      "confirmation": "Näitä tiedostoja ei voi verrata tunnettuun alkuperäiseen, joten ohjelma ei voi tietää, ovatko ne alkuperäisiä. Niistä tulee uusi palautuspiste vain, jos vahvistat ne. Maailmoihisi, esiasetuksiisi ja siemenkoodeihisi ei kosketa. Tämä ei saa randomizereita tukemaan tuntematonta versiota.",
+      "checks": "Ohjelma tarkistaa:",
+      "closed": "Dark Souls Remastered on suljettu",
+      "noWorld": "Satunnaistettua maailmaa ei ole käytössä",
+      "clean": "Ei muiden työkalujen varmuuskopiotiedostoja",
+      "agree": "Vahvistan, että nämä tiedostot ovat alkuperäisiä: uusi asennus tai Steam-vahvistus, ei modeja eikä muita randomizereita.",
+      "save": "Tallenna",
+      "saving": "Tallennetaan...",
+      "cancel": "Peruuta"
+    },
+    "saved": "Alkuperäiset tiedostot tallennettiin."
   }
 }

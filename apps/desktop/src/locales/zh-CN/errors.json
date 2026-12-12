@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "雾门随机器意外停止。游戏未被更改。请重试；如果问题依旧，请关闭雾门随机器。",
     "FOG_HOST_TIMEOUT": "雾门随机器耗时过长，已被停止。游戏未被更改。请重试，或换一个种子。",
     "FOG_MERGE_CONFLICT": "无法为此种子把雾门随机器与其他随机化合并。游戏未被更改。请换一个种子。",
-    "FOG_DATA_MISSING": "雾门随机器的数据尚未就绪。请等待准备完成，或点击“重试”。"
+    "FOG_DATA_MISSING": "雾门随机器的数据尚未就绪。请等待准备完成，或点击“重试”。",
+    "SNAPSHOT_MISMATCH": "已保存的原版文件与已知的原版游戏不一致。请在Steam中验证游戏文件的完整性，然后重新保存原版文件。",
+    "SNAPSHOT_UNVERIFIED": "已保存的原版文件从未经过验证。请打开“原版游戏文件”进行验证或确认。",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "无法对照已知原版检查这些游戏文件。请确认它们是原版，才能保存。",
+    "SNAPSHOT_INCONSISTENT": "保存原版文件的过程被中断，未能完成。请重新启动程序。如果问题依旧，请重新保存原版文件。",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "保存原版文件的过程被中断。下次检查游戏时会自动完成。",
+    "ACTIVE_WORLD_PRESENT": "游戏中已应用随机化世界。请先还原原版游戏。",
+    "GAME_STATE_AMBIGUOUS": "游戏中只有已应用世界的部分文件。请先还原原版游戏，或在Steam中验证游戏文件的完整性。",
+    "GAME_CHANGED_DURING_SAVE": "游戏文件在保存期间发生了变化。没有替换任何内容。请重试。",
+    "GENERATION_UNSUPPORTED_VERSION": "随机器不支持此版本的Dark Souls Remastered。你仍可还原原版文件。"
   },
   "problems": {
     "notJson": "该文本不是有效的预设（不是可读取的JSON）。",

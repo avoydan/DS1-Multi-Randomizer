@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Sis randomizer beklenmedik şekilde durdu. Oyununuz değiştirilmedi. Yeniden deneyin; sorun sürerse “Geçiş ve sis randomizasyonu” ayarını kapatın.",
     "FOG_HOST_TIMEOUT": "Sis randomizer çok uzun sürdü ve durduruldu. Oyununuz değiştirilmedi. Yeniden deneyin ya da başka bir seed deneyin.",
     "FOG_MERGE_CONFLICT": "Sis randomizer ile diğer randomizasyon bu seed için birleştirilemedi. Oyununuz değiştirilmedi. Başka bir seed deneyin.",
-    "FOG_DATA_MISSING": "Sis randomizer verileri henüz hazır değil. Hazırlanmasını bekleyin ya da “Yeniden dene” düğmesine tıklayın."
+    "FOG_DATA_MISSING": "Sis randomizer verileri henüz hazır değil. Hazırlanmasını bekleyin ya da “Yeniden dene” düğmesine tıklayın.",
+    "SNAPSHOT_MISMATCH": "Kaydedilen orijinal dosyalar bilinen orijinal oyunla eşleşmiyor. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından orijinal dosyaları yeniden kaydedin.",
+    "SNAPSHOT_UNVERIFIED": "Kaydedilen orijinal dosyalar hiç doğrulanmadı. Bunları doğrulamak veya onaylamak için “Orijinal oyun dosyaları” bölümünü açın.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Bu oyun dosyaları bilinen bir orijinalle karşılaştırılamıyor. Kaydetmek için orijinal olduklarını onaylayın.",
+    "SNAPSHOT_INCONSISTENT": "Orijinal dosyaların kaydedilmesi yarıda kaldı ve tamamlanamadı. Uygulamayı yeniden başlatın. Sorun sürerse orijinal dosyaları yeniden kaydedin.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Orijinal dosyaların kaydedilmesi yarıda kaldı. Oyun bir sonraki kontrol edildiğinde otomatik olarak tamamlanacak.",
+    "ACTIVE_WORLD_PRESENT": "Oyuna randomize edilmiş bir dünya uygulanmış durumda. Önce orijinal oyunu geri yükleyin.",
+    "GAME_STATE_AMBIGUOUS": "Uygulanmış bir dünyanın dosyalarından yalnızca bir kısmı oyunda. Önce orijinal oyunu geri yükleyin veya oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın.",
+    "GAME_CHANGED_DURING_SAVE": "Oyun dosyaları kaydedilirken değişti. Hiçbir şey değiştirilmedi. Yeniden deneyin.",
+    "GENERATION_UNSUPPORTED_VERSION": "Bu Dark Souls Remastered sürümü randomizer'lar tarafından desteklenmiyor. Orijinal dosyaları yine de geri yükleyebilirsiniz."
   },
   "problems": {
     "notJson": "Metin geçerli bir ön ayar değil (okunabilir bir JSON değil).",

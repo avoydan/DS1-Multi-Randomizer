@@ -24,7 +24,7 @@
     "vanilla": "Spillet er i original tilstand og klart til å randomiseres.",
     "active": "Et randomisert spill er aktivert. Gjenopprett originalspillet før et nytt lages.",
     "interrupted": "En tidligere endring ble avbrutt. Klikk «Gjenopprett originalspill» for å reparere spillet.",
-    "version-changed": "Dark Souls Remastered ble oppdatert. Gjenopprett de originale spillfilene, og prøv deretter igjen.",
+    "version-changed": "Dark Souls Remastered ble oppdatert. Sjekk etter feil i spillfilene i Steam, og lagre deretter originalfilene på nytt.",
     "modified": "Noen spillfiler ble endret av et annet verktøy. Sjekk etter feil i spillfilene i Steam først.",
     "invalid": "Denne mappen er ikke en installasjon av Dark Souls Remastered.",
     "no-snapshot": "Sjekker spillet…",

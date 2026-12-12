@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "霧門隨機化工具意外停止。遊戲未被變更。請再試一次；若問題持續發生，請關閉霧門隨機化工具。",
     "FOG_HOST_TIMEOUT": "霧門隨機化工具耗時過久，已被停止。遊戲未被變更。請再試一次，或嘗試其他種子。",
     "FOG_MERGE_CONFLICT": "此種子無法將霧門隨機化工具與其他隨機化結合。遊戲未被變更。請嘗試其他種子。",
-    "FOG_DATA_MISSING": "霧門隨機化工具的資料尚未就緒。請等待其準備完成，或按一下「重試」。"
+    "FOG_DATA_MISSING": "霧門隨機化工具的資料尚未就緒。請等待其準備完成，或按一下「重試」。",
+    "SNAPSHOT_MISMATCH": "已儲存的原版檔案與已知的原版遊戲不一致。請在Steam中驗證遊戲檔案的完整性，然後重新儲存原版檔案。",
+    "SNAPSHOT_UNVERIFIED": "已儲存的原版檔案從未經過驗證。請開啟「原版遊戲檔案」進行驗證或確認。",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "無法將這些遊戲檔案與已知的原版比對。請確認它們是原版，才能儲存。",
+    "SNAPSHOT_INCONSISTENT": "儲存原版檔案的過程被中斷，未能完成。請重新啟動應用程式。若問題依舊，請重新儲存原版檔案。",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "儲存原版檔案的過程被中斷。下次檢查遊戲時會自動完成。",
+    "ACTIVE_WORLD_PRESENT": "遊戲中已套用隨機化的世界。請先還原原版遊戲。",
+    "GAME_STATE_AMBIGUOUS": "遊戲中只有已套用世界的部分檔案。請先還原原版遊戲，或在Steam中驗證遊戲檔案的完整性。",
+    "GAME_CHANGED_DURING_SAVE": "遊戲檔案在儲存期間發生了變化。沒有取代任何內容。請再試一次。",
+    "GENERATION_UNSUPPORTED_VERSION": "隨機化工具不支援此版本的Dark Souls Remastered。你仍可還原原版檔案。"
   },
   "problems": {
     "notJson": "此文字不是有效的預設集（不是可讀取的JSON）。",

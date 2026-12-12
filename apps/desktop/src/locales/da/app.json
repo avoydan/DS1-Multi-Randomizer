@@ -24,7 +24,7 @@
     "vanilla": "Spillet er originalt og klar til at blive randomiseret.",
     "active": "Et randomiseret spil er anvendt. Gendan originalspillet, før der skabes et nyt.",
     "interrupted": "En tidligere ændring blev afbrudt. Klik på »Gendan originalspillet« for at reparere spillet.",
-    "version-changed": "Dark Souls Remastered er blevet opdateret. Gendan de originale spilfiler, og prøv igen.",
+    "version-changed": "Dark Souls Remastered er blevet opdateret. Bekræft spilfilernes integritet i Steam, og gem derefter originalfilerne igen.",
     "modified": "Nogle spilfiler er ændret af et andet værktøj. Bekræft spilfilernes integritet i Steam først.",
     "invalid": "Mappen er ikke en installation af Dark Souls Remastered.",
     "no-snapshot": "Kontrollerer spillet…",

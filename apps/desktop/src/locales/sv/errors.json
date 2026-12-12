@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Dimrandomizern stoppades oväntat. Spelet har inte ändrats. Försök igen; om det fortsätter, stäng av ”Slumpning av övergångar och dimma”.",
     "FOG_HOST_TIMEOUT": "Dimrandomizern tog för lång tid och stoppades. Spelet har inte ändrats. Försök igen, eller prova en annan seed.",
     "FOG_MERGE_CONFLICT": "Dimrandomizern och den andra slumpningen gick inte att kombinera för den här seeden. Spelet har inte ändrats. Prova en annan seed.",
-    "FOG_DATA_MISSING": "Dimrandomizerns data är inte redo ännu. Vänta tills den har förberetts, eller klicka på ”Försök igen”."
+    "FOG_DATA_MISSING": "Dimrandomizerns data är inte redo ännu. Vänta tills den har förberetts, eller klicka på ”Försök igen”.",
+    "SNAPSHOT_MISMATCH": "De sparade originalfilerna stämmer inte med det kända originalspelet. Verifiera integriteten hos spelfiler i Steam och spara sedan originalfilerna igen.",
+    "SNAPSHOT_UNVERIFIED": "De sparade originalfilerna har aldrig verifierats. Öppna Spelets originalfiler för att verifiera eller bekräfta dem.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Dessa spelfiler kan inte jämföras med ett känt original. Bekräfta att de är original för att spara dem.",
+    "SNAPSHOT_INCONSISTENT": "Sparandet av originalfilerna avbröts och kunde inte slutföras. Starta om appen. Om det kvarstår sparar du originalfilerna igen.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Sparandet av originalfilerna avbröts. Det slutförs automatiskt nästa gång spelet kontrolleras.",
+    "ACTIVE_WORLD_PRESENT": "En randomiserad värld är aktiv i spelet. Återställ först originalspelet.",
+    "GAME_STATE_AMBIGUOUS": "Bara en del av filerna från en aktiv värld finns i spelet. Återställ först originalspelet eller verifiera integriteten hos spelfiler i Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Spelfilerna ändrades medan de sparades. Ingenting ersattes. Försök igen.",
+    "GENERATION_UNSUPPORTED_VERSION": "Den här versionen av Dark Souls Remastered stöds inte av randomizerna. Du kan fortfarande återställa originalfilerna."
   },
   "problems": {
     "notJson": "Texten är ingen giltig förinställning (den är inte läsbar JSON).",

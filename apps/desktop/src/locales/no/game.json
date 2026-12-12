@@ -13,9 +13,14 @@
     "cannotCheck": "Dark Souls Remastered kunne ikke sjekkes. Start appen på nytt og prøv igjen.",
     "invalid": "Denne mappen ser ikke ut som Dark Souls Remastered.",
     "no-snapshot": "Dark Souls Remastered blir sjekket.",
-    "version-changed": "Dark Souls Remastered ble oppdatert. Gjenopprett de originale spillfilene, og prøv deretter igjen.",
+    "version-changed": "Dark Souls Remastered ble oppdatert. Sjekk etter feil i spillfilene i Steam, og lagre deretter originalfilene på nytt under Originale spillfiler.",
     "interrupted": "En tidligere endring av spillet ble avbrutt. Bruk «Gjenopprett originalspill» for å reparere det.",
-    "modified": "Noen spillfiler ble endret av et annet verktøy. Sjekk etter feil i spillfilene i Steam, og prøv deretter igjen."
+    "modified": "Noen spillfiler ble endret av et annet verktøy. Sjekk etter feil i spillfilene i Steam, og prøv deretter igjen.",
+    "needsRestorePoint": "Disse filene til Dark Souls Remastered kan ikke sammenlignes med et kjent original. Åpne Originale spillfiler for å bekrefte dem og lagre et gjenopprettingspunkt.",
+    "snapshotMismatch": "De lagrede originalfilene samsvarer ikke med det kjente originalspillet. Sjekk etter feil i spillfilene i Steam, og lagre deretter originalfilene på nytt under Originale spillfiler.",
+    "snapshotUnverified": "De lagrede originalfilene er aldri blitt verifisert. Åpne Originale spillfiler for å verifisere eller bekrefte dem.",
+    "unsupportedVersion": "Denne versjonen av Dark Souls Remastered støttes ikke av randomizerne. Du kan fortsatt gjenopprette originalfilene.",
+    "snapshotProblem": "Lagringen av originalfilene ble avbrutt. Start appen på nytt. Hvis denne meldingen blir stående, lagrer du originalfilene på nytt under Originale spillfiler."
   },
   "useCopy": "Bruk kopien i {{path}}",
   "selectFolder": "Velg spillmappe",
@@ -31,5 +36,101 @@
     "readyNote": "Alle nødvendige komponenter er tilgjengelige.",
     "attention": "Randomizerne krever oppmerksomhet",
     "retry": "Prøv på nytt"
+  },
+  "files": {
+    "title": "Originale spillfiler",
+    "chip": {
+      "reference": "Referanseverifisert",
+      "user-confirmed": "Bekreftet av deg",
+      "unverified": "Ikke verifisert",
+      "mismatch": "Samsvarer ikke",
+      "none": "Ingen gjenopprettingspunkt",
+      "damaged": "Kopien er skadet"
+    },
+    "check": "Sjekk filer",
+    "checking": "Sjekker spillfilene…",
+    "restore": "Gjenopprett originalfiler",
+    "verifySteam": "Verifiser i Steam",
+    "verifySteamNote": "At verifiseringen starter, betyr ikke at den er ferdig. Når Steam er ferdig, trykker du på Sjekk filer.",
+    "steamOpenFailed": "Steam kunne ikke startes. Følg trinnene nedenfor manuelt.",
+    "howTitle": "Slik verifiserer du filene i Steam",
+    "how1": "Lukk Dark Souls Remastered.",
+    "how2": "Åpne Bibliotek i Steam, høyreklikk på Dark Souls: Remastered og velg Egenskaper.",
+    "how3": "Åpne Installerte filer og klikk på Bekreft integriteten til spillfilene. Vent til Steam er ferdig.",
+    "how4": "Steam fjerner ikke filer som andre modder har lagt til. Slett eventuelle ekstra filer som er oppført her, manuelt.",
+    "how5": "Kom tilbake hit, trykk på Sjekk filer og lagre om nødvendig originalfilene på nytt.",
+    "recreate": "Lagre originalfilene på nytt...",
+    "row": {
+      "state": "Spillfiler",
+      "installed": "Installert spill",
+      "restorePoint": "Gjenopprettingspunkt",
+      "source": "Verifisering",
+      "integrity": "Lagret kopi",
+      "files": "Filer",
+      "size": "Størrelse",
+      "version": "Versjon",
+      "randomizers": "Randomizere"
+    },
+    "recognition": {
+      "known": "Kjent original (referanse {{id}})",
+      "known-modified": "En kjent versjon med endrede filer (referanse {{id}})",
+      "partial": "Spilldataene er originale, men kjørefilen er ikke en kjent en",
+      "new-build": "En nyere versjon som denne appen ikke kjenner",
+      "unknown": "En versjon som denne appen ikke kjenner"
+    },
+    "buildId": "Steam Build ID {{id}}",
+    "buildUnknown": "Steam Build ID er ikke tilgjengelig",
+    "referenceId": "Referanse {{id}}",
+    "noRestorePoint": "Ingen gjenopprettingspunkt er lagret ennå",
+    "created": "Lagret {{date}}",
+    "level": {
+      "reference": "Referanseverifisert: filene er identiske med et kjent originalspill som denne appen har sjekket mot.",
+      "user-confirmed": "Bekreftet av deg: du har erklært at disse filene er originale. Ingenting uavhengig beviser det.",
+      "unverified": "Ikke verifisert: lagret av en tidligere versjon, opprinnelsen kan ikke bekreftes."
+    },
+    "mismatchNote": "De lagrede filene samsvarer ikke med det kjente originalspillet.",
+    "integrity": {
+      "intact": "Intakt",
+      "damaged": "Skadet, filer: {{count}}"
+    },
+    "counts": "{{matching}} samsvarer, {{differing}} avviker, {{missing}} mangler, {{extra}} ekstra",
+    "size": "{{size}} MB",
+    "version": {
+      "same": "Samme versjon som gjenopprettingspunktet",
+      "different": "Spillet har endret seg siden gjenopprettingspunktet ble lagret",
+      "unknown": "Kan ikke sammenlignes"
+    },
+    "randomizers": {
+      "supported": "Støttet",
+      "unsupported": "Ikke støttet for denne versjonen"
+    },
+    "fix": {
+      "title": "Filer som må rettes",
+      "note": "Steam fjerner ikke filer som andre verktøy har lagt til. Verifiser filene i Steam, og slett deretter de ekstra filene som er oppført her, manuelt. Appen sletter dem aldri.",
+      "changed": "Endret",
+      "missing": "Mangler",
+      "extra": "Ekstra"
+    },
+    "blocked": {
+      "known-modified": "Disse filene avviker fra det kjente originalet. Verifiser spillfilene i Steam først.",
+      "active-world": "En randomisert verden er aktivert. Gjenopprett originalspillet først.",
+      "legacy-artifacts": "Det ble funnet sikkerhetskopier eller midlertidige filer fra andre verktøy. Verifiser spillfilene i Steam og slett dem først.",
+      "snapshot-problem": "En tidligere lagring ble avbrutt. Start appen på nytt først.",
+      "invalid": "Denne mappen er ikke en komplett installasjon av Dark Souls Remastered."
+    },
+    "dialog": {
+      "title": "Lagre originalfilene på nytt?",
+      "reference": "Spillfilene samsvarer med en kjent originalversjon. De blir det nye gjenopprettingspunktet. Det forrige gjenopprettingspunktet beholdes én gang. Verdenene, forhåndsinnstillingene og seedkodene dine blir ikke berørt.",
+      "confirmation": "Disse filene kan ikke sammenlignes med et kjent original, så appen kan ikke avgjøre om de er originale. De blir det nye gjenopprettingspunktet bare hvis du bekrefter dem. Verdenene, forhåndsinnstillingene og seedkodene dine blir ikke berørt. Dette gjør ikke at randomizerne støtter en ukjent versjon.",
+      "checks": "Appen sjekker:",
+      "closed": "Dark Souls Remastered er lukket",
+      "noWorld": "Ingen randomisert verden er aktivert",
+      "clean": "Ingen sikkerhetskopier fra andre verktøy",
+      "agree": "Jeg bekrefter at disse filene er originale: en ren installasjon eller en Steam-verifisering, uten mods eller andre randomizere.",
+      "save": "Lagre",
+      "saving": "Lagrer...",
+      "cancel": "Avbryt"
+    },
+    "saved": "Originalfilene ble lagret."
   }
 }

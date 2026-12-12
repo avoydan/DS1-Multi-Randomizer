@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Randomizér mlhy neočekávaně skončil. Vaše hra nebyla změněna. Zkuste to znovu; pokud se to opakuje, vypněte „Randomizace průchodů a mlhy“.",
     "FOG_HOST_TIMEOUT": "Randomizér mlhy trval příliš dlouho a byl zastaven. Vaše hra nebyla změněna. Zkuste to znovu, nebo zkuste jiný seed.",
     "FOG_MERGE_CONFLICT": "Randomizér mlhy a ostatní randomizaci se pro tento seed nepodařilo spojit. Vaše hra nebyla změněna. Zkuste jiný seed.",
-    "FOG_DATA_MISSING": "Data randomizéru mlhy ještě nejsou připravena. Počkejte, až se připraví, nebo klikněte na „Zkusit znovu“."
+    "FOG_DATA_MISSING": "Data randomizéru mlhy ještě nejsou připravena. Počkejte, až se připraví, nebo klikněte na „Zkusit znovu“.",
+    "SNAPSHOT_MISMATCH": "Uložené původní soubory neodpovídají známé původní hře. Ověřte integritu souborů hry v aplikaci Steam a poté znovu uložte původní soubory.",
+    "SNAPSHOT_UNVERIFIED": "Uložené původní soubory nebyly nikdy ověřeny. Otevřete část „Původní soubory hry“, kde je můžete ověřit nebo potvrdit.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Tyto soubory hry nelze porovnat se známým originálem. Chcete-li je uložit, potvrďte, že jsou původní.",
+    "SNAPSHOT_INCONSISTENT": "Ukládání původních souborů bylo přerušeno a nepodařilo se je dokončit. Restartujte aplikaci. Pokud problém přetrvá, uložte původní soubory znovu.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Ukládání původních souborů bylo přerušeno. Při příští kontrole hry se automaticky dokončí.",
+    "ACTIVE_WORLD_PRESENT": "Na hru je použit randomizovaný svět. Nejprve obnovte původní hru.",
+    "GAME_STATE_AMBIGUOUS": "Ve hře je jen část souborů použitého světa. Nejprve obnovte původní hru nebo ověřte integritu souborů hry v aplikaci Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Soubory hry se během ukládání změnily. Nic nebylo nahrazeno. Zkuste to znovu.",
+    "GENERATION_UNSUPPORTED_VERSION": "Tato verze hry Dark Souls Remastered není randomizéry podporována. Původní soubory můžete stále obnovit."
   },
   "problems": {
     "notJson": "Text není platná předvolba (není to čitelný JSON).",

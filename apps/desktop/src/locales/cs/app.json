@@ -24,7 +24,7 @@
     "vanilla": "Vaše hra je původní a připravená k randomizaci.",
     "active": "Randomizovaný svět je použit ve hře. Před vytvořením nového nejprve obnovte původní hru.",
     "interrupted": "Předchozí změna byla přerušena. Opravíte ji kliknutím na „Obnovit původní hru“.",
-    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Obnovte původní soubory hry a zkuste to znovu.",
+    "version-changed": "Hra Dark Souls Remastered byla aktualizována. Ověřte integritu souborů hry v aplikaci Steam a poté znovu uložte původní soubory.",
     "modified": "Některé herní soubory změnil jiný nástroj. Nejprve ověřte integritu souborů hry v aplikaci Steam.",
     "invalid": "Tato složka není instalací hry Dark Souls Remastered.",
     "no-snapshot": "Kontrola vaší hry…",

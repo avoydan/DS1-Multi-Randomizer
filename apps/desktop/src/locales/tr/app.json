@@ -24,7 +24,7 @@
     "vanilla": "Oyununuz orijinal durumda ve randomize edilmeye hazır.",
     "active": "Randomize edilmiş bir oyun uygulanmış durumda. Yenisini oluşturmadan önce orijinal oyunu geri yükleyin.",
     "interrupted": "Önceki bir değişiklik yarıda kaldı. Onarmak için “Orijinal oyunu geri yükle” düğmesine tıklayın.",
-    "version-changed": "Dark Souls Remastered güncellendi. Orijinal oyun dosyalarını geri yükleyin, ardından yeniden deneyin.",
+    "version-changed": "Dark Souls Remastered güncellendi. Oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın, ardından orijinal dosyaları yeniden kaydedin.",
     "modified": "Bazı oyun dosyaları başka bir araç tarafından değiştirilmiş. Önce oyun dosyalarının bütünlüğünü Steam üzerinden doğrulayın.",
     "invalid": "Bu klasör bir Dark Souls Remastered kurulumu değil.",
     "no-snapshot": "Oyununuz kontrol ediliyor…",

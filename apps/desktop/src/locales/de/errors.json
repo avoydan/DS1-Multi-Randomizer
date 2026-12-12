@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Der Nebel-Randomizer wurde unerwartet beendet. Das Spiel wurde nicht verändert. Erneut versuchen; tritt das Problem weiterhin auf, den Nebel-Randomizer ausschalten.",
     "FOG_HOST_TIMEOUT": "Der Nebel-Randomizer hat zu lange gebraucht und wurde beendet. Das Spiel wurde nicht verändert. Erneut versuchen oder einen anderen Seed verwenden.",
     "FOG_MERGE_CONFLICT": "Der Nebel-Randomizer und die übrige Randomisierung ließen sich für diesen Seed nicht kombinieren. Das Spiel wurde nicht verändert. Einen anderen Seed versuchen.",
-    "FOG_DATA_MISSING": "Die Daten des Nebel-Randomizers sind noch nicht bereit. Warten, bis sie vorbereitet wurden, oder auf „Wiederholen“ klicken."
+    "FOG_DATA_MISSING": "Die Daten des Nebel-Randomizers sind noch nicht bereit. Warten, bis sie vorbereitet wurden, oder auf „Wiederholen“ klicken.",
+    "SNAPSHOT_MISMATCH": "Die gespeicherten Originaldateien stimmen nicht mit dem bekannten Originalspiel überein. Die Spieldateien in Steam auf Fehler überprüfen, dann die Originaldateien erneut speichern.",
+    "SNAPSHOT_UNVERIFIED": "Die gespeicherten Originaldateien wurden nie verifiziert. Originale Spieldateien öffnen, um sie zu verifizieren oder zu bestätigen.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Diese Spieldateien lassen sich nicht mit einem bekannten Original abgleichen. Bestätigen, dass sie original sind, um sie zu speichern.",
+    "SNAPSHOT_INCONSISTENT": "Das Speichern der Originaldateien wurde unterbrochen und konnte nicht abgeschlossen werden. Die Anwendung neu starten. Falls das so bleibt, die Originaldateien erneut speichern.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Das Speichern der Originaldateien wurde unterbrochen. Es wird beim nächsten Prüfen des Spiels automatisch abgeschlossen.",
+    "ACTIVE_WORLD_PRESENT": "Eine randomisierte Welt ist auf das Spiel angewendet. Zuerst das Originalspiel wiederherstellen.",
+    "GAME_STATE_AMBIGUOUS": "Nur einige Dateien einer angewendeten Welt befinden sich im Spiel. Zuerst das Originalspiel wiederherstellen oder die Spieldateien in Steam auf Fehler überprüfen.",
+    "GAME_CHANGED_DURING_SAVE": "Die Spieldateien haben sich während des Speicherns geändert. Es wurde nichts ersetzt. Erneut versuchen.",
+    "GENERATION_UNSUPPORTED_VERSION": "Diese Version von Dark Souls Remastered wird von den Randomizern nicht unterstützt. Die Originaldateien lassen sich trotzdem wiederherstellen."
   },
   "problems": {
     "notJson": "Der Text ist kein gültiges Preset (er ist kein lesbares JSON).",

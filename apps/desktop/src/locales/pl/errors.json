@@ -88,7 +88,16 @@
     "FOG_HOST_CRASHED": "Randomizer mgieł nieoczekiwanie się zatrzymał. Twoja gra nie została zmieniona. Spróbuj ponownie; jeśli problem się powtarza, wyłącz randomizer mgieł.",
     "FOG_HOST_TIMEOUT": "Randomizer mgieł działał zbyt długo i został zatrzymany. Twoja gra nie została zmieniona. Spróbuj ponownie lub użyj innego seeda.",
     "FOG_MERGE_CONFLICT": "Randomizera mgieł i pozostałego losowania nie udało się połączyć dla tego seeda. Twoja gra nie została zmieniona. Użyj innego seeda.",
-    "FOG_DATA_MISSING": "Dane randomizera mgieł nie są jeszcze gotowe. Poczekaj na ich przygotowanie albo kliknij Ponów."
+    "FOG_DATA_MISSING": "Dane randomizera mgieł nie są jeszcze gotowe. Poczekaj na ich przygotowanie albo kliknij Ponów.",
+    "SNAPSHOT_MISMATCH": "Zapisane oryginalne pliki nie zgadzają się ze znaną oryginalną grą. Sprawdź spójność plików gry w Steam, a potem zapisz oryginalne pliki ponownie.",
+    "SNAPSHOT_UNVERIFIED": "Zapisane oryginalne pliki nigdy nie zostały zweryfikowane. Otwórz sekcję Oryginalne pliki gry, aby je zweryfikować lub potwierdzić.",
+    "SNAPSHOT_CONFIRMATION_REQUIRED": "Tych plików gry nie da się porównać ze znanym oryginałem. Potwierdź, że są oryginalne, aby je zapisać.",
+    "SNAPSHOT_INCONSISTENT": "Zapisywanie oryginalnych plików zostało przerwane i nie dało się go dokończyć. Uruchom aplikację ponownie. Jeśli to nie pomoże, zapisz oryginalne pliki ponownie.",
+    "SNAPSHOT_REPLACE_INTERRUPTED": "Zapisywanie oryginalnych plików zostało przerwane. Zostanie dokończone automatycznie przy następnym sprawdzeniu gry.",
+    "ACTIVE_WORLD_PRESENT": "W grze jest zastosowany zrandomizowany świat. Najpierw przywróć oryginalną grę.",
+    "GAME_STATE_AMBIGUOUS": "W grze jest tylko część plików zastosowanego świata. Najpierw przywróć oryginalną grę lub sprawdź spójność plików gry w Steam.",
+    "GAME_CHANGED_DURING_SAVE": "Pliki gry zmieniły się w trakcie zapisywania. Nic nie zostało zastąpione. Spróbuj ponownie.",
+    "GENERATION_UNSUPPORTED_VERSION": "Ta wersja Dark Souls Remastered nie jest obsługiwana przez randomizery. Nadal możesz przywrócić oryginalne pliki."
   },
   "problems": {
     "notJson": "Ten tekst nie jest poprawnym presetem (nie da się go odczytać jako JSON).",
