@@ -243,8 +243,8 @@
     "position": "Posição",
     "opacity": "Opacidade do fundo",
     "idMode": "Identificador",
-    "idCompact": "ID do mundo",
-    "idFull": "Código de seed",
+    "idCompact": "Impressão do seed",
+    "idFull": "Código de seed completo",
     "preview": "Pré-visualização",
     "previewNote": "Veja como o cartão fica com as configurações atuais.",
     "unavailable": "Informações do mundo indisponíveis",
@@ -259,13 +259,14 @@
     "ratio": "Proporção da pré-visualização",
     "stateOff": "O overlay está desativado.",
     "stateOn": "O overlay está ativado e acompanha a janela do jogo.",
-    "idWorld": "Somente ID do mundo",
-    "idSeed": "Somente código de seed",
-    "idBoth": "ID do mundo e código de seed",
+    "idWorld": "Impressão do seed",
+    "idSeed": "Código de seed completo",
+    "idBoth": "Impressão e código de seed completo",
     "layout": "Layout",
     "layoutHorizontal": "Compacto, horizontal",
     "layoutVertical": "Compacto, vertical",
     "layoutMinimal": "Minimalista, sem fundo",
-    "opacityMinimal": "O layout minimalista não tem painel de fundo."
+    "opacityMinimal": "O layout minimalista não tem painel de fundo.",
+    "idHint": "A impressão do seed é um identificador curto e determinístico do código de seed completo. Sozinha, ela não permite recriar o mundo."
   }
 }

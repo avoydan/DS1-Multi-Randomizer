@@ -245,8 +245,8 @@
     "position": "Poziție",
     "opacity": "Opacitatea fundalului",
     "idMode": "Identificator",
-    "idCompact": "ID lume",
-    "idFull": "Cod seed",
+    "idCompact": "Amprenta seed-ului",
+    "idFull": "Cod seed complet",
     "preview": "Previzualizare",
     "previewNote": "Așa arată cardul cu setările curente.",
     "unavailable": "Informațiile despre lume nu sunt disponibile",
@@ -261,13 +261,14 @@
     "ratio": "Proporțiile previzualizării",
     "stateOff": "Suprapunerea este dezactivată.",
     "stateOn": "Suprapunerea este activă și urmărește fereastra jocului.",
-    "idWorld": "Doar ID lume",
-    "idSeed": "Doar cod seed",
-    "idBoth": "ID lume și cod seed",
+    "idWorld": "Amprenta seed-ului",
+    "idSeed": "Cod seed complet",
+    "idBoth": "Amprenta și codul seed complet",
     "layout": "Aspect",
     "layoutHorizontal": "Compact, orizontal",
     "layoutVertical": "Compact, vertical",
     "layoutMinimal": "Minimalist, fără fundal",
-    "opacityMinimal": "Aspectul minimalist nu are panou de fundal."
+    "opacityMinimal": "Aspectul minimalist nu are panou de fundal.",
+    "idHint": "Amprenta seed-ului este un identificator scurt și determinist al codului seed complet. Singură, nu permite recrearea lumii."
   }
 }

@@ -243,8 +243,8 @@
     "position": "Plassering",
     "opacity": "Bakgrunnens ugjennomsiktighet",
     "idMode": "Identifikator",
-    "idCompact": "Verdens-ID",
-    "idFull": "Seedkode",
+    "idCompact": "Seed-fingeravtrykk",
+    "idFull": "Full seedkode",
     "preview": "Forhåndsvisning",
     "previewNote": "Slik ser kortet ut med gjeldende innstillinger.",
     "unavailable": "Verdensinformasjon er ikke tilgjengelig",
@@ -259,13 +259,14 @@
     "ratio": "Forhåndsvisningens proporsjoner",
     "stateOff": "Overlegget er av.",
     "stateOn": "Overlegget er på og følger spillvinduet.",
-    "idWorld": "Bare verdens-ID",
-    "idSeed": "Bare seedkode",
-    "idBoth": "Verdens-ID og seedkode",
+    "idWorld": "Seed-fingeravtrykk",
+    "idSeed": "Full seedkode",
+    "idBoth": "Fingeravtrykk og full seedkode",
     "layout": "Oppsett",
     "layoutHorizontal": "Kompakt, horisontal",
     "layoutVertical": "Kompakt, vertikal",
     "layoutMinimal": "Minimalistisk, uten bakgrunn",
-    "opacityMinimal": "Det minimalistiske oppsettet har ikke noe bakgrunnspanel."
+    "opacityMinimal": "Det minimalistiske oppsettet har ikke noe bakgrunnspanel.",
+    "idHint": "Seed-fingeravtrykket er en kort, deterministisk identifikator for den fulle seedkoden. Det kan ikke alene gjenskape verdenen."
   }
 }

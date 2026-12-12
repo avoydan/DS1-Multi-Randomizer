@@ -243,8 +243,8 @@
     "position": "Placering",
     "opacity": "Bakgrundens opacitet",
     "idMode": "Identifierare",
-    "idCompact": "Värld-ID",
-    "idFull": "Seedkod",
+    "idCompact": "Seed-fingeravtryck",
+    "idFull": "Fullständig seedkod",
     "preview": "Förhandsgranskning",
     "previewNote": "Så här ser kortet ut med nuvarande inställningar.",
     "unavailable": "Världsinformation är inte tillgänglig",
@@ -259,13 +259,14 @@
     "ratio": "Förhandsvisningens proportioner",
     "stateOff": "Överlägget är av.",
     "stateOn": "Överlägget är på och följer spelfönstret.",
-    "idWorld": "Endast värld-ID",
-    "idSeed": "Endast seedkod",
-    "idBoth": "Värld-ID och seedkod",
+    "idWorld": "Seed-fingeravtryck",
+    "idSeed": "Fullständig seedkod",
+    "idBoth": "Fingeravtryck och fullständig seedkod",
     "layout": "Layout",
     "layoutHorizontal": "Kompakt, horisontell",
     "layoutVertical": "Kompakt, vertikal",
     "layoutMinimal": "Minimalistisk, utan bakgrund",
-    "opacityMinimal": "Den minimalistiska layouten har ingen bakgrundspanel."
+    "opacityMinimal": "Den minimalistiska layouten har ingen bakgrundspanel.",
+    "idHint": "Seed-fingeravtrycket är en kort, deterministisk identifierare för den fullständiga seedkoden. Det kan inte ensamt återskapa världen."
   }
 }

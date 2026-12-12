@@ -243,8 +243,8 @@
     "position": "Pozíció",
     "opacity": "Háttér átlátszatlansága",
     "idMode": "Azonosító",
-    "idCompact": "Világ-azonosító",
-    "idFull": "Seedkód",
+    "idCompact": "Seed ujjlenyomata",
+    "idFull": "Teljes seedkód",
     "preview": "Előnézet",
     "previewNote": "Így néz ki a kártya a jelenlegi beállításokkal.",
     "unavailable": "A világ adatai nem érhetők el",
@@ -259,13 +259,14 @@
     "ratio": "Az előnézet képaránya",
     "stateOff": "Az átfedés ki van kapcsolva.",
     "stateOn": "Az átfedés be van kapcsolva, és követi a játék ablakát.",
-    "idWorld": "Csak a világ-azonosító",
-    "idSeed": "Csak a seedkód",
-    "idBoth": "Világ-azonosító és seedkód",
+    "idWorld": "Seed ujjlenyomata",
+    "idSeed": "Teljes seedkód",
+    "idBoth": "Ujjlenyomat és teljes seedkód",
     "layout": "Elrendezés",
     "layoutHorizontal": "Kompakt, vízszintes",
     "layoutVertical": "Kompakt, függőleges",
     "layoutMinimal": "Minimalista, háttér nélkül",
-    "opacityMinimal": "A minimalista elrendezésnek nincs háttérpanelje."
+    "opacityMinimal": "A minimalista elrendezésnek nincs háttérpanelje.",
+    "idHint": "A seed ujjlenyomata a teljes seedkód rövid, determinisztikus azonosítója. Önmagában nem elég a világ újraalkotásához."
   }
 }

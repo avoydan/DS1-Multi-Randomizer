@@ -243,8 +243,8 @@
     "position": "Position",
     "opacity": "Opacité du fond",
     "idMode": "Identifiant",
-    "idCompact": "ID du monde",
-    "idFull": "Code de seed",
+    "idCompact": "Empreinte du seed",
+    "idFull": "Code de seed complet",
     "preview": "Aperçu",
     "previewNote": "Voici l’aspect de la carte avec les réglages actuels.",
     "unavailable": "Informations du monde indisponibles",
@@ -259,13 +259,14 @@
     "ratio": "Proportions de l’aperçu",
     "stateOff": "La surimpression est désactivée.",
     "stateOn": "La surimpression est activée et suit la fenêtre du jeu.",
-    "idWorld": "ID du monde seulement",
-    "idSeed": "Code de seed seulement",
-    "idBoth": "ID du monde et code de seed",
+    "idWorld": "Empreinte du seed",
+    "idSeed": "Code de seed complet",
+    "idBoth": "Empreinte et code de seed complet",
     "layout": "Disposition",
     "layoutHorizontal": "Compacte, horizontale",
     "layoutVertical": "Compacte, verticale",
     "layoutMinimal": "Minimaliste, sans fond",
-    "opacityMinimal": "La disposition minimaliste n’a pas de panneau de fond."
+    "opacityMinimal": "La disposition minimaliste n’a pas de panneau de fond.",
+    "idHint": "L’empreinte du seed est un identifiant court et déterministe du code de seed complet. Elle ne permet pas à elle seule de recréer le monde."
   }
 }

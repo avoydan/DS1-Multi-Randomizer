@@ -243,8 +243,8 @@
     "position": "Konum",
     "opacity": "Arka plan opaklığı",
     "idMode": "Tanımlayıcı",
-    "idCompact": "Dünya Kimliği",
-    "idFull": "Seed kodu",
+    "idCompact": "Seed parmak izi",
+    "idFull": "Tam seed kodu",
     "preview": "Önizleme",
     "previewNote": "Kartın geçerli ayarlarla görünümü.",
     "unavailable": "Dünya bilgisi kullanılamıyor",
@@ -259,13 +259,14 @@
     "ratio": "Önizleme oranı",
     "stateOff": "Katman kapalı.",
     "stateOn": "Katman açık ve oyun penceresini izliyor.",
-    "idWorld": "Yalnızca Dünya Kimliği",
-    "idSeed": "Yalnızca Seed kodu",
-    "idBoth": "Dünya Kimliği ve Seed kodu",
+    "idWorld": "Seed parmak izi",
+    "idSeed": "Tam seed kodu",
+    "idBoth": "Parmak izi ve tam seed kodu",
     "layout": "Düzen",
     "layoutHorizontal": "Kompakt, yatay",
     "layoutVertical": "Kompakt, dikey",
     "layoutMinimal": "Minimalist, arka plansız",
-    "opacityMinimal": "Minimalist düzenin arka plan paneli yoktur."
+    "opacityMinimal": "Minimalist düzenin arka plan paneli yoktur.",
+    "idHint": "Seed parmak izi, tam seed kodunun kısa ve deterministik bir tanımlayıcısıdır. Tek başına dünyayı yeniden oluşturmaya yetmez."
   }
 }

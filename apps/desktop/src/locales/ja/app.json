@@ -241,8 +241,8 @@
     "position": "位置",
     "opacity": "背景の不透明度",
     "idMode": "識別子",
-    "idCompact": "ワールドID",
-    "idFull": "シードコード",
+    "idCompact": "シード指紋",
+    "idFull": "完全なシードコード",
     "preview": "プレビュー",
     "previewNote": "現在の設定でのカードの見え方です。",
     "unavailable": "ワールド情報は利用できません",
@@ -257,13 +257,14 @@
     "ratio": "プレビューの縦横比",
     "stateOff": "オーバーレイはオフです。",
     "stateOn": "オーバーレイはオンで、ゲームのウィンドウに追従します。",
-    "idWorld": "ワールドIDのみ",
-    "idSeed": "シードコードのみ",
-    "idBoth": "ワールドIDとシードコード",
+    "idWorld": "シード指紋",
+    "idSeed": "完全なシードコード",
+    "idBoth": "シード指紋と完全なシードコード",
     "layout": "レイアウト",
     "layoutHorizontal": "コンパクト（横）",
     "layoutVertical": "コンパクト（縦）",
     "layoutMinimal": "ミニマル（背景なし）",
-    "opacityMinimal": "ミニマルのレイアウトには背景パネルがありません。"
+    "opacityMinimal": "ミニマルのレイアウトには背景パネルがありません。",
+    "idHint": "シード指紋は、完全なシードコードを表す短く決定的な識別子です。これだけではワールドを再現できません。"
   }
 }

@@ -185,10 +185,10 @@ export function ChallengeOverlaySettingsCard() {
       </div>
 
       <div className="overlay-setting">
-        <span className="overlay-setting-label" id="overlay-id-label">{t('app.overlay.idMode')}</span>
+        <span className="overlay-setting-label"><span id="overlay-id-label">{t('app.overlay.idMode')}</span> <span className="overlay-info" tabIndex={0} role="img" aria-label={t('app.overlay.idHint')} title={t('app.overlay.idHint')}>?</span></span>
         <div className="overlay-sizes" role="radiogroup" aria-labelledby="overlay-id-label">
           {OVERLAY_ID_MODES.map((mode) => (
-            <button key={mode} type="button" role="radio" aria-checked={draft.idMode === mode} className={`secondary${draft.idMode === mode ? ' selected' : ''}`} onClick={() => { change({ idMode: mode }); }}>{t(ID_MODE_KEY[mode])}</button>
+            <button key={mode} type="button" role="radio" aria-checked={draft.idMode === mode} className={`secondary${draft.idMode === mode ? ' selected' : ''}`} title={mode === 'seed' ? undefined : t('app.overlay.idHint')} onClick={() => { change({ idMode: mode }); }}>{t(ID_MODE_KEY[mode])}</button>
           ))}
         </div>
       </div>

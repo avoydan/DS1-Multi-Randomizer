@@ -241,8 +241,8 @@
     "position": "Vị trí",
     "opacity": "Độ mờ nền",
     "idMode": "Mã định danh",
-    "idCompact": "ID thế giới",
-    "idFull": "Mã seed",
+    "idCompact": "Dấu vân tay seed",
+    "idFull": "Mã seed đầy đủ",
     "preview": "Xem trước",
     "previewNote": "Thẻ trông như thế này với cài đặt hiện tại.",
     "unavailable": "Không có thông tin thế giới",
@@ -257,13 +257,14 @@
     "ratio": "Tỷ lệ khung xem trước",
     "stateOff": "Lớp phủ đang tắt.",
     "stateOn": "Lớp phủ đang bật và đi theo cửa sổ trò chơi.",
-    "idWorld": "Chỉ ID thế giới",
-    "idSeed": "Chỉ mã seed",
-    "idBoth": "ID thế giới và mã seed",
+    "idWorld": "Dấu vân tay seed",
+    "idSeed": "Mã seed đầy đủ",
+    "idBoth": "Dấu vân tay và mã seed đầy đủ",
     "layout": "Bố cục",
     "layoutHorizontal": "Gọn, ngang",
     "layoutVertical": "Gọn, dọc",
     "layoutMinimal": "Tối giản, không nền",
-    "opacityMinimal": "Bố cục tối giản không có nền."
+    "opacityMinimal": "Bố cục tối giản không có nền.",
+    "idHint": "Dấu vân tay seed là mã định danh ngắn, mang tính xác định của mã seed đầy đủ. Riêng nó không thể tái tạo thế giới."
   }
 }

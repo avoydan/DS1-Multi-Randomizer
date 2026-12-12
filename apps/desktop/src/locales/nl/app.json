@@ -243,8 +243,8 @@
     "position": "Positie",
     "opacity": "Dekking van de achtergrond",
     "idMode": "Identificatie",
-    "idCompact": "Wereld-ID",
-    "idFull": "Seedcode",
+    "idCompact": "Seed-vingerafdruk",
+    "idFull": "Volledige seedcode",
     "preview": "Voorbeeld",
     "previewNote": "Zo ziet de kaart eruit met de huidige instellingen.",
     "unavailable": "Wereldinformatie niet beschikbaar",
@@ -259,13 +259,14 @@
     "ratio": "Beeldverhouding van het voorbeeld",
     "stateOff": "De overlay staat uit.",
     "stateOn": "De overlay staat aan en volgt het spelvenster.",
-    "idWorld": "Alleen wereld-ID",
-    "idSeed": "Alleen seedcode",
-    "idBoth": "Wereld-ID en seedcode",
+    "idWorld": "Seed-vingerafdruk",
+    "idSeed": "Volledige seedcode",
+    "idBoth": "Vingerafdruk en volledige seedcode",
     "layout": "Indeling",
     "layoutHorizontal": "Compact, horizontaal",
     "layoutVertical": "Compact, verticaal",
     "layoutMinimal": "Minimalistisch, zonder achtergrond",
-    "opacityMinimal": "De minimalistische indeling heeft geen achtergrondpaneel."
+    "opacityMinimal": "De minimalistische indeling heeft geen achtergrondpaneel.",
+    "idHint": "De seed-vingerafdruk is een korte, deterministische identificatie van de volledige seedcode. Hiermee alleen kun je de wereld niet opnieuw maken."
   }
 }

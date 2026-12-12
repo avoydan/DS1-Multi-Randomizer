@@ -243,8 +243,8 @@
     "position": "Posición",
     "opacity": "Opacidad del fondo",
     "idMode": "Identificador",
-    "idCompact": "ID del mundo",
-    "idFull": "Código de semilla",
+    "idCompact": "Huella del seed",
+    "idFull": "Código de semilla completo",
     "preview": "Vista previa",
     "previewNote": "Así se ve la tarjeta con los ajustes actuales.",
     "unavailable": "Información del mundo no disponible",
@@ -259,13 +259,14 @@
     "ratio": "Proporciones de la vista previa",
     "stateOff": "El overlay está desactivado.",
     "stateOn": "El overlay está activado y sigue la ventana del juego.",
-    "idWorld": "Solo ID del mundo",
-    "idSeed": "Solo código de semilla",
-    "idBoth": "ID del mundo y código de semilla",
+    "idWorld": "Huella del seed",
+    "idSeed": "Código de semilla completo",
+    "idBoth": "Huella y código de semilla completo",
     "layout": "Diseño",
     "layoutHorizontal": "Compacto, horizontal",
     "layoutVertical": "Compacto, vertical",
     "layoutMinimal": "Minimalista, sin fondo",
-    "opacityMinimal": "El diseño minimalista no tiene panel de fondo."
+    "opacityMinimal": "El diseño minimalista no tiene panel de fondo.",
+    "idHint": "La huella del seed es un identificador corto y determinista del código de semilla completo. Por sí sola no permite recrear el mundo."
   }
 }

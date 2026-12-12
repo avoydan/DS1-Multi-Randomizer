@@ -36,7 +36,7 @@ export const MESSAGE_HEIGHT = 30;
 export const ROW_GAP = 3;
 /** The widest a character of the Seed Code (11px monospace) can be, in pixels, and how many characters the label before it takes (the label is on the first line of the code). */
 export const SEED_CHAR_WIDTH = 6.7;
-export const SEED_LABEL_CHARS = 18;
+export const SEED_LABEL_CHARS = 28;
 
 export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLength: number): { width: number; height: number } {
   const spec = LAYOUT_SPECS[layout] ?? LAYOUT_SPECS.horizontal;

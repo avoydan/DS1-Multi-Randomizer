@@ -243,8 +243,8 @@
     "position": "Posizione",
     "opacity": "Opacità dello sfondo",
     "idMode": "Identificatore",
-    "idCompact": "ID del mondo",
-    "idFull": "Codice seed",
+    "idCompact": "Impronta del seed",
+    "idFull": "Codice seed completo",
     "preview": "Anteprima",
     "previewNote": "Ecco come appare la scheda con le impostazioni attuali.",
     "unavailable": "Informazioni sul mondo non disponibili",
@@ -259,13 +259,14 @@
     "ratio": "Proporzioni dell’anteprima",
     "stateOff": "L’overlay è disattivato.",
     "stateOn": "L’overlay è attivo e segue la finestra del gioco.",
-    "idWorld": "Solo ID del mondo",
-    "idSeed": "Solo codice seed",
-    "idBoth": "ID del mondo e codice seed",
+    "idWorld": "Impronta del seed",
+    "idSeed": "Codice seed completo",
+    "idBoth": "Impronta e codice seed completo",
     "layout": "Disposizione",
     "layoutHorizontal": "Compatta, orizzontale",
     "layoutVertical": "Compatta, verticale",
     "layoutMinimal": "Minimalista, senza sfondo",
-    "opacityMinimal": "La disposizione minimalista non ha un pannello di sfondo."
+    "opacityMinimal": "La disposizione minimalista non ha un pannello di sfondo.",
+    "idHint": "L’impronta del seed è un identificatore breve e deterministico del codice seed completo. Da sola non permette di ricreare il mondo."
   }
 }

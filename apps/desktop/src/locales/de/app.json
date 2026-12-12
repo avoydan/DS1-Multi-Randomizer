@@ -243,8 +243,8 @@
     "position": "Position",
     "opacity": "Hintergrunddeckkraft",
     "idMode": "Kennung",
-    "idCompact": "Welt-ID",
-    "idFull": "Seed-Code",
+    "idCompact": "Seed-Fingerabdruck",
+    "idFull": "Vollständiger Seed-Code",
     "preview": "Vorschau",
     "previewNote": "So sieht die Karte mit den aktuellen Einstellungen aus.",
     "unavailable": "Weltinformationen nicht verfügbar",
@@ -259,13 +259,14 @@
     "ratio": "Vorschau-Seitenverhältnis",
     "stateOff": "Das Overlay ist aus.",
     "stateOn": "Das Overlay ist an und folgt dem Spielfenster.",
-    "idWorld": "Nur Welt-ID",
-    "idSeed": "Nur Seed-Code",
-    "idBoth": "Welt-ID und Seed-Code",
+    "idWorld": "Seed-Fingerabdruck",
+    "idSeed": "Vollständiger Seed-Code",
+    "idBoth": "Fingerabdruck und vollständiger Seed-Code",
     "layout": "Layout",
     "layoutHorizontal": "Kompakt, horizontal",
     "layoutVertical": "Kompakt, vertikal",
     "layoutMinimal": "Minimalistisch, ohne Hintergrund",
-    "opacityMinimal": "Das minimalistische Layout hat keinen Hintergrund."
+    "opacityMinimal": "Das minimalistische Layout hat keinen Hintergrund.",
+    "idHint": "Der Seed-Fingerabdruck ist eine kurze, deterministische Kennung des vollständigen Seed-Codes. Er allein kann die Welt nicht wiederherstellen."
   }
 }

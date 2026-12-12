@@ -243,8 +243,8 @@
     "position": "Posição",
     "opacity": "Opacidade do fundo",
     "idMode": "Identificador",
-    "idCompact": "ID do mundo",
-    "idFull": "Código de semente",
+    "idCompact": "Impressão da semente",
+    "idFull": "Código de semente completo",
     "preview": "Pré-visualização",
     "previewNote": "Eis o aspeto do cartão com as definições atuais.",
     "unavailable": "Informações do mundo indisponíveis",
@@ -259,13 +259,14 @@
     "ratio": "Proporção da pré-visualização",
     "stateOff": "A sobreposição está desativada.",
     "stateOn": "A sobreposição está ativa e acompanha a janela do jogo.",
-    "idWorld": "Apenas ID do mundo",
-    "idSeed": "Apenas código de semente",
-    "idBoth": "ID do mundo e código de semente",
+    "idWorld": "Impressão da semente",
+    "idSeed": "Código de semente completo",
+    "idBoth": "Impressão e código de semente completo",
     "layout": "Disposição",
     "layoutHorizontal": "Compacta, horizontal",
     "layoutVertical": "Compacta, vertical",
     "layoutMinimal": "Minimalista, sem fundo",
-    "opacityMinimal": "A disposição minimalista não tem painel de fundo."
+    "opacityMinimal": "A disposição minimalista não tem painel de fundo.",
+    "idHint": "A impressão da semente é um identificador curto e determinístico do código de semente completo. Por si só, não permite recriar o mundo."
   }
 }

@@ -243,8 +243,8 @@
     "position": "Sijainti",
     "opacity": "Taustan läpinäkymättömyys",
     "idMode": "Tunniste",
-    "idCompact": "Maailman tunnus",
-    "idFull": "Siemenkoodi",
+    "idCompact": "Siemenen sormenjälki",
+    "idFull": "Koko siemenkoodi",
     "preview": "Esikatselu",
     "previewNote": "Näin kortti näyttää nykyisillä asetuksilla.",
     "unavailable": "Maailman tiedot eivät ole saatavilla",
@@ -259,13 +259,14 @@
     "ratio": "Esikatselun mittasuhteet",
     "stateOff": "Haastekerros on pois päältä.",
     "stateOn": "Haastekerros on päällä ja seuraa pelin ikkunaa.",
-    "idWorld": "Vain maailman tunnus",
-    "idSeed": "Vain siemenkoodi",
-    "idBoth": "Maailman tunnus ja siemenkoodi",
+    "idWorld": "Siemenen sormenjälki",
+    "idSeed": "Koko siemenkoodi",
+    "idBoth": "Sormenjälki ja koko siemenkoodi",
     "layout": "Asettelu",
     "layoutHorizontal": "Tiivis, vaakasuuntainen",
     "layoutVertical": "Tiivis, pystysuuntainen",
     "layoutMinimal": "Minimalistinen, ei taustaa",
-    "opacityMinimal": "Minimalistisessa asettelussa ei ole taustapaneelia."
+    "opacityMinimal": "Minimalistisessa asettelussa ei ole taustapaneelia.",
+    "idHint": "Siemenen sormenjälki on koko siemenkoodin lyhyt, deterministinen tunniste. Se ei yksin riitä maailman luomiseen uudelleen."
   }
 }

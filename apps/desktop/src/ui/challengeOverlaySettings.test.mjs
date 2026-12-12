@@ -100,7 +100,7 @@ test('the card tells the status by its text, not only by colour, and shows the t
 });
 
 // ---- Languages ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const NEW_KEYS = ['idWorld', 'idSeed', 'idBoth', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
+const NEW_KEYS = ['idWorld', 'idSeed', 'idBoth', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idHint', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
 const REMOVED_KEYS = ['tokenLabel', 'positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
 
 test('all 24 languages have every new string, the tray strings moved to the application settings, and none keeps an unused overlay string', () => {

@@ -613,6 +613,7 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .overlay-slider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .overlay-number { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .overlay-number input { width: 64px; text-align: right; }
+.overlay-info { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--muted); font-size: 11px; cursor: help; }
 .overlay-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
 .overlay-sizes .selected { border-color: var(--gold); color: var(--gold-text); }
 .overlay-preview-column { min-width: 0; display: grid; gap: 8px; }
