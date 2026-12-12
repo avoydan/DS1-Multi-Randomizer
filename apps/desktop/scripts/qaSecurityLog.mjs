@@ -1,23 +1,30 @@
 // A passive reading of the text logs a security product keeps on this machine, for the QA launch gate (docs/RELEASE_GATE.md, "The launch gate"). Build-time QA tooling only.
 //
-// What it is: the tail of two log files is READ (shared, read-only, a bounded number of bytes) and two facts are looked for about ONE executable path since ONE moment:
-//   * the STATE of every analysis the product began for that executable (one automatic-sandbox entry each; owner decision of 2026-12-12 after experiment E07):
-//       PENDING    an entry with the result "Sandboxing" appeared (or an entry whose result line is not there yet): the analysis is in progress. Not a reason to stop.
-//       COMPLETED  the same entry reads "Sandboxing (no custody)": the analysis has ended.
-//       TIMEOUT    60 seconds later there is still no such confirmation: a STOP, and no later start.
-//     Why: the product writes the result in two steps. Seen directly in E07: the entry read "Sandboxing" two seconds after it appeared and "Sandboxing (no custody)" once the product had let
-//     the new process go, about 28 s later. The entry of the E06 system stall never got its "(no custody)" (the process creation was held for 122 s). In the crash analyses of this project an
-//     entry without it was the last one before every system stall that had any entry at all; that is a correlation, not a mechanism, and TIMEOUT is a reason to STOP, not a diagnosis.
-//     The log is NOT assumed to be append-only: an entry is identified by its time and file and its result is read again at every look, so an entry that is completed in place is seen as
-//     completed, and an entry that disappears before it was completed (a rotated log) has no confirmation and runs into TIMEOUT like any other;
-//   * a scan that the product reported as started and never reported as finished.
+// What it is: the tail of the product's DETECTION log is READ (shared, read-only, a bounded number of bytes) and one thing is followed about ONE executable path since ONE moment: every analysis
+// the product began for that executable, and whether the product reported its end. The two events are separate lines of that log and are joined by the identifier the product gives a scan:
+//       ... snx scan started '<id>', '<path of the executable>'
+//       ... snx scan finished (notify) '<id>', '<verdict>'
+//   The STATE of an analysis (owner decision of 2026-12-12 after experiment E08, which replaces the reading of the automatic-sandbox log's result text):
+//       PENDING    the scan was started and its end is not in the log yet: the analysis is in progress. Not a reason to stop.
+//       COMPLETED  the end of the same scan was reported, less than 90 seconds after its start.
+//       TIMEOUT    90 seconds after its start there is no reported end (or the end came later than that): a STOP, and no later start.
+//     Why these two lines: in the product's log of this project's machine (several hundred analyses over months) every analysis that ended did so within 61 seconds, and every analysis that was
+//     never reported finished belonged to a start that went wrong; the result text of the automatic-sandbox log ("Sandboxing" / "Sandboxing (no custody)") turned out NOT to be a reliable sign
+//     (healthy starts leave "Sandboxing" there for good). The numbers and their limits are in docs/DIAGNOSTICS.md.
+//     What TIMEOUT is: a WARNING and a lock on further starts. It is a correlation, not a mechanism, it does not prevent anything that has already begun, and it is not a diagnosis.
+//     Several analyses of one executable run at the same time (a start is followed by the scans of its child processes): each is followed by its own identifier and one TIMEOUT is enough.
+//     The log is not trusted to be complete: a start line that is gone again (a rotated log) and a log that cannot be read leave an analysis on its clock, without a confirmation; a line that is
+//     only half written is not a line yet; an end without a start is ignored. The process that writes the log is identified in every line: when it was replaced by a new one after a scan had
+//     started, that is written down (`writerRestarted`), and the missing end still counts as missing.
+//     The lines do NOT name the process that is being analysed, only the path of its executable: two starts of the same path are told apart by the time since which the log is read.
+//   The automatic-sandbox log is still read, as CONTEXT for the record of a start (how many entries, the last result text). It decides nothing.
 // What it is not: no process is started, listed or inspected; no database of the product is opened; nothing of the product is written, configured or asked. A log that is missing, late or unreadable
-// is reported as "not available". The ABSENCE of a warning entry never means that a start is safe, and nothing in the tools treats it that way. The 60 seconds belong to this detector alone:
-// no other reaction of the tools (the limits of a start, the driver's own stall detection) waits for them.
+// is reported as "not available". The ABSENCE of a warning never means that a start is safe, and nothing in the tools treats it that way. The 90 seconds belong to this detector alone: no other
+// reaction of the tools (the limits of a start, the driver's own stall detection) waits for them.
 import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import path from 'node:path';
 
-/** How much of a log is read from its end. The files grow to tens of megabytes; the entries of one start are a few kilobytes. */
+/** How much of a log is read from its end. The files grow to tens of megabytes; the lines of one start are a few kilobytes. */
 export const SECURITY_LOG_TAIL_BYTES = 512 * 1024;
 
 /** The standard location of the product's logs on Windows, or null when the machine has no such folder variable. Nothing is configured and nothing can be switched off by an argument. */
@@ -50,10 +57,7 @@ export function readTail(file, maxBytes = SECURITY_LOG_TAIL_BYTES, encoding = 'u
 
 export const normalizePath = (value) => String(value ?? '').trim().replace(/\//gu, '\\').replace(/\\+$/u, '').toLowerCase();
 
-/** "Sandboxing" without "(no custody)": an analysis whose end is not confirmed. "Not sandboxing (...)" and "Sandboxing (no custody)" are not. */
-export const isCustodyResult = (result) => /^sandboxing\b/iu.test(String(result ?? '').trim()) && !/no custody/iu.test(String(result));
-
-/** The automatic-sandbox log: an entry is a head line (local time, the candidate file) and indented lines, one of them the result. */
+/** The automatic-sandbox log (context only): an entry is a head line (local time, the candidate file) and indented lines, one of them the result. */
 export function parseAutosandbox(text) {
   const entries = [];
   let current = null;
@@ -77,105 +81,115 @@ export const entriesFor = (entries, executable, sinceMs) => entries.filter((entr
 export const ANALYSIS = Object.freeze({ PENDING: 'PENDING', COMPLETED: 'COMPLETED', TIMEOUT: 'TIMEOUT' });
 
 /**
- * How long an analysis may stay PENDING. The completed holds of a new executable in this project's logs took 25 to 42 seconds; the one of the E06 stall lasted 122 seconds and was never
- * completed. A constant: no tool can pass another value to the gate.
+ * How long an analysis may stay without a reported end: the diagnostic limit of an unfinished analysis (owner decision of 2026-12-12). The analyses that ended in this project's logs took at most
+ * 60.9 seconds (the product itself seems to end an analysis at about 60); the ones that went wrong were never reported finished at all. A constant: no tool can pass another value to the gate.
  */
-export const ANALYSIS_TIMEOUT_MS = 60_000;
+export const ANALYSIS_TIMEOUT_MS = 90_000;
 
-/** An entry that is an analysis: its result begins with "Sandboxing", or its result line is not there (yet). "Not sandboxing (...)" is a decision not to analyse and has no state. */
-export const isAnalysisEntry = (entry) => entry.result === null || /^sandboxing\b/iu.test(String(entry.result).trim());
-
-/** The confirmation that an analysis has ended: "(no custody)" on a "Sandboxing" result. */
-export const isCompletedResult = (result) => /^sandboxing\b/iu.test(String(result ?? '').trim()) && /no custody/iu.test(String(result));
+/** The one sentence every tool uses for the stop signal. */
+export const ANALYSIS_TIMEOUT_TEXT = `the security product did not report the end of its analysis of the executable under test within ${ANALYSIS_TIMEOUT_MS / 1000} s (state TIMEOUT: a scan it started has no "finished" entry in its detection log)`;
 
 /**
- * Follows the analyses of ONE executable over several looks at the log. `observe(entries, nowMs)` takes the entries of that executable as they are in the log NOW (entriesFor), or null when the
- * log could not be read, and returns every analysis seen so far: [{ at, result, state, pendingSince, completedSeenAt?, lost? }].
- *   * An entry is identified by its time, its file and its position among entries of the same second, never by where it stands in the file: a result that is completed in place is seen.
- *   * The clock of an analysis starts when this tracker first saw it (`clock: 'observed'`, for a thread that looks every few seconds: an entry that reaches the log late still gets its whole
- *     time) or at the entry's own time (`clock: 'entry'`, for a single look afterwards, which has no memory).
- *   * TIMEOUT is final: a confirmation that arrives later is written down (`completedSeenAt`) and changes nothing. COMPLETED is final as well.
- *   * No confirmation is no confirmation: an entry that is gone from the log (`lost`), and a log that cannot be read any more, leave a PENDING analysis on its clock.
+ * The detection log (UTC, one event per line): the scans that were started ({ id, atMs, file, writerPid }), the ends that were reported ({ id, atMs, verdict, writerPid }) and the moments the
+ * writing process announced itself ({ atMs, writerPid }). A line without a complete time stamp, or one that is cut off, gives nothing.
  */
-export function createAnalysisTracker({ timeoutMs = ANALYSIS_TIMEOUT_MS, clock = 'observed' } = {}) {
+export function parseDetections(text) {
+  const started = [];
+  const finished = [];
+  const restarts = [];
+  for (const raw of String(text ?? '').split(/\r?\n/u)) {
+    const line = raw.replace(/^\uFEFF/u, '');
+    const head = /^\[(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d\.\d{3})\]/u.exec(line);
+    if (!head) continue;
+    const atMs = Date.parse(`${head[1]}T${head[2]}Z`);
+    if (!Number.isFinite(atMs)) continue;
+    const writer = /\] \[\s*(\d+):\s*\d+\] \[/u.exec(line);
+    const writerPid = writer ? Number(writer[1]) : null;
+    let match = /snx scan started '(\d+)', '(.*)'\s*$/u.exec(line);
+    if (match) { started.push({ id: match[1], atMs, file: match[2], writerPid }); continue; }
+    match = /snx scan finished \(notify\) '(\d+)'(?:, '([^']*)')?/u.exec(line);
+    if (match) { finished.push({ id: match[1], atMs, verdict: match[2] ?? null, writerPid }); continue; }
+    if (/initialize \| Initializing detection manager/u.test(line)) restarts.push({ atMs, writerPid });
+  }
+  return { started, finished, restarts };
+}
+
+const stamp = (ms) => new Date(ms).toISOString();
+
+/**
+ * One look, without memory: the state of every analysis the log shows for the executable since a moment, at `nowMs`. A pure function of the log and the clock:
+ * [{ id, at, state, finishedAt?, verdict?, seconds?, writerPid, writerRestarted? }], in the order the scans were started.
+ * An end belongs to the latest start of its identifier that is not later than it; an end without a start gives nothing. The clock of an analysis is the time of its own start line.
+ */
+export function scanStates(parsed, executable, sinceMs, nowMs = Date.now(), timeoutMs = ANALYSIS_TIMEOUT_MS) {
+  const wanted = normalizePath(executable);
+  const mine = (parsed?.started ?? []).filter((scan) => normalizePath(scan.file) === wanted && scan.atMs >= sinceMs - 2_000).map((scan) => ({ ...scan, end: null }));
+  for (const end of parsed?.finished ?? []) {
+    const owner = mine.filter((scan) => scan.id === end.id && scan.atMs <= end.atMs && scan.end === null).at(-1);
+    if (owner) owner.end = end;
+  }
+  return mine.map((scan) => {
+    const elapsed = (scan.end ? scan.end.atMs : nowMs) - scan.atMs;
+    const state = elapsed >= timeoutMs ? ANALYSIS.TIMEOUT : scan.end ? ANALYSIS.COMPLETED : ANALYSIS.PENDING;
+    const restarted = !scan.end && (parsed?.restarts ?? []).some((entry) => entry.atMs > scan.atMs && entry.writerPid !== scan.writerPid);
+    return { id: scan.id, at: stamp(scan.atMs), state, ...(scan.end ? { finishedAt: stamp(scan.end.atMs), verdict: scan.end.verdict, seconds: Math.round((scan.end.atMs - scan.atMs) / 100) / 10 } : {}), writerPid: scan.writerPid, ...(restarted ? { writerRestarted: true } : {}) };
+  });
+}
+
+/**
+ * Follows the analyses of ONE executable over several looks at the log (the watching thread). `observe(parsed, nowMs)` takes the parsed log as it is NOW, or null when it could not be read, and
+ * returns every analysis seen so far. It adds to `scanStates` only what needs a memory:
+ *   * TIMEOUT is final: an end that reaches the log later is written down (`finishedAt`) and changes nothing.
+ *   * No confirmation is no confirmation: a start line that is gone from the log before its end was seen (`lost`), and a log that cannot be read any more, leave a PENDING analysis on its clock.
+ */
+export function createScanTracker({ executable, sinceMs, timeoutMs = ANALYSIS_TIMEOUT_MS }) {
   const records = new Map();
-  const stamp = (ms) => new Date(ms).toISOString();
-  const view = (record) => ({ at: stamp(record.atMs), result: record.result, state: record.state, pendingSince: stamp(record.sinceMs), ...(record.completedSeenMs !== null ? { completedSeenAt: stamp(record.completedSeenMs) } : {}), ...(record.lost ? { lost: true } : {}) });
   return {
-    observe(entries, nowMs) {
+    observe(parsed, nowMs) {
       const present = new Set();
-      if (Array.isArray(entries)) {
-        const ordinals = new Map();
-        for (const entry of entries) {
-          if (!isAnalysisEntry(entry)) continue;
-          const base = `${entry.atMs}|${normalizePath(entry.file)}`;
-          const ordinal = ordinals.get(base) ?? 0;
-          ordinals.set(base, ordinal + 1);
-          const key = `${base}|${ordinal}`;
+      if (parsed) {
+        for (const seen of scanStates(parsed, executable, sinceMs, nowMs, timeoutMs)) {
+          const key = `${seen.id}@${seen.at}`;
           present.add(key);
-          let record = records.get(key);
-          if (!record) { record = { key, atMs: entry.atMs, sinceMs: clock === 'entry' ? entry.atMs : nowMs, result: entry.result, state: ANALYSIS.PENDING, completedSeenMs: null, lost: false }; records.set(key, record); }
-          record.result = entry.result;
-          record.lost = false;
-          if (isCompletedResult(entry.result)) {
-            if (record.completedSeenMs === null) record.completedSeenMs = nowMs;
-            if (record.state === ANALYSIS.PENDING) record.state = ANALYSIS.COMPLETED;
-          }
+          const known = records.get(key);
+          if (known && known.state === ANALYSIS.TIMEOUT) { if (seen.finishedAt && !known.finishedAt) { known.finishedAt = seen.finishedAt; known.verdict = seen.verdict; } delete known.lost; continue; }
+          records.set(key, seen);
         }
       }
-      for (const record of records.values()) {
+      for (const [key, record] of records) {
         if (record.state !== ANALYSIS.PENDING) continue;
-        if (Array.isArray(entries) && !present.has(record.key)) record.lost = true;
-        if (nowMs - record.sinceMs >= timeoutMs) record.state = ANALYSIS.TIMEOUT;
+        if (parsed && !present.has(key)) record.lost = true;
+        if (nowMs - Date.parse(record.at) >= timeoutMs) record.state = ANALYSIS.TIMEOUT;
       }
-      return [...records.values()].map(view);
+      return [...records.values()].map((record) => ({ ...record }));
     },
   };
 }
 
-/** One look, without memory: the state of every analysis of the executable since a moment, on the clock of the entries themselves. */
-export const analysisStates = (entries, executable, sinceMs, nowMs = Date.now()) => createAnalysisTracker({ clock: 'entry' }).observe(entriesFor(entries, executable, sinceMs), nowMs);
-
-/** The detection log (UTC): which scans of a file were started and which were reported finished. */
-export function parseDetections(text) {
-  const started = [];
-  const finished = new Set();
-  for (const line of String(text ?? '').split(/\r?\n/u)) {
-    let match = /^\[(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d\.\d{3})\].*snx scan started '(\d+)', '(.*)'\s*$/u.exec(line);
-    if (match) { started.push({ id: match[3], atMs: Date.parse(`${match[1]}T${match[2]}Z`), file: match[4] }); continue; }
-    match = /snx scan finished \(notify\) '(\d+)'/u.exec(line);
-    if (match) finished.add(match[1]);
-  }
-  return { started, finished };
-}
-
-export function openScans(parsed, executable, sinceMs) {
-  return parsed.started.filter((scan) => normalizePath(scan.file) === normalizePath(executable) && scan.atMs >= sinceMs - 2_000 && !parsed.finished.has(scan.id)).map((scan) => scan.id);
-}
-
 /**
- * What the logs say about one executable since one moment. Never throws; `available: false` (with the reason) when nothing could be read, which is NOT a statement that nothing happened.
- * @returns { available, reason?, autosandbox: { read, entries, last, analyses: [{ at, result, state, ... }], pending: [...], timeout: [...] }, scans: { read, started, open: [id] } }
- *   `timeout` is the stop signal; `pending` is an analysis still in progress at `nowMs` and has to be read again. A single look has no memory: its clock is the entry's own time.
+ * What the logs say about one executable since one moment. Never throws; `available: false` (with the reason) when the detection log could not be read, which is NOT a statement that nothing
+ * happened.
+ * @returns { available, reason?, scans: { read, started, analyses: [{ id, at, state, ... }], pending: [...], timeout: [...], open: [id] }, autosandbox: { read, entries, last } }
+ *   `scans.timeout` is the stop signal; `scans.pending` is an analysis still in progress at `nowMs` and has to be read again; `open` names both. `autosandbox` is context and decides nothing.
  */
 export function securitySnapshot({ logs, executable, sinceMs, read = readTail, nowMs = Date.now() }) {
-  const empty = { autosandbox: { read: false, entries: 0, last: null, analyses: [], pending: [], timeout: [] }, scans: { read: false, started: 0, open: [] } };
+  const empty = { scans: { read: false, started: 0, analyses: [], pending: [], timeout: [], open: [] }, autosandbox: { read: false, entries: 0, last: null } };
   if (!logs) return { available: false, reason: 'no log location on this machine', ...empty };
   const out = { available: false, ...empty };
   const reasons = [];
+  const detections = read(logs.detections, SECURITY_LOG_TAIL_BYTES, 'utf8');
+  if (detections.ok) {
+    const analyses = scanStates(parseDetections(detections.text), executable, sinceMs, nowMs);
+    const pending = analyses.filter((entry) => entry.state === ANALYSIS.PENDING);
+    const timeout = analyses.filter((entry) => entry.state === ANALYSIS.TIMEOUT);
+    out.scans = { read: true, started: analyses.length, analyses, pending, timeout, open: [...pending, ...timeout].map((entry) => entry.id) };
+  } else reasons.push(`detection log: ${detections.reason}`);
   const sandbox = read(logs.autosandbox, SECURITY_LOG_TAIL_BYTES, 'utf16le');
   if (sandbox.ok) {
     const mine = entriesFor(parseAutosandbox(sandbox.text), executable, sinceMs);
-    const analyses = createAnalysisTracker({ clock: 'entry' }).observe(mine, nowMs);
-    out.autosandbox = { read: true, entries: mine.length, last: mine.at(-1)?.result ?? null, analyses, pending: analyses.filter((entry) => entry.state === ANALYSIS.PENDING), timeout: analyses.filter((entry) => entry.state === ANALYSIS.TIMEOUT) };
+    out.autosandbox = { read: true, entries: mine.length, last: mine.at(-1)?.result ?? null };
   } else reasons.push(`autosandbox log: ${sandbox.reason}`);
-  const detections = read(logs.detections, SECURITY_LOG_TAIL_BYTES, 'utf8');
-  if (detections.ok) {
-    const parsed = parseDetections(detections.text);
-    const mine = parsed.started.filter((scan) => normalizePath(scan.file) === normalizePath(executable) && scan.atMs >= sinceMs - 2_000);
-    out.scans = { read: true, started: mine.length, open: openScans(parsed, executable, sinceMs) };
-  } else reasons.push(`detection log: ${detections.reason}`);
-  out.available = out.autosandbox.read || out.scans.read;
+  out.available = out.scans.read;
   if (reasons.length > 0) out.reason = reasons.join('; ');
   return out;
 }

@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CloseBlockedError, browserSocketOf, closeControlled } from './qaAppControl.mjs';
 import { MIN_GAP_MS, SCAN_SETTLE_MS, productionLaunchGate } from './qaLaunchGate.mjs';
+import { ANALYSIS_TIMEOUT_TEXT } from './qaSecurityLog.mjs';
 import { createRealIo, waitForEnd } from './qaStartClose.mjs';
 import { START_LIMITS, describeBackendStop, shutdownFacts } from './qaStartup.mjs';
 import { acquireRunLock, appendResultLine, createRunRecord, describeKeyInspection, finishRunRecord, inspectKeyFile, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
@@ -136,7 +137,7 @@ async function launch() {
   for (let attempt = 0; attempt < 200; attempt += 1) {
     await sleep(500);
     // The stop signal of the security product's log: nothing more is asked of the application or of the machine.
-    if (child.securitySignal()) throw new StopRun('the security product\'s analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: "Sandboxing" without "no custody")');
+    if (child.securitySignal()) throw new StopRun(ANALYSIS_TIMEOUT_TEXT);
     if (child.exitCode() !== null) throw new Error(`the packaged application ended by itself (exit code ${child.exitCode()}) before it came up`);
     const debugPort = child.cdpPort();
     if (debugPort === null) continue;
@@ -305,7 +306,7 @@ try {
 }
 const failed = results.filter((entry) => !entry.ok);
 // An application that is still running at the end did not close in control: it is left for inspection, which is a STOP (an incident), not an ordinary failure.
-const left = await leaveForInspection(currentChild?.securitySignal() ? 'security-sandbox-signal' : 'close-blocked', currentChild?.securitySignal() ? 'the security product\'s analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: "Sandboxing" without "no custody")' : 'the application did not end, or its complete end was not confirmed, after a controlled close request');
+const left = await leaveForInspection(currentChild?.securitySignal() ? 'security-sandbox-signal' : 'close-blocked', currentChild?.securitySignal() ? ANALYSIS_TIMEOUT_TEXT : 'the application did not end, or its complete end was not confirmed, after a controlled close request');
 const stopped = left !== null || stopIncident !== null;
 if (stopIncident?.id) { const line = `INCIDENT  ${stopIncident.id}; QA is locked until the owner resolves it`; console.error(line); appendResultLine(runFolder, line); }
 console.log(failed.length === 0 && !stopped ? `RESULT: PASS (${results.length} checks)` : `RESULT: ${stopped ? 'STOP' : 'FAIL'} (${failed.length} of ${results.length})`);

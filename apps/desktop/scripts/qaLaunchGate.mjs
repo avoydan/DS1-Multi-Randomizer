@@ -7,7 +7,7 @@
 //     driver, a different experiment, a different folder of the application or of its user data all write to, and are judged by, the same ledger.
 //   * AT LEAST 90 SECONDS (MIN_GAP_MS) since the previous attempt has ENDED, measured here, waited here. No function of the gate takes a shorter gap, and no tool has an option for one.
 //   * NO START while: a STOP file exists; an incident is open; an earlier attempt is not known to have ended completely (and the owner has not resolved the incident that names it); the ledger
-//     is damaged or shorter than it was; the security product's log shows the stop signal or an unfinished scan for the previous attempt; the user data folder is still in use; the same
+//     is damaged or shorter than it was; the security product's log shows an analysis of the previous attempt that was never reported finished (the stop signal) or is still in progress; the user data folder is still in use; the same
 //     experiment already had its one start.
 //   * EVERY ATTEMPT IS IDENTIFIED: the executable (path, size, SHA-256), the full argument list, the user data folder, the temp folder, the Chromium log of THIS start (its own file) and the
 //     process id; later notes add what the application reports about itself (backend id, child process ids, the debugging port it was given).
@@ -24,13 +24,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { listIncidents, openIncident } from './qaIncidents.mjs';
-import { defaultSecurityLogs, securitySnapshot } from './qaSecurityLog.mjs';
+import { ANALYSIS_TIMEOUT_MS, ANALYSIS_TIMEOUT_TEXT, defaultSecurityLogs, securitySnapshot } from './qaSecurityLog.mjs';
 
 /** The least time between the complete end of one attempt and the start of the next. A constant: there is no parameter, option or environment variable that changes it. */
 export const MIN_GAP_MS = 90_000;
-/** How long the conclusion of an attempt waits for the security product to report the end of the scans it started (read from its log every few seconds). */
-export const SCAN_SETTLE_MS = 60_000;
+/** How long the conclusion of an attempt waits for the security product to report the end of the scans it started (read from its log every few seconds): until the detector's own limit has passed for each of them. */
 const SCAN_POLL_MS = 5_000;
+export const SCAN_SETTLE_MS = ANALYSIS_TIMEOUT_MS + SCAN_POLL_MS;
 const WATCH_INTERVAL_MS = 2_000;
 
 export const GATE_FILES = Object.freeze({ ledger: 'launch-ledger.jsonl', state: 'launch-gate-state.json', mutex: 'launch-gate.mutex', stop: 'LAUNCH-STOP.json' });
@@ -191,7 +191,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
   }
   /**
    * The security product's log about the previous attempt, read once more before the next start (an entry can reach the log after the attempt was concluded): an analysis in the state TIMEOUT
-   * there is a STOP; an unfinished scan, or an analysis that is still PENDING, refuses the start; each opens an incident that names the attempt. Unreadable logs refuse nothing and prove nothing. An attempt whose incident the owner has
+   * there (a scan that was started and not reported finished within the detector's limit) is a STOP; an analysis that is still PENDING refuses the start; each opens an incident that names the attempt. Unreadable logs refuse nothing and prove nothing. An attempt whose incident the owner has
    * RESOLVED is not judged again: the log never changes, and the owner's decision about it is the last word.
    */
   async function previousAttemptSecurity() {
@@ -201,18 +201,17 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
     const snapshot = readSecurity({ logs: securityLogs, executable: previous.begin.executable, sinceMs: Date.parse(previous.begin.at), nowMs: clock() });
     if (!snapshot.available) return null;
     const problems = [];
-    const late = snapshot.autosandbox.timeout ?? [];
+    const late = snapshot.scans.timeout ?? [];
     const custody = late.length > 0;
-    if (custody) problems.push(`the security product's analysis of attempt ${previous.id} was not confirmed as ended (state TIMEOUT): the entry of ${late[0].at} reads "${late[0].result ?? 'no result line'}" (without "no custody")`);
-    if (snapshot.scans.open.length > 0) problems.push(`the security product has not reported the end of scan ${snapshot.scans.open.join(', ')} of attempt ${previous.id}`);
-    if (!custody && (snapshot.autosandbox.pending?.length ?? 0) > 0) problems.push(`the security product's analysis of attempt ${previous.id} is still in progress (state PENDING)`);
+    if (custody) problems.push(`the security product never reported the end of its analysis of attempt ${previous.id} (state TIMEOUT): scan ${late.map((entry) => entry.id).join(', ')}, started ${late[0].at}, has no "finished" entry in its detection log`);
+    if (!custody && (snapshot.scans.pending?.length ?? 0) > 0) problems.push(`the security product's analysis of attempt ${previous.id} is still in progress (state PENDING: scan ${snapshot.scans.pending.map((entry) => entry.id).join(', ')})`);
     return problems.length > 0 ? { previous, problems, custody } : null;
   }
   function startWatch(id, executable, sinceMs, logFolder) {
-    if (!watch || !securityLogs?.autosandbox) return null;
+    if (!watch || !securityLogs?.detections) return null;
     try {
       const flag = new SharedArrayBuffer(8);
-      const worker = new Worker(new URL('./qaSecurityWatch.mjs', import.meta.url), { workerData: { file: securityLogs.autosandbox, executable, sinceMs, stopFile: files.stop, launchId: id, flag, intervalMs: WATCH_INTERVAL_MS, watchFile: logFolder ? path.join(logFolder, `${id}-security-watch.jsonl`) : null } });
+      const worker = new Worker(new URL('./qaSecurityWatch.mjs', import.meta.url), { workerData: { file: securityLogs.detections, executable, sinceMs, stopFile: files.stop, launchId: id, flag, intervalMs: WATCH_INTERVAL_MS, watchFile: logFolder ? path.join(logFolder, `${id}-security-watch.jsonl`) : null } });
       worker.on('error', () => undefined);
       worker.unref();
       const entry = { view: new Int32Array(flag), worker };
@@ -263,7 +262,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
           if (refusals.length > 0) throw new LaunchRefused(refusals);
           const security = await previousAttemptSecurity();
           if (security) {
-            // The stop signal is a system-level class and writes the STOP file; a scan that is only not reported finished blocks through its incident, as it does at the conclusion of an attempt.
+            // The stop signal is a system-level class and writes the STOP file; an analysis that is only still in progress blocks through its incident, as it does at the conclusion of an attempt.
             if (security.custody) writeStop({ class: 'SECURITY_SANDBOX_SIGNAL', launchId: security.previous.id, summary: security.problems.join('; ') });
             await openIncident(incidentsFolder, {
               ...(security.custody ? { kind: 'security-sandbox-signal', classification: 'SECURITY_SANDBOX_SIGNAL' } : { kind: 'attempt-not-concluded', classification: 'ATTEMPT_NOT_CONCLUDED' }),
@@ -297,7 +296,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
           exited: child.exited, exitCode: child.exitCode, unref: child.unref,
           /** The debugging port the application was given, or null while Chromium has not written it yet. */
           cdpPort: () => (cdp ? readDevToolsPort(userData) : null),
-          /** True as soon as the watching thread has seen an analysis of this start run into TIMEOUT in the security product's log (no file is read by this call). A PENDING analysis is not a signal. */
+          /** True as soon as the watching thread has seen an analysis of this start run into TIMEOUT (a scan started in the security product's detection log without a reported end; no file is read by this call). A PENDING analysis is not a signal. */
           securitySignal: () => (watcher ? Atomics.load(watcher.view, 0) === 1 : false),
         };
       } finally {
@@ -318,22 +317,21 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
       const sinceMs = attempt.launchBeganAtMs ?? clock();
       let security = readSecurity({ logs: securityLogs, executable: attempt.executable, sinceMs, nowMs: clock() });
       const reasons = [];
-      const timedOut = (snapshot) => snapshot.available && (snapshot.autosandbox.timeout?.length ?? 0) > 0;
-      const pending = (snapshot) => snapshot.available && (snapshot.autosandbox.pending?.length ?? 0) > 0;
+      const timedOut = (snapshot) => snapshot.available && (snapshot.scans.timeout?.length ?? 0) > 0;
+      const pending = (snapshot) => snapshot.available && (snapshot.scans.pending?.length ?? 0) > 0;
       let custody = watched || timedOut(security);
-      if (complete === true && !custody && security.available && (security.scans.open.length > 0 || pending(security))) {
-        // The product is still working on this start (a scan without a reported end, or an analysis that is PENDING): its end is waited for here, inside the time that has to pass anyway
+      if (complete === true && !custody && pending(security)) {
+        // The product is still working on this start (a scan it started has no reported end yet: PENDING): its end is waited for here, inside the time that has to pass anyway
         // before a next start. An analysis that is not completed in that time has run into TIMEOUT by then.
-        for (let waited = 0; waited < SCAN_SETTLE_MS && !custody && (security.scans.open.length > 0 || pending(security)); waited += SCAN_POLL_MS) {
+        for (let waited = 0; waited < SCAN_SETTLE_MS && !custody && pending(security); waited += SCAN_POLL_MS) {
           await sleep(SCAN_POLL_MS);
           security = readSecurity({ logs: securityLogs, executable: attempt.executable, sinceMs, nowMs: clock() });
           if (!security.available) break;
           custody = custody || timedOut(security);
         }
       }
-      if (custody) reasons.push('the security product\'s analysis of this start was not confirmed as ended within 60 s (state TIMEOUT: an entry "Sandboxing" without "no custody")');
-      if (security.available && security.scans.open.length > 0) reasons.push(`the security product has not reported the end of scan ${security.scans.open.join(', ')}`);
-      if (!custody && pending(security)) reasons.push('the security product\'s analysis of this start was still in progress (state PENDING) when the attempt was concluded');
+      if (custody) reasons.push(`${ANALYSIS_TIMEOUT_TEXT}${timedOut(security) ? `: scan ${security.scans.timeout.map((entry) => entry.id).join(', ')}` : ''}`);
+      if (!custody && pending(security)) reasons.push(`the security product's analysis of this start was still in progress (state PENDING: scan ${security.scans.pending.map((entry) => entry.id).join(', ')}) when the attempt was concluded`);
       if (complete !== true) reasons.push('the driver did not confirm the complete end of the attempt');
       const completeFinal = reasons.length === 0;
       const outcomeClass = custody ? 'SECURITY_SANDBOX_SIGNAL' : outcome;
@@ -352,7 +350,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
       }
       append({
         r: 'end', id: attempt.id, at: iso(clock()), complete: completeFinal, outcome: outcomeClass, summary: String(summary).slice(0, 500), reasons, incidentId, leftRunning, details,
-        security: { available: security.available, reason: security.reason ?? null, autosandboxEntries: security.autosandbox.entries, lastResult: security.autosandbox.last, analyses: security.autosandbox.analyses ?? [], pending: security.autosandbox.pending ?? [], timeout: security.autosandbox.timeout ?? [], scansStarted: security.scans.started, scansOpen: security.scans.open },
+        security: { available: security.available, reason: security.reason ?? null, scansStarted: security.scans.started, analyses: security.scans.analyses ?? [], pending: security.scans.pending ?? [], timeout: security.scans.timeout ?? [], scansOpen: security.scans.open, autosandboxEntries: security.autosandbox.entries, autosandboxLastResult: security.autosandbox.last },
       });
       return { complete: completeFinal, reasons, incidentId, custody, outcome: outcomeClass, security };
     },

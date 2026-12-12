@@ -427,7 +427,7 @@ test('what the gate says about the end is final: an end it does not accept as co
   assert.match(first.outcome.summary, /scan 77/u);
   assert.equal(open.launchesOf(), 1);
   const custody = mock({ offsets: NORMAL });
-  custody.io.conclude = async () => ({ complete: false, reasons: ['the security product logged "Sandboxing" without "no custody" for this start'], incidentId: 'INC-20261212T000001Z-bbbb', custody: true });
+  custody.io.conclude = async () => ({ complete: false, reasons: ['the security product did not report the end of its analysis of the executable under test within 90 s (state TIMEOUT)'], incidentId: 'INC-20261212T000001Z-bbbb', custody: true });
   const second = await runCycles({ cycles: 3, io: custody.io });
   assert.equal(second.outcome.class, 'SECURITY_SANDBOX_SIGNAL');
   assert.equal(second.incident.kind, 'security-sandbox-signal');

@@ -13,8 +13,8 @@ import { GATE_FILES, LaunchRefused, MIN_GAP_MS, SCAN_SETTLE_MS, attemptState, cr
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-12T10:00:00.000Z');
 const EXE = process.execPath; // only its existence, path and bytes are used: the fake below never runs it
-const QUIET = { available: true, autosandbox: { read: true, entries: 0, last: null, analyses: [], pending: [], timeout: [] }, scans: { read: true, started: 0, open: [] } };
-const UNAVAILABLE = { available: false, reason: 'no log location on this machine', autosandbox: { read: false, entries: 0, last: null, analyses: [], pending: [], timeout: [] }, scans: { read: false, started: 0, open: [] } };
+const QUIET = { available: true, scans: { read: true, started: 0, analyses: [], pending: [], timeout: [], open: [] }, autosandbox: { read: true, entries: 0, last: null } };
+const UNAVAILABLE = { available: false, reason: 'no log location on this machine', scans: { read: false, started: 0, analyses: [], pending: [], timeout: [], open: [] }, autosandbox: { read: false, entries: 0, last: null } };
 
 /** A gate in a fresh temporary folder, on a clock that only `sleep` moves. */
 async function world({ security = () => QUIET, spawnProcess = null, hashFile = async () => ({ sha256: 'a'.repeat(64), bytes: 1234 }) } = {}) {
@@ -368,15 +368,17 @@ test('a process that could not be created is on record as not started, is not an
 
 // ---- the security product's log (read through an injected reader) ----
 
-const LATE = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing', state: 'TIMEOUT', pendingSince: '2026-12-12T10:00:01.000Z' };
-const OPEN = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing', state: 'PENDING', pendingSince: '2026-12-12T10:00:01.000Z' };
-const CLOSED = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing (no custody)', state: 'COMPLETED', pendingSince: '2026-12-12T10:00:01.000Z' };
-const custody = { available: true, autosandbox: { read: true, entries: 2, last: 'Sandboxing', analyses: [LATE], pending: [], timeout: [LATE] }, scans: { read: true, started: 1, open: [] } };
-const analysing = { available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing', analyses: [OPEN], pending: [OPEN], timeout: [] }, scans: { read: true, started: 1, open: [] } };
-const analysed = { available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing (no custody)', analyses: [CLOSED], pending: [], timeout: [] }, scans: { read: true, started: 1, open: [] } };
-const scanning = (ids) => ({ available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing (no custody)', analyses: [CLOSED], pending: [], timeout: [] }, scans: { read: true, started: ids.length, open: ids } });
+const LATE = { id: '77', at: '2026-12-12T10:00:01.000Z', state: 'TIMEOUT', writerPid: 100 };
+const OPEN = { id: '77', at: '2026-12-12T10:00:01.000Z', state: 'PENDING', writerPid: 100 };
+const CLOSED = { id: '77', at: '2026-12-12T10:00:01.000Z', state: 'COMPLETED', finishedAt: '2026-12-12T10:00:27.000Z', verdict: '1', seconds: 26, writerPid: 100 };
+// what the reader returns: the scans of the executable with their states; the automatic-sandbox text is context and is the same bare "Sandboxing" in every case, because it decides nothing
+const scansOf = (analyses) => ({ available: true, scans: { read: true, started: analyses.length, analyses, pending: analyses.filter((item) => item.state === 'PENDING'), timeout: analyses.filter((item) => item.state === 'TIMEOUT'), open: analyses.filter((item) => item.state !== 'COMPLETED').map((item) => item.id) }, autosandbox: { read: true, entries: 1, last: 'Sandboxing' } });
+const custody = scansOf([LATE]);
+const analysing = scansOf([OPEN]);
+const analysed = scansOf([CLOSED]);
+const scanning = (ids) => scansOf(ids.map((id) => ({ ...OPEN, id })));
 
-test('an analysis of this start in the state TIMEOUT ("Sandboxing" without "no custody" after 60 s): the end is NOT complete whatever the driver says, the class is SECURITY_SANDBOX_SIGNAL, the STOP file is written, the incident names the attempt', async () => {
+test('an analysis of this start in the state TIMEOUT (a scan the product started and did not report finished within 90 s): the end is NOT complete whatever the driver says, the class is SECURITY_SANDBOX_SIGNAL, the STOP file is written, the incident names the attempt', async () => {
   const w = await world({ security: () => custody });
   try {
     const attempt = await w.launch('a');
@@ -391,14 +393,14 @@ test('an analysis of this start in the state TIMEOUT ("Sandboxing" without "no c
     const end = (await w.ledger()).attempts[0].end;
     assert.equal(end.outcome, 'SECURITY_SANDBOX_SIGNAL');
     assert.deepEqual(end.security.timeout, [LATE]);
-    assert.match(verdict.reasons[0], /not confirmed as ended within 60 s \(state TIMEOUT/u);
+    assert.match(verdict.reasons[0], /did not report the end of its analysis of the executable under test within 90 s \(state TIMEOUT.*\): scan 77$/u);
     assert.deepEqual(w.securityCalls[0], { logs: { autosandbox: 'unused', detections: 'unused' }, executable: EXE, sinceMs: attempt.launchBeganAtMs, nowMs: w.t }, 'asked about this executable since this start, at the gate\'s own time');
     w.t += 86_400_000;
     assert.deepEqual(await refusalCodes(w.launch('b')), ['stop-file', 'open-incident', 'attempt-incomplete']);
   } finally { await w.end(); }
 });
 
-test('a scan the product has not reported finished: the conclusion waits for it (bounded), and an end is complete only when it came', async () => {
+test('scans the product has not reported finished yet: the conclusion waits for them (bounded by the detector\'s own limit), and an end is complete only when their ends came', async () => {
   let reads = 0;
   const finishing = await world({ security: () => { reads += 1; return reads <= 3 ? scanning(['77']) : QUIET; } });
   try {
@@ -414,14 +416,14 @@ test('a scan the product has not reported finished: the conclusion waits for it 
     const verdict = await done(never, attempt);
     assert.equal(verdict.complete, false);
     assert.equal(never.sleeps.reduce((sum, ms) => sum + ms, 0), SCAN_SETTLE_MS);
-    assert.match(verdict.reasons[0], /has not reported the end of scan 78, 79/u);
+    assert.match(verdict.reasons[0], /still in progress \(state PENDING: scan 78, 79\)/u);
     const [incident] = await listIncidents(never.incidents);
     assert.equal(incident.kind, 'attempt-not-concluded');
-    assert.equal(existsSync(never.gate.files.stop), false, 'an unfinished scan blocks the next start through the incident; the STOP file is for the system-level classes');
+    assert.equal(existsSync(never.gate.files.stop), false, 'a scan that is still in progress blocks the next start through the incident; the STOP file is for the system-level classes');
   } finally { await never.end(); }
 });
 
-test('BEFORE the next start the log is read once more about the PREVIOUS attempt: a signal or an open scan that appeared after its conclusion refuses the start and is a STOP', async () => {
+test('BEFORE the next start the log is read once more about the PREVIOUS attempt: a scan that appeared after its conclusion and was never reported finished refuses the start and is a STOP', async () => {
   let late = false;
   const w = await world({ security: () => (late ? custody : QUIET) });
   try {
@@ -490,7 +492,7 @@ test('the gate of this repository keeps its ledger in ONE fixed place under the 
   assert.deepEqual(Object.keys(gate).sort(), ['conclude', 'files', 'launch', 'note', 'status']);
 });
 
-test('an unfinished scan of the previous attempt, found only before the next start, blocks through an incident (no STOP file); once the owner has resolved it, the same old log entry is not judged again', async () => {
+test('a scan of the previous attempt that is still in progress, found only before the next start, blocks through an incident (no STOP file); once the owner has resolved it, the same old log entry is not judged again', async () => {
   let late = false;
   const w = await world({ security: () => (late ? scanning(['91']) : QUIET) });
   try {
@@ -568,7 +570,7 @@ test('an analysis that stays PENDING for the whole waiting time of the conclusio
     const verdict = await done(w, attempt);
     assert.equal(verdict.complete, false);
     assert.equal(verdict.custody, false);
-    assert.match(verdict.reasons[0], /still in progress \(state PENDING\)/u);
+    assert.match(verdict.reasons[0], /still in progress \(state PENDING: scan 77\)/u);
     assert.equal(w.sleeps.reduce((sum, ms) => sum + ms, 0), SCAN_SETTLE_MS);
     assert.equal(existsSync(w.gate.files.stop), false);
     assert.equal((await listIncidents(w.incidents))[0].kind, 'attempt-not-concluded');
@@ -590,10 +592,12 @@ test('BEFORE the next start: an analysis of the previous attempt that is still P
   } finally { await w.end(); }
 });
 
-test('the watcher is given no time limit by the gate: the 60 seconds are a constant of the detector and no tool can pass another value', async () => {
+test('the watcher is given no time limit by the gate: the 90 seconds are a constant of the detector and no tool can pass another value, and the thread reads the detection log', async () => {
   const code = (await readFile(path.join(here, 'qaLaunchGate.mjs'), 'utf8')).split('\n').filter((line) => !line.trimStart().startsWith('//') && !line.trimStart().startsWith('*')).join('\n');
   assert.doesNotMatch(code, /timeoutMs/u);
   assert.doesNotMatch(code, /ANALYSIS_TIMEOUT_MS\s*=/u);
   const reader = await readFile(path.join(here, 'qaSecurityLog.mjs'), 'utf8');
-  assert.match(reader, /export const ANALYSIS_TIMEOUT_MS = 60_000;/u);
+  assert.match(reader, /export const ANALYSIS_TIMEOUT_MS = 90_000;/u);
+  assert.match(code, /workerData: \{ file: securityLogs\.detections, /u);
+  assert.equal(SCAN_SETTLE_MS > 90_000, true, 'the conclusion of an attempt waits at least as long as the detector needs to decide');
 });
