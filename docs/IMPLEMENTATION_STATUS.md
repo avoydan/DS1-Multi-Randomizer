@@ -16,7 +16,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 ## What the application does
 
 - **Randomization:** one master seed, one Seed Code; items and enemies/bosses through the combined DSR engine; fog gates and world transitions through FogMod (`FogHost`); automatic, bounded, recorded retries; validation before a world is offered. Architecture: `docs/ARCHITECTURE.md`.
-- **Safe apply and restore:** generation in a workspace, Apply only on request, one pristine snapshot as the restore authority.
+- **Safe apply and restore:** generation in a workspace, Apply only on request, one pristine snapshot as the restore authority. The snapshot is trusted only through a bundled reference of a known original build or the person's confirmation (`docs/GAME_REFERENCE.md`).
 - **Runtime:** offline (no outbound connection), backend on a random loopback port with a per-session token; no updater, no Free Cursor, no GameCursorHelper (removed 2026-12; `docs/DECISIONS.md`).
 - **Interface:** React/Electron, 24 languages (AI-assisted translations, not all reviewed by native speakers; `docs/I18N.md`), run history, presets, Hint Sheet, diagnostics and support bundle, optional Skill Issue Mode.
 
@@ -29,6 +29,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 | Spoiler Storage Protection (AES-256-GCM at rest, per-installation DPAPI key) | IMPLEMENTED, **runtime QA pending** | `docs/SECURITY_AND_PRIVACY.md`, `docs/HINT_SHEET.md` |
 | Challenge Overlay (card above the game window; off by default) | IMPLEMENTED, **runtime QA pending** | `docs/CHALLENGE_OVERLAY.md` |
 | Window tracker (passive foreground-window polling through Koffi 2.16.4) | IMPLEMENTED, **runtime QA pending**; never run on real Windows | `docs/CHALLENGE_OVERLAY.md`, section 3 |
+| Original game files (reference-verified restore point, "Original game files" card, Steam verification, transactional re-save) | IMPLEMENTED; backend tests on synthetic data pass; **runtime QA on a real installation pending** | `docs/GAME_REFERENCE.md` |
 | Internal QA mode (solver route, smoke tools; never in a public build) | IMPLEMENTED | `docs/INTERNAL_QA.md`, `docs/SOLVER_WITNESS.md` |
 
 "Implemented" means the code exists and passed unit tests, mocks and static checks. It does **not** mean it was exercised on a real machine; an unrun test is not a pass.

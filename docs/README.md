@@ -14,6 +14,7 @@ Documents marked *(generated)* are produced by a script and checked by a test; e
 ## Architecture
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): layers, the generation lifecycle, seeds and profiles, backup and restore.
+- [GAME_REFERENCE.md](GAME_REFERENCE.md): the original game files: references, the restore point, trust levels, saving it again.
 - [UI_ARCHITECTURE.md](UI_ARCHITECTURE.md): the interface as a view of the configuration.
 - [FOGHOST_INTEGRATION.md](FOGHOST_INTEGRATION.md): the FogHost verification log.
 - [EVENT_ALLOCATION.md](EVENT_ALLOCATION.md): event IDs the randomizer authors.

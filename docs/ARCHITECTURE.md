@@ -124,7 +124,7 @@ FogMod's GUI is never automated. `FogHost.exe` takes a JSON request, forces DS1 
 
 ## Backup and restore
 
-One backup authority: the pristine snapshot of the player's own game files (`<state>/installs/<id>/pristine`, `snapshot.json`, `activation.json`). Generated package -> activation (journal) -> Restore from the snapshot. Legacy tools' own `.bak` chains are never authoritative. The backend refuses destructive actions when the state is unknown. Run-history cleanup never touches this data (`docs/SEED_FORMAT.md`, "Run history").
+One backup authority (how a snapshot earns trust: `docs/GAME_REFERENCE.md`): the pristine snapshot of the player's own game files (`<state>/installs/<id>/pristine`, `snapshot.json`, `activation.json`). Generated package -> activation (journal) -> Restore from the snapshot. Legacy tools' own `.bak` chains are never authoritative. The backend refuses destructive actions when the state is unknown. Run-history cleanup never touches this data (`docs/SEED_FORMAT.md`, "Run history").
 
 ## Features built on top
 

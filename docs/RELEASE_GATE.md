@@ -137,6 +137,22 @@ If any of these fails, the overlay is withheld from 1.2.0 or documented as exper
 - [ ] **Resources:** process handle count stays flat over a long run; CPU of polling in the foreground (200 ms) and background (500 ms) is acceptable (this also settles the final intervals); RAM visible and hidden; no orphaned overlay window, timer or handle after quit or after the game exits.
 - [ ] **Antivirus** behaviour (at least Windows Defender, and the vendor of any product that reacted before) with the unsigned `koffi.node`, in Setup, Portable and the Nexus archive.
 
+### A5b. Original game files (the reference-verified restore point)
+
+Runs on the candidate build with the player's own installation. Close Dark Souls Remastered and every randomizer first; never experiment on the only copy of a world you care about.
+
+- [ ] **Clean install, known build:** the card shows "Reference verified", the installed game "Known original", counts with 0 differing, missing and extra, Randomizers "Supported".
+- [ ] **A restore point made by 1.0.0 or 1.1.0** is recognized as reference verified with no question asked.
+- [ ] **Modified install without `.bak` files** (for example a changed parameter file): Generate and Apply are closed, the card names the changed files and offers Verify in Steam; no restore point is made silently.
+- [ ] **Extra file of another tool:** listed under "Extra", never deleted by the application; after the person deletes it and verifies in Steam, Check files and Save original files again work.
+- [ ] **Verify in Steam** opens Steam's verification (Steam running or not: the failure text and the manual steps appear); clicking it changes nothing in the application until Check files is pressed.
+- [ ] **Applied world, then Steam verification:** the card reads the stale journal as retired, the history marks the world restored, and the next Generate works; a world still applied blocks Save again.
+- [ ] **Restore** still returns the original game from an applied world.
+- [ ] **Game update** (when one is available, or a copy of the install with the executable replaced): "version changed" points to the card, Restore is refused with an explanation, Save again after a Steam verification works.
+- [ ] **Unknown version** (a copy with other data): the card asks for the confirmation checkbox; confirmed, Restore works, Generate stays closed.
+- [ ] **Lost application data** (state folder moved away on a copy): modded files are not accepted as original.
+- [ ] **Interrupted save** (close the application during the save): on the next start the state is consistent or a clear instruction is shown.
+
 ### A6. Localization
 
 - [ ] Visual QA of the settings card and the overlay card in English, Polish, Finnish, Japanese and Thai (layout, no clipped text); the automated validators are in A1. Not every one of the 24 languages is clicked through by hand.

@@ -868,8 +868,7 @@ Date: 2026-09-28
 
 `apps/backend/src/core/gameState.ts` (`GameStateAuthority`) is the only code
 that writes into a live DSR installation. Its state lives in a backend
-directory outside the game (`DS1TR_STATE_DIR`, default
-`%LOCALAPPDATA%\ds1-triple-randomizer\state\installs\<path hash>`):
+directory outside the game (`DS1TR_STATE_DIR`; the packaged application sets it to `state` in its user data folder, `installs\<path hash>` below it):
 
 - **Pristine snapshot.** `importPristine` copies `DarkSoulsRemastered.exe`
   and every file under the managed roots (`event`, `map/MapStudio`, `msg`,
@@ -905,16 +904,10 @@ directory outside the game (`DS1TR_STATE_DIR`, default
 Why not reuse DsrDataTool `install`/`restore` or FogMod `.bak`: they are
 independent backup authorities (`AGENTS.md` backup policy).
 
-Limit: without reference vanilla hashes, a snapshot proves only that no
-known legacy artifacts were present, not that the data is vanilla
-(`provenance.referenceHashesVerified: false`). The verifier is injectable
-(`verifyReferenceHashes`); no reference hash set exists yet.
-
-Limit: state is keyed by the game path hash, and activation leaves no marker
-in the game. If the library moves or the state directory is lost, an
-installation with an active package reads `no-snapshot`. `importPristine`
-would then accept the modded files as pristine. Reference hashes (or an
-in-game marker) are needed to close this.
+Both limits this decision originally recorded (a snapshot proving only the
+absence of legacy artifacts; modded files accepted as pristine after the state
+was lost or the game moved) are closed by the decision "A pristine snapshot is
+trusted only through a reference or the person's confirmation" below.
 
 ## FogHost v1: FogMod re-pinned to 6e6dc78; user-supplied data root; no Fog rescaling of combined rows; boss randomization + Fog rejected
 
@@ -1871,3 +1864,15 @@ How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the 
 2. **Scope.** QA tooling only. The application's own launch of its backend and of any other process is unchanged and is not covered by this decision.
 3. **Representativeness limits (not to be forgotten when reading a result).** The driver no longer assigns the application to its own job object; that is the operation the historical Windows stall dumps showed, so a detached run does not exercise it from the QA side. The application's own backend spawn still does. A detached launch is closer to starting the program from Explorer, but it is not the topology of the runs that froze, and a pass of the driver says nothing about the earlier stalls. A start launched by hand from Explorer is a separate scenario of the release QA (Portable especially).
 4. **Consequences.** A stopped run records the ids of what it left running, never kills it, and opens an incident (the persistent STOP lock, `docs/RELEASE_GATE.md`). `packagedStorageQa.mjs` (stages 3 and 6) follows the same rule: it starts the application detached, ends it only by a controlled close request (`qaAppControl.mjs`) and, when the application does not end or the run times out, is interrupted or crashes, leaves it running with an incident. The start/close tool no longer reports PASSED with a failed check: the close request, the end of the application process and the end of the backend process (by its own id) are separate checks, none of them weakened.
+
+# A pristine snapshot is trusted only through a reference or the person's confirmation (2026-12-12, owner decision)
+
+**Status: ACTIVE.** Extends "One backend-owned activation/restore authority" (the transaction, journal and package binding are unchanged). Full model: `docs/GAME_REFERENCE.md`.
+
+1. **Decision.** The restore point is saved by itself only when the installed files equal a bundled reference of a known original build (`apps/backend/data/game-references/`, metadata only, nothing read from the internet). Any other case needs the person's conscious confirmation in the "Original game files" card, and a modified install of a known build (Steam says the same build, or the executable is known, but files differ) cannot be confirmed at all: verify in Steam first. A silent snapshot of whatever is installed is gone.
+2. **Separate facts.** Provenance (`reference` / `user-confirmed` / `unverified`), copy integrity, current file state, version match with the restore point and generator compatibility are independent. A confirmed restore point never unlocks generation for an unsupported version; `snapshotId` and its algorithm are unchanged.
+3. **Existing restore points.** Those made by 1.0.0 and 1.1.0 that equal a reference are `reference` with no migration and no write; others are `unverified` (Generate and Apply closed until verified against a reference or confirmed; Restore stays open) and a snapshot of a known build whose files differ is `mismatch` (everything closed until a Steam verification and a new save).
+4. **Updates.** A changed executable, or changed Steam depot manifests, reads `version-changed`. Restore never writes older files over a newer version. A data-only update that Steam reports as a build no reference knows is a `new-build`, not a modified old one. The dead end "Restore recommended, Restore refused" is removed.
+5. **Saving again** is one crash-safe transaction (`txn.json`, candidate in `pristine.new/`, idempotent swap, roll-forward recovery) that keeps one previous generation in `archive/previous/` and, when the managed files unambiguously equal the original, retires a stale `active` journal (the history is updated in the same step). A real applied world or an ambiguous mix blocks with a repair instruction.
+6. **The application never deletes** files of other tools; it lists them and says what to do. "Verify in Steam" opens `steam://validate/570940` through one fixed IPC; the click is never treated as a confirmation. The Steam app manifest is read only for the Build ID and the installed depot manifest ids, never the depot cache.
+7. **Limits (not to be forgotten).** The shipped reference comes from one acquisition machine and Valve's own manifests as cached by the Steam client; its two manifest ids could not be looked up publicly. It is a cross-check, not an independent certification. Regional depots are not covered and need a confirmation. Not run on a real installation by the automated tests (synthetic data only).
