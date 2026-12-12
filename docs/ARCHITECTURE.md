@@ -28,7 +28,7 @@ Both are called as executables with fixed paths and JSON in/out. Boundaries, mer
 ```text
 Electron main  --- typed IPC/preload --->  React renderer (Vite)
      |                                          |
-     | spawns, loopback API + per-session token |
+     | hosts, loopback API + per-session token  |
      v                                          v
 Backend (Node, apps/backend)  <----  typed contracts (packages/contracts)
      |
@@ -44,6 +44,20 @@ Backend (Node, apps/backend)  <----  typed contracts (packages/contracts)
 - **Tools** (`tools/`): FogHost, release scripts, i18n tools, diagnostics scripts, development-only analysis tools.
 
 Process model and the privacy rules that follow from it: `docs/SECURITY_AND_PRIVACY.md`. UI structure: `docs/UI_ARCHITECTURE.md`.
+
+### The backend process
+
+On the branch `experiment/norton-compat` the packaged main process hosts the backend in an Electron **utility process** (`utilityProcess.fork`, service name `DS1TR backend`) instead of a Node child started with `spawn`: the request to start it returns at once and the process is created off the main thread, so a process creation that something on the machine holds back cannot block the main thread (`docs/DECISIONS.md`, "The backend runs in an Electron utility process"; experimental, not validated at runtime). The private channel is the utility process's parent port (`apps/backend/src/core/parentChannel.ts`): the installation key and the stop request travel over it, nothing else. The backend's own helpers (DsrDataTool, FogHost) are started by the backend exactly as before.
+
+### Stopping the backend
+
+The stop is a protocol with one correct outcome: **the backend ends by itself with exit code 0**.
+
+1. **Order at quit.** The main process saves its settings, disposes the overlay and the tray and destroys its windows first (no page is left to send a request), then asks the backend to stop, then quits. A restart of the backend (a retried start) stops the previous one the same way before the next is created.
+2. **The request** is the message `shutdown` on the private channel. The backend then (`apps/backend/src/core/gracefulShutdown.ts`): stops listening; answers every new request on a connection that is still open with `503` and `Connection: close`; closes idle kept-alive connections at once (Node's `server.close()` alone waits for them, which is what made earlier stops run into the limit); lets a request that is in flight finish and closes its connection after the response; after 1.5 seconds cuts what is still open and ends the helper processes it started (`childRegistry.ts`), which is recorded; removes its listener from the channel; exits with code 0.
+3. **The limit and the emergency end.** The main process waits 3 seconds. A backend that has not ended by then is ended by force with its process tree. That path is kept because a process must not outlive the application, and it is **an incorrect stop**: it is logged as a failure (`BACKEND_STOP` with `forced`), and a QA cycle in which it happened fails. Raising the limit is not a fix and was not done.
+4. **A start that is interrupted.** A stop that arrives while the backend's process does not exist yet abandons that launch (recorded); a process that appears afterwards is ended as soon as it exists. A start whose process does not appear within its limit is recorded and abandoned the same way.
+5. **Nothing about a stop is hidden.** Every end of a child process that Chromium reports is logged with its type, reason and exit code, whether or not a stop had been requested (`CHILD_PROCESS_GONE`: information for a clean exit, a failure otherwise). Records: `docs/DIAGNOSTICS.md`, section 6.
 
 ## Generation lifecycle
 
