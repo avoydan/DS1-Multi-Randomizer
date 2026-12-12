@@ -27,7 +27,7 @@ A Seed Code is the whole world: in a race, share it when the race starts.
 - One interface for items, ordinary enemies, bosses and Fog/world transitions. The application runs the stages in the right order, validates the result and retries recoverable failures within defined limits. A world is offered for **Apply to game** only after every enabled stage succeeded.
 - **Generate** works in a separate workspace and does not touch your game files. **Apply to game** changes the managed game files; **Restore original game** puts the original files back from the pristine snapshot the application keeps.
 - Run history and presets, a Hint Sheet (item hints at three spoiler levels and the fog connections) and a local Spoiler Integrity indicator for challenge runs (not a proof and not anti-cheat).
-- An optional, off-by-default **Challenge Overlay** (windowed or borderless windowed): a small card above the game window with the application name and version, the Spoiler Integrity status and the Seed Fingerprint or the Full Seed Code (your choice), in three layouts.
+- An optional, off-by-default **Challenge Overlay** (windowed or borderless windowed): a small card above the game window with the application name and version, the Spoiler Integrity status, the Full Seed Code or the Seed Fingerprint (your choice) and small tags for the randomizers active in the world (Items, Enemies, Bosses, Fog), in three layouts.
 - 24 languages (AI-assisted translations, not all reviewed by native speakers).
 
 ## Requirements and safe use
