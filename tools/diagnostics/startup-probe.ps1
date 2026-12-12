@@ -7,6 +7,13 @@ param(
   [int]$SettleSeconds = 12,
   [string]$UserData = (Join-Path ([IO.Path]::GetTempPath()) ("ds1tr-probe-" + [guid]::NewGuid().ToString('N').Substring(0, 8)))
 )
+
+# RETIRED: this harness starts the application outside the launch gate (docs/RELEASE_GATE.md, "The launch gate"). It starts it by itself, several times, with no entry in the launch
+# ledger and no wait of at least 90 seconds after the complete end of the previous attempt, and it samples processes while the application starts. Every start by a tool now goes through
+# apps/desktop/scripts/qaLaunchGate.mjs (for example `node apps/desktop/scripts/startCloseCycles.mjs <the unpacked app folder> --cycles=1`). The rest of this file is kept for reference
+# only and is never reached.
+Write-Error 'RETIRED: this harness starts the application outside the launch gate. Use apps/desktop/scripts/startCloseCycles.mjs (docs/RELEASE_GATE.md, "The launch gate"). Nothing was started.'
+exit 3
 $ErrorActionPreference = 'Stop'
 Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue   # set by some editors' terminals: it would turn the application into plain Node
 $dir = Split-Path $Exe -Parent

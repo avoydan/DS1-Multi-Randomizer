@@ -24,6 +24,8 @@ export const INCIDENT_KINDS = [
   'driver-timeout', // the runner's limit was reached before the driver ended by itself
   'stage-failed-stop', // a stage that was stopped under the STOP procedure and registered afterwards by the owner's decision
   'confirmed-system-freeze', // a freeze that somebody CONFIRMED (a crash analysis); never set by an automatic classification
+  'security-sandbox-signal', // the security product's log shows "Sandboxing" without "no custody" for the executable under test, or a scan it never reported as finished (qaSecurityLog.mjs)
+  'attempt-not-concluded', // a start whose complete end was not confirmed, or that its driver never concluded (qaLaunchGate.mjs); it blocks every later start until it is resolved
 ];
 
 const pad = (value) => String(value).padStart(2, '0');

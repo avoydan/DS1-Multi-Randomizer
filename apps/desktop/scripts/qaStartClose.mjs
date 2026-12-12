@@ -3,22 +3,28 @@
 //
 // Every run ends in exactly ONE outcome class, so that "the test is wrong", "the application is wrong", "the start is slow" and "something on the machine stood still" are never one message:
 //
-//   PASSED                         every cycle started, passed its functional checks, closed in control, left no backend behind
-//   TEST_FAILED                    a functional check of a started, responsive application failed, or the application ended by itself before it was ready; nothing is left running
+//   PASSED                         every cycle started, passed its functional checks, closed in control, its backend stopped on request BY ITSELF with exit code 0, no failure was logged, and the
+//                                  complete end of every process was confirmed. A backend that had to be ended by force is never a PASS.
+//   TEST_FAILED                    a check of a started, responsive application failed, or the application ended by itself before it was ready; nothing is left running
 //   STARTUP_PHASE_TIMEOUT          a phase after the application's own first steps (backend ready, window, renderer, interaction) did not finish in its limit; the application is LEFT RUNNING for inspection
 //   SUSPECTED_PROCESS_START_STALL  a phase that ends in the application's own code (first line, backend spawn) did not finish in its limit; LEFT RUNNING for inspection; a STOP
 //   CLOSE_BLOCKED                  the application did not end after a controlled close request; LEFT RUNNING for inspection; a STOP
 //   SUSPECTED_SYSTEM_STALL         the driver's own polling stood still far longer than its interval; a STOP
+//   SECURITY_SANDBOX_SIGNAL        the security product's log shows "Sandboxing" without "no custody" for the executable under test; nothing more is asked of the machine; LEFT RUNNING; a STOP
+//   ATTEMPT_NOT_CONCLUDED          the application's main process ended, but the complete end of everything it started was not confirmed in its limit; nothing is killed; no later start until the owner resolves it
+//   LAUNCH_REFUSED                 the launch gate did not allow the start (a STOP file, an open incident, an earlier attempt without a confirmed end, ...); nothing was started
 //
 // A confirmed system freeze is never a class of this tool: only a crash analysis can confirm one (the persistent STOP lock has a kind for it, set by the owner's registration).
 //
 // WHAT "LEFT RUNNING" MEANS. The application is started DETACHED (not in the job object that Node puts its ordinary children in; a child in that job is killed when this driver exits, and then nothing could be left
-// for inspection). The driver writes its result, releases its own handles and ends by itself; the application keeps running; its process ids are recorded; nothing here kills it, and nothing scans the process
-// table for it (a hung enumeration is exactly the symptom of the historical Windows deadlock). A controlled close is still asked of the application by its own CDP endpoint.
-import { spawn } from 'node:child_process';
+// for inspection). The process is created by the LAUNCH GATE (qaLaunchGate.mjs) and by nothing else: the gate keeps the ledger of every start, waits at least 90 seconds after the end of the previous attempt
+// (between the cycles of one run exactly as between two runs) and refuses a start that is not allowed. The driver writes its result, releases its own handles and ends by itself; the application keeps running;
+// its process ids are recorded; nothing here kills it, and nothing scans the process table for it (a hung enumeration is exactly the symptom of the historical Windows deadlock). A controlled close is still
+// asked of the application by its own CDP endpoint.
+import { existsSync } from 'node:fs';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog, shutdownFacts } from './qaStartup.mjs';
 
 export const TIMED_OUT = Symbol('timed out');
 
@@ -34,55 +40,95 @@ const INCIDENT_KIND = {
   STARTUP_PHASE_TIMEOUT: 'startup-phase-timeout',
   CLOSE_BLOCKED: 'close-blocked',
   SUSPECTED_SYSTEM_STALL: 'suspected-system-stall',
+  SECURITY_SANDBOX_SIGNAL: 'security-sandbox-signal',
+  ATTEMPT_NOT_CONCLUDED: 'attempt-not-concluded',
 };
 const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
+
+/**
+ * Is everything an attempt started gone? Asked of known things only (the backend's own address, the process ids the application itself logged, the lock of its user data folder), for a bounded
+ * time; nothing is listed and nothing is ended. What is still there after the limit is returned: { pending: [{ what, pid?, text }], ms }.
+ */
+export async function waitForEnd({ io, userData, connection = null, pids = [], limitMs = START_LIMITS.endConfirmMs, pollMs = START_LIMITS.pollMs }) {
+  const began = io.now();
+  for (;;) {
+    const pending = [];
+    if (connection && await io.backendAnswers(connection).catch(() => false)) pending.push({ what: 'backend-answers', text: 'the backend still answers' });
+    for (const pid of pids) if (!(await io.processEnded(pid).catch(() => false))) pending.push({ what: 'process', pid, text: `process ${pid} still exists` });
+    if (io.userDataLocked && await io.userDataLocked(userData).catch(() => true)) pending.push({ what: 'user-data-lock', text: 'the user data folder is still locked' });
+    if (pending.length === 0 || io.now() - began >= limitMs) return { pending, ms: io.now() - began };
+    await io.sleep(pollMs);
+  }
+}
 const compactPhases = (phases) => phases.filter((phase) => phase.durationMs !== null).map((phase) => ({ phase: phase.id, ms: Math.round(phase.durationMs), status: phase.status }));
 
 /**
- * Runs the cycles. All input and output goes through `io` (see createRealIo for the real one); the result is data, nothing here exits, writes a lock or opens an incident.
- * @returns { outcome: { class, summary }, incident: null | { kind, classification, summary }, leftRunning: [{ role, pid }], checks, cycles, observations, userDataFolders }
+ * Runs the cycles. All input and output goes through `io` (see createRealIo for the real one); the result is data, nothing here exits or writes a lock. Every attempt that was started is CONCLUDED
+ * through `io.conclude` (the launch gate's record of its end): the gate opens the incident of an attempt whose complete end was not confirmed, and returns its id.
+ * @returns { outcome: { class, summary }, incident: null | { kind, classification, summary }, incidentId, refusals, leftRunning: [{ role, pid }], checks, cycles, observations, userDataFolders, attempts }
  */
 export async function runCycles({ cycles, io, limits = START_LIMITS, report = () => {} }) {
   const checks = [];
   const cycleRecords = [];
   const observations = [];
   const userDataFolders = [];
+  const attempts = [];
   let leftRunning = [];
   let leftHandle = null;
   let outcome = null;
   let incident = null;
+  let incidentId = null;
+  let refusals = [];
   const check = (name, ok, detail = '') => { checks.push({ name, ok: Boolean(ok), detail }); report(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); return Boolean(ok); };
   const stop = (outcomeClass, summary, extra = {}) => {
     outcome = { class: outcomeClass, summary };
-    if (INCIDENT_KIND[outcomeClass]) incident = { kind: INCIDENT_KIND[outcomeClass], classification: outcomeClass, summary };
+    incident = INCIDENT_KIND[outcomeClass] ? { kind: INCIDENT_KIND[outcomeClass], classification: outcomeClass, summary } : null;
     if (extra.leave) { leftRunning = extra.leave; leftHandle = extra.handle ?? null; }
     report(`OUTCOME  ${outcomeClass}  ${summary}`);
   };
+  const confirmEnd = ({ userData, connection, pids }) => waitForEnd({ io, userData, connection, pids, limitMs: limits.endConfirmMs ?? 15_000, pollMs: limits.pollMs });
 
-  for (let cycle = 1; cycle <= cycles && outcome === null; cycle += 1) {
+  /** One attempt. @returns null when nothing was started, else { handle, complete, details }: `complete` is this driver's own confirmation that everything the attempt started has ended. */
+  async function oneCycle(cycle) {
     const userData = await io.makeUserData();
     userDataFolders.push(userData);
-    const spawnedAt = io.now();
+    const askedAt = io.now();
     let handle;
-    try { handle = io.launch(userData); } catch (error) {
+    try { handle = await io.launch(userData, cycle); } catch (error) {
+      if (error && error.name === 'LaunchRefused') {
+        refusals = error.refusals ?? [];
+        check(`cycle ${cycle}: the launch gate allowed the start`, false, refusals.map((entry) => `[${entry.code}] ${entry.text}`).join(' | ').slice(0, 600));
+        stop('LAUNCH_REFUSED', `cycle ${cycle}: the launch gate refused the start (${refusals.map((entry) => entry.code).join(', ')}); nothing was started`);
+        return null;
+      }
       check(`cycle ${cycle}: the application could be started`, false, String(error).slice(0, 200));
       stop('TEST_FAILED', `cycle ${cycle}: the application could not be started`);
-      break;
+      return null;
     }
+    // The gate waits for the gap before it creates the process: the start is counted from the moment the gate made the call, and the call itself is timed on its own. A call that blocks is a
+    // process-creation stall, and it is NOT the driver's own polling standing still (the clock of that starts after the call returns).
+    const spawnedAt = handle.launchBeganAtMs ?? askedAt;
+    const launchMs = handle.launchCallMs ?? (io.now() - askedAt);
+    const details = { cycle, userData, launchCallMs: launchMs };
     const roles = (measured) => [{ role: 'application', pid: handle.pid }, ...(Number.isInteger(measured?.backendPid) ? [{ role: 'backend', pid: measured.backendPid }] : [])];
-    // The launch call itself is timed on its own: a spawn() that blocks is a process-creation stall, and it is NOT the driver's own polling standing still (the clock of that starts after the call returns).
-    const launchMs = io.now() - spawnedAt;
+    const signalled = () => handle.securitySignal?.() === true;
+    const stopOnSignal = (measured) => {
+      check(`cycle ${cycle}: the application started and exposes its backend`, false, 'the security product logged "Sandboxing" without "no custody" for the executable under test');
+      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's log shows "Sandboxing" without "no custody" for the executable under test; nothing more is asked of the machine and the application is left as it is`, { leave: roles(measured), handle });
+      return { handle, complete: false, details };
+    };
     let measured = {};
     let probe = null;
     let evaluation = null;
     let snapshot = null;
     let lastPoll = io.now();
+    if (signalled()) return stopOnSignal(measured);
     if (launchMs >= OBSERVE_ABOVE_MS) observations.push(`cycle ${cycle}: the launch call itself took ${seconds(launchMs)}; ${SLOW_PHASE_NOTE}`);
     if (launchMs >= limits.firstLineMs) {
       check(`cycle ${cycle}: the application started and exposes its backend`, false, `the launch call itself did not return for ${seconds(launchMs)}; process ${handle.pid}`);
       cycleRecords.push({ cycle, ready: false, timeout: { phase: 'launch', elapsedMs: launchMs, limitMs: limits.firstLineMs, classification: 'SUSPECTED_PROCESS_START_STALL', backendReady: false } });
       stop('SUSPECTED_PROCESS_START_STALL', `cycle ${cycle}: phase "launch": the call that creates the process took ${seconds(launchMs)} (limit ${seconds(limits.firstLineMs)}); the application is left running`, { leave: roles(measured), handle });
-      break;
+      return { handle, complete: false, details };
     }
     let ended = null;
     let stalled = false;
@@ -94,6 +140,8 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       const loop = detectLoopStall(nowMs - lastPoll, { intervalMs: limits.pollMs, stallMs: limits.loopStallMs });
       lastPoll = nowMs;
       if (loop.observation) observations.push(`cycle ${cycle}: ${loop.observation}`);
+      // The stop signal comes first: after it nothing more is read from, or asked of, the application.
+      if (signalled()) return stopOnSignal(measured);
       if (loop.stall) { stalled = true; evaluation = null; break; }
       if (handle.exitCode() !== null) { ended = handle.exitCode(); break; }
       let text = null;
@@ -112,16 +160,20 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       // system-level problem: there nothing more is asked of the machine (no endpoint request, no diagnostics), the application is simply left as it is.
       if (evaluation.state === 'timeout') { if (evaluation.timeout.classification === 'STARTUP_PHASE_TIMEOUT') snapshot = await io.snapshotTargets(handle).catch(() => null); break; }
     }
+    details.backendPid = Number.isInteger(measured.backendPid) ? measured.backendPid : null;
 
     if (stalled) {
       check(`cycle ${cycle}: the application started and exposes its backend`, false, 'the QA driver itself was not running for a long time');
       stop('SUSPECTED_SYSTEM_STALL', `cycle ${cycle}: the QA driver's own polling stood still (limit ${seconds(limits.loopStallMs)} late); the application is left running`, { leave: roles(measured), handle });
-      break;
+      return { handle, complete: false, details };
     }
     if (ended !== null) {
       check(`cycle ${cycle}: the application started and exposes its backend`, false, `the process ended by itself (exit code ${ended}) before it was ready`);
       stop('TEST_FAILED', `cycle ${cycle}: the application ended by itself with exit code ${ended} before it was ready`);
-      break;
+      // Its main process is gone; whether what it had already started is gone too is confirmed the same way as after a close.
+      const end = await confirmEnd({ userData, connection: null, pids: Number.isInteger(measured.backendPid) ? [measured.backendPid] : [] });
+      details.pending = end.pending.map((entry) => entry.text);
+      return { handle, complete: end.pending.length === 0, details };
     }
     if (evaluation.state === 'timeout') {
       const detail = `${describeTimeout(evaluation.timeout)}; process ${handle.pid}`;
@@ -129,10 +181,12 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       observations.push(...evaluation.observations.map((line) => `cycle ${cycle}: ${line}`));
       cycleRecords.push({ cycle, ready: false, timeout: evaluation.timeout, phases: compactPhases(evaluation.phases), targets: snapshot });
       stop(evaluation.timeout.classification, `cycle ${cycle}: ${describeTimeout(evaluation.timeout)}; the application is left running`, { leave: roles(measured), handle });
-      break;
+      return { handle, complete: false, details };
     }
 
     const readyMs = Math.round(evaluation.totalMs ?? 0);
+    details.readyMs = readyMs;
+    details.cdpPort = handle.cdpPort?.() ?? null;
     check(`cycle ${cycle}: the application started and exposes its backend`, true, `${readyMs} ms, process ${handle.pid}`);
     observations.push(...evaluation.observations.map((line) => `cycle ${cycle}: ${line}`));
     report(`INFO  cycle ${cycle} phases: ${compactPhases(evaluation.phases).map((entry) => `${entry.phase} ${seconds(entry.ms)}`).join('; ')}`);
@@ -152,34 +206,72 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     if (!closed) {
       cycleRecords.push({ cycle, ready: true, readyMs, closeMs: null, blockedClose: true, phases: compactPhases(evaluation.phases) });
       stop('CLOSE_BLOCKED', `cycle ${cycle}: no end within ${seconds(limits.closeMs)} after a controlled close request; the application is left running`, { leave: roles(measured), handle });
-      break;
+      return { handle, complete: false, details };
     }
-    await io.sleep(1_000);
-    const orphan = await io.backendAnswers(probe.connection).catch(() => false);
-    functional = check(`cycle ${cycle}: the backend no longer answers (no orphan)`, !orphan) && functional;
-    // The backend is a separate process: its end is checked by its own id (from the application's startup log), never by listing processes. An unknown id cannot be confirmed, so it is a failed check.
-    const backendEnded = Number.isInteger(measured.backendPid) ? await io.processEnded(measured.backendPid).catch(() => false) : false;
-    functional = check(`cycle ${cycle}: the backend process has ended`, backendEnded, Number.isInteger(measured.backendPid) ? `process ${measured.backendPid}` : 'the backend process id is not in the startup log') && functional;
-    cycleRecords.push({ cycle, ready: true, readyMs, closeMs, blockedClose: false, phases: compactPhases(evaluation.phases) });
-    if (!functional) { stop('TEST_FAILED', `cycle ${cycle}: a functional check failed in an application that started and closed in control`); break; }
+    details.closeMs = closeMs;
+
+    // WHAT THE APPLICATION SAYS ABOUT ITS OWN END. Its main process is gone, so its log is complete. A backend that was ended by force, or any failure record, fails the cycle.
+    const facts = shutdownFacts(await io.readStartupLog(userData).catch(() => null));
+    const backendStop = describeBackendStop(facts);
+    details.backendStop = facts.backendStop;
+    details.processes = facts.processes;
+    functional = check(`cycle ${cycle}: the backend stopped on request by itself with exit code 0 (not ended by force)`, backendStop.ok, backendStop.detail) && functional;
+    functional = check(`cycle ${cycle}: the application recorded no failure`, facts.failures.length === 0, facts.failures.length === 0 ? '' : [...new Set(facts.failures.map((entry) => `${entry.p}${entry.detail ? ` (${entry.detail})` : ''}`))].join(', ').slice(0, 300)) && functional;
+
+    // THE COMPLETE END. The backend and every other process of the application are separate processes: their end is checked by their own ids (the ones the application logged), never by listing
+    // processes. An unknown backend id cannot be confirmed, so it is not confirmed.
+    const backendKnown = Number.isInteger(measured.backendPid);
+    const pids = [...new Set([...(backendKnown ? [measured.backendPid] : []), ...facts.processes.map((entry) => entry.pid)])].filter((pid) => pid !== handle.pid);
+    const end = await confirmEnd({ userData, connection: probe.connection, pids });
+    const still = (what, pid) => end.pending.some((entry) => entry.what === what && (pid === undefined || entry.pid === pid));
+    details.endConfirmMs = end.ms;
+    details.pending = end.pending.map((entry) => entry.text);
+    functional = check(`cycle ${cycle}: the backend no longer answers (no orphan)`, !still('backend-answers')) && functional;
+    functional = check(`cycle ${cycle}: the backend process has ended`, backendKnown && !still('process', measured.backendPid), backendKnown ? `process ${measured.backendPid}` : 'the backend process id is not in the startup log') && functional;
+    const others = end.pending.filter((entry) => entry.what !== 'backend-answers' && !(entry.what === 'process' && entry.pid === measured.backendPid));
+    functional = check(`cycle ${cycle}: nothing else of the application is left (its other processes, the lock of its user data folder)`, others.length === 0, others.length === 0 ? `${pids.length} process id(s) checked` : others.map((entry) => entry.text).join(', ')) && functional;
+    cycleRecords.push({ cycle, ready: true, readyMs, closeMs, blockedClose: false, endConfirmMs: end.ms, phases: compactPhases(evaluation.phases) });
+    const complete = end.pending.length === 0 && backendKnown;
+    if (!complete) {
+      const why = end.pending.length > 0 ? end.pending.map((entry) => entry.text).join(', ') : 'the backend process id is not known, so its end cannot be confirmed';
+      stop('ATTEMPT_NOT_CONCLUDED', `cycle ${cycle}: the application's main process ended, but the complete end was not confirmed within ${seconds(limits.endConfirmMs ?? 15_000)}: ${why}. Nothing was ended by this driver.`, { leave: end.pending.filter((entry) => entry.what === 'process').map((entry) => ({ role: entry.pid === measured.backendPid ? 'backend' : 'application process', pid: entry.pid })) });
+    } else if (!functional) stop('TEST_FAILED', `cycle ${cycle}: a check failed in an application that started and ended completely`);
+    return { handle, complete, details };
+  }
+
+  for (let cycle = 1; cycle <= cycles && outcome === null; cycle += 1) {
+    const attempt = await oneCycle(cycle);
+    if (!attempt) break;
+    attempts.push({ id: attempt.handle.id ?? null, pid: attempt.handle.pid, complete: attempt.complete });
+    if (!io.conclude) continue;
+    // The end of the attempt goes on record whatever happened. The gate can only make the answer stricter (the security product's log), and it opens the incident of an attempt that is not complete.
+    let verdict;
+    try {
+      verdict = await io.conclude(attempt.handle, { complete: attempt.complete, outcome: outcome?.class ?? 'PASSED', summary: outcome?.summary ?? `cycle ${cycle}: every check passed`, details: attempt.details, incident: attempt.complete ? null : incident, leftRunning });
+    } catch (error) {
+      verdict = { complete: false, reasons: [`the end of the attempt could not be recorded: ${String(error).slice(0, 200)}`], incidentId: null, custody: false };
+    }
+    attempts[attempts.length - 1].complete = verdict.complete === true;
+    if (verdict.incidentId) incidentId = verdict.incidentId;
+    const before = outcome ? ` (the cycle itself: ${outcome.class})` : '';
+    if (verdict.custody && outcome?.class !== 'SECURITY_SANDBOX_SIGNAL') {
+      check(`cycle ${cycle}: the security product's log has no stop signal for this start`, false, 'it logged "Sandboxing" without "no custody" for the executable under test');
+      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's log shows "Sandboxing" without "no custody" for the executable under test${before}; nothing else is started`);
+    } else if (verdict.complete !== true && incident === null) {
+      check(`cycle ${cycle}: the complete end of the attempt was confirmed`, false, (verdict.reasons ?? []).join('; ').slice(0, 300));
+      stop('ATTEMPT_NOT_CONCLUDED', `cycle ${cycle}: ${(verdict.reasons ?? []).join('; ') || 'the complete end of the attempt was not confirmed'}${before}`);
+    }
   }
   // PASSED is claimed only when no check failed: the outcome and the failed-check count can never disagree.
   const failedChecks = checks.filter((entry) => !entry.ok).length;
   if (outcome === null && failedChecks > 0) stop('TEST_FAILED', `${failedChecks} check(s) failed`);
   if (outcome === null) { outcome = { class: 'PASSED', summary: `${cycles} cycle(s): every check passed` }; report(`OUTCOME  PASSED  ${outcome.summary}`); }
-  return { outcome, incident, leftRunning, leftHandle, checks, cycles: cycleRecords, observations, userDataFolders };
+  return { outcome, incident, incidentId, refusals, leftRunning, leftHandle, checks, cycles: cycleRecords, observations, userDataFolders, attempts };
 }
 
 /** A process the driver LEAVES: its handle must not keep the driver alive. Everything else (timers, sockets) is already released by the code above. */
 export function leaveRunning(handle) {
   handle.unref();
-}
-
-/** Starts a program DETACHED (see the header). Not unref'd here: the driver still waits for it; it is unref'd only when it is left running. */
-export function launchDetached(command, args = []) {
-  const child = spawn(command, args, { stdio: 'ignore', detached: true, windowsHide: false });
-  const exited = new Promise((resolve) => { child.once('exit', (code, signal) => resolve({ code, signal })); child.once('error', (error) => resolve({ error: String(error) })); });
-  return { pid: child.pid, exited, exitCode: () => child.exitCode, unref: () => child.unref() };
 }
 
 const cdpEvaluate = (wsUrl, expression) => new Promise((resolve, reject) => {
@@ -204,23 +296,29 @@ export const cdpClose = (wsUrl, Socket = WebSocket) => new Promise((resolve) => 
   socket.onerror = () => { clearTimeout(timer); resolve(sent); };
 });
 
-/** The real input and output: the application's own startup.log, its own CDP endpoint and its own backend. It never lists or searches processes. */
-export function createRealIo({ executable, userDataRoot }) {
+/** Signal 0 only asks whether the id still exists (no process table is listed, nothing is ended); a process that is not ours (EPERM) still exists. */
+export const processEnded = async (pid) => { try { process.kill(pid, 0); return false; } catch (error) { return error.code === 'ESRCH'; } };
+
+/**
+ * The real input and output: the launch gate for the start, then the application's own startup.log, its own CDP endpoint and its own backend. It never lists or searches processes.
+ * `gate` is the launch gate (productionLaunchGate() in the tools); `incidentDetails` returns what the tool knows about the run (its id, where its material is) for the incident of an attempt.
+ */
+export function createRealIo({ gate, tool, executable, userDataRoot, logFolder = null, experiment = null, purpose = null, args = [], incidentDetails = () => ({}) }) {
+  if (!gate || typeof gate.launch !== 'function') throw new Error('the real input and output needs the launch gate: no QA tool starts the application by itself');
   const ports = new Map();
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  /** The debugging port the application was given (the gate asks for a dynamic one); null while Chromium has not written it yet. */
+  const portOf = (handle) => { if (!ports.has(handle)) { const port = handle.cdpPort(); if (port !== null) ports.set(handle, port); } return ports.get(handle) ?? null; };
   return {
     sleep,
     now: () => Date.now(),
     makeUserData: () => mkdtemp(path.join(userDataRoot, 'ds1tr-cycle-')),
-    launch(userData) {
-      const debugPort = 9333 + Math.floor(Math.random() * 400);
-      const handle = launchDetached(executable, [`--user-data-dir=${userData}`, `--remote-debugging-port=${debugPort}`]);
-      ports.set(handle, debugPort);
-      return handle;
-    },
+    launch: (userData) => gate.launch({ tool, executable, userData, experiment, purpose, logFolder, ...(args.length > 0 ? { args } : {}) }),
+    conclude: (handle, verdict) => gate.conclude(handle, { ...verdict, incident: verdict.incident ? { ...verdict.incident, ...incidentDetails() } : null }),
     readStartupLog: (userData) => readFile(path.join(userData, 'logs', 'startup.log'), 'utf8').catch(() => null),
     async probe(handle) {
-      const port = ports.get(handle);
+      const port = portOf(handle);
+      if (port === null) return null;
       const targets = await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(2_000) })).json();
       const page = targets.find((entry) => entry.type === 'page' && entry.webSocketDebuggerUrl);
       if (!page) return null;
@@ -232,12 +330,14 @@ export function createRealIo({ executable, userDataRoot }) {
     backendAnswers: async (connection) => { try { return (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(2_000) })).ok; } catch { return false; } },
     capabilities: async (connection) => (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(5_000) })).json(),
     askClose: cdpClose,
-    // Signal 0 only asks whether the id still exists (no process table is listed); a process that is not ours (EPERM) still exists.
-    processEnded: async (pid) => { try { process.kill(pid, 0); return false; } catch (error) { return error.code === 'ESRCH'; } },
+    processEnded,
+    // Chromium holds this file in the user data folder for as long as an application uses the folder.
+    userDataLocked: async (userData) => existsSync(path.join(userData, 'lockfile')),
     readKey: (userData) => readFile(path.join(userData, 'keys', 'installation-key.json'), 'utf8').catch(() => ''),
     // One look at the application's OWN debugging endpoint at the moment of a timeout: which targets exist (type and title only). Not a process listing.
     async snapshotTargets(handle) {
-      const port = ports.get(handle);
+      const port = portOf(handle);
+      if (port === null) return null;
       const targets = await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(2_000) })).json();
       return targets.map((entry) => ({ type: entry.type, title: String(entry.title ?? '').slice(0, 80) }));
     },

@@ -127,3 +127,15 @@ test('an unreadable incident file counts as open, and a resolution of another in
 test('the real STOP lock folder was not touched by these tests', async () => {
   assert.deepEqual(await snapshot(realFolder), realBefore);
 });
+
+test('the kinds of the launch gate exist: an attempt without a confirmed end, and the stop signal of the security product\'s log', async () => {
+  const { INCIDENT_KINDS } = await import('./qaIncidents.mjs');
+  assert.ok(INCIDENT_KINDS.includes('attempt-not-concluded'));
+  assert.ok(INCIDENT_KINDS.includes('security-sandbox-signal'));
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-incident-kinds-'));
+  try {
+    const opened = await openIncident(folder, { kind: 'attempt-not-concluded', summary: 'attempt L-1 has no end on record', evidence: { launchId: 'L-1' } });
+    assert.equal((await listIncidents(folder))[0].evidence.launchId, 'L-1', 'the attempt it names is kept: that is what a resolution releases');
+    assert.match(opened.id, /^INC-/u);
+  } finally { await rm(folder, { recursive: true, force: true }); }
+});
