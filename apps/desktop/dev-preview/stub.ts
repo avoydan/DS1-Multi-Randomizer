@@ -143,16 +143,14 @@ function overlayPreview(request: OverlayPreviewRequest): OverlayPreviewResult {
   const settings: ChallengeOverlaySettings = applyOverlayChange(overlaySettings, request.settings);
   const ratio = (request.ratio && request.ratio in PREVIEW_AREAS ? request.ratio : '16:9') as keyof typeof PREVIEW_AREAS;
   const area = PREVIEW_AREAS[ratio];
-  const ids: Array<{ kind: 'world' | 'seed'; value: string }> = [];
-  if (settings.idMode !== 'seed') ids.push({ kind: 'world', value: 'W-7K3Q-M9XD' });
-  if (settings.idMode !== 'world') ids.push({ kind: 'seed', value: sampleSeed });
+  const id = settings.idMode === 'seed' ? { kind: 'seed' as const, value: sampleSeed } : { kind: 'world' as const, value: 'W-7K3Q-M9XD' };
   const none = query.get('ostatus') === 'none';
-  const size = cardSize(settings.layout, none ? 'none' : ids.length === 2 ? 'both' : ids[0].kind, ids.find((id) => id.kind === 'seed')?.value.length ?? 0);
+  const size = cardSize(settings.layout, none ? 'none' : id.kind, id.kind === 'seed' ? id.value.length : 0);
   const placement = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale, scaleFactor: 1, base: size });
   const view: ChallengeOverlayView = {
     kind: query.get('ostatus') === 'none' ? 'unavailable' : 'world', reason: null, backgroundOpacity: settings.backgroundOpacity / 100, scale: placement.visible ? placement.scale : settings.scale / 100,
     appVersion: __APP_VERSION__, layout: settings.layout, size,
-    world: none ? null : { ids, status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
+    world: none ? null : { id, status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
   };
   return { view, area: { ...area }, placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement };
 }

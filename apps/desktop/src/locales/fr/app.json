@@ -261,7 +261,6 @@
     "stateOn": "La surimpression est activée et suit la fenêtre du jeu.",
     "idWorld": "Empreinte du seed",
     "idSeed": "Code de seed complet",
-    "idBoth": "Empreinte et code de seed complet",
     "layout": "Disposition",
     "layoutHorizontal": "Compacte, horizontale",
     "layoutVertical": "Compacte, verticale",

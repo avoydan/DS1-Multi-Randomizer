@@ -32,11 +32,9 @@ export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
       {stacked
         ? <>{name}<div className="overlay-head">{status}{version}</div></>
         : <div className="overlay-head"><span className="overlay-title">{name}{version}</span>{status}</div>}
-      {world.ids.map((id) => (
-        id.kind === 'world'
-          ? <div className="overlay-id-row" key="world"><span className="overlay-id-label">{t('app.overlay.idCompact')}:</span> <strong className="overlay-id">{id.value}</strong></div>
-          : <div className="overlay-id-row overlay-id-seed" key="seed"><span className="overlay-id-label">{t('app.overlay.idFull')}:</span> <strong className="overlay-id">{id.value}</strong></div>
-      ))}
+      {world.id.kind === 'world'
+        ? <div className="overlay-id-row"><span className="overlay-id-label">{t('app.overlay.idCompact')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>
+        : <div className="overlay-id-row overlay-id-seed"><span className="overlay-id-label">{t('app.overlay.idFull')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>}
     </div>
   );
 }

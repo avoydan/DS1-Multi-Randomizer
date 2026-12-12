@@ -23,7 +23,7 @@ export const MIN_SHRINK = 0.25;
  * content needs (the CSS of the card uses the same paddings and line heights, and a test pins them): nothing is clipped, whatever the layout and whatever is shown. The full Seed Code
  * (about 150 characters, wrapped over several lines) gets as many lines as its length needs, counted with a character width wider than any monospace font the card can fall back to.
  */
-export type OverlayContent = 'world' | 'seed' | 'both' | 'none';
+export type OverlayContent = 'world' | 'seed' | 'none';
 interface LayoutSpec { width: number; padX: number; padY: number; border: number; /** the name of the application has a row of its own */ stackedHead: boolean }
 const LAYOUT_SPECS: Readonly<Record<OverlayLayout, LayoutSpec>> = {
   horizontal: { width: 380, padX: 10, padY: 7, border: 1, stackedHead: false },
@@ -46,8 +46,8 @@ export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLen
     // The name and the version (one row, or two in the stacked layouts), then the message that says why there is nothing to show.
     rows.push(MESSAGE_HEIGHT);
   }
-  if (content === 'world' || content === 'both') rows.push(ROW_HEIGHT);
-  if (content === 'seed' || content === 'both') {
+  if (content === 'world') rows.push(ROW_HEIGHT);
+  if (content === 'seed') {
     const perLine = Math.max(1, Math.floor(inner / SEED_CHAR_WIDTH));
     rows.push(Math.max(1, Math.ceil((SEED_LABEL_CHARS + Math.max(0, seedLength)) / perLine)) * SEED_LINE_HEIGHT);
   }
@@ -55,8 +55,8 @@ export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLen
   return { width: spec.width, height };
 }
 
-/** The default card: the horizontal layout with the World ID. */
-export const BASE_CARD = cardSize('horizontal', 'world', 0);
+/** The default card: the vertical layout with the Seed Fingerprint. */
+export const BASE_CARD = cardSize('vertical', 'world', 0);
 
 export interface PlacementInput {
   clientRect: Rect;
@@ -68,7 +68,7 @@ export interface PlacementInput {
   scalePercent: number;
   /** DPI scale of the monitor the client area is on: 1, 1.25, 1.5, 2 ... */
   scaleFactor: number;
-  /** The card at 100% (`cardSize`); the default is the horizontal card with the World ID. */
+  /** The card at 100% (`cardSize`); the default is the vertical card with the Seed Fingerprint. */
   base?: { width: number; height: number };
 }
 

@@ -83,9 +83,7 @@ test('cardSize: the horizontal card is wide and short, the vertical one narrow a
   for (const layout of ['horizontal', 'vertical', 'minimal']) {
     const world = cardSize(layout, 'world', 0);
     const seed = cardSize(layout, 'seed', 150);
-    const both = cardSize(layout, 'both', 150);
     assert.ok(seed.height > world.height - ROW_HEIGHT, `${layout}: the Seed Code needs room`);
-    assert.equal(both.height, seed.height + ROW_HEIGHT + ROW_GAP, `${layout}: both = the Seed Code card plus the World ID row`);
     assert.ok(cardSize(layout, 'seed', 300).height > cardSize(layout, 'seed', 150).height, `${layout}: a longer code gets more lines`);
     assert.ok(cardSize(layout, 'none', 0).height > 0);
   }
@@ -94,14 +92,14 @@ test('cardSize: the horizontal card is wide and short, the vertical one narrow a
 test('the card tells the status by its text, not only by colour, and shows the token, the version and nothing else', () => {
   const card = strip(read('src/ui/ChallengeOverlayCard.tsx'));
   assert.ok(card.includes('hints.integrity.badge.${world.status}'), 'the localized status text');
-  assert.ok(card.includes('world.ids') && card.includes('view.appVersion') && card.includes('OVERLAY_PRODUCT_NAME') && card.includes('DS1 MULTI RANDOMIZER'), 'name, version, status and identifiers are always drawn');
+  assert.ok(card.includes('world.id') && card.includes('view.appVersion') && card.includes('OVERLAY_PRODUCT_NAME') && card.includes('DS1 MULTI RANDOMIZER'), 'name, version, status and identifiers are always drawn');
   assert.ok(card.includes('overlay-layout-'), 'the layout is a class of the card');
   for (const forbidden of ['masterSeed', 'profile', 'firstViewedAt', 'setInterval', 'Date.now', 'new Date']) assert.equal(card.includes(forbidden), false, `the card must not use ${forbidden}`);
 });
 
 // ---- Languages ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const NEW_KEYS = ['idWorld', 'idSeed', 'idBoth', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idHint', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
-const REMOVED_KEYS = ['tokenLabel', 'positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
+const NEW_KEYS = ['idWorld', 'idSeed', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idHint', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
+const REMOVED_KEYS = ['idBoth', 'tokenLabel', 'positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
 
 test('all 24 languages have every new string, the tray strings moved to the application settings, and none keeps an unused overlay string', () => {
   const languages = readdirSync(new URL('src/locales/', root));

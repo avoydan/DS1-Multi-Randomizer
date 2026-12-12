@@ -259,7 +259,6 @@
     "stateOn": "疊加層已開啟，並跟隨遊戲視窗。",
     "idWorld": "種子指紋",
     "idSeed": "完整種子碼",
-    "idBoth": "種子指紋與完整種子碼",
     "layout": "版面配置",
     "layoutHorizontal": "精簡，橫向",
     "layoutVertical": "精簡，縱向",

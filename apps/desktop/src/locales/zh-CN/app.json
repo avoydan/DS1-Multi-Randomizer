@@ -259,7 +259,6 @@
     "stateOn": "叠加层已开启，并跟随游戏窗口。",
     "idWorld": "种子指纹",
     "idSeed": "完整种子码",
-    "idBoth": "种子指纹和完整种子码",
     "layout": "布局",
     "layoutHorizontal": "紧凑，横向",
     "layoutVertical": "紧凑，纵向",

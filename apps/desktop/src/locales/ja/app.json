@@ -259,7 +259,6 @@
     "stateOn": "オーバーレイはオンで、ゲームのウィンドウに追従します。",
     "idWorld": "シード指紋",
     "idSeed": "完全なシードコード",
-    "idBoth": "シード指紋と完全なシードコード",
     "layout": "レイアウト",
     "layoutHorizontal": "コンパクト（横）",
     "layoutVertical": "コンパクト（縦）",

@@ -261,7 +261,6 @@
     "stateOn": "Das Overlay ist an und folgt dem Spielfenster.",
     "idWorld": "Seed-Fingerabdruck",
     "idSeed": "Vollständiger Seed-Code",
-    "idBoth": "Fingerabdruck und vollständiger Seed-Code",
     "layout": "Layout",
     "layoutHorizontal": "Kompakt, horizontal",
     "layoutVertical": "Kompakt, vertikal",

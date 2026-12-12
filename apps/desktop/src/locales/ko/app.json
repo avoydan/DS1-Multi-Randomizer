@@ -259,7 +259,6 @@
     "stateOn": "오버레이가 켜져 있으며 게임 창을 따라갑니다.",
     "idWorld": "시드 지문",
     "idSeed": "전체 시드 코드",
-    "idBoth": "시드 지문과 전체 시드 코드",
     "layout": "레이아웃",
     "layoutHorizontal": "간결형, 가로",
     "layoutVertical": "간결형, 세로",

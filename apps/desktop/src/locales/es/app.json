@@ -261,7 +261,6 @@
     "stateOn": "El overlay está activado y sigue la ventana del juego.",
     "idWorld": "Huella del seed",
     "idSeed": "Código de semilla completo",
-    "idBoth": "Huella y código de semilla completo",
     "layout": "Diseño",
     "layoutHorizontal": "Compacto, horizontal",
     "layoutVertical": "Compacto, vertical",

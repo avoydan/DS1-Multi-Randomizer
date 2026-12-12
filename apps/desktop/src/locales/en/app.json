@@ -261,7 +261,6 @@
     "stateOn": "The overlay is on and follows the game window.",
     "idWorld": "Seed Fingerprint",
     "idSeed": "Full Seed Code",
-    "idBoth": "Fingerprint and Full Seed Code",
     "layout": "Layout",
     "layoutHorizontal": "Compact, horizontal",
     "layoutVertical": "Compact, vertical",

@@ -11,12 +11,12 @@ export const SCALE_MIN = 50;
 export const SCALE_MAX = 200;
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'horizontal', tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'vertical', tray: false };
 
-const MODES: readonly OverlayIdMode[] = ['world', 'seed', 'both'];
+const MODES: readonly OverlayIdMode[] = ['world', 'seed'];
 const LAYOUTS: readonly OverlayLayout[] = ['horizontal', 'vertical', 'minimal'];
-/** The two identifier modes of earlier candidates (a short World ID, the full Seed Code) under their new names, so a saved choice is kept. */
-const LEGACY_ID_MODES: Readonly<Record<string, OverlayIdMode>> = { compact: 'world', full: 'seed' };
+/** Identifier modes of earlier candidates under their current names, so a saved choice is kept: `compact` was the short ID, `full` the whole Seed Code, and `both` (removed) shows the Seed Fingerprint. */
+const LEGACY_ID_MODES: Readonly<Record<string, OverlayIdMode>> = { compact: 'world', full: 'seed', both: 'world' };
 
 /** The nine fixed positions of earlier builds (1.2.0 candidates) as an anchor and offsets, so a person who chose one keeps the place (an edge was 12 DIP from the border, about 1%). */
 const LEGACY_POSITIONS: Readonly<Record<string, { anchor: OverlayAnchor; offsetX: number; offsetY: number }>> = {

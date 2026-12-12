@@ -12,7 +12,7 @@ type State = { settings: ChallengeOverlaySettings; capabilities: ChallengeOverla
 const SEND_INTERVAL_MS = 90;
 const CORNER_KEY = { 'top-left': 'app.overlay.cornerTopLeft', 'top-right': 'app.overlay.cornerTopRight', 'bottom-left': 'app.overlay.cornerBottomLeft', 'bottom-right': 'app.overlay.cornerBottomRight' } as const satisfies Record<OverlayAnchor, string>;
 
-const ID_MODE_KEY = { world: 'app.overlay.idWorld', seed: 'app.overlay.idSeed', both: 'app.overlay.idBoth' } as const satisfies Record<OverlayIdMode, string>;
+const ID_MODE_KEY = { world: 'app.overlay.idWorld', seed: 'app.overlay.idSeed' } as const satisfies Record<OverlayIdMode, string>;
 const LAYOUT_KEY = { horizontal: 'app.overlay.layoutHorizontal', vertical: 'app.overlay.layoutVertical', minimal: 'app.overlay.layoutMinimal' } as const satisfies Record<OverlayLayout, string>;
 
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));

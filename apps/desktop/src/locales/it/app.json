@@ -261,7 +261,6 @@
     "stateOn": "L’overlay è attivo e segue la finestra del gioco.",
     "idWorld": "Impronta del seed",
     "idSeed": "Codice seed completo",
-    "idBoth": "Impronta e codice seed completo",
     "layout": "Disposizione",
     "layoutHorizontal": "Compatta, orizzontale",
     "layoutVertical": "Compatta, verticale",

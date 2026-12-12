@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewResult } from '@ds1tr/contracts';
-import { cardSize, computeOverlayPlacement, type OverlayContent } from './challengeOverlayGeometry.js';
+import { cardSize, computeOverlayPlacement } from './challengeOverlayGeometry.js';
 
 /**
  * What the Challenge Overlay card shows, as pure functions (docs/CHALLENGE_OVERLAY.md). No clock, no file and no process is read here: the caller passes the time and the world.
@@ -51,13 +51,10 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
   const applied = world.world;
   // A Seed Code too long to show whole is never cut: the card shows the World ID instead.
   const seedFits = applied.seedCode.length <= FULL_ID_MAX_LENGTH;
-  const ids: Array<{ kind: 'world' | 'seed'; value: string }> = [];
-  if (settings.idMode !== 'seed' || !seedFits) ids.push({ kind: 'world', value: compactWorldId(applied.seedCode) });
-  if (settings.idMode !== 'world' && seedFits) ids.push({ kind: 'seed', value: applied.seedCode });
-  const content: OverlayContent = ids.length === 2 ? 'both' : ids[0].kind;
+  const id = settings.idMode === 'seed' && seedFits ? { kind: 'seed' as const, value: applied.seedCode } : { kind: 'world' as const, value: compactWorldId(applied.seedCode) };
   return {
-    kind: 'world', reason: null, ...base, world: { status: applied.status, ids },
-    size: cardSize(settings.layout, content, ids.find((id) => id.kind === 'seed')?.value.length ?? 0),
+    kind: 'world', reason: null, ...base, world: { status: applied.status, id },
+    size: cardSize(settings.layout, id.kind, id.kind === 'seed' ? id.value.length : 0),
   };
 }
 
