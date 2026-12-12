@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import { ROW_GAP, ROW_HEIGHT, SEED_LINE_HEIGHT, MESSAGE_HEIGHT, cardSize } from '../../dist-electron/challengeOverlayGeometry.js';
+import { ROW_GAP, ROW_HEIGHT, SEED_LINE_HEIGHT, MESSAGE_HEIGHT, TAG_HEIGHT, TAG_LINE_GAP, cardSize } from '../../dist-electron/challengeOverlayGeometry.js';
 
 // The Challenge Overlay settings page (docs/CHALLENGE_OVERLAY.md): where the settings live, that the preview starts nothing, that the tray option stays with the application settings and that
 // every language has every string. These are static checks of the sources; the screens themselves are looked at in the preview and in the real application.
@@ -71,6 +71,8 @@ test('the CSS of the card uses the paddings and line heights cardSize counts wit
   assert.match(rule('.overlay-id-row'), new RegExp(`height: ${ROW_HEIGHT}px`, 'u'));
   assert.match(rule('.overlay-id-seed'), new RegExp(`line-height: ${SEED_LINE_HEIGHT}px`, 'u'));
   assert.match(rule('.overlay-unavailable'), new RegExp(`height: ${MESSAGE_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-tag'), new RegExp(`height: ${TAG_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-tags'), new RegExp(`gap: ${TAG_LINE_GAP}px`, 'u'));
   assert.match(rule('.overlay-name'), new RegExp(`line-height: ${ROW_HEIGHT}px`, 'u'));
 });
 
@@ -86,6 +88,10 @@ test('cardSize: the horizontal card is wide and short, the vertical one narrow a
     assert.ok(seed.height > world.height - ROW_HEIGHT, `${layout}: the Seed Code needs room`);
     assert.ok(cardSize(layout, 'seed', 300).height > cardSize(layout, 'seed', 150).height, `${layout}: a longer code gets more lines`);
     assert.ok(cardSize(layout, 'none', 0).height > 0);
+    const plain = cardSize(layout, 'world', 0).height;
+    assert.equal(cardSize(layout, 'world', 0, 1).height, plain + ROW_GAP + TAG_HEIGHT, `${layout}: one line of tags`);
+    assert.equal(cardSize(layout, 'world', 0, 4).height, plain + ROW_GAP + (layout === 'horizontal' ? TAG_HEIGHT : 2 * TAG_HEIGHT + TAG_LINE_GAP), `${layout}: four tags`);
+    assert.equal(cardSize(layout, 'none', 0, 4).height, cardSize(layout, 'none', 0).height, `${layout}: the unavailable card has no tags`);
   }
 });
 
@@ -98,7 +104,7 @@ test('the card tells the status by its text, not only by colour, and shows the t
 });
 
 // ---- Languages ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const NEW_KEYS = ['idWorld', 'idSeed', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idHint', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
+const NEW_KEYS = ['showRandomizers', 'idWorld', 'idSeed', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idHint', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
 const REMOVED_KEYS = ['idBoth', 'tokenLabel', 'positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
 
 test('all 24 languages have every new string, the tray strings moved to the application settings, and none keeps an unused overlay string', () => {

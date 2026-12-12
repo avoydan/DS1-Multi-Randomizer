@@ -266,6 +266,7 @@
     "layoutVertical": "Kompakt, függőleges",
     "layoutMinimal": "Minimalista, háttér nélkül",
     "opacityMinimal": "A minimalista elrendezésnek nincs háttérpanelje.",
-    "idHint": "A seed ujjlenyomata a teljes seedkód rövid, determinisztikus azonosítója. Önmagában nem elég a világ újraalkotásához."
+    "idHint": "A seed ujjlenyomata a teljes seedkód rövid, determinisztikus azonosítója. Önmagában nem elég a világ újraalkotásához.",
+    "showRandomizers": "Aktív randomizálók megjelenítése"
   }
 }

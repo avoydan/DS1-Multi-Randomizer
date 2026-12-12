@@ -266,6 +266,7 @@
     "layoutVertical": "Tiivis, pystysuuntainen",
     "layoutMinimal": "Minimalistinen, ei taustaa",
     "opacityMinimal": "Minimalistisessa asettelussa ei ole taustapaneelia.",
-    "idHint": "Siemenen sormenjälki on koko siemenkoodin lyhyt, deterministinen tunniste. Se ei yksin riitä maailman luomiseen uudelleen."
+    "idHint": "Siemenen sormenjälki on koko siemenkoodin lyhyt, deterministinen tunniste. Se ei yksin riitä maailman luomiseen uudelleen.",
+    "showRandomizers": "Näytä aktiiviset randomisoijat"
   }
 }

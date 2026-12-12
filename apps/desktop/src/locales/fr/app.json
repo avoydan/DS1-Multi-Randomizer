@@ -266,6 +266,7 @@
     "layoutVertical": "Compacte, verticale",
     "layoutMinimal": "Minimaliste, sans fond",
     "opacityMinimal": "La disposition minimaliste n’a pas de panneau de fond.",
-    "idHint": "L’empreinte du seed est un identifiant court et déterministe du code de seed complet. Elle ne permet pas à elle seule de recréer le monde."
+    "idHint": "L’empreinte du seed est un identifiant court et déterministe du code de seed complet. Elle ne permet pas à elle seule de recréer le monde.",
+    "showRandomizers": "Afficher les randomiseurs actifs"
   }
 }

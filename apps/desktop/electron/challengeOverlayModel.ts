@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewResult } from '@ds1tr/contracts';
+import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewResult, OverlayTag } from '@ds1tr/contracts';
 import { cardSize, computeOverlayPlacement } from './challengeOverlayGeometry.js';
 
 /**
@@ -12,6 +12,8 @@ export const WORLD_TTL_MS = 90 * 1000;
 export const FULL_ID_MAX_LENGTH = 300;
 export const BASE32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
+/** The fixed order of the tags on the card. */
+export const TAG_ORDER: readonly OverlayTag[] = ['items', 'enemies', 'bosses', 'fog'];
 const canonicalSeed = (seedCode: string): string => String(seedCode ?? '').replace(/\s+/gu, '').toUpperCase();
 
 /**
@@ -52,9 +54,11 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
   // A Seed Code too long to show whole is never cut: the card shows the World ID instead.
   const seedFits = applied.seedCode.length <= FULL_ID_MAX_LENGTH;
   const id = settings.idMode === 'seed' && seedFits ? { kind: 'seed' as const, value: applied.seedCode } : { kind: 'world' as const, value: compactWorldId(applied.seedCode) };
+  // The tags come from the applied world's own record, never from the settings being edited; unknown means no tags.
+  const tags = settings.showRandomizers && applied.activeRandomizers ? TAG_ORDER.filter((tag) => applied.activeRandomizers?.[tag] === true) : [];
   return {
-    kind: 'world', reason: null, ...base, world: { status: applied.status, id },
-    size: cardSize(settings.layout, id.kind, id.kind === 'seed' ? id.value.length : 0),
+    kind: 'world', reason: null, ...base, world: { status: applied.status, id, tags },
+    size: cardSize(settings.layout, id.kind, id.kind === 'seed' ? id.value.length : 0, tags.length),
   };
 }
 
@@ -65,7 +69,7 @@ export const PREVIEW_SEED_CODE = `DS1TR1-${'PREVIEW0-SAMPLE00-NOT0A0W0-0RLD0000-
 export function previewView(settings: ChallengeOverlaySettings, now: number, appVersion: string, status: 'UNSPOILED' | 'SPOILED' | 'UNKNOWN' = 'UNSPOILED'): ChallengeOverlayView {
   const view = buildOverlayView({
     settings, now, appVersion, fetchedAt: now,
-    world: { ok: true, world: { seedCode: PREVIEW_SEED_CODE, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: status === 'SPOILED' ? new Date(now).toISOString() : null, appVersion } },
+    world: { ok: true, world: { seedCode: PREVIEW_SEED_CODE, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: status === 'SPOILED' ? new Date(now).toISOString() : null, appVersion, activeRandomizers: { items: true, enemies: true, bosses: true, fog: true } } },
   });
   return view as ChallengeOverlayView;
 }
@@ -107,5 +111,7 @@ export function parseAppliedWorldResult(value: unknown): AppliedWorldResult {
   const status = world.status as 'UNSPOILED' | 'SPOILED' | 'UNKNOWN';
   // A SPOILED world without a first-view time is not a record this application writes: the card says unavailable rather than guess.
   if (status === 'SPOILED' && firstViewedAt === null) return error;
-  return { ok: true, world: { seedCode: world.seedCode, masterSeed: world.masterSeed, profile: world.profile, status, firstViewedAt: status === 'SPOILED' ? firstViewedAt : null, appVersion: typeof world.appVersion === 'string' ? world.appVersion.slice(0, 32) : null } };
+  const active = typeof world.activeRandomizers === 'object' && world.activeRandomizers !== null && !Array.isArray(world.activeRandomizers) ? world.activeRandomizers as Record<string, unknown> : null;
+  const activeRandomizers = active && TAG_ORDER.every((tag) => typeof active[tag] === 'boolean') ? { items: active.items === true, enemies: active.enemies === true, bosses: active.bosses === true, fog: active.fog === true } : undefined;
+  return { ok: true, world: { ...(activeRandomizers ? { activeRandomizers } : {}), seedCode: world.seedCode, masterSeed: world.masterSeed, profile: world.profile, status, firstViewedAt: status === 'SPOILED' ? firstViewedAt : null, appVersion: typeof world.appVersion === 'string' ? world.appVersion.slice(0, 32) : null } };
 }

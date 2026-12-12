@@ -266,6 +266,7 @@
     "layoutVertical": "Kompakt, vertikal",
     "layoutMinimal": "Minimalistisch, ohne Hintergrund",
     "opacityMinimal": "Das minimalistische Layout hat keinen Hintergrund.",
-    "idHint": "Der Seed-Fingerabdruck ist eine kurze, deterministische Kennung des vollständigen Seed-Codes. Er allein kann die Welt nicht wiederherstellen."
+    "idHint": "Der Seed-Fingerabdruck ist eine kurze, deterministische Kennung des vollständigen Seed-Codes. Er allein kann die Welt nicht wiederherstellen.",
+    "showRandomizers": "Aktive Randomizer anzeigen"
   }
 }

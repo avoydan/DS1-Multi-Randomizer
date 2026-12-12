@@ -266,6 +266,7 @@
     "layoutVertical": "Compact, verticaal",
     "layoutMinimal": "Minimalistisch, zonder achtergrond",
     "opacityMinimal": "De minimalistische indeling heeft geen achtergrondpaneel.",
-    "idHint": "De seed-vingerafdruk is een korte, deterministische identificatie van de volledige seedcode. Hiermee alleen kun je de wereld niet opnieuw maken."
+    "idHint": "De seed-vingerafdruk is een korte, deterministische identificatie van de volledige seedcode. Hiermee alleen kun je de wereld niet opnieuw maken.",
+    "showRandomizers": "Actieve randomizers tonen"
   }
 }

@@ -268,6 +268,7 @@
     "layoutVertical": "Kompaktní svislé",
     "layoutMinimal": "Minimalistické, bez pozadí",
     "opacityMinimal": "Minimalistické rozvržení nemá panel pozadí.",
-    "idHint": "Otisk seedu je krátký deterministický identifikátor úplného kódu seedu. Sám o sobě nedokáže svět obnovit."
+    "idHint": "Otisk seedu je krátký deterministický identifikátor úplného kódu seedu. Sám o sobě nedokáže svět obnovit.",
+    "showRandomizers": "Zobrazit aktivní randomizéry"
   }
 }

@@ -264,6 +264,7 @@
     "layoutVertical": "紧凑，纵向",
     "layoutMinimal": "极简，无背景",
     "opacityMinimal": "极简布局没有背景面板。",
-    "idHint": "种子指纹是完整种子码的简短确定性标识符，仅凭它无法重现世界。"
+    "idHint": "种子指纹是完整种子码的简短确定性标识符，仅凭它无法重现世界。",
+    "showRandomizers": "显示已启用的随机器"
   }
 }

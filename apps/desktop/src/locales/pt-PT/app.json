@@ -266,6 +266,7 @@
     "layoutVertical": "Compacta, vertical",
     "layoutMinimal": "Minimalista, sem fundo",
     "opacityMinimal": "A disposição minimalista não tem painel de fundo.",
-    "idHint": "A impressão da semente é um identificador curto e determinístico do código de semente completo. Por si só, não permite recriar o mundo."
+    "idHint": "A impressão da semente é um identificador curto e determinístico do código de semente completo. Por si só, não permite recriar o mundo.",
+    "showRandomizers": "Mostrar aleatorizadores ativos"
   }
 }

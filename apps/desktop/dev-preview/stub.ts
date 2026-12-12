@@ -131,6 +131,7 @@ if (query.get('ox')) overlayStart.offsetX = Number(query.get('ox'));
 if (query.get('oy')) overlayStart.offsetY = Number(query.get('oy'));
 if (query.get('oscale')) overlayStart.scale = Number(query.get('oscale'));
 if (query.get('oid')) overlayStart.idMode = query.get('oid');
+if (query.get('otags') === 'off') overlayStart.showRandomizers = false;
 if (query.get('olayout')) overlayStart.layout = query.get('olayout');
 if (query.get('oop')) overlayStart.backgroundOpacity = Number(query.get('oop'));
 let overlaySettings: ChallengeOverlaySettings = normalizeOverlaySettings(overlayStart);
@@ -145,12 +146,13 @@ function overlayPreview(request: OverlayPreviewRequest): OverlayPreviewResult {
   const area = PREVIEW_AREAS[ratio];
   const id = settings.idMode === 'seed' ? { kind: 'seed' as const, value: sampleSeed } : { kind: 'world' as const, value: 'W-7K3Q-M9XD' };
   const none = query.get('ostatus') === 'none';
-  const size = cardSize(settings.layout, none ? 'none' : id.kind, id.kind === 'seed' ? id.value.length : 0);
+  const tags = settings.showRandomizers ? ['items', 'enemies', 'bosses', 'fog'] as const : [];
+  const size = cardSize(settings.layout, none ? 'none' : id.kind, id.kind === 'seed' ? id.value.length : 0, none ? 0 : tags.length);
   const placement = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale, scaleFactor: 1, base: size });
   const view: ChallengeOverlayView = {
     kind: query.get('ostatus') === 'none' ? 'unavailable' : 'world', reason: null, backgroundOpacity: settings.backgroundOpacity / 100, scale: placement.visible ? placement.scale : settings.scale / 100,
     appVersion: __APP_VERSION__, layout: settings.layout, size,
-    world: none ? null : { id, status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
+    world: none ? null : { id, tags: [...tags], status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
   };
   return { view, area: { ...area }, placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement };
 }

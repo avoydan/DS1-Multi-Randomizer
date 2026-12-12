@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { appliedWorld, resolveAppliedEntry } from '../../dist/core/appliedWorld.js';
+import { activeRandomizers, appliedWorld, resolveAppliedEntry } from '../../dist/core/appliedWorld.js';
 
 // The applied world of the Challenge Overlay (docs/CHALLENGE_OVERLAY.md): never the last generated or the selected one, only the one the activation journal vouches for.
 const entry = (id, status, packagePath, extra = {}) => ({ id, status, packagePath, seedCode: `DS1TR1-${id}`, masterSeed: `seed-${id}`, profile: 'ds1tr-gen-v7', createdAt: '2026-12-10T10:00:00Z', appVersion: '1.1.0', ...extra });
@@ -35,6 +35,15 @@ test('the status comes from the ledger: UNSPOILED, SPOILED with the first view, 
   const unknown = await appliedWorld({ ...base, integrity: async () => ({ status: 'UNKNOWN', firstViewedAt: '2026-01-01T00:00:00Z' }) });
   assert.deepEqual([unknown.world.status, unknown.world.firstViewedAt], ['UNKNOWN', null], 'a first-view time is only shown for SPOILED');
   assert.deepEqual(await appliedWorld({ ...base, integrity: async () => { throw new Error('ledger'); } }), { ok: false, reason: 'error' });
+});
+
+test('the tags come from the settings recorded with the applied world, not from anything edited later', async () => {
+  const settings = { items: { enabled: true }, enemies: { enabled: true, randomizeRegularEnemies: false, randomizeBosses: true }, fog: { enabled: false }, output: { includeDlc: true } };
+  const a = entry('AAA', 'applied', 'p', { settings });
+  const result = await appliedWorld({ entries: [a], activation: active('p'), integrity: async () => ({ status: 'UNSPOILED' }) });
+  assert.deepEqual(result.world.activeRandomizers, { items: true, enemies: false, bosses: true, fog: false });
+  assert.equal(activeRandomizers({ ...settings, enemies: { enabled: false, randomizeRegularEnemies: true, randomizeBosses: true } }).bosses, false, 'enemies off switches both enemy tags off');
+  assert.equal(activeRandomizers(undefined), undefined, 'a record without settings has no tags');
 });
 
 test('the route is wired to the journal reader and the ledger, read only', async () => {

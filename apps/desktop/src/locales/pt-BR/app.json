@@ -266,6 +266,7 @@
     "layoutVertical": "Compacto, vertical",
     "layoutMinimal": "Minimalista, sem fundo",
     "opacityMinimal": "O layout minimalista não tem painel de fundo.",
-    "idHint": "A impressão do seed é um identificador curto e determinístico do código de seed completo. Sozinha, ela não permite recriar o mundo."
+    "idHint": "A impressão do seed é um identificador curto e determinístico do código de seed completo. Sozinha, ela não permite recriar o mundo.",
+    "showRandomizers": "Mostrar randomizadores ativos"
   }
 }

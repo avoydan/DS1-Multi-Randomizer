@@ -18,6 +18,9 @@ export const OVERLAY_SCALE_STEP = 5;
 /** Which identifier the card shows: `world` is the Seed Fingerprint (the short `W-XXXX-XXXX`), `seed` the Full Seed Code. */
 export const OVERLAY_ID_MODES = ['world', 'seed'] as const;
 export type OverlayIdMode = (typeof OVERLAY_ID_MODES)[number];
+/** The randomizers of a world the card can tag, in the order the card shows them. */
+export const OVERLAY_TAGS = ['items', 'enemies', 'bosses', 'fog'] as const;
+export type OverlayTag = (typeof OVERLAY_TAGS)[number];
 /** The layout of the card: a wide compact one, a narrow compact one (the default) and one without a background panel. All three show the same facts. */
 export const OVERLAY_LAYOUTS = ['horizontal', 'vertical', 'minimal'] as const;
 export type OverlayLayout = (typeof OVERLAY_LAYOUTS)[number];
@@ -39,12 +42,14 @@ export interface ChallengeOverlaySettings {
   /** Which identifier the card shows. */
   idMode: OverlayIdMode;
   layout: OverlayLayout;
+  /** Show a small tag for each randomizer that is active in the applied world (never the settings being edited). */
+  showRandomizers: boolean;
   /** Keep the application in the system tray when its window is closed. An application setting; it is shown with the other application settings, not with the overlay. */
   tray: boolean;
 }
 
 export const DEFAULT_CHALLENGE_OVERLAY_SETTINGS: ChallengeOverlaySettings = {
-  enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'vertical', tray: false,
+  enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false,
 };
 
 /** The world whose package is applied to the game right now, with the status the Spoiler Integrity ledger holds for it. */
@@ -56,6 +61,8 @@ export interface AppliedWorldSummary {
   /** ISO 8601 UTC, only for SPOILED. */
   firstViewedAt: string | null;
   appVersion: string | null;
+  /** Which randomizers the applied world was generated with (from the settings recorded with that world, not from the settings being edited). Absent when the record has no settings. */
+  activeRandomizers?: Record<OverlayTag, boolean>;
 }
 
 /** Why there is no applied world to show. `unreliable`: the application cannot tell reliably which world is applied (an unfinished or foreign change, a record that does not match). */
@@ -75,6 +82,8 @@ export interface ChallengeOverlayView {
     status: SpoilerStatus;
     /** What the card shows: the Seed Fingerprint or the Full Seed Code. */
     id: { kind: 'world' | 'seed'; value: string };
+    /** The randomizers active in the applied world, in the fixed order items, enemies, bosses, fog; empty when the tags are switched off or unknown. */
+    tags: OverlayTag[];
   } | null;
   /** 0..1 */
   backgroundOpacity: number;

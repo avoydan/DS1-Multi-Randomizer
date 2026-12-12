@@ -266,6 +266,7 @@
     "layoutVertical": "Kompakt, vertikal",
     "layoutMinimal": "Minimalistisk, utan bakgrund",
     "opacityMinimal": "Den minimalistiska layouten har ingen bakgrundspanel.",
-    "idHint": "Seed-fingeravtrycket är en kort, deterministisk identifierare för den fullständiga seedkoden. Det kan inte ensamt återskapa världen."
+    "idHint": "Seed-fingeravtrycket är en kort, deterministisk identifierare för den fullständiga seedkoden. Det kan inte ensamt återskapa världen.",
+    "showRandomizers": "Visa aktiva randomizers"
   }
 }

@@ -175,6 +175,11 @@ export function ChallengeOverlaySettingsCard() {
         </div>
       </div>
 
+      <label className="update-auto overlay-setting">
+        <input type="checkbox" role="switch" className="switch" checked={draft.showRandomizers} onChange={(event) => { change({ showRandomizers: event.target.checked }); }} />
+        <span><strong>{t('app.overlay.showRandomizers')}</strong></span>
+      </label>
+
       <div className="overlay-setting">
         <span className="overlay-setting-label" id="overlay-layout-label">{t('app.overlay.layout')}</span>
         <div className="overlay-sizes" role="radiogroup" aria-labelledby="overlay-layout-label">

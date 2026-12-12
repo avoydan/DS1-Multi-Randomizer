@@ -270,6 +270,7 @@
     "layoutVertical": "Kompaktowy pionowy",
     "layoutMinimal": "Minimalistyczny, bez tła",
     "opacityMinimal": "Układ minimalistyczny nie ma panelu tła.",
-    "idHint": "Skrót seeda to krótki, deterministyczny identyfikator pełnego kodu seeda. Sam nie pozwala odtworzyć świata."
+    "idHint": "Skrót seeda to krótki, deterministyczny identyfikator pełnego kodu seeda. Sam nie pozwala odtworzyć świata.",
+    "showRandomizers": "Pokaż aktywne randomizatory"
   }
 }

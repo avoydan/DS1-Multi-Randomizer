@@ -264,6 +264,7 @@
     "layoutVertical": "Gọn, dọc",
     "layoutMinimal": "Tối giản, không nền",
     "opacityMinimal": "Bố cục tối giản không có nền.",
-    "idHint": "Dấu vân tay seed là mã định danh ngắn, mang tính xác định của mã seed đầy đủ. Riêng nó không thể tái tạo thế giới."
+    "idHint": "Dấu vân tay seed là mã định danh ngắn, mang tính xác định của mã seed đầy đủ. Riêng nó không thể tái tạo thế giới.",
+    "showRandomizers": "Hiện các bộ ngẫu nhiên hóa đang bật"
   }
 }

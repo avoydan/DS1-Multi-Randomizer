@@ -23,8 +23,8 @@ test('the electron copies of the constants are the contract (the electron build 
   assert.deepEqual([...Object.keys(PREVIEW_AREAS)], [...OVERLAY_PREVIEW_RATIOS]);
 });
 
-test('the approved defaults: off, bottom-right corner, offsets 15% and 2%, scale 100%, background 70% (30% transparent), Seed Fingerprint only, vertical layout, no tray', () => {
-  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'vertical', tray: false });
+test('the approved defaults: off, bottom-right corner, offsets 15% and 2%, scale 100%, background 70% (30% transparent), Full Seed Code, vertical layout, tags on, no tray', () => {
+  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false });
   assert.deepEqual(normalizeOverlaySettings('nonsense'), normalizeOverlaySettings(null));
 });
 
@@ -34,13 +34,19 @@ test('stored values are validated: bad fields take their default, numbers are cl
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 1000 }).backgroundOpacity, 100);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 20.4 }).backgroundOpacity, 20);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: Number.NaN }).backgroundOpacity, 70);
-  assert.deepEqual(normalizeOverlaySettings({ enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'seed', layout: 'minimal', tray: true }), { enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'seed', layout: 'minimal', tray: true });
+  assert.deepEqual(normalizeOverlaySettings({ enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'seed', layout: 'minimal', tray: true }), { enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'seed', layout: 'minimal', showRandomizers: true, tray: true });
   assert.equal(normalizeOverlaySettings({ idMode: 'both' }).idMode, 'world', 'the removed "both" mode shows the Seed Fingerprint');
   // Saved preferences are never overwritten by the new defaults: a stored top-right 1%/1% at 85% stays exactly that.
   assert.deepEqual(normalizeOverlaySettings({ enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false }),
-    { enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'world', layout: 'vertical', tray: false });
+    { enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'world', layout: 'vertical', showRandomizers: true, tray: false });
   assert.equal(normalizeOverlaySettings({ idMode: 'full' }).idMode, 'seed', 'the two old identifier modes keep their meaning under the new names');
-  assert.equal(normalizeOverlaySettings({ idMode: 'huge' }).idMode, 'world');
+  assert.equal(normalizeOverlaySettings({ idMode: 'huge' }).idMode, 'seed', 'an unknown mode is the default, the Full Seed Code');
+  assert.equal(normalizeOverlaySettings({ idMode: 'world' }).idMode, 'world', 'a saved Seed Fingerprint stays');
+  assert.equal(normalizeOverlaySettings({ showRandomizers: false }).showRandomizers, false, 'a saved OFF stays');
+  assert.equal(normalizeOverlaySettings({ showRandomizers: 'no' }).showRandomizers, true);
+  assert.equal(normalizeOverlaySettings({}).showRandomizers, true, 'a settings file from before the tags has them on');
+  assert.equal(applyOverlayChange(normalizeOverlaySettings({}), { showRandomizers: false }).showRandomizers, false);
+  assert.equal(applyOverlayChange(normalizeOverlaySettings({ showRandomizers: false }), { showRandomizers: 'x' }).showRandomizers, false, 'an invalid change keeps what the person had');
   assert.equal(normalizeOverlaySettings({ layout: 'diagonal' }).layout, 'vertical');
   assert.equal(normalizeOverlaySettings({ layout: 'horizontal' }).layout, 'horizontal', 'a saved layout is kept');
 });
@@ -65,7 +71,7 @@ test('a change from the interface keeps what the person had when a value is inva
 test('settings stored by the earlier candidates (nine positions and a size) keep their place; the nine positions map to an anchor and offsets', () => {
   // The value the maintainer's own settings file held: the middle of the right edge, size 100.
   assert.deepEqual(normalizeOverlaySettings({ enabled: true, position: 'middle-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: true }),
-    { enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 50, scale: 100, backgroundOpacity: 85, idMode: 'world', layout: 'vertical', tray: true });
+    { enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 50, scale: 100, backgroundOpacity: 85, idMode: 'world', layout: 'vertical', showRandomizers: true, tray: true });
   const expected = {
     'top-left': ['top-left', 1, 1], 'top-center': ['top-left', 50, 1], 'top-right': ['top-right', 1, 1],
     'middle-left': ['top-left', 1, 50], center: ['top-left', 50, 50], 'middle-right': ['top-right', 1, 50],
@@ -228,11 +234,11 @@ test('the compact World ID is a short public fingerprint of the Seed Code: stabl
 });
 
 const worldAnswer = (status = 'UNSPOILED', extra = {}) => ({ ok: true, world: { seedCode: SEED, masterSeed: 'my-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: null, appVersion: '1.1.0', ...extra } });
-const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.2.0', ...overrides });
+const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'world' }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.2.0', ...overrides });
 
 test('the card shows the token, the status and the version: nothing else about the world (no master seed, profile, title or reveal date)', () => {
   const unspoiled = buildOverlayView(input());
-  assert.deepEqual(unspoiled.world, { status: 'UNSPOILED', id: { kind: 'world', value: compactWorldId(SEED) } });
+  assert.deepEqual(unspoiled.world, { status: 'UNSPOILED', id: { kind: 'world', value: compactWorldId(SEED) }, tags: [] });
   assert.deepEqual([unspoiled.kind, unspoiled.appVersion, unspoiled.layout, unspoiled.backgroundOpacity, unspoiled.scale], ['world', '1.2.0', 'vertical', 0.7, 1]);
   const full = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'seed', scale: 150, backgroundOpacity: 40 }) }));
   assert.deepEqual([full.world.id, full.scale, full.backgroundOpacity], [{ kind: 'seed', value: SEED }, 1.5, 0.4]);
@@ -276,6 +282,18 @@ test('position, scale and the switch never change the token or the status: the s
   }
 });
 
+test('the tags are the randomizers active in the APPLIED world, in the fixed order, only while the switch is on', () => {
+  const all = { items: true, enemies: true, bosses: true, fog: true };
+  const view = (settings, answer) => buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'world', ...settings }), world: answer }));
+  assert.deepEqual(view({}, worldAnswer('UNSPOILED', { activeRandomizers: { items: true, enemies: false, bosses: true, fog: true } })).world.tags, ['items', 'bosses', 'fog'], 'only the active ones, always items, enemies, bosses, fog');
+  assert.deepEqual(view({}, worldAnswer('UNSPOILED', { activeRandomizers: { items: false, enemies: false, bosses: false, fog: false } })).world.tags, []);
+  assert.deepEqual(view({ showRandomizers: false }, worldAnswer('UNSPOILED', { activeRandomizers: all })).world.tags, [], 'the switch hides them');
+  assert.deepEqual(view({}, worldAnswer()).world.tags, [], 'a record without settings shows no tags');
+  assert.ok(view({}, worldAnswer('UNSPOILED', { activeRandomizers: all })).size.height > view({ showRandomizers: false }, worldAnswer('UNSPOILED', { activeRandomizers: all })).size.height, 'the tags have room');
+  for (const layout of ['horizontal', 'vertical', 'minimal']) assert.equal(view({ layout }, worldAnswer('UNSPOILED', { activeRandomizers: all })).world.tags.length, 4, layout);
+  assert.equal(view({}, { ok: false, reason: 'error' }).world, null, 'an unavailable card has no tags');
+});
+
 test('the preview is a sample world with the person\'s own settings, never their applied world', () => {
   const settings = normalizeOverlaySettings({ idMode: 'seed', scale: 125, backgroundOpacity: 50 });
   const view = previewView(settings, 5000, '1.2.0');
@@ -286,9 +304,9 @@ test('the preview is a sample world with the person\'s own settings, never their
 
 test('the preview places the card with the same code as the overlay, for every proportion, corner and status, and starts nothing', () => {
   for (const [ratio, area] of Object.entries(PREVIEW_AREAS)) for (const anchor of ANCHORS) for (const status of ['UNSPOILED', 'SPOILED', 'UNKNOWN']) {
-    const settings = normalizeOverlaySettings({ anchor, offsetX: 12.5, offsetY: 40, scale: 150 });
+    const settings = normalizeOverlaySettings({ anchor, offsetX: 12.5, offsetY: 40, scale: 150, idMode: 'world' });
     const preview = buildOverlayPreview(settings, ratio, status, 1000, '1.2.0');
-    const real = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor, offsetX: 12.5, offsetY: 40, scalePercent: 150, scaleFactor: 1, base: cardSize('vertical', 'world', 0) });
+    const real = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor, offsetX: 12.5, offsetY: 40, scalePercent: 150, scaleFactor: 1, base: cardSize('vertical', 'world', 0, 4) });
     assert.deepEqual(preview.area, area);
     assert.equal(preview.view.world.status, status);
     assert.equal(preview.placement.visible, true);
@@ -325,7 +343,7 @@ function harness({ trackerAvailable = true, world = worldAnswer(), scale = 1 } =
 }
 const visible = (extra = {}) => ({ kind: 'visible', clientRect: { x: 0, y: 0, width: 1920, height: 1080 }, foreground: true, ...extra });
 // The lifecycle tests start in the top-right corner at 1% (the defaults moved to the bottom-right; they are pinned in their own test).
-const on = (overrides = {}) => normalizeOverlaySettings({ enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 1, ...overrides });
+const on = (overrides = {}) => normalizeOverlaySettings({ enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 1, idMode: 'world', ...overrides });
 
 test('OFF: no window, no tracker, no timer, whatever the application does', async () => {
   const h = harness();

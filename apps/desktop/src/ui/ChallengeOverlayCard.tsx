@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import type { ChallengeOverlayView } from '@ds1tr/contracts';
+import type { ChallengeOverlayView, OverlayTag } from '@ds1tr/contracts';
+
+/** The names of the tags are the chips of the run history (the same words in the same 24 languages). */
+const TAG_KEY = { items: 'common.chips.items', enemies: 'common.chips.enemies', bosses: 'common.chips.bosses', fog: 'common.chips.fog' } as const satisfies Record<OverlayTag, string>;
 
 /** The product name the card always shows (a proper name: it is not translated). */
 export const OVERLAY_PRODUCT_NAME = 'DS1 MULTI RANDOMIZER';
@@ -35,6 +38,7 @@ export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
       {world.id.kind === 'world'
         ? <div className="overlay-id-row"><span className="overlay-id-label">{t('app.overlay.idCompact')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>
         : <div className="overlay-id-row overlay-id-seed"><span className="overlay-id-label">{t('app.overlay.idFull')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>}
+      {world.tags.length > 0 && <div className="overlay-tags">{world.tags.map((tag) => <span key={tag} className="overlay-tag">{t(TAG_KEY[tag])}</span>)}</div>}
     </div>
   );
 }

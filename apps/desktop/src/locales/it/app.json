@@ -266,6 +266,7 @@
     "layoutVertical": "Compatta, verticale",
     "layoutMinimal": "Minimalista, senza sfondo",
     "opacityMinimal": "La disposizione minimalista non ha un pannello di sfondo.",
-    "idHint": "L’impronta del seed è un identificatore breve e deterministico del codice seed completo. Da sola non permette di ricreare il mondo."
+    "idHint": "L’impronta del seed è un identificatore breve e deterministico del codice seed completo. Da sola non permette di ricreare il mondo.",
+    "showRandomizers": "Mostra i randomizzatori attivi"
   }
 }

@@ -37,8 +37,12 @@ export const ROW_GAP = 3;
 /** The widest a character of the Seed Code (11px monospace) can be, in pixels, and how many characters the label before it takes (the label is on the first line of the code). */
 export const SEED_CHAR_WIDTH = 6.7;
 export const SEED_LABEL_CHARS = 28;
+/** The tags of the active randomizers: a pill is 18 px high and the pills wrap with 4 px between the lines. The horizontal card has room for one line; the narrow cards for one line of up to two tags and two lines for more. */
+export const TAG_HEIGHT = 18;
+export const TAG_LINE_GAP = 4;
+const tagLines = (layout: OverlayLayout, tagCount: number): number => (tagCount <= 0 ? 0 : layout === 'horizontal' || tagCount <= 2 ? 1 : 2);
 
-export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLength: number): { width: number; height: number } {
+export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLength: number, tagCount = 0): { width: number; height: number } {
   const spec = LAYOUT_SPECS[layout] ?? LAYOUT_SPECS.horizontal;
   const inner = spec.width - 2 * spec.border - 2 * spec.padX;
   const rows: number[] = spec.stackedHead ? [ROW_HEIGHT, ROW_HEIGHT] : [ROW_HEIGHT];
@@ -51,6 +55,8 @@ export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLen
     const perLine = Math.max(1, Math.floor(inner / SEED_CHAR_WIDTH));
     rows.push(Math.max(1, Math.ceil((SEED_LABEL_CHARS + Math.max(0, seedLength)) / perLine)) * SEED_LINE_HEIGHT);
   }
+  const lines = content === 'none' ? 0 : tagLines(layout, tagCount);
+  if (lines > 0) rows.push(lines * TAG_HEIGHT + (lines - 1) * TAG_LINE_GAP);
   const height = 2 * spec.border + 2 * spec.padY + rows.reduce((sum, row) => sum + row, 0) + ROW_GAP * (rows.length - 1);
   return { width: spec.width, height };
 }

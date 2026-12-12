@@ -266,6 +266,7 @@
     "layoutVertical": "Compact, vertical",
     "layoutMinimal": "Minimal, no background",
     "opacityMinimal": "The minimal layout has no background panel.",
-    "idHint": "The Seed Fingerprint is a short, deterministic identifier of the Full Seed Code. It cannot recreate the world on its own."
+    "idHint": "The Seed Fingerprint is a short, deterministic identifier of the Full Seed Code. It cannot recreate the world on its own.",
+    "showRandomizers": "Show active randomizers"
   }
 }

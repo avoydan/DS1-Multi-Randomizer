@@ -589,6 +589,10 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .overlay-id-label { color: var(--muted); }
 .overlay-id-seed { height: auto; white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 13px; }
 .overlay-id { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+/* The tags of the active randomizers: the same look as the chips of the run history (a thin green border, a pill, small text). cardSize counts 18 px per line and 4 px between lines. */
+.overlay-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.overlay-tag { box-sizing: border-box; height: 18px; padding: 0 7px; border: 1px solid #28583a; border-radius: 100px; color: #8ed0a5; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.overlay-layout-minimal .overlay-tag { background: rgba(10, 13, 19, .6); border-color: #3a8a58; color: #a6e3bb; text-shadow: none; }
 /* Mixed fonts on one line would make the line box taller than its line-height; aligning both to the top keeps every line exactly as high as cardSize counts it. */
 .overlay-id-row > * { vertical-align: top; line-height: inherit; }
 .overlay-status-UNSPOILED { color: var(--ok); }

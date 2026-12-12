@@ -268,6 +268,7 @@
     "layoutVertical": "Compact, vertical",
     "layoutMinimal": "Minimalist, fără fundal",
     "opacityMinimal": "Aspectul minimalist nu are panou de fundal.",
-    "idHint": "Amprenta seed-ului este un identificator scurt și determinist al codului seed complet. Singură, nu permite recrearea lumii."
+    "idHint": "Amprenta seed-ului este un identificator scurt și determinist al codului seed complet. Singură, nu permite recrearea lumii.",
+    "showRandomizers": "Afișează randomizatoarele active"
   }
 }

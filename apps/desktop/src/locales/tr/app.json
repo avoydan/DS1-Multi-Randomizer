@@ -266,6 +266,7 @@
     "layoutVertical": "Kompakt, dikey",
     "layoutMinimal": "Minimalist, arka plansız",
     "opacityMinimal": "Minimalist düzenin arka plan paneli yoktur.",
-    "idHint": "Seed parmak izi, tam seed kodunun kısa ve deterministik bir tanımlayıcısıdır. Tek başına dünyayı yeniden oluşturmaya yetmez."
+    "idHint": "Seed parmak izi, tam seed kodunun kısa ve deterministik bir tanımlayıcısıdır. Tek başına dünyayı yeniden oluşturmaya yetmez.",
+    "showRandomizers": "Etkin rastgeleleştiricileri göster"
   }
 }

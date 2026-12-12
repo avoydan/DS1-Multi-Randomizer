@@ -264,6 +264,7 @@
     "layoutVertical": "精簡，縱向",
     "layoutMinimal": "極簡，無背景",
     "opacityMinimal": "極簡版面沒有背景面板。",
-    "idHint": "種子指紋是完整種子碼的簡短確定性識別碼，僅憑它無法重現世界。"
+    "idHint": "種子指紋是完整種子碼的簡短確定性識別碼，僅憑它無法重現世界。",
+    "showRandomizers": "顯示已啟用的隨機器"
   }
 }

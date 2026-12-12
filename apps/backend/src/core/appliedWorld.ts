@@ -1,5 +1,5 @@
 import path from 'node:path';
-import type { AppliedWorldResult, RunHistoryEntry, SpoilerIntegrityInfo } from '@ds1tr/contracts';
+import type { AppliedWorldResult, AppliedWorldSummary, RunHistoryEntry, SpoilerIntegrityInfo } from '@ds1tr/contracts';
 
 /**
  * The world that is applied to the game right now, for the Challenge Overlay (docs/CHALLENGE_OVERLAY.md). Never "the last generated" or "the selected in Run History".
@@ -26,6 +26,17 @@ export function resolveAppliedEntry(entries: readonly RunHistoryEntry[], activat
   return same ? { ok: true, entry } : { ok: false, reason: 'unreliable' };
 }
 
+/** The four randomizers a person recognizes, from the settings RECORDED WITH the applied world (the same rule as the chips of the run history), or undefined when the record has none. */
+export function activeRandomizers(settings: RunHistoryEntry['settings'] | undefined): AppliedWorldSummary['activeRandomizers'] {
+  if (!settings?.items || !settings.enemies || !settings.fog) return undefined;
+  return {
+    items: settings.items.enabled === true,
+    enemies: settings.enemies.enabled === true && settings.enemies.randomizeRegularEnemies === true,
+    bosses: settings.enemies.enabled === true && settings.enemies.randomizeBosses === true,
+    fog: settings.fog.enabled === true,
+  };
+}
+
 export async function appliedWorld(input: {
   entries: readonly RunHistoryEntry[];
   activation: ActivationRecord | null;
@@ -42,6 +53,7 @@ export async function appliedWorld(input: {
     world: {
       seedCode: entry.seedCode, masterSeed: entry.masterSeed, profile: entry.profile, status: info.status,
       firstViewedAt: info.status === 'SPOILED' ? info.firstViewedAt ?? null : null, appVersion: input.appVersionOf?.(entry) ?? entry.appVersion ?? null,
+      ...(activeRandomizers(entry.settings) ? { activeRandomizers: activeRandomizers(entry.settings) } : {}),
     },
   };
 }

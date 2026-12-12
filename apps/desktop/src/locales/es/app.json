@@ -266,6 +266,7 @@
     "layoutVertical": "Compacto, vertical",
     "layoutMinimal": "Minimalista, sin fondo",
     "opacityMinimal": "El diseño minimalista no tiene panel de fondo.",
-    "idHint": "La huella del seed es un identificador corto y determinista del código de semilla completo. Por sí sola no permite recrear el mundo."
+    "idHint": "La huella del seed es un identificador corto y determinista del código de semilla completo. Por sí sola no permite recrear el mundo.",
+    "showRandomizers": "Mostrar randomizadores activos"
   }
 }

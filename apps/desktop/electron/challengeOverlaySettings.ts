@@ -11,7 +11,7 @@ export const SCALE_MIN = 50;
 export const SCALE_MAX = 200;
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'vertical', tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false };
 
 const MODES: readonly OverlayIdMode[] = ['world', 'seed'];
 const LAYOUTS: readonly OverlayLayout[] = ['horizontal', 'vertical', 'minimal'];
@@ -53,6 +53,8 @@ export function normalizeOverlaySettings(raw: unknown): ChallengeOverlaySettings
   return {
     enabled: source.enabled === true,
     anchor, offsetX, offsetY, scale, idMode, layout,
+    // On unless the person switched it off: a missing value (a file from before the tags) is the default.
+    showRandomizers: source.showRandomizers !== false,
     backgroundOpacity: opacity,
     tray: source.tray === true,
   };
@@ -67,6 +69,7 @@ const VALID_FIELD: Record<keyof ChallengeOverlaySettings, (value: unknown) => bo
   backgroundOpacity: finite,
   idMode: (value) => MODES.includes(value as OverlayIdMode),
   layout: (value) => LAYOUTS.includes(value as OverlayLayout),
+  showRandomizers: (value) => typeof value === 'boolean',
   tray: (value) => typeof value === 'boolean',
 };
 
