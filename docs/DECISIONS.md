@@ -12,6 +12,16 @@ A status may say "in part": the entry then names which part is replaced and whic
 
 The entries are not strictly in date order (the newest cluster is at the top, the rest follows roughly newest first, with some late additions at the end). A feature that an entry describes but a later entry removed (the free cursor, the in-app updater, the download of Fog data) must not be restored from the older text. The current facts are in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_STATUS.md`.
 
+## Challenge Overlay: informational only (no watermark), anchor and percent positioning, configuration in Extras, tray independent (2026-12-12)
+
+**Status: ACTIVE.** Unreleased work on `main` after 1.1.0 (1.2.0 candidate). In part supersedes what the 1.2.0 candidates did (below); the window tracker decision that follows stays in force.
+
+1. **No watermark.** The overlay is an informational aid, not an anti-cheat and not a recording-verification mechanism. The faint changing watermark of the earlier candidates is removed completely (generator, drawing, setting, translations, tests); the overlay does not return to verifying recordings. The card shows the status, the application version and the challenge token (`CH: <World ID or Seed Code>`) and nothing else. The 60 s refresh timer stays: it keeps the Spoiler Integrity status fresh against the 90 s limit.
+2. **Position.** The nine fixed positions and four sizes are replaced by an anchor corner, two offsets of 0 to 100 % (step 0.1) of the room the card has left, and a scale of 50 to 200 % (step 5), computed from the real client area of the game window (`docs/CHALLENGE_OVERLAY.md`, section 4). Defaults: top-right, 1 %, 1 %, 100 %. Position and scale are global local preferences, not part of the Seed Code; old stored positions are converted on load.
+3. **Where.** The configuration (switch, position, scale, preview, defaults) lives in Your game -> Extras. The preview is a pure computation (no tracker, no Koffi, no window).
+4. **Tray.** The option to keep the application in the system tray stays in the application settings and no longer depends on the overlay: it is stored in the same settings object (`challengeOverlay.tray`, so nothing is migrated), but the tray exists whenever its setting is on. (The earlier candidates made the tray require the overlay; the owner asked for the tray to stay an application setting, and the two instructions were read as: separate in the interface and in behaviour. To go back to the old coupling, `trayWanted` in `electron/trayPolicy.ts` would again require `enabled`.)
+5. **The overlay follows the game folder the interface validated**, not a path remembered in the settings file (a stale remembered subfolder made the card vanish after a restart).
+
 ## Challenge Overlay window tracker: passive foreground polling with Koffi 2.16.4 in the main process (2026-12-10)
 
 **Status: ACTIVE.** Unreleased work on `main` after 1.1.0; runtime QA pending (`docs/RELEASE_GATE.md`).

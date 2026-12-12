@@ -4,7 +4,7 @@ Status: **IMPLEMENTED (tracker included), RUNTIME QA PENDING.** Everything below
 
 ## 1. What it is
 
-A small card above the Dark Souls Remastered window that shows the world **applied to the game right now**: the application name, the master seed, a compact World ID (or the full Seed Code, about 150 characters, wrapped over several lines on a taller card; a code longer than 300 characters is shown as the compact World ID, labeled as such, never cut off), the generator profile, the Spoiler Integrity status (UNSPOILED / SPOILED / UNKNOWN), the first-reveal date (SPOILED only) and a faint, changing watermark. It is a trust indicator for challenge runs and for streams. It is not a proof (section 7).
+A small card above the Dark Souls Remastered window that shows the world **applied to the game right now**: the Spoiler Integrity status (UNSPOILED / SPOILED / UNKNOWN, told by its text as well as by its colour), the application version and the challenge token: the compact World ID (`CH: W-XXXX-XXXX`) or the full Seed Code (about 150 characters, wrapped over several lines on a taller card; a code longer than 300 characters is shown as the compact World ID, labeled as such, never cut off). It shows nothing else: no master seed, profile, title, date, counter or timer. It is **informational** (section 7); it is not a proof and not an anti-cheat.
 
 It never changes the game, never reads the game's memory, never takes the keyboard, the mouse or the focus, and changes nothing about a world: the Seed Code, the RNG, the generated files and the generator profile (`ds1tr-gen-v7`) are untouched. The settings are application settings, not part of the settings registry or of any preset.
 
@@ -12,14 +12,14 @@ It never changes the game, never reads the game's memory, never takes the keyboa
 
 ```
 renderer (main window)  --IPC-->  main process  --one-way IPC-->  overlay window (the same bundle, ?overlay=1)
-   settings card                  ChallengeOverlayController       draws the card it is sent
+   settings card (Extras)         ChallengeOverlayController       draws the card it is sent
    answers world requests         GameWindowTracker (interface)
    (its loopback API client)      createOverlayWindow
 ```
 
 - `electron/challengeOverlaySettings.ts`: validation of the stored settings (a bad field takes its default, numbers are clamped).
-- `electron/challengeOverlayGeometry.ts`: placement from the game's **client area** in physical pixels (nine positions, a 12 DIP margin, size 75/100/125/150 %, a card that does not fit shrinks to 60 % and otherwise is not shown; the compact card is 288x128 DIP, the full-Seed-Code card 320x200 DIP).
-- `electron/challengeOverlayModel.ts`: the view model (World ID, watermark, "unavailable" card, staleness limit) and the strict parser of the backend's answer.
+- `electron/challengeOverlayGeometry.ts`: placement from the game's **client area** in physical pixels: an anchor corner plus two offsets in percent of the room the card has left, and a scale of 50 to 200 % (section 4). A card that does not fit the client area shrinks to fit; it is hidden only when the client area is degenerate or the card would have to shrink below 25 %. The compact card is 232x54 DIP, the full-Seed-Code card 300x140 DIP (at 100 %).
+- `electron/challengeOverlayModel.ts`: the view model (token, status, version, "unavailable" card, staleness limit, the settings preview) and the strict parser of the backend's answer.
 - `electron/challengeOverlayController.ts`: the lifecycle; every dependency (tracker, window, world source, clock, timer) is injected, so it is tested without Electron.
 - `electron/challengeOverlayWindow.ts`: the only place that touches Electron for the overlay window.
 - `electron/gameWindowTracker.ts`: the `GameWindowTracker` interface (`start(listener, onFailure?)`) and `noGameWindowTracker` (`available = false`, used on platforms without the tracker).
@@ -67,7 +67,7 @@ The tracker returns the client rectangle in **physical pixels** (`GetClientRect`
 
 ### 3.5 Lazy initialization and failure
 
-- Koffi is loaded only inside `loadWin32Api()` (`win32Loader.ts`), called from the tracker's `start`, which the controller calls only when the backend is ready, the main window is shown and the overlay is enabled. With the overlay off there is no Koffi, no tracker, no overlay window and no watermark timer. `main.ts` never names Koffi.
+- Koffi is loaded only inside `loadWin32Api()` (`win32Loader.ts`), called from the tracker's `start`, which the controller calls only when the backend is ready, the main window is shown and the overlay is enabled. With the overlay off there is no Koffi, no tracker, no overlay window and no timer. `main.ts` never names Koffi.
 - A load or declaration failure becomes a tracker failure: the settings card shows "unavailable" with a bounded, safe diagnostic (`overlay.trackerFailed`; the user-profile path is stripped), the overlay stays off, the randomizer is not affected, and the next `configure` retries. There is no fallback through a helper EXE, PowerShell or `tasklist`.
 - Supported: Windows x64 only. Other platforms report `unsupported-platform`.
 
@@ -102,7 +102,13 @@ The package does not rely on electron-builder collecting `node_modules` (the bui
 
 ## 4. Settings
 
-A separate section in the application settings. Defaults: off, top right, 100 %, background 85 %, compact World ID, watermark on, tray off. Controls: enable switch (disabled with an explanation on a platform without the tracker; a tracker that failed to load shows the diagnostic), a 3x3 position selector, size 75/100/125/150 %, background opacity (20 to 100 %), World ID or full Seed Code, watermark switch, "keep in the system tray", and a preview computed by the main process from the current settings (it draws the same card; it needs no game window). There is no monitor selector.
+The configuration is one card in **Your game -> Extras** (next to the game conveniences). Defaults: off, top-right corner, offsets 1 % and 1 %, scale 100 %, background 85 %, compact World ID. Controls: the enable switch (disabled with an explanation on a platform without the tracker; a tracker that failed to load shows the diagnostic) with a one-line state, a 2x2 corner selector, a horizontal and a vertical offset (0 to 100 %, step 0.1), a scale (50 to 200 %, step 5; every one a slider with an editable number next to it), "Restore defaults" (position and scale only: not the switch, the opacity, the token mode or the tray), background opacity (20 to 100 %), World ID or full Seed Code, and a preview. There is no monitor selector.
+
+**Position.** With `W x H` the client area of the game window and `w x h` the card after the monitor DPI and the scale: `availableX = max(0, W - w)`, `availableY = max(0, H - h)`; LEFT: `x = availableX * px`, RIGHT: `x = availableX * (1 - px)`, TOP: `y = availableY * py`, BOTTOM: `y = availableY * (1 - py)` (`px`, `py` = the offsets / 100). 0 % is at the chosen edge and 100 % at the opposite one, so the card never leaves the client area. The client area is the game's real client rectangle in physical pixels (never the monitor), so DPI, mixed DPI, negative monitor coordinates and a resolution change need no special case; the result is rounded to whole pixels. The scale is the zoom factor of the overlay window: text, status dot, border and padding are laid out again at the new size, not stretched. Position and scale are global local preferences: not part of the Seed Code, they do not touch determinism, the token or the status, and changing them needs no regeneration. Earlier candidates stored one of nine positions and a size; they are converted on load (an edge position becomes its corner with 1 %, a centre becomes 50 %).
+
+**Preview.** A sample game area (16:9, 16:10 or 21:9, with a simplified HUD) and the real card, placed by the same placement code (the `overlay:preview` IPC is a pure computation in the main process: no tracker, no Koffi, no window, no process). While the overlay is on, every change reaches the open overlay window as a move and a re-zoom of the same window: no new window, no new tracker, no new request. Changes are sent at most every 90 ms while a slider moves and the settings file is written once the movement stops (and on quit).
+
+**Tray.** The tray option is an application setting and stays in the application settings (not in Extras). It is stored with the other overlay values (`challengeOverlay.tray`) but does not depend on the overlay (section 8).
 
 **Settings inventory.** These are application settings, stored in the application's own settings file like the language and Skill Issue Mode. They are not generator settings: not in the settings registry, in `docs/SETTINGS_INVENTORY.md`, in a preset or in the Seed Code (a test checks this). `docs/SETTINGS_INVENTORY.md` says where application settings live and refers here.
 
@@ -125,15 +131,15 @@ Shown: only the world that is actually applied. Never the last generated world a
 - A standard `BrowserWindow`: transparent, frameless, `focusable: false`, `skipTaskbar`, always on top, click-through (`setIgnoreMouseEvents(true)`), `showInactive` only (never `focus`), no developer tools, navigation and new windows denied, sandbox and context isolation on. No content protection (`setContentProtection` is not used). That does **not** by itself guarantee that OBS sees it: Display Capture and Window Capture are expected to show a normal topmost window, while Game Capture hooks the game's graphics and is expected **not** to include a separate window. These are expectations from how the capture modes work, **not tested**; compatibility is not declared before a real OBS test (`docs/RELEASE_GATE.md`).
 - Bounds are set in physical pixels through `screen.screenToDipRect`; the zoom factor carries the size setting.
 - Off means off: no `BrowserWindow`, no tracker, no timer, no subscription (`controller.resources` reports it and a test checks it). Quit disposes the controller and the tray.
-- No render loop. The card is redrawn only when its content changes (a JSON key avoids redundant redraws); the watermark changes once per 60 s time bucket.
+- No render loop. The card is redrawn only when its content or placement changes (a JSON key avoids redundant redraws).
 
-## 7. Watermark
+## 7. Informational only
 
-12 faint dots on a 48-cell grid, derived from SHA-256 of `ds1tr-overlay-watermark-v1|Seed Code|status|app version|60-second bucket`. It uses no key, no DPAPI, no secret, no user or hardware identifier and no randomness, and the module reads no clock (the time is passed in). The code is public, so anyone can compute the same pattern. It is a visual hindrance to a static fake screenshot, **not** cryptographic proof.
+The overlay is an informational aid, not an anti-cheat and not a recording-verification mechanism. An earlier candidate drew a faint, changing watermark on the card to hinder a static fake screenshot; it was removed (owner decision, 2026-12-12: `docs/DECISIONS.md`), together with its setting, its timer and its translations. Nothing about a recording is verified, and nothing here may be presented as proof of an honest run.
 
 ## 8. Tray
 
-Optional, only while the overlay and its tray setting are both on. The menu has Show and Quit; Quit ends the application completely (the backend included). Closing the window hides it to the tray only when the tray exists and the application is not quitting. Turning the tray (or the overlay) off destroys the tray and shows a hidden window again, so the application is never left running invisibly. If the tray cannot be created the window closes normally.
+Optional, an application setting (kept in the application settings, not in Extras) that is independent of the overlay: the tray exists whenever its setting is on, with the overlay on or off. The menu has Show and Quit; Quit ends the application completely (the backend included). Closing the window hides it to the tray only when the tray exists and the application is not quitting. Turning the tray off destroys the tray and shows a hidden window again, so the application is never left running invisibly. If the tray cannot be created the window closes normally.
 
 ## 9. Limits
 
@@ -156,7 +162,7 @@ Labels: IMPLEMENTED (the code exists), VERIFIED (checked on synthetic data or by
 
 | Item | Status |
 |---|---|
-| Settings validation, placement geometry (compact and full card), view model, watermark, controller lifecycle, tray policy, answer parser | IMPLEMENTED, VERIFIED on synthetic data (`challengeOverlay.test.mjs`, `challengeOverlayWiring.test.mjs`) |
+| Settings validation, placement geometry (compact and full card), view model, preview, anchor and percent placement, migration of the old position settings, controller lifecycle (live move and re-zoom), tray policy, answer parser | IMPLEMENTED, VERIFIED on synthetic data (`challengeOverlay.test.mjs`, `challengeOverlayWiring.test.mjs`) |
 | Applied World endpoint (journal + ledger) | IMPLEMENTED, VERIFIED on a synthetic game folder (`appliedWorld.test.mjs`) |
 | Stale-UNSPOILED prevention (immediate refresh, version discard, 90 s TTL) | IMPLEMENTED, VERIFIED on mocks; NOT TESTED at runtime |
 | Live language update of an existing overlay | IMPLEMENTED, VERIFIED on mocks; NOT TESTED at runtime |
@@ -166,7 +172,7 @@ Labels: IMPLEMENTED (the code exists), VERIFIED (checked on synthetic data or by
 | Koffi packaging (pin, staging, `extraResources`, release policy, `release-verify`) | IMPLEMENTED, VERIFIED statically; **no package was built, the packaged load is NOT TESTED** |
 | Static IPC, window-flag and architecture checks | IMPLEMENTED, VERIFIED by reading the sources (text checks, not behaviour) |
 | 24-language strings | IMPLEMENTED, VERIFIED by key and placeholder validation and aligned with the existing UI terms; no click-through; visual QA (EN, PL, FI, JA, TH) is pending |
-| Settings card, preview, overlay card drawing (React) | IMPLEMENTED, type-checked; NOT TESTED in a browser or in Electron |
+| Settings card (Extras), tray card (application settings), preview, overlay card drawing (React) | IMPLEMENTED, type-checked, looked at in the UI preview with canned data (all four corners, scales 50 and 200 %, the three statuses, the unavailable card, the full Seed Code card); NOT TESTED in Electron |
 | Electron overlay window (`challengeOverlayWindow.ts`), tray, packaging of `overlayPreload.cjs` | IMPLEMENTED; BLOCKED BY RUNTIME QA |
 | Overlay over the real game, monitor and DPI changes, ALT+TAB, click-through on Windows, OBS, tray, RAM and CPU | BLOCKED BY RUNTIME QA (`docs/RELEASE_GATE.md`) |
 

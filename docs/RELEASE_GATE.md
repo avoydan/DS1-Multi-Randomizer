@@ -144,7 +144,6 @@ If any of these fails, the overlay is withheld from 1.2.0 or documented as exper
 ## B. Optional compatibility tests (record the result; none blocks the release, none may be claimed untested)
 
 - **OBS capture** (only if OBS is available): Display Capture, Window Capture and Game Capture, each tested separately. Do not declare compatibility from one mode or from the absence of `setContentProtection`.
-- **Watermark after video compression:** whether the faint changing pattern survives a typical recording. It is a visual hindrance, not a proof.
 - **Exclusive fullscreen:** expected not to show the overlay; record what happens. Borderless windowed is the supported mode.
 - Other monitor layouts (three monitors, vertical stacking, a monitor to the left of the primary), HDR, and a fake game window (a plain test window with a known client rectangle) to repeat A5 without the real game.
 - Packaged QA of an older installation upgrade over 1.1.0 (settings and history kept).
