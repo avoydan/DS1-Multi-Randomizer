@@ -17,6 +17,8 @@ const generate = query.get('generate');
 let generations = 0;
 const API = 'http://preview.invalid';
 const seed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
+// Original game files card: ok (default) | confirm (unknown build, needs the person's confirmation) | mismatch (saved copy differs from the known original)
+const files = query.get('files') ?? 'ok';
 const stateOf: Record<string, string> = { applied: 'active', repair: 'interrupted', blocked: 'version-changed' };
 // ?retired=1 shows the history entry of a retired generation profile (ds1tr-gen-v2).
 const retired = query.get('retired') === '1';
@@ -63,7 +65,25 @@ const answers: Record<string, unknown> = {
   '/settings/load': { found: false, persisted: null, warning: null },
   '/game/detect': { installations: [{ gamePath: 'C:\Games\DARK SOULS REMASTERED', label: 'Steam', valid: true, problems: [] }] },
   '/installation/validate': { valid: true, problems: [] },
-  '/game/state': { state: stateOf[phase] ?? 'vanilla', gamePath: 'C:\Games', snapshotId: 'preview', activePackage: null, problems: [] },
+  '/game/state': {
+    state: files === 'confirm' ? 'no-snapshot' : (stateOf[phase] ?? 'vanilla'), gamePath: 'C:\\Games', snapshotId: files === 'confirm' ? null : 'preview', activePackage: null, problems: [],
+    ...(files === 'confirm' ? {} : { snapshotTrust: { level: files === 'mismatch' ? 'user-confirmed' : 'reference', verdict: files === 'mismatch' ? 'mismatch' : 'ok', referenceId: files === 'mismatch' ? null : 'dsr-55ea3c5bd887', generation: 'supported', buildId: '10943698' } }),
+  },
+  '/game/files': {
+    gamePath: 'C:\\Games', state: files === 'confirm' ? 'no-snapshot' : (stateOf[phase] ?? 'vanilla'), problems: [], gameRunning: false,
+    installed: files === 'ok'
+      ? { recognition: 'known', referenceId: 'dsr-55ea3c5bd887', buildId: '10943698', executableSha256: null, matching: 198, differing: 0, missing: 0, extra: 0, differingFiles: [], missingFiles: [], extraFiles: [] }
+      : files === 'mismatch'
+        ? { recognition: 'known-modified', referenceId: 'dsr-55ea3c5bd887', buildId: '10943698', executableSha256: null, matching: 194, differing: 2, missing: 1, extra: 1, differingFiles: ['param/GameParam/GameParam.parambnd.dcx', 'event/m10_00_00_00.emevd.dcx'], missingFiles: ['msg/ENGLISH/menu.msgbnd.dcx'], extraFiles: ['param/GameParam/GameParam.parambnd.dcx.bak'] }
+        : { recognition: 'unknown', referenceId: null, buildId: null, executableSha256: null, matching: 190, differing: 6, missing: 0, extra: 0, differingFiles: ['DarkSoulsRemastered.exe'], missingFiles: [], extraFiles: [] },
+    snapshot: files === 'confirm' ? null : { snapshotId: 'preview', createdAt: '2026-11-08T09:31:25.355Z', fileCount: 198, sizeBytes: 151579320, level: files === 'mismatch' ? 'user-confirmed' : 'reference', verdict: files === 'mismatch' ? 'mismatch' : 'ok', referenceId: files === 'mismatch' ? null : 'dsr-55ea3c5bd887', buildId: '10943698', integrity: 'intact', damagedFiles: 0, generation: 'supported', confirmedAt: null },
+    versionRelation: files === 'confirm' ? 'no-snapshot' : 'same',
+    recreate: files === 'ok' ? { mode: 'reference', reason: null } : files === 'mismatch' ? { mode: 'blocked', reason: 'known-modified' } : { mode: 'confirmation', reason: null },
+    block: files === 'mismatch' ? { code: 'SNAPSHOT_MISMATCH', message: 'preview' } : files === 'confirm' ? { code: 'SNAPSHOT_CONFIRMATION_REQUIRED', message: 'preview' } : null,
+    snapshotProblem: null,
+  },
+  '/game/import': { ok: false, code: 'SNAPSHOT_CONFIRMATION_REQUIRED', message: 'preview', problems: [] },
+  '/game/recreate': { ok: true, snapshot: { snapshotId: 'preview' }, level: 'reference', retiredActivation: false },
   '/world-data/prepare': components === 'data-failed' ? { ok: false, code: 'WORLD_DATA_RECONSTRUCTION_FAILED', userMessage: 'preview refusal' } : { ok: true },
   '/pipeline/plan': { seeds: {}, stages: [], engineStatus: [{ name: 'combined', ready: true, mode: 'executable', detail: 'preview' }, { name: 'fog', ready: components !== 'missing', mode: components === 'missing' ? 'missing' : 'executable', detail: 'preview' }] },
   '/enemy-pool': { ok: false, code: 'PREVIEW', message: 'preview' },

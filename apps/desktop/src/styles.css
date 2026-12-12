@@ -635,3 +635,26 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
 .overlay-stage .hud-souls { right: 3%; bottom: 5%; font-size: 40px; }
 .overlay-stage .hud-slots { left: 3%; bottom: 5%; display: flex; gap: 18px; }
 .overlay-stage .hud-slots span { display: block; width: 72px; height: 72px; border: 3px solid rgba(255, 255, 255, .22); border-radius: 8px; }
+
+/* Original game files (docs/GAME_REFERENCE.md) */
+.game-files-card { padding: 0; }
+.game-files-card.attention { border-color: #6b5731; }
+.game-files-head { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 20px; cursor: pointer; }
+.game-files-head:focus-visible { outline: 2px solid #d4ad76; outline-offset: -2px; border-radius: 14px; }
+.game-files-head h2 { margin: 0; font-size: 15px; flex: 1; }
+.game-files-caret { color: #8a93a3; }
+.files-chip { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #332b20; color: #d4ad76; }
+.files-chip.ok { background: #193324; color: #8fd0a6; }
+.files-chip.info { background: #1d2a3a; color: #8fb8e6; }
+.game-files-body { padding: 0 20px 18px; display: grid; gap: 12px; }
+.game-files-rows { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 8px 16px; margin: 0; }
+.game-files-rows dt { color: #8a93a3; font-size: 12px; }
+.game-files-rows dd { margin: 0; font-size: 13px; display: grid; gap: 2px; }
+.game-files-rows dd small { color: #8a93a3; font-size: 11px; }
+.files-warn { color: #e0a070 !important; }
+.game-files-fix ul { margin: 6px 0 0; padding-left: 18px; max-height: 160px; overflow: auto; font-size: 12px; }
+.game-files-actions { flex-wrap: wrap; }
+.game-files-how { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; }
+.game-files-checks { list-style: none; padding: 0; margin: 6px 0 12px; display: grid; gap: 3px; font-size: 13px; }
+.game-files-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.game-files-agree input { margin-top: 3px; }

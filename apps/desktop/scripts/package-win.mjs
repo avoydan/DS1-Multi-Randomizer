@@ -105,6 +105,8 @@ for (const [project, output, probe] of [
   });
 }
 await copy(path.join(root, 'apps/backend/dist'), path.join(runtime, 'apps/backend/dist'));
+// The known-original references (metadata only, no game files) the backend loads next to its dist folder (docs/GAME_REFERENCE.md).
+await copy(path.join(root, 'apps/backend/data/game-references'), path.join(runtime, 'apps/backend/data/game-references'));
 // The backend imports @ds1tr/contracts at run time; the packaged runtime has no workspace node_modules, so it is staged where Node resolves it.
 await copy(path.join(root, 'packages/contracts/dist'), path.join(runtime, 'node_modules/@ds1tr/contracts/dist'));
 await copy(path.join(root, 'packages/contracts/package.json'), path.join(runtime, 'node_modules/@ds1tr/contracts/package.json'));

@@ -24,7 +24,22 @@ type GameStatus =
   | { kind: 'missing' }
   | { kind: 'checking' }
   | { kind: 'ready' }
-  | { kind: 'problem'; problem: 'notComplete' | 'notVerified' | 'cannotCheck' | Exclude<GameStateReport['state'], 'vanilla' | 'active'> };
+  | { kind: 'problem'; problem: 'notComplete' | 'notVerified' | 'cannotCheck' | 'needsRestorePoint' | 'snapshotMismatch' | 'snapshotUnverified' | 'unsupportedVersion' | 'snapshotProblem' | Exclude<GameStateReport['state'], 'vanilla' | 'active'> };
+
+/**
+ * The one status a state answer means for the person. The original files are saved by themselves only when they equal a known original;
+ * every other case is shown here and settled in the Original game files card (docs/GAME_REFERENCE.md), never by a silent snapshot.
+ */
+export function gameStatusOf(state: GameStateReport): GameStatus {
+  if (state.snapshotProblem) return { kind: 'problem', problem: 'snapshotProblem' };
+  const trust = state.snapshotTrust;
+  if (trust?.verdict === 'mismatch') return { kind: 'problem', problem: 'snapshotMismatch' };
+  if (state.state === 'vanilla' && trust) {
+    if (trust.level === 'unverified') return { kind: 'problem', problem: 'snapshotUnverified' };
+    if (trust.generation === 'unsupported') return { kind: 'problem', problem: 'unsupportedVersion' };
+  }
+  return state.state === 'vanilla' || state.state === 'active' ? { kind: 'ready' } : { kind: 'problem', problem: state.state };
+}
 
 /**
  * First-run readiness: finds Dark Souls Remastered, checks it, and then reports ONE global status for all randomizers
@@ -62,14 +77,15 @@ export function Readiness({ gamePath, backend, onPath, onState, refreshKey, busy
       if (state.state === 'no-snapshot') {
         const imported = await api.importPristine(path);
         if (!imported.ok) {
-          setGame({ kind: 'problem', problem: 'notVerified' });
+          // Files nobody can check against a known original wait for the person's own confirmation in the Original game files card.
+          setGame({ kind: 'problem', problem: imported.code === 'SNAPSHOT_CONFIRMATION_REQUIRED' ? 'needsRestorePoint' : 'notVerified' });
           onState(state);
           return;
         }
         state = await api.state(path);
       }
       onState(state);
-      setGame(state.state === 'vanilla' || state.state === 'active' ? { kind: 'ready' } : { kind: 'problem', problem: state.state });
+      setGame(gameStatusOf(state));
     } catch {
       setGame({ kind: 'problem', problem: 'cannotCheck' });
     }

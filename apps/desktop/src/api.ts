@@ -1,4 +1,4 @@
-import type { AppliedWorldResult, SmokeExpectation, Diagnostics, FogConnectionsDocument, FogHintsState, HintDocument, SpoilerIntegrityInfo, SpoilerStorageNotice, SpoilerSurface, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
+import type { AppliedWorldResult, SmokeExpectation, Diagnostics, FogConnectionsDocument, FogHintsState, HintDocument, SpoilerIntegrityInfo, SpoilerStorageNotice, SpoilerSurface, SolverWitnessDocument, DecodedSeedPayload, EnemyPoolDescription, GenerationSettings, PersistedSettings, RunHistoryEntry, HistoryCleanupPreview, HistoryCleanupResult, HistoryDeleteResult, GameStateReport, GameFilesReport, SnapshotProvenance, GenerationEvent, GenerationResult, InstallationValidation, OperationResult, PipelinePlan, PresetDocument, PresetImportResult, RandomizerConfig } from '@ds1tr/contracts';
 
 export interface DetectedInstallation { gamePath: string; label: string; valid: boolean; problems: string[] }
 export interface SmokeTestList {
@@ -107,7 +107,12 @@ export const api = {
   validateInstallation: (gamePath: string) => post<InstallationValidation>('/installation/validate', { gamePath }),
   plan: (config: RandomizerConfig) => post<PipelinePlan>('/pipeline/plan', config),
   state: (gamePath: string) => post<GameStateReport>('/game/state', { gamePath }),
-  importPristine: (gamePath: string) => post<OperationResult<{ snapshot: { snapshotId: string } }>>('/game/import', { gamePath }, true),
+  /** Saves the original files by itself when they equal a known original; anything else needs `userConfirmed` (docs/GAME_REFERENCE.md). */
+  importPristine: (gamePath: string, userConfirmed = false) => post<OperationResult<{ snapshot: { snapshotId: string }; level: SnapshotProvenance }>>('/game/import', { gamePath, ...(userConfirmed ? { userConfirmed: true } : {}) }, true),
+  /** The full check of the "Original game files" card (hashes the managed files and the stored copies). */
+  gameFiles: (gamePath: string) => post<GameFilesReport>('/game/files', { gamePath }),
+  /** Saves the original files again (transactional; the previous restore point is kept once). */
+  recreateSnapshot: (gamePath: string, userConfirmed = false) => post<OperationResult<{ snapshot: { snapshotId: string }; level: SnapshotProvenance; retiredActivation: boolean }>>('/game/recreate', { gamePath, ...(userConfirmed ? { userConfirmed: true } : {}) }, true),
   activate: (gamePath: string, packagePath: string) => post<OperationResult<object>>('/game/activate', { gamePath, packagePath }, true),
   restore: (gamePath: string) => post<OperationResult<{ restored: number; state: GameStateReport }>>('/game/restore', { gamePath }, true),
   enemyPool: (gamePath: string) => post<{ pool: EnemyPoolDescription } | { ok: false; code: string; message: string }>('/enemy-pool', { gamePath }, true),

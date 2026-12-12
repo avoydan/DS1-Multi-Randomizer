@@ -14,6 +14,7 @@ declare global {
     desktop?: {
       selectGameDirectory(): Promise<string | null>;
       rememberGamePath(gamePath: string): Promise<boolean>;
+      verifyGameInSteam(): Promise<{ ok: boolean }>;
       launchGame(gamePath: string): Promise<{ ok: boolean; method: 'steam' | 'executable' | 'none'; message: string; technical?: string }>;
       language(): Promise<{ setting: LanguageSetting; resolved: AppLanguage }>;
       setLanguage(setting: LanguageSetting): Promise<{ setting: LanguageSetting; resolved: AppLanguage }>;

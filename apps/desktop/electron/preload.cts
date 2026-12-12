@@ -5,6 +5,8 @@ import type { AppLanguage, LanguageSetting } from './language.js';
 contextBridge.exposeInMainWorld('desktop', {
   selectGameDirectory: (): Promise<string | null> => ipcRenderer.invoke('dialog:select-game-directory'),
   rememberGamePath: (gamePath: string): Promise<boolean> => ipcRenderer.invoke('game:remember-path', gamePath),
+  /** Asks Steam to verify the files of Dark Souls Remastered (`steam://validate/570940`); it never starts Steam by itself and does not report when Steam is done. */
+  verifyGameInSteam: (): Promise<{ ok: boolean }> => ipcRenderer.invoke('game:verify-in-steam'),
   launchGame: (gamePath: string): Promise<{ ok: boolean; method: 'steam' | 'executable' | 'none'; message: string; technical?: string }> => ipcRenderer.invoke('game:launch', gamePath),
   language: (): Promise<{ setting: LanguageSetting; resolved: AppLanguage }> => ipcRenderer.invoke('language:get'),
   setLanguage: (setting: LanguageSetting): Promise<{ setting: LanguageSetting; resolved: AppLanguage }> => ipcRenderer.invoke('language:set', setting),

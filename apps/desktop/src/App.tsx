@@ -12,6 +12,7 @@ import { Readiness } from './Readiness';
 import { SummaryChips, shortSeedCode, type LoadedSeed } from './SeedPanel';
 import { RunHistoryPanel } from './RunHistoryPanel';
 import { ConfirmDialog } from './ConfirmDialog';
+import { GameFilesCard } from './ui/GameFilesCard';
 import { SmokeTestPanel } from './SmokeTestPanel';
 import { DEFAULT_GENERATION_SETTINGS, applySetting, deriveRunPhase, hintsHaveSomethingToReveal, isLoadedSeedModified, joinConfig, splitConfig } from '@ds1tr/contracts';
 import type { HistoryCleanupPreview, RunPhase, RunHistoryEntry, GameStateReport, GenerationResult, PipelinePlan, RandomizerConfig, SpoilerStorageNotice } from '@ds1tr/contracts';
@@ -184,7 +185,10 @@ export function App() {
 
   const appliedEntry = history.find((entry) => entry.status === 'applied') ?? null;
   // Apply exists only for a generation that finished as a complete success (docs/ARCHITECTURE.md).
-  const phase = deriveRunPhase({ busy, gameState: gameState?.state ?? null, hasGeneratedWorld: canApplyGeneration(generation) });
+  // Generate and Apply stay closed while the saved original files are unverified, do not match a known original or the version is not supported (docs/GAME_REFERENCE.md).
+  const snapshotTrust = gameState?.snapshotTrust;
+  const snapshotBlocked = Boolean(gameState?.snapshotProblem) || snapshotTrust?.verdict === 'mismatch' || snapshotTrust?.level === 'unverified' || snapshotTrust?.generation === 'unsupported';
+  const phase = deriveRunPhase({ busy, gameState: gameState?.state ?? null, hasGeneratedWorld: canApplyGeneration(generation), snapshotBlocked });
 
   const enabledCount = useMemo(
     () => Number(config.items.enabled || config.enemies.enabled) + Number(config.fog.enabled),
@@ -203,20 +207,6 @@ export function App() {
   /** Every control of the settings goes through the registry: the same rules apply in the basic and in the advanced view (packages/contracts/src/settingsRegistry.ts). */
   const changeSetting = useCallback((id: string, value: unknown) => setConfig((current) => applySetting(current, id, value)), []);
 
-
-  const importPristine = async () => {
-    setBusy(true);
-    setProgressStage('');
-    setProblem(null);
-    try {
-      const result = await api.importPristine(config.gamePath);
-      setMessage(result.ok ? t('app.message.gameChecked') : t(`errors.codes.${result.code}` as never, { defaultValue: result.message }) as string);
-      if (!result.ok) setProblem({ code: result.code, detail: result.message, problems: result.problems });
-      setGameState(await api.state(config.gamePath));
-      setRefreshKey((value) => value + 1);
-    } catch (error) { reportError(error); }
-    finally { setBusy(false); }
-  };
 
   /** `seedCode` reproduces that exact world; without it a new world (a fresh master seed and a new Seed Code) is made. */
   const generateRun = async (seedCode?: string) => {
@@ -538,7 +528,6 @@ export function App() {
       )}
 
       {phase === 'blocked' && pendingSeed && <div className="notice" role="status">{t('app.run.pendingBlocked')}</div>}
-      {phase === 'blocked' && gameState?.state === 'version-changed' && <div className="run-actions"><button className="primary" onClick={restore}>{t('app.run.restore')}</button></div>}
     </section>
   );
 
@@ -547,7 +536,7 @@ export function App() {
       <h2>{t('app.advanced.title')}</h2>
       <div className="run-actions">
         <button className="secondary" onClick={previewPlan} disabled={busy}>{t('app.advanced.preview')}</button>
-        <button className="secondary" onClick={importPristine} disabled={busy || !config.gamePath}>{t('app.advanced.checkAgain')}</button>
+        <button className="secondary" onClick={() => setRefreshKey((value) => value + 1)} disabled={busy || !config.gamePath}>{t('app.advanced.checkAgain')}</button>
       </div>
       {lastRun && <p>{t('app.advanced.internalSeed', { seed: lastRun.masterSeed, profile: lastRun.profile })}</p>}
       {generation?.ok && <p>{t('app.advanced.files', { path: generation.packagePath, count: generation.manifest.files.length })}</p>}
@@ -588,6 +577,13 @@ export function App() {
                       onState={setGameState}
                     />
                   </section>
+                  {config.gamePath && (
+                    <GameFilesCard
+                      gamePath={config.gamePath} gameState={gameState} busy={busy} refreshKey={refreshKey}
+                      onRestore={() => void restore()}
+                      onChanged={() => { setGeneration(null); setProblem(null); setRefreshKey((value) => value + 1); void refreshHistory(); }}
+                    />
+                  )}
                   <CategoryPanel tab={tab} config={config} onChange={changeSetting} onTab={setTab} worldSummary={worldSummary} />
                   {/* Always mounted (it reports whether the game conveniences are ready); shown in the Extras tab. */}
                   <div className="extras-slot" hidden={tab !== 'extras'}>

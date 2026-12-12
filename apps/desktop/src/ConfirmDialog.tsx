@@ -9,12 +9,14 @@ interface Props {
   /** The confirmation removes something: the button is styled as dangerous. */
   danger?: boolean;
   busy?: boolean;
+  /** The confirm button stays off until the person has done what the text asks (for example ticked a box). */
+  confirmDisabled?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
 /** A blocking yes/no dialog. Cancelling (the button, Escape, a click outside) does nothing else; the safe choice has the focus. */
-export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, danger = false, busy = false, onConfirm, onCancel }: Props) {
+export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, danger = false, busy = false, confirmDisabled = false, onConfirm, onCancel }: Props) {
   const cancelRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { cancelRef.current?.focus(); }, []);
   useEffect(() => {
@@ -29,7 +31,7 @@ export function ConfirmDialog({ title, children, confirmLabel, cancelLabel, dang
         <div id="confirm-dialog-body" className="confirm-dialog-body">{children}</div>
         <div className="run-actions confirm-dialog-actions">
           <button ref={cancelRef} className="secondary" disabled={busy} onClick={onCancel}>{cancelLabel}</button>
-          <button className={danger ? 'danger-action' : 'primary'} disabled={busy} onClick={onConfirm}>{confirmLabel}</button>
+          <button className={danger ? 'danger-action' : 'primary'} disabled={busy || confirmDisabled} onClick={onConfirm}>{confirmLabel}</button>
         </div>
       </div>
     </div>

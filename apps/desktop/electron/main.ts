@@ -335,6 +335,14 @@ ipcMain.handle('game-conveniences:set-skill-issue-mode', async (event, enabled: 
   desktopLog.write('info', `Skill Issue Mode ${enabled ? 'enabled' : 'disabled'}`);
   return true;
 });
+// The Steam verification the Original game files card offers (docs/GAME_REFERENCE.md). A fixed URL: the renderer cannot choose it, and clicking never counts as a finished verification.
+ipcMain.handle('game:verify-in-steam', async () => {
+  try { await shell.openExternal('steam://validate/570940'); return { ok: true }; } catch (error) {
+    desktopLog.write('warning', `Steam verification could not be requested: ${error instanceof Error ? error.message : String(error)}`, 'STEAM_VERIFY_OPEN_FAILED');
+    return { ok: false };
+  }
+});
+
 ipcMain.handle('game:launch', (_event, gamePath: string) => launchGame(typeof gamePath === 'string' ? gamePath : '', {
   openExternal: (url) => shell.openExternal(url),
   startDetached: async (executable, directory) => {
