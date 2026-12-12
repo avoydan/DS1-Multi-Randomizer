@@ -38,6 +38,14 @@ export const START_LIMITS = Object.freeze({
   loopStallMs: 60_000,
   // after the application's main process has ended: how long its other processes, its debugging port and the lock of its user data folder may take to be gone
   endConfirmMs: 15_000,
+  // AFTER "interactive" and BEFORE the close request the application is observed: it is not closed at its first sign of readiness. The driver looks at the page and at the backend every dwellPollMs
+  // for at least dwellMs, and goes on (to dwellMaxMs at most) while a request of the interface is open or the request counts changed in the last quietMs. A look at the page that takes longer
+  // than uiAnswerMs is a failed look.
+  dwellMs: 20_000,
+  dwellMaxMs: 60_000,
+  dwellPollMs: 2_000,
+  quietMs: 6_000,
+  uiAnswerMs: 5_000,
 });
 
 /** A finished phase longer than this is only written down. */
@@ -85,6 +93,7 @@ export function parseStartupLog(text) {
     }
     if (entry.p === 'BACKEND_CHILD' && entry.event === 'spawned') {
       if (typeof entry.spawnCallMs === 'number') measured.spawnCallMs = entry.spawnCallMs;
+      if (typeof entry.forkCallMs === 'number') measured.forkCallMs = entry.forkCallMs;
       if (Number.isInteger(entry.childPid)) measured.backendPid = entry.childPid;
     }
     if (FAULTS.has(entry.p)) faults.push({ p: entry.p, at });
@@ -121,6 +130,72 @@ export function shutdownFacts(text) {
     if (entry.c === 'main' && entry.p === 'APP_QUIT') { if (entry.s === 'START') facts.quit.started = true; if (entry.s === 'DONE') facts.quit.done = true; }
   }
   return facts;
+}
+
+/**
+ * The requests the backend itself recorded (its REQUEST START / DONE lines; the backend records its longer routes, not every request): how many started, how many finished, and which are open.
+ */
+export function requestFacts(text) {
+  const open = new Map();
+  let started = 0;
+  let done = 0;
+  for (const line of String(text ?? '').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    if (!entry || typeof entry !== 'object' || entry.c !== 'backend' || entry.p !== 'REQUEST') continue;
+    const key = `${entry.pid}:${entry.n}`;
+    if (entry.s === 'START') { started += 1; open.set(key, { route: entry.route ?? null, n: entry.n ?? null }); }
+    if (entry.s === 'DONE' && open.delete(key)) done += 1;
+  }
+  return { started, done, open: [...open.values()] };
+}
+
+/**
+ * What the observation between "interactive" and the close request showed. Pure: the looks are data.
+ * @param samples      one per look: { atMs, answerMs, ui: null | { readyState, shell, main, mainChildren, buttons, textLength, startupError, apiRequests }, uiError, backend }
+ * @param requests     requestFacts of the startup log at the last look
+ * @param quiet        no request open and no change of the request counts for the quiet time
+ * @param endedDuring  the exit code when the application ended by itself during the observation, else null
+ * @returns [{ name, ok, detail }]
+ */
+export function describeUse({ samples, requests, quiet, observedMs, endedDuring = null, limits = START_LIMITS }) {
+  const secondsText = `${(observedMs / 1000).toFixed(1)} s`;
+  const last = samples.at(-1) ?? null;
+  const ui = last?.ui ?? null;
+  const failedLook = samples.find((sample) => !sample.ui || sample.answerMs > limits.uiAnswerMs);
+  const slowest = samples.reduce((most, sample) => Math.max(most, sample.answerMs), 0);
+  const stayed = endedDuring === null && samples.length > 0 && !failedLook;
+  const complete = Boolean(ui) && ui.readyState === 'complete' && ui.shell === true && ui.main === true && ui.mainChildren > 0 && ui.buttons >= 3 && ui.textLength >= 200 && ui.startupError === false;
+  const backendSilent = samples.filter((sample) => sample.backend !== true).length;
+  const seen = Math.max(requests.started, ui?.apiRequests ?? 0);
+  return [
+    {
+      name: `the application stayed open and its interface answered every look for ${secondsText}`,
+      ok: stayed,
+      detail: endedDuring !== null ? `the application ended by itself with exit code ${endedDuring} during the observation`
+        : samples.length === 0 ? 'no look was taken'
+          : failedLook ? `the look at ${(failedLook.atMs / 1000).toFixed(1)} s ${failedLook.ui ? `took ${failedLook.answerMs} ms (limit ${limits.uiAnswerMs} ms)` : `got no answer (${failedLook.uiError ?? 'no detail'})`}`
+            : `${samples.length} looks, the slowest answer took ${slowest} ms`,
+    },
+    {
+      name: 'the interface is complete (the application shell, its main view and its controls are drawn; no startup error is shown)',
+      ok: complete,
+      detail: ui ? `document ${ui.readyState}; shell ${ui.shell}; main view ${ui.main} with ${ui.mainChildren} part(s); ${ui.buttons} buttons; ${ui.textLength} characters of text; startup error shown: ${ui.startupError}` : 'the last look at the page got no answer',
+    },
+    {
+      name: 'the backend answered every look',
+      ok: samples.length > 0 && backendSilent === 0,
+      detail: samples.length === 0 ? 'no look was taken' : backendSilent === 0 ? `${samples.length} of ${samples.length}` : `${backendSilent} of ${samples.length} looks got no answer`,
+    },
+    {
+      name: 'the first requests of the interface have finished (as far as the page and the backend record them)',
+      ok: seen >= 1 && requests.open.length === 0 && quiet === true,
+      detail: requests.open.length > 0 ? `still open: ${requests.open.map((entry) => entry.route).join(', ')}`
+        : seen < 1 ? 'no request of the interface was seen at all'
+          : `${ui?.apiRequests ?? '?'} finished request(s) seen by the page, ${requests.done} of ${requests.started} recorded by the backend finished${quiet ? '' : `; the counts were still changing after ${secondsText}`}`,
+    },
+  ];
 }
 
 /** Was the backend's stop a correct one? Only a stop on request that ended by itself with exit code 0, and that the backend itself recorded as closed. */
@@ -227,7 +302,7 @@ export function detectLoopStall(gapMs, { intervalMs = START_LIMITS.pollMs, stall
  */
 export function driverWorstCaseMs(cycles, limits = START_LIMITS, slackPerCycleMs = 15_000) {
   // Every start waits at the launch gate (qaLaunchGate.mjs), and every end is confirmed before the next start may be asked for.
-  return cycles * (MIN_GAP_MS + limits.totalMs + limits.closeMs + (limits.endConfirmMs ?? 0) + SCAN_SETTLE_MS + slackPerCycleMs);
+  return cycles * (MIN_GAP_MS + limits.totalMs + (limits.dwellMaxMs ?? 0) + limits.closeMs + (limits.endConfirmMs ?? 0) + SCAN_SETTLE_MS + slackPerCycleMs);
 }
 
 /** Minutes for the runner: the driver's worst case plus five minutes. */

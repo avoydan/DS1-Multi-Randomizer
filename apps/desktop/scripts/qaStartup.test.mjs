@@ -188,3 +188,34 @@ test('the driver\'s worst case counts the wait at the launch gate, the confirmat
   assert.equal(driverWorstCaseMs(3), 3 * driverWorstCaseMs(1));
   assert.ok(runnerMinutes(3) * 60_000 > driverWorstCaseMs(3));
 });
+
+// ---------------------------------------------------------------- the observation before the close request
+test('requestFacts pairs the backend\'s own request records by process and number', async () => {
+  const { requestFacts } = await import('./qaStartup.mjs');
+  const row = (fields) => JSON.stringify({ t: '2026-12-12T10:00:00.000Z', c: 'backend', p: 'REQUEST', ...fields });
+  const text = [row({ pid: 7, s: 'START', route: '/api/game/detect', n: 1 }), row({ pid: 7, s: 'DONE', route: '/api/game/detect', n: 1 }), row({ pid: 7, s: 'START', route: '/api/runs/list', n: 2 }), JSON.stringify({ c: 'main', p: 'REQUEST', s: 'START', pid: 1, n: 9 }), 'not json'].join('\n');
+  assert.deepEqual(requestFacts(text), { started: 2, done: 1, open: [{ route: '/api/runs/list', n: 2 }] });
+  assert.deepEqual(requestFacts(null), { started: 0, done: 0, open: [] });
+});
+
+test('describeUse: a complete, answering interface with finished requests passes every line; each defect fails its own line', async () => {
+  const { describeUse } = await import('./qaStartup.mjs');
+  const ui = { readyState: 'complete', shell: true, main: true, mainChildren: 2, buttons: 9, textLength: 700, startupError: false, apiRequests: 3 };
+  const good = { samples: [{ atMs: 2_000, answerMs: 30, ui, backend: true }, { atMs: 4_000, answerMs: 45, ui, backend: true }], requests: { started: 1, done: 1, open: [] }, quiet: true, observedMs: 20_000 };
+  const verdict = (overrides) => describeUse({ ...good, ...overrides }).map((entry) => entry.ok);
+  assert.deepEqual(verdict({}), [true, true, true, true]);
+  assert.deepEqual(verdict({ endedDuring: 1 }), [false, true, true, true]);
+  assert.deepEqual(verdict({ samples: [] }), [false, false, false, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, shell: false }, backend: true }] }), [true, false, true, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, readyState: 'loading' }, backend: true }] }), [true, false, true, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui, backend: false }] }), [true, true, false, true]);
+  assert.deepEqual(verdict({ requests: { started: 2, done: 1, open: [{ route: '/api/x', n: 2 }] } }), [true, true, true, false]);
+  assert.deepEqual(verdict({ quiet: false }), [true, true, true, false]);
+  assert.deepEqual(verdict({ requests: { started: 0, done: 0, open: [] }, samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, apiRequests: 0 }, backend: true }] }), [true, true, true, false], 'an interface that asked the backend nothing is not "finished"');
+  assert.match(describeUse(good)[0].detail, /2 looks, the slowest answer took 45 ms/u);
+});
+
+test('the runner\'s limit covers the longest observation of every cycle', async () => {
+  const { driverWorstCaseMs, START_LIMITS: limits } = await import('./qaStartup.mjs');
+  assert.equal(driverWorstCaseMs(1, limits) - driverWorstCaseMs(1, { ...limits, dwellMaxMs: 0 }), limits.dwellMaxMs);
+});

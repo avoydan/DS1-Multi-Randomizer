@@ -3,7 +3,7 @@
 //
 // Every run ends in exactly ONE outcome class, so that "the test is wrong", "the application is wrong", "the start is slow" and "something on the machine stood still" are never one message:
 //
-//   PASSED                         every cycle started, passed its functional checks, closed in control, its backend stopped on request BY ITSELF with exit code 0, no failure was logged, and the
+//   PASSED                         every cycle started, passed its functional checks, was OBSERVED before the close request (the interface complete and answering, its first requests finished), closed in control, its backend stopped on request BY ITSELF with exit code 0, no failure was logged, and the
 //                                  complete end of every process was confirmed. A backend that had to be ended by force is never a PASS.
 //   TEST_FAILED                    a check of a started, responsive application failed, or the application ended by itself before it was ready; nothing is left running
 //   STARTUP_PHASE_TIMEOUT          a phase after the application's own first steps (backend ready, window, renderer, interaction) did not finish in its limit; the application is LEFT RUNNING for inspection
@@ -24,7 +24,7 @@
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog, shutdownFacts } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, describeUse, detectLoopStall, evaluateStartup, parseStartupLog, requestFacts, shutdownFacts } from './qaStartup.mjs';
 
 export const TIMED_OUT = Symbol('timed out');
 
@@ -196,6 +196,51 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     const capabilities = await io.capabilities(probe.connection).catch(() => ({}));
     functional = check(`cycle ${cycle}: a public build has no Internal QA`, capabilities.internalQa === false) && functional;
 
+    // THE OBSERVATION. The application is not closed at its first sign of readiness: for a bounded time the driver looks at the page (is the whole interface drawn, does it answer) and at the
+    // backend, and it waits until the first requests of the interface have finished. The stop signals keep their rank: the security product's log first, then the driver's own polling.
+    if (io.uiState && (limits.dwellMs ?? 0) > 0) {
+      const dwellBegan = io.now();
+      const samples = [];
+      let requests = requestFacts(null);
+      let signature = null;
+      let lastChange = dwellBegan;
+      let lastWake = dwellBegan;
+      let endedDuring = null;
+      let quiet = false;
+      for (;;) {
+        await io.sleep(limits.dwellPollMs);
+        const lookAt = io.now();
+        const loop = detectLoopStall(lookAt - lastWake, { intervalMs: limits.dwellPollMs, stallMs: limits.loopStallMs });
+        if (loop.observation) observations.push(`cycle ${cycle}: ${loop.observation}`);
+        if (signalled()) return stopOnSignal(measured);
+        if (loop.stall) {
+          check(`cycle ${cycle}: the application stayed open and its interface answered every look`, false, 'the QA driver itself was not running for a long time');
+          stop('SUSPECTED_SYSTEM_STALL', `cycle ${cycle}: the QA driver's own polling stood still (limit ${seconds(limits.loopStallMs)} late) while it observed the started application; the application is left running`, { leave: roles(measured), handle });
+          return { handle, complete: false, details };
+        }
+        if (handle.exitCode() !== null) { endedDuring = handle.exitCode(); break; }
+        let ui = null;
+        let uiError = null;
+        try { ui = await io.uiState(probe); } catch (error) { uiError = String(error?.message ?? error).slice(0, 120); }
+        const answerMs = io.now() - lookAt;
+        const backend = await io.backendAnswers(probe.connection).catch(() => false);
+        requests = requestFacts(await io.readStartupLog(userData).catch(() => null));
+        samples.push({ atMs: lookAt - dwellBegan, answerMs, ui: ui && typeof ui === 'object' ? ui : null, uiError, backend });
+        const next = `${ui?.apiRequests ?? '?'}/${requests.started}/${requests.done}`;
+        if (next !== signature) { signature = next; lastChange = io.now(); }
+        lastWake = io.now();
+        const observed = lastWake - dwellBegan;
+        quiet = requests.open.length === 0 && lastWake - lastChange >= limits.quietMs;
+        if (observed >= limits.dwellMs && (quiet || observed >= (limits.dwellMaxMs ?? limits.dwellMs))) break;
+      }
+      const observedMs = io.now() - dwellBegan;
+      details.observedMs = observedMs;
+      details.looks = samples.length;
+      details.lastLook = samples.at(-1)?.ui ?? null;
+      details.requests = { started: requests.started, done: requests.done, open: requests.open };
+      for (const entry of describeUse({ samples, requests, quiet, observedMs, endedDuring, limits })) functional = check(`cycle ${cycle}: ${entry.name}`, entry.ok, entry.detail) && functional;
+    }
+
     const closeBegan = io.now();
     const asked = await io.askClose(probe.browserSocket).catch(() => false);
     const exit = await withTimeout(handle.exited, limits.closeMs);
@@ -216,6 +261,7 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     details.backendStop = facts.backendStop;
     details.processes = facts.processes;
     functional = check(`cycle ${cycle}: the backend stopped on request by itself with exit code 0 (not ended by force)`, backendStop.ok, backendStop.detail) && functional;
+    functional = check(`cycle ${cycle}: the application recorded the beginning and the end of its own quit`, facts.quit.started && facts.quit.done, `APP_QUIT START ${facts.quit.started ? 'present' : 'MISSING'}, APP_QUIT DONE ${facts.quit.done ? 'present' : 'MISSING'}`) && functional;
     functional = check(`cycle ${cycle}: the application recorded no failure`, facts.failures.length === 0, facts.failures.length === 0 ? '' : [...new Set(facts.failures.map((entry) => `${entry.p}${entry.detail ? ` (${entry.detail})` : ''}`))].join(', ').slice(0, 300)) && functional;
 
     // THE COMPLETE END. The backend and every other process of the application are separate processes: their end is checked by their own ids (the ones the application logged), never by listing
@@ -325,8 +371,11 @@ export function createRealIo({ gate, tool, executable, userDataRoot, logFolder =
       const connection = await cdpEvaluate(page.webSocketDebuggerUrl, 'window.desktop && window.desktop.connection()');
       if (!connection?.apiBase) return null;
       const browserSocket = (await (await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(2_000) })).json()).webSocketDebuggerUrl;
-      return { connection, browserSocket };
+      return { connection, browserSocket, pageSocket: page.webSocketDebuggerUrl };
     },
+    // One look at the page through the application's own debugging endpoint: is the document loaded, are the shell, the main view and the controls drawn, is a startup error shown, how many
+    // requests to the backend has the page finished. The answer comes back after one turn of the page's own event loop, so a page that stands still does not answer.
+    uiState: (probe) => cdpEvaluate(probe.pageSocket, `(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); const main = document.querySelector('#main'); return { readyState: document.readyState, visibility: document.visibilityState, shell: Boolean(document.querySelector('.app-shell')), main: Boolean(main), mainChildren: main ? main.children.length : 0, buttons: document.querySelectorAll('button').length, textLength: (document.body && document.body.innerText || '').length, startupError: Boolean(document.querySelector('#main > .notice.error')), apiRequests: performance.getEntriesByType('resource').filter((entry) => entry.name.startsWith(${JSON.stringify(probe.connection.apiBase)})).length }; })()`),
     backendAnswers: async (connection) => { try { return (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(2_000) })).ok; } catch { return false; } },
     capabilities: async (connection) => (await fetch(`${connection.apiBase}/capabilities`, { headers: { 'X-DS1TR-Token': connection.token }, signal: AbortSignal.timeout(5_000) })).json(),
     askClose: cdpClose,

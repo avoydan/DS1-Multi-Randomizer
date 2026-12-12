@@ -16,7 +16,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-11T18:00:00.000Z');
 
 /** A mock of everything the driver touches. Time is virtual: `sleep` only moves the clock. `offsets` are milliseconds after each launch. */
-function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true, launchTakes = 0, askResult = true, backendLingers = false, backendStop = 'graceful', failRecord = null, signalAfter = null, refuse = null, gateFolder = null, childLingers = false } = {}) {
+function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, key = '{"protection":"electron-safeStorage"}', internalQa = false, orphan = false, exitEarlyAfter = null, jump = null, firstLog = true, launchTakes = 0, askResult = true, backendLingers = false, backendStop = 'graceful', failRecord = null, signalAfter = null, refuse = null, gateFolder = null, childLingers = false, ui = null } = {}) {
   let t = BASE;
   let launches = 0;
   let spawnedAt = BASE;
@@ -50,6 +50,9 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
       if (offsets.windowDone <= since) lines.push(at(offsets.windowDone, { p: 'WINDOW_CREATE', s: 'DONE' }));
       if (offsets.renderer <= since) lines.push(at(offsets.renderer, { p: 'RENDERER_READY', s: 'INFO' }));
       if (failRecord) lines.push(at(0, failRecord));
+      // The backend's own record of a request of the interface (only with `ui`): it starts right after the renderer is ready and finishes at `requestDoneAfter` (null: never).
+      if (ui && offsets.renderer + 100 <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + offsets.renderer + 100).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'START', route: '/api/game/detect', n: 1 }));
+      if (ui && ui.requestDoneAfter !== null && (ui.requestDoneAfter ?? offsets.renderer + 200) <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + (ui.requestDoneAfter ?? offsets.renderer + 200)).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'DONE', route: '/api/game/detect', n: 1, ms: 100 }));
       // What the application writes about its own end, once it has been asked to close.
       if (closed) {
         const end = closedAt - spawnedAt;
@@ -69,6 +72,13 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
     processEnded: async (pid) => closed && !(backendLingers && pid === 9000 + launches) && !(childLingers && pid === 7000 + launches),
     readKey: async () => key,
     snapshotTargets: async () => { events.push('snapshot'); return [{ type: 'browser', title: '' }]; },
+  };
+  // A look at the page (only with `ui`): the driver observes the application before it asks it to close.
+  if (ui) io.uiState = async () => {
+    events.push('look');
+    t += ui.answerMs ?? 0;
+    if (ui.error) throw new Error('CDP timeout');
+    return { readyState: 'complete', visibility: 'visible', shell: true, main: true, mainChildren: ui.complete === false ? 0 : 3, buttons: 14, textLength: 900, startupError: ui.startupError === true, apiRequests: 2 };
   };
   function makeHandle() {
     launches += 1; spawnedAt = t; closed = false;
@@ -207,7 +217,7 @@ test('a short hiccup of the driver is an observation only', async () => {
 test('a missing startup log does not hide a ready application, but then neither the way the backend stopped nor the end of its process can be confirmed: nothing is claimed', async () => {
   const { lines, result } = await run({ offsets: NORMAL, firstLog: false });
   assert.equal(result.outcome.class, 'ATTEMPT_NOT_CONCLUDED');
-  assert.deepEqual(result.checks.filter((check) => !check.ok).map((check) => check.name.replace(/^cycle 1: /u, '')), ['the backend stopped on request by itself with exit code 0 (not ended by force)', 'the backend process has ended']);
+  assert.deepEqual(result.checks.filter((check) => !check.ok).map((check) => check.name.replace(/^cycle 1: /u, '')), ['the backend stopped on request by itself with exit code 0 (not ended by force)', 'the application recorded the beginning and the end of its own quit', 'the backend process has ended']);
   assert.equal(result.checks[0].ok, true, 'the application did start and expose its backend: the page and the backend decide that');
   assert.ok(lines.some((line) => /^OUTCOME  ATTEMPT_NOT_CONCLUDED/u.test(line)));
 });
@@ -514,4 +524,80 @@ test('ONLY THE LAUNCH GATE STARTS THE APPLICATION: no other tool creates a detac
   assert.deepEqual(retired.sort(), ['fresh-hash-matrix.ps1', 'repeated-launch-test.ps1', 'startup-probe.ps1']);
   for (const name of ['startCloseCycles.mjs', 'packagedStorageQa.mjs']) assert.match(await readFile(path.join(here, name), 'utf8'), /productionLaunchGate\(\)/u);
   void mkdir;
+});
+
+// ---------------------------------------------------------------- the observation before the close request
+test('with a page to look at, the application is observed for at least the dwell time before it is asked to close', async () => {
+  const { result, events } = await run({ offsets: NORMAL, ui: {} });
+  assert.equal(result.outcome.class, 'PASSED');
+  const looks = events.filter((entry) => entry === 'look').length;
+  assert.equal(looks, START_LIMITS.dwellMs / START_LIMITS.dwellPollMs, 'one look per interval for the whole dwell time');
+  assert.ok(events.indexOf('close asked') > events.lastIndexOf('look'), 'the close request comes after the last look');
+  for (const name of [/stayed open and its interface answered every look/u, /the interface is complete/u, /the backend answered every look/u, /first requests of the interface have finished/u, /recorded the beginning and the end of its own quit/u]) assert.ok(result.checks.some((check) => name.test(check.name) && check.ok), String(name));
+});
+
+test('an interface that is not complete fails the cycle; the application is still closed and its end confirmed', async () => {
+  const { result, events, concluded } = await run({ offsets: NORMAL, ui: { complete: false } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.ok(result.checks.some((check) => /the interface is complete/u.test(check.name) && !check.ok && /0 part/u.test(check.detail)));
+  assert.ok(events.includes('close asked'));
+  assert.equal(concluded[0].complete, true);
+  assert.equal(result.incident, null);
+});
+
+test('a shown startup error and a look without an answer each fail the observation', async () => {
+  const shown = await run({ offsets: NORMAL, ui: { startupError: true } });
+  assert.equal(shown.result.outcome.class, 'TEST_FAILED');
+  assert.ok(shown.result.checks.some((check) => /the interface is complete/u.test(check.name) && !check.ok));
+  const silent = await run({ offsets: NORMAL, ui: { error: true } });
+  assert.equal(silent.result.outcome.class, 'TEST_FAILED');
+  assert.ok(silent.result.checks.some((check) => /answered every look/u.test(check.name) && !check.ok && /got no answer/u.test(check.detail)));
+  const slow = await run({ offsets: NORMAL, ui: { answerMs: START_LIMITS.uiAnswerMs + 1_000 } });
+  assert.ok(slow.result.checks.some((check) => /answered every look/u.test(check.name) && !check.ok && /limit/u.test(check.detail)));
+});
+
+test('a request of the interface that never finishes: the observation goes on to its maximum and the cycle fails', async () => {
+  const { result, events } = await run({ offsets: NORMAL, ui: { requestDoneAfter: null } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.equal(events.filter((entry) => entry === 'look').length, START_LIMITS.dwellMaxMs / START_LIMITS.dwellPollMs);
+  assert.ok(result.checks.some((check) => /first requests of the interface have finished/u.test(check.name) && !check.ok && /still open: \/api\/game\/detect/u.test(check.detail)));
+});
+
+test('a request that finishes late extends the observation until the counts have been quiet', async () => {
+  const lateDone = NORMAL.renderer + 30_000;
+  const { result, events } = await run({ offsets: NORMAL, ui: { requestDoneAfter: lateDone } });
+  assert.equal(result.outcome.class, 'PASSED');
+  const looks = events.filter((entry) => entry === 'look').length;
+  assert.ok(looks * START_LIMITS.dwellPollMs >= 30_000 + START_LIMITS.quietMs - START_LIMITS.dwellPollMs && looks < START_LIMITS.dwellMaxMs / START_LIMITS.dwellPollMs, `${looks} looks`);
+});
+
+test('the security stop signal during the observation: nothing more is asked, no close request, the application is left as it is', async () => {
+  const { result, events, concluded } = await run({ offsets: NORMAL, ui: {}, signalAfter: 9_000 });
+  assert.equal(result.outcome.class, 'SECURITY_SANDBOX_SIGNAL');
+  assert.equal(events.includes('close asked'), false);
+  assert.equal(concluded[0].complete, false);
+  assert.deepEqual(result.leftRunning, [{ role: 'application', pid: 1001 }, { role: 'backend', pid: 9001 }]);
+});
+
+test('the driver standing still during the observation is a suspected system stall: no close request, left running', async () => {
+  const { result, events } = await run({ offsets: NORMAL, ui: {}, jump: { atMs: 9_000, byMs: START_LIMITS.loopStallMs + 30_000 } });
+  assert.equal(result.outcome.class, 'SUSPECTED_SYSTEM_STALL');
+  assert.match(result.outcome.summary, /while it observed the started application/u);
+  assert.equal(events.includes('close asked'), false);
+  assert.equal(result.incident.kind, 'suspected-system-stall');
+});
+
+test('a missing record of the end of the quit fails the cycle', async () => {
+  const m = mock({ offsets: NORMAL });
+  const read = m.io.readStartupLog;
+  m.io.readStartupLog = async () => (await read()).split('\n').filter((line) => !/"APP_QUIT","s":"DONE"/u.test(line)).join('\n');
+  const result = await runCycles({ cycles: 1, io: m.io, limits: START_LIMITS, report: () => {} });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.ok(result.checks.some((check) => /beginning and the end of its own quit/u.test(check.name) && !check.ok && /DONE MISSING/u.test(check.detail)));
+});
+
+test('the real input and output can look at the page (the observation is not skipped for a real application)', () => {
+  const io = createRealIo({ gate: { launch: async () => ({}), conclude: async () => ({}) }, tool: 'a-tool', executable: process.execPath, userDataRoot: os.tmpdir() });
+  assert.equal(typeof io.uiState, 'function');
+  assert.ok(START_LIMITS.dwellMs >= 15_000 && START_LIMITS.dwellMaxMs >= START_LIMITS.dwellMs + START_LIMITS.quietMs);
 });
