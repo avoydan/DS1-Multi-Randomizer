@@ -4,6 +4,8 @@ The authoritative record of what was published, with sizes and SHA-256 hashes, s
 
 ## Current public releases
 
+The commit and tag hashes in this document are the ones recorded when each build was made. The history was rewritten once on 2026-12-12 (`docs/DECISIONS.md`), so they are no longer hashes of the repository; they stay here as the record of what was built.
+
 Both are stable GitHub Releases built by the `Release (draft)` workflow in CI (not locally), unsigned, with GitHub build provenance attestations for all six files (`gh attestation verify`, see the README). **Nexus Mods is not published.** The golden fixtures cannot run in CI; the 13/13 PASS of each release (v3 1, v4 3, v5 2, v6 4, v7 3) was run locally on the release commit on a clean game copy. Builds are not claimed to be reproducible: the local rehearsal bytes of the same commit differ from the CI bytes, and only the CI bytes were published.
 
 | | 1.1.0 | 1.0.0 |

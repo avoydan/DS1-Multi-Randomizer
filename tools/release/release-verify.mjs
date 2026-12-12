@@ -20,7 +20,7 @@ import { createRequire } from 'node:module';
 import { execFile } from 'node:child_process';
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import {
-  asarEntryProblem, exists, listFiles, parseArguments, readAsarEntry, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File,
+  asarEntryProblem, exists, internalInstructionFiles, listFiles, parseArguments, readAsarEntry, readJson, readSignatures, readVersionInfo, repositoryRoot, sha256File, trackedFiles,
 } from './release-lib.mjs';
 import { checkLatestYml, findSecrets, findUpdaterTraces, isConfiguredSource, parseBuilderPublish, parseFlatYaml, sha512Base64, versionOfTag } from './update-lib.mjs';
 import { FORBIDDEN_EVERYWHERE, findJsOfflineViolations } from './offline-lib.mjs';
@@ -68,8 +68,16 @@ for (const binary of binaries) if (!known.has(binary.toLowerCase()) && !policy.f
 for (const entry of policy.ds1trExecutables) if (!has(entry.path)) fail('structure', `a DS1TR executable is missing: ${entry.path}`);
 note('structure', `${files.length} files, ${binaries.length} executables or libraries (${policy.ds1trExecutables.length} authored by DS1TR, ${policy.thirdPartyBinaries.length} third-party)`);
 
+// ---- the internal instruction file (docs/DECISIONS.md, 2026-12-12) ---------------------------------------------------------------------
+// AGENTS.md is not public material: Git must not track it (a tracked file is in every pushed commit and in every source archive of a tag) and no package may contain it.
+const tracked = await trackedFiles(repositoryRoot);
+if (tracked === null) (publication ? fail : warn)('internal-file', 'Git could not list the tracked files, so it is not known whether AGENTS.md is tracked');
+else for (const file of internalInstructionFiles(tracked)) fail('internal-file', `${file} is tracked by Git: it is an internal file and must stay untracked (git rm --cached, and keep it in .gitignore)`);
+for (const file of internalInstructionFiles(files)) fail('internal-file', `the package contains ${file}: the internal instruction file must not be shipped`);
+
 // ---- artifacts ---------------------------------------------------------------------------------------------------------------------
 const artifactNames = await readdir(artifactDirectory);
+for (const name of internalInstructionFiles(artifactNames)) fail('internal-file', `the release folder contains ${name}: the internal instruction file must not be among the release files`);
 const pick = (pattern) => artifactNames.filter((name) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/gu, '\\$&').replace(/\*/gu, '.*')}$`, 'u').test(name));
 const installerSuffix = distribution === 'nexus' ? 'Nexus-Setup' : 'Setup';
 const portableSuffix = distribution === 'nexus' ? 'Nexus-Portable' : 'Portable';
@@ -194,6 +202,7 @@ if (await exists(asarFile)) {
   const asar = createRequire(path.join(repositoryRoot, 'package.json'))('@electron/asar');
   const asarEntries = asar.listPackage(asarFile).map((entry) => entry.split('\\').join('/').replace(/^\//u, ''));
   if (asarEntries.some((entry) => /(^|\/)node_modules\/electron-updater\//u.test(entry))) fail('updates', 'app.asar contains the electron-updater library');
+  for (const entry of internalInstructionFiles(asarEntries)) fail('internal-file', `app.asar contains ${entry}: the internal instruction file must not be shipped`);
   for (const trace of findUpdaterTraces(readAsarEntry(asar, asarFile, 'dist-electron/main.js').toString('utf8'))) fail('updates', `the packaged main.js has an update mechanism (${trace})`);
   // The one native dependency (Koffi, the optional Challenge Overlay; docs/CHALLENGE_OVERLAY.md): exactly the pinned bytes, the wrapper inside app.asar, the native module outside it, nothing else native.
   const koffiPin = await readJson(path.join(repositoryRoot, 'apps', 'desktop', 'scripts', 'koffi-pin.json'));

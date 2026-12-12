@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { coveringExclusion, describeRuntimeContext, nexusProblems, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
-import { asarEntryProblem, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot } from './release-lib.mjs';
+import { asarEntryProblem, INTERNAL_INSTRUCTION_FILE, internalInstructionFiles, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot, trackedFiles } from './release-lib.mjs';
 
 // The release tooling's own guarantees (docs/RELEASE_TRUST.md): none of these builds or signs anything.
 
@@ -398,4 +398,39 @@ test('stage 5 runs the backend files one after the other and starts the backend 
   const definition = qa.split('\n').find((line) => line.startsWith('const freshStateFolder = '));
   assert.match(definition, /mkdirSync\(dir, \{ recursive: true \}\)/u);
   assert.doesNotMatch(definition, /rm|unlink|existsSync/u, 'a state folder is always new: never reused, never deleted by the runner');
+});
+
+// ---- the internal instruction file (docs/DECISIONS.md, 2026-12-12) ----
+
+test('the internal instruction file is found in any folder, letter case and separator, and nothing else is', () => {
+  assert.equal(INTERNAL_INSTRUCTION_FILE, 'AGENTS.md');
+  assert.deepEqual(internalInstructionFiles(['README.md', 'AGENTS.md', 'docs/agents.md', 'resources\\runtime\\Agents.MD', '\\AGENTS.md']), ['AGENTS.md', 'docs/agents.md', 'resources\\runtime\\Agents.MD', '\\AGENTS.md']);
+  assert.deepEqual(internalInstructionFiles(['MY_AGENTS.md', 'AGENTS.md.bak', 'AGENTS.markdown', 'agents/README.md', 'docs/AGENTS.md/notes.txt', 'CLAUDE.md']), [], 'only this one file name');
+  assert.deepEqual(internalInstructionFiles([]), []);
+});
+
+test('Git does not track the internal instruction file and ignores it in every folder', { skip: spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { cwd: repositoryRoot, windowsHide: true }).status !== 0 }, async () => {
+  const tracked = await trackedFiles(repositoryRoot);
+  assert.ok(Array.isArray(tracked) && tracked.length > 100, 'the tracked files are listed');
+  assert.deepEqual(internalInstructionFiles(tracked), [], 'AGENTS.md is not tracked anywhere');
+  assert.match(await read('.gitignore'), /^AGENTS\.md\r?$/mu, 'the rule has no leading slash, so it holds in every folder');
+  for (const candidate of ['AGENTS.md', 'docs/AGENTS.md', 'apps/desktop/AGENTS.md']) {
+    assert.equal(spawnSync('git', ['check-ignore', '-q', '--no-index', candidate], { cwd: repositoryRoot, windowsHide: true }).status, 0, `${candidate} is ignored`);
+  }
+});
+
+test('when Git cannot answer, the tracked files are unknown (null), never an empty list', async () => {
+  assert.equal(await trackedFiles(path.join(repositoryRoot, 'no-such-folder-for-the-tracked-files-test')), null);
+});
+
+test('the verifier applies the internal-file check to the tracked files, the package, the release folder and app.asar, and an unknown answer fails a publication', async () => {
+  const verifier = await read('tools', 'release', 'release-verify.mjs');
+  assert.match(verifier, /internalInstructionFiles\(tracked\)\) fail\('internal-file'/u);
+  assert.match(verifier, /internalInstructionFiles\(files\)\) fail\('internal-file'/u);
+  assert.match(verifier, /internalInstructionFiles\(artifactNames\)\) fail\('internal-file'/u);
+  assert.match(verifier, /internalInstructionFiles\(asarEntries\)\) fail\('internal-file'/u);
+  assert.match(verifier, /tracked === null\) \(publication \? fail : warn\)\('internal-file'/u);
+  // The packager copies named folders and files into the package; none of its sources is the repository root as a whole, and it never names the file.
+  assert.doesNotMatch(await read('apps', 'desktop', 'scripts', 'package-win.mjs'), /AGENTS/iu);
+  assert.doesNotMatch(await read('apps', 'desktop', 'electron-builder.yml'), /AGENTS/iu);
 });

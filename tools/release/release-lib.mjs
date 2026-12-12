@@ -123,6 +123,22 @@ export function asarEntryProblem(asar, asarFile, entry, expectedSha256) {
   return createHash('sha256').update(bytes).digest('hex') === expectedSha256 ? null : 'mismatch';
 }
 
+/**
+ * The agent instruction file is internal: it stays on a developer's machine, Git ignores it and no public material contains it (docs/DECISIONS.md, 2026-12-12).
+ * Returns the entries of a listing (tracked files, the files of a package, the entries of an archive) that are that file: in any folder, in any letter case, with either separator.
+ * Only this one file name: a wider rule needs its own decision.
+ */
+export const INTERNAL_INSTRUCTION_FILE = 'AGENTS.md';
+export function internalInstructionFiles(entries) {
+  const wanted = INTERNAL_INSTRUCTION_FILE.toLowerCase();
+  return entries.filter((entry) => String(entry).split(/[\\/]/u).pop().toLowerCase() === wanted);
+}
+
+/** The files Git tracks in a repository, or `null` when Git cannot say (no Git, not a repository): never read as "none". */
+export function trackedFiles(root) {
+  return new Promise((resolve) => execFile('git', ['ls-files', '-z'], { cwd: root, windowsHide: true, maxBuffer: 256 * 1024 * 1024 }, (error, out) => resolve(error ? null : out.split('\0').filter(Boolean))));
+}
+
 /** Command line options: --flag, --name value, positional arguments. */
 export function parseArguments(argv) {
   const flags = new Set();
