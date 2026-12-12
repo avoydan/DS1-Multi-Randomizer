@@ -4,9 +4,21 @@ DS1 Multi Randomizer is a Windows desktop application that combines item, enemy 
 
 **One application, one configuration, one world.** Instead of configuring and running separate randomizer workflows in sequence, you set up the whole world once, in a single interface. DS1 Multi Randomizer runs the required generation stages in the correct order, passes their results from one stage to the next, validates the generated data, and automatically retries recoverable generation failures within defined limits. A world is offered for **Apply to game** only after every enabled stage has completed successfully.
 
-One master seed controls the complete randomized world, and a single Seed Code contains the settings needed to reproduce it.
-
 **Version 1.1.0 brings the whole application to 24 languages** (the first stable release was 1.0.0). DS1 Multi Randomizer runs locally on your own copy of the game and does not make automatic outbound Internet connections during normal runtime.
+
+## One Master Seed. One Seed Code. One World.
+
+With separate randomizers, every tool has its own seed and its own settings, and sharing a world means passing all of them on. DS1 Multi Randomizer uses **one Master Seed** for the whole randomized world: items, enemies, bosses, and Fog gates and world transitions. You do not generate, remember or share separate seeds for each of them (the application derives the ones its engines need internally, in a fixed way, and records them in the run).
+
+**Share the whole world with one code.** A **Seed Code** contains the Master Seed, the complete generation settings (every enabled option of every randomizer) and the generator compatibility profile. Send it to another player: they import it into DS1 Multi Randomizer and get the same randomized world, without recreating your configuration by hand. That makes worlds easy to share for community challenges, races and challenge runs. The same supported Seed Code gives the same world in every display language. The application language, the overlay preferences and the local conveniences are not part of it. A code made by a newer version asks the other player to update, and a code of a generator profile that was retired cannot be regenerated (the application says so).
+
+| Identifier | What it is |
+| --- | --- |
+| **Master Seed** | The seed that controls the randomization of the entire world. |
+| **Seed Code** | The Master Seed, the complete generation settings and the generator profile in one code: everything needed to reproduce the world. |
+| **Seed Fingerprint** | A short, deterministic fingerprint of the Seed Code (`W-XXXX-XXXX`), for recognizing a world at a glance during play, streams and recordings, for example on the optional Challenge Overlay. The same Seed Code always gives the same fingerprint. It is not a replacement for the Seed Code and cannot reconstruct a world on its own. |
+
+A Seed Code is the whole world, so share it when you want the other player to have that world: in a race, only when the race starts.
 
 ## Download
 
@@ -19,7 +31,7 @@ The recommended file is `DS1-Multi-Randomizer-1.1.0-Setup-x64.exe`. A portable e
 - **One application, one configuration, one world.** Item, ordinary enemy, boss, and Fog/world-transition randomization are configured together in one interface, not as separate tools that you set up and chain by hand.
 - **Automatic orchestration.** You do not need to know in which order the stages have to run or how to carry the result of one into the next: the application runs them in the right order, gives each stage what it needs from the previous one, and checks the result before going on.
 - **Validation and bounded retries.** Recoverable generation failures are retried automatically within defined limits (deterministically, so the same Seed Code still gives the same world). If the limits are used up, generation ends with a clear failure message; a partially generated or invalid world is never presented as ready to apply.
-- **One master seed, one Seed Code.** The master seed controls the whole world. A Seed Code records the settings needed to reproduce it, and another player can load it without recreating your settings by hand. The language of the application is not part of a Seed Code: the same code gives the same world in every language.
+- **One master seed, one Seed Code.** One master seed controls the whole world and one Seed Code reproduces it, as explained [above](#one-master-seed-one-seed-code-one-world).
 - **A simple, guided interface.** Settings are grouped by purpose, with contextual help explaining what each randomizer option does and how it affects the generated game: click the **?** next to an option. **Advanced options** are there when you want more control.
 - **Safe apply and restore.** **Generate** creates the world in a separate workspace and does not change your game files. **Apply to game** is the step that changes the managed game files, and **Restore original game** puts the original files back from the pristine snapshot the application keeps.
 - **Run history and presets.** Earlier worlds stay in the run history: load one again from its Seed Code, regenerate its files where available, or apply it again. Settings can be saved as presets and exported or imported.

@@ -69,5 +69,6 @@ The Nexus edition is built locally from the same sources (`npm run package:win:n
 - Nexus prohibits files that connect to the internet unless crucial, and says auto-update is not crucial: neither edition has any update mechanism or runtime network code path (`docs/NETWORK_AUDIT.md`).
 - Upload ZIP (or 7z) files without passwords or nested archives, each with the exe, a `SHA256.txt` and the licence; every file is virus-scanned (unsigned Electron and .NET single-file binaries are false-positive prone, `docs/ANTIVIRUS_FALSE_POSITIVES.md`).
 - No Dark Souls game files may be included (none are bundled); proper credit to the original authors is required but is no substitute for permission (`THIRD_PARTY_NOTICES.md`, `docs/PRE_NEXUS_AUDIT.md`).
+- The page description ([NEXUS_PAGE.md](NEXUS_PAGE.md)) leads with the same advantage as the README ("One Master Seed. One Seed Code. One World."), then the requirements, offline play, credits and the unsigned/antivirus note.
 - Nexus requires AI-usage tags and accurate descriptions; the owner decides the tags. Recommend offline play and state the requirements (64-bit Windows, own Dark Souls Remastered).
 - The owner must read the Nexus Terms of Service upload licence against the GPL and the upstream licences, and the game-page rules, personally.
