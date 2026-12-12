@@ -12,6 +12,16 @@ A status may say "in part": the entry then names which part is replaced and whic
 
 The entries are not strictly in date order (the newest cluster is at the top, the rest follows roughly newest first, with some late additions at the end). A feature that an entry describes but a later entry removed (the free cursor, the in-app updater, the download of Fog data) must not be restored from the older text. The current facts are in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_STATUS.md`.
 
+## The agent instruction file is internal: untracked, ignored, removed from the published history (2026-12-12, owner decision)
+
+**Status: ACTIVE.**
+
+1. `AGENTS.md` (the working rules for the AI agents) is an internal file. It exists only on a developer's machine; Git ignores it in every folder (`.gitignore`), and it is in no public material: no branch, no tag, no source archive, no package.
+2. The history of the repository is rewritten once (`git filter-repo`, this one path removed and nothing else) so that no reachable commit contains the file. It is a deliberate, single exception to the rule against rewriting published history. Every commit hash and both annotated tag objects change; the rest of every commit stays as it was (the same files, message, author and dates).
+3. **Hashes written before the rewrite are not edited.** In documents, QA records, release manifests, the `build-info.json` of the published 1.0.0 and 1.1.0 files and their build provenance attestations they name the commits that were really built and tested; they no longer resolve in the repository. The map from the earlier hashes to the present ones is kept locally and is not part of the repository.
+4. The release verification (`tools/release/release-verify.mjs`) fails when Git tracks a file of that name, or when the package, the release folder or `app.asar` contains one. The check covers this one file name; widening it needs its own decision.
+5. Older entries below and other documents name `AGENTS.md` as the source of a rule. Read that as "the project's working rules"; what a reader of the repository needs is in the documents listed in `docs/README.md`.
+
 ## Challenge Overlay: generation date on the card and corrected default offsets (2026-12-12, owner decision after the manual test)
 
 **Status: ACTIVE.** Refines the two entries below (item 3 "Defaults" of the next entry is superseded by item 1 here); the identification algorithms, the Spoiler Integrity ledger, generation and Seed Codes are not touched.

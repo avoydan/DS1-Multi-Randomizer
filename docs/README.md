@@ -57,7 +57,7 @@ Documents marked *(generated)* are produced by a script and checked by a test; e
 
 ## Development
 
-- [ARCHITECTURE.md](ARCHITECTURE.md), [WORKSPACE.md](WORKSPACE.md) and [../AGENTS.md](../AGENTS.md): layout, workspace policy and the rules for people and agents working on the repository.
+- [ARCHITECTURE.md](ARCHITECTURE.md) and [WORKSPACE.md](WORKSPACE.md): layout and workspace policy. The working rules for the AI agents (`AGENTS.md`) are an internal file that is not part of the repository ([DECISIONS.md](DECISIONS.md), 2026-12-12).
 - [DESKTOP_PACKAGING.md](DESKTOP_PACKAGING.md): how the Windows package is built.
 - [../tools/diagnostics/README.md](../tools/diagnostics/README.md): diagnostic scripts.
 

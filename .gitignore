@@ -35,3 +35,5 @@ engines/combined/tests/**/obj/
 .env
 .env.*
 .workspace/
+# The agent instruction file is internal: it stays on the developer's machine, in any folder (docs/DECISIONS.md, 2026-12-12).
+AGENTS.md
