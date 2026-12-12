@@ -252,8 +252,6 @@
     "idMode": "Identifikátor",
     "idCompact": "ID světa",
     "idFull": "Kód seedu",
-    "watermark": "Proměnný mikro vodoznak",
-    "watermarkNote": "Nenápadný vzor, který se v čase mění a ztěžuje padělání snímku obrazovky. Není to důkaz.",
     "tray": "Ponechat v oznamovací oblasti po zavření okna",
     "trayNote": "Ukončit z nabídky v oznamovací oblasti.",
     "preview": "Náhled",

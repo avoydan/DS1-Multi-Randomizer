@@ -250,8 +250,6 @@
     "idMode": "Identificatore",
     "idCompact": "ID del mondo",
     "idFull": "Codice seed",
-    "watermark": "Micro filigrana variabile",
-    "watermarkNote": "Un motivo tenue che cambia nel tempo e rende più difficile falsificare uno screenshot. Non è una prova.",
     "tray": "Mantieni nell’area di notifica alla chiusura della finestra",
     "trayNote": "Esci dal menu dell’area di notifica.",
     "preview": "Anteprima",

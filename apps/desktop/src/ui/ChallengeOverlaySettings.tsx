@@ -90,10 +90,6 @@ export function ChallengeOverlaySettingsCard() {
       </div>
 
       <label className="update-auto">
-        <input type="checkbox" role="switch" className="switch" checked={settings.dynamicWatermark} disabled={busy} onChange={(event) => { void update({ dynamicWatermark: event.target.checked }); }} />
-        <span><strong>{t('app.overlay.watermark')}</strong><small>{t('app.overlay.watermarkNote')}</small></span>
-      </label>
-      <label className="update-auto">
         <input type="checkbox" role="switch" className="switch" checked={settings.tray} disabled={busy || !settings.enabled} onChange={(event) => { void update({ tray: event.target.checked }); }} />
         <span><strong>{t('app.overlay.tray')}</strong><small>{t('app.overlay.trayNote')}</small></span>
       </label>

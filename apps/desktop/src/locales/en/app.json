@@ -250,8 +250,6 @@
     "idMode": "Identifier",
     "idCompact": "World ID",
     "idFull": "Seed Code",
-    "watermark": "Changing micro watermark",
-    "watermarkNote": "A faint pattern that changes over time, as a hindrance to faking a screenshot. It is not a proof.",
     "tray": "Keep in the system tray when the window is closed",
     "trayNote": "Quit from the tray menu.",
     "preview": "Preview",

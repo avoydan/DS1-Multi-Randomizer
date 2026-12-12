@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, WatermarkSpec } from '@ds1tr/contracts';
+import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView } from '@ds1tr/contracts';
 
 /**
  * What the Challenge Overlay card shows, as pure functions (docs/CHALLENGE_OVERLAY.md). No clock, no file and no process is read here: the caller passes the time and the world.
@@ -7,8 +7,6 @@ import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView
 
 /** How long an answer is trusted when no newer one arrives: 1.5 refresh intervals, so a missed refresh (never a failed one: that shows "unavailable" at once) cannot leave an old status up for long. */
 export const WORLD_TTL_MS = 90 * 1000;
-/** The watermark pattern changes every bucket. */
-export const WATERMARK_BUCKET_MS = 60 * 1000;
 /** The longest Seed Code the full card shows (real codes are about 150 characters; seven wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */
 export const FULL_ID_MAX_LENGTH = 300;
 export const BASE32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -24,29 +22,6 @@ export function compactWorldId(seedCode: string): string {
   let out = '';
   for (let index = 0; index < 8; index += 1) out += BASE32[digest[index] % 32];
   return `W-${out.slice(0, 4)}-${out.slice(4)}`;
-}
-
-/**
- * The watermark: a few faint dots on a small grid, a pure function of PUBLIC values only (Seed Code, status, application version, time bucket). No key, no DPAPI secret, no user or hardware
- * identifier, no random state, no shared secret: anybody with the source can recompute it. It makes a still image of an old or edited card harder to pass off as current; it is not a
- * cryptographic proof of anything.
- */
-export function watermarkFor(input: { seedCode: string; status: string; appVersion: string; now: number }): WatermarkSpec {
-  const bucket = Math.floor(input.now / WATERMARK_BUCKET_MS);
-  const hash = createHash('sha256').update(`ds1tr-overlay-watermark-v1|${canonicalSeed(input.seedCode)}|${input.status}|${input.appVersion}|${bucket}`, 'utf8').digest();
-  const size = 48;
-  const cells: WatermarkSpec['cells'] = [];
-  for (let index = 0; index < 12; index += 1) {
-    const a = hash[index * 2];
-    const b = hash[index * 2 + 1];
-    cells.push({
-      x: Math.round(((index % 4) * 12 + 2 + (a % 8)) * 100) / 100,
-      y: Math.round((Math.floor(index / 4) * 16 + 2 + (b % 12)) * 100) / 100,
-      radius: Math.round((0.7 + (a >> 3) / 40) * 100) / 100,
-      opacity: Math.round((0.05 + (b >> 4) / 160) * 1000) / 1000,
-    });
-  }
-  return { size, cells, token: hash.subarray(30, 32).toString('hex') };
 }
 
 export interface ViewInput {
@@ -67,10 +42,10 @@ export interface ViewInput {
 export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null {
   const { settings, world } = input;
   const base = { backgroundOpacity: settings.backgroundOpacity / 100, scale: settings.size / 100 };
-  if (!world || input.fetchedAt === null) return { kind: 'unavailable', reason: 'error', world: null, watermark: null, ...base };
+  if (!world || input.fetchedAt === null) return { kind: 'unavailable', reason: 'error', world: null, ...base };
   if (!world.ok && (world.reason === 'none' || world.reason === 'not-active')) return null;
-  if (!world.ok) return { kind: 'unavailable', reason: world.reason, world: null, watermark: null, ...base };
-  if (input.now - input.fetchedAt > (input.ttlMs ?? WORLD_TTL_MS) || input.now < input.fetchedAt) return { kind: 'unavailable', reason: 'stale', world: null, watermark: null, ...base };
+  if (!world.ok) return { kind: 'unavailable', reason: world.reason, world: null, ...base };
+  if (input.now - input.fetchedAt > (input.ttlMs ?? WORLD_TTL_MS) || input.now < input.fetchedAt) return { kind: 'unavailable', reason: 'stale', world: null, ...base };
   const applied = world.world;
   const idKind = settings.idMode === 'full' && applied.seedCode.length <= FULL_ID_MAX_LENGTH ? 'full' : 'compact';
   return {
@@ -80,7 +55,6 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
       id: idKind === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind,
       profile: applied.profile, status: applied.status, firstViewedAt: applied.status === 'SPOILED' ? applied.firstViewedAt : null,
     },
-    watermark: settings.dynamicWatermark ? watermarkFor({ seedCode: applied.seedCode, status: applied.status, appVersion: input.appVersion, now: input.now }) : null,
   };
 }
 

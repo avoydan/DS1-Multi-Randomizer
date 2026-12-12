@@ -250,8 +250,6 @@
     "idMode": "Kennung",
     "idCompact": "Welt-ID",
     "idFull": "Seed-Code",
-    "watermark": "Wechselndes Mikro-Wasserzeichen",
-    "watermarkNote": "Ein schwaches Muster, das sich mit der Zeit ändert und das Fälschen eines Screenshots erschwert. Es ist kein Beweis.",
     "tray": "Beim Schließen des Fensters im Infobereich behalten",
     "trayNote": "Über das Menü des Infobereichs beenden.",
     "preview": "Vorschau",

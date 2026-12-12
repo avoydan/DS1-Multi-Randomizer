@@ -250,8 +250,6 @@
     "idMode": "Identificatie",
     "idCompact": "Wereld-ID",
     "idFull": "Seedcode",
-    "watermark": "Wisselend micro-watermerk",
-    "watermarkNote": "Een vaag patroon dat in de loop van de tijd verandert en het vervalsen van een screenshot bemoeilijkt. Het is geen bewijs.",
     "tray": "In het systeemvak houden als het venster wordt gesloten",
     "trayNote": "Afsluiten via het menu van het systeemvak.",
     "preview": "Voorbeeld",

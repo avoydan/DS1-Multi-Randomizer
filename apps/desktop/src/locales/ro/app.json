@@ -252,8 +252,6 @@
     "idMode": "Identificator",
     "idCompact": "ID lume",
     "idFull": "Cod seed",
-    "watermark": "Micro filigran variabil",
-    "watermarkNote": "Un model discret care se schimbă în timp și îngreunează falsificarea unei capturi de ecran. Nu este o dovadă.",
     "tray": "Păstrează în zona de notificare la închiderea ferestrei",
     "trayNote": "Ieșire din meniul zonei de notificare.",
     "preview": "Previzualizare",

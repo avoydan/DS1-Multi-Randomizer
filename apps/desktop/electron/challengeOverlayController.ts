@@ -10,7 +10,7 @@ import type { GameWindowState, GameWindowTracker, GameWindowTrackerFactory } fro
  *  - The overlay window is created only after the backend is ready and the main window is shown (`setReady(true)`), only while the setting is on, and only when the tracker reports a game window
  *    that is visible and in the foreground. It is destroyed when the game window disappears, hidden while the game is minimized or in the background.
  *  - The applied world is fetched when the card is about to appear (again when it returns after more than `SHOW_REFRESH_MS`), AT ONCE after an application event (`worldChanged`: Apply,
- *    Restore, a reveal) whether the card is visible or not, and once a minute while the card is visible (this is also what rotates the watermark). From the moment of such an event the card shows
+ *    Restore, a reveal) whether the card is visible or not, and once a minute while the card is visible (the status is never trusted for longer than the TTL). From the moment of such an event the card shows
  *    no status until the new answer is in, an answer that was asked for before the event is discarded, a failed answer is "unavailable", and an answer older than the TTL is "unavailable" too:
  *    a status that may have changed is never shown. No polling when nothing is visible.
  *  - A tracker that cannot work (the native binding is missing, reads keep failing) reports a failure: the overlay is torn down, the reason is kept for the interface and the log, and the next

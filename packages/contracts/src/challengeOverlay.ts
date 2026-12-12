@@ -22,13 +22,12 @@ export interface ChallengeOverlaySettings {
   backgroundOpacity: number;
   /** A short World ID or the full Seed Code. */
   idMode: OverlayIdMode;
-  dynamicWatermark: boolean;
   /** Keep the application in the system tray when its window is closed (only while the overlay is on). */
   tray: boolean;
 }
 
 export const DEFAULT_CHALLENGE_OVERLAY_SETTINGS: ChallengeOverlaySettings = {
-  enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', dynamicWatermark: true, tray: false,
+  enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false,
 };
 
 /** The world whose package is applied to the game right now, with the status the Spoiler Integrity ledger holds for it. */
@@ -46,15 +45,6 @@ export interface AppliedWorldSummary {
 export type AppliedWorldUnavailable = 'none' | 'not-active' | 'unreliable' | 'error';
 export type AppliedWorldResult = { ok: true; world: AppliedWorldSummary } | { ok: false; reason: AppliedWorldUnavailable };
 
-/** A small geometric pattern, a pure function of public values (docs/CHALLENGE_OVERLAY.md). A visual hindrance for a static fake, not a proof. */
-export interface WatermarkSpec {
-  /** The side of the square the cells are drawn in. */
-  size: number;
-  cells: Array<{ x: number; y: number; radius: number; opacity: number }>;
-  /** A short, public token of the inputs (Seed Code, status, version, time bucket). */
-  token: string;
-}
-
 export interface ChallengeOverlayView {
   /** `world`: an applied world is shown; `unavailable`: the card says so (never a stale status). */
   kind: 'world' | 'unavailable';
@@ -68,7 +58,6 @@ export interface ChallengeOverlayView {
     status: SpoilerStatus;
     firstViewedAt: string | null;
   } | null;
-  watermark: WatermarkSpec | null;
   /** 0..1 */
   backgroundOpacity: number;
   /** 0.75..1.5 */

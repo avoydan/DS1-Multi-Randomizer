@@ -248,8 +248,6 @@
     "idMode": "Mã định danh",
     "idCompact": "ID thế giới",
     "idFull": "Mã seed",
-    "watermark": "Vi hình mờ thay đổi",
-    "watermarkNote": "Một họa tiết mờ thay đổi theo thời gian, gây khó khăn cho việc làm giả ảnh chụp màn hình. Đây không phải bằng chứng.",
     "tray": "Giữ trong khay hệ thống khi đóng cửa sổ",
     "trayNote": "Thoát từ menu khay hệ thống.",
     "preview": "Xem trước",

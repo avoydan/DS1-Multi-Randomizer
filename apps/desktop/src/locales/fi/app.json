@@ -250,8 +250,6 @@
     "idMode": "Tunniste",
     "idCompact": "Maailman tunnus",
     "idFull": "Siemenkoodi",
-    "watermark": "Vaihtuva mikrovesileima",
-    "watermarkNote": "Himmeä kuvio, joka muuttuu ajan myötä ja vaikeuttaa kuvakaappauksen väärentämistä. Se ei ole todiste.",
     "tray": "Pidä ilmoitusalueella ikkunan sulkemisen jälkeen",
     "trayNote": "Lopeta ilmoitusalueen valikosta.",
     "preview": "Esikatselu",

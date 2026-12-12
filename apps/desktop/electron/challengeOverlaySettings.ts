@@ -8,7 +8,7 @@ export const POSITIONS: readonly OverlayPosition[] = ['top-left', 'top-center', 
 export const SIZES: readonly OverlaySize[] = [75, 100, 125, 150];
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', dynamicWatermark: true, tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false };
 
 const MODES: readonly OverlayIdMode[] = ['compact', 'full'];
 
@@ -23,7 +23,6 @@ export function normalizeOverlaySettings(raw: unknown): ChallengeOverlaySettings
     enabled: source.enabled === true,
     position, size, idMode,
     backgroundOpacity: opacity,
-    dynamicWatermark: typeof source.dynamicWatermark === 'boolean' ? source.dynamicWatermark : DEFAULTS.dynamicWatermark,
     tray: source.tray === true,
   };
 }
@@ -34,7 +33,6 @@ const VALID_FIELD: Record<keyof ChallengeOverlaySettings, (value: unknown) => bo
   size: (value) => SIZES.includes(value as OverlaySize),
   backgroundOpacity: (value) => typeof value === 'number' && Number.isFinite(value),
   idMode: (value) => MODES.includes(value as OverlayIdMode),
-  dynamicWatermark: (value) => typeof value === 'boolean',
   tray: (value) => typeof value === 'boolean',
 };
 

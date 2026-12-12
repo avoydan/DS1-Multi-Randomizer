@@ -63,7 +63,7 @@ const FORBIDDEN = [
   // enumerating, steering, changing windows and the cursor
   /EnumWindows|EnumProcesses|CreateToolhelp32Snapshot|Process32|FindWindow|GetWindowText|GetClassName/, /SetForegroundWindow|SetFocus|SetActiveWindow|BringWindowToTop|SetWindowPos|MoveWindow|ShowWindow|SetWindowLong|SendMessage|PostMessage|SendInput|keybd_event|mouse_event/,
   /SetCursorPos|ClipCursor|ShowCursor|GetCursorPos|SetCapture/,
-  // secrets and identifiers (the watermark and the tracker use none)
+  // secrets and identifiers (the tracker uses none)
   /safeStorage|DPAPI|randomBytes|randomUUID|Math\.random|createHmac|createCipher|createSign|machine-?id|hostname\(|userInfo\(|networkInterfaces/i,
 ];
 

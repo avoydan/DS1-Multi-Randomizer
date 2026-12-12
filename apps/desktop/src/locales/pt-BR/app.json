@@ -250,8 +250,6 @@
     "idMode": "Identificador",
     "idCompact": "ID do mundo",
     "idFull": "Código de seed",
-    "watermark": "Micro marca d'água variável",
-    "watermarkNote": "Um padrão discreto que muda com o tempo e dificulta falsificar uma captura de tela. Não é uma prova.",
     "tray": "Manter na bandeja do sistema ao fechar a janela",
     "trayNote": "Sair pelo menu da bandeja.",
     "preview": "Pré-visualização",

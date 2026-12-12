@@ -250,8 +250,6 @@
     "idMode": "Azonosító",
     "idCompact": "Világ-azonosító",
     "idFull": "Seedkód",
-    "watermark": "Változó mikro-vízjel",
-    "watermarkNote": "Halvány minta, amely idővel változik, és megnehezíti a képernyőkép hamisítását. Nem bizonyíték.",
     "tray": "Maradjon az értesítési területen az ablak bezárásakor",
     "trayNote": "Kilépés az értesítési terület menüjéből.",
     "preview": "Előnézet",

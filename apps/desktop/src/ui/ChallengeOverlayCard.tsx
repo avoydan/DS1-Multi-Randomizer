@@ -3,20 +3,14 @@ import type { ChallengeOverlayView } from '@ds1tr/contracts';
 
 /**
  * The card of the Challenge Overlay (docs/CHALLENGE_OVERLAY.md). One drawing, used by the overlay window and by the preview in the settings. It only draws what the main process computed;
- * it decides nothing (the status, the identifier and the watermark are already in the view) and shows no secret: the watermark is a public pattern, a visual hindrance and not a proof.
+ * it decides nothing (the status and the identifier are already in the view) and shows no secret.
  */
 export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
   const { t, i18n } = useTranslation();
   const world = view.world;
   const when = world?.firstViewedAt ? new Date(world.firstViewedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' }) : null;
-  const mark = view.watermark;
   return (
     <div className={`overlay-card${view.kind === 'unavailable' ? ' overlay-card-unavailable' : ''}${world?.idKind === 'full' ? ' overlay-card-full' : ''}`} style={{ background: `rgba(10, 13, 19, ${view.backgroundOpacity})` }} role="status">
-      {mark && (
-        <svg className="overlay-watermark" viewBox={`0 0 ${mark.size} ${mark.size}`} aria-hidden="true" data-token={mark.token}>
-          {mark.cells.map((cell, index) => <circle key={index} cx={cell.x} cy={cell.y} r={cell.radius} fill="#f3e6c6" opacity={cell.opacity} />)}
-        </svg>
-      )}
       {view.kind === 'world' && world ? (
         <>
           <div className="overlay-title">{world.title}</div>

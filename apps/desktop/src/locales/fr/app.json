@@ -250,8 +250,6 @@
     "idMode": "Identifiant",
     "idCompact": "ID du monde",
     "idFull": "Code de seed",
-    "watermark": "Micro-filigrane changeant",
-    "watermarkNote": "Un motif discret qui change avec le temps et gêne la falsification d’une capture d’écran. Ce n’est pas une preuve.",
     "tray": "Garder dans la zone de notification à la fermeture de la fenêtre",
     "trayNote": "Quitter depuis le menu de la zone de notification.",
     "preview": "Aperçu",

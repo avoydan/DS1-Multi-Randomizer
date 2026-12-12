@@ -250,8 +250,6 @@
     "idMode": "Tanımlayıcı",
     "idCompact": "Dünya Kimliği",
     "idFull": "Seed kodu",
-    "watermark": "Değişen mikro filigran",
-    "watermarkNote": "Zamanla değişen soluk bir desen; ekran görüntüsü sahteciliğini zorlaştırır. Kanıt değildir.",
     "tray": "Pencere kapatılınca sistem tepsisinde tut",
     "trayNote": "Tepsi menüsünden çık.",
     "preview": "Önizleme",

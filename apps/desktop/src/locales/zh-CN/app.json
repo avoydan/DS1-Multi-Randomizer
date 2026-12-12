@@ -248,8 +248,6 @@
     "idMode": "标识符",
     "idCompact": "世界 ID",
     "idFull": "种子码",
-    "watermark": "变化的微水印",
-    "watermarkNote": "一种随时间变化的淡淡图案，增加伪造截图的难度。它不是证明。",
     "tray": "关闭窗口后保留在系统托盘",
     "trayNote": "从托盘菜单退出。",
     "preview": "预览",

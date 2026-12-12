@@ -254,8 +254,6 @@
     "idMode": "Identyfikator",
     "idCompact": "ID świata",
     "idFull": "Kod seeda",
-    "watermark": "Zmienny mikroznak wodny",
-    "watermarkNote": "Ledwo widoczny wzór zmieniający się w czasie, utrudniający podrobienie zrzutu ekranu. To nie jest dowód.",
     "tray": "Zostaw w zasobniku systemowym po zamknięciu okna",
     "trayNote": "Zakończ z menu zasobnika.",
     "preview": "Podgląd",

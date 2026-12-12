@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_POSITIONS, OVERLAY_SIZES } from '@ds1tr/contracts';
 import { DEFAULTS, OPACITY_MAX, OPACITY_MIN, POSITIONS, SIZES, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
 import { BASE_CARD, BASE_CARDS, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
-import { FULL_ID_MAX_LENGTH, WATERMARK_BUCKET_MS, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView, watermarkFor } from '../dist-electron/challengeOverlayModel.js';
+import { FULL_ID_MAX_LENGTH, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView } from '../dist-electron/challengeOverlayModel.js';
 import { ChallengeOverlayController, REFRESH_INTERVAL_MS, SHOW_REFRESH_MS } from '../dist-electron/challengeOverlayController.js';
 import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 
@@ -19,18 +19,18 @@ test('the electron copies of the constants are the contract (the electron build 
   assert.deepEqual(DEFAULTS, DEFAULT_CHALLENGE_OVERLAY_SETTINGS);
 });
 
-test('the approved defaults: off, top right, 100%, 85%, compact ID, watermark on, no tray', () => {
-  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', dynamicWatermark: true, tray: false });
+test('the approved defaults: off, top right, 100%, 85%, compact ID, no tray', () => {
+  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false });
   assert.deepEqual(normalizeOverlaySettings('nonsense'), normalizeOverlaySettings(null));
 });
 
 test('stored values are validated: bad fields take their default, numbers are clamped, nothing throws', () => {
-  const stored = normalizeOverlaySettings({ enabled: 'yes', position: 'left', size: 110, backgroundOpacity: 5, idMode: 'huge', dynamicWatermark: 0, tray: 1 });
+  const stored = normalizeOverlaySettings({ enabled: 'yes', position: 'left', size: 110, backgroundOpacity: 5, idMode: 'huge', tray: 1 });
   assert.deepEqual(stored, { ...DEFAULTS, backgroundOpacity: 20 }, 'every bad field takes its default; a number is clamped, not reset');
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 1000 }).backgroundOpacity, 100);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 20.4 }).backgroundOpacity, 20);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: Number.NaN }).backgroundOpacity, 85);
-  assert.deepEqual(normalizeOverlaySettings({ enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', dynamicWatermark: false, tray: true }), { enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', dynamicWatermark: false, tray: true });
+  assert.deepEqual(normalizeOverlaySettings({ enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', tray: true }), { enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', tray: true });
 });
 
 test('a change from the interface keeps what the person had when a value is invalid, and ignores unknown keys', () => {
@@ -107,28 +107,6 @@ test('the compact World ID is a short public fingerprint of the Seed Code: stabl
   assert.ok(!id.includes('06NWCQQ3'));
 });
 
-test('the watermark is a pure function of public values: deterministic, changes with the time bucket, the status, the world and the version; no secret, no clock of its own', () => {
-  const base = { seedCode: SEED, status: 'UNSPOILED', appVersion: '1.1.0', now: 10 * WATERMARK_BUCKET_MS + 5 };
-  const first = watermarkFor(base);
-  assert.deepEqual(watermarkFor({ ...base, now: base.now + 1000 }), first, 'the same bucket gives the same pattern');
-  assert.deepEqual(watermarkFor({ ...base }), first);
-  assert.notDeepEqual(watermarkFor({ ...base, now: base.now + WATERMARK_BUCKET_MS }), first, 'the next bucket gives another pattern');
-  assert.notDeepEqual(watermarkFor({ ...base, status: 'SPOILED' }), first);
-  assert.notDeepEqual(watermarkFor({ ...base, seedCode: `${SEED}X` }), first);
-  assert.notDeepEqual(watermarkFor({ ...base, appVersion: '1.2.0' }), first);
-  assert.equal(first.cells.length, 12);
-  for (const cell of first.cells) assert.ok(cell.x >= 0 && cell.x <= first.size && cell.y >= 0 && cell.y <= first.size && cell.radius > 0 && cell.opacity > 0 && cell.opacity < 0.3, 'faint and inside its square');
-  assert.match(first.token, /^[0-9a-f]{4}$/u);
-});
-
-test('the watermark module reads no key, no user or machine identifier and no random state', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const source = await readFile(new URL('./challengeOverlayModel.ts', import.meta.url), 'utf8');
-  const code = source.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/\/\/.*$/gmu, '');
-  assert.doesNotMatch(code, /safeStorage|installation-key|spoilerKey|DS1TR_|process\.env|os\.|hostname|userInfo|machine|randomBytes|Math\.random|Date\.now|new Date/iu);
-  assert.match(code, /from 'node:crypto'/u);
-});
-
 const worldAnswer = (status = 'UNSPOILED', extra = {}) => ({ ok: true, world: { seedCode: SEED, masterSeed: 'my-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: null, appVersion: '1.1.0', ...extra } });
 const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.1.0', ...overrides });
 
@@ -142,7 +120,6 @@ test('the card shows the applied world: name, master seed, World ID or full Seed
   assert.deepEqual([spoiled.world.status, spoiled.world.firstViewedAt], ['SPOILED', '2026-12-10T12:00:00.000Z']);
   const unknown = buildOverlayView(input({ world: worldAnswer('UNKNOWN', { firstViewedAt: '2026-12-10T12:00:00.000Z' }) }));
   assert.equal(unknown.world.firstViewedAt, null);
-  assert.equal(buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, dynamicWatermark: false }) })).watermark, null);
 });
 
 test('nothing applied means no card; an unclear state, an error or an old answer means a card that says unavailable, never an old status', () => {
@@ -150,7 +127,7 @@ test('nothing applied means no card; an unclear state, an error or an old answer
   assert.equal(buildOverlayView(input({ world: { ok: false, reason: 'not-active' } })), null);
   for (const reason of ['unreliable', 'error']) assert.deepEqual([buildOverlayView(input({ world: { ok: false, reason } })).kind, buildOverlayView(input({ world: { ok: false, reason } })).world], ['unavailable', null]);
   const stale = buildOverlayView(input({ now: 1000 + WORLD_TTL_MS + 1 }));
-  assert.deepEqual([stale.kind, stale.reason, stale.world, stale.watermark], ['unavailable', 'stale', null, null]);
+  assert.deepEqual([stale.kind, stale.reason, stale.world], ['unavailable', 'stale', null]);
   assert.equal(buildOverlayView(input({ now: 1000 + WORLD_TTL_MS })).kind, 'world', 'exactly at the TTL it is still fresh');
   assert.equal(buildOverlayView(input({ now: 500 })).kind, 'unavailable', 'a clock that went back is not trusted');
   assert.deepEqual(buildOverlayView(input({ world: null, fetchedAt: null })).kind, 'unavailable');
@@ -161,7 +138,6 @@ test('a status change to SPOILED changes the next card at once (the card is buil
   const after = buildOverlayView(input({ world: worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' }) }));
   assert.equal(before.world.status, 'UNSPOILED');
   assert.equal(after.world.status, 'SPOILED');
-  assert.notDeepEqual(before.watermark, after.watermark);
 });
 
 test('the preview is a sample world with the person\'s own settings, never their applied world', () => {
@@ -331,7 +307,7 @@ test('Applied World: nothing applied or a restore hides the card; an unclear sta
   assert.equal(h.controller.resources.timer, false);
 });
 
-test('while the card is visible one timer asks again once a minute (this also rotates the watermark); an old answer turns into "unavailable"', async () => {
+test('while the card is visible one timer asks again once a minute; an old answer turns into "unavailable"', async () => {
   const h = harness();
   h.controller.configure(on());
   h.controller.setReady(true);
@@ -339,12 +315,10 @@ test('while the card is visible one timer asks again once a minute (this also ro
   const [[, timer]] = [...h.state.timers.entries()];
   assert.equal(timer.ms, REFRESH_INTERVAL_MS);
   const window = h.live()[0];
-  const first = window.rendered.at(-1).watermark;
   h.state.now += REFRESH_INTERVAL_MS;
   timer.callback();
   await h.tick();
   assert.equal(h.state.fetches, 2);
-  assert.notDeepEqual(window.rendered.at(-1).watermark, first, 'a new bucket, a new pattern');
   // The backend stops answering in time: the next draw happens past the TTL with the old answer.
   h.state.now += WORLD_TTL_MS + 1;
   h.state.fetchGate = null;
@@ -566,7 +540,7 @@ test('the same game window gets a card of the same relative size on 100%, 125%, 
 test('the overlay settings are application settings: not in the settings registry, the generation settings, a preset, a Seed Code or the generated inventory (which says so)', () => {
   const ids = SETTINGS.map((setting) => setting.id ?? setting.path ?? '').join(' ');
   const generation = JSON.stringify(DEFAULT_GENERATION_SETTINGS);
-  for (const word of ['overlay', 'challengeOverlay', 'watermark', 'tray']) {
+  for (const word of ['overlay', 'challengeOverlay', 'tray']) {
     assert.equal(ids.toLowerCase().includes(word.toLowerCase()), false, `registry: ${word}`);
     assert.equal(generation.toLowerCase().includes(word.toLowerCase()), false, `generation settings: ${word}`);
   }
