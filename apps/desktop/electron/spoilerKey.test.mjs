@@ -118,10 +118,10 @@ test('the message to the backend carries the key only when there is one, and say
 
 test('main.ts hands the key over IPC only: not as an argument, not through the environment, not into a log, and a development key variable is not passed on', async () => {
   const main = await readFile(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/u, '$1')), 'main.ts'), 'utf8');
-  assert.match(main, /child\.send\(keyMessage\(key\)\)/u);
-  assert.match(main, /DS1TR_DEV_SPOILER_KEY: undefined/u);
+  assert.match(main, /child\.postMessage\(keyMessage\(key\)\)/u);
+  assert.match(main, /delete inherited\.DS1TR_DEV_SPOILER_KEY;/u);
   assert.doesNotMatch(main, /DS1TR_SPOILER_KEY\b|key\.key\.toString|\.toString\('hex'\)/u);
-  const spawnCall = main.slice(main.indexOf('const child = spawn('), main.indexOf('const spawnReturnedMs'));
+  const spawnCall = main.slice(main.indexOf('const child = utilityProcess.fork('), main.indexOf('const forkReturnedMs'));
   assert.doesNotMatch(spawnCall, /key/iu.exec('') ? /x^/u : /\bkey\.key\b|spoilerKey\(/u, 'the spawn call does not take the key');
   assert.doesNotMatch(main.slice(main.indexOf("desktopLog.write('info', `spoiler storage key"), main.indexOf("desktopLog.write('info', `spoiler storage key") + 80), /\.key\b/u, 'only the state is logged');
 });

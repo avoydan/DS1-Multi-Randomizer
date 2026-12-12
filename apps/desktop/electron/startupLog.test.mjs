@@ -75,7 +75,7 @@ test('the main process: the boot module is first, one instance per user data fol
   assert.ok(main.indexOf('requestSingleInstanceLock') < main.indexOf('app.whenReady()'), 'the lock is taken before any startup work is registered');
   assert.equal((main.match(/app\.whenReady\(\)/gu) ?? []).length, 1);
   assert.match(main, /let backendStarting: Promise<void> \| null = null;[\s\S]*launchBackend\(\)\.finally/u, 'concurrent start requests join one start');
-  assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'the backend has exactly one spawn site');
+  assert.equal((main.match(/utilityProcess\.fork\(/gu) ?? []).length, 1, 'the backend has exactly one launch site');
   assert.equal((main.match(/[^n] launchBackend\(\)|= launchBackend\(\)|launchBackend\(\)\.finally/gu) ?? []).length, 1, 'launchBackend is only called from the single-flight wrapper');
   assert.doesNotMatch(main, /armCursorHelperAfterStart|cursorHelper|createCursorHelper/u, 'no helper is armed or created by the start');
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
@@ -125,9 +125,12 @@ test('backend start: what counts as retryable', () => {
 
 test('the main process starts the backend only through the bounded retry, one attempt at a time', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
-  assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'one spawn site');
+  assert.equal((main.match(/utilityProcess\.fork\(/gu) ?? []).length, 1, 'one launch site');
+  // A process creation that security software holds must never block the main thread while the application starts (docs/DECISIONS.md): the backend is a utility process, never a synchronous spawn of the executable.
+  assert.doesNotMatch(main, /spawn(Sync)?\(process\.execPath|ELECTRON_RUN_AS_NODE: '1'|execFileSync|execSync|spawnSync/u, 'no synchronous or run-as-Node start of the executable');
+  assert.match(main, /child\.once\('spawn', \(\) => \{[\s\S]*?BACKEND_LISTEN_LIMIT_MS\);\n    \}\);/u, 'the listen limit starts when the process exists, not when the launch is requested');
   assert.match(main, /startWithRetry\(\{\n\s+attempt: spawnBackendOnce,/u);
-  assert.match(main, /async function spawnBackendOnce[\s\S]*?await stopBackend\(\);[\s\S]*?const child = spawn\(process\.execPath/u, 'the previous child is stopped before the next is spawned');
+  assert.match(main, /async function spawnBackendOnce[\s\S]*?await stopBackend\(\);[\s\S]*?const child = utilityProcess\.fork\(entry/u, 'the previous child is stopped before the next is started');
   assert.equal((main.match(/spawnBackendOnce/gu) ?? []).length, 2, 'the attempt function is only referenced by the retry wrapper (plus its own definition)');
   assert.match(main, /output = \(output \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup output is bounded');
   assert.match(main, /errors = \(errors \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup errors are bounded');
@@ -185,7 +188,7 @@ test('executable identity: classification, streamed SHA-256, and a hash cache ke
 test('the main process records the stages of a backend start separately, the commit figures, and the deferred executable hash', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
   assert.match(main, /const logTiming = \(outcome: string\): void => breadcrumb\('BACKEND_TIMING'[^\n]*spawnCallMs[^\n]*spawnEventMs[^\n]*firstOutputMs[^\n]*totalMs/u);
-  assert.match(main, /child\.once\('spawn', \(\) => \{ timing\.spawnEventMs = Date\.now\(\) - began; \}\);/u);
+  assert.match(main, /child\.once\('spawn', \(\) => \{\n      timing\.spawnEventMs = Date\.now\(\) - began;/u, 'the time until the process exists is measured at its spawn event');
   assert.match(main, /\.\.\.memorySnapshot\(\) \};\n    \} \}\);/u, 'every heartbeat carries the memory snapshot');
   assert.match(main, /breadcrumb\('STARTUP_COMPLETE', 'INFO', \{[^\n]*\.\.\.memorySnapshot\(\) \}\);/u);
   assert.match(main, /setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)[^\n]*\}, 3000\)\.unref\(\);/u, 'hashing waits until the start has completed');

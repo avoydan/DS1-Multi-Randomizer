@@ -28,6 +28,7 @@ import { fogConnectionsForEntry, fogHintsStateFor, fogHostLogFor } from './core/
 import { appliedWorld } from './core/appliedWorld.js';
 import { hasRunFolders, migrateRuns, purgeFailedRun, sealGeneratedRun, SEALED_RAW_SPOILER_FILE_NAME } from './core/runSpoilerFiles.js';
 import { awaitKeyHandoff, SpoilerStorage } from './core/spoilerStorage.js';
+import { parentChannel } from './core/parentChannel.js';
 import { SpoilerIntegrity, worldKeyOf } from './core/spoilerIntegrity.js';
 import { manifestTextWithoutPlacementAreas, withoutPlacementAreas } from './core/manifestRedaction.js';
 import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
@@ -60,7 +61,8 @@ const generationDependencies = {
 const runRoot = path.join(defaultStateRoot(), 'runs');
 // Protected spoiler storage (docs/HINT_SHEET.md): the installation key arrives from the desktop shell over the private IPC channel (never from a file, an argument or the environment of a
 // packaged build). Without it nothing spoiler-bearing is written or read; worlds still generate and apply.
-const spoilerStorage = new SpoilerStorage(awaitKeyHandoff(process, process.env, process.env.DS1TR_RUNTIME_ROOT));
+const shellChannel = parentChannel(process);
+const spoilerStorage = new SpoilerStorage(awaitKeyHandoff(shellChannel, process.env, process.env.DS1TR_RUNTIME_ROOT));
 // Spoiler Integrity (docs/HINT_SHEET.md): which worlds this installation has revealed, keyed by Seed Code, in a sealed ledger of its own that no history cleanup touches.
 const spoilerIntegrity = new SpoilerIntegrity(defaultStateRoot(), {
   storage: spoilerStorage,
@@ -577,6 +579,8 @@ server.listen(PORT, HOST, () => {
   breadcrumb('BACKEND_LISTENING', 'INFO', { port: typeof address === 'object' && address ? address.port : PORT });
   console.log(`[backend] http://${HOST}:${typeof address === 'object' && address ? address.port : PORT}`);
 });
-process.on('message', (message) => {
-  if (message === 'shutdown') server.close(() => process.exit(0));
+shellChannel.on('message', (message) => {
+  if (message !== 'shutdown') return;
+  breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event: 'requested' });
+  server.close(() => { breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event: 'closed' }); process.exit(0); });
 });
