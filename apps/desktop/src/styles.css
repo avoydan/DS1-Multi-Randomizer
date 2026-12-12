@@ -569,22 +569,28 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
   .content { padding-left: 18px; padding-right: 18px; }
 }
 
-/* Challenge Overlay (docs/CHALLENGE_OVERLAY.md): the card of the overlay window, its drawing in the settings preview, and the settings controls. The card has a fixed base size (the geometry
-   in electron/challengeOverlayGeometry.ts pins the same numbers); the scale is applied from outside (the window zoom factor, a transform in the preview), so text, border and padding scale together. */
+/* Challenge Overlay (docs/CHALLENGE_OVERLAY.md): the card of the overlay window, its drawing in the settings preview, and the settings controls. The card has the base size the main process computed for its content (cardSize in
+   electron/challengeOverlayGeometry.ts uses the same paddings and line heights, and a test pins them); the scale is applied from outside (the window zoom factor, a transform in the preview), so text, border and padding scale together. */
 :root.overlay-root, :root.overlay-root body, :root.overlay-root #root { background: transparent; overflow: hidden; margin: 0; }
-.overlay-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 232px; height: 54px; padding: 0 10px; border: 1px solid rgba(240, 185, 79, .38); border-radius: 6px; color: var(--text); font-size: 12px; line-height: 17px; overflow: hidden; user-select: none; pointer-events: none; }
-.overlay-card-full { width: 300px; height: 140px; justify-content: flex-start; padding-top: 6px; }
-.overlay-card-unavailable { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; }
-.overlay-unavailable { min-width: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 15px; }
-.overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.overlay-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 7px 10px; border: 1px solid rgba(240, 185, 79, .38); border-radius: 6px; color: var(--text); font-size: 12px; line-height: 17px; overflow: hidden; user-select: none; pointer-events: none; }
+.overlay-layout-minimal { padding: 4px 6px; border: 0; border-radius: 0; background: none; color: #fff; text-shadow: 0 0 2px #000, 0 0 4px #000, 1px 1px 2px #000, -1px -1px 2px #000; }
+.overlay-layout-minimal .overlay-version, .overlay-layout-minimal .overlay-id-label { color: #e6e9ef; }
+.overlay-name { flex: none; min-width: 0; font-size: 12px; line-height: 17px; letter-spacing: .04em; white-space: nowrap; }
+.overlay-title { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.overlay-unavailable { height: 30px; min-width: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 15px; }
+.overlay-layout-minimal .overlay-unavailable { color: #e6e9ef; }
+.overlay-unavailable .overlay-dot { display: inline-block; vertical-align: middle; }
+.overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 17px; }
 .overlay-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; letter-spacing: .02em; }
 .overlay-status strong { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .overlay-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.overlay-version { flex: none; color: var(--muted); font-size: 11px; }
-.overlay-token { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.overlay-token-label { color: var(--muted); }
-.overlay-token-full { white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 13px; }
+.overlay-version { flex: none; color: var(--muted); font-size: 11px; line-height: 17px; }
+.overlay-id-row { min-width: 0; height: 17px; white-space: nowrap; overflow: hidden; }
+.overlay-id-label { color: var(--muted); }
+.overlay-id-seed { height: auto; white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 13px; }
 .overlay-id { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+/* Mixed fonts on one line would make the line box taller than its line-height; aligning both to the top keeps every line exactly as high as cardSize counts it. */
+.overlay-id-row > * { vertical-align: top; line-height: inherit; }
 .overlay-status-UNSPOILED { color: var(--ok); }
 .overlay-status-SPOILED { color: var(--bad); }
 .overlay-status-UNKNOWN { color: var(--warn); }

@@ -1,4 +1,4 @@
-import type { OverlayAnchor } from '@ds1tr/contracts';
+import type { OverlayAnchor, OverlayLayout } from '@ds1tr/contracts';
 
 /**
  * Where the Challenge Overlay card goes, as pure geometry (docs/CHALLENGE_OVERLAY.md). All rectangles are in PHYSICAL screen pixels (what the window tracker reports for the CLIENT area of
@@ -16,11 +16,47 @@ import type { OverlayAnchor } from '@ds1tr/contracts';
  */
 export interface Rect { x: number; y: number; width: number; height: number }
 
-/** The card at 100% in device-independent pixels. The full Seed Code (about 150 characters, wrapped over several lines) needs a taller card than the compact World ID. */
-export const BASE_CARDS = { compact: { width: 232, height: 54 }, full: { width: 300, height: 140 } } as const;
-export const BASE_CARD = BASE_CARDS.compact;
-export type CardKind = keyof typeof BASE_CARDS;
 export const MIN_SHRINK = 0.25;
+
+/**
+ * The size of the card at 100% in device-independent pixels. The window, the placement and the settings preview are all sized from this one function, so the card is exactly as large as its
+ * content needs (the CSS of the card uses the same paddings and line heights, and a test pins them): nothing is clipped, whatever the layout and whatever is shown. The full Seed Code
+ * (about 150 characters, wrapped over several lines) gets as many lines as its length needs, counted with a character width wider than any monospace font the card can fall back to.
+ */
+export type OverlayContent = 'world' | 'seed' | 'both' | 'none';
+interface LayoutSpec { width: number; padX: number; padY: number; border: number; /** the name of the application has a row of its own */ stackedHead: boolean }
+const LAYOUT_SPECS: Readonly<Record<OverlayLayout, LayoutSpec>> = {
+  horizontal: { width: 380, padX: 10, padY: 7, border: 1, stackedHead: false },
+  vertical: { width: 232, padX: 10, padY: 7, border: 1, stackedHead: true },
+  minimal: { width: 232, padX: 6, padY: 4, border: 0, stackedHead: true },
+};
+export const ROW_HEIGHT = 17;
+export const SEED_LINE_HEIGHT = 13;
+export const MESSAGE_HEIGHT = 30;
+export const ROW_GAP = 3;
+/** The widest a character of the Seed Code (11px monospace) can be, in pixels, and how many characters the label before it takes (the label is on the first line of the code). */
+export const SEED_CHAR_WIDTH = 6.7;
+export const SEED_LABEL_CHARS = 18;
+
+export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLength: number): { width: number; height: number } {
+  const spec = LAYOUT_SPECS[layout] ?? LAYOUT_SPECS.horizontal;
+  const inner = spec.width - 2 * spec.border - 2 * spec.padX;
+  const rows: number[] = spec.stackedHead ? [ROW_HEIGHT, ROW_HEIGHT] : [ROW_HEIGHT];
+  if (content === 'none') {
+    // The name and the version (one row, or two in the stacked layouts), then the message that says why there is nothing to show.
+    rows.push(MESSAGE_HEIGHT);
+  }
+  if (content === 'world' || content === 'both') rows.push(ROW_HEIGHT);
+  if (content === 'seed' || content === 'both') {
+    const perLine = Math.max(1, Math.floor(inner / SEED_CHAR_WIDTH));
+    rows.push(Math.max(1, Math.ceil((SEED_LABEL_CHARS + Math.max(0, seedLength)) / perLine)) * SEED_LINE_HEIGHT);
+  }
+  const height = 2 * spec.border + 2 * spec.padY + rows.reduce((sum, row) => sum + row, 0) + ROW_GAP * (rows.length - 1);
+  return { width: spec.width, height };
+}
+
+/** The default card: the horizontal layout with the World ID. */
+export const BASE_CARD = cardSize('horizontal', 'world', 0);
 
 export interface PlacementInput {
   clientRect: Rect;
@@ -32,8 +68,8 @@ export interface PlacementInput {
   scalePercent: number;
   /** DPI scale of the monitor the client area is on: 1, 1.25, 1.5, 2 ... */
   scaleFactor: number;
-  /** Which card is drawn (default compact). */
-  card?: CardKind;
+  /** The card at 100% (`cardSize`); the default is the horizontal card with the World ID. */
+  base?: { width: number; height: number };
 }
 
 export type Placement = { visible: true; rect: Rect; scale: number } | { visible: false; reason: 'no-client-area' | 'too-small' };
@@ -46,7 +82,7 @@ export function computeOverlayPlacement(input: PlacementInput): Placement {
   if (![client.x, client.y, client.width, client.height].every(valid) || client.width <= 0 || client.height <= 0) return { visible: false, reason: 'no-client-area' };
   const dpi = valid(input.scaleFactor) && input.scaleFactor > 0 ? input.scaleFactor : 1;
   const requested = (valid(input.scalePercent) && input.scalePercent > 0 ? input.scalePercent : 100) / 100;
-  const base = BASE_CARDS[input.card ?? 'compact'] ?? BASE_CARDS.compact;
+  const base = input.base ?? BASE_CARD;
   const fullWidth = base.width * dpi * requested;
   const fullHeight = base.height * dpi * requested;
   const fit = Math.min(1, client.width / fullWidth, client.height / fullHeight);

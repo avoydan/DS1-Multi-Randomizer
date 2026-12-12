@@ -248,7 +248,6 @@
     "preview": "Anteprima",
     "previewNote": "Ecco come appare la scheda con le impostazioni attuali.",
     "unavailable": "Informazioni sul mondo non disponibili",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Angolo in alto a sinistra",
     "cornerTopRight": "Angolo in alto a destra",
     "cornerBottomLeft": "Angolo in basso a sinistra",
@@ -259,6 +258,14 @@
     "resetDefaults": "Ripristina predefiniti",
     "ratio": "Proporzioni dell’anteprima",
     "stateOff": "L’overlay è disattivato.",
-    "stateOn": "L’overlay è attivo e segue la finestra del gioco."
+    "stateOn": "L’overlay è attivo e segue la finestra del gioco.",
+    "idWorld": "Solo ID del mondo",
+    "idSeed": "Solo codice seed",
+    "idBoth": "ID del mondo e codice seed",
+    "layout": "Disposizione",
+    "layoutHorizontal": "Compatta, orizzontale",
+    "layoutVertical": "Compatta, verticale",
+    "layoutMinimal": "Minimalista, senza sfondo",
+    "opacityMinimal": "La disposizione minimalista non ha un pannello di sfondo."
   }
 }

@@ -1,4 +1,4 @@
-import type { ChallengeOverlaySettings, OverlayAnchor, OverlayIdMode } from '@ds1tr/contracts';
+import type { ChallengeOverlaySettings, OverlayAnchor, OverlayIdMode, OverlayLayout } from '@ds1tr/contracts';
 
 /**
  * The Challenge Overlay settings (docs/CHALLENGE_OVERLAY.md), kept in userData/settings.json with the other application settings. They are never part of a world, a preset, a Seed Code or the
@@ -11,9 +11,12 @@ export const SCALE_MIN = 50;
 export const SCALE_MAX = 200;
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'horizontal', tray: false };
 
-const MODES: readonly OverlayIdMode[] = ['compact', 'full'];
+const MODES: readonly OverlayIdMode[] = ['world', 'seed', 'both'];
+const LAYOUTS: readonly OverlayLayout[] = ['horizontal', 'vertical', 'minimal'];
+/** The two identifier modes of earlier candidates (a short World ID, the full Seed Code) under their new names, so a saved choice is kept. */
+const LEGACY_ID_MODES: Readonly<Record<string, OverlayIdMode>> = { compact: 'world', full: 'seed' };
 
 /** The nine fixed positions of earlier builds (1.2.0 candidates) as an anchor and offsets, so a person who chose one keeps the place (an edge was 12 DIP from the border, about 1%). */
 const LEGACY_POSITIONS: Readonly<Record<string, { anchor: OverlayAnchor; offsetX: number; offsetY: number }>> = {
@@ -44,11 +47,12 @@ export function normalizeOverlaySettings(raw: unknown): ChallengeOverlaySettings
   const offsetX = finite(source.offsetX) ? normalizeOffset(source.offsetX) : fromLegacy ? legacy.offsetX : DEFAULTS.offsetX;
   const offsetY = finite(source.offsetY) ? normalizeOffset(source.offsetY) : fromLegacy ? legacy.offsetY : DEFAULTS.offsetY;
   const scale = finite(source.scale) ? normalizeScale(source.scale) : finite(source.size) ? normalizeScale(source.size) : DEFAULTS.scale;
-  const idMode = MODES.find((candidate) => candidate === source.idMode) ?? DEFAULTS.idMode;
+  const idMode = MODES.find((candidate) => candidate === source.idMode) ?? (typeof source.idMode === 'string' ? LEGACY_ID_MODES[source.idMode] : undefined) ?? DEFAULTS.idMode;
+  const layout = LAYOUTS.find((candidate) => candidate === source.layout) ?? DEFAULTS.layout;
   const opacity = finite(source.backgroundOpacity) ? Math.min(OPACITY_MAX, Math.max(OPACITY_MIN, Math.round(source.backgroundOpacity))) : DEFAULTS.backgroundOpacity;
   return {
     enabled: source.enabled === true,
-    anchor, offsetX, offsetY, scale, idMode,
+    anchor, offsetX, offsetY, scale, idMode, layout,
     backgroundOpacity: opacity,
     tray: source.tray === true,
   };
@@ -62,6 +66,7 @@ const VALID_FIELD: Record<keyof ChallengeOverlaySettings, (value: unknown) => bo
   scale: finite,
   backgroundOpacity: finite,
   idMode: (value) => MODES.includes(value as OverlayIdMode),
+  layout: (value) => LAYOUTS.includes(value as OverlayLayout),
   tray: (value) => typeof value === 'boolean',
 };
 

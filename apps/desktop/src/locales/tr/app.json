@@ -248,7 +248,6 @@
     "preview": "Önizleme",
     "previewNote": "Kartın geçerli ayarlarla görünümü.",
     "unavailable": "Dünya bilgisi kullanılamıyor",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Sol üst köşe",
     "cornerTopRight": "Sağ üst köşe",
     "cornerBottomLeft": "Sol alt köşe",
@@ -259,6 +258,14 @@
     "resetDefaults": "Varsayılanlara dön",
     "ratio": "Önizleme oranı",
     "stateOff": "Katman kapalı.",
-    "stateOn": "Katman açık ve oyun penceresini izliyor."
+    "stateOn": "Katman açık ve oyun penceresini izliyor.",
+    "idWorld": "Yalnızca Dünya Kimliği",
+    "idSeed": "Yalnızca Seed kodu",
+    "idBoth": "Dünya Kimliği ve Seed kodu",
+    "layout": "Düzen",
+    "layoutHorizontal": "Kompakt, yatay",
+    "layoutVertical": "Kompakt, dikey",
+    "layoutMinimal": "Minimalist, arka plansız",
+    "opacityMinimal": "Minimalist düzenin arka plan paneli yoktur."
   }
 }

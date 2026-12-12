@@ -245,14 +245,13 @@
     "trackerMissing": "Ta wersja nie potrafi jeszcze śledzić okna gry, więc nakładki nie można włączyć.",
     "trackerFailed": "Nakładka nie mogła się uruchomić (kod: {{detail}}). Reszta aplikacji działa normalnie. Wyłącz i włącz nakładkę, aby spróbować ponownie.",
     "position": "Położenie",
-    "opacity": "Przezroczystość tła",
+    "opacity": "Krycie tła",
     "idMode": "Identyfikator",
     "idCompact": "ID świata",
     "idFull": "Kod seeda",
     "preview": "Podgląd",
     "previewNote": "Tak wygląda karta przy obecnych ustawieniach.",
     "unavailable": "Informacja o świecie niedostępna",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Lewy górny róg",
     "cornerTopRight": "Prawy górny róg",
     "cornerBottomLeft": "Lewy dolny róg",
@@ -263,6 +262,14 @@
     "resetDefaults": "Przywróć domyślne",
     "ratio": "Proporcje podglądu",
     "stateOff": "Nakładka jest wyłączona.",
-    "stateOn": "Nakładka jest włączona i podąża za oknem gry."
+    "stateOn": "Nakładka jest włączona i podąża za oknem gry.",
+    "idWorld": "Tylko ID świata",
+    "idSeed": "Tylko Kod seeda",
+    "idBoth": "ID świata i Kod seeda",
+    "layout": "Układ",
+    "layoutHorizontal": "Kompaktowy poziomy",
+    "layoutVertical": "Kompaktowy pionowy",
+    "layoutMinimal": "Minimalistyczny, bez tła",
+    "opacityMinimal": "Układ minimalistyczny nie ma panelu tła."
   }
 }

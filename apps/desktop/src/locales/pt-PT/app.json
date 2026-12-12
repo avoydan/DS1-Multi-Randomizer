@@ -248,7 +248,6 @@
     "preview": "Pré-visualização",
     "previewNote": "Eis o aspeto do cartão com as definições atuais.",
     "unavailable": "Informações do mundo indisponíveis",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Canto superior esquerdo",
     "cornerTopRight": "Canto superior direito",
     "cornerBottomLeft": "Canto inferior esquerdo",
@@ -259,6 +258,14 @@
     "resetDefaults": "Repor predefinições",
     "ratio": "Proporção da pré-visualização",
     "stateOff": "A sobreposição está desativada.",
-    "stateOn": "A sobreposição está ativa e acompanha a janela do jogo."
+    "stateOn": "A sobreposição está ativa e acompanha a janela do jogo.",
+    "idWorld": "Apenas ID do mundo",
+    "idSeed": "Apenas código de semente",
+    "idBoth": "ID do mundo e código de semente",
+    "layout": "Disposição",
+    "layoutHorizontal": "Compacta, horizontal",
+    "layoutVertical": "Compacta, vertical",
+    "layoutMinimal": "Minimalista, sem fundo",
+    "opacityMinimal": "A disposição minimalista não tem painel de fundo."
   }
 }

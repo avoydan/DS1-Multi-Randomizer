@@ -248,7 +248,6 @@
     "preview": "Forhåndsvisning",
     "previewNote": "Sådan ser kortet ud med de nuværende indstillinger.",
     "unavailable": "Verdensoplysninger er ikke tilgængelige",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Øverste venstre hjørne",
     "cornerTopRight": "Øverste højre hjørne",
     "cornerBottomLeft": "Nederste venstre hjørne",
@@ -259,6 +258,14 @@
     "resetDefaults": "Gendan standarder",
     "ratio": "Visningens proportioner",
     "stateOff": "Overlayet er slået fra.",
-    "stateOn": "Overlayet er slået til og følger spilvinduet."
+    "stateOn": "Overlayet er slået til og følger spilvinduet.",
+    "idWorld": "Kun verdens-ID",
+    "idSeed": "Kun seedkode",
+    "idBoth": "Verdens-ID og seedkode",
+    "layout": "Layout",
+    "layoutHorizontal": "Kompakt, vandret",
+    "layoutVertical": "Kompakt, lodret",
+    "layoutMinimal": "Minimalistisk, uden baggrund",
+    "opacityMinimal": "Det minimalistiske layout har ingen baggrund."
   }
 }

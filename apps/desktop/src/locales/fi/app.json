@@ -248,7 +248,6 @@
     "preview": "Esikatselu",
     "previewNote": "Näin kortti näyttää nykyisillä asetuksilla.",
     "unavailable": "Maailman tiedot eivät ole saatavilla",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Vasen yläkulma",
     "cornerTopRight": "Oikea yläkulma",
     "cornerBottomLeft": "Vasen alakulma",
@@ -259,6 +258,14 @@
     "resetDefaults": "Palauta oletukset",
     "ratio": "Esikatselun mittasuhteet",
     "stateOff": "Haastekerros on pois päältä.",
-    "stateOn": "Haastekerros on päällä ja seuraa pelin ikkunaa."
+    "stateOn": "Haastekerros on päällä ja seuraa pelin ikkunaa.",
+    "idWorld": "Vain maailman tunnus",
+    "idSeed": "Vain siemenkoodi",
+    "idBoth": "Maailman tunnus ja siemenkoodi",
+    "layout": "Asettelu",
+    "layoutHorizontal": "Tiivis, vaakasuuntainen",
+    "layoutVertical": "Tiivis, pystysuuntainen",
+    "layoutMinimal": "Minimalistinen, ei taustaa",
+    "opacityMinimal": "Minimalistisessa asettelussa ei ole taustapaneelia."
   }
 }

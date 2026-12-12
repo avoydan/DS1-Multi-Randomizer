@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_ANCHORS, OVERLAY_OFFSET_MAX, OVERLAY_OFFSET_MIN, OVERLAY_OFFSET_STEP, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_PREVIEW_RATIOS,
+  DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_ANCHORS, OVERLAY_ID_MODES, OVERLAY_LAYOUTS, OVERLAY_OFFSET_MAX, OVERLAY_OFFSET_MIN, OVERLAY_OFFSET_STEP, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_PREVIEW_RATIOS,
   OVERLAY_SCALE_MAX, OVERLAY_SCALE_MIN, OVERLAY_SCALE_STEP,
-  type ChallengeOverlayCapabilities, type ChallengeOverlaySettings, type OverlayAnchor, type OverlayPreviewRatio, type OverlayPreviewResult,
+  type ChallengeOverlayCapabilities, type ChallengeOverlaySettings, type OverlayAnchor, type OverlayIdMode, type OverlayLayout, type OverlayPreviewRatio, type OverlayPreviewResult,
 } from '@ds1tr/contracts';
 import { ChallengeOverlayCard } from './ChallengeOverlayCard';
 
@@ -11,6 +11,9 @@ type State = { settings: ChallengeOverlaySettings; capabilities: ChallengeOverla
 /** Changes are sent to the main process at most this often while a slider moves; the main process writes the file later still (once the movement stops). */
 const SEND_INTERVAL_MS = 90;
 const CORNER_KEY = { 'top-left': 'app.overlay.cornerTopLeft', 'top-right': 'app.overlay.cornerTopRight', 'bottom-left': 'app.overlay.cornerBottomLeft', 'bottom-right': 'app.overlay.cornerBottomRight' } as const satisfies Record<OverlayAnchor, string>;
+
+const ID_MODE_KEY = { world: 'app.overlay.idWorld', seed: 'app.overlay.idSeed', both: 'app.overlay.idBoth' } as const satisfies Record<OverlayIdMode, string>;
+const LAYOUT_KEY = { horizontal: 'app.overlay.layoutHorizontal', vertical: 'app.overlay.layoutVertical', minimal: 'app.overlay.layoutMinimal' } as const satisfies Record<OverlayLayout, string>;
 
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 const round = (value: number, step: number): number => { const decimals = step < 1 ? 1 : 0; return Number(value.toFixed(decimals)); };
@@ -121,8 +124,10 @@ export function ChallengeOverlaySettingsCard() {
 
   if (!bridge || !state || !draft) return null;
   const tracking = state.capabilities.tracking;
-  const resetPosition = (): void => change({ anchor: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.anchor, offsetX: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetX, offsetY: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetY, scale: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.scale });
-  const atDefaults = draft.anchor === DEFAULT_CHALLENGE_OVERLAY_SETTINGS.anchor && draft.offsetX === DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetX && draft.offsetY === DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetY && draft.scale === DEFAULT_CHALLENGE_OVERLAY_SETTINGS.scale;
+  // "Restore defaults" is about where and how the card looks: position, scale and background. It leaves the switch, the layout and the identifiers alone.
+  const DEFAULT_LOOK = { anchor: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.anchor, offsetX: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetX, offsetY: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.offsetY, scale: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.scale, backgroundOpacity: DEFAULT_CHALLENGE_OVERLAY_SETTINGS.backgroundOpacity };
+  const resetPosition = (): void => change(DEFAULT_LOOK);
+  const atDefaults = (Object.keys(DEFAULT_LOOK) as Array<keyof typeof DEFAULT_LOOK>).every((key) => draft[key] === DEFAULT_LOOK[key]);
 
   return (
     <section className="card overlay-settings-card">
@@ -170,18 +175,29 @@ export function ChallengeOverlaySettingsCard() {
         </div>
       </div>
 
-      <label className="overlay-setting">
-        <span className="overlay-setting-label">{t('app.overlay.opacity')}: {draft.backgroundOpacity}%</span>
-        <input type="range" min={OVERLAY_OPACITY_MIN} max={OVERLAY_OPACITY_MAX} step={5} value={draft.backgroundOpacity} onChange={(event) => { change({ backgroundOpacity: Number(event.target.value) }); }} />
-      </label>
+      <div className="overlay-setting">
+        <span className="overlay-setting-label" id="overlay-layout-label">{t('app.overlay.layout')}</span>
+        <div className="overlay-sizes" role="radiogroup" aria-labelledby="overlay-layout-label">
+          {OVERLAY_LAYOUTS.map((layout) => (
+            <button key={layout} type="button" role="radio" aria-checked={draft.layout === layout} className={`secondary${draft.layout === layout ? ' selected' : ''}`} onClick={() => { change({ layout }); }}>{t(LAYOUT_KEY[layout])}</button>
+          ))}
+        </div>
+      </div>
 
       <div className="overlay-setting">
         <span className="overlay-setting-label" id="overlay-id-label">{t('app.overlay.idMode')}</span>
         <div className="overlay-sizes" role="radiogroup" aria-labelledby="overlay-id-label">
-          <button type="button" role="radio" aria-checked={draft.idMode === 'compact'} className={`secondary${draft.idMode === 'compact' ? ' selected' : ''}`} onClick={() => { change({ idMode: 'compact' }); }}>{t('app.overlay.idCompact')}</button>
-          <button type="button" role="radio" aria-checked={draft.idMode === 'full'} className={`secondary${draft.idMode === 'full' ? ' selected' : ''}`} onClick={() => { change({ idMode: 'full' }); }}>{t('app.overlay.idFull')}</button>
+          {OVERLAY_ID_MODES.map((mode) => (
+            <button key={mode} type="button" role="radio" aria-checked={draft.idMode === mode} className={`secondary${draft.idMode === mode ? ' selected' : ''}`} onClick={() => { change({ idMode: mode }); }}>{t(ID_MODE_KEY[mode])}</button>
+          ))}
         </div>
       </div>
+
+      <label className="overlay-setting">
+        <span className="overlay-setting-label">{t('app.overlay.opacity')}: {draft.backgroundOpacity}%</span>
+        <input type="range" min={OVERLAY_OPACITY_MIN} max={OVERLAY_OPACITY_MAX} step={5} value={draft.backgroundOpacity} disabled={draft.layout === 'minimal'} onChange={(event) => { change({ backgroundOpacity: Number(event.target.value) }); }} />
+        {draft.layout === 'minimal' && <small className="overlay-preview-note">{t('app.overlay.opacityMinimal')}</small>}
+      </label>
     </section>
   );
 }

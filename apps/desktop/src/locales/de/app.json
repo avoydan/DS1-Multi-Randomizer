@@ -248,7 +248,6 @@
     "preview": "Vorschau",
     "previewNote": "So sieht die Karte mit den aktuellen Einstellungen aus.",
     "unavailable": "Weltinformationen nicht verfügbar",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Ecke oben links",
     "cornerTopRight": "Ecke oben rechts",
     "cornerBottomLeft": "Ecke unten links",
@@ -259,6 +258,14 @@
     "resetDefaults": "Standard wiederherstellen",
     "ratio": "Vorschau-Seitenverhältnis",
     "stateOff": "Das Overlay ist aus.",
-    "stateOn": "Das Overlay ist an und folgt dem Spielfenster."
+    "stateOn": "Das Overlay ist an und folgt dem Spielfenster.",
+    "idWorld": "Nur Welt-ID",
+    "idSeed": "Nur Seed-Code",
+    "idBoth": "Welt-ID und Seed-Code",
+    "layout": "Layout",
+    "layoutHorizontal": "Kompakt, horizontal",
+    "layoutVertical": "Kompakt, vertikal",
+    "layoutMinimal": "Minimalistisch, ohne Hintergrund",
+    "opacityMinimal": "Das minimalistische Layout hat keinen Hintergrund."
   }
 }

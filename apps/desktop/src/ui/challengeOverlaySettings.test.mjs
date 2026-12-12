@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import { BASE_CARDS } from '../../dist-electron/challengeOverlayGeometry.js';
+import { ROW_GAP, ROW_HEIGHT, SEED_LINE_HEIGHT, MESSAGE_HEIGHT, cardSize } from '../../dist-electron/challengeOverlayGeometry.js';
 
 // The Challenge Overlay settings page (docs/CHALLENGE_OVERLAY.md): where the settings live, that the preview starts nothing, that the tray option stays with the application settings and that
 // every language has every string. These are static checks of the sources; the screens themselves are looked at in the preview and in the real application.
@@ -57,24 +57,51 @@ test('the card has no watermark anywhere: no code, no setting, no style, no tran
   for (const file of files) assert.equal(/watermark/iu.test(read(file)), false, `${file} mentions a watermark`);
 });
 
-test('the CSS card sizes are the base sizes the placement uses', () => {
+test('the CSS of the card uses the paddings and line heights cardSize counts with (the size comes from the view, so the content is never clipped)', () => {
   const css = read('src/styles.css');
-  const rule = (selector) => css.match(new RegExp(`${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'u'))?.[1] ?? '';
-  const size = (body) => [Number(/(?:^|[ ;])width: (\d+)px/u.exec(body)?.[1]), Number(/(?:^|[ ;])height: (\d+)px/u.exec(body)?.[1])];
-  assert.deepEqual(size(rule('.overlay-card')), [BASE_CARDS.compact.width, BASE_CARDS.compact.height]);
-  assert.deepEqual(size(rule('.overlay-card-full')), [BASE_CARDS.full.width, BASE_CARDS.full.height]);
+  const rule = (selector) => css.match(new RegExp(`${selector.replace(/\./g, '\\.')} \\{([^}]*)\\}`, 'u'))?.[1] ?? '';
+  const card = rule('.overlay-card');
+  assert.match(card, /padding: 7px 10px/u);
+  assert.match(card, /gap: 3px/u);
+  assert.match(card, /border: 1px solid/u);
+  assert.equal(ROW_GAP, 3);
+  assert.match(rule('.overlay-layout-minimal'), /padding: 4px 6px/u);
+  assert.match(rule('.overlay-layout-minimal'), /border: 0/u);
+  assert.match(rule('.overlay-head'), new RegExp(`height: ${ROW_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-id-row'), new RegExp(`height: ${ROW_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-id-seed'), new RegExp(`line-height: ${SEED_LINE_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-unavailable'), new RegExp(`height: ${MESSAGE_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-name'), new RegExp(`line-height: ${ROW_HEIGHT}px`, 'u'));
+});
+
+test('cardSize: the horizontal card is wide and short, the vertical one narrow and tall, the minimal one has no border; every extra row adds height and a longer Seed Code adds lines', () => {
+  const h = cardSize('horizontal', 'world', 0);
+  const v = cardSize('vertical', 'world', 0);
+  const m = cardSize('minimal', 'world', 0);
+  assert.ok(h.width > v.width && h.height < v.height, 'horizontal: wider and lower than vertical');
+  assert.equal(v.width, m.width);
+  for (const layout of ['horizontal', 'vertical', 'minimal']) {
+    const world = cardSize(layout, 'world', 0);
+    const seed = cardSize(layout, 'seed', 150);
+    const both = cardSize(layout, 'both', 150);
+    assert.ok(seed.height > world.height - ROW_HEIGHT, `${layout}: the Seed Code needs room`);
+    assert.equal(both.height, seed.height + ROW_HEIGHT + ROW_GAP, `${layout}: both = the Seed Code card plus the World ID row`);
+    assert.ok(cardSize(layout, 'seed', 300).height > cardSize(layout, 'seed', 150).height, `${layout}: a longer code gets more lines`);
+    assert.ok(cardSize(layout, 'none', 0).height > 0);
+  }
 });
 
 test('the card tells the status by its text, not only by colour, and shows the token, the version and nothing else', () => {
   const card = strip(read('src/ui/ChallengeOverlayCard.tsx'));
   assert.ok(card.includes('hints.integrity.badge.${world.status}'), 'the localized status text');
-  assert.ok(card.includes('world.id') && card.includes('world.appVersion') && card.includes('app.overlay.tokenLabel'));
+  assert.ok(card.includes('world.ids') && card.includes('view.appVersion') && card.includes('OVERLAY_PRODUCT_NAME') && card.includes('DS1 MULTI RANDOMIZER'), 'name, version, status and identifiers are always drawn');
+  assert.ok(card.includes('overlay-layout-'), 'the layout is a class of the card');
   for (const forbidden of ['masterSeed', 'profile', 'firstViewedAt', 'setInterval', 'Date.now', 'new Date']) assert.equal(card.includes(forbidden), false, `the card must not use ${forbidden}`);
 });
 
 // ---- Languages ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-const NEW_KEYS = ['tokenLabel', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
-const REMOVED_KEYS = ['positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
+const NEW_KEYS = ['idWorld', 'idSeed', 'idBoth', 'layout', 'layoutHorizontal', 'layoutVertical', 'layoutMinimal', 'opacityMinimal', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
+const REMOVED_KEYS = ['tokenLabel', 'positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
 
 test('all 24 languages have every new string, the tray strings moved to the application settings, and none keeps an unused overlay string', () => {
   const languages = readdirSync(new URL('src/locales/', root));
@@ -84,7 +111,6 @@ test('all 24 languages have every new string, the tray strings moved to the appl
     for (const key of NEW_KEYS) assert.ok(typeof app.overlay[key] === 'string' && app.overlay[key].trim() !== '', `${language}: overlay.${key}`);
     for (const key of REMOVED_KEYS) assert.equal(key in app.overlay, false, `${language}: overlay.${key} is unused`);
     for (const key of ['trayTitle', 'trayLabel', 'trayNote']) assert.ok(typeof app.views.settings[key] === 'string' && app.views.settings[key].trim() !== '', `${language}: views.settings.${key}`);
-    assert.equal(app.overlay.tokenLabel, 'CH', `${language}: the token label is the same in every language`);
     const corners = new Set([app.overlay.cornerTopLeft, app.overlay.cornerTopRight, app.overlay.cornerBottomLeft, app.overlay.cornerBottomRight]);
     assert.equal(corners.size, 4, `${language}: four different corner names`);
   }

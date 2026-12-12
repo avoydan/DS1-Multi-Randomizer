@@ -246,7 +246,6 @@
     "preview": "미리 보기",
     "previewNote": "현재 설정에서 카드가 보이는 모습입니다.",
     "unavailable": "월드 정보를 사용할 수 없음",
-    "tokenLabel": "CH",
     "cornerTopLeft": "왼쪽 위 모서리",
     "cornerTopRight": "오른쪽 위 모서리",
     "cornerBottomLeft": "왼쪽 아래 모서리",
@@ -257,6 +256,14 @@
     "resetDefaults": "기본값 복원",
     "ratio": "미리보기 화면 비율",
     "stateOff": "오버레이가 꺼져 있습니다.",
-    "stateOn": "오버레이가 켜져 있으며 게임 창을 따라갑니다."
+    "stateOn": "오버레이가 켜져 있으며 게임 창을 따라갑니다.",
+    "idWorld": "월드 ID만",
+    "idSeed": "시드 코드만",
+    "idBoth": "월드 ID와 시드 코드",
+    "layout": "레이아웃",
+    "layoutHorizontal": "간결형, 가로",
+    "layoutVertical": "간결형, 세로",
+    "layoutMinimal": "미니멀, 배경 없음",
+    "opacityMinimal": "미니멀 레이아웃에는 배경 패널이 없습니다."
   }
 }

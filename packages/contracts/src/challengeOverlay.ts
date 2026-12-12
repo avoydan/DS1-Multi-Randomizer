@@ -15,7 +15,12 @@ export const OVERLAY_OFFSET_STEP = 0.1;
 export const OVERLAY_SCALE_MIN = 50;
 export const OVERLAY_SCALE_MAX = 200;
 export const OVERLAY_SCALE_STEP = 5;
-export type OverlayIdMode = 'compact' | 'full';
+/** Which identifiers the card shows: the short World ID, the full Seed Code or both. */
+export const OVERLAY_ID_MODES = ['world', 'seed', 'both'] as const;
+export type OverlayIdMode = (typeof OVERLAY_ID_MODES)[number];
+/** The layout of the card: a wide compact one, a narrow compact one, and one without a background panel. All three show the same facts. */
+export const OVERLAY_LAYOUTS = ['horizontal', 'vertical', 'minimal'] as const;
+export type OverlayLayout = (typeof OVERLAY_LAYOUTS)[number];
 export const OVERLAY_OPACITY_MIN = 20;
 export const OVERLAY_OPACITY_MAX = 100;
 
@@ -29,16 +34,17 @@ export interface ChallengeOverlaySettings {
   offsetY: number;
   /** Scale of the whole card in percent (50 to 200). */
   scale: number;
-  /** Background opacity in percent. */
+  /** Background opacity in percent (the minimal layout has no background). */
   backgroundOpacity: number;
-  /** A short World ID or the full Seed Code. */
+  /** Which identifiers the card shows. */
   idMode: OverlayIdMode;
+  layout: OverlayLayout;
   /** Keep the application in the system tray when its window is closed. An application setting; it is shown with the other application settings, not with the overlay. */
   tray: boolean;
 }
 
 export const DEFAULT_CHALLENGE_OVERLAY_SETTINGS: ChallengeOverlaySettings = {
-  enabled: false, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false,
+  enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'world', layout: 'horizontal', tray: false,
 };
 
 /** The world whose package is applied to the game right now, with the status the Spoiler Integrity ledger holds for it. */
@@ -60,13 +66,15 @@ export interface ChallengeOverlayView {
   /** `world`: an applied world is shown; `unavailable`: the card says so (never a stale status). */
   kind: 'world' | 'unavailable';
   reason: AppliedWorldUnavailable | 'stale' | null;
+  /** The version of the application that draws the card. */
+  appVersion: string;
+  layout: OverlayLayout;
+  /** The card at 100% scale in device-independent pixels, as the main process computed it for this content (the window and the preview are sized from it, so nothing is clipped). */
+  size: { width: number; height: number };
   world: {
-    /** The challenge token: the compact World ID or the full Seed Code. */
-    id: string;
-    idKind: OverlayIdMode;
     status: SpoilerStatus;
-    /** The version of the application that draws the card. */
-    appVersion: string;
+    /** What the card shows, in order: the compact World ID and/or the full Seed Code. */
+    ids: Array<{ kind: 'world' | 'seed'; value: string }>;
   } | null;
   /** 0..1 */
   backgroundOpacity: number;

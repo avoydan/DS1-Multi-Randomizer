@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewResult } from '@ds1tr/contracts';
-import { computeOverlayPlacement } from './challengeOverlayGeometry.js';
+import { cardSize, computeOverlayPlacement, type OverlayContent } from './challengeOverlayGeometry.js';
 
 /**
  * What the Challenge Overlay card shows, as pure functions (docs/CHALLENGE_OVERLAY.md). No clock, no file and no process is read here: the caller passes the time and the world.
@@ -8,7 +8,7 @@ import { computeOverlayPlacement } from './challengeOverlayGeometry.js';
 
 /** How long an answer is trusted when no newer one arrives: 1.5 refresh intervals, so a missed refresh (never a failed one: that shows "unavailable" at once) cannot leave an old status up for long. */
 export const WORLD_TTL_MS = 90 * 1000;
-/** The longest Seed Code the full card shows (real codes are about 150 characters; seven wrapped lines hold about 300). A longer one is shown as the compact World ID, labeled as such, never cut off. */
+/** The longest Seed Code the card shows (real codes are about 150 characters; the card grows with the code). A longer one is replaced by the compact World ID, labeled as such, never cut off. */
 export const FULL_ID_MAX_LENGTH = 300;
 export const BASE32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
@@ -42,18 +42,22 @@ export interface ViewInput {
  */
 export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null {
   const { settings, world } = input;
-  const base = { backgroundOpacity: settings.backgroundOpacity / 100, scale: settings.scale / 100 };
-  if (!world || input.fetchedAt === null) return { kind: 'unavailable', reason: 'error', world: null, ...base };
+  const base = { backgroundOpacity: settings.backgroundOpacity / 100, scale: settings.scale / 100, appVersion: input.appVersion, layout: settings.layout };
+  const unavailable = (reason: ChallengeOverlayView['reason']): ChallengeOverlayView => ({ kind: 'unavailable', reason, world: null, size: cardSize(settings.layout, 'none', 0), ...base });
+  if (!world || input.fetchedAt === null) return unavailable('error');
   if (!world.ok && (world.reason === 'none' || world.reason === 'not-active')) return null;
-  if (!world.ok) return { kind: 'unavailable', reason: world.reason, world: null, ...base };
-  if (input.now - input.fetchedAt > (input.ttlMs ?? WORLD_TTL_MS) || input.now < input.fetchedAt) return { kind: 'unavailable', reason: 'stale', world: null, ...base };
+  if (!world.ok) return unavailable(world.reason);
+  if (input.now - input.fetchedAt > (input.ttlMs ?? WORLD_TTL_MS) || input.now < input.fetchedAt) return unavailable('stale');
   const applied = world.world;
-  const idKind = settings.idMode === 'full' && applied.seedCode.length <= FULL_ID_MAX_LENGTH ? 'full' : 'compact';
+  // A Seed Code too long to show whole is never cut: the card shows the World ID instead.
+  const seedFits = applied.seedCode.length <= FULL_ID_MAX_LENGTH;
+  const ids: Array<{ kind: 'world' | 'seed'; value: string }> = [];
+  if (settings.idMode !== 'seed' || !seedFits) ids.push({ kind: 'world', value: compactWorldId(applied.seedCode) });
+  if (settings.idMode !== 'world' && seedFits) ids.push({ kind: 'seed', value: applied.seedCode });
+  const content: OverlayContent = ids.length === 2 ? 'both' : ids[0].kind;
   return {
-    kind: 'world', reason: null, ...base,
-    world: {
-      id: idKind === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind, status: applied.status, appVersion: input.appVersion,
-    },
+    kind: 'world', reason: null, ...base, world: { status: applied.status, ids },
+    size: cardSize(settings.layout, content, ids.find((id) => id.kind === 'seed')?.value.length ?? 0),
   };
 }
 
@@ -81,7 +85,7 @@ export function buildOverlayPreview(settings: ChallengeOverlaySettings, ratio: k
   const view = previewView(settings, now, appVersion, status);
   const placement = computeOverlayPlacement({
     clientRect: { x: 0, y: 0, width: area.width, height: area.height }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY,
-    scalePercent: settings.scale, scaleFactor: 1, card: view.world?.idKind === 'full' ? 'full' : 'compact',
+    scalePercent: settings.scale, scaleFactor: 1, base: view.size,
   });
   return {
     view: { ...view, scale: placement.visible ? placement.scale : view.scale }, area: { ...area },

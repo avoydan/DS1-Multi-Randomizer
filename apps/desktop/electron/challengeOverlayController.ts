@@ -191,7 +191,7 @@ export class ChallengeOverlayController {
     if (!view) { this.#stopTimer(); if (this.#world === null) this.#hideWindow(); else this.#destroyWindow(); return; }
     const placement = computeOverlayPlacement({
       clientRect, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale,
-      scaleFactor: this.#deps.scaleFactorAt(clientRect), card: view.world?.idKind === 'full' ? 'full' : 'compact',
+      scaleFactor: this.#deps.scaleFactorAt(clientRect), base: view.size,
     });
     if (!placement.visible) { this.#hideWindow(); return; }
     if (!this.#window) {

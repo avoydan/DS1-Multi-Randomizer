@@ -248,7 +248,6 @@
     "preview": "Preview",
     "previewNote": "How the card looks with the current settings.",
     "unavailable": "World information unavailable",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Top-left corner",
     "cornerTopRight": "Top-right corner",
     "cornerBottomLeft": "Bottom-left corner",
@@ -259,6 +258,14 @@
     "resetDefaults": "Restore defaults",
     "ratio": "Preview proportions",
     "stateOff": "The overlay is off.",
-    "stateOn": "The overlay is on and follows the game window."
+    "stateOn": "The overlay is on and follows the game window.",
+    "idWorld": "World ID only",
+    "idSeed": "Seed Code only",
+    "idBoth": "World ID and Seed Code",
+    "layout": "Layout",
+    "layoutHorizontal": "Compact, horizontal",
+    "layoutVertical": "Compact, vertical",
+    "layoutMinimal": "Minimal, no background",
+    "opacityMinimal": "The minimal layout has no background panel."
   }
 }

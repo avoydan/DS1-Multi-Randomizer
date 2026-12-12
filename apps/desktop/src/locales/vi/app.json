@@ -246,7 +246,6 @@
     "preview": "Xem trước",
     "previewNote": "Thẻ trông như thế này với cài đặt hiện tại.",
     "unavailable": "Không có thông tin thế giới",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Góc trên bên trái",
     "cornerTopRight": "Góc trên bên phải",
     "cornerBottomLeft": "Góc dưới bên trái",
@@ -257,6 +256,14 @@
     "resetDefaults": "Khôi phục mặc định",
     "ratio": "Tỷ lệ khung xem trước",
     "stateOff": "Lớp phủ đang tắt.",
-    "stateOn": "Lớp phủ đang bật và đi theo cửa sổ trò chơi."
+    "stateOn": "Lớp phủ đang bật và đi theo cửa sổ trò chơi.",
+    "idWorld": "Chỉ ID thế giới",
+    "idSeed": "Chỉ mã seed",
+    "idBoth": "ID thế giới và mã seed",
+    "layout": "Bố cục",
+    "layoutHorizontal": "Gọn, ngang",
+    "layoutVertical": "Gọn, dọc",
+    "layoutMinimal": "Tối giản, không nền",
+    "opacityMinimal": "Bố cục tối giản không có nền."
   }
 }

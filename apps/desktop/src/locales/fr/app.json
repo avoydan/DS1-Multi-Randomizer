@@ -248,7 +248,6 @@
     "preview": "Aperçu",
     "previewNote": "Voici l’aspect de la carte avec les réglages actuels.",
     "unavailable": "Informations du monde indisponibles",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Coin supérieur gauche",
     "cornerTopRight": "Coin supérieur droit",
     "cornerBottomLeft": "Coin inférieur gauche",
@@ -259,6 +258,14 @@
     "resetDefaults": "Rétablir les valeurs par défaut",
     "ratio": "Proportions de l’aperçu",
     "stateOff": "La surimpression est désactivée.",
-    "stateOn": "La surimpression est activée et suit la fenêtre du jeu."
+    "stateOn": "La surimpression est activée et suit la fenêtre du jeu.",
+    "idWorld": "ID du monde seulement",
+    "idSeed": "Code de seed seulement",
+    "idBoth": "ID du monde et code de seed",
+    "layout": "Disposition",
+    "layoutHorizontal": "Compacte, horizontale",
+    "layoutVertical": "Compacte, verticale",
+    "layoutMinimal": "Minimaliste, sans fond",
+    "opacityMinimal": "La disposition minimaliste n’a pas de panneau de fond."
   }
 }

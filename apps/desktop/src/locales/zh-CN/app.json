@@ -246,7 +246,6 @@
     "preview": "预览",
     "previewNote": "当前设置下卡片的样子。",
     "unavailable": "世界信息不可用",
-    "tokenLabel": "CH",
     "cornerTopLeft": "左上角",
     "cornerTopRight": "右上角",
     "cornerBottomLeft": "左下角",
@@ -257,6 +256,14 @@
     "resetDefaults": "恢复默认值",
     "ratio": "预览比例",
     "stateOff": "叠加层已关闭。",
-    "stateOn": "叠加层已开启，并跟随游戏窗口。"
+    "stateOn": "叠加层已开启，并跟随游戏窗口。",
+    "idWorld": "仅世界 ID",
+    "idSeed": "仅种子码",
+    "idBoth": "世界 ID 和种子码",
+    "layout": "布局",
+    "layoutHorizontal": "紧凑，横向",
+    "layoutVertical": "紧凑，纵向",
+    "layoutMinimal": "极简，无背景",
+    "opacityMinimal": "极简布局没有背景面板。"
   }
 }

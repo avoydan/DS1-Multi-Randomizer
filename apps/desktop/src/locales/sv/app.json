@@ -248,7 +248,6 @@
     "preview": "Förhandsgranskning",
     "previewNote": "Så här ser kortet ut med nuvarande inställningar.",
     "unavailable": "Världsinformation är inte tillgänglig",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Övre vänstra hörnet",
     "cornerTopRight": "Övre högra hörnet",
     "cornerBottomLeft": "Nedre vänstra hörnet",
@@ -259,6 +258,14 @@
     "resetDefaults": "Återställ standard",
     "ratio": "Förhandsvisningens proportioner",
     "stateOff": "Överlägget är av.",
-    "stateOn": "Överlägget är på och följer spelfönstret."
+    "stateOn": "Överlägget är på och följer spelfönstret.",
+    "idWorld": "Endast värld-ID",
+    "idSeed": "Endast seedkod",
+    "idBoth": "Värld-ID och seedkod",
+    "layout": "Layout",
+    "layoutHorizontal": "Kompakt, horisontell",
+    "layoutVertical": "Kompakt, vertikal",
+    "layoutMinimal": "Minimalistisk, utan bakgrund",
+    "opacityMinimal": "Den minimalistiska layouten har ingen bakgrundspanel."
   }
 }

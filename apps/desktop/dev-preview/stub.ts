@@ -3,7 +3,7 @@ import type { ChallengeOverlayCapabilities, ChallengeOverlaySettings, ChallengeO
 import { isAppLanguage, type AppLanguage, type LanguageSetting } from '../src/i18n/languages';
 // The preview of the Challenge Overlay settings uses the REAL placement code of the main process (pure, no Electron); only the answers around it are canned.
 // @ts-ignore the compiled electron module has no declaration file
-import { computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
+import { cardSize, computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
 // @ts-ignore the compiled electron module has no declaration file
 import { applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
 const query = new URLSearchParams(window.location.search);
@@ -131,21 +131,28 @@ if (query.get('ox')) overlayStart.offsetX = Number(query.get('ox'));
 if (query.get('oy')) overlayStart.offsetY = Number(query.get('oy'));
 if (query.get('oscale')) overlayStart.scale = Number(query.get('oscale'));
 if (query.get('oid')) overlayStart.idMode = query.get('oid');
+if (query.get('olayout')) overlayStart.layout = query.get('olayout');
+if (query.get('oop')) overlayStart.backgroundOpacity = Number(query.get('oop'));
 let overlaySettings: ChallengeOverlaySettings = normalizeOverlaySettings(overlayStart);
 const overlayCapabilities: ChallengeOverlayCapabilities = query.get('tracker') === 'missing' ? { tracking: false, reason: 'unsupported-platform', detail: null }
   : query.get('tracker') === 'failed' ? { tracking: false, reason: 'native-tracker-failed', detail: 'koffi-load-failed' } : { tracking: true, reason: null, detail: null };
 const overlayStatus = (query.get('ostatus') ?? 'unspoiled').toUpperCase() as 'UNSPOILED' | 'SPOILED' | 'UNKNOWN';
 const PREVIEW_AREAS = { '16:9': { width: 1920, height: 1080 }, '16:10': { width: 1920, height: 1200 }, '21:9': { width: 2560, height: 1080 } } as const;
-const sampleSeed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
+const sampleSeed = 'DS1TR1-06NWCQQ3-32HXEE10-CZNTCSCP-X3K2DSMN-4VKEG5H6-X8D1G60H-NHYX02YS-T7N6FA2P-7ZMEBH0G-NNZS0JR2-T8N1YT66-GQAKVR2J-CGGEP7B8-R265CF2M-N1W00N7B-0G10';
 function overlayPreview(request: OverlayPreviewRequest): OverlayPreviewResult {
   const settings: ChallengeOverlaySettings = applyOverlayChange(overlaySettings, request.settings);
   const ratio = (request.ratio && request.ratio in PREVIEW_AREAS ? request.ratio : '16:9') as keyof typeof PREVIEW_AREAS;
   const area = PREVIEW_AREAS[ratio];
-  const full = settings.idMode === 'full';
-  const placement = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale, scaleFactor: 1, card: full ? 'full' : 'compact' });
+  const ids: Array<{ kind: 'world' | 'seed'; value: string }> = [];
+  if (settings.idMode !== 'seed') ids.push({ kind: 'world', value: 'W-7K3Q-M9XD' });
+  if (settings.idMode !== 'world') ids.push({ kind: 'seed', value: sampleSeed });
+  const none = query.get('ostatus') === 'none';
+  const size = cardSize(settings.layout, none ? 'none' : ids.length === 2 ? 'both' : ids[0].kind, ids.find((id) => id.kind === 'seed')?.value.length ?? 0);
+  const placement = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale, scaleFactor: 1, base: size });
   const view: ChallengeOverlayView = {
     kind: query.get('ostatus') === 'none' ? 'unavailable' : 'world', reason: null, backgroundOpacity: settings.backgroundOpacity / 100, scale: placement.visible ? placement.scale : settings.scale / 100,
-    world: query.get('ostatus') === 'none' ? null : { id: full ? sampleSeed : 'W-7K3Q-M9XD', idKind: full ? 'full' : 'compact', status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus, appVersion: __APP_VERSION__ },
+    appVersion: __APP_VERSION__, layout: settings.layout, size,
+    world: none ? null : { ids, status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
   };
   return { view, area: { ...area }, placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement };
 }

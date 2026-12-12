@@ -248,7 +248,6 @@
     "preview": "Vista previa",
     "previewNote": "Así se ve la tarjeta con los ajustes actuales.",
     "unavailable": "Información del mundo no disponible",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Esquina superior izquierda",
     "cornerTopRight": "Esquina superior derecha",
     "cornerBottomLeft": "Esquina inferior izquierda",
@@ -259,6 +258,14 @@
     "resetDefaults": "Restaurar valores predeterminados",
     "ratio": "Proporciones de la vista previa",
     "stateOff": "El overlay está desactivado.",
-    "stateOn": "El overlay está activado y sigue la ventana del juego."
+    "stateOn": "El overlay está activado y sigue la ventana del juego.",
+    "idWorld": "Solo ID del mundo",
+    "idSeed": "Solo código de semilla",
+    "idBoth": "ID del mundo y código de semilla",
+    "layout": "Diseño",
+    "layoutHorizontal": "Compacto, horizontal",
+    "layoutVertical": "Compacto, vertical",
+    "layoutMinimal": "Minimalista, sin fondo",
+    "opacityMinimal": "El diseño minimalista no tiene panel de fondo."
   }
 }

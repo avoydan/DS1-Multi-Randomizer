@@ -248,7 +248,6 @@
     "preview": "Előnézet",
     "previewNote": "Így néz ki a kártya a jelenlegi beállításokkal.",
     "unavailable": "A világ adatai nem érhetők el",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Bal felső sarok",
     "cornerTopRight": "Jobb felső sarok",
     "cornerBottomLeft": "Bal alsó sarok",
@@ -259,6 +258,14 @@
     "resetDefaults": "Alapértékek visszaállítása",
     "ratio": "Az előnézet képaránya",
     "stateOff": "Az átfedés ki van kapcsolva.",
-    "stateOn": "Az átfedés be van kapcsolva, és követi a játék ablakát."
+    "stateOn": "Az átfedés be van kapcsolva, és követi a játék ablakát.",
+    "idWorld": "Csak a világ-azonosító",
+    "idSeed": "Csak a seedkód",
+    "idBoth": "Világ-azonosító és seedkód",
+    "layout": "Elrendezés",
+    "layoutHorizontal": "Kompakt, vízszintes",
+    "layoutVertical": "Kompakt, függőleges",
+    "layoutMinimal": "Minimalista, háttér nélkül",
+    "opacityMinimal": "A minimalista elrendezésnek nincs háttérpanelje."
   }
 }

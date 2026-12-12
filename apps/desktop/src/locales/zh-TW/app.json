@@ -246,7 +246,6 @@
     "preview": "預覽",
     "previewNote": "目前設定下卡片的樣子。",
     "unavailable": "世界資訊無法使用",
-    "tokenLabel": "CH",
     "cornerTopLeft": "左上角",
     "cornerTopRight": "右上角",
     "cornerBottomLeft": "左下角",
@@ -257,6 +256,14 @@
     "resetDefaults": "還原預設值",
     "ratio": "預覽比例",
     "stateOff": "疊加層已關閉。",
-    "stateOn": "疊加層已開啟，並跟隨遊戲視窗。"
+    "stateOn": "疊加層已開啟，並跟隨遊戲視窗。",
+    "idWorld": "僅世界 ID",
+    "idSeed": "僅種子碼",
+    "idBoth": "世界 ID 與種子碼",
+    "layout": "版面配置",
+    "layoutHorizontal": "精簡，橫向",
+    "layoutVertical": "精簡，縱向",
+    "layoutMinimal": "極簡，無背景",
+    "opacityMinimal": "極簡版面沒有背景面板。"
   }
 }

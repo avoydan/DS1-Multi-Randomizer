@@ -250,7 +250,6 @@
     "preview": "Previzualizare",
     "previewNote": "Așa arată cardul cu setările curente.",
     "unavailable": "Informațiile despre lume nu sunt disponibile",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Colțul din stânga sus",
     "cornerTopRight": "Colțul din dreapta sus",
     "cornerBottomLeft": "Colțul din stânga jos",
@@ -261,6 +260,14 @@
     "resetDefaults": "Restabilește valorile implicite",
     "ratio": "Proporțiile previzualizării",
     "stateOff": "Suprapunerea este dezactivată.",
-    "stateOn": "Suprapunerea este activă și urmărește fereastra jocului."
+    "stateOn": "Suprapunerea este activă și urmărește fereastra jocului.",
+    "idWorld": "Doar ID lume",
+    "idSeed": "Doar cod seed",
+    "idBoth": "ID lume și cod seed",
+    "layout": "Aspect",
+    "layoutHorizontal": "Compact, orizontal",
+    "layoutVertical": "Compact, vertical",
+    "layoutMinimal": "Minimalist, fără fundal",
+    "opacityMinimal": "Aspectul minimalist nu are panou de fundal."
   }
 }

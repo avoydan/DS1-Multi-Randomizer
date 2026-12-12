@@ -243,14 +243,13 @@
     "trackerMissing": "Toto sestavení zatím neumí sledovat okno hry, takže překryv nelze zapnout.",
     "trackerFailed": "Překryv se nepodařilo spustit (kód: {{detail}}). Zbytek aplikace tím není dotčen. Chcete-li to zkusit znovu, překryv vypněte a znovu zapněte.",
     "position": "Umístění",
-    "opacity": "Průhlednost pozadí",
+    "opacity": "Neprůhlednost pozadí",
     "idMode": "Identifikátor",
     "idCompact": "ID světa",
     "idFull": "Kód seedu",
     "preview": "Náhled",
     "previewNote": "Takto karta vypadá s aktuálním nastavením.",
     "unavailable": "Informace o světě nejsou k dispozici",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Levý horní roh",
     "cornerTopRight": "Pravý horní roh",
     "cornerBottomLeft": "Levý dolní roh",
@@ -261,6 +260,14 @@
     "resetDefaults": "Obnovit výchozí",
     "ratio": "Poměr stran náhledu",
     "stateOff": "Překryv je vypnutý.",
-    "stateOn": "Překryv je zapnutý a sleduje okno hry."
+    "stateOn": "Překryv je zapnutý a sleduje okno hry.",
+    "idWorld": "Pouze ID světa",
+    "idSeed": "Pouze kód seedu",
+    "idBoth": "ID světa i kód seedu",
+    "layout": "Rozvržení",
+    "layoutHorizontal": "Kompaktní vodorovné",
+    "layoutVertical": "Kompaktní svislé",
+    "layoutMinimal": "Minimalistické, bez pozadí",
+    "opacityMinimal": "Minimalistické rozvržení nemá panel pozadí."
   }
 }

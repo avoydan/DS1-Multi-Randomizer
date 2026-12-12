@@ -248,7 +248,6 @@
     "preview": "Voorbeeld",
     "previewNote": "Zo ziet de kaart eruit met de huidige instellingen.",
     "unavailable": "Wereldinformatie niet beschikbaar",
-    "tokenLabel": "CH",
     "cornerTopLeft": "Linkerbovenhoek",
     "cornerTopRight": "Rechterbovenhoek",
     "cornerBottomLeft": "Linkeronderhoek",
@@ -259,6 +258,14 @@
     "resetDefaults": "Standaardwaarden herstellen",
     "ratio": "Beeldverhouding van het voorbeeld",
     "stateOff": "De overlay staat uit.",
-    "stateOn": "De overlay staat aan en volgt het spelvenster."
+    "stateOn": "De overlay staat aan en volgt het spelvenster.",
+    "idWorld": "Alleen wereld-ID",
+    "idSeed": "Alleen seedcode",
+    "idBoth": "Wereld-ID en seedcode",
+    "layout": "Indeling",
+    "layoutHorizontal": "Compact, horizontaal",
+    "layoutVertical": "Compact, verticaal",
+    "layoutMinimal": "Minimalistisch, zonder achtergrond",
+    "opacityMinimal": "De minimalistische indeling heeft geen achtergrondpaneel."
   }
 }
