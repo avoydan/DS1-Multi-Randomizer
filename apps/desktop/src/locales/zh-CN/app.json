@@ -243,6 +243,8 @@
     "idMode": "标识符",
     "idCompact": "种子指纹",
     "idFull": "完整种子码",
+    "generated": "生成时间：{{date}}",
+    "generatedUnknown": "生成时间：无数据",
     "preview": "预览",
     "previewNote": "当前设置下卡片的样子。",
     "unavailable": "世界信息不可用",

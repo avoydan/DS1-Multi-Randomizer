@@ -245,6 +245,8 @@
     "idMode": "Identificatore",
     "idCompact": "Impronta del seed",
     "idFull": "Codice seed completo",
+    "generated": "Generato: {{date}}",
+    "generatedUnknown": "Generato: nessun dato",
     "preview": "Anteprima",
     "previewNote": "Ecco come appare la scheda con le impostazioni attuali.",
     "unavailable": "Informazioni sul mondo non disponibili",

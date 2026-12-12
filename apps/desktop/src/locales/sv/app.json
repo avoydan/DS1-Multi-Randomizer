@@ -245,6 +245,8 @@
     "idMode": "Identifierare",
     "idCompact": "Seed-fingeravtryck",
     "idFull": "Fullständig seedkod",
+    "generated": "Genererad: {{date}}",
+    "generatedUnknown": "Genererad: inga data",
     "preview": "Förhandsgranskning",
     "previewNote": "Så här ser kortet ut med nuvarande inställningar.",
     "unavailable": "Världsinformation är inte tillgänglig",

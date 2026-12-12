@@ -27,6 +27,23 @@ export function compactWorldId(seedCode: string): string {
   return `W-${out.slice(0, 4)}-${out.slice(4)}`;
 }
 
+/** Earlier than any world this application could have generated, and how far ahead of the clock a time may be: the same bounds the backend applies (`reliableGeneratedAt`). */
+const GENERATED_AT_MIN = Date.parse('2018-01-01T00:00:00Z');
+const GENERATED_AT_MAX_AHEAD_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The generation time of the applied world as `YYYY-MM-DD HH:mm` in the LOCAL time zone of this computer (the same text in every language), or `null` when there is no reliable time: the card
+ * then says there is no data. The time itself is the world's own record (never the Apply time, the start of the game or the clock); `now` is only used to reject a time from the future.
+ */
+export function formatGeneratedAt(iso: string | null | undefined, now: number): string | null {
+  if (typeof iso !== 'string') return null;
+  const time = Date.parse(iso);
+  if (!Number.isFinite(time) || time < GENERATED_AT_MIN || time > now + GENERATED_AT_MAX_AHEAD_MS) return null;
+  const date = new Date(time);
+  const two = (value: number): string => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())} ${two(date.getHours())}:${two(date.getMinutes())}`;
+}
+
 export interface ViewInput {
   settings: ChallengeOverlaySettings;
   /** The last answer of the backend, or null when none arrived yet. */
@@ -57,7 +74,7 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
   // The tags come from the applied world's own record, never from the settings being edited; unknown means no tags.
   const tags = settings.showRandomizers && applied.activeRandomizers ? TAG_ORDER.filter((tag) => applied.activeRandomizers?.[tag] === true) : [];
   return {
-    kind: 'world', reason: null, ...base, world: { status: applied.status, id, tags },
+    kind: 'world', reason: null, ...base, world: { status: applied.status, id, tags, generated: formatGeneratedAt(applied.generatedAt, input.now) },
     size: cardSize(settings.layout, id.kind, id.kind === 'seed' ? id.value.length : 0, tags.length),
   };
 }
@@ -69,7 +86,7 @@ export const PREVIEW_SEED_CODE = `DS1TR1-${'PREVIEW0-SAMPLE00-NOT0A0W0-0RLD0000-
 export function previewView(settings: ChallengeOverlaySettings, now: number, appVersion: string, status: 'UNSPOILED' | 'SPOILED' | 'UNKNOWN' = 'UNSPOILED'): ChallengeOverlayView {
   const view = buildOverlayView({
     settings, now, appVersion, fetchedAt: now,
-    world: { ok: true, world: { seedCode: PREVIEW_SEED_CODE, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: status === 'SPOILED' ? new Date(now).toISOString() : null, appVersion, activeRandomizers: { items: true, enemies: true, bosses: true, fog: true } } },
+    world: { ok: true, world: { seedCode: PREVIEW_SEED_CODE, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: status === 'SPOILED' ? new Date(now).toISOString() : null, generatedAt: new Date(now).toISOString(), appVersion, activeRandomizers: { items: true, enemies: true, bosses: true, fog: true } } },
   });
   return view as ChallengeOverlayView;
 }
@@ -111,7 +128,9 @@ export function parseAppliedWorldResult(value: unknown): AppliedWorldResult {
   const status = world.status as 'UNSPOILED' | 'SPOILED' | 'UNKNOWN';
   // A SPOILED world without a first-view time is not a record this application writes: the card says unavailable rather than guess.
   if (status === 'SPOILED' && firstViewedAt === null) return error;
+  // A time that is not a date is no time at all (the card says so); it never turns the whole answer into an error.
+  const generatedAt = typeof world.generatedAt === 'string' && world.generatedAt.length <= 64 && !Number.isNaN(Date.parse(world.generatedAt)) ? world.generatedAt : null;
   const active = typeof world.activeRandomizers === 'object' && world.activeRandomizers !== null && !Array.isArray(world.activeRandomizers) ? world.activeRandomizers as Record<string, unknown> : null;
   const activeRandomizers = active && TAG_ORDER.every((tag) => typeof active[tag] === 'boolean') ? { items: active.items === true, enemies: active.enemies === true, bosses: active.bosses === true, fog: active.fog === true } : undefined;
-  return { ok: true, world: { ...(activeRandomizers ? { activeRandomizers } : {}), seedCode: world.seedCode, masterSeed: world.masterSeed, profile: world.profile, status, firstViewedAt: status === 'SPOILED' ? firstViewedAt : null, appVersion: typeof world.appVersion === 'string' ? world.appVersion.slice(0, 32) : null } };
+  return { ok: true, world: { ...(activeRandomizers ? { activeRandomizers } : {}), generatedAt, seedCode: world.seedCode, masterSeed: world.masterSeed, profile: world.profile, status, firstViewedAt: status === 'SPOILED' ? firstViewedAt : null, appVersion: typeof world.appVersion === 'string' ? world.appVersion.slice(0, 32) : null } };
 }

@@ -245,6 +245,8 @@
     "idMode": "Identificatie",
     "idCompact": "Seed-vingerafdruk",
     "idFull": "Volledige seedcode",
+    "generated": "Gegenereerd: {{date}}",
+    "generatedUnknown": "Gegenereerd: geen gegevens",
     "preview": "Voorbeeld",
     "previewNote": "Zo ziet de kaart eruit met de huidige instellingen.",
     "unavailable": "Wereldinformatie niet beschikbaar",

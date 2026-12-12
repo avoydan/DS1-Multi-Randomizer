@@ -243,6 +243,8 @@
     "idMode": "Mã định danh",
     "idCompact": "Dấu vân tay seed",
     "idFull": "Mã seed đầy đủ",
+    "generated": "Đã tạo: {{date}}",
+    "generatedUnknown": "Đã tạo: không có dữ liệu",
     "preview": "Xem trước",
     "previewNote": "Thẻ trông như thế này với cài đặt hiện tại.",
     "unavailable": "Không có thông tin thế giới",

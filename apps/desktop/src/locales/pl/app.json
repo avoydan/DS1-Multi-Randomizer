@@ -249,6 +249,8 @@
     "idMode": "Identyfikator",
     "idCompact": "Skrót seeda",
     "idFull": "Pełny kod seeda",
+    "generated": "Wygenerowano: {{date}}",
+    "generatedUnknown": "Wygenerowano: brak danych",
     "preview": "Podgląd",
     "previewNote": "Tak wygląda karta przy obecnych ustawieniach.",
     "unavailable": "Informacja o świecie niedostępna",

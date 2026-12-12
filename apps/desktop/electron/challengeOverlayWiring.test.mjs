@@ -9,7 +9,7 @@ import { shouldHideToTray, trayWanted } from '../dist-electron/trayPolicy.js';
 
 const read = (name) => readFileSync(new URL(`./${name}`, import.meta.url), 'utf8');
 const strip = (text) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-const world = { seedCode: 'DS1TR-ABC', masterSeed: 'my seed', profile: 'ds1tr-gen-v7', status: 'UNSPOILED', firstViewedAt: null, appVersion: '1.1.0' };
+const world = { seedCode: 'DS1TR-ABC', masterSeed: 'my seed', profile: 'ds1tr-gen-v7', status: 'UNSPOILED', firstViewedAt: null, generatedAt: '2026-12-10T10:00:00.000Z', appVersion: '1.1.0' };
 
 test('the applied-world answer is checked: a good one passes, anything else is an error answer', () => {
   assert.deepEqual(parseAppliedWorldResult({ ok: true, world }), { ok: true, world });
@@ -167,4 +167,13 @@ test('regression: the overlay follows the folder the interface validated, never 
   const app = strip(readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'));
   assert.match(app, /overlay\?\.gamePath\(config\.gamePath\)/u, 'the interface reports its validated installation');
   assert.match(app, /overlayAppliedWorld\(gamePathRef\.current \|\| request\.gamePath\)/u, 'the interface answers about its own installation');
+});
+
+test('the generation time of a world is a date or nothing: a missing or damaged one never turns the answer into an error and never becomes a date', () => {
+  assert.equal(parseAppliedWorldResult({ ok: true, world }).world.generatedAt, '2026-12-10T10:00:00.000Z');
+  for (const bad of [undefined, null, '', 'yesterday', 12345, {}, 'x'.repeat(100)]) {
+    const parsed = parseAppliedWorldResult({ ok: true, world: { ...world, generatedAt: bad } });
+    assert.equal(parsed.ok, true, String(bad));
+    assert.equal(parsed.world.generatedAt, null, String(bad));
+  }
 });

@@ -49,7 +49,7 @@ export interface ChallengeOverlaySettings {
 }
 
 export const DEFAULT_CHALLENGE_OVERLAY_SETTINGS: ChallengeOverlaySettings = {
-  enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false,
+  enabled: false, anchor: 'bottom-right', offsetX: 2, offsetY: 15, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false,
 };
 
 /** The world whose package is applied to the game right now, with the status the Spoiler Integrity ledger holds for it. */
@@ -60,6 +60,11 @@ export interface AppliedWorldSummary {
   status: SpoilerStatus;
   /** ISO 8601 UTC, only for SPOILED. */
   firstViewedAt: string | null;
+  /**
+   * When the world was generated (ISO 8601 UTC): the creation time of its run-history record, which Apply and Restore never change. `null` (or absent) when the record has no
+   * reliable time: the card then says there is no data and never invents a date.
+   */
+  generatedAt?: string | null;
   appVersion: string | null;
   /** Which randomizers the applied world was generated with (from the settings recorded with that world, not from the settings being edited). Absent when the record has no settings. */
   activeRandomizers?: Record<OverlayTag, boolean>;
@@ -84,6 +89,8 @@ export interface ChallengeOverlayView {
     id: { kind: 'world' | 'seed'; value: string };
     /** The randomizers active in the applied world, in the fixed order items, enemies, bosses, fog; empty when the tags are switched off or unknown. */
     tags: OverlayTag[];
+    /** When the world was generated, as `YYYY-MM-DD HH:mm` in the local time zone, or `null` when no reliable time is known (the card says so). The same in every layout. */
+    generated: string | null;
   } | null;
   /** 0..1 */
   backgroundOpacity: number;

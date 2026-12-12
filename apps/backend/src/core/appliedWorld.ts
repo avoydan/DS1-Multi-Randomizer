@@ -37,11 +37,30 @@ export function activeRandomizers(settings: RunHistoryEntry['settings'] | undefi
   };
 }
 
+/** Earlier than any world this application could have generated: a record with an older time has a wrong clock or a damaged field, so the card shows "no data" instead. */
+export const GENERATED_AT_MIN = Date.parse('2018-01-01T00:00:00Z');
+/** A time this far ahead of the clock is not a generation time (a wrong clock when the world was made). */
+export const GENERATED_AT_MAX_AHEAD_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The time the applied world was generated, for the Challenge Overlay: the creation time of its run-history record (written once when the world was generated; a repeated Apply, a Restore
+ * or a regeneration of the same Seed Code never rewrites it). Returned as a canonical ISO 8601 UTC string, or null when the record has no reliable time (missing, not a date, before
+ * 2018, more than a day in the future): the card then says there is no data; a date is never made up from the Apply time, the game start or the clock.
+ */
+export function reliableGeneratedAt(value: unknown, now: number): string | null {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/u.test(value)) return null;
+  const time = Date.parse(value);
+  if (!Number.isFinite(time) || time < GENERATED_AT_MIN || time > now + GENERATED_AT_MAX_AHEAD_MS) return null;
+  return new Date(time).toISOString();
+}
+
 export async function appliedWorld(input: {
   entries: readonly RunHistoryEntry[];
   activation: ActivationRecord | null;
   integrity: (seedCode: string) => Promise<SpoilerIntegrityInfo>;
   appVersionOf?: (entry: RunHistoryEntry) => string | null;
+  /** The clock used to reject a time from the future; the system clock by default. */
+  now?: () => number;
 }): Promise<AppliedWorldResult> {
   const resolved = resolveAppliedEntry(input.entries, input.activation);
   if (!resolved.ok) return resolved;
@@ -52,7 +71,7 @@ export async function appliedWorld(input: {
     ok: true,
     world: {
       seedCode: entry.seedCode, masterSeed: entry.masterSeed, profile: entry.profile, status: info.status,
-      firstViewedAt: info.status === 'SPOILED' ? info.firstViewedAt ?? null : null, appVersion: input.appVersionOf?.(entry) ?? entry.appVersion ?? null,
+      firstViewedAt: info.status === 'SPOILED' ? info.firstViewedAt ?? null : null, generatedAt: reliableGeneratedAt(entry.createdAt, (input.now ?? Date.now)()), appVersion: input.appVersionOf?.(entry) ?? entry.appVersion ?? null,
       ...(activeRandomizers(entry.settings) ? { activeRandomizers: activeRandomizers(entry.settings) } : {}),
     },
   };

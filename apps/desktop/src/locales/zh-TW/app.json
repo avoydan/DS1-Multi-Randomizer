@@ -243,6 +243,8 @@
     "idMode": "識別碼",
     "idCompact": "種子指紋",
     "idFull": "完整種子碼",
+    "generated": "產生時間：{{date}}",
+    "generatedUnknown": "產生時間：無資料",
     "preview": "預覽",
     "previewNote": "目前設定下卡片的樣子。",
     "unavailable": "世界資訊無法使用",

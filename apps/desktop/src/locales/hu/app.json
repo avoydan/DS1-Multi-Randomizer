@@ -245,6 +245,8 @@
     "idMode": "Azonosító",
     "idCompact": "Seed ujjlenyomata",
     "idFull": "Teljes seedkód",
+    "generated": "Létrehozva: {{date}}",
+    "generatedUnknown": "Létrehozva: nincs adat",
     "preview": "Előnézet",
     "previewNote": "Így néz ki a kártya a jelenlegi beállításokkal.",
     "unavailable": "A világ adatai nem érhetők el",

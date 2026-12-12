@@ -245,6 +245,8 @@
     "idMode": "Identifiant",
     "idCompact": "Empreinte du seed",
     "idFull": "Code de seed complet",
+    "generated": "Généré le : {{date}}",
+    "generatedUnknown": "Généré : aucune donnée",
     "preview": "Aperçu",
     "previewNote": "Voici l’aspect de la carte avec les réglages actuels.",
     "unavailable": "Informations du monde indisponibles",

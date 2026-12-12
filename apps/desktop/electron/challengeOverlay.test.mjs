@@ -6,8 +6,8 @@ import {
   DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_ANCHORS, OVERLAY_OFFSET_MAX, OVERLAY_OFFSET_MIN, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_PREVIEW_RATIOS, OVERLAY_SCALE_MAX, OVERLAY_SCALE_MIN,
 } from '@ds1tr/contracts';
 import { ANCHORS, DEFAULTS, OFFSET_MAX, OFFSET_MIN, OPACITY_MAX, OPACITY_MIN, SCALE_MAX, SCALE_MIN, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
-import { BASE_CARD, MIN_SHRINK, cardSize, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
-import { FULL_ID_MAX_LENGTH, PREVIEW_AREAS, WORLD_TTL_MS, buildOverlayPreview, buildOverlayView, compactWorldId, previewView } from '../dist-electron/challengeOverlayModel.js';
+import { BASE_CARD, MESSAGE_HEIGHT, MIN_SHRINK, ROW_GAP, ROW_HEIGHT, cardSize, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
+import { FULL_ID_MAX_LENGTH, PREVIEW_AREAS, WORLD_TTL_MS, buildOverlayPreview, buildOverlayView, compactWorldId, formatGeneratedAt, previewView } from '../dist-electron/challengeOverlayModel.js';
 import { ChallengeOverlayController, REFRESH_INTERVAL_MS, SHOW_REFRESH_MS } from '../dist-electron/challengeOverlayController.js';
 import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 
@@ -23,8 +23,8 @@ test('the electron copies of the constants are the contract (the electron build 
   assert.deepEqual([...Object.keys(PREVIEW_AREAS)], [...OVERLAY_PREVIEW_RATIOS]);
 });
 
-test('the approved defaults: off, bottom-right corner, offsets 15% and 2%, scale 100%, background 70% (30% transparent), Full Seed Code, vertical layout, tags on, no tray', () => {
-  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false });
+test('the approved defaults: off, bottom-right corner, offsets 2% (horizontal) and 15% (vertical), scale 100%, background 70% (30% transparent), Full Seed Code, vertical layout, tags on, no tray', () => {
+  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, anchor: 'bottom-right', offsetX: 2, offsetY: 15, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false });
   assert.deepEqual(normalizeOverlaySettings('nonsense'), normalizeOverlaySettings(null));
 });
 
@@ -128,10 +128,10 @@ test('the four anchors and the offsets 0, 50 and 100 follow availableX = max(0, 
   assert.deepEqual(place('top-right', 50, 50).rect, { x: Math.round(100 + (1920 - BASE_CARD.width) / 2), y: Math.round(50 + (1080 - BASE_CARD.height) / 2), width: BASE_CARD.width, height: BASE_CARD.height }, '50% is the centre from any anchor (window bounds are whole pixels, so an odd card height rounds)');
 });
 
-test('the defaults (bottom-right, 15% and 2%) put the card near the bottom-right corner of the client area', () => {
+test('the defaults (bottom-right, 2% from the right edge and 15% from the bottom) put the card near the bottom-right corner of the client area', () => {
   const result = place(DEFAULTS.anchor, DEFAULTS.offsetX, DEFAULTS.offsetY);
   assert.equal(DEFAULTS.anchor, 'bottom-right');
-  assert.deepEqual(result.rect, { x: Math.round(100 + (1920 - BASE_CARD.width) * 0.85), y: Math.round(50 + (1080 - BASE_CARD.height) * 0.98), width: BASE_CARD.width, height: BASE_CARD.height });
+  assert.deepEqual(result.rect, { x: Math.round(100 + (1920 - BASE_CARD.width) * 0.98), y: Math.round(50 + (1080 - BASE_CARD.height) * 0.85), width: BASE_CARD.width, height: BASE_CARD.height });
 });
 
 test('fractional offsets (step 0.1) are exact and the axes are independent', () => {
@@ -236,9 +236,9 @@ test('the compact World ID is a short public fingerprint of the Seed Code: stabl
 const worldAnswer = (status = 'UNSPOILED', extra = {}) => ({ ok: true, world: { seedCode: SEED, masterSeed: 'my-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: null, appVersion: '1.1.0', ...extra } });
 const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'world' }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.2.0', ...overrides });
 
-test('the card shows the token, the status and the version: nothing else about the world (no master seed, profile, title or reveal date)', () => {
+test('the card shows the token, the status and the version: nothing else about the world (no master seed, profile, title or reveal date; the generation date is its own field)', () => {
   const unspoiled = buildOverlayView(input());
-  assert.deepEqual(unspoiled.world, { status: 'UNSPOILED', id: { kind: 'world', value: compactWorldId(SEED) }, tags: [] });
+  assert.deepEqual(unspoiled.world, { status: 'UNSPOILED', id: { kind: 'world', value: compactWorldId(SEED) }, tags: [], generated: null });
   assert.deepEqual([unspoiled.kind, unspoiled.appVersion, unspoiled.layout, unspoiled.backgroundOpacity, unspoiled.scale], ['world', '1.2.0', 'vertical', 0.7, 1]);
   const full = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'seed', scale: 150, backgroundOpacity: 40 }) }));
   assert.deepEqual([full.world.id, full.scale, full.backgroundOpacity], [{ kind: 'seed', value: SEED }, 1.5, 0.4]);
@@ -388,12 +388,12 @@ test('the window appears only for a visible game window in the foreground, follo
   assert.equal(h.live().length, 1);
   const window = h.live()[0];
   assert.deepEqual([window.shown, window.rendered.length, window.rendered[0].kind], [1, 1, 'world']);
-  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: 73 }, 'top right of the client area (1% of the room left)');
+  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: BASE_CARD.height }, 'top right of the client area (1% of the room left)');
   assert.equal(h.controller.resources.timer, true);
   // The game moves and is resized: the window follows, the card is not redrawn (it is the same) and the backend is not asked.
   const fetches = h.state.fetches;
   await h.game(visible({ clientRect: { x: 2000, y: 100, width: 1280, height: 720 } }));
-  assert.deepEqual(window.bounds, { x: 3038, y: 106, width: 232, height: 73 });
+  assert.deepEqual(window.bounds, { x: 3038, y: 106, width: 232, height: BASE_CARD.height });
   assert.deepEqual([window.rendered.length, h.state.fetches], [1, fetches]);
   await h.game({ kind: 'minimized' });
   assert.ok(window.hidden >= 1);
@@ -516,7 +516,7 @@ test('the DPI of the monitor the game is on sizes the window in physical pixels'
   h.controller.configure(on({ anchor: 'top-left' }));
   h.controller.setReady(true);
   await h.game(visible({ clientRect: { x: 0, y: 0, width: 2880, height: 1620 } }));
-  assert.deepEqual(h.live()[0].bounds, { x: 25, y: 15, width: 348, height: 110 });
+  assert.deepEqual(h.live()[0].bounds, { x: 25, y: 15, width: 348, height: Math.round(BASE_CARD.height * 1.5) });
 });
 
 // The full Seed Code is shown whole (wrapped on a taller card), never cut off; one that cannot fit is shown as the compact World ID and labeled so.
@@ -743,7 +743,7 @@ test('moving or scaling the overlay while it is shown only moves and re-zooms th
   assert.equal(h.state.fetches, fetches, 'a layout change does not ask the backend');
   assert.deepEqual([...h.state.timers.keys()], timers, 'the one refresh timer is untouched');
   assert.equal(window.destroyed, false);
-  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: 73 }, 'back at the first place');
+  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: BASE_CARD.height }, 'back at the first place');
 });
 
 test('a placement change moves the window and re-zooms the card at once, with the same status', async () => {
@@ -756,7 +756,7 @@ test('a placement change moves the window and re-zooms the card at once, with th
   settings = applyOverlayChange(settings, { anchor: 'bottom-right', offsetX: 0, offsetY: 0, scale: 200 });
   h.controller.configure(settings);
   await h.tick();
-  assert.deepEqual(window.bounds, { x: 1920 - 464, y: 1080 - 146, width: 464, height: 146 });
+  assert.deepEqual(window.bounds, { x: 1920 - 464, y: 1080 - 2 * BASE_CARD.height, width: 464, height: 2 * BASE_CARD.height });
   assert.equal(lastView(window).scale, 2);
   assert.equal(lastView(window).world.status, 'SPOILED', 'moving never changes the status');
   settings = applyOverlayChange(settings, { enabled: false });
@@ -787,4 +787,55 @@ test('no applied world means no token and no fictitious status: nothing is drawn
   h.controller.configure(on({ anchor: 'bottom-right', scale: 200 })); h.controller.setReady(true);
   await h.game(visible());
   assert.equal(h.state.windows.length, 0);
+});
+
+// The generation date of the applied world on the card (docs/CHALLENGE_OVERLAY.md): the world's own record, local time, YYYY-MM-DD HH:mm, in every layout.
+test('the generation date is YYYY-MM-DD HH:mm in the local time zone, zero padded', () => {
+  const NOW = new Date(2026, 11, 12, 18, 0).getTime();
+  const local = (year, month, day, hour, minute) => new Date(year, month - 1, day, hour, minute).toISOString();
+  assert.equal(formatGeneratedAt(local(2026, 12, 12, 12, 45), NOW), '2026-12-12 12:45');
+  assert.equal(formatGeneratedAt(local(2026, 1, 2, 3, 4), NOW), '2026-01-02 03:04', 'zero padded');
+  assert.equal(formatGeneratedAt(local(2026, 12, 12, 0, 0), NOW), '2026-12-12 00:00', 'midnight is 00:00, not 24:00');
+  assert.equal(formatGeneratedAt(new Date(2026, 11, 12, 12, 45, 59, 999).toISOString(), NOW), '2026-12-12 12:45', 'seconds are dropped, never rounded up');
+});
+
+test('without a reliable time the card has no date: null, never the clock, the Apply time or an invented value', () => {
+  const NOW = Date.parse('2026-12-12T12:00:00Z');
+  for (const value of [undefined, null, '', 'yesterday', 'x', 0, '2017-12-31T23:59:59Z', '2026-12-14T12:00:01Z']) assert.equal(formatGeneratedAt(value, NOW), null, String(value));
+  assert.match(formatGeneratedAt('2026-12-12T11:00:00Z', NOW), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/u);
+});
+
+test('every layout carries the generation date, and an older world without one says so in every layout', () => {
+  const CLOCK = { fetchedAt: Date.parse('2026-12-12T12:00:00Z'), now: Date.parse('2026-12-12T12:00:05Z') };
+  for (const layout of ['horizontal', 'vertical', 'minimal']) for (const idMode of ['world', 'seed']) {
+    const known = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode, layout }), world: worldAnswer('UNSPOILED', { generatedAt: '2026-12-10T10:00:00.000Z' }), ...CLOCK }));
+    const unknown = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode, layout }), world: worldAnswer('UNSPOILED'), ...CLOCK }));
+    assert.match(known.world.generated, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/u, `${layout}/${idMode}`);
+    assert.equal(unknown.world.generated, null, `${layout}/${idMode}: no data, not a made-up date`);
+    assert.equal(known.size.height, unknown.size.height, `${layout}/${idMode}: the row is there with or without a date`);
+  }
+});
+
+test('the date belongs to the world: a later Apply, refresh or clock does not change it', () => {
+  const answer = worldAnswer('UNSPOILED', { generatedAt: '2026-12-10T10:00:00.000Z' });
+  const first = buildOverlayView(input({ world: answer, fetchedAt: Date.parse('2026-12-12T12:00:00Z'), now: Date.parse('2026-12-12T12:00:05Z') }));
+  const later = buildOverlayView(input({ world: answer, fetchedAt: Date.parse('2026-12-20T10:00:00Z'), now: Date.parse('2026-12-20T10:00:05Z') }));
+  assert.equal(first.world.generated, later.world.generated);
+  const sameWorldAppliedAgain = buildOverlayView(input({ world: worldAnswer('SPOILED', { generatedAt: '2026-12-10T10:00:00.000Z', firstViewedAt: '2026-12-15T09:00:00Z' }), fetchedAt: Date.parse('2026-12-20T10:00:00Z'), now: Date.parse('2026-12-20T10:00:05Z') }));
+  assert.equal(sameWorldAppliedAgain.world.generated, first.world.generated, 'the Spoiler Integrity status does not touch it');
+});
+
+test('the date row has room in the card: one row more than before in every layout, none on the unavailable card', () => {
+  assert.equal(BASE_CARD.height, 93);
+  assert.equal(cardSize('horizontal', 'world', 0).height, 2 + 14 + 3 * ROW_HEIGHT + 2 * ROW_GAP);
+  assert.equal(cardSize('vertical', 'world', 0).height, 2 + 14 + 4 * ROW_HEIGHT + 3 * ROW_GAP);
+  assert.equal(cardSize('minimal', 'world', 0).height, 8 + 4 * ROW_HEIGHT + 3 * ROW_GAP);
+  assert.equal(cardSize('vertical', 'none', 0).height, 2 + 14 + 2 * ROW_HEIGHT + MESSAGE_HEIGHT + 2 * ROW_GAP, 'no world: no date row');
+});
+
+test('the settings preview always shows a date', () => {
+  for (const layout of ['horizontal', 'vertical', 'minimal']) {
+    const view = previewView(normalizeOverlaySettings({ enabled: true, layout }), Date.parse('2026-12-12T12:00:00Z'), '1.2.0');
+    assert.match(view.world.generated, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/u, layout);
+  }
 });

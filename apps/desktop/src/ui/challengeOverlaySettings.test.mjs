@@ -74,6 +74,7 @@ test('the CSS of the card uses the paddings and line heights cardSize counts wit
   assert.match(rule('.overlay-tag'), new RegExp(`height: ${TAG_HEIGHT}px`, 'u'));
   assert.match(rule('.overlay-tags'), new RegExp(`gap: ${TAG_LINE_GAP}px`, 'u'));
   assert.match(rule('.overlay-name'), new RegExp(`line-height: ${ROW_HEIGHT}px`, 'u'));
+  assert.match(rule('.overlay-generated'), new RegExp(`height: ${ROW_HEIGHT}px`, 'u'), 'the generation date row is one row high');
 });
 
 test('cardSize: the horizontal card is wide and short, the vertical one narrow and tall, the minimal one has no border; every extra row adds height and a longer Seed Code adds lines', () => {
@@ -127,4 +128,12 @@ test('the status labels and the "unavailable" line fit the card: bounded length 
     for (const status of ['UNSPOILED', 'SPOILED', 'UNKNOWN']) assert.ok([...hints.integrity.badge[status]].length <= 20, `${language} ${status} is too long for the card header`);
     assert.ok([...app.overlay.unavailable].length <= 60, `${language}: the unavailable line fits two lines of the card`);
   }
+});
+
+test('the card draws the generation date row in every layout from the one drawing, with a text for the missing date', () => {
+  const card = read('src/ui/ChallengeOverlayCard.tsx');
+  assert.match(card, /<div className="overlay-generated">\{world\.generated \? t\('app\.overlay\.generated', \{ date: world\.generated \}\) : t\('app\.overlay\.generatedUnknown'\)\}<\/div>/u);
+  assert.equal((card.match(/overlay-generated/gu) ?? []).length, 1, 'one place draws it, so no layout can miss it');
+  const generatedAt = card.indexOf('overlay-generated');
+  assert.ok(card.indexOf('overlay-tags') < generatedAt && generatedAt < card.indexOf('overlay-id-row'), 'after the tags, before the identifier');
 });

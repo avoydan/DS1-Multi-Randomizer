@@ -243,6 +243,8 @@
     "idMode": "識別子",
     "idCompact": "シード指紋",
     "idFull": "完全なシードコード",
+    "generated": "生成日時：{{date}}",
+    "generatedUnknown": "生成日時：データなし",
     "preview": "プレビュー",
     "previewNote": "現在の設定でのカードの見え方です。",
     "unavailable": "ワールド情報は利用できません",

@@ -245,6 +245,8 @@
     "idMode": "Identifier",
     "idCompact": "Seed Fingerprint",
     "idFull": "Full Seed Code",
+    "generated": "Generated: {{date}}",
+    "generatedUnknown": "Generated: no data",
     "preview": "Preview",
     "previewNote": "How the card looks with the current settings.",
     "unavailable": "World information unavailable",

@@ -245,6 +245,8 @@
     "idMode": "Tanımlayıcı",
     "idCompact": "Seed parmak izi",
     "idFull": "Tam seed kodu",
+    "generated": "Oluşturuldu: {{date}}",
+    "generatedUnknown": "Oluşturuldu: veri yok",
     "preview": "Önizleme",
     "previewNote": "Kartın geçerli ayarlarla görünümü.",
     "unavailable": "Dünya bilgisi kullanılamıyor",

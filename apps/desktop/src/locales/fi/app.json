@@ -245,6 +245,8 @@
     "idMode": "Tunniste",
     "idCompact": "Siemenen sormenjälki",
     "idFull": "Koko siemenkoodi",
+    "generated": "Luotu: {{date}}",
+    "generatedUnknown": "Luotu: ei tietoja",
     "preview": "Esikatselu",
     "previewNote": "Näin kortti näyttää nykyisillä asetuksilla.",
     "unavailable": "Maailman tiedot eivät ole saatavilla",

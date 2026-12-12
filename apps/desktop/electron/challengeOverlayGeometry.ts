@@ -50,6 +50,8 @@ export function cardSize(layout: OverlayLayout, content: OverlayContent, seedLen
     // The name and the version (one row, or two in the stacked layouts), then the message that says why there is nothing to show.
     rows.push(MESSAGE_HEIGHT);
   }
+  // The generation date is always there (a date, or the words that there is no data), in every layout, so it is a row of its own whatever the identifier is.
+  if (content !== 'none') rows.push(ROW_HEIGHT);
   if (content === 'world') rows.push(ROW_HEIGHT);
   if (content === 'seed') {
     const perLine = Math.max(1, Math.floor(inner / SEED_CHAR_WIDTH));

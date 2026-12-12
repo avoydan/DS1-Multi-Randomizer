@@ -172,7 +172,7 @@ function overlayPreview(request: OverlayPreviewRequest): OverlayPreviewResult {
   const view: ChallengeOverlayView = {
     kind: query.get('ostatus') === 'none' ? 'unavailable' : 'world', reason: null, backgroundOpacity: settings.backgroundOpacity / 100, scale: placement.visible ? placement.scale : settings.scale / 100,
     appVersion: __APP_VERSION__, layout: settings.layout, size,
-    world: none ? null : { id, tags: [...tags], status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
+    world: none ? null : { id, tags: [...tags], generated: query.get('ogen') === 'none' ? null : '2026-12-12 12:45', status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus },
   };
   return { view, area: { ...area }, placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement };
 }

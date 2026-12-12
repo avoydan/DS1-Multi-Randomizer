@@ -245,6 +245,8 @@
     "idMode": "Kennung",
     "idCompact": "Seed-Fingerabdruck",
     "idFull": "Vollständiger Seed-Code",
+    "generated": "Erzeugt: {{date}}",
+    "generatedUnknown": "Erzeugt: keine Daten",
     "preview": "Vorschau",
     "previewNote": "So sieht die Karte mit den aktuellen Einstellungen aus.",
     "unavailable": "Weltinformationen nicht verfügbar",

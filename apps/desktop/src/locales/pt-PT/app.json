@@ -245,6 +245,8 @@
     "idMode": "Identificador",
     "idCompact": "Impressão da semente",
     "idFull": "Código de semente completo",
+    "generated": "Gerado: {{date}}",
+    "generatedUnknown": "Gerado: sem dados",
     "preview": "Pré-visualização",
     "previewNote": "Eis o aspeto do cartão com as definições atuais.",
     "unavailable": "Informações do mundo indisponíveis",

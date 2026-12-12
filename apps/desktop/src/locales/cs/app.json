@@ -247,6 +247,8 @@
     "idMode": "Identifikátor",
     "idCompact": "Otisk seedu",
     "idFull": "Úplný kód seedu",
+    "generated": "Vygenerováno: {{date}}",
+    "generatedUnknown": "Vygenerováno: bez údajů",
     "preview": "Náhled",
     "previewNote": "Takto karta vypadá s aktuálním nastavením.",
     "unavailable": "Informace o světě nejsou k dispozici",

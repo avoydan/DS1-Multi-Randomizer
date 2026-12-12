@@ -35,10 +35,12 @@ export function ChallengeOverlayCard({ view }: { view: ChallengeOverlayView }) {
       {stacked
         ? <>{name}<div className="overlay-head">{status}{version}</div></>
         : <div className="overlay-head"><span className="overlay-title">{name}{version}</span>{status}</div>}
+      {world.tags.length > 0 && <div className="overlay-tags">{world.tags.map((tag) => <span key={tag} className="overlay-tag">{t(TAG_KEY[tag])}</span>)}</div>}
+      {/* Always shown, in every layout: the generation date of the world, or the words that there is no data (never an invented date). */}
+      <div className="overlay-generated">{world.generated ? t('app.overlay.generated', { date: world.generated }) : t('app.overlay.generatedUnknown')}</div>
       {world.id.kind === 'world'
         ? <div className="overlay-id-row"><span className="overlay-id-label">{t('app.overlay.idCompact')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>
         : <div className="overlay-id-row overlay-id-seed"><span className="overlay-id-label">{t('app.overlay.idFull')}:</span> <strong className="overlay-id">{world.id.value}</strong></div>}
-      {world.tags.length > 0 && <div className="overlay-tags">{world.tags.map((tag) => <span key={tag} className="overlay-tag">{t(TAG_KEY[tag])}</span>)}</div>}
     </div>
   );
 }

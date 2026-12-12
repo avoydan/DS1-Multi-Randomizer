@@ -245,6 +245,8 @@
     "idMode": "Identificador",
     "idCompact": "Huella del seed",
     "idFull": "Código de semilla completo",
+    "generated": "Generado: {{date}}",
+    "generatedUnknown": "Generado: sin datos",
     "preview": "Vista previa",
     "previewNote": "Así se ve la tarjeta con los ajustes actuales.",
     "unavailable": "Información del mundo no disponible",

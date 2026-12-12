@@ -11,7 +11,7 @@ export const SCALE_MIN = 50;
 export const SCALE_MAX = 200;
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 15, offsetY: 2, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'bottom-right', offsetX: 2, offsetY: 15, scale: 100, backgroundOpacity: 70, idMode: 'seed', layout: 'vertical', showRandomizers: true, tray: false };
 
 const MODES: readonly OverlayIdMode[] = ['world', 'seed'];
 const LAYOUTS: readonly OverlayLayout[] = ['horizontal', 'vertical', 'minimal'];

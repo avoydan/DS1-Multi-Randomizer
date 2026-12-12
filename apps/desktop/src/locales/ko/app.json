@@ -243,6 +243,8 @@
     "idMode": "식별자",
     "idCompact": "시드 지문",
     "idFull": "전체 시드 코드",
+    "generated": "생성: {{date}}",
+    "generatedUnknown": "생성: 데이터 없음",
     "preview": "미리 보기",
     "previewNote": "현재 설정에서 카드가 보이는 모습입니다.",
     "unavailable": "월드 정보를 사용할 수 없음",

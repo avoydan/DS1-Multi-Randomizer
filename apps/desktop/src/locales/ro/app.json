@@ -247,6 +247,8 @@
     "idMode": "Identificator",
     "idCompact": "Amprenta seed-ului",
     "idFull": "Cod seed complet",
+    "generated": "Generat: {{date}}",
+    "generatedUnknown": "Generat: fără date",
     "preview": "Previzualizare",
     "previewNote": "Așa arată cardul cu setările curente.",
     "unavailable": "Informațiile despre lume nu sunt disponibile",
