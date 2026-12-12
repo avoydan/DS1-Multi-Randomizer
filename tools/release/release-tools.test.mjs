@@ -363,3 +363,39 @@ test('the helper environment of the engine stages names the packaged DsrDataTool
   const main = await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron', 'main.ts'), 'utf8');
   assert.match(main, /DS1TR_DOTNET_PATH: dataTool,\s+DS1TR_DATA_TOOL_EXE: dataTool/u);
 });
+
+test('the .NET test programs are RUN and counted: no summary, a failure, too few tests or a non-zero exit each fail the step; `dotnet test` is not used', async () => {
+  const { PROJECTS, evaluateRun, parseSummary } = await import('./qa-dotnet-tests.mjs');
+  assert.deepEqual(parseSummary('171 passed, 16 failed, 0 skipped'), { passed: 171, failed: 16, skipped: 0 });
+  assert.deepEqual(parseSummary('QaTelemetry self-tests: 59 passed, 0 failed.'), { passed: 59, failed: 0, skipped: 0 });
+  assert.equal(parseSummary('Build succeeded.\n    0 Warning(s)'), null);
+  const floor = 14;
+  assert.equal(evaluateRun({ exitCode: 0, output: '14 passed, 0 failed', minPassed: floor }).ok, true);
+  assert.equal(evaluateRun({ exitCode: 0, output: 'Determining projects to restore...\nBuild succeeded.', minPassed: floor }).ok, false, 'a build that ran nothing is not a pass (what `dotnet test` did)');
+  assert.equal(evaluateRun({ exitCode: 0, output: '13 passed, 1 failed', minPassed: floor }).ok, false);
+  assert.equal(evaluateRun({ exitCode: 0, output: '3 passed, 0 failed', minPassed: floor }).ok, false, 'fewer tests than the floor: tests were not executed');
+  assert.equal(evaluateRun({ exitCode: 1, output: '14 passed, 0 failed', minPassed: floor }).ok, false, 'a non-zero exit code fails whatever the summary says');
+  assert.equal(evaluateRun({ exitCode: 0, output: '127 passed, 0 failed, 17 skipped', minPassed: 127 }).ok, true);
+  // The projects really are executables: if one stops being an executable, "dotnet run" would no longer be the way to run it.
+  for (const entry of Object.values(PROJECTS)) assert.match(await readFile(path.join(repositoryRoot, entry.project), 'utf8'), /<OutputType>Exe<\/OutputType>/u, entry.project);
+  const qa = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  const qaCode = qa.split('\n').filter((line) => !line.trimStart().startsWith('//')).join('\n');
+  assert.doesNotMatch(qaCode, /dotnet test/u);
+  for (const key of Object.keys(PROJECTS)) assert.match(qa, new RegExp(`qa-dotnet-tests\\.mjs ${key}`, 'u'), key);
+});
+
+test('stage 5 runs the backend files one after the other and starts the backend tests and the golden run from NEW EMPTY state folders (a real cold start, nothing warmed)', async () => {
+  const { backendTestArguments } = await import('./qa-backend-tests.mjs');
+  const script = JSON.parse(await readFile(path.join(repositoryRoot, 'apps', 'backend', 'package.json'), 'utf8')).scripts.test;
+  const args = backendTestArguments(script);
+  assert.deepEqual(args.slice(0, 2), ['--test', '--test-concurrency=1']);
+  assert.ok(args.length > 20 && args.slice(2).every((file) => /\.mjs$/u.test(file)), 'every file of the package script is run');
+  assert.throws(() => backendTestArguments('node --test --test-concurrency=4 a.mjs'), /not of the form/u, 'nothing is guessed for another script shape');
+  const qa = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  assert.match(qa, /qa-backend-tests\.mjs`, \{ env: helperEnv, freshState: 'backend-tests'/u);
+  assert.match(qa, /goldenCompatibility\.mjs verify`, \{ env: helperEnv, freshState: 'golden'/u);
+  assert.match(qa, /const freshStateFolder = /u);
+  const definition = qa.split('\n').find((line) => line.startsWith('const freshStateFolder = '));
+  assert.match(definition, /mkdirSync\(dir, \{ recursive: true \}\)/u);
+  assert.doesNotMatch(definition, /rm|unlink|existsSync/u, 'a state folder is always new: never reused, never deleted by the runner');
+});

@@ -80,6 +80,8 @@ const desktopTests = `${node} -e "const s=require('./package.json').scripts.test
 const tempFolder = () => runtimeEnv().TEMP ?? os.tmpdir();
 const userDataFolder = () => runtimeEnv().DS1TR_QA_USERDATA_ROOT ?? os.tmpdir();
 const workspaceFolder = () => runtimeEnv().DS1TR_QA_WORKSPACE_ROOT ?? os.tmpdir();
+/** A new, empty state folder for one step, under the QA workspace (unique name; an earlier one is never reused or deleted). */
+const freshStateFolder = (name) => { const dir = path.join(workspaceFolder(), `state-${name}-${new Date().toISOString().replace(/[:.]/gu, '-')}`); mkdirSync(dir, { recursive: true }); return dir; };
 const STAGES = [
   { id: 1, title: 'Fresh build, typecheck, unit tests (no engines), locales, packages', needsGame: false, steps: [
     step('purge build outputs (git-ignored)', purge),
@@ -106,11 +108,14 @@ const STAGES = [
     step('real Koffi load and the Win32 prototypes (Node, no game)', `${npm} run koffi:smoke -w @ds1tr/desktop`),
   ] },
   { id: 5, title: 'Engines: full backend tests, .NET tests, real Golden regeneration', needsGame: true, runtime: () => ({ 'FogHost and DsrDataTool (packaged copy)': unpacked, 'temp and game copies': tempFolder(), 'golden workspaces': workspaceFolder(), 'backend code and test drivers (repository)': root }), steps: [
-    step('full backend tests with the game environment', `${npm} test -w @ds1tr/backend`, { env: helperEnv, minutes: 120 }),
-    step('DsrDataTool tests', 'dotnet test engines/combined/tests/DsrDataTool.Tests/DsrDataTool.Tests.csproj', { env: helperEnv, minutes: 30 }),
-    step('FogHost tests', 'dotnet test tools/fog-host/tests/FogHost.Tests.csproj', { env: helperEnv, minutes: 60 }),
-    step('QA telemetry self-test', 'dotnet test tools/qa-telemetry/tests/QaTelemetry.SelfTest.csproj', { minutes: 15 }),
-    step('Golden: regenerate every fixture world and compare', `${node} apps/backend/scripts/goldenCompatibility.mjs verify`, { env: helperEnv, minutes: 180 }),
+    // Backend tests: the files run one after the other against an EMPTY state folder (a real cold start of the fog world data, nothing warmed beforehand; qa-backend-tests.mjs says why).
+    step('full backend tests with the game environment (sequential files, empty state folder)', `${npm} run pretest -w @ds1tr/backend && ${node} tools/release/qa-backend-tests.mjs`, { env: helperEnv, freshState: 'backend-tests', minutes: 180 }),
+    // The .NET test programs are executables: they are RUN and their own counts are checked (a build alone, or `dotnet test`, executes nothing; qa-dotnet-tests.mjs).
+    step('DsrDataTool tests (executed, counted)', `${node} tools/release/qa-dotnet-tests.mjs dsrdatatool`, { env: helperEnv, minutes: 30 }),
+    step('FogHost tests (executed, counted)', `${node} tools/release/qa-dotnet-tests.mjs foghost`, { env: helperEnv, minutes: 60 }),
+    step('QA telemetry self-test (executed, counted)', `${node} tools/release/qa-dotnet-tests.mjs qa-telemetry`, { minutes: 15 }),
+    // Golden also starts from an EMPTY state folder: the world data is prepared by this one process.
+    step('Golden: regenerate every fixture world and compare (empty state folder)', `${node} apps/backend/scripts/goldenCompatibility.mjs verify`, { env: helperEnv, freshState: 'golden', minutes: 180 }),
     step('no fixture differs from the commit', 'git diff --exit-code --stat -- apps/backend/fixtures'),
   ] },
   { id: 6, title: 'Packages one at a time: Portable here; Setup and Nexus by a person', needsGame: true, runtime: () => ({ 'Portable executable': artifactRoot(), 'Portable extraction and temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder() }), manual: 'Install and run the Setup build, and build and run the Nexus package (docs/RELEASING.md); before running it confirm it is this candidate\'s own build: final-qa.mjs verify-nexus; then: final-qa.mjs mark 6 PASS|FAIL --note "..."', steps: [
@@ -129,8 +134,10 @@ const runStep = (s, stage) => new Promise((resolve) => {
   const extra = { ...(typeof s.env === 'function' ? s.env() : s.env ?? {}), ...(stage.runtime ? runtimeEnv() : {}) };
   const sdk = path.join(root, '.workspace', 'sdk');
   const sdkEnv = existsSync(path.join(sdk, 'dotnet.exe')) ? { PATH: `${sdk}${path.delimiter}${process.env.PATH}`, DOTNET_ROOT: sdk } : {};
-  const env = { ...sdkEnv, DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', ...(s.env === cleanEnv ? cleanEnv() : process.env), ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)) };
-  appendFileSync(log, `# ${s.name}\n# ${new Date().toISOString()}  commit ${commit}  cwd ${s.cwd ?? '.'}\n# ${cmd}\n\n`);
+  // A step that names `freshState` gets a NEW EMPTY state folder of its own (never a reused one): nothing is warmed, and no other step shares it.
+  const stateOverride = s.freshState ? { DS1TR_STATE_DIR: freshStateFolder(s.freshState) } : {};
+  const env = { ...sdkEnv, DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', ...(s.env === cleanEnv ? cleanEnv() : process.env), ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)), ...stateOverride };
+  appendFileSync(log, `# ${s.name}\n# ${new Date().toISOString()}  commit ${commit}  cwd ${s.cwd ?? '.'}\n# ${cmd}\n${stateOverride.DS1TR_STATE_DIR ? `# state folder (new, empty): ${stateOverride.DS1TR_STATE_DIR}\n` : ''}\n`);
   console.log(`  ... ${s.name}`);
   const started = Date.now();
   const child = direct
