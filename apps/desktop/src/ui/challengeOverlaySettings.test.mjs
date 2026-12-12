@@ -29,10 +29,10 @@ test('the tray option stays with the application settings, owns one control, is 
   assert.equal(/anchor|offset|scale|preview/iu.test(trayCard), false, 'the tray card repeats no overlay configuration');
 });
 
-test('the overlay card offers: the switch, a 2x2 corner selector, offsets 0-100 step 0.1 and scale 50-200 step 5 with editable numbers, restore defaults for position and scale only, ratios, a preview', () => {
+test('the overlay card offers: the switch, a 2x2 corner selector, offsets 0-100 step 0.1 and scale 50-200 step 5 with editable numbers, restore defaults for position, scale and background only, ratios, a preview', () => {
   for (const needle of ['OVERLAY_ANCHORS', 'OVERLAY_OFFSET_STEP', 'OVERLAY_SCALE_STEP', 'OVERLAY_PREVIEW_RATIOS', 'role="switch"', 'resetDefaults', 'type="range"', 'inputMode="decimal"', 'overlay-anchor-grid']) assert.ok(overlayCard.includes(needle), `missing ${needle}`);
-  const reset = overlayCard.slice(overlayCard.indexOf('const resetPosition'), overlayCard.indexOf('const atDefaults'));
-  assert.deepEqual([...reset.matchAll(/(\w+): DEFAULT_CHALLENGE_OVERLAY_SETTINGS\.(\w+)/gu)].map((match) => match[2]), ['anchor', 'offsetX', 'offsetY', 'scale'], 'restore defaults touches position and scale only (not the switch, the tray, the opacity or the token mode)');
+  const reset = overlayCard.slice(overlayCard.indexOf('const DEFAULT_LOOK'), overlayCard.indexOf('const atDefaults'));
+  assert.deepEqual([...reset.matchAll(/(\w+): DEFAULT_CHALLENGE_OVERLAY_SETTINGS\.(\w+)/gu)].map((match) => match[2]), ['anchor', 'offsetX', 'offsetY', 'scale', 'backgroundOpacity'], 'restore defaults touches position, scale and background opacity only (not the switch, the tray, the layout or the identifier)');
   const css = read('src/styles.css');
   assert.match(css, /\.overlay-anchor-grid \{[^}]*grid-template-columns: repeat\(2,/u, 'the corner selector is a 2x2 grid');
 });

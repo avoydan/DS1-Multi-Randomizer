@@ -125,7 +125,7 @@ test('the four anchors and the offsets 0, 50 and 100 follow availableX = max(0, 
   assert.deepEqual(place('bottom-right', 0, 0).rect, { x: 100 + 1920 - BASE_CARD.width, y: 50 + 1080 - BASE_CARD.height, width: BASE_CARD.width, height: BASE_CARD.height });
   assert.deepEqual(place('top-left', 100, 100).rect, { x: 100 + 1920 - BASE_CARD.width, y: 50 + 1080 - BASE_CARD.height, width: BASE_CARD.width, height: BASE_CARD.height }, '100% reaches the opposite corner');
   assert.deepEqual(place('bottom-right', 100, 100).rect, { x: 100, y: 50, width: BASE_CARD.width, height: BASE_CARD.height });
-  assert.deepEqual(place('top-right', 50, 50).rect, { x: 100 + (1920 - BASE_CARD.width) / 2, y: 50 + (1080 - BASE_CARD.height) / 2, width: BASE_CARD.width, height: BASE_CARD.height }, '50% is the centre from any anchor');
+  assert.deepEqual(place('top-right', 50, 50).rect, { x: Math.round(100 + (1920 - BASE_CARD.width) / 2), y: Math.round(50 + (1080 - BASE_CARD.height) / 2), width: BASE_CARD.width, height: BASE_CARD.height }, '50% is the centre from any anchor (window bounds are whole pixels, so an odd card height rounds)');
 });
 
 test('the defaults (bottom-right, 15% and 2%) put the card near the bottom-right corner of the client area', () => {
