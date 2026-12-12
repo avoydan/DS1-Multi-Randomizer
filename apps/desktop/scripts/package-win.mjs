@@ -168,9 +168,11 @@ await stageKoffi({
   packageDirectory: path.join(root, 'node_modules', 'koffi'), pinFile: path.join(desktop, 'scripts', 'koffi-pin.json'),
   wrapperDirectory: path.join(packageApp, 'dist-electron', 'vendor', 'koffi'), nativeDirectory: path.join(desktop, 'release', 'koffi'),
 });
+// The author name is the publisher text of the application: the executable's CompanyName and the Publisher of the installer's entry in the Windows list of installed programs. It is plain metadata,
+// not a signature, and it is no part of the application identity (appId, the package name below, the user data folder).
 // No productName here on purpose: Electron derives the user data folder (settings, history, presets, state) from this package name, and it must not move (docs/RELEASE_TRUST.md).
 await writeFile(path.join(packageApp, 'package.json'), JSON.stringify({
-  name: 'ds1-triple-randomizer-desktop', version: appVersion, main: 'dist-electron/main.js', author: { name: 'DS1 Multi Randomizer project' },
+  name: 'ds1-triple-randomizer-desktop', version: appVersion, main: 'dist-electron/main.js', author: { name: 'aVoydan' },
   type: 'module', license: 'GPL-3.0-only', description: 'Dark Souls Remastered multi randomizer',
 }, null, 2));
 const signingOverrides = !releaseMode ? [] : [
