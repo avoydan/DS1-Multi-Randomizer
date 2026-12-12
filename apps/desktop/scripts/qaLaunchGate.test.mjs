@@ -13,8 +13,8 @@ import { GATE_FILES, LaunchRefused, MIN_GAP_MS, SCAN_SETTLE_MS, attemptState, cr
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-12T10:00:00.000Z');
 const EXE = process.execPath; // only its existence, path and bytes are used: the fake below never runs it
-const QUIET = { available: true, autosandbox: { read: true, entries: 0, last: null, custody: [] }, scans: { read: true, started: 0, open: [] } };
-const UNAVAILABLE = { available: false, reason: 'no log location on this machine', autosandbox: { read: false, entries: 0, last: null, custody: [] }, scans: { read: false, started: 0, open: [] } };
+const QUIET = { available: true, autosandbox: { read: true, entries: 0, last: null, analyses: [], pending: [], timeout: [] }, scans: { read: true, started: 0, open: [] } };
+const UNAVAILABLE = { available: false, reason: 'no log location on this machine', autosandbox: { read: false, entries: 0, last: null, analyses: [], pending: [], timeout: [] }, scans: { read: false, started: 0, open: [] } };
 
 /** A gate in a fresh temporary folder, on a clock that only `sleep` moves. */
 async function world({ security = () => QUIET, spawnProcess = null, hashFile = async () => ({ sha256: 'a'.repeat(64), bytes: 1234 }) } = {}) {
@@ -368,10 +368,15 @@ test('a process that could not be created is on record as not started, is not an
 
 // ---- the security product's log (read through an injected reader) ----
 
-const custody = { available: true, autosandbox: { read: true, entries: 2, last: 'Sandboxing', custody: [{ at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing' }] }, scans: { read: true, started: 1, open: [] } };
-const scanning = (ids) => ({ available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing (no custody)', custody: [] }, scans: { read: true, started: ids.length, open: ids } });
+const LATE = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing', state: 'TIMEOUT', pendingSince: '2026-12-12T10:00:01.000Z' };
+const OPEN = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing', state: 'PENDING', pendingSince: '2026-12-12T10:00:01.000Z' };
+const CLOSED = { at: '2026-12-12T10:00:01.000Z', result: 'Sandboxing (no custody)', state: 'COMPLETED', pendingSince: '2026-12-12T10:00:01.000Z' };
+const custody = { available: true, autosandbox: { read: true, entries: 2, last: 'Sandboxing', analyses: [LATE], pending: [], timeout: [LATE] }, scans: { read: true, started: 1, open: [] } };
+const analysing = { available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing', analyses: [OPEN], pending: [OPEN], timeout: [] }, scans: { read: true, started: 1, open: [] } };
+const analysed = { available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing (no custody)', analyses: [CLOSED], pending: [], timeout: [] }, scans: { read: true, started: 1, open: [] } };
+const scanning = (ids) => ({ available: true, autosandbox: { read: true, entries: 1, last: 'Sandboxing (no custody)', analyses: [CLOSED], pending: [], timeout: [] }, scans: { read: true, started: ids.length, open: ids } });
 
-test('"Sandboxing" without "no custody" for this start: the end is NOT complete whatever the driver says, the class is SECURITY_SANDBOX_SIGNAL, the STOP file is written, the incident names the attempt', async () => {
+test('an analysis of this start in the state TIMEOUT ("Sandboxing" without "no custody" after 60 s): the end is NOT complete whatever the driver says, the class is SECURITY_SANDBOX_SIGNAL, the STOP file is written, the incident names the attempt', async () => {
   const w = await world({ security: () => custody });
   try {
     const attempt = await w.launch('a');
@@ -385,8 +390,9 @@ test('"Sandboxing" without "no custody" for this start: the end is NOT complete 
     assert.equal(incident.evidence.launchId, attempt.id);
     const end = (await w.ledger()).attempts[0].end;
     assert.equal(end.outcome, 'SECURITY_SANDBOX_SIGNAL');
-    assert.deepEqual(end.security.custody, custody.autosandbox.custody);
-    assert.deepEqual(w.securityCalls[0], { logs: { autosandbox: 'unused', detections: 'unused' }, executable: EXE, sinceMs: attempt.launchBeganAtMs }, 'asked about this executable since this start');
+    assert.deepEqual(end.security.timeout, [LATE]);
+    assert.match(verdict.reasons[0], /not confirmed as ended within 60 s \(state TIMEOUT/u);
+    assert.deepEqual(w.securityCalls[0], { logs: { autosandbox: 'unused', detections: 'unused' }, executable: EXE, sinceMs: attempt.launchBeganAtMs, nowMs: w.t }, 'asked about this executable since this start, at the gate\'s own time');
     w.t += 86_400_000;
     assert.deepEqual(await refusalCodes(w.launch('b')), ['stop-file', 'open-incident', 'attempt-incomplete']);
   } finally { await w.end(); }
@@ -518,4 +524,76 @@ test('an incident of a driver that ended abnormally names its attempts as a list
     await w.launch('b');
     assert.equal(w.spawned.length, 2);
   } finally { await w.end(); }
+});
+
+// ---- the states of the security product's analysis: PENDING stops nothing, TIMEOUT is the STOP ----
+
+test('an analysis that is still PENDING when the attempt is concluded: the conclusion waits for it, and a completed analysis is a complete end with no STOP and no incident', async () => {
+  let reads = 0;
+  const w = await world({ security: () => { reads += 1; return reads <= 4 ? analysing : analysed; } });
+  try {
+    const attempt = await w.launch('a');
+    const verdict = await done(w, attempt);
+    assert.equal(verdict.complete, true);
+    assert.equal(verdict.custody, false);
+    assert.deepEqual(w.sleeps, [5_000, 5_000, 5_000, 5_000], 'read again every few seconds while the analysis is in progress');
+    assert.equal(existsSync(w.gate.files.stop), false, 'PENDING is not a reason to stop');
+    assert.deepEqual(await listIncidents(w.incidents), []);
+    const end = (await w.ledger()).attempts[0].end;
+    assert.deepEqual([end.outcome, end.security.analyses.map((item) => item.state)], ['PASSED', ['COMPLETED']]);
+    w.t += MIN_GAP_MS;
+    assert.ok(await w.launch('b'), 'and the next start is allowed after the gap');
+  } finally { await w.end(); }
+});
+
+test('an analysis that is PENDING and then runs into TIMEOUT while the conclusion waits: SECURITY_SANDBOX_SIGNAL, the STOP file, an incident, and no later start', async () => {
+  let reads = 0;
+  const w = await world({ security: () => { reads += 1; return reads <= 3 ? analysing : custody; } });
+  try {
+    const attempt = await w.launch('a');
+    const verdict = await done(w, attempt);
+    assert.deepEqual([verdict.complete, verdict.custody, verdict.outcome], [false, true, 'SECURITY_SANDBOX_SIGNAL']);
+    assert.deepEqual(w.sleeps, [5_000, 5_000, 5_000], 'the waiting ends as soon as the state is TIMEOUT');
+    assert.equal(JSON.parse(await readFile(w.gate.files.stop, 'utf8')).class, 'SECURITY_SANDBOX_SIGNAL');
+    assert.equal((await listIncidents(w.incidents))[0].kind, 'security-sandbox-signal');
+    w.t += 86_400_000;
+    assert.deepEqual(await refusalCodes(w.launch('b')), ['stop-file', 'open-incident', 'attempt-incomplete']);
+  } finally { await w.end(); }
+});
+
+test('an analysis that stays PENDING for the whole waiting time of the conclusion is not a complete end (no confirmation is no confirmation), but it is not the STOP class either', async () => {
+  const w = await world({ security: () => analysing });
+  try {
+    const attempt = await w.launch('a');
+    const verdict = await done(w, attempt);
+    assert.equal(verdict.complete, false);
+    assert.equal(verdict.custody, false);
+    assert.match(verdict.reasons[0], /still in progress \(state PENDING\)/u);
+    assert.equal(w.sleeps.reduce((sum, ms) => sum + ms, 0), SCAN_SETTLE_MS);
+    assert.equal(existsSync(w.gate.files.stop), false);
+    assert.equal((await listIncidents(w.incidents))[0].kind, 'attempt-not-concluded');
+  } finally { await w.end(); }
+});
+
+test('BEFORE the next start: an analysis of the previous attempt that is still PENDING refuses the start without a STOP file; one in TIMEOUT is the STOP', async () => {
+  let state = QUIET;
+  const w = await world({ security: () => state });
+  try {
+    const first = await w.launch('a');
+    assert.equal((await done(w, first)).complete, true);
+    state = analysing; // an entry of the previous attempt reached the log after its conclusion and is not completed yet
+    w.t += MIN_GAP_MS;
+    assert.deepEqual(await refusalCodes(w.launch('b')), ['security-log']);
+    assert.equal(existsSync(w.gate.files.stop), false, 'PENDING: refused, but not the STOP class');
+    assert.equal((await listIncidents(w.incidents))[0].kind, 'attempt-not-concluded');
+    assert.equal(w.spawned.length, 1);
+  } finally { await w.end(); }
+});
+
+test('the watcher is given no time limit by the gate: the 60 seconds are a constant of the detector and no tool can pass another value', async () => {
+  const code = (await readFile(path.join(here, 'qaLaunchGate.mjs'), 'utf8')).split('\n').filter((line) => !line.trimStart().startsWith('//') && !line.trimStart().startsWith('*')).join('\n');
+  assert.doesNotMatch(code, /timeoutMs/u);
+  assert.doesNotMatch(code, /ANALYSIS_TIMEOUT_MS\s*=/u);
+  const reader = await readFile(path.join(here, 'qaSecurityLog.mjs'), 'utf8');
+  assert.match(reader, /export const ANALYSIS_TIMEOUT_MS = 60_000;/u);
 });

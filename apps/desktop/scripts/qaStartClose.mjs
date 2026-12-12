@@ -10,7 +10,7 @@
 //   SUSPECTED_PROCESS_START_STALL  a phase that ends in the application's own code (first line, backend spawn) did not finish in its limit; LEFT RUNNING for inspection; a STOP
 //   CLOSE_BLOCKED                  the application did not end after a controlled close request; LEFT RUNNING for inspection; a STOP
 //   SUSPECTED_SYSTEM_STALL         the driver's own polling stood still far longer than its interval; a STOP
-//   SECURITY_SANDBOX_SIGNAL        the security product's log shows "Sandboxing" without "no custody" for the executable under test; nothing more is asked of the machine; LEFT RUNNING; a STOP
+//   SECURITY_SANDBOX_SIGNAL        an analysis of the executable under test by the security product ran into TIMEOUT: its log entry still reads "Sandboxing" without "no custody" 60 s after it appeared (a younger entry is an analysis in progress and stops nothing); nothing more is asked of the machine; LEFT RUNNING; a STOP
 //   ATTEMPT_NOT_CONCLUDED          the application's main process ended, but the complete end of everything it started was not confirmed in its limit; nothing is killed; no later start until the owner resolves it
 //   LAUNCH_REFUSED                 the launch gate did not allow the start (a STOP file, an open incident, an earlier attempt without a confirmed end, ...); nothing was started
 //
@@ -113,8 +113,8 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     const roles = (measured) => [{ role: 'application', pid: handle.pid }, ...(Number.isInteger(measured?.backendPid) ? [{ role: 'backend', pid: measured.backendPid }] : [])];
     const signalled = () => handle.securitySignal?.() === true;
     const stopOnSignal = (measured) => {
-      check(`cycle ${cycle}: the application started and exposes its backend`, false, 'the security product logged "Sandboxing" without "no custody" for the executable under test');
-      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's log shows "Sandboxing" without "no custody" for the executable under test; nothing more is asked of the machine and the application is left as it is`, { leave: roles(measured), handle });
+      check(`cycle ${cycle}: the application started and exposes its backend`, false, 'the security product\'s analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: "Sandboxing" without "no custody")');
+      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: its log still shows "Sandboxing" without "no custody"); nothing more is asked of the machine and the application is left as it is`, { leave: roles(measured), handle });
       return { handle, complete: false, details };
     };
     let measured = {};
@@ -301,8 +301,8 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
     if (verdict.incidentId) incidentId = verdict.incidentId;
     const before = outcome ? ` (the cycle itself: ${outcome.class})` : '';
     if (verdict.custody && outcome?.class !== 'SECURITY_SANDBOX_SIGNAL') {
-      check(`cycle ${cycle}: the security product's log has no stop signal for this start`, false, 'it logged "Sandboxing" without "no custody" for the executable under test');
-      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's log shows "Sandboxing" without "no custody" for the executable under test${before}; nothing else is started`);
+      check(`cycle ${cycle}: the security product's log has no stop signal for this start`, false, 'its analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: "Sandboxing" without "no custody")');
+      stop('SECURITY_SANDBOX_SIGNAL', `cycle ${cycle}: the security product's analysis of the executable under test was not confirmed as ended within 60 s (state TIMEOUT: its log still shows "Sandboxing" without "no custody")${before}; nothing else is started`);
     } else if (verdict.complete !== true && incident === null) {
       check(`cycle ${cycle}: the complete end of the attempt was confirmed`, false, (verdict.reasons ?? []).join('; ').slice(0, 300));
       stop('ATTEMPT_NOT_CONCLUDED', `cycle ${cycle}: ${(verdict.reasons ?? []).join('; ') || 'the complete end of the attempt was not confirmed'}${before}`);
