@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Configurações locais do inicializador. Não afetam a geração de mundos nem os códigos de seed.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Precisa de uma ajudinha com essa coisa de “git gud”? Personagens novos começam absurdamente poderosos, para que seja possível explorar mundos randomizados sem se preocupar com a progressão no combate. Isso não afeta o mundo randomizado nem o código de seed.",
-      "skillIssueOverrideNote": "O Skill Issue Mode substitui os atributos iniciais, o equipamento e os itens recebidos (adiciona um Candeeiro de caveira, o Verme da luz solar, as máscaras do Catavento, anéis extras e pilhas de consumíveis de cura e utilidade, concedidos uma vez no início). As opções “Atributos iniciais das classes”, “Equipamento inicial” e “Tipos de arma inicial” mantêm os valores salvos."
+      "skillIssueOverrideNote": "O Skill Issue Mode substitui os atributos iniciais, o equipamento e os itens recebidos (adiciona um Candeeiro de caveira, o Verme da luz solar, as máscaras do Catavento, anéis extras e pilhas de consumíveis de cura e utilidade, concedidos uma vez no início). As opções “Atributos iniciais das classes”, “Equipamento inicial” e “Tipos de arma inicial” mantêm os valores salvos.",
+      "trayTitle": "Bandeja do sistema",
+      "trayLabel": "Manter na bandeja do sistema ao fechar a janela",
+      "trayNote": "Sair pelo menu da bandeja."
     },
     "about": {
       "title": "Sobre",
@@ -238,23 +241,24 @@
     "trackerMissing": "Esta versão ainda não consegue acompanhar a janela do jogo, então o overlay não pode ser ativado.",
     "trackerFailed": "Não foi possível iniciar o overlay (código: {{detail}}). O restante do aplicativo não é afetado. Desative e ative o overlay novamente para tentar de novo.",
     "position": "Posição",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Superior",
-    "middle": "Meio",
-    "bottom": "Inferior",
-    "left": "esquerda",
-    "center": "centro",
-    "right": "direita",
-    "size": "Tamanho",
     "opacity": "Opacidade do fundo",
     "idMode": "Identificador",
     "idCompact": "ID do mundo",
     "idFull": "Código de seed",
-    "tray": "Manter na bandeja do sistema ao fechar a janela",
-    "trayNote": "Sair pelo menu da bandeja.",
     "preview": "Pré-visualização",
     "previewNote": "Veja como o cartão fica com as configurações atuais.",
-    "seedLabel": "Seed",
-    "unavailable": "Informações do mundo indisponíveis"
+    "unavailable": "Informações do mundo indisponíveis",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Canto superior esquerdo",
+    "cornerTopRight": "Canto superior direito",
+    "cornerBottomLeft": "Canto inferior esquerdo",
+    "cornerBottomRight": "Canto inferior direito",
+    "offsetX": "Deslocamento horizontal",
+    "offsetY": "Deslocamento vertical",
+    "scale": "Escala",
+    "resetDefaults": "Restaurar padrões",
+    "ratio": "Proporção da pré-visualização",
+    "stateOff": "O overlay está desativado.",
+    "stateOn": "O overlay está ativado e acompanha a janela do jogo."
   }
 }

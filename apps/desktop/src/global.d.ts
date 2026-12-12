@@ -1,5 +1,5 @@
 
-import type { AppliedWorldResult, ChallengeOverlayCapabilities, ChallengeOverlaySettings, ChallengeOverlayView } from '@ds1tr/contracts';
+import type { AppliedWorldResult, ChallengeOverlayCapabilities, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewRequest, OverlayPreviewResult } from '@ds1tr/contracts';
 import type { AppLanguage, LanguageSetting } from './i18n/languages';
 
 export {};
@@ -27,7 +27,7 @@ declare global {
       overlay: {
         get(): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null>;
         set(change: Partial<ChallengeOverlaySettings>): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null>;
-        preview(change: Partial<ChallengeOverlaySettings>): Promise<ChallengeOverlayView | null>;
+        preview(request: OverlayPreviewRequest): Promise<OverlayPreviewResult | null>;
         onWorldRequest(listener: (request: { id: number; gamePath: string }) => void): () => void;
         answerWorld(id: number, result: AppliedWorldResult): void;
         /** The installation the interface validated and works with (the overlay follows it, not an old remembered path). */

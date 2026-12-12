@@ -22,7 +22,7 @@ export interface OverlayWindowOptions {
 export function createOverlayWindow(options: OverlayWindowOptions): OverlayWindow {
   const win = new BrowserWindow({
     show: false, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false, resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
-    skipTaskbar: true, focusable: false, alwaysOnTop: true, width: 288, height: 128, title: 'DS1 Multi Randomizer overlay', icon: options.icon,
+    skipTaskbar: true, focusable: false, alwaysOnTop: true, width: 232, height: 54, title: 'DS1 Multi Randomizer overlay', icon: options.icon,
     webPreferences: {
       preload: path.join(options.currentDirectory, 'overlayPreload.cjs'),
       contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, devTools: false,

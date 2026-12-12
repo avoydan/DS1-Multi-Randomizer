@@ -5,6 +5,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, screen, session
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -22,7 +23,7 @@ import { realOverlayTimers, realTrackerTimers } from './challengeOverlayTimers.j
 import { createOverlayWindow } from './challengeOverlayWindow.js';
 import { monitorScaleAt } from './challengeOverlayGeometry.js';
 import { applyOverlayChange, normalizeOverlaySettings } from './challengeOverlaySettings.js';
-import { parseAppliedWorldResult, previewView } from './challengeOverlayModel.js';
+import { buildOverlayPreview, parseAppliedWorldResult, PREVIEW_AREAS } from './challengeOverlayModel.js';
 import { createWindowsTrackerFactory, GAME_EXECUTABLE } from './windowsGameWindowTracker.js';
 import { loadWin32Api, trackerSupported } from './win32Loader.js';
 import { shouldHideToTray, trayWanted } from './trayPolicy.js';
@@ -52,6 +53,21 @@ const languageSetting = (): LanguageSetting => settings.language ?? 'auto';
 const currentLanguage = (): AppLanguage => resolveLanguage(settings.language, systemLocales());
 const say = (key: MainMessageKey, params?: Record<string, string | number>): string => mainMessage(currentLanguage(), key, params);
 
+/**
+ * The overlay position and scale change continuously while a slider is dragged: the card follows at once (the controller is configured with every change), but the file is written once the
+ * changes pause, and once more on quit if a write is still pending. Other settings keep saving at once.
+ */
+let settingsSaveTimer: NodeJS.Timeout | null = null;
+function queueSettingsSave(): void {
+  if (settingsSaveTimer !== null) clearTimeout(settingsSaveTimer);
+  settingsSaveTimer = setTimeout(() => { settingsSaveTimer = null; void saveSettings(); }, 400);
+}
+function flushSettingsSave(): void {
+  if (settingsSaveTimer === null) return;
+  clearTimeout(settingsSaveTimer);
+  settingsSaveTimer = null;
+  try { mkdirSync(app.getPath('userData'), { recursive: true }); writeFileSync(settingsPath(), JSON.stringify(settings, null, 2)); } catch { /* settings are a convenience */ }
+}
 async function saveSettings(): Promise<void> {
   try {
     await mkdir(app.getPath('userData'), { recursive: true });
@@ -418,12 +434,19 @@ ipcMain.handle('overlay:set', async (event, change: unknown) => {
   // The overlay cannot be switched on in a build that cannot follow the game window: it would claim to work and never appear.
   if (!gameWindowTracker.available && next.enabled) next = { ...next, enabled: false };
   settings = { ...settings, challengeOverlay: next };
-  await saveSettings();
+  queueSettingsSave();
   overlay.configure(next);
   syncTray();
   return overlayState();
 });
-ipcMain.handle('overlay:preview', (event, change: unknown) => (fromMainWindow(event) ? previewView(applyOverlayChange(overlaySettings(), change), Date.now(), app.getVersion()) : null));
+// The preview is pure computation with the same placement code as the real overlay: no tracker, no window, no native library.
+ipcMain.handle('overlay:preview', (event, request: unknown) => {
+  if (!fromMainWindow(event)) return null;
+  const asked = typeof request === 'object' && request !== null ? request as { settings?: unknown; ratio?: unknown; status?: unknown } : {};
+  const ratio = (typeof asked.ratio === 'string' && asked.ratio in PREVIEW_AREAS ? asked.ratio : '16:9') as keyof typeof PREVIEW_AREAS;
+  const status = asked.status === 'SPOILED' || asked.status === 'UNKNOWN' ? asked.status : 'UNSPOILED';
+  return buildOverlayPreview(applyOverlayChange(overlaySettings(), asked.settings), ratio, status, Date.now(), app.getVersion());
+});
 ipcMain.on('overlay:world-answer', (event, id: unknown, result: unknown) => {
   if (!fromMainWindow(event) || typeof id !== 'number') return;
   pendingWorldRequests.get(id)?.(parseAppliedWorldResult(result));
@@ -487,6 +510,7 @@ app.on('before-quit', (event) => {
   if (quitting) return;
   event.preventDefault();
   quitting = true;
+  flushSettingsSave();
   overlay.dispose();
   tray?.destroy();
   tray = null;

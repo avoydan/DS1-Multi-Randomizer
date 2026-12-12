@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import test from 'node:test';
+import { BASE_CARDS } from '../../dist-electron/challengeOverlayGeometry.js';
+
+// The Challenge Overlay settings page (docs/CHALLENGE_OVERLAY.md): where the settings live, that the preview starts nothing, that the tray option stays with the application settings and that
+// every language has every string. These are static checks of the sources; the screens themselves are looked at in the preview and in the real application.
+
+const root = new URL('../../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const strip = (text) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+const settingsFile = strip(read('src/ui/ChallengeOverlaySettings.tsx'));
+const app = read('src/App.tsx');
+const otherViews = strip(read('src/ui/OtherViews.tsx'));
+const [overlayCard, trayCard] = settingsFile.split('export function TraySettingsCard');
+
+test('the overlay configuration is in "Your game -> Extras" (next to the game conveniences), not in the application settings', () => {
+  const extras = app.slice(app.indexOf('className="extras-slot"'));
+  const slot = extras.slice(0, extras.indexOf('</div>'));
+  assert.ok(slot.includes('<GameConvenienceSettings') && slot.includes('<ChallengeOverlaySettingsCard />'), 'the overlay card is inside the Extras slot');
+  assert.equal(otherViews.includes('ChallengeOverlaySettingsCard'), false, 'the application settings view does not show the overlay configuration');
+});
+
+test('the tray option stays with the application settings, owns one control, is not gated by the overlay and is not repeated in Extras', () => {
+  assert.ok(otherViews.includes('<TraySettingsCard />'), 'the application settings show the tray card');
+  assert.equal((overlayCard.match(/\btray\b/gu) ?? []).length, 0, 'the overlay card has no tray control');
+  assert.equal((trayCard.match(/type="checkbox"/gu) ?? []).length, 1, 'exactly one switch in the tray card');
+  assert.equal(/enabled/u.test(trayCard), false, 'the tray switch does not depend on the overlay switch');
+  assert.equal(/anchor|offset|scale|preview/iu.test(trayCard), false, 'the tray card repeats no overlay configuration');
+});
+
+test('the overlay card offers: the switch, a 2x2 corner selector, offsets 0-100 step 0.1 and scale 50-200 step 5 with editable numbers, restore defaults for position and scale only, ratios, a preview', () => {
+  for (const needle of ['OVERLAY_ANCHORS', 'OVERLAY_OFFSET_STEP', 'OVERLAY_SCALE_STEP', 'OVERLAY_PREVIEW_RATIOS', 'role="switch"', 'resetDefaults', 'type="range"', 'inputMode="decimal"', 'overlay-anchor-grid']) assert.ok(overlayCard.includes(needle), `missing ${needle}`);
+  const reset = overlayCard.slice(overlayCard.indexOf('const resetPosition'), overlayCard.indexOf('const atDefaults'));
+  assert.deepEqual([...reset.matchAll(/(\w+): DEFAULT_CHALLENGE_OVERLAY_SETTINGS\.(\w+)/gu)].map((match) => match[2]), ['anchor', 'offsetX', 'offsetY', 'scale'], 'restore defaults touches position and scale only (not the switch, the tray, the opacity or the token mode)');
+  const css = read('src/styles.css');
+  assert.match(css, /\.overlay-anchor-grid \{[^}]*grid-template-columns: repeat\(2,/u, 'the corner selector is a 2x2 grid');
+});
+
+test('the preview and the live settings are pure: no tracker, no native library, no window of its own, no save per slider tick', () => {
+  assert.equal(/koffi|windowsGameWindowTracker|win32|createWindow|BrowserWindow/u.test(settingsFile), false);
+  assert.ok(/bridge\.preview\(/u.test(overlayCard), 'the preview is the pure placement of the main process');
+  assert.ok(/SEND_INTERVAL_MS = \d+/u.test(overlayCard) && /setTimeout\(flush, SEND_INTERVAL_MS\)/u.test(overlayCard), 'changes are sent at a bounded rate');
+  const main = strip(read('electron/main.ts'));
+  assert.ok(/queueSettingsSave\(\);/u.test(main) && /flushSettingsSave\(\);/u.test(main), 'the file is written once the movement stops, and on quit');
+  const handler = main.slice(main.indexOf("ipcMain.handle('overlay:set'"), main.indexOf("ipcMain.handle('overlay:preview'"));
+  assert.equal(/await saveSettings\(/u.test(handler), false, 'overlay:set does not write the file on every change');
+  const preview = main.slice(main.indexOf("ipcMain.handle('overlay:preview'"), main.indexOf("ipcMain.on('overlay:world-answer'"));
+  assert.equal(/overlay\.configure|saveSettings|gameWindowTracker|createWindow/u.test(preview), false, 'the preview handler touches no controller, tracker, window or file');
+});
+
+test('the card has no watermark anywhere: no code, no setting, no style, no translation', () => {
+  const files = [];
+  const walk = (dir) => { for (const entry of readdirSync(new URL(dir, root), { withFileTypes: true })) { if (entry.isDirectory()) walk(`${dir}${entry.name}/`); else if (/\.(tsx?|cts|css|json)$/u.test(entry.name)) files.push(`${dir}${entry.name}`); } };
+  walk('src/'); walk('electron/');
+  files.push('../../packages/contracts/src/challengeOverlay.ts');
+  for (const file of files) assert.equal(/watermark/iu.test(read(file)), false, `${file} mentions a watermark`);
+});
+
+test('the CSS card sizes are the base sizes the placement uses', () => {
+  const css = read('src/styles.css');
+  const rule = (selector) => css.match(new RegExp(`${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'u'))?.[1] ?? '';
+  const size = (body) => [Number(/(?:^|[ ;])width: (\d+)px/u.exec(body)?.[1]), Number(/(?:^|[ ;])height: (\d+)px/u.exec(body)?.[1])];
+  assert.deepEqual(size(rule('.overlay-card')), [BASE_CARDS.compact.width, BASE_CARDS.compact.height]);
+  assert.deepEqual(size(rule('.overlay-card-full')), [BASE_CARDS.full.width, BASE_CARDS.full.height]);
+});
+
+test('the card tells the status by its text, not only by colour, and shows the token, the version and nothing else', () => {
+  const card = strip(read('src/ui/ChallengeOverlayCard.tsx'));
+  assert.ok(card.includes('hints.integrity.badge.${world.status}'), 'the localized status text');
+  assert.ok(card.includes('world.id') && card.includes('world.appVersion') && card.includes('app.overlay.tokenLabel'));
+  for (const forbidden of ['masterSeed', 'profile', 'firstViewedAt', 'setInterval', 'Date.now', 'new Date']) assert.equal(card.includes(forbidden), false, `the card must not use ${forbidden}`);
+});
+
+// ---- Languages ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+const NEW_KEYS = ['tokenLabel', 'cornerTopLeft', 'cornerTopRight', 'cornerBottomLeft', 'cornerBottomRight', 'offsetX', 'offsetY', 'scale', 'resetDefaults', 'ratio', 'stateOff', 'stateOn', 'position', 'opacity', 'idMode', 'idCompact', 'idFull', 'preview', 'previewNote', 'unavailable'];
+const REMOVED_KEYS = ['positionAria', 'top', 'middle', 'bottom', 'left', 'center', 'right', 'size', 'seedLabel', 'tray', 'trayNote', 'watermark', 'watermarkNote'];
+
+test('all 24 languages have every new string, the tray strings moved to the application settings, and none keeps an unused overlay string', () => {
+  const languages = readdirSync(new URL('src/locales/', root));
+  assert.equal(languages.length, 24);
+  for (const language of languages) {
+    const app = JSON.parse(read(`src/locales/${language}/app.json`));
+    for (const key of NEW_KEYS) assert.ok(typeof app.overlay[key] === 'string' && app.overlay[key].trim() !== '', `${language}: overlay.${key}`);
+    for (const key of REMOVED_KEYS) assert.equal(key in app.overlay, false, `${language}: overlay.${key} is unused`);
+    for (const key of ['trayTitle', 'trayLabel', 'trayNote']) assert.ok(typeof app.views.settings[key] === 'string' && app.views.settings[key].trim() !== '', `${language}: views.settings.${key}`);
+    assert.equal(app.overlay.tokenLabel, 'CH', `${language}: the token label is the same in every language`);
+    const corners = new Set([app.overlay.cornerTopLeft, app.overlay.cornerTopRight, app.overlay.cornerBottomLeft, app.overlay.cornerBottomRight]);
+    assert.equal(corners.size, 4, `${language}: four different corner names`);
+  }
+});
+
+test('the status labels and the "unavailable" line fit the card: bounded length in every language (the card never relies on clipping)', () => {
+  for (const language of readdirSync(new URL('src/locales/', root))) {
+    const hints = JSON.parse(read(`src/locales/${language}/hints.json`));
+    const app = JSON.parse(read(`src/locales/${language}/app.json`));
+    for (const status of ['UNSPOILED', 'SPOILED', 'UNKNOWN']) assert.ok([...hints.integrity.badge[status]].length <= 20, `${language} ${status} is too long for the card header`);
+    assert.ok([...app.overlay.unavailable].length <= 60, `${language}: the unavailable line fits two lines of the card`);
+  }
+});

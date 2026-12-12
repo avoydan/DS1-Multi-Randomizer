@@ -569,29 +569,58 @@ input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; padding: 0; acc
   .content { padding-left: 18px; padding-right: 18px; }
 }
 
-/* Challenge Overlay (docs/CHALLENGE_OVERLAY.md): the card in the overlay window, its preview in the settings, and the settings controls. */
+/* Challenge Overlay (docs/CHALLENGE_OVERLAY.md): the card of the overlay window, its drawing in the settings preview, and the settings controls. The card has a fixed base size (the geometry
+   in electron/challengeOverlayGeometry.ts pins the same numbers); the scale is applied from outside (the window zoom factor, a transform in the preview), so text, border and padding scale together. */
 :root.overlay-root, :root.overlay-root body, :root.overlay-root #root { background: transparent; overflow: hidden; margin: 0; }
-.overlay-card { position: relative; box-sizing: border-box; width: 288px; height: 128px; padding: 10px 12px; border: 1px solid rgba(240, 185, 79, .45); border-radius: 8px; color: var(--text); font-size: 12px; line-height: 1.35; overflow: hidden; user-select: none; pointer-events: none; }
-.overlay-card-full { width: 320px; height: 200px; }
-.overlay-id-block { position: relative; display: grid; gap: 1px; min-width: 0; }
-.overlay-id-block span { color: var(--muted); }
-.overlay-id-full { font-size: 11px; line-height: 13px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
-.overlay-title { position: relative; font-family: var(--serif); color: var(--gold-text); font-size: 13px; margin-bottom: 4px; }
-.overlay-line { position: relative; display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
-.overlay-line span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.overlay-line strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.overlay-id { font-family: ui-monospace, Consolas, monospace; }
-.overlay-sub { position: relative; color: var(--muted); font-size: 11px; }
+.overlay-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 232px; height: 54px; padding: 0 10px; border: 1px solid rgba(240, 185, 79, .38); border-radius: 6px; color: var(--text); font-size: 12px; line-height: 17px; overflow: hidden; user-select: none; pointer-events: none; }
+.overlay-card-full { width: 300px; height: 140px; justify-content: flex-start; padding-top: 6px; }
+.overlay-card-unavailable { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; }
+.overlay-unavailable { min-width: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 15px; }
+.overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.overlay-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; letter-spacing: .02em; }
+.overlay-status strong { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.overlay-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.overlay-version { flex: none; color: var(--muted); font-size: 11px; }
+.overlay-token { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.overlay-token-label { color: var(--muted); }
+.overlay-token-full { white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 13px; }
+.overlay-id { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
 .overlay-status-UNSPOILED { color: var(--ok); }
 .overlay-status-SPOILED { color: var(--bad); }
 .overlay-status-UNKNOWN { color: var(--warn); }
-.overlay-preview { display: inline-block; padding: 8px; background: #05070a; border: 1px dashed var(--line-2); border-radius: 10px; }
 .overlay-setting { display: grid; gap: 6px; margin-top: 12px; }
 .overlay-setting-label { color: var(--muted); font-size: 13px; }
-.overlay-position-grid { display: grid; grid-template-columns: repeat(3, 34px); grid-auto-rows: 24px; gap: 4px; }
-.overlay-position { padding: 0; border: 1px solid var(--line-2); border-radius: 4px; background: var(--panel-3); cursor: pointer; }
-.overlay-position span { display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--line-2); }
-.overlay-position.selected { border-color: var(--gold); }
-.overlay-position.selected span { background: var(--gold); }
+.overlay-state { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.overlay-config { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@container category (max-width: 760px) { .overlay-config { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 980px) { .overlay-config { grid-template-columns: minmax(0, 1fr); } }
+.overlay-controls { min-width: 0; }
+.overlay-anchor-grid { display: grid; grid-template-columns: repeat(2, 56px); grid-auto-rows: 36px; gap: 6px; }
+.overlay-anchor { position: relative; padding: 0; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel-3); cursor: pointer; }
+.overlay-anchor span { position: absolute; width: 10px; height: 10px; border-radius: 2px; background: var(--line-2); }
+.overlay-anchor[data-anchor="top-left"] span { left: 6px; top: 6px; }
+.overlay-anchor[data-anchor="top-right"] span { right: 6px; top: 6px; }
+.overlay-anchor[data-anchor="bottom-left"] span { left: 6px; bottom: 6px; }
+.overlay-anchor[data-anchor="bottom-right"] span { right: 6px; bottom: 6px; }
+.overlay-anchor.selected { border-color: var(--gold); }
+.overlay-anchor.selected span { background: var(--gold); }
+.overlay-slider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.overlay-number { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.overlay-number input { width: 64px; text-align: right; }
 .overlay-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
 .overlay-sizes .selected { border-color: var(--gold); color: var(--gold-text); }
+.overlay-preview-column { min-width: 0; display: grid; gap: 8px; }
+.overlay-preview-column h3 { margin: 0; }
+.overlay-preview-note { margin: 0; color: var(--muted); font-size: 12px; }
+.overlay-stage { position: relative; width: 100%; max-width: 760px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 8px; background: linear-gradient(160deg, #1b2230 0%, #0c1018 60%, #141a24 100%); }
+.overlay-stage-area { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.overlay-stage-card { position: absolute; transform-origin: 0 0; }
+.overlay-stage .hud { position: absolute; color: rgba(255, 255, 255, .35); font-size: 28px; }
+.overlay-stage .hud-bars { left: 3%; top: 4%; display: grid; gap: 14px; }
+.overlay-stage .hud-bars span { display: block; height: 22px; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+.overlay-stage .hud-hp { width: 560px; background: rgba(190, 60, 60, .45) !important; }
+.overlay-stage .hud-mp { width: 340px; }
+.overlay-stage .hud-stamina { width: 440px; background: rgba(80, 160, 90, .4) !important; }
+.overlay-stage .hud-souls { right: 3%; bottom: 5%; font-size: 40px; }
+.overlay-stage .hud-slots { left: 3%; bottom: 5%; display: flex; gap: 18px; }
+.overlay-stage .hud-slots span { display: block; width: 72px; height: 72px; border: 3px solid rgba(255, 255, 255, .22); border-radius: 8px; }

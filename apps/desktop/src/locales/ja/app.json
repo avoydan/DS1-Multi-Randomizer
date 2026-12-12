@@ -172,7 +172,10 @@
       "gameConveniencesNote": "ローカルのランチャー設定です。ワールドの生成やシードコードには影響しません。",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "いわゆる「git gud」（腕を磨け）が少し苦手ですか？新しいキャラクターが圧倒的に強い状態で始まるので、戦闘の成長を気にせずに、ランダム化されたワールドを探索できます。ランダム化されたワールドやシードコードには影響しません。",
-      "skillIssueOverrideNote": "Skill Issue Modeは、初期ステータス、初期装備、受け取るアイテムを上書きします（頭蓋ランタン、太陽虫、三人羽織のマスク、追加の指輪、回復用や補助用の消耗品の山が、開始時に一度だけ付与されます）。「素性の初期ステータス」「初期装備」「初期武器の種類」のオプションは、保存された値のままです。"
+      "skillIssueOverrideNote": "Skill Issue Modeは、初期ステータス、初期装備、受け取るアイテムを上書きします（頭蓋ランタン、太陽虫、三人羽織のマスク、追加の指輪、回復用や補助用の消耗品の山が、開始時に一度だけ付与されます）。「素性の初期ステータス」「初期装備」「初期武器の種類」のオプションは、保存された値のままです。",
+      "trayTitle": "システムトレイ",
+      "trayLabel": "ウィンドウを閉じたときにシステムトレイに残す",
+      "trayNote": "トレイのメニューから終了します。"
     },
     "about": {
       "title": "バージョン情報",
@@ -236,23 +239,24 @@
     "trackerMissing": "このビルドはまだゲームのウィンドウに追従できないため、オーバーレイをオンにできません。",
     "trackerFailed": "オーバーレイを開始できませんでした（コード：{{detail}}）。アプリケーションの他の部分には影響しません。もう一度試すには、オーバーレイをオフにしてからオンにしてください。",
     "position": "位置",
-    "positionAria": "{{vertical}}、{{horizontal}}",
-    "top": "上",
-    "middle": "中央",
-    "bottom": "下",
-    "left": "左",
-    "center": "中央",
-    "right": "右",
-    "size": "サイズ",
     "opacity": "背景の不透明度",
     "idMode": "識別子",
     "idCompact": "ワールドID",
     "idFull": "シードコード",
-    "tray": "ウィンドウを閉じたときにシステムトレイに残す",
-    "trayNote": "トレイのメニューから終了します。",
     "preview": "プレビュー",
     "previewNote": "現在の設定でのカードの見え方です。",
-    "seedLabel": "シード",
-    "unavailable": "ワールド情報は利用できません"
+    "unavailable": "ワールド情報は利用できません",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "左上隅",
+    "cornerTopRight": "右上隅",
+    "cornerBottomLeft": "左下隅",
+    "cornerBottomRight": "右下隅",
+    "offsetX": "水平方向のオフセット",
+    "offsetY": "垂直方向のオフセット",
+    "scale": "拡大率",
+    "resetDefaults": "既定値に戻す",
+    "ratio": "プレビューの縦横比",
+    "stateOff": "オーバーレイはオフです。",
+    "stateOn": "オーバーレイはオンで、ゲームのウィンドウに追従します。"
   }
 }

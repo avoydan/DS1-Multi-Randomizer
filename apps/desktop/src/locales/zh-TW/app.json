@@ -172,7 +172,10 @@
       "gameConveniencesNote": "本機啟動器設定。不會影響世界產生或種子碼。",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "想在「git gud」這件事上得到一點幫助嗎？新角色一開始就會強得離譜，因此可以安心探索隨機化的世界，不必擔心戰力成長。此功能不會影響隨機化的世界或種子碼。",
-      "skillIssueOverrideNote": "Skill Issue Mode會覆寫取得的起始屬性、裝備與道具（額外加入頭蓋骨提燈、太陽蟲、三人屍術師的面具、額外的戒指，以及大量的恢復與輔助消耗品，皆於開局時一次性給予）。「起始職業屬性」、「起始裝備」與「起始武器類型」選項仍保留其已儲存的值。"
+      "skillIssueOverrideNote": "Skill Issue Mode會覆寫取得的起始屬性、裝備與道具（額外加入頭蓋骨提燈、太陽蟲、三人屍術師的面具、額外的戒指，以及大量的恢復與輔助消耗品，皆於開局時一次性給予）。「起始職業屬性」、「起始裝備」與「起始武器類型」選項仍保留其已儲存的值。",
+      "trayTitle": "系統匣",
+      "trayLabel": "關閉視窗後保留在系統匣",
+      "trayNote": "從系統匣選單結束。"
     },
     "about": {
       "title": "關於",
@@ -236,23 +239,24 @@
     "trackerMissing": "此版本尚無法跟隨遊戲視窗，因此無法開啟疊加層。",
     "trackerFailed": "疊加層無法啟動（代碼：{{detail}}）。應用程式的其他部分不受影響。關閉後重新開啟疊加層即可重試。",
     "position": "位置",
-    "positionAria": "{{vertical}}，{{horizontal}}",
-    "top": "上",
-    "middle": "中",
-    "bottom": "下",
-    "left": "左",
-    "center": "中",
-    "right": "右",
-    "size": "大小",
     "opacity": "背景不透明度",
     "idMode": "識別碼",
     "idCompact": "世界 ID",
     "idFull": "種子碼",
-    "tray": "關閉視窗後保留在系統匣",
-    "trayNote": "從系統匣選單結束。",
     "preview": "預覽",
     "previewNote": "目前設定下卡片的樣子。",
-    "seedLabel": "種子",
-    "unavailable": "世界資訊無法使用"
+    "unavailable": "世界資訊無法使用",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "左上角",
+    "cornerTopRight": "右上角",
+    "cornerBottomLeft": "左下角",
+    "cornerBottomRight": "右下角",
+    "offsetX": "水平位移",
+    "offsetY": "垂直位移",
+    "scale": "縮放",
+    "resetDefaults": "還原預設值",
+    "ratio": "預覽比例",
+    "stateOff": "疊加層已關閉。",
+    "stateOn": "疊加層已開啟，並跟隨遊戲視窗。"
   }
 }

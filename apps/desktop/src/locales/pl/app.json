@@ -175,7 +175,10 @@
       "gameConveniencesNote": "Lokalne ustawienia launchera. Nie wpływają na losowanie świata ani na kod seeda.",
       "skillIssueLabel": "Tryb Skill Issue",
       "skillIssueDescription": "Potrzebujesz małej pomocy z całym tym „git gud”? Nowe postacie zaczynają absurdalnie mocne, żeby można było swobodnie eksplorować losowy świat bez przejmowania się rozwojem postaci w walce. Opcja nie wpływa na losowanie świata ani na kod seeda.",
-      "skillIssueOverrideNote": "Tryb Skill Issue nadpisuje początkowe statystyki, wyposażenie i przedmioty postaci (dodaje Latarnię czaszki, Słonecznego Robaka, maski Pinwheel, dodatkowe pierścienie i zapasy zużywalnych przedmiotów leczących i pomocniczych, nadawane jednorazowo na starcie). Zapisane opcje „Statystyki klasy startowej”, „Wyposażenie startowe” i „Rodzaje broni startowej” pozostają bez zmian."
+      "skillIssueOverrideNote": "Tryb Skill Issue nadpisuje początkowe statystyki, wyposażenie i przedmioty postaci (dodaje Latarnię czaszki, Słonecznego Robaka, maski Pinwheel, dodatkowe pierścienie i zapasy zużywalnych przedmiotów leczących i pomocniczych, nadawane jednorazowo na starcie). Zapisane opcje „Statystyki klasy startowej”, „Wyposażenie startowe” i „Rodzaje broni startowej” pozostają bez zmian.",
+      "trayTitle": "Zasobnik systemowy",
+      "trayLabel": "Zostaw w zasobniku systemowym po zamknięciu okna",
+      "trayNote": "Zakończ z menu zasobnika."
     },
     "about": {
       "title": "O programie",
@@ -242,23 +245,24 @@
     "trackerMissing": "Ta wersja nie potrafi jeszcze śledzić okna gry, więc nakładki nie można włączyć.",
     "trackerFailed": "Nakładka nie mogła się uruchomić (kod: {{detail}}). Reszta aplikacji działa normalnie. Wyłącz i włącz nakładkę, aby spróbować ponownie.",
     "position": "Położenie",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Góra",
-    "middle": "Środek",
-    "bottom": "Dół",
-    "left": "lewo",
-    "center": "środek",
-    "right": "prawo",
-    "size": "Rozmiar",
     "opacity": "Przezroczystość tła",
     "idMode": "Identyfikator",
     "idCompact": "ID świata",
     "idFull": "Kod seeda",
-    "tray": "Zostaw w zasobniku systemowym po zamknięciu okna",
-    "trayNote": "Zakończ z menu zasobnika.",
     "preview": "Podgląd",
     "previewNote": "Tak wygląda karta przy obecnych ustawieniach.",
-    "seedLabel": "Seed",
-    "unavailable": "Informacja o świecie niedostępna"
+    "unavailable": "Informacja o świecie niedostępna",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Lewy górny róg",
+    "cornerTopRight": "Prawy górny róg",
+    "cornerBottomLeft": "Lewy dolny róg",
+    "cornerBottomRight": "Prawy dolny róg",
+    "offsetX": "Przesunięcie poziome",
+    "offsetY": "Przesunięcie pionowe",
+    "scale": "Skala",
+    "resetDefaults": "Przywróć domyślne",
+    "ratio": "Proporcje podglądu",
+    "stateOff": "Nakładka jest wyłączona.",
+    "stateOn": "Nakładka jest włączona i podąża za oknem gry."
   }
 }

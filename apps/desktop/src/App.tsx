@@ -19,6 +19,7 @@ import { api } from './api';
 import logo from './assets/branding/app-mark.png';
 import { HelpPanel, HelpProvider } from './ui/HelpPanel';
 import { GameConvenienceSettings } from './ui/GameConvenienceSettings';
+import { ChallengeOverlaySettingsCard } from './ui/ChallengeOverlaySettings';
 import { AboutView, AppSettingsView, PresetsView, SeedCodeView, TransferView } from './ui/OtherViews';
 import { useDevTools } from './ui/devTools';
 import { AppHeader } from './ui/AppHeader';
@@ -591,6 +592,7 @@ export function App() {
                   {/* Always mounted (it reports whether the game conveniences are ready); shown in the Extras tab. */}
                   <div className="extras-slot" hidden={tab !== 'extras'}>
                     <GameConvenienceSettings onSkillIssueChange={setSkillIssueModeEnabled} onReadyChange={setGameConveniencesReady} />
+                    <ChallengeOverlaySettingsCard />
                   </div>
                   <section className="card history-card">
                     <RunHistoryPanel

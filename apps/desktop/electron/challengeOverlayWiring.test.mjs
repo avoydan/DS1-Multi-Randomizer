@@ -28,10 +28,11 @@ test('only a SPOILED world carries a first-view time, and a SPOILED one without 
   assert.equal(parseAppliedWorldResult({ ok: true, world: { ...world, status: 'UNSPOILED', firstViewedAt: '2026-12-01T10:00:00Z' } }).world.firstViewedAt, null);
 });
 
-test('the tray exists only with the overlay AND its setting on, and never hides a quitting application', () => {
-  assert.equal(trayWanted({ enabled: true, tray: true }), true);
-  assert.equal(trayWanted({ enabled: true, tray: false }), false);
-  assert.equal(trayWanted({ enabled: false, tray: true }), false);
+test('the tray is an application setting independent of the overlay, and never hides a quitting application', () => {
+  for (const enabled of [true, false]) {
+    assert.equal(trayWanted({ enabled, tray: true }), true, 'the tray follows its own setting, with the overlay on or off');
+    assert.equal(trayWanted({ enabled, tray: false }), false);
+  }
   assert.equal(shouldHideToTray({ trayExists: true, quitting: false }), true);
   assert.equal(shouldHideToTray({ trayExists: true, quitting: true }), false);
   assert.equal(shouldHideToTray({ trayExists: false, quitting: false }), false);

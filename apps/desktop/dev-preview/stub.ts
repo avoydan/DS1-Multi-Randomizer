@@ -1,5 +1,11 @@
 import { DEFAULT_GENERATION_SETTINGS } from '@ds1tr/contracts';
+import type { ChallengeOverlayCapabilities, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewRequest, OverlayPreviewResult } from '@ds1tr/contracts';
 import { isAppLanguage, type AppLanguage, type LanguageSetting } from '../src/i18n/languages';
+// The preview of the Challenge Overlay settings uses the REAL placement code of the main process (pure, no Electron); only the answers around it are canned.
+// @ts-ignore the compiled electron module has no declaration file
+import { computeOverlayPlacement } from '../dist-electron/challengeOverlayGeometry.js';
+// @ts-ignore the compiled electron module has no declaration file
+import { applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
 const query = new URLSearchParams(window.location.search);
 const phase = query.get('phase') ?? 'applied';
 const requestedLanguage = query.get('lang');
@@ -118,7 +124,40 @@ window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   if (handler) return Promise.resolve(new Response(JSON.stringify(handler(readBody(init))), { status: 200, headers: { 'Content-Type': 'application/json' } }));
   return Promise.resolve(new Response(JSON.stringify(answers[path] ?? {}), { status: 200, headers: { 'Content-Type': 'application/json' } }));
 };
+// Challenge Overlay settings: ?overlay=on|off, ?ostatus=unspoiled|spoiled|unknown, ?oanchor=top-left|top-right|bottom-left|bottom-right, ?ox= ?oy= ?oscale= ?oid=full, ?tray=1, ?tracker=missing|failed.
+const overlayStart: Record<string, unknown> = { enabled: query.get('overlay') === 'on', tray: query.get('tray') === '1' };
+if (query.get('oanchor')) overlayStart.anchor = query.get('oanchor');
+if (query.get('ox')) overlayStart.offsetX = Number(query.get('ox'));
+if (query.get('oy')) overlayStart.offsetY = Number(query.get('oy'));
+if (query.get('oscale')) overlayStart.scale = Number(query.get('oscale'));
+if (query.get('oid')) overlayStart.idMode = query.get('oid');
+let overlaySettings: ChallengeOverlaySettings = normalizeOverlaySettings(overlayStart);
+const overlayCapabilities: ChallengeOverlayCapabilities = query.get('tracker') === 'missing' ? { tracking: false, reason: 'unsupported-platform', detail: null }
+  : query.get('tracker') === 'failed' ? { tracking: false, reason: 'native-tracker-failed', detail: 'koffi-load-failed' } : { tracking: true, reason: null, detail: null };
+const overlayStatus = (query.get('ostatus') ?? 'unspoiled').toUpperCase() as 'UNSPOILED' | 'SPOILED' | 'UNKNOWN';
+const PREVIEW_AREAS = { '16:9': { width: 1920, height: 1080 }, '16:10': { width: 1920, height: 1200 }, '21:9': { width: 2560, height: 1080 } } as const;
+const sampleSeed = 'DS1TR1-06NWCQQ3-K2HXEE4P-MTBAC9GP-CTK1D8RN-SSM8ACWM-58EE9B2F-B5PG6BHQ-8SNSMRAH-TC00069W-JAR0';
+function overlayPreview(request: OverlayPreviewRequest): OverlayPreviewResult {
+  const settings: ChallengeOverlaySettings = applyOverlayChange(overlaySettings, request.settings);
+  const ratio = (request.ratio && request.ratio in PREVIEW_AREAS ? request.ratio : '16:9') as keyof typeof PREVIEW_AREAS;
+  const area = PREVIEW_AREAS[ratio];
+  const full = settings.idMode === 'full';
+  const placement = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale, scaleFactor: 1, card: full ? 'full' : 'compact' });
+  const view: ChallengeOverlayView = {
+    kind: query.get('ostatus') === 'none' ? 'unavailable' : 'world', reason: null, backgroundOpacity: settings.backgroundOpacity / 100, scale: placement.visible ? placement.scale : settings.scale / 100,
+    world: query.get('ostatus') === 'none' ? null : { id: full ? sampleSeed : 'W-7K3Q-M9XD', idKind: full ? 'full' : 'compact', status: request.status === 'SPOILED' || request.status === 'UNKNOWN' ? request.status : overlayStatus, appVersion: __APP_VERSION__ },
+  };
+  return { view, area: { ...area }, placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement };
+}
+declare const __APP_VERSION__: string;
+
 (window as unknown as { desktop: unknown }).desktop = {
+  overlay: {
+    get: async () => ({ settings: overlaySettings, capabilities: overlayCapabilities }),
+    set: async (change: Partial<ChallengeOverlaySettings>) => { overlaySettings = applyOverlayChange(overlaySettings, change); return { settings: overlaySettings, capabilities: overlayCapabilities }; },
+    preview: async (request: OverlayPreviewRequest) => overlayPreview(request),
+    onWorldRequest: () => () => undefined, answerWorld: () => undefined, gamePath: () => undefined, worldChanged: () => undefined,
+  },
   selectGameDirectory: async () => null,
   rememberGamePath: async () => true,
   launchGame: async () => ({ ok: true, method: 'steam', message: '' }),

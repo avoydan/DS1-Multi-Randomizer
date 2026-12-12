@@ -1,26 +1,35 @@
-import type { OverlayPosition } from '@ds1tr/contracts';
+import type { OverlayAnchor } from '@ds1tr/contracts';
 
 /**
  * Where the Challenge Overlay card goes, as pure geometry (docs/CHALLENGE_OVERLAY.md). All rectangles are in PHYSICAL screen pixels (what the window tracker reports for the CLIENT area of
- * the game window). The caller converts the result to the device-independent units Electron wants with `screen.screenToDipRect` and gives the card its zoom (`scale`).
+ * the game window: no frame, no title bar, never the whole monitor). The caller converts the result to the device-independent units Electron wants with `screen.screenToDipRect` and gives the
+ * card its zoom (`scale`), so the text is laid out again at the new size instead of a bitmap being stretched.
  *
- * Rules: the position is relative to the client area, never to a monitor; the card keeps `margin` from the client edges; a card that does not fit shrinks (never below `MIN_SHRINK`
- * of its size) and is hidden when even that does not fit; the DPI scale of the monitor the game is on makes the card the same size relative to the game on every monitor.
+ * The position is an anchor corner plus two offsets in percent of the room the card has left inside the client area:
+ *
+ *   availableX = max(0, W - w)            availableY = max(0, H - h)
+ *   LEFT:   x = availableX * px           RIGHT:  x = availableX * (1 - px)
+ *   TOP:    y = availableY * py           BOTTOM: y = availableY * (1 - py)
+ *
+ * (px, py = the offsets / 100; w, h = the card after the DPI factor and the scale). 0 is at the chosen edge, 100 at the opposite one, so the card never leaves the client area. A card larger
+ * than the client area is shrunk to fit (it is only hidden when the client area is degenerate or the card would have to shrink below `MIN_SHRINK` of its size).
  */
 export interface Rect { x: number; y: number; width: number; height: number }
 
 /** The card at 100% in device-independent pixels. The full Seed Code (about 150 characters, wrapped over several lines) needs a taller card than the compact World ID. */
-export const BASE_CARDS = { compact: { width: 288, height: 128 }, full: { width: 320, height: 200 } } as const;
+export const BASE_CARDS = { compact: { width: 232, height: 54 }, full: { width: 300, height: 140 } } as const;
 export const BASE_CARD = BASE_CARDS.compact;
 export type CardKind = keyof typeof BASE_CARDS;
-export const MARGIN_DIP = 12;
-export const MIN_SHRINK = 0.6;
+export const MIN_SHRINK = 0.25;
 
 export interface PlacementInput {
   clientRect: Rect;
-  position: OverlayPosition;
-  /** 75..150 */
-  sizePercent: number;
+  anchor: OverlayAnchor;
+  /** 0..100 (percent), measured from the anchor's side towards the inside. */
+  offsetX: number;
+  offsetY: number;
+  /** 50..200 (percent) */
+  scalePercent: number;
   /** DPI scale of the monitor the client area is on: 1, 1.25, 1.5, 2 ... */
   scaleFactor: number;
   /** Which card is drawn (default compact). */
@@ -29,33 +38,29 @@ export interface PlacementInput {
 
 export type Placement = { visible: true; rect: Rect; scale: number } | { visible: false; reason: 'no-client-area' | 'too-small' };
 
-const FRACTION: Record<OverlayPosition, { x: number; y: number }> = {
-  'top-left': { x: 0, y: 0 }, 'top-center': { x: 0.5, y: 0 }, 'top-right': { x: 1, y: 0 },
-  'middle-left': { x: 0, y: 0.5 }, center: { x: 0.5, y: 0.5 }, 'middle-right': { x: 1, y: 0.5 },
-  'bottom-left': { x: 0, y: 1 }, 'bottom-center': { x: 0.5, y: 1 }, 'bottom-right': { x: 1, y: 1 },
-};
-
 const valid = (value: number): boolean => Number.isFinite(value);
+const fraction = (percent: number): number => (valid(percent) ? Math.min(1, Math.max(0, percent / 100)) : 0);
 
 export function computeOverlayPlacement(input: PlacementInput): Placement {
   const { clientRect: client } = input;
   if (![client.x, client.y, client.width, client.height].every(valid) || client.width <= 0 || client.height <= 0) return { visible: false, reason: 'no-client-area' };
   const dpi = valid(input.scaleFactor) && input.scaleFactor > 0 ? input.scaleFactor : 1;
-  const requested = (valid(input.sizePercent) && input.sizePercent > 0 ? input.sizePercent : 100) / 100;
-  const margin = MARGIN_DIP * dpi;
-  const availableWidth = client.width - 2 * margin;
-  const availableHeight = client.height - 2 * margin;
+  const requested = (valid(input.scalePercent) && input.scalePercent > 0 ? input.scalePercent : 100) / 100;
   const base = BASE_CARDS[input.card ?? 'compact'] ?? BASE_CARDS.compact;
   const fullWidth = base.width * dpi * requested;
   const fullHeight = base.height * dpi * requested;
-  if (availableWidth <= 0 || availableHeight <= 0) return { visible: false, reason: 'too-small' };
-  const fit = Math.min(1, availableWidth / fullWidth, availableHeight / fullHeight);
+  const fit = Math.min(1, client.width / fullWidth, client.height / fullHeight);
   if (fit < MIN_SHRINK) return { visible: false, reason: 'too-small' };
-  const width = Math.round(fullWidth * fit);
-  const height = Math.round(fullHeight * fit);
-  const fraction = FRACTION[input.position] ?? FRACTION['top-right'];
-  const x = Math.round(client.x + margin + fraction.x * (availableWidth - width));
-  const y = Math.round(client.y + margin + fraction.y * (availableHeight - height));
+  const width = Math.min(client.width, Math.max(1, Math.round(fullWidth * fit)));
+  const height = Math.min(client.height, Math.max(1, Math.round(fullHeight * fit)));
+  const availableX = Math.max(0, client.width - width);
+  const availableY = Math.max(0, client.height - height);
+  const px = fraction(input.offsetX);
+  const py = fraction(input.offsetY);
+  const right = input.anchor === 'top-right' || input.anchor === 'bottom-right';
+  const bottom = input.anchor === 'bottom-left' || input.anchor === 'bottom-right';
+  const x = Math.round(client.x + availableX * (right ? 1 - px : px));
+  const y = Math.round(client.y + availableY * (bottom ? 1 - py : py));
   return { visible: true, rect: { x, y, width, height }, scale: requested * fit };
 }
 

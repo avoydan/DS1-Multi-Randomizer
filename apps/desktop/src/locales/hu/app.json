@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Helyi indítóbeállítások. Nem befolyásolják a világ generálását, a seedkódokat sem.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Kell egy kis segítség az egész „git gud” dologhoz? Az új karakterek abszurdan erősen indulnak, így a randomizált világok a harci fejlődés miatti aggodalom nélkül felfedezhetők. Ez nem befolyásolja a randomizált világot és a seedkódot.",
-      "skillIssueOverrideNote": "A Skill Issue Mode felülírja a kapott kezdő statisztikákat, felszerelést és tárgyakat (a következőket adja hozzá: Skull Lantern, Sunlight Maggot, Pinwheel maszkok, extra gyűrűk, valamint gyógyító és segédfogyasztható tárgyak halmai; mindez egyszer, az elején jár). A „Kasztok kezdő statisztikái”, a „Kezdő felszerelés” és a „Kezdő fegyvertípusok” opció megőrzi a mentett értékét."
+      "skillIssueOverrideNote": "A Skill Issue Mode felülírja a kapott kezdő statisztikákat, felszerelést és tárgyakat (a következőket adja hozzá: Skull Lantern, Sunlight Maggot, Pinwheel maszkok, extra gyűrűk, valamint gyógyító és segédfogyasztható tárgyak halmai; mindez egyszer, az elején jár). A „Kasztok kezdő statisztikái”, a „Kezdő felszerelés” és a „Kezdő fegyvertípusok” opció megőrzi a mentett értékét.",
+      "trayTitle": "Értesítési terület",
+      "trayLabel": "Maradjon az értesítési területen az ablak bezárásakor",
+      "trayNote": "Kilépés az értesítési terület menüjéből."
     },
     "about": {
       "title": "Névjegy",
@@ -238,23 +241,24 @@
     "trackerMissing": "Ez a verzió még nem tudja követni a játék ablakát, ezért az átfedés nem kapcsolható be.",
     "trackerFailed": "Az átfedés nem indult el (kód: {{detail}}). Az alkalmazás többi része nem érintett. Az újrapróbáláshoz kapcsold ki, majd be az átfedést.",
     "position": "Pozíció",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Fent",
-    "middle": "Középen",
-    "bottom": "Lent",
-    "left": "balra",
-    "center": "középre",
-    "right": "jobbra",
-    "size": "Méret",
     "opacity": "Háttér átlátszatlansága",
     "idMode": "Azonosító",
     "idCompact": "Világ-azonosító",
     "idFull": "Seedkód",
-    "tray": "Maradjon az értesítési területen az ablak bezárásakor",
-    "trayNote": "Kilépés az értesítési terület menüjéből.",
     "preview": "Előnézet",
     "previewNote": "Így néz ki a kártya a jelenlegi beállításokkal.",
-    "seedLabel": "Seed",
-    "unavailable": "A világ adatai nem érhetők el"
+    "unavailable": "A világ adatai nem érhetők el",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Bal felső sarok",
+    "cornerTopRight": "Jobb felső sarok",
+    "cornerBottomLeft": "Bal alsó sarok",
+    "cornerBottomRight": "Jobb alsó sarok",
+    "offsetX": "Vízszintes eltolás",
+    "offsetY": "Függőleges eltolás",
+    "scale": "Méretezés",
+    "resetDefaults": "Alapértékek visszaállítása",
+    "ratio": "Az előnézet képaránya",
+    "stateOff": "Az átfedés ki van kapcsolva.",
+    "stateOn": "Az átfedés be van kapcsolva, és követi a játék ablakát."
   }
 }

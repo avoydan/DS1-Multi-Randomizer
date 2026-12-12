@@ -189,7 +189,10 @@ export class ChallengeOverlayController {
     const view = this.#world ? buildOverlayView({ settings, world: this.#world.result, fetchedAt: this.#world.fetchedAt, now, appVersion: this.#deps.appVersion }) : null;
     // No answer yet (an event just changed the world): nothing is drawn, the window waits hidden. Nothing applied: no window at all.
     if (!view) { this.#stopTimer(); if (this.#world === null) this.#hideWindow(); else this.#destroyWindow(); return; }
-    const placement = computeOverlayPlacement({ clientRect, position: settings.position, sizePercent: settings.size, scaleFactor: this.#deps.scaleFactorAt(clientRect), card: view.world?.idKind === 'full' ? 'full' : 'compact' });
+    const placement = computeOverlayPlacement({
+      clientRect, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY, scalePercent: settings.scale,
+      scaleFactor: this.#deps.scaleFactorAt(clientRect), card: view.world?.idKind === 'full' ? 'full' : 'compact',
+    });
     if (!placement.visible) { this.#hideWindow(); return; }
     if (!this.#window) {
       this.#window = this.#deps.createWindow(); this.#drawn = null; this.#bounds = null; this.#shown = false;

@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Ajustes locales del lanzador. No afectan a la generación de mundos ni a los códigos de semilla.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "¿Necesitas una ayudita con eso del “git gud”? Los personajes nuevos empiezan absurdamente poderosos para que puedas explorar mundos aleatorizados sin preocuparte por el progreso en combate. Esto no afecta al mundo aleatorizado ni al código de semilla.",
-      "skillIssueOverrideNote": "Skill Issue Mode sustituye las estadísticas, el equipo y los objetos iniciales que recibes (añade una Calavera farol, el Gusano de luz solar, las máscaras de Remolino, anillos adicionales y reservas de consumibles curativos y de utilidad, entregados una sola vez al comenzar). Tus opciones “Estadísticas de clase inicial”, “Equipo inicial” y “Tipos de arma iniciales” conservan sus valores guardados."
+      "skillIssueOverrideNote": "Skill Issue Mode sustituye las estadísticas, el equipo y los objetos iniciales que recibes (añade una Calavera farol, el Gusano de luz solar, las máscaras de Remolino, anillos adicionales y reservas de consumibles curativos y de utilidad, entregados una sola vez al comenzar). Tus opciones “Estadísticas de clase inicial”, “Equipo inicial” y “Tipos de arma iniciales” conservan sus valores guardados.",
+      "trayTitle": "Bandeja del sistema",
+      "trayLabel": "Mantener en la bandeja del sistema al cerrar la ventana",
+      "trayNote": "Salir desde el menú de la bandeja."
     },
     "about": {
       "title": "Acerca de",
@@ -238,23 +241,24 @@
     "trackerMissing": "Esta versión aún no puede seguir la ventana del juego, así que el overlay no se puede activar.",
     "trackerFailed": "No se pudo iniciar el overlay (código: {{detail}}). El resto de la aplicación no se ve afectado. Desactiva y vuelve a activar el overlay para reintentarlo.",
     "position": "Posición",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Arriba",
-    "middle": "Centro",
-    "bottom": "Abajo",
-    "left": "izquierda",
-    "center": "centro",
-    "right": "derecha",
-    "size": "Tamaño",
     "opacity": "Opacidad del fondo",
     "idMode": "Identificador",
     "idCompact": "ID del mundo",
     "idFull": "Código de semilla",
-    "tray": "Mantener en la bandeja del sistema al cerrar la ventana",
-    "trayNote": "Salir desde el menú de la bandeja.",
     "preview": "Vista previa",
     "previewNote": "Así se ve la tarjeta con los ajustes actuales.",
-    "seedLabel": "Semilla",
-    "unavailable": "Información del mundo no disponible"
+    "unavailable": "Información del mundo no disponible",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Esquina superior izquierda",
+    "cornerTopRight": "Esquina superior derecha",
+    "cornerBottomLeft": "Esquina inferior izquierda",
+    "cornerBottomRight": "Esquina inferior derecha",
+    "offsetX": "Desplazamiento horizontal",
+    "offsetY": "Desplazamiento vertical",
+    "scale": "Escala",
+    "resetDefaults": "Restaurar valores predeterminados",
+    "ratio": "Proporciones de la vista previa",
+    "stateOff": "El overlay está desactivado.",
+    "stateOn": "El overlay está activado y sigue la ventana del juego."
   }
 }

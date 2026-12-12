@@ -4,10 +4,17 @@ import type { SpoilerStatus } from './spoilerIntegrity.js';
  * Challenge Overlay (docs/CHALLENGE_OVERLAY.md): a small, click-through card above the Dark Souls Remastered window that shows the APPLIED world and its Spoiler Integrity status.
  * These are the shared types; the settings are application settings (never part of a world, a Seed Code or the settings registry).
  */
-export const OVERLAY_POSITIONS = ['top-left', 'top-center', 'top-right', 'middle-left', 'center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right'] as const;
-export type OverlayPosition = (typeof OVERLAY_POSITIONS)[number];
-export const OVERLAY_SIZES = [75, 100, 125, 150] as const;
-export type OverlaySize = (typeof OVERLAY_SIZES)[number];
+/** The corner of the game's client area the card is anchored to; the offsets are measured from it towards the inside of the game area. */
+export const OVERLAY_ANCHORS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
+export type OverlayAnchor = (typeof OVERLAY_ANCHORS)[number];
+/** Offsets in percent of the room the card has left (0 = at the chosen edge, 100 = at the opposite edge). */
+export const OVERLAY_OFFSET_MIN = 0;
+export const OVERLAY_OFFSET_MAX = 100;
+export const OVERLAY_OFFSET_STEP = 0.1;
+/** Scale of the whole card in percent. */
+export const OVERLAY_SCALE_MIN = 50;
+export const OVERLAY_SCALE_MAX = 200;
+export const OVERLAY_SCALE_STEP = 5;
 export type OverlayIdMode = 'compact' | 'full';
 export const OVERLAY_OPACITY_MIN = 20;
 export const OVERLAY_OPACITY_MAX = 100;
@@ -15,19 +22,23 @@ export const OVERLAY_OPACITY_MAX = 100;
 export interface ChallengeOverlaySettings {
   /** Default OFF: with it off there is no overlay window, no window tracking and no timer. */
   enabled: boolean;
-  position: OverlayPosition;
-  /** Percent of the base card size. */
-  size: OverlaySize;
+  anchor: OverlayAnchor;
+  /** Horizontal offset from the anchor's side, in percent (0 to 100, step 0.1). */
+  offsetX: number;
+  /** Vertical offset from the anchor's side, in percent (0 to 100, step 0.1). */
+  offsetY: number;
+  /** Scale of the whole card in percent (50 to 200). */
+  scale: number;
   /** Background opacity in percent. */
   backgroundOpacity: number;
   /** A short World ID or the full Seed Code. */
   idMode: OverlayIdMode;
-  /** Keep the application in the system tray when its window is closed (only while the overlay is on). */
+  /** Keep the application in the system tray when its window is closed. An application setting; it is shown with the other application settings, not with the overlay. */
   tray: boolean;
 }
 
 export const DEFAULT_CHALLENGE_OVERLAY_SETTINGS: ChallengeOverlaySettings = {
-  enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false,
+  enabled: false, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false,
 };
 
 /** The world whose package is applied to the game right now, with the status the Spoiler Integrity ledger holds for it. */
@@ -50,17 +61,16 @@ export interface ChallengeOverlayView {
   kind: 'world' | 'unavailable';
   reason: AppliedWorldUnavailable | 'stale' | null;
   world: {
-    title: string;
-    masterSeed: string;
+    /** The challenge token: the compact World ID or the full Seed Code. */
     id: string;
     idKind: OverlayIdMode;
-    profile: string;
     status: SpoilerStatus;
-    firstViewedAt: string | null;
+    /** The version of the application that draws the card. */
+    appVersion: string;
   } | null;
   /** 0..1 */
   backgroundOpacity: number;
-  /** 0.75..1.5 */
+  /** 0.5..2 */
   scale: number;
 }
 
@@ -71,4 +81,22 @@ export interface ChallengeOverlayCapabilities {
   reason: 'unsupported-platform' | 'native-tracker-failed' | null;
   /** The short diagnostic code the log has too (for `native-tracker-failed`). */
   detail: string | null;
+}
+
+/** The proportions the settings preview can show. The sample game area is drawn at 100% DPI with this size, so the card has its real size relative to it. */
+export const OVERLAY_PREVIEW_RATIOS = ['16:9', '16:10', '21:9'] as const;
+export type OverlayPreviewRatio = (typeof OVERLAY_PREVIEW_RATIOS)[number];
+
+/** What the settings page asks for: the settings to preview (the saved ones when omitted), the proportions and the status to show. Nothing here starts a tracker or a window. */
+export interface OverlayPreviewRequest {
+  settings?: Partial<ChallengeOverlaySettings>;
+  ratio?: OverlayPreviewRatio;
+  status?: SpoilerStatus;
+}
+
+/** The preview: the card as the overlay would draw it and where the same placement code puts it inside a sample game area (`area`, in pixels). */
+export interface OverlayPreviewResult {
+  view: ChallengeOverlayView;
+  area: { width: number; height: number };
+  placement: { visible: true; x: number; y: number; width: number; height: number; scale: number } | { visible: false; reason: 'no-client-area' | 'too-small' };
 }

@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Lokale indstillinger for starteren. De påvirker hverken generering af verdener eller seedkoder.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Brug for lidt hjælp med det der »git gud«? Nye karakterer starter urimeligt stærke, så randomiserede verdener kan udforskes uden bekymring for kampfremgang. Det påvirker hverken den randomiserede verden eller seedkoden.",
-      "skillIssueOverrideNote": "Skill Issue Mode overstyrer de startstats, det startudstyr og de startgenstande, der gives (den tilføjer en Skull Lantern, Sunlight Maggot, Pinwheel-masker, ekstra ringe og stakke af helbredende og nyttige forbrugsvarer, givet én gang ved starten). Indstillingerne »Klassernes startstats«, »Startudstyr« og »Typer af startvåben« beholder deres gemte værdier."
+      "skillIssueOverrideNote": "Skill Issue Mode overstyrer de startstats, det startudstyr og de startgenstande, der gives (den tilføjer en Skull Lantern, Sunlight Maggot, Pinwheel-masker, ekstra ringe og stakke af helbredende og nyttige forbrugsvarer, givet én gang ved starten). Indstillingerne »Klassernes startstats«, »Startudstyr« og »Typer af startvåben« beholder deres gemte værdier.",
+      "trayTitle": "Systembakke",
+      "trayLabel": "Behold i systembakken, når vinduet lukkes",
+      "trayNote": "Afslut fra bakkemenuen."
     },
     "about": {
       "title": "Om appen",
@@ -238,23 +241,24 @@
     "trackerMissing": "Denne version kan endnu ikke følge spilvinduet, så overlayet kan ikke slås til.",
     "trackerFailed": "Overlayet kunne ikke starte (kode: {{detail}}). Resten af programmet er upåvirket. Slå overlayet fra og til igen for at prøve igen.",
     "position": "Placering",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Øverst",
-    "middle": "Midt",
-    "bottom": "Nederst",
-    "left": "venstre",
-    "center": "midten",
-    "right": "højre",
-    "size": "Størrelse",
     "opacity": "Baggrundens uigennemsigtighed",
     "idMode": "Identifikator",
     "idCompact": "Verdens-ID",
     "idFull": "Seedkode",
-    "tray": "Behold i systembakken, når vinduet lukkes",
-    "trayNote": "Afslut fra bakkemenuen.",
     "preview": "Forhåndsvisning",
     "previewNote": "Sådan ser kortet ud med de nuværende indstillinger.",
-    "seedLabel": "Seed",
-    "unavailable": "Verdensoplysninger er ikke tilgængelige"
+    "unavailable": "Verdensoplysninger er ikke tilgængelige",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Øverste venstre hjørne",
+    "cornerTopRight": "Øverste højre hjørne",
+    "cornerBottomLeft": "Nederste venstre hjørne",
+    "cornerBottomRight": "Nederste højre hjørne",
+    "offsetX": "Vandret forskydning",
+    "offsetY": "Lodret forskydning",
+    "scale": "Skala",
+    "resetDefaults": "Gendan standarder",
+    "ratio": "Visningens proportioner",
+    "stateOff": "Overlayet er slået fra.",
+    "stateOn": "Overlayet er slået til og følger spilvinduet."
   }
 }

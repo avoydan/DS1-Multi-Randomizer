@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Lokala inställningar för spelstarten. De påverkar inte hur världar skapas och ingår inte i seedkoder.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Behöver du lite hjälp med hela ”git gud”-grejen? Nya karaktärer börjar absurt överstarka, så att du kan utforska slumpade världar utan att oroa dig för strid och progression. Det påverkar varken den slumpade världen eller seedkoden.",
-      "skillIssueOverrideNote": "Skill Issue Mode ersätter de startvärden, den utrustning och de föremål som delas ut (det lägger till Skull Lantern, Sunlight Maggot, masker från Pinwheel, extra ringar och högar med läkande och praktiska förbrukningsföremål, som ges en gång vid starten). Alternativen ”Klassernas startvärden”, ”Startutrustning” och ”Typer av startvapen” behåller sina sparade värden."
+      "skillIssueOverrideNote": "Skill Issue Mode ersätter de startvärden, den utrustning och de föremål som delas ut (det lägger till Skull Lantern, Sunlight Maggot, masker från Pinwheel, extra ringar och högar med läkande och praktiska förbrukningsföremål, som ges en gång vid starten). Alternativen ”Klassernas startvärden”, ”Startutrustning” och ”Typer av startvapen” behåller sina sparade värden.",
+      "trayTitle": "Systemfält",
+      "trayLabel": "Behåll i systemfältet när fönstret stängs",
+      "trayNote": "Avsluta från menyn i systemfältet."
     },
     "about": {
       "title": "Om appen",
@@ -238,23 +241,24 @@
     "trackerMissing": "Den här versionen kan ännu inte följa spelfönstret, så överlägget kan inte slås på.",
     "trackerFailed": "Överlägget kunde inte starta (kod: {{detail}}). Resten av programmet påverkas inte. Slå av och på överlägget igen för att försöka på nytt.",
     "position": "Placering",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Överst",
-    "middle": "Mitten",
-    "bottom": "Nederst",
-    "left": "vänster",
-    "center": "mitten",
-    "right": "höger",
-    "size": "Storlek",
     "opacity": "Bakgrundens opacitet",
     "idMode": "Identifierare",
     "idCompact": "Värld-ID",
     "idFull": "Seedkod",
-    "tray": "Behåll i systemfältet när fönstret stängs",
-    "trayNote": "Avsluta från menyn i systemfältet.",
     "preview": "Förhandsgranskning",
     "previewNote": "Så här ser kortet ut med nuvarande inställningar.",
-    "seedLabel": "Seed",
-    "unavailable": "Världsinformation är inte tillgänglig"
+    "unavailable": "Världsinformation är inte tillgänglig",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Övre vänstra hörnet",
+    "cornerTopRight": "Övre högra hörnet",
+    "cornerBottomLeft": "Nedre vänstra hörnet",
+    "cornerBottomRight": "Nedre högra hörnet",
+    "offsetX": "Horisontell förskjutning",
+    "offsetY": "Vertikal förskjutning",
+    "scale": "Skala",
+    "resetDefaults": "Återställ standard",
+    "ratio": "Förhandsvisningens proportioner",
+    "stateOff": "Överlägget är av.",
+    "stateOn": "Överlägget är på och följer spelfönstret."
   }
 }

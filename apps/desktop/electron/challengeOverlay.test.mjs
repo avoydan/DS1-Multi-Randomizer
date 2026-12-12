@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEFAULT_GENERATION_SETTINGS, SETTINGS } from '@ds1tr/contracts';
 import { readFileSync } from 'node:fs';
-import { DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_POSITIONS, OVERLAY_SIZES } from '@ds1tr/contracts';
-import { DEFAULTS, OPACITY_MAX, OPACITY_MIN, POSITIONS, SIZES, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
-import { BASE_CARD, BASE_CARDS, MARGIN_DIP, MIN_SHRINK, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
-import { FULL_ID_MAX_LENGTH, WORLD_TTL_MS, buildOverlayView, compactWorldId, previewView } from '../dist-electron/challengeOverlayModel.js';
+import {
+  DEFAULT_CHALLENGE_OVERLAY_SETTINGS, OVERLAY_ANCHORS, OVERLAY_OFFSET_MAX, OVERLAY_OFFSET_MIN, OVERLAY_OPACITY_MAX, OVERLAY_OPACITY_MIN, OVERLAY_PREVIEW_RATIOS, OVERLAY_SCALE_MAX, OVERLAY_SCALE_MIN,
+} from '@ds1tr/contracts';
+import { ANCHORS, DEFAULTS, OFFSET_MAX, OFFSET_MIN, OPACITY_MAX, OPACITY_MIN, SCALE_MAX, SCALE_MIN, applyOverlayChange, normalizeOverlaySettings } from '../dist-electron/challengeOverlaySettings.js';
+import { BASE_CARD, BASE_CARDS, MIN_SHRINK, computeOverlayPlacement, monitorScaleAt } from '../dist-electron/challengeOverlayGeometry.js';
+import { FULL_ID_MAX_LENGTH, PREVIEW_AREAS, WORLD_TTL_MS, buildOverlayPreview, buildOverlayView, compactWorldId, previewView } from '../dist-electron/challengeOverlayModel.js';
 import { ChallengeOverlayController, REFRESH_INTERVAL_MS, SHOW_REFRESH_MS } from '../dist-electron/challengeOverlayController.js';
 import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 
@@ -13,88 +15,197 @@ import { noGameWindowTracker } from '../dist-electron/gameWindowTracker.js';
 // nothing about how Windows, a real game window, a real DPI change or OBS behave.
 
 test('the electron copies of the constants are the contract (the electron build does not import runtime values from the contracts)', () => {
-  assert.deepEqual([...POSITIONS], [...OVERLAY_POSITIONS]);
-  assert.deepEqual([...SIZES], [...OVERLAY_SIZES]);
+  assert.deepEqual([...ANCHORS], [...OVERLAY_ANCHORS]);
+  assert.deepEqual([OFFSET_MIN, OFFSET_MAX], [OVERLAY_OFFSET_MIN, OVERLAY_OFFSET_MAX]);
+  assert.deepEqual([SCALE_MIN, SCALE_MAX], [OVERLAY_SCALE_MIN, OVERLAY_SCALE_MAX]);
   assert.deepEqual([OPACITY_MIN, OPACITY_MAX], [OVERLAY_OPACITY_MIN, OVERLAY_OPACITY_MAX]);
   assert.deepEqual(DEFAULTS, DEFAULT_CHALLENGE_OVERLAY_SETTINGS);
+  assert.deepEqual([...Object.keys(PREVIEW_AREAS)], [...OVERLAY_PREVIEW_RATIOS]);
 });
 
-test('the approved defaults: off, top right, 100%, 85%, compact ID, no tray', () => {
-  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false });
+test('the approved defaults: off, top-right corner, offsets 1% and 1%, scale 100%, 85%, compact ID, no tray', () => {
+  assert.deepEqual(normalizeOverlaySettings(undefined), { enabled: false, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false });
   assert.deepEqual(normalizeOverlaySettings('nonsense'), normalizeOverlaySettings(null));
 });
 
 test('stored values are validated: bad fields take their default, numbers are clamped, nothing throws', () => {
-  const stored = normalizeOverlaySettings({ enabled: 'yes', position: 'left', size: 110, backgroundOpacity: 5, idMode: 'huge', tray: 1 });
+  const stored = normalizeOverlaySettings({ enabled: 'yes', anchor: 'left', offsetX: 'a', offsetY: null, scale: 'big', backgroundOpacity: 5, idMode: 'huge', tray: 1 });
   assert.deepEqual(stored, { ...DEFAULTS, backgroundOpacity: 20 }, 'every bad field takes its default; a number is clamped, not reset');
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 1000 }).backgroundOpacity, 100);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: 20.4 }).backgroundOpacity, 20);
   assert.equal(normalizeOverlaySettings({ backgroundOpacity: Number.NaN }).backgroundOpacity, 85);
-  assert.deepEqual(normalizeOverlaySettings({ enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', tray: true }), { enabled: true, position: 'bottom-left', size: 150, backgroundOpacity: 60, idMode: 'full', tray: true });
+  assert.deepEqual(normalizeOverlaySettings({ enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'full', tray: true }), { enabled: true, anchor: 'bottom-left', offsetX: 12.5, offsetY: 99.9, scale: 150, backgroundOpacity: 60, idMode: 'full', tray: true });
+});
+
+test('offsets are 0..100 with one decimal, the scale is 50..200 and whole; out-of-range numbers are clamped, not reset', () => {
+  const n = (change) => normalizeOverlaySettings(change);
+  assert.deepEqual([n({ offsetX: -5 }).offsetX, n({ offsetX: 250 }).offsetX, n({ offsetY: 33.349 }).offsetY, n({ offsetY: 33.35 }).offsetY, n({ offsetX: 0 }).offsetX, n({ offsetX: 100 }).offsetX], [0, 100, 33.3, 33.4, 0, 100]);
+  assert.deepEqual([n({ scale: 10 }).scale, n({ scale: 999 }).scale, n({ scale: 72.6 }).scale, n({ scale: 50 }).scale, n({ scale: 200 }).scale], [50, 200, 73, 50, 200]);
+  assert.equal(n({ offsetX: Number.NaN }).offsetX, DEFAULTS.offsetX);
+  assert.equal(n({ scale: Number.POSITIVE_INFINITY }).scale, DEFAULTS.scale);
 });
 
 test('a change from the interface keeps what the person had when a value is invalid, and ignores unknown keys', () => {
-  const current = normalizeOverlaySettings({ enabled: true, position: 'center', size: 125 });
-  const next = applyOverlayChange(current, { position: 'nowhere', size: 150, backgroundOpacity: 400, extra: 'x', enabled: 'maybe' });
-  assert.deepEqual([next.position, next.size, next.backgroundOpacity, next.enabled], ['center', 150, 100, true]);
+  const current = normalizeOverlaySettings({ enabled: true, anchor: 'bottom-right', offsetX: 20, offsetY: 30, scale: 125 });
+  const next = applyOverlayChange(current, { anchor: 'nowhere', scale: 150, backgroundOpacity: 400, extra: 'x', enabled: 'maybe', offsetX: 'far' });
+  assert.deepEqual([next.anchor, next.scale, next.backgroundOpacity, next.enabled, next.offsetX, next.offsetY], ['bottom-right', 150, 100, true, 20, 30]);
   assert.ok(!('extra' in next));
   assert.deepEqual(applyOverlayChange(current, null), current);
+  assert.deepEqual(applyOverlayChange(current, { offsetX: 55.55 }).offsetX, 55.6, 'a change is normalized like a stored value');
 });
 
-const client = { x: 100, y: 50, width: 1920, height: 1080 };
+test('settings stored by the earlier candidates (nine positions and a size) keep their place; the nine positions map to an anchor and offsets', () => {
+  // The value the maintainer's own settings file held: the middle of the right edge, size 100.
+  assert.deepEqual(normalizeOverlaySettings({ enabled: true, position: 'middle-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: true }),
+    { enabled: true, anchor: 'top-right', offsetX: 1, offsetY: 50, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: true });
+  const expected = {
+    'top-left': ['top-left', 1, 1], 'top-center': ['top-left', 50, 1], 'top-right': ['top-right', 1, 1],
+    'middle-left': ['top-left', 1, 50], center: ['top-left', 50, 50], 'middle-right': ['top-right', 1, 50],
+    'bottom-left': ['bottom-left', 1, 1], 'bottom-center': ['bottom-left', 50, 1], 'bottom-right': ['bottom-right', 1, 1],
+  };
+  for (const [position, [anchor, offsetX, offsetY]] of Object.entries(expected)) {
+    const migrated = normalizeOverlaySettings({ position, size: 125 });
+    assert.deepEqual([migrated.anchor, migrated.offsetX, migrated.offsetY, migrated.scale], [anchor, offsetX, offsetY, 125], position);
+    assert.ok(!('position' in migrated) && !('size' in migrated), 'the old keys are not kept');
+  }
+  assert.equal(normalizeOverlaySettings({ position: 'middle-right', size: 130 }).scale, 130);
+  assert.equal(normalizeOverlaySettings({ position: 'middle-right', size: 5 }).scale, 50, 'an old size outside the new range is clamped');
+  assert.equal(normalizeOverlaySettings({ position: 'sideways' }).anchor, 'top-right', 'an unknown old position is the default');
+  // New fields win over old ones; migration is idempotent.
+  const mixed = normalizeOverlaySettings({ position: 'bottom-left', size: 150, anchor: 'top-left', offsetX: 7, offsetY: 8, scale: 75 });
+  assert.deepEqual([mixed.anchor, mixed.offsetX, mixed.offsetY, mixed.scale], ['top-left', 7, 8, 75]);
+  const once = normalizeOverlaySettings({ position: 'center', size: 110 });
+  assert.deepEqual(normalizeOverlaySettings(once), once);
+});
 
-test('the nine positions are relative to the client area, with a margin, for every size', () => {
-  const place = (position, sizePercent = 100) => computeOverlayPlacement({ clientRect: client, position, sizePercent, scaleFactor: 1 });
-  const top = place('top-left');
-  assert.deepEqual(top, { visible: true, rect: { x: 100 + MARGIN_DIP, y: 50 + MARGIN_DIP, width: BASE_CARD.width, height: BASE_CARD.height }, scale: 1 });
-  const right = place('top-right').rect;
-  assert.equal(right.x + right.width, 100 + 1920 - MARGIN_DIP);
-  const bottomRight = place('bottom-right').rect;
-  assert.deepEqual([bottomRight.x + bottomRight.width, bottomRight.y + bottomRight.height], [100 + 1920 - MARGIN_DIP, 50 + 1080 - MARGIN_DIP]);
-  const centre = place('center').rect;
-  assert.equal(centre.x + centre.width / 2, 100 + 1920 / 2);
-  assert.equal(centre.y + centre.height / 2, 50 + 1080 / 2);
-  const middleLeft = place('middle-left').rect;
-  assert.deepEqual([middleLeft.x, middleLeft.y + middleLeft.height / 2], [112, 50 + 1080 / 2]);
-  for (const position of POSITIONS) for (const size of SIZES) {
-    const r = place(position, size);
-    assert.equal(r.visible, true);
-    assert.ok(r.rect.x >= client.x && r.rect.y >= client.y && r.rect.x + r.rect.width <= client.x + client.width && r.rect.y + r.rect.height <= client.y + client.height, `${position} ${size} stays inside the client area`);
-    assert.equal(r.rect.width, Math.round(BASE_CARD.width * size / 100));
+test('applying a change drops the old keys: only the current fields are saved', () => {
+  const current = normalizeOverlaySettings({ position: 'bottom-right', size: 125 });
+  assert.deepEqual(Object.keys(applyOverlayChange(current, { offsetX: 3 })).sort(), Object.keys(DEFAULTS).sort());
+});
+
+// ---- Placement: the exact formulas of the specification --------------------------------------------------------------------------------------------------------------------------------------
+const client = { x: 100, y: 50, width: 1920, height: 1080 };
+/** The specification, written out independently of the implementation (the card size passed in is the one after DPI and scale). */
+function expectedXY(area, width, height, anchor, offsetX, offsetY) {
+  const availableX = Math.max(0, area.width - width);
+  const availableY = Math.max(0, area.height - height);
+  const px = offsetX / 100;
+  const py = offsetY / 100;
+  const x = anchor.endsWith('left') ? availableX * px : availableX * (1 - px);
+  const y = anchor.startsWith('top') ? availableY * py : availableY * (1 - py);
+  return { x: Math.round(area.x + x), y: Math.round(area.y + y) };
+}
+const place = (anchor, offsetX, offsetY, extra = {}) => computeOverlayPlacement({ clientRect: client, anchor, offsetX, offsetY, scalePercent: 100, scaleFactor: 1, ...extra });
+
+test('the four anchors and the offsets 0, 50 and 100 follow availableX = max(0, W - w), availableY = max(0, H - h)', () => {
+  for (const anchor of ANCHORS) for (const offsetX of [0, 50, 100]) for (const offsetY of [0, 50, 100]) {
+    const result = place(anchor, offsetX, offsetY);
+    assert.equal(result.visible, true);
+    const want = expectedXY(client, BASE_CARD.width, BASE_CARD.height, anchor, offsetX, offsetY);
+    assert.deepEqual(result.rect, { ...want, width: BASE_CARD.width, height: BASE_CARD.height }, `${anchor} ${offsetX}/${offsetY}`);
+  }
+  // Literal spot checks (the corner is the corner; 0 is at the chosen edge, 100 at the opposite one).
+  assert.deepEqual(place('top-left', 0, 0).rect, { x: 100, y: 50, width: 232, height: 54 });
+  assert.deepEqual(place('top-right', 0, 0).rect, { x: 100 + 1920 - 232, y: 50, width: 232, height: 54 });
+  assert.deepEqual(place('bottom-left', 0, 0).rect, { x: 100, y: 50 + 1080 - 54, width: 232, height: 54 });
+  assert.deepEqual(place('bottom-right', 0, 0).rect, { x: 100 + 1920 - 232, y: 50 + 1080 - 54, width: 232, height: 54 });
+  assert.deepEqual(place('top-left', 100, 100).rect, { x: 100 + 1920 - 232, y: 50 + 1080 - 54, width: 232, height: 54 }, '100% reaches the opposite corner');
+  assert.deepEqual(place('bottom-right', 100, 100).rect, { x: 100, y: 50, width: 232, height: 54 });
+  assert.deepEqual(place('top-right', 50, 50).rect, { x: 100 + (1920 - 232) / 2, y: 50 + (1080 - 54) / 2, width: 232, height: 54 }, '50% is the centre from any anchor');
+});
+
+test('the defaults (top-right, 1% and 1%) put the card near the top-right corner of the client area', () => {
+  const result = place(DEFAULTS.anchor, DEFAULTS.offsetX, DEFAULTS.offsetY);
+  assert.deepEqual(result.rect, { x: Math.round(100 + (1920 - 232) * 0.99), y: Math.round(50 + (1080 - 54) * 0.01), width: 232, height: 54 });
+});
+
+test('fractional offsets (step 0.1) are exact and the axes are independent', () => {
+  for (const [ox, oy] of [[12.3, 87.6], [0.1, 99.9], [33.3, 66.7], [50.5, 0.1]]) {
+    for (const anchor of ANCHORS) {
+      assert.deepEqual(place(anchor, ox, oy).rect, { ...expectedXY(client, 232, 54, anchor, ox, oy), width: 232, height: 54 }, `${anchor} ${ox}/${oy}`);
+    }
+  }
+  // Changing X never moves Y and the other way round.
+  const base = place('top-left', 10, 10).rect;
+  assert.equal(place('top-left', 80, 10).rect.y, base.y);
+  assert.equal(place('top-left', 10, 80).rect.x, base.x);
+  const bottomRight = place('bottom-right', 10, 10).rect;
+  assert.equal(place('bottom-right', 80, 10).rect.y, bottomRight.y);
+  assert.equal(place('bottom-right', 10, 80).rect.x, bottomRight.x);
+});
+
+test('the scale 50, 100 and 200% sizes the whole card (and therefore the room it has left)', () => {
+  for (const scalePercent of [50, 100, 200]) {
+    const width = Math.round(BASE_CARD.width * scalePercent / 100);
+    const height = Math.round(BASE_CARD.height * scalePercent / 100);
+    const result = place('top-right', 25, 75, { scalePercent });
+    assert.equal(result.visible, true);
+    assert.deepEqual(result.rect, { ...expectedXY(client, width, height, 'top-right', 25, 75), width, height });
+    assert.equal(result.scale, scalePercent / 100, 'the zoom of the card is the scale setting');
   }
 });
 
-test('DPI: the card keeps its size relative to the game on a 125%, 150% and 200% monitor, and the margin scales too', () => {
+test('the card never leaves the client area: every anchor, offset, scale, client size and DPI', () => {
+  const clients = [{ x: 0, y: 0, width: 1920, height: 1080 }, { x: -2560, y: -300, width: 2560, height: 1440 }, { x: 3000, y: 40, width: 1280, height: 720 }, { x: 10, y: 10, width: 640, height: 360 }, { x: 0, y: 0, width: 3440, height: 1440 }, { x: 5, y: 5, width: 400, height: 120 }];
+  for (const clientRect of clients) for (const scaleFactor of [1, 1.25, 1.5, 2]) for (const scalePercent of [50, 75, 100, 150, 200]) for (const card of ['compact', 'full']) for (const anchor of ANCHORS) for (const offsetX of [0, 0.1, 33.3, 50, 99.9, 100]) for (const offsetY of [0, 50, 100]) {
+    const result = computeOverlayPlacement({ clientRect, anchor, offsetX, offsetY, scalePercent, scaleFactor, card });
+    if (!result.visible) continue;
+    const r = result.rect;
+    const label = JSON.stringify({ clientRect, scaleFactor, scalePercent, card, anchor, offsetX, offsetY });
+    assert.ok(r.x >= clientRect.x && r.y >= clientRect.y, `inside (top-left) ${label}`);
+    assert.ok(r.x + r.width <= clientRect.x + clientRect.width && r.y + r.height <= clientRect.y + clientRect.height, `inside (bottom-right) ${label}`);
+  }
+});
+
+test('DPI: the card keeps its size relative to the game on a 125%, 150% and 200% monitor', () => {
   for (const scaleFactor of [1, 1.25, 1.5, 2]) {
-    const result = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 1920 * scaleFactor, height: 1080 * scaleFactor }, position: 'top-left', sizePercent: 100, scaleFactor });
+    const clientRect = { x: 0, y: 0, width: 1920 * scaleFactor, height: 1080 * scaleFactor };
+    const result = computeOverlayPlacement({ clientRect, anchor: 'top-left', offsetX: 0, offsetY: 0, scalePercent: 100, scaleFactor });
     assert.equal(result.visible, true);
     assert.equal(result.rect.width, Math.round(BASE_CARD.width * scaleFactor));
-    assert.equal(result.rect.x, Math.round(MARGIN_DIP * scaleFactor));
-    assert.equal(result.scale, 1, 'the zoom is the size setting, not the DPI (the window system applies DPI)');
+    assert.equal(result.rect.height, Math.round(BASE_CARD.height * scaleFactor));
+    assert.equal(result.scale, 1, 'the zoom is the scale setting, not the DPI (the window system applies DPI)');
+    // The same percentages place the card at the same RELATIVE spot on every monitor.
+    const mid = computeOverlayPlacement({ clientRect, anchor: 'top-left', offsetX: 50, offsetY: 50, scalePercent: 100, scaleFactor });
+    assert.ok(Math.abs((mid.rect.x + mid.rect.width / 2) / clientRect.width - 0.5) < 0.002);
+    assert.ok(Math.abs((mid.rect.y + mid.rect.height / 2) / clientRect.height - 0.5) < 0.002);
   }
 });
 
 test('a window that moves to a monitor with another DPI is recomputed from the new client rectangle and scale: nothing is remembered', () => {
-  const a = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 1920, height: 1080 }, position: 'top-right', sizePercent: 100, scaleFactor: 1 });
-  const b = computeOverlayPlacement({ clientRect: { x: 1920, y: 0, width: 2880, height: 1620 }, position: 'top-right', sizePercent: 100, scaleFactor: 1.5 });
-  assert.equal(a.rect.x + a.rect.width, 1920 - 12);
-  assert.equal(b.rect.x + b.rect.width, 1920 + 2880 - 18);
-  assert.equal(b.rect.width, Math.round(288 * 1.5));
+  const a = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 1920, height: 1080 }, anchor: 'top-right', offsetX: 0, offsetY: 0, scalePercent: 100, scaleFactor: 1 });
+  const b = computeOverlayPlacement({ clientRect: { x: 1920, y: 0, width: 2880, height: 1620 }, anchor: 'top-right', offsetX: 0, offsetY: 0, scalePercent: 100, scaleFactor: 1.5 });
+  assert.equal(a.rect.x + a.rect.width, 1920);
+  assert.equal(b.rect.x + b.rect.width, 1920 + 2880);
+  assert.equal(b.rect.width, Math.round(232 * 1.5));
 });
 
 test('negative coordinates (a monitor left of or above the primary) and a window partly off a monitor are plain numbers', () => {
-  const result = computeOverlayPlacement({ clientRect: { x: -1920, y: -200, width: 1920, height: 1080 }, position: 'bottom-left', sizePercent: 100, scaleFactor: 1 });
-  assert.deepEqual(result.rect, { x: -1920 + 12, y: -200 + 1080 - 12 - 128, width: 288, height: 128 });
+  const result = computeOverlayPlacement({ clientRect: { x: -1920, y: -200, width: 1920, height: 1080 }, anchor: 'bottom-left', offsetX: 1, offsetY: 1, scalePercent: 100, scaleFactor: 1 });
+  assert.deepEqual(result.rect, { ...expectedXY({ x: -1920, y: -200, width: 1920, height: 1080 }, 232, 54, 'bottom-left', 1, 1), width: 232, height: 54 });
+  assert.ok(result.rect.x < 0 && result.rect.y < 880);
 });
 
-test('a small client area shrinks the card, a tiny one hides it, nonsense hides it', () => {
-  const shrunk = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 400, height: 300 }, position: 'top-left', sizePercent: 150, scaleFactor: 1 });
+test('a resolution change is a new client rectangle: the same percentages give the new placement', () => {
+  const at = (width, height) => computeOverlayPlacement({ clientRect: { x: 0, y: 0, width, height }, anchor: 'bottom-right', offsetX: 5, offsetY: 5, scalePercent: 100, scaleFactor: 1 }).rect;
+  assert.deepEqual(at(1280, 720), { ...expectedXY({ x: 0, y: 0, width: 1280, height: 720 }, 232, 54, 'bottom-right', 5, 5), width: 232, height: 54 });
+  assert.deepEqual(at(2560, 1440), { ...expectedXY({ x: 0, y: 0, width: 2560, height: 1440 }, 232, 54, 'bottom-right', 5, 5), width: 232, height: 54 });
+});
+
+test('a small client area shrinks the card to fit, a tiny one hides it, nonsense hides it', () => {
+  const shrunk = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 400, height: 300 }, anchor: 'top-left', offsetX: 50, offsetY: 50, scalePercent: 200, scaleFactor: 1 });
   assert.equal(shrunk.visible, true);
-  assert.ok(shrunk.rect.width <= 400 - 24 && shrunk.scale < 1.5 && shrunk.scale >= 1.5 * MIN_SHRINK);
-  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 200, height: 100 }, position: 'center', sizePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'too-small' });
-  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 0, height: 100 }, position: 'center', sizePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'no-client-area' });
-  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: Number.NaN, y: 0, width: 800, height: 600 }, position: 'center', sizePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'no-client-area' });
-  assert.equal(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 800, height: 600 }, position: 'center', sizePercent: 100, scaleFactor: Number.NaN }).visible, true, 'a bad scale factor is treated as 1');
+  assert.ok(shrunk.rect.width <= 400 && shrunk.scale < 2 && shrunk.scale >= 2 * MIN_SHRINK, 'shrunk, not hidden');
+  assert.deepEqual([shrunk.rect.x, shrunk.rect.y].map((v) => v >= 0), [true, true]);
+  const tall = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 1920, height: 40 }, anchor: 'top-left', offsetX: 0, offsetY: 100, scalePercent: 100, scaleFactor: 1 });
+  assert.equal(tall.visible, true);
+  assert.ok(tall.rect.height <= 40 && tall.rect.y + tall.rect.height <= 40, 'a window shorter than the card: the card shrinks inside it');
+  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 40, height: 20 }, anchor: 'top-left', offsetX: 1, offsetY: 1, scalePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'too-small' });
+  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 0, height: 100 }, anchor: 'top-left', offsetX: 1, offsetY: 1, scalePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'no-client-area' });
+  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: Number.NaN, y: 0, width: 800, height: 600 }, anchor: 'top-left', offsetX: 1, offsetY: 1, scalePercent: 100, scaleFactor: 1 }), { visible: false, reason: 'no-client-area' });
+  assert.equal(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 800, height: 600 }, anchor: 'top-left', offsetX: 1, offsetY: 1, scalePercent: 100, scaleFactor: Number.NaN }).visible, true, 'a bad scale factor is treated as 1');
+  const clamped = computeOverlayPlacement({ clientRect: client, anchor: 'top-left', offsetX: 400, offsetY: -50, scalePercent: 100, scaleFactor: 1 });
+  assert.deepEqual(clamped.rect, { x: 100 + 1920 - 232, y: 50, width: 232, height: 54 }, 'an offset outside 0..100 is clamped, never outside the window');
 });
 
 const SEED = 'DS1TR1-06NWCQQ3-K2HDEE79-Z4WJJR09';
@@ -108,18 +219,22 @@ test('the compact World ID is a short public fingerprint of the Seed Code: stabl
 });
 
 const worldAnswer = (status = 'UNSPOILED', extra = {}) => ({ ok: true, world: { seedCode: SEED, masterSeed: 'my-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: null, appVersion: '1.1.0', ...extra } });
-const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.1.0', ...overrides });
+const input = (overrides = {}) => ({ settings: normalizeOverlaySettings({ enabled: true }), world: worldAnswer(), fetchedAt: 1000, now: 2000, appVersion: '1.2.0', ...overrides });
 
-test('the card shows the applied world: name, master seed, World ID or full Seed Code, profile, status; first reveal only when SPOILED', () => {
+test('the card shows the token, the status and the version: nothing else about the world (no master seed, profile, title or reveal date)', () => {
   const unspoiled = buildOverlayView(input());
-  assert.deepEqual(unspoiled.world, { title: 'DS1 Multi Randomizer', masterSeed: 'my-seed', id: compactWorldId(SEED), idKind: 'compact', profile: 'ds1tr-gen-v7', status: 'UNSPOILED', firstViewedAt: null });
+  assert.deepEqual(unspoiled.world, { id: compactWorldId(SEED), idKind: 'compact', status: 'UNSPOILED', appVersion: '1.2.0' });
   assert.deepEqual([unspoiled.kind, unspoiled.backgroundOpacity, unspoiled.scale], ['world', 0.85, 1]);
-  const full = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'full', size: 150, backgroundOpacity: 40 }) }));
+  const full = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, idMode: 'full', scale: 150, backgroundOpacity: 40 }) }));
   assert.deepEqual([full.world.id, full.world.idKind, full.scale, full.backgroundOpacity], [SEED, 'full', 1.5, 0.4]);
   const spoiled = buildOverlayView(input({ world: worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' }) }));
-  assert.deepEqual([spoiled.world.status, spoiled.world.firstViewedAt], ['SPOILED', '2026-12-10T12:00:00.000Z']);
+  assert.equal(spoiled.world.status, 'SPOILED');
   const unknown = buildOverlayView(input({ world: worldAnswer('UNKNOWN', { firstViewedAt: '2026-12-10T12:00:00.000Z' }) }));
-  assert.equal(unknown.world.firstViewedAt, null);
+  assert.equal(unknown.world.status, 'UNKNOWN');
+  for (const view of [unspoiled, full, spoiled, unknown]) {
+    const text = JSON.stringify(view);
+    assert.ok(!text.includes('my-seed') && !text.includes('ds1tr-gen-v7') && !text.includes('firstViewedAt') && !text.includes('watermark'), 'the view carries no secret and no extra field');
+  }
 });
 
 test('nothing applied means no card; an unclear state, an error or an old answer means a card that says unavailable, never an old status', () => {
@@ -140,13 +255,39 @@ test('a status change to SPOILED changes the next card at once (the card is buil
   assert.equal(after.world.status, 'SPOILED');
 });
 
+test('position, scale and the switch never change the token or the status: the same world gives the same card content under any placement settings', () => {
+  const content = (settings) => { const { world } = buildOverlayView(input({ settings: normalizeOverlaySettings({ enabled: true, ...settings }) })); return JSON.stringify(world); };
+  const reference = content({});
+  for (const settings of [{ anchor: 'bottom-left', offsetX: 90, offsetY: 5 }, { scale: 200 }, { scale: 50, anchor: 'top-left' }, { enabled: false }, { position: 'center', size: 150 }]) assert.equal(content(settings), reference);
+  const spoiled = worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' });
+  for (const settings of [{}, { anchor: 'bottom-right', offsetX: 0 }, { scale: 200 }]) {
+    assert.equal(buildOverlayView(input({ world: spoiled, settings: normalizeOverlaySettings({ enabled: true, ...settings }) })).world.status, 'SPOILED', 'SPOILED never turns into UNSPOILED by moving, scaling or restarting');
+  }
+});
+
 test('the preview is a sample world with the person\'s own settings, never their applied world', () => {
-  const settings = normalizeOverlaySettings({ idMode: 'full', size: 125, backgroundOpacity: 50 });
-  const view = previewView(settings, 5000, '1.1.0');
+  const settings = normalizeOverlaySettings({ idMode: 'full', scale: 125, backgroundOpacity: 50 });
+  const view = previewView(settings, 5000, '1.2.0');
   assert.equal(view.kind, 'world');
-  assert.equal(view.world.masterSeed, 'preview-seed');
   assert.match(view.world.id, /PREVIEW/u);
   assert.deepEqual([view.scale, view.backgroundOpacity], [1.25, 0.5]);
+});
+
+test('the preview places the card with the same code as the overlay, for every proportion, corner and status, and starts nothing', () => {
+  for (const [ratio, area] of Object.entries(PREVIEW_AREAS)) for (const anchor of ANCHORS) for (const status of ['UNSPOILED', 'SPOILED', 'UNKNOWN']) {
+    const settings = normalizeOverlaySettings({ anchor, offsetX: 12.5, offsetY: 40, scale: 150 });
+    const preview = buildOverlayPreview(settings, ratio, status, 1000, '1.2.0');
+    const real = computeOverlayPlacement({ clientRect: { x: 0, y: 0, ...area }, anchor, offsetX: 12.5, offsetY: 40, scalePercent: 150, scaleFactor: 1, card: 'compact' });
+    assert.deepEqual(preview.area, area);
+    assert.equal(preview.view.world.status, status);
+    assert.equal(preview.placement.visible, true);
+    assert.deepEqual([preview.placement.x, preview.placement.y, preview.placement.width, preview.placement.height], [real.rect.x, real.rect.y, real.rect.width, real.rect.height]);
+  }
+  assert.deepEqual(PREVIEW_AREAS['16:9'], { width: 1920, height: 1080 });
+  assert.ok(Math.abs(PREVIEW_AREAS['21:9'].width / PREVIEW_AREAS['21:9'].height - 21 / 9) < 0.06);
+  assert.ok(Math.abs(PREVIEW_AREAS['16:10'].width / PREVIEW_AREAS['16:10'].height - 1.6) < 0.001);
+  const full = buildOverlayPreview(normalizeOverlaySettings({ idMode: 'full' }), '16:9', 'UNSPOILED', 1, '1.2.0');
+  assert.equal(full.placement.width, BASE_CARDS.full.width, 'the full Seed Code card is previewed with its own size');
 });
 
 // ---- lifecycle -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -216,12 +357,12 @@ test('the window appears only for a visible game window in the foreground, follo
   assert.equal(h.live().length, 1);
   const window = h.live()[0];
   assert.deepEqual([window.shown, window.rendered.length, window.rendered[0].kind], [1, 1, 'world']);
-  assert.deepEqual(window.bounds, { x: 1920 - 12 - 288, y: 12, width: 288, height: 128 }, 'top right of the client area');
+  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: 54 }, 'top right of the client area (1% of the room left)');
   assert.equal(h.controller.resources.timer, true);
   // The game moves and is resized: the window follows, the card is not redrawn (it is the same) and the backend is not asked.
   const fetches = h.state.fetches;
   await h.game(visible({ clientRect: { x: 2000, y: 100, width: 1280, height: 720 } }));
-  assert.deepEqual(window.bounds, { x: 2000 + 1280 - 12 - 288, y: 100 + 12, width: 288, height: 128 });
+  assert.deepEqual(window.bounds, { x: 3038, y: 107, width: 232, height: 54 });
   assert.deepEqual([window.rendered.length, h.state.fetches], [1, fetches]);
   await h.game({ kind: 'minimized' });
   assert.ok(window.hidden >= 1);
@@ -291,7 +432,7 @@ test('Applied World: nothing applied or a restore hides the card; an unclear sta
   h.state.world = worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' });
   h.controller.worldChanged();
   await h.tick();
-  assert.deepEqual([window.rendered.at(-1).world.status, window.rendered.at(-1).world.firstViewedAt], ['SPOILED', '2026-12-10T12:00:00.000Z']);
+  assert.equal(window.rendered.at(-1).world.status, 'SPOILED');
   h.state.world = { ok: false, reason: 'unreliable' };
   h.controller.worldChanged();
   await h.tick();
@@ -335,16 +476,16 @@ test('a game window too small for the card hides it instead of covering the game
   await h.game(visible());
   const window = h.live()[0];
   const hidden = window.hidden;
-  await h.game(visible({ clientRect: { x: 0, y: 0, width: 200, height: 100 } }));
+  await h.game(visible({ clientRect: { x: 0, y: 0, width: 40, height: 20 } }));
   assert.equal(window.hidden, hidden + 1);
 });
 
 test('the DPI of the monitor the game is on sizes the window in physical pixels', async () => {
   const h = harness({ scale: 1.5 });
-  h.controller.configure(on({ position: 'top-left' }));
+  h.controller.configure(on({ anchor: 'top-left' }));
   h.controller.setReady(true);
   await h.game(visible({ clientRect: { x: 0, y: 0, width: 2880, height: 1620 } }));
-  assert.deepEqual(h.live()[0].bounds, { x: 18, y: 18, width: 432, height: 192 });
+  assert.deepEqual(h.live()[0].bounds, { x: 25, y: 15, width: 348, height: 81 });
 });
 
 // The full Seed Code is shown whole (wrapped on a taller card), never cut off; one that cannot fit is shown as the compact World ID and labeled so.
@@ -364,13 +505,13 @@ test('full mode carries the whole Seed Code of a real length; an over-long one f
 
 test('the full card is taller and is placed and shrunk like the compact one', () => {
   assert.ok(BASE_CARDS.full.height > BASE_CARDS.compact.height && BASE_CARDS.full.width >= BASE_CARDS.compact.width);
-  const client = { x: 0, y: 0, width: 1920, height: 1080 };
-  const result = computeOverlayPlacement({ clientRect: client, position: 'bottom-right', sizePercent: 100, scaleFactor: 1, card: 'full' });
-  assert.deepEqual(result, { visible: true, rect: { x: 1920 - MARGIN_DIP - BASE_CARDS.full.width, y: 1080 - MARGIN_DIP - BASE_CARDS.full.height, width: BASE_CARDS.full.width, height: BASE_CARDS.full.height }, scale: 1 });
-  const shrunk = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 400, height: 200 }, position: 'center', sizePercent: 100, scaleFactor: 1, card: 'full' });
+  const area = { x: 0, y: 0, width: 1920, height: 1080 };
+  const result = computeOverlayPlacement({ clientRect: area, anchor: 'bottom-right', offsetX: 0, offsetY: 0, scalePercent: 100, scaleFactor: 1, card: 'full' });
+  assert.deepEqual(result, { visible: true, rect: { x: 1920 - BASE_CARDS.full.width, y: 1080 - BASE_CARDS.full.height, width: BASE_CARDS.full.width, height: BASE_CARDS.full.height }, scale: 1 });
+  const shrunk = computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 200, height: 100 }, anchor: 'top-left', offsetX: 50, offsetY: 50, scalePercent: 100, scaleFactor: 1, card: 'full' });
   assert.equal(shrunk.visible, true);
-  assert.ok(shrunk.rect.height < BASE_CARDS.full.height && shrunk.scale < 1 && shrunk.scale >= MIN_SHRINK);
-  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 200, height: 200 }, position: 'center', sizePercent: 100, scaleFactor: 1, card: 'full' }), { visible: false, reason: 'too-small' });
+  assert.ok(shrunk.rect.height <= 100 && shrunk.rect.width <= 200 && shrunk.scale < 1 && shrunk.scale >= MIN_SHRINK);
+  assert.deepEqual(computeOverlayPlacement({ clientRect: { x: 0, y: 0, width: 60, height: 60 }, anchor: 'top-left', offsetX: 50, offsetY: 50, scalePercent: 100, scaleFactor: 1, card: 'full' }), { visible: false, reason: 'too-small' });
 });
 
 // ---- Controller: tracker failures, the applied world after an event, language, bounds ----------------------------------------------------------------------------------------------------------
@@ -529,11 +670,11 @@ test('the DPI scale is the one of the monitor that holds most of the game window
 test('the same game window gets a card of the same relative size on 100%, 125%, 150% and 200% monitors, also with a negative origin', () => {
   for (const [scaleFactor, x, y] of [[1, 0, 0], [1.25, 1920, 0], [1.5, -2880, -300], [2, 3840, 100]]) {
     const clientRect = { x, y, width: 1920 * scaleFactor, height: 1080 * scaleFactor };
-    const placement = computeOverlayPlacement({ clientRect, position: 'top-right', sizePercent: 100, scaleFactor });
+    const placement = computeOverlayPlacement({ clientRect, anchor: 'top-right', offsetX: 0, offsetY: 0, scalePercent: 100, scaleFactor });
     assert.equal(placement.visible, true);
     assert.equal(placement.rect.width, Math.round(BASE_CARD.width * scaleFactor));
-    assert.equal(placement.rect.x + placement.rect.width, clientRect.x + clientRect.width - Math.round(MARGIN_DIP * scaleFactor), `right edge at ${scaleFactor}`);
-    assert.equal(placement.rect.y, clientRect.y + Math.round(MARGIN_DIP * scaleFactor));
+    assert.equal(placement.rect.x + placement.rect.width, clientRect.x + clientRect.width, 'right edge at ' + scaleFactor);
+    assert.equal(placement.rect.y, clientRect.y);
   }
 });
 
@@ -547,4 +688,72 @@ test('the overlay settings are application settings: not in the settings registr
   const inventory = readFileSync(new URL('../../../docs/SETTINGS_INVENTORY.md', import.meta.url), 'utf8');
   assert.match(inventory, /Challenge Overlay settings/u, 'the inventory explains where the application settings live');
   assert.equal(/challengeOverlay|overlay\./u.test(inventory.replace(/Challenge Overlay settings/gu, '')), false, 'no overlay setting is listed as a generator setting');
+});
+
+// ---- Live settings: position and scale change the open overlay, nothing is recreated --------------------------------------------------------------------------------------------------------
+test('moving or scaling the overlay while it is shown only moves and re-zooms the same window: no new window, no new tracker, no new request, no timer churn', async () => {
+  const h = harness();
+  let current = on();
+  h.controller.configure(current);
+  h.controller.setReady(true);
+  await h.game(visible());
+  const window = h.live()[0];
+  const tracker = h.tracker();
+  const fetches = h.state.fetches;
+  const timers = [...h.state.timers.keys()];
+  for (const change of [{ anchor: 'bottom-left', offsetX: 5, offsetY: 5 }, { offsetX: 33.3 }, { scale: 150 }, { scale: 50 }, { anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100 }]) {
+    current = applyOverlayChange(current, change);
+    h.controller.configure(current);
+    await h.tick();
+  }
+  assert.equal(h.state.windows.length, 1, 'the one window is reused');
+  assert.equal(h.state.trackers.length, 1, 'the one tracker is kept');
+  assert.equal(tracker.stopped, 0);
+  assert.equal(h.state.fetches, fetches, 'a layout change does not ask the backend');
+  assert.deepEqual([...h.state.timers.keys()], timers, 'the one refresh timer is untouched');
+  assert.equal(window.destroyed, false);
+  assert.deepEqual(window.bounds, { x: 1671, y: 10, width: 232, height: 54 }, 'back at the defaults, back at the default place');
+});
+
+test('a placement change moves the window and re-zooms the card at once, with the same status', async () => {
+  const h = harness({ world: worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' }) });
+  let settings = on();
+  h.controller.configure(settings);
+  h.controller.setReady(true);
+  await h.game(visible());
+  const window = h.live()[0];
+  settings = applyOverlayChange(settings, { anchor: 'bottom-right', offsetX: 0, offsetY: 0, scale: 200 });
+  h.controller.configure(settings);
+  await h.tick();
+  assert.deepEqual(window.bounds, { x: 1920 - 464, y: 1080 - 108, width: 464, height: 108 });
+  assert.equal(lastView(window).scale, 2);
+  assert.equal(lastView(window).world.status, 'SPOILED', 'moving never changes the status');
+  settings = applyOverlayChange(settings, { enabled: false });
+  h.controller.configure(settings);
+  settings = applyOverlayChange(settings, { enabled: true });
+  h.controller.configure(settings);
+  await h.game(visible());
+  assert.equal(lastView(h.live()[0]).world.status, 'SPOILED', 'off and on again: the same world, the same status, no regeneration');
+  assert.equal(lastView(h.live()[0]).world.id, compactWorldId(SEED));
+});
+
+test('a restart of the application (a new controller) with the same applied world shows the same token and the same status', async () => {
+  const world = worldAnswer('SPOILED', { firstViewedAt: '2026-12-10T12:00:00.000Z' });
+  const first = harness({ world });
+  first.controller.configure(on()); first.controller.setReady(true);
+  await first.game(visible());
+  const before = lastView(first.live()[0]);
+  first.controller.dispose();
+  const second = harness({ world });
+  second.controller.configure(on({ anchor: 'bottom-left', offsetX: 20, offsetY: 20, scale: 75 })); second.controller.setReady(true);
+  await second.game(visible());
+  const after = lastView(second.live()[0]);
+  assert.deepEqual([after.world.id, after.world.status], [before.world.id, before.world.status]);
+});
+
+test('no applied world means no token and no fictitious status: nothing is drawn, whatever the placement', async () => {
+  const h = harness({ world: { ok: false, reason: 'not-active' } });
+  h.controller.configure(on({ anchor: 'bottom-right', scale: 200 })); h.controller.setReady(true);
+  await h.game(visible());
+  assert.equal(h.state.windows.length, 0);
 });

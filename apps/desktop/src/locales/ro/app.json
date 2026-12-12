@@ -174,7 +174,10 @@
       "gameConveniencesNote": "Setări locale ale lansatorului. Nu afectează generarea lumilor și nici codurile seed.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Ai nevoie de puțin ajutor cu toată treaba aceea cu „git gud”? Personajele noi încep absurd de puternice, ca să poți explora lumi randomizate fără grija progresiei în lupte. Nu afectează lumea randomizată și nici codul seed.",
-      "skillIssueOverrideNote": "Skill Issue Mode înlocuiește statisticile de start, echipamentul și obiectele primite (adaugă un Skull Lantern, Sunlight Maggot, măștile Pinwheel, inele suplimentare și grămezi de consumabile de vindecare și utilitare, acordate o singură dată la început). Opțiunile „Statistici de start ale claselor”, „Echipament de start” și „Tipuri de arme de start” își păstrează valorile salvate."
+      "skillIssueOverrideNote": "Skill Issue Mode înlocuiește statisticile de start, echipamentul și obiectele primite (adaugă un Skull Lantern, Sunlight Maggot, măștile Pinwheel, inele suplimentare și grămezi de consumabile de vindecare și utilitare, acordate o singură dată la început). Opțiunile „Statistici de start ale claselor”, „Echipament de start” și „Tipuri de arme de start” își păstrează valorile salvate.",
+      "trayTitle": "Zona de notificare",
+      "trayLabel": "Păstrează în zona de notificare la închiderea ferestrei",
+      "trayNote": "Ieșire din meniul zonei de notificare."
     },
     "about": {
       "title": "Despre",
@@ -240,23 +243,24 @@
     "trackerMissing": "Această versiune nu poate urmări încă fereastra jocului, deci suprapunerea nu poate fi activată.",
     "trackerFailed": "Suprapunerea nu a putut porni (cod: {{detail}}). Restul aplicației nu este afectat. Dezactivează și reactivează suprapunerea pentru a reîncerca.",
     "position": "Poziție",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Sus",
-    "middle": "Mijloc",
-    "bottom": "Jos",
-    "left": "stânga",
-    "center": "centru",
-    "right": "dreapta",
-    "size": "Dimensiune",
     "opacity": "Opacitatea fundalului",
     "idMode": "Identificator",
     "idCompact": "ID lume",
     "idFull": "Cod seed",
-    "tray": "Păstrează în zona de notificare la închiderea ferestrei",
-    "trayNote": "Ieșire din meniul zonei de notificare.",
     "preview": "Previzualizare",
     "previewNote": "Așa arată cardul cu setările curente.",
-    "seedLabel": "Seed",
-    "unavailable": "Informațiile despre lume nu sunt disponibile"
+    "unavailable": "Informațiile despre lume nu sunt disponibile",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Colțul din stânga sus",
+    "cornerTopRight": "Colțul din dreapta sus",
+    "cornerBottomLeft": "Colțul din stânga jos",
+    "cornerBottomRight": "Colțul din dreapta jos",
+    "offsetX": "Decalaj orizontal",
+    "offsetY": "Decalaj vertical",
+    "scale": "Scală",
+    "resetDefaults": "Restabilește valorile implicite",
+    "ratio": "Proporțiile previzualizării",
+    "stateOff": "Suprapunerea este dezactivată.",
+    "stateOn": "Suprapunerea este activă și urmărește fereastra jocului."
   }
 }

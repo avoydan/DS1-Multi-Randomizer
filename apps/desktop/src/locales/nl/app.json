@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Lokale instellingen van de launcher. Ze hebben geen invloed op het genereren van werelden of op Seedcodes.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Wat hulp nodig bij dat hele “git gud”-gedoe? Nieuwe personages beginnen absurd sterk, zodat gerandomiseerde werelden verkend kunnen worden zonder zorgen over de gevechtsprogressie. Dit heeft geen invloed op de gerandomiseerde wereld of de Seedcode.",
-      "skillIssueOverrideNote": "Skill Issue Mode vervangt de startstats, de uitrusting en de items die je krijgt (er komen een Skull Lantern, de Sunlight Maggot, de maskers van Pinwheel, extra ringen en stapels helende en nuttige verbruiksitems bij, eenmalig bij de start). De opties “Startstats van klassen”, “Startuitrusting” en “Soorten startwapens” behouden hun opgeslagen waarden."
+      "skillIssueOverrideNote": "Skill Issue Mode vervangt de startstats, de uitrusting en de items die je krijgt (er komen een Skull Lantern, de Sunlight Maggot, de maskers van Pinwheel, extra ringen en stapels helende en nuttige verbruiksitems bij, eenmalig bij de start). De opties “Startstats van klassen”, “Startuitrusting” en “Soorten startwapens” behouden hun opgeslagen waarden.",
+      "trayTitle": "Systeemvak",
+      "trayLabel": "In het systeemvak houden als het venster wordt gesloten",
+      "trayNote": "Afsluiten via het menu van het systeemvak."
     },
     "about": {
       "title": "Over de app",
@@ -238,23 +241,24 @@
     "trackerMissing": "Deze versie kan het spelvenster nog niet volgen, dus de overlay kan niet worden ingeschakeld.",
     "trackerFailed": "De overlay kon niet starten (code: {{detail}}). De rest van de toepassing wordt niet beïnvloed. Zet de overlay uit en weer aan om het opnieuw te proberen.",
     "position": "Positie",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Boven",
-    "middle": "Midden",
-    "bottom": "Onder",
-    "left": "links",
-    "center": "midden",
-    "right": "rechts",
-    "size": "Grootte",
     "opacity": "Dekking van de achtergrond",
     "idMode": "Identificatie",
     "idCompact": "Wereld-ID",
     "idFull": "Seedcode",
-    "tray": "In het systeemvak houden als het venster wordt gesloten",
-    "trayNote": "Afsluiten via het menu van het systeemvak.",
     "preview": "Voorbeeld",
     "previewNote": "Zo ziet de kaart eruit met de huidige instellingen.",
-    "seedLabel": "Seed",
-    "unavailable": "Wereldinformatie niet beschikbaar"
+    "unavailable": "Wereldinformatie niet beschikbaar",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Linkerbovenhoek",
+    "cornerTopRight": "Rechterbovenhoek",
+    "cornerBottomLeft": "Linkeronderhoek",
+    "cornerBottomRight": "Rechteronderhoek",
+    "offsetX": "Horizontale verschuiving",
+    "offsetY": "Verticale verschuiving",
+    "scale": "Schaal",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "ratio": "Beeldverhouding van het voorbeeld",
+    "stateOff": "De overlay staat uit.",
+    "stateOn": "De overlay staat aan en volgt het spelvenster."
   }
 }

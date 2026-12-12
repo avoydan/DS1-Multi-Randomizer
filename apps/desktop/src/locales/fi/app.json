@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Paikalliset käynnistimen asetukset. Ne eivät vaikuta maailman luontiin eivätkä siemenkoodeihin.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Tarvitseeko vähän apua koko ”git gud” -hommaan? Uudet hahmot aloittavat järjettömän ylivoimaisina, jotta satunnaistettuja maailmoja voi tutkia murehtimatta taistelun etenemisestä. Tämä ei vaikuta satunnaistettuun maailmaan eikä siemenkoodiin.",
-      "skillIssueOverrideNote": "Skill Issue Mode ohittaa saadut aloitusarvot, varusteet ja esineet (se lisää esineet Skull Lantern ja Sunlight Maggot, Pinwheel-naamiot, ylimääräisiä sormuksia sekä pinoittain parantavia ja muita hyödyllisiä kulutustavaroita, jotka annetaan kerran alussa). Asetusten ”Luokkien aloitusarvot”, ”Aloitusvarusteet” ja ”Aloitusaseiden tyypit” tallennetut arvot säilyvät."
+      "skillIssueOverrideNote": "Skill Issue Mode ohittaa saadut aloitusarvot, varusteet ja esineet (se lisää esineet Skull Lantern ja Sunlight Maggot, Pinwheel-naamiot, ylimääräisiä sormuksia sekä pinoittain parantavia ja muita hyödyllisiä kulutustavaroita, jotka annetaan kerran alussa). Asetusten ”Luokkien aloitusarvot”, ”Aloitusvarusteet” ja ”Aloitusaseiden tyypit” tallennetut arvot säilyvät.",
+      "trayTitle": "Ilmoitusalue",
+      "trayLabel": "Pidä ilmoitusalueella ikkunan sulkemisen jälkeen",
+      "trayNote": "Lopeta ilmoitusalueen valikosta."
     },
     "about": {
       "title": "Tietoja",
@@ -238,23 +241,24 @@
     "trackerMissing": "Tämä versio ei vielä osaa seurata pelin ikkunaa, joten kerrosta ei voi ottaa käyttöön.",
     "trackerFailed": "Kerrosta ei voitu käynnistää (koodi: {{detail}}). Muu sovellus ei ole vaikutettu. Yritä uudelleen kytkemällä kerros pois ja takaisin päälle.",
     "position": "Sijainti",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Ylhäällä",
-    "middle": "Keskellä",
-    "bottom": "Alhaalla",
-    "left": "vasen",
-    "center": "keski",
-    "right": "oikea",
-    "size": "Koko",
     "opacity": "Taustan läpinäkymättömyys",
     "idMode": "Tunniste",
     "idCompact": "Maailman tunnus",
     "idFull": "Siemenkoodi",
-    "tray": "Pidä ilmoitusalueella ikkunan sulkemisen jälkeen",
-    "trayNote": "Lopeta ilmoitusalueen valikosta.",
     "preview": "Esikatselu",
     "previewNote": "Näin kortti näyttää nykyisillä asetuksilla.",
-    "seedLabel": "Siemen",
-    "unavailable": "Maailman tiedot eivät ole saatavilla"
+    "unavailable": "Maailman tiedot eivät ole saatavilla",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Vasen yläkulma",
+    "cornerTopRight": "Oikea yläkulma",
+    "cornerBottomLeft": "Vasen alakulma",
+    "cornerBottomRight": "Oikea alakulma",
+    "offsetX": "Vaakasiirtymä",
+    "offsetY": "Pystysiirtymä",
+    "scale": "Koko",
+    "resetDefaults": "Palauta oletukset",
+    "ratio": "Esikatselun mittasuhteet",
+    "stateOff": "Haastekerros on pois päältä.",
+    "stateOn": "Haastekerros on päällä ja seuraa pelin ikkunaa."
   }
 }

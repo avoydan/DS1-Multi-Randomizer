@@ -174,7 +174,10 @@
       "gameConveniencesNote": "Místní nastavení spouštěče. Neovlivňují generování světa ani kódy seedu.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Potřebujete s tím celým „git gud“ trochu pomoci? Nové postavy začínají absurdně silné, takže můžete prozkoumávat randomizované světy, aniž byste se museli starat o postup v boji. Nemá to vliv na randomizovaný svět ani na kód seedu.",
-      "skillIssueOverrideNote": "Skill Issue Mode přepíše počáteční atributy, vybavení a předměty, které dostanete (přidá předměty Skull Lantern a Sunlight Maggot, masky Pinwheel, další prsteny a zásoby léčivých a užitkových spotřebních předmětů, udělené jednorázově na začátku). Možnosti „Počáteční atributy tříd“, „Počáteční vybavení“ a „Typy počátečních zbraní“ si ponechají své uložené hodnoty."
+      "skillIssueOverrideNote": "Skill Issue Mode přepíše počáteční atributy, vybavení a předměty, které dostanete (přidá předměty Skull Lantern a Sunlight Maggot, masky Pinwheel, další prsteny a zásoby léčivých a užitkových spotřebních předmětů, udělené jednorázově na začátku). Možnosti „Počáteční atributy tříd“, „Počáteční vybavení“ a „Typy počátečních zbraní“ si ponechají své uložené hodnoty.",
+      "trayTitle": "Oznamovací oblast",
+      "trayLabel": "Ponechat v oznamovací oblasti po zavření okna",
+      "trayNote": "Ukončit z nabídky v oznamovací oblasti."
     },
     "about": {
       "title": "O aplikaci",
@@ -240,23 +243,24 @@
     "trackerMissing": "Toto sestavení zatím neumí sledovat okno hry, takže překryv nelze zapnout.",
     "trackerFailed": "Překryv se nepodařilo spustit (kód: {{detail}}). Zbytek aplikace tím není dotčen. Chcete-li to zkusit znovu, překryv vypněte a znovu zapněte.",
     "position": "Umístění",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Nahoře",
-    "middle": "Uprostřed",
-    "bottom": "Dole",
-    "left": "vlevo",
-    "center": "na střed",
-    "right": "vpravo",
-    "size": "Velikost",
     "opacity": "Průhlednost pozadí",
     "idMode": "Identifikátor",
     "idCompact": "ID světa",
     "idFull": "Kód seedu",
-    "tray": "Ponechat v oznamovací oblasti po zavření okna",
-    "trayNote": "Ukončit z nabídky v oznamovací oblasti.",
     "preview": "Náhled",
     "previewNote": "Takto karta vypadá s aktuálním nastavením.",
-    "seedLabel": "Seed",
-    "unavailable": "Informace o světě nejsou k dispozici"
+    "unavailable": "Informace o světě nejsou k dispozici",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Levý horní roh",
+    "cornerTopRight": "Pravý horní roh",
+    "cornerBottomLeft": "Levý dolní roh",
+    "cornerBottomRight": "Pravý dolní roh",
+    "offsetX": "Vodorovný posun",
+    "offsetY": "Svislý posun",
+    "scale": "Měřítko",
+    "resetDefaults": "Obnovit výchozí",
+    "ratio": "Poměr stran náhledu",
+    "stateOff": "Překryv je vypnutý.",
+    "stateOn": "Překryv je zapnutý a sleduje okno hry."
   }
 }

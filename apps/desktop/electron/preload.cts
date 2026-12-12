@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayCapabilities, ChallengeOverlayView } from '@ds1tr/contracts';
+import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayCapabilities, ChallengeOverlayView, OverlayPreviewRequest, OverlayPreviewResult } from '@ds1tr/contracts';
 import type { AppLanguage, LanguageSetting } from './language.js';
 
 contextBridge.exposeInMainWorld('desktop', {
@@ -22,7 +22,7 @@ contextBridge.exposeInMainWorld('desktop', {
   overlay: {
     get: (): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null> => ipcRenderer.invoke('overlay:get'),
     set: (change: Partial<ChallengeOverlaySettings>): Promise<{ settings: ChallengeOverlaySettings; capabilities: ChallengeOverlayCapabilities } | null> => ipcRenderer.invoke('overlay:set', change),
-    preview: (change: Partial<ChallengeOverlaySettings>): Promise<ChallengeOverlayView | null> => ipcRenderer.invoke('overlay:preview', change),
+    preview: (request: OverlayPreviewRequest): Promise<OverlayPreviewResult | null> => ipcRenderer.invoke('overlay:preview', request),
     onWorldRequest: (listener: (request: { id: number; gamePath: string }) => void): (() => void) => {
       const handler = (_event: unknown, request: { id: number; gamePath: string }) => listener(request);
       ipcRenderer.on('overlay:world-request', handler);

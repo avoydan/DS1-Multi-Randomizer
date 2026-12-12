@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Local launcher settings. They do not affect world generation or Seed Codes.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Need a little help with the whole \"git gud\" thing? New characters start absurdly overpowered so you can explore randomized worlds without worrying about combat progression. This does not affect the randomized world or Seed Code.",
-      "skillIssueOverrideNote": "Skill Issue Mode overrides the starting stats, equipment and items you receive (it adds a Skull Lantern, the Sunlight Maggot, the Pinwheel masks, extra rings and stacks of healing and utility consumables, granted once at the start). Your Starting class stats, Starting equipment, and Starting weapon types options keep their saved values."
+      "skillIssueOverrideNote": "Skill Issue Mode overrides the starting stats, equipment and items you receive (it adds a Skull Lantern, the Sunlight Maggot, the Pinwheel masks, extra rings and stacks of healing and utility consumables, granted once at the start). Your Starting class stats, Starting equipment, and Starting weapon types options keep their saved values.",
+      "trayTitle": "System tray",
+      "trayLabel": "Keep in the system tray when the window is closed",
+      "trayNote": "Quit from the tray menu."
     },
     "about": {
       "title": "About",
@@ -238,23 +241,24 @@
     "trackerMissing": "This build cannot follow the game window yet, so the overlay cannot be switched on.",
     "trackerFailed": "The overlay could not start (code: {{detail}}). The rest of the application is not affected. Switch the overlay off and on again to retry.",
     "position": "Position",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Top",
-    "middle": "Middle",
-    "bottom": "Bottom",
-    "left": "left",
-    "center": "center",
-    "right": "right",
-    "size": "Size",
     "opacity": "Background opacity",
     "idMode": "Identifier",
     "idCompact": "World ID",
     "idFull": "Seed Code",
-    "tray": "Keep in the system tray when the window is closed",
-    "trayNote": "Quit from the tray menu.",
     "preview": "Preview",
     "previewNote": "How the card looks with the current settings.",
-    "seedLabel": "Seed",
-    "unavailable": "World information unavailable"
+    "unavailable": "World information unavailable",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Top-left corner",
+    "cornerTopRight": "Top-right corner",
+    "cornerBottomLeft": "Bottom-left corner",
+    "cornerBottomRight": "Bottom-right corner",
+    "offsetX": "Horizontal offset",
+    "offsetY": "Vertical offset",
+    "scale": "Scale",
+    "resetDefaults": "Restore defaults",
+    "ratio": "Preview proportions",
+    "stateOff": "The overlay is off.",
+    "stateOn": "The overlay is on and follows the game window."
   }
 }

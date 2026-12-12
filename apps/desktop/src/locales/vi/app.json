@@ -172,7 +172,10 @@
       "gameConveniencesNote": "Cài đặt trình khởi chạy trên máy này. Không ảnh hưởng đến việc tạo thế giới hay mã seed.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Cần chút trợ giúp với vụ “git gud”? Nhân vật mới bắt đầu với sức mạnh vô lý, để khám phá các thế giới ngẫu nhiên mà không phải lo về tiến trình chiến đấu. Chế độ này không ảnh hưởng đến thế giới ngẫu nhiên hay mã seed.",
-      "skillIssueOverrideNote": "Skill Issue Mode ghi đè chỉ số khởi đầu, trang bị và vật phẩm nhận được (thêm Skull Lantern, Sunlight Maggot, các mặt nạ Pinwheel, nhẫn bổ sung cùng nhiều vật phẩm hồi phục và tiện ích, được cấp một lần lúc bắt đầu). Các tùy chọn “Chỉ số khởi đầu của lớp nhân vật”, “Trang bị khởi đầu” và “Loại vũ khí khởi đầu” vẫn giữ giá trị đã lưu."
+      "skillIssueOverrideNote": "Skill Issue Mode ghi đè chỉ số khởi đầu, trang bị và vật phẩm nhận được (thêm Skull Lantern, Sunlight Maggot, các mặt nạ Pinwheel, nhẫn bổ sung cùng nhiều vật phẩm hồi phục và tiện ích, được cấp một lần lúc bắt đầu). Các tùy chọn “Chỉ số khởi đầu của lớp nhân vật”, “Trang bị khởi đầu” và “Loại vũ khí khởi đầu” vẫn giữ giá trị đã lưu.",
+      "trayTitle": "Khay hệ thống",
+      "trayLabel": "Giữ trong khay hệ thống khi đóng cửa sổ",
+      "trayNote": "Thoát từ menu khay hệ thống."
     },
     "about": {
       "title": "Giới thiệu",
@@ -236,23 +239,24 @@
     "trackerMissing": "Bản dựng này chưa thể theo dõi cửa sổ trò chơi nên chưa thể bật lớp phủ.",
     "trackerFailed": "Không thể khởi động lớp phủ (mã: {{detail}}). Phần còn lại của ứng dụng không bị ảnh hưởng. Hãy tắt rồi bật lại lớp phủ để thử lại.",
     "position": "Vị trí",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Trên",
-    "middle": "Giữa",
-    "bottom": "Dưới",
-    "left": "trái",
-    "center": "giữa",
-    "right": "phải",
-    "size": "Kích thước",
     "opacity": "Độ mờ nền",
     "idMode": "Mã định danh",
     "idCompact": "ID thế giới",
     "idFull": "Mã seed",
-    "tray": "Giữ trong khay hệ thống khi đóng cửa sổ",
-    "trayNote": "Thoát từ menu khay hệ thống.",
     "preview": "Xem trước",
     "previewNote": "Thẻ trông như thế này với cài đặt hiện tại.",
-    "seedLabel": "Seed",
-    "unavailable": "Không có thông tin thế giới"
+    "unavailable": "Không có thông tin thế giới",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Góc trên bên trái",
+    "cornerTopRight": "Góc trên bên phải",
+    "cornerBottomLeft": "Góc dưới bên trái",
+    "cornerBottomRight": "Góc dưới bên phải",
+    "offsetX": "Độ lệch ngang",
+    "offsetY": "Độ lệch dọc",
+    "scale": "Tỷ lệ",
+    "resetDefaults": "Khôi phục mặc định",
+    "ratio": "Tỷ lệ khung xem trước",
+    "stateOff": "Lớp phủ đang tắt.",
+    "stateOn": "Lớp phủ đang bật và đi theo cửa sổ trò chơi."
   }
 }

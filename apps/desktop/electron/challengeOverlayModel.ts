@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView } from '@ds1tr/contracts';
+import type { AppliedWorldResult, ChallengeOverlaySettings, ChallengeOverlayView, OverlayPreviewResult } from '@ds1tr/contracts';
+import { computeOverlayPlacement } from './challengeOverlayGeometry.js';
 
 /**
  * What the Challenge Overlay card shows, as pure functions (docs/CHALLENGE_OVERLAY.md). No clock, no file and no process is read here: the caller passes the time and the world.
@@ -41,7 +42,7 @@ export interface ViewInput {
  */
 export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null {
   const { settings, world } = input;
-  const base = { backgroundOpacity: settings.backgroundOpacity / 100, scale: settings.size / 100 };
+  const base = { backgroundOpacity: settings.backgroundOpacity / 100, scale: settings.scale / 100 };
   if (!world || input.fetchedAt === null) return { kind: 'unavailable', reason: 'error', world: null, ...base };
   if (!world.ok && (world.reason === 'none' || world.reason === 'not-active')) return null;
   if (!world.ok) return { kind: 'unavailable', reason: world.reason, world: null, ...base };
@@ -51,21 +52,41 @@ export function buildOverlayView(input: ViewInput): ChallengeOverlayView | null 
   return {
     kind: 'world', reason: null, ...base,
     world: {
-      title: 'DS1 Multi Randomizer', masterSeed: applied.masterSeed,
-      id: idKind === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind,
-      profile: applied.profile, status: applied.status, firstViewedAt: applied.status === 'SPOILED' ? applied.firstViewedAt : null,
+      id: idKind === 'full' ? applied.seedCode : compactWorldId(applied.seedCode), idKind, status: applied.status, appVersion: input.appVersion,
     },
   };
 }
 
-/** A sample card for the settings preview: an invented world, clearly not the person's. */
-export function previewView(settings: ChallengeOverlaySettings, now: number, appVersion: string): ChallengeOverlayView {
-  const seedCode = 'DS1TR1-PREVIEW0-SAMPLE00-NOT0A0W0-0RLD0000';
+/** The sample world of the settings preview: an invented Seed Code of a realistic length (about 150 characters), clearly not the person's. */
+export const PREVIEW_SEED_CODE = `DS1TR1-${'PREVIEW0-SAMPLE00-NOT0A0W0-0RLD0000-'.repeat(4)}EXAMPLE0`;
+
+/** A sample card for the settings preview: an invented world, never the applied one. */
+export function previewView(settings: ChallengeOverlaySettings, now: number, appVersion: string, status: 'UNSPOILED' | 'SPOILED' | 'UNKNOWN' = 'UNSPOILED'): ChallengeOverlayView {
   const view = buildOverlayView({
     settings, now, appVersion, fetchedAt: now,
-    world: { ok: true, world: { seedCode, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status: 'UNSPOILED', firstViewedAt: null, appVersion } },
+    world: { ok: true, world: { seedCode: PREVIEW_SEED_CODE, masterSeed: 'preview-seed', profile: 'ds1tr-gen-v7', status, firstViewedAt: status === 'SPOILED' ? new Date(now).toISOString() : null, appVersion } },
   });
   return view as ChallengeOverlayView;
+}
+
+/** The sample game areas of the preview, in pixels at 100% DPI. */
+export const PREVIEW_AREAS = { '16:9': { width: 1920, height: 1080 }, '16:10': { width: 1920, height: 1200 }, '21:9': { width: 2560, height: 1080 } } as const;
+
+/**
+ * The preview of the settings page: the card and where THE SAME placement code that positions the real overlay puts it inside a sample game area. Pure: it starts no tracker, no window and loads
+ * no native code, so it works while the game is not running.
+ */
+export function buildOverlayPreview(settings: ChallengeOverlaySettings, ratio: keyof typeof PREVIEW_AREAS, status: 'UNSPOILED' | 'SPOILED' | 'UNKNOWN', now: number, appVersion: string): OverlayPreviewResult {
+  const area = PREVIEW_AREAS[ratio] ?? PREVIEW_AREAS['16:9'];
+  const view = previewView(settings, now, appVersion, status);
+  const placement = computeOverlayPlacement({
+    clientRect: { x: 0, y: 0, width: area.width, height: area.height }, anchor: settings.anchor, offsetX: settings.offsetX, offsetY: settings.offsetY,
+    scalePercent: settings.scale, scaleFactor: 1, card: view.world?.idKind === 'full' ? 'full' : 'compact',
+  });
+  return {
+    view: { ...view, scale: placement.visible ? placement.scale : view.scale }, area: { ...area },
+    placement: placement.visible ? { visible: true, x: placement.rect.x, y: placement.rect.y, width: placement.rect.width, height: placement.rect.height, scale: placement.scale } : placement,
+  };
 }
 
 const STATUSES = ['UNSPOILED', 'SPOILED', 'UNKNOWN'];

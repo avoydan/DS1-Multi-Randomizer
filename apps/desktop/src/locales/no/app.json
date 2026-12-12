@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Lokale innstillinger for spillstarteren. De påvirker ikke genereringen av verdener eller seedkoder.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Trenger du litt hjelp med hele «git gud»-greia? Nye karakterer starter absurd overmektige, så du kan utforske randomiserte verdener uten å bekymre deg for kampprogresjon. Dette påvirker verken den randomiserte verdenen eller seedkoden.",
-      "skillIssueOverrideNote": "Skill Issue Mode overstyrer startverdiene, utstyret og gjenstandene du får (den legger til en Skull Lantern, Sunlight Maggot, Pinwheel-maskene, ekstra ringer og stabler med helbredende og praktiske forbruksvarer, gitt én gang ved start). Alternativene «Startverdier for klasser», «Startutstyr» og «Våpentyper ved start» beholder sine lagrede verdier."
+      "skillIssueOverrideNote": "Skill Issue Mode overstyrer startverdiene, utstyret og gjenstandene du får (den legger til en Skull Lantern, Sunlight Maggot, Pinwheel-maskene, ekstra ringer og stabler med helbredende og praktiske forbruksvarer, gitt én gang ved start). Alternativene «Startverdier for klasser», «Startutstyr» og «Våpentyper ved start» beholder sine lagrede verdier.",
+      "trayTitle": "Systemstatusfelt",
+      "trayLabel": "Behold i systemstatusfeltet når vinduet lukkes",
+      "trayNote": "Avslutt fra menyen i systemstatusfeltet."
     },
     "about": {
       "title": "Om appen",
@@ -238,23 +241,24 @@
     "trackerMissing": "Denne versjonen kan ennå ikke følge spillvinduet, så overlegget kan ikke slås på.",
     "trackerFailed": "Overlegget kunne ikke starte (kode: {{detail}}). Resten av programmet påvirkes ikke. Slå overlegget av og på igjen for å prøve på nytt.",
     "position": "Plassering",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Øverst",
-    "middle": "Midt",
-    "bottom": "Nederst",
-    "left": "venstre",
-    "center": "midten",
-    "right": "høyre",
-    "size": "Størrelse",
     "opacity": "Bakgrunnens ugjennomsiktighet",
     "idMode": "Identifikator",
     "idCompact": "Verdens-ID",
     "idFull": "Seedkode",
-    "tray": "Behold i systemstatusfeltet når vinduet lukkes",
-    "trayNote": "Avslutt fra menyen i systemstatusfeltet.",
     "preview": "Forhåndsvisning",
     "previewNote": "Slik ser kortet ut med gjeldende innstillinger.",
-    "seedLabel": "Seed",
-    "unavailable": "Verdensinformasjon er ikke tilgjengelig"
+    "unavailable": "Verdensinformasjon er ikke tilgjengelig",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Øvre venstre hjørne",
+    "cornerTopRight": "Øvre høyre hjørne",
+    "cornerBottomLeft": "Nedre venstre hjørne",
+    "cornerBottomRight": "Nedre høyre hjørne",
+    "offsetX": "Vannrett forskyvning",
+    "offsetY": "Loddrett forskyvning",
+    "scale": "Skala",
+    "resetDefaults": "Gjenopprett standard",
+    "ratio": "Forhåndsvisningens proporsjoner",
+    "stateOff": "Overlegget er av.",
+    "stateOn": "Overlegget er på og følger spillvinduet."
   }
 }

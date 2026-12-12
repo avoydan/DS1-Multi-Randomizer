@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Yerel başlatıcı ayarları. Dünya oluşturmayı veya Seed kodlarını etkilemez.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "“Git gud” işinde biraz yardıma mı ihtiyaç var? Yeni karakterler saçma derecede güçlü başlar; böylece savaş ilerlemesi dert edilmeden randomize edilmiş dünyalar keşfedilebilir. Bu, randomize edilmiş dünyayı veya Seed kodunu etkilemez.",
-      "skillIssueOverrideNote": "Skill Issue Mode, başlangıçta alınan değerleri, ekipmanı ve eşyaları geçersiz kılar (Skull Lantern, Sunlight Maggot, Pinwheel maskeleri, ek yüzükler ile bir yığın iyileştirme ve yardımcı tüketim eşyası ekler; hepsi başlangıçta bir kez verilir). “Başlangıç sınıfı değerleri”, “Başlangıç ekipmanı” ve “Başlangıç silah türleri” seçenekleri kayıtlı değerlerini korur."
+      "skillIssueOverrideNote": "Skill Issue Mode, başlangıçta alınan değerleri, ekipmanı ve eşyaları geçersiz kılar (Skull Lantern, Sunlight Maggot, Pinwheel maskeleri, ek yüzükler ile bir yığın iyileştirme ve yardımcı tüketim eşyası ekler; hepsi başlangıçta bir kez verilir). “Başlangıç sınıfı değerleri”, “Başlangıç ekipmanı” ve “Başlangıç silah türleri” seçenekleri kayıtlı değerlerini korur.",
+      "trayTitle": "Sistem tepsisi",
+      "trayLabel": "Pencere kapatılınca sistem tepsisinde tut",
+      "trayNote": "Tepsi menüsünden çık."
     },
     "about": {
       "title": "Hakkında",
@@ -238,23 +241,24 @@
     "trackerMissing": "Bu sürüm oyun penceresini henüz izleyemiyor, bu yüzden katman açılamaz.",
     "trackerFailed": "Katman başlatılamadı (kod: {{detail}}). Uygulamanın geri kalanı etkilenmez. Yeniden denemek için katmanı kapatıp tekrar açın.",
     "position": "Konum",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Üst",
-    "middle": "Orta",
-    "bottom": "Alt",
-    "left": "sol",
-    "center": "orta",
-    "right": "sağ",
-    "size": "Boyut",
     "opacity": "Arka plan opaklığı",
     "idMode": "Tanımlayıcı",
     "idCompact": "Dünya Kimliği",
     "idFull": "Seed kodu",
-    "tray": "Pencere kapatılınca sistem tepsisinde tut",
-    "trayNote": "Tepsi menüsünden çık.",
     "preview": "Önizleme",
     "previewNote": "Kartın geçerli ayarlarla görünümü.",
-    "seedLabel": "Seed",
-    "unavailable": "Dünya bilgisi kullanılamıyor"
+    "unavailable": "Dünya bilgisi kullanılamıyor",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Sol üst köşe",
+    "cornerTopRight": "Sağ üst köşe",
+    "cornerBottomLeft": "Sol alt köşe",
+    "cornerBottomRight": "Sağ alt köşe",
+    "offsetX": "Yatay kaydırma",
+    "offsetY": "Dikey kaydırma",
+    "scale": "Ölçek",
+    "resetDefaults": "Varsayılanlara dön",
+    "ratio": "Önizleme oranı",
+    "stateOff": "Katman kapalı.",
+    "stateOn": "Katman açık ve oyun penceresini izliyor."
   }
 }

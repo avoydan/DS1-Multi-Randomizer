@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Impostazioni locali del launcher. Non influiscono sulla generazione dei mondi né sui codici seed.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Serve una mano con tutta la faccenda del “git gud”? I nuovi personaggi partono in modo assurdamente potenziato, così puoi esplorare i mondi randomizzati senza preoccuparti della progressione nei combattimenti. Non influisce sul mondo randomizzato né sul codice seed.",
-      "skillIssueOverrideNote": "Skill Issue Mode sostituisce le statistiche, l’equipaggiamento e gli oggetti iniziali che ricevi (aggiunge una Lanterna del teschio, la Larva del sole, le maschere di Girandola, anelli extra e scorte di consumabili curativi e di utilità, consegnati una sola volta all’inizio). Le opzioni “Statistiche della classe iniziale”, “Equipaggiamento iniziale” e “Tipi di armi iniziali” mantengono i valori salvati."
+      "skillIssueOverrideNote": "Skill Issue Mode sostituisce le statistiche, l’equipaggiamento e gli oggetti iniziali che ricevi (aggiunge una Lanterna del teschio, la Larva del sole, le maschere di Girandola, anelli extra e scorte di consumabili curativi e di utilità, consegnati una sola volta all’inizio). Le opzioni “Statistiche della classe iniziale”, “Equipaggiamento iniziale” e “Tipi di armi iniziali” mantengono i valori salvati.",
+      "trayTitle": "Area di notifica",
+      "trayLabel": "Mantieni nell’area di notifica alla chiusura della finestra",
+      "trayNote": "Esci dal menu dell’area di notifica."
     },
     "about": {
       "title": "Informazioni",
@@ -238,23 +241,24 @@
     "trackerMissing": "Questa versione non sa ancora seguire la finestra del gioco, quindi l’overlay non può essere attivato.",
     "trackerFailed": "Non è stato possibile avviare l’overlay (codice: {{detail}}). Il resto dell’applicazione non è interessato. Disattiva e riattiva l’overlay per riprovare.",
     "position": "Posizione",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Alto",
-    "middle": "Centro",
-    "bottom": "Basso",
-    "left": "sinistra",
-    "center": "centro",
-    "right": "destra",
-    "size": "Dimensione",
     "opacity": "Opacità dello sfondo",
     "idMode": "Identificatore",
     "idCompact": "ID del mondo",
     "idFull": "Codice seed",
-    "tray": "Mantieni nell’area di notifica alla chiusura della finestra",
-    "trayNote": "Esci dal menu dell’area di notifica.",
     "preview": "Anteprima",
     "previewNote": "Ecco come appare la scheda con le impostazioni attuali.",
-    "seedLabel": "Seed",
-    "unavailable": "Informazioni sul mondo non disponibili"
+    "unavailable": "Informazioni sul mondo non disponibili",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Angolo in alto a sinistra",
+    "cornerTopRight": "Angolo in alto a destra",
+    "cornerBottomLeft": "Angolo in basso a sinistra",
+    "cornerBottomRight": "Angolo in basso a destra",
+    "offsetX": "Scostamento orizzontale",
+    "offsetY": "Scostamento verticale",
+    "scale": "Scala",
+    "resetDefaults": "Ripristina predefiniti",
+    "ratio": "Proporzioni dell’anteprima",
+    "stateOff": "L’overlay è disattivato.",
+    "stateOn": "L’overlay è attivo e segue la finestra del gioco."
   }
 }

@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Lokale Launcher-Einstellungen. Sie wirken sich weder auf die Welterzeugung noch auf Seed-Codes aus.",
       "skillIssueLabel": "Skill-Issue-Modus",
       "skillIssueDescription": "Etwas Hilfe beim ganzen „git gud“-Thema nötig? Neue Charaktere starten absurd überstark, damit sich randomisierte Welten erkunden lassen, ohne sich um den Kampffortschritt zu sorgen. Das hat keinen Einfluss auf die randomisierte Welt oder den Seed-Code.",
-      "skillIssueOverrideNote": "Der Skill-Issue-Modus überschreibt die Startwerte, die Ausrüstung und die Gegenstände, die neue Charaktere erhalten (er fügt eine Schädellaterne, die Sonnenlicht-Made, die Feuerrad-Masken, zusätzliche Ringe und Vorräte an Heil- und Hilfsverbrauchsgegenständen hinzu, einmalig zu Beginn gewährt). Die Optionen „Startwerte der Klassen“, „Startausrüstung“ und „Arten der Startwaffen“ behalten ihre gespeicherten Werte."
+      "skillIssueOverrideNote": "Der Skill-Issue-Modus überschreibt die Startwerte, die Ausrüstung und die Gegenstände, die neue Charaktere erhalten (er fügt eine Schädellaterne, die Sonnenlicht-Made, die Feuerrad-Masken, zusätzliche Ringe und Vorräte an Heil- und Hilfsverbrauchsgegenständen hinzu, einmalig zu Beginn gewährt). Die Optionen „Startwerte der Klassen“, „Startausrüstung“ und „Arten der Startwaffen“ behalten ihre gespeicherten Werte.",
+      "trayTitle": "Infobereich",
+      "trayLabel": "Beim Schließen des Fensters im Infobereich behalten",
+      "trayNote": "Über das Menü des Infobereichs beenden."
     },
     "about": {
       "title": "Info",
@@ -238,23 +241,24 @@
     "trackerMissing": "Diese Version kann dem Spielfenster noch nicht folgen, daher lässt sich das Overlay nicht einschalten.",
     "trackerFailed": "Das Overlay konnte nicht gestartet werden (Code: {{detail}}). Der Rest der Anwendung ist nicht betroffen. Schalte das Overlay aus und wieder ein, um es erneut zu versuchen.",
     "position": "Position",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Oben",
-    "middle": "Mitte",
-    "bottom": "Unten",
-    "left": "links",
-    "center": "mittig",
-    "right": "rechts",
-    "size": "Größe",
     "opacity": "Hintergrunddeckkraft",
     "idMode": "Kennung",
     "idCompact": "Welt-ID",
     "idFull": "Seed-Code",
-    "tray": "Beim Schließen des Fensters im Infobereich behalten",
-    "trayNote": "Über das Menü des Infobereichs beenden.",
     "preview": "Vorschau",
     "previewNote": "So sieht die Karte mit den aktuellen Einstellungen aus.",
-    "seedLabel": "Seed",
-    "unavailable": "Weltinformationen nicht verfügbar"
+    "unavailable": "Weltinformationen nicht verfügbar",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Ecke oben links",
+    "cornerTopRight": "Ecke oben rechts",
+    "cornerBottomLeft": "Ecke unten links",
+    "cornerBottomRight": "Ecke unten rechts",
+    "offsetX": "Horizontaler Versatz",
+    "offsetY": "Vertikaler Versatz",
+    "scale": "Skalierung",
+    "resetDefaults": "Standard wiederherstellen",
+    "ratio": "Vorschau-Seitenverhältnis",
+    "stateOff": "Das Overlay ist aus.",
+    "stateOn": "Das Overlay ist an und folgt dem Spielfenster."
   }
 }

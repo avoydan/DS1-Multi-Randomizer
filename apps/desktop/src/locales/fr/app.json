@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Réglages locaux du lanceur. Ils n’affectent ni la génération des mondes ni les codes de seed.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Un petit coup de pouce pour tout ce truc de « git gud » ? Les nouveaux personnages démarrent absurdement surpuissants : vous pouvez explorer des mondes randomisés sans vous soucier de la progression au combat. Cela n’affecte ni le monde randomisé ni le code de seed.",
-      "skillIssueOverrideNote": "Skill Issue Mode remplace les statistiques de départ, l’équipement et les objets que vous recevez (il ajoute une Lanterne crâne, le Ver solaire, les masques de Virevent, des anneaux supplémentaires et des piles de consommables de soin et d’utilité, accordés une seule fois au départ). Vos options « Caractéristiques des classes de départ », « Équipement de départ » et « Types d’armes de départ » conservent leurs valeurs enregistrées."
+      "skillIssueOverrideNote": "Skill Issue Mode remplace les statistiques de départ, l’équipement et les objets que vous recevez (il ajoute une Lanterne crâne, le Ver solaire, les masques de Virevent, des anneaux supplémentaires et des piles de consommables de soin et d’utilité, accordés une seule fois au départ). Vos options « Caractéristiques des classes de départ », « Équipement de départ » et « Types d’armes de départ » conservent leurs valeurs enregistrées.",
+      "trayTitle": "Zone de notification",
+      "trayLabel": "Garder dans la zone de notification à la fermeture de la fenêtre",
+      "trayNote": "Quitter depuis le menu de la zone de notification."
     },
     "about": {
       "title": "À propos",
@@ -238,23 +241,24 @@
     "trackerMissing": "Cette version ne sait pas encore suivre la fenêtre du jeu : la surimpression ne peut donc pas être activée.",
     "trackerFailed": "La surimpression n’a pas pu démarrer (code : {{detail}}). Le reste de l’application n’est pas affecté. Désactivez puis réactivez la surimpression pour réessayer.",
     "position": "Position",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Haut",
-    "middle": "Milieu",
-    "bottom": "Bas",
-    "left": "gauche",
-    "center": "centre",
-    "right": "droite",
-    "size": "Taille",
     "opacity": "Opacité du fond",
     "idMode": "Identifiant",
     "idCompact": "ID du monde",
     "idFull": "Code de seed",
-    "tray": "Garder dans la zone de notification à la fermeture de la fenêtre",
-    "trayNote": "Quitter depuis le menu de la zone de notification.",
     "preview": "Aperçu",
     "previewNote": "Voici l’aspect de la carte avec les réglages actuels.",
-    "seedLabel": "Seed",
-    "unavailable": "Informations du monde indisponibles"
+    "unavailable": "Informations du monde indisponibles",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Coin supérieur gauche",
+    "cornerTopRight": "Coin supérieur droit",
+    "cornerBottomLeft": "Coin inférieur gauche",
+    "cornerBottomRight": "Coin inférieur droit",
+    "offsetX": "Décalage horizontal",
+    "offsetY": "Décalage vertical",
+    "scale": "Échelle",
+    "resetDefaults": "Rétablir les valeurs par défaut",
+    "ratio": "Proportions de l’aperçu",
+    "stateOff": "La surimpression est désactivée.",
+    "stateOn": "La surimpression est activée et suit la fenêtre du jeu."
   }
 }

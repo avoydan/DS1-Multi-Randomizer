@@ -1,27 +1,54 @@
-import type { ChallengeOverlaySettings, OverlayIdMode, OverlayPosition, OverlaySize } from '@ds1tr/contracts';
+import type { ChallengeOverlaySettings, OverlayAnchor, OverlayIdMode } from '@ds1tr/contracts';
 
 /**
  * The Challenge Overlay settings (docs/CHALLENGE_OVERLAY.md), kept in userData/settings.json with the other application settings. They are never part of a world, a preset, a Seed Code or the
  * settings registry. The electron build does not import runtime values from the shared contracts package, so the constants are repeated here; a test pins them to the contracts.
  */
-export const POSITIONS: readonly OverlayPosition[] = ['top-left', 'top-center', 'top-right', 'middle-left', 'center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right'];
-export const SIZES: readonly OverlaySize[] = [75, 100, 125, 150];
+export const ANCHORS: readonly OverlayAnchor[] = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+export const OFFSET_MIN = 0;
+export const OFFSET_MAX = 100;
+export const SCALE_MIN = 50;
+export const SCALE_MAX = 200;
 export const OPACITY_MIN = 20;
 export const OPACITY_MAX = 100;
-export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, position: 'top-right', size: 100, backgroundOpacity: 85, idMode: 'compact', tray: false };
+export const DEFAULTS: ChallengeOverlaySettings = { enabled: false, anchor: 'top-right', offsetX: 1, offsetY: 1, scale: 100, backgroundOpacity: 85, idMode: 'compact', tray: false };
 
 const MODES: readonly OverlayIdMode[] = ['compact', 'full'];
 
-/** Any stored value as a valid setting: a missing or malformed field takes its default, a number is clamped, nothing throws. */
+/** The nine fixed positions of earlier builds (1.2.0 candidates) as an anchor and offsets, so a person who chose one keeps the place (an edge was 12 DIP from the border, about 1%). */
+const LEGACY_POSITIONS: Readonly<Record<string, { anchor: OverlayAnchor; offsetX: number; offsetY: number }>> = {
+  'top-left': { anchor: 'top-left', offsetX: 1, offsetY: 1 },
+  'top-center': { anchor: 'top-left', offsetX: 50, offsetY: 1 },
+  'top-right': { anchor: 'top-right', offsetX: 1, offsetY: 1 },
+  'middle-left': { anchor: 'top-left', offsetX: 1, offsetY: 50 },
+  center: { anchor: 'top-left', offsetX: 50, offsetY: 50 },
+  'middle-right': { anchor: 'top-right', offsetX: 1, offsetY: 50 },
+  'bottom-left': { anchor: 'bottom-left', offsetX: 1, offsetY: 1 },
+  'bottom-center': { anchor: 'bottom-left', offsetX: 50, offsetY: 1 },
+  'bottom-right': { anchor: 'bottom-right', offsetX: 1, offsetY: 1 },
+};
+
+const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+/** An offset in percent: clamped to 0..100 and kept to one decimal (the step of the controls). */
+export const normalizeOffset = (value: number): number => Math.round(Math.min(OFFSET_MAX, Math.max(OFFSET_MIN, value)) * 10) / 10;
+/** A scale in percent: clamped to 50..200 and whole. */
+export const normalizeScale = (value: number): number => Math.round(Math.min(SCALE_MAX, Math.max(SCALE_MIN, value)));
+
+/** Any stored value as a valid setting: a missing or malformed field takes its default, a number is clamped, nothing throws. Settings stored by earlier candidates (`position`, `size`) are converted. */
 export function normalizeOverlaySettings(raw: unknown): ChallengeOverlaySettings {
   const source = typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
-  const position = POSITIONS.find((candidate) => candidate === source.position) ?? DEFAULTS.position;
-  const size = SIZES.find((candidate) => candidate === source.size) ?? DEFAULTS.size;
+  const legacy = typeof source.position === 'string' ? LEGACY_POSITIONS[source.position] : undefined;
+  const anchor = ANCHORS.find((candidate) => candidate === source.anchor) ?? legacy?.anchor ?? DEFAULTS.anchor;
+  // An anchor stored with the new format brings its own offsets; offsets of a legacy position are used only together with the legacy anchor.
+  const fromLegacy = legacy !== undefined && !ANCHORS.includes(source.anchor as OverlayAnchor);
+  const offsetX = finite(source.offsetX) ? normalizeOffset(source.offsetX) : fromLegacy ? legacy.offsetX : DEFAULTS.offsetX;
+  const offsetY = finite(source.offsetY) ? normalizeOffset(source.offsetY) : fromLegacy ? legacy.offsetY : DEFAULTS.offsetY;
+  const scale = finite(source.scale) ? normalizeScale(source.scale) : finite(source.size) ? normalizeScale(source.size) : DEFAULTS.scale;
   const idMode = MODES.find((candidate) => candidate === source.idMode) ?? DEFAULTS.idMode;
-  const opacity = typeof source.backgroundOpacity === 'number' && Number.isFinite(source.backgroundOpacity) ? Math.min(OPACITY_MAX, Math.max(OPACITY_MIN, Math.round(source.backgroundOpacity))) : DEFAULTS.backgroundOpacity;
+  const opacity = finite(source.backgroundOpacity) ? Math.min(OPACITY_MAX, Math.max(OPACITY_MIN, Math.round(source.backgroundOpacity))) : DEFAULTS.backgroundOpacity;
   return {
     enabled: source.enabled === true,
-    position, size, idMode,
+    anchor, offsetX, offsetY, scale, idMode,
     backgroundOpacity: opacity,
     tray: source.tray === true,
   };
@@ -29,9 +56,11 @@ export function normalizeOverlaySettings(raw: unknown): ChallengeOverlaySettings
 
 const VALID_FIELD: Record<keyof ChallengeOverlaySettings, (value: unknown) => boolean> = {
   enabled: (value) => typeof value === 'boolean',
-  position: (value) => POSITIONS.includes(value as OverlayPosition),
-  size: (value) => SIZES.includes(value as OverlaySize),
-  backgroundOpacity: (value) => typeof value === 'number' && Number.isFinite(value),
+  anchor: (value) => ANCHORS.includes(value as OverlayAnchor),
+  offsetX: finite,
+  offsetY: finite,
+  scale: finite,
+  backgroundOpacity: finite,
   idMode: (value) => MODES.includes(value as OverlayIdMode),
   tray: (value) => typeof value === 'boolean',
 };

@@ -173,7 +173,10 @@
       "gameConveniencesNote": "Definições locais do lançador. Não afetam a geração de mundos nem os códigos de semente.",
       "skillIssueLabel": "Skill Issue Mode",
       "skillIssueDescription": "Precisa de uma ajudinha com essa coisa do «git gud»? As personagens novas começam absurdamente poderosas, para poder explorar mundos aleatorizados sem se preocupar com a progressão no combate. Isto não afeta o mundo aleatorizado nem o código de semente.",
-      "skillIssueOverrideNote": "O Skill Issue Mode substitui os atributos iniciais, o equipamento e os objetos que recebe (acrescenta um Candeeiro de caveira, o Verme da luz solar, as máscaras do Catavento, anéis extra e pilhas de consumíveis de cura e utilidade, concedidos uma só vez no início). As opções «Atributos iniciais das classes», «Equipamento inicial» e «Tipos de arma iniciais» mantêm os valores guardados."
+      "skillIssueOverrideNote": "O Skill Issue Mode substitui os atributos iniciais, o equipamento e os objetos que recebe (acrescenta um Candeeiro de caveira, o Verme da luz solar, as máscaras do Catavento, anéis extra e pilhas de consumíveis de cura e utilidade, concedidos uma só vez no início). As opções «Atributos iniciais das classes», «Equipamento inicial» e «Tipos de arma iniciais» mantêm os valores guardados.",
+      "trayTitle": "Área de notificação",
+      "trayLabel": "Manter na área de notificação ao fechar a janela",
+      "trayNote": "Sair a partir do menu da área de notificação."
     },
     "about": {
       "title": "Acerca de",
@@ -238,23 +241,24 @@
     "trackerMissing": "Esta versão ainda não consegue acompanhar a janela do jogo, pelo que a sobreposição não pode ser ativada.",
     "trackerFailed": "Não foi possível iniciar a sobreposição (código: {{detail}}). O resto da aplicação não é afetado. Desative e volte a ativar a sobreposição para tentar novamente.",
     "position": "Posição",
-    "positionAria": "{{vertical}}, {{horizontal}}",
-    "top": "Superior",
-    "middle": "Meio",
-    "bottom": "Inferior",
-    "left": "esquerda",
-    "center": "centro",
-    "right": "direita",
-    "size": "Tamanho",
     "opacity": "Opacidade do fundo",
     "idMode": "Identificador",
     "idCompact": "ID do mundo",
     "idFull": "Código de semente",
-    "tray": "Manter na área de notificação ao fechar a janela",
-    "trayNote": "Sair a partir do menu da área de notificação.",
     "preview": "Pré-visualização",
     "previewNote": "Eis o aspeto do cartão com as definições atuais.",
-    "seedLabel": "Semente",
-    "unavailable": "Informações do mundo indisponíveis"
+    "unavailable": "Informações do mundo indisponíveis",
+    "tokenLabel": "CH",
+    "cornerTopLeft": "Canto superior esquerdo",
+    "cornerTopRight": "Canto superior direito",
+    "cornerBottomLeft": "Canto inferior esquerdo",
+    "cornerBottomRight": "Canto inferior direito",
+    "offsetX": "Deslocamento horizontal",
+    "offsetY": "Deslocamento vertical",
+    "scale": "Escala",
+    "resetDefaults": "Repor predefinições",
+    "ratio": "Proporção da pré-visualização",
+    "stateOff": "A sobreposição está desativada.",
+    "stateOn": "A sobreposição está ativa e acompanha a janela do jogo."
   }
 }
