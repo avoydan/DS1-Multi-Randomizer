@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { Worker } from 'node:worker_threads';
-import { ANALYSIS, ANALYSIS_TIMEOUT_MS, ANALYSIS_TIMEOUT_TEXT, createScanTracker, defaultSecurityLogs, entriesFor, normalizePath, parseAutosandbox, parseDetections, readTail, scanStates, securitySnapshot } from './qaSecurityLog.mjs';
+import { ANALYSIS, ANALYSIS_TIMEOUT_MS, ANALYSIS_TIMEOUT_TEXT, attemptScope, createScanTracker, defaultSecurityLogs, describeAnalysed, entriesFor, normalizePath, parseAutosandbox, parseDetections, readTail, scanStates, scopeMatch, securitySnapshot, sourcedFiles } from './qaSecurityLog.mjs';
 
 const EXE = 'C:\\QA\\variant\\DS1 Multi Randomizer.exe';
 const OTHER = 'C:\\Other\\tool.exe';
@@ -364,4 +364,142 @@ test('the watching thread: the log is rotated away, or becomes unreadable, while
       if (how === 'rotated') assert.match(stop.summary, /its start line is no longer in the log/u);
     } finally { await watcher.end(); await rm(folder, { recursive: true, force: true }); }
   }
+});
+
+// ---------------------------------------------------------------- the files of an attempt: a Portable launcher, what it unpacks, and nothing else
+
+// A single-file Portable build: the launcher is what is started; it unpacks the application into a folder of the temp folder and starts the main executable there.
+const LAUNCHER = 'C:\\QA\\portable\\DS1-Multi-Randomizer-9.9.9-Portable-x64.exe';
+const TEMP = 'C:\\QA\\temp';
+const UNPACKED = `${TEMP}\\3LvJnGfpzoIaCUJ13n8eBGeOOOo\\DS1 Multi Randomizer.exe`;
+const UNPACKED_HELPER = `${TEMP}\\3LvJnGfpzoIaCUJ13n8eBGeOOOo\\resources\\runtime\\fog\\FogHost.exe`;
+const PRODUCT = ['DS1 Multi Randomizer.exe', 'FogHost.exe', 'DsrDataTool.exe'];
+const PORTABLE = attemptScope({ executable: LAUNCHER, tempFolders: [TEMP, 'c:/qa/TEMP/'], names: PRODUCT });
+// The Portable start of 2026-11-10 as the product's log has it (the times and identifiers are the real ones, on the fixtures' date): the launcher's own analysis ended after 25.7 s, the
+// analysis of the unpacked main executable began 5.5 s later and was never reported finished. The machine stalled.
+const PORTABLE_BEGIN = utc('16:59:53.000');
+const PORTABLE_LOG = [started('16:59:55.696', '3904860054', LAUNCHER), finished('17:00:21.380', '3904860054'), started('17:00:26.917', '4214899032', UNPACKED)];
+const sandboxEntry = (time, file, source) => [`12.12.2026 ${time}\tAutosandbox candidate: ${file}`, `\t[Source: ${source ? `local://*${source}\t\thttps://example.invalid/download?x=1` : ''}]`, `\t[Opened by: ${file}]`, '\t[Reason: 0x00020000]', '\t --> Result: Sandboxing', ''].join('\r\n');
+
+test('THE FILES OF AN ATTEMPT: the started executable, its application folder, and in its temp folder only a file with one of its executable names or one the product names it as the source of', () => {
+  assert.deepEqual(PORTABLE, { executable: normalizePath(LAUNCHER), appFolder: null, tempFolders: ['c:\\qa\\temp'], names: ['ds1-multi-randomizer-9.9.9-portable-x64.exe', 'ds1 multi randomizer.exe', 'foghost.exe', 'dsrdatatool.exe'] });
+  assert.equal(scopeMatch(PORTABLE, LAUNCHER), 'executable');
+  assert.equal(scopeMatch(PORTABLE, UNPACKED), 'temp-name');
+  assert.equal(scopeMatch(PORTABLE, UNPACKED_HELPER), 'temp-name', 'a helper program the unpacked application starts from its own folder');
+  assert.equal(scopeMatch(PORTABLE, 'c:/qa/TEMP/other/ds1 MULTI randomizer.EXE'), 'temp-name', 'without regard to case and slashes');
+  // not the attempt's: another program in the same temp folder, the same name outside the temp folder, a folder that only begins like the temp folder
+  assert.equal(scopeMatch(PORTABLE, `${TEMP}\\nsx1234.tmp\\Setup.exe`), null);
+  assert.equal(scopeMatch(PORTABLE, `${TEMP}\\3AbCdEfGhIjKlMnOpQrStUvWxYz\\Another Application.exe`), null, 'another Portable application that unpacks into the same temp folder');
+  assert.equal(scopeMatch(PORTABLE, 'C:\\Programs\\DS1 Multi Randomizer\\DS1 Multi Randomizer.exe'), null, 'an installed copy started by someone else is not this attempt');
+  assert.equal(scopeMatch(PORTABLE, 'C:\\QA\\temporary\\DS1 Multi Randomizer.exe'), null);
+  assert.equal(scopeMatch(PORTABLE, TEMP), null);
+  // the source line of the product's own log adds a file of another name, inside the temp folder only
+  const renamed = `${TEMP}\\k\\Renamed.exe`;
+  assert.equal(scopeMatch(PORTABLE, renamed, new Set([normalizePath(renamed)])), 'temp-source');
+  assert.equal(scopeMatch(PORTABLE, 'C:\\Elsewhere\\Renamed.exe', new Set([normalizePath('C:\\Elsewhere\\Renamed.exe')])), null, 'a source line never reaches outside the temp folder of the attempt');
+  // an application started from its own folder: everything in that folder, nothing next to it
+  const unpacked = attemptScope({ executable: EXE, appFolder: 'C:\\QA\\variant', tempFolders: [TEMP], names: PRODUCT });
+  assert.equal(scopeMatch(unpacked, 'C:\\QA\\variant\\resources\\runtime\\fog\\FogHost.exe'), 'application-folder');
+  assert.equal(scopeMatch(unpacked, 'C:\\QA\\variant-2\\DS1 Multi Randomizer.exe'), null);
+  assert.equal(scopeMatch(unpacked, EXE), 'executable');
+  // a bare path is the scope of that one file, as before
+  assert.equal(scopeMatch(LAUNCHER, UNPACKED), null);
+  assert.equal(scopeMatch(LAUNCHER, LAUNCHER), 'executable');
+  // a temp folder that is a drive root (or nothing) is no temp folder: it would make the whole disk the attempt's
+  assert.deepEqual(attemptScope({ executable: LAUNCHER, tempFolders: ['C:\\', 'C:', '', 'relative\\temp'], names: PRODUCT }).tempFolders, []);
+  assert.equal(scopeMatch(attemptScope({ executable: LAUNCHER, tempFolders: ['C:\\'], names: PRODUCT }), 'C:\\Anything\\DS1 Multi Randomizer.exe'), null);
+});
+
+test('THE PORTABLE GAP, on the start of 2026-11-10 as it happened: the launcher\'s analysis COMPLETED, the analysis of the unpacked main executable never did; the launcher\'s path alone sees a healthy start', () => {
+  const parsed = parseDetections(PORTABLE_LOG.join('\n'));
+  const at = utc('17:02:00.000');
+  assert.deepEqual(states(scanStates(parsed, LAUNCHER, PORTABLE_BEGIN, at)), ['COMPLETED'], 'what the detector saw before: one finished scan, no signal');
+  const seen = scanStates(parsed, PORTABLE, PORTABLE_BEGIN, at);
+  assert.deepEqual(seen.map((item) => [item.id, item.state, item.match ?? 'executable']), [['3904860054', 'COMPLETED', 'executable'], ['4214899032', 'TIMEOUT', 'temp-name']]);
+  assert.equal(seen[1].file, UNPACKED);
+  assert.equal(seen[0].file, undefined, 'the record of the started executable itself is unchanged');
+  // second by second: PENDING until 90 s after the unpacked executable's own scan began (17:01:56.917), then TIMEOUT
+  const stateAt = (text) => scanStates(parseDetections(logAt(PORTABLE_LOG, utc(text))), PORTABLE, PORTABLE_BEGIN, utc(text)).map((item) => item.state);
+  assert.deepEqual([stateAt('16:59:54.000'), stateAt('17:00:00.000'), stateAt('17:00:22.000'), stateAt('17:00:27.000'), stateAt('17:01:56.000'), stateAt('17:01:57.000')], [[], ['PENDING'], ['COMPLETED'], ['COMPLETED', 'PENDING'], ['COMPLETED', 'PENDING'], ['COMPLETED', 'TIMEOUT']]);
+  assert.equal(describeAnalysed(seen[1]), '"DS1 Multi Randomizer.exe" in the temp folder of the attempt (unpacked from, or started by, the executable under test)');
+  assert.equal(describeAnalysed(seen[0]), 'the executable under test');
+});
+
+test('NOT WIDER THAN THE ATTEMPT: programs of other names analysed in the same temp folder at the same time, and the same product started elsewhere or earlier, give no analysis of this attempt', () => {
+  const log = [
+    started('16:59:40.000', '1', UNPACKED),                                                   // before the attempt began: an earlier start
+    started('16:59:56.000', '2', `${TEMP}\\is-ABC12.tmp\\SomeInstaller.exe`),              // never finished, another program
+    started('16:59:57.000', '3', `${TEMP}\\3AbCdEfGhIjKlMnOpQrStUvWxYz\\Another Application.exe`),
+    started('16:59:58.000', '4', 'C:\\Programs\\DS1 Multi Randomizer\\DS1 Multi Randomizer.exe'),
+    started('16:59:59.000', '5', 'C:\\Windows\\System32\\tool.exe'),
+  ].join('\n');
+  assert.deepEqual(scanStates(parseDetections(log), PORTABLE, PORTABLE_BEGIN, utc('17:10:00.000')), []);
+  const snapshot = securitySnapshot({ logs: { autosandbox: 'a', detections: 'd' }, executable: LAUNCHER, scope: PORTABLE, sinceMs: PORTABLE_BEGIN, nowMs: utc('17:10:00.000'), read: (file) => (file === 'd' ? { ok: true, text: log } : { ok: true, text: '' }) });
+  assert.deepEqual([snapshot.available, snapshot.scans.started, snapshot.scans.timeout, snapshot.scans.pending], [true, 0, [], []]);
+});
+
+test('THE SOURCE LINE of the automatic-sandbox log: a file the product says came from the started executable is the attempt\'s, in the temp folder only; an empty or another source adds nothing', () => {
+  const renamed = `${TEMP}\\k1\\Renamed Main.exe`;
+  const foreign = `${TEMP}\\k2\\Foreign.exe`;
+  const local = (h, m, sec) => new Date(2026, 11, 12, h, m, sec).getTime();
+  const sandbox = [sandboxEntry('10:00:05', renamed, LAUNCHER), sandboxEntry('10:00:06', foreign, 'C:\\Downloads\\Another-Portable.exe'), sandboxEntry('10:00:07', `${TEMP}\\k3\\Unknown.exe`, null), sandboxEntry('09:00:00', `${TEMP}\\k4\\Old.exe`, LAUNCHER), sandboxEntry('10:00:08', 'C:\\Elsewhere\\Copy.exe', LAUNCHER)].join('\r\n');
+  const entries = parseAutosandbox(sandbox);
+  assert.deepEqual(entries.map((item) => item.source ?? null), [LAUNCHER, 'C:\\Downloads\\Another-Portable.exe', null, LAUNCHER, LAUNCHER], 'the path up to the tab; an empty source is no source');
+  assert.equal(entries[0].result, 'Sandboxing', 'the result line is still read');
+  const since = local(10, 0, 0);
+  assert.deepEqual([...sourcedFiles(entries, PORTABLE, since)].sort(), [normalizePath('C:\\Elsewhere\\Copy.exe'), normalizePath(renamed)], 'since the attempt began; whether a file is in the temp folder is the scope\'s question');
+  // the detection log has UTC, the automatic-sandbox log local time: each fixture is written in its own, around the same moment
+  const base = since;
+  const log = [started(base + 5_000, '11', renamed), started(base + 6_000, '12', foreign), started(base + 7_000, '13', `${TEMP}\\k3\\Unknown.exe`), started(base + 8_000, '14', 'C:\\Elsewhere\\Copy.exe')].join('\n');
+  const read = (file) => (file === 'd' ? { ok: true, text: log } : { ok: true, text: sandbox });
+  const snapshot = securitySnapshot({ logs: { autosandbox: 'a', detections: 'd' }, executable: LAUNCHER, scope: PORTABLE, sinceMs: base, nowMs: base + 200_000, read });
+  assert.deepEqual(snapshot.scans.timeout.map((item) => [item.id, item.match, item.file]), [['11', 'temp-source', renamed]]);
+  assert.equal(snapshot.autosandbox.entries, 1, 'the context counts the attempt\'s entries only');
+  assert.match(describeAnalysed(snapshot.scans.timeout[0]), /"Renamed Main\.exe" in the temp folder of the attempt \(the product names the started executable as its source\)/u);
+  // without the automatic-sandbox log the name rule still works and the source rule adds nothing: no more, no less
+  const blind = securitySnapshot({ logs: { autosandbox: 'a', detections: 'd' }, executable: LAUNCHER, scope: PORTABLE, sinceMs: base, nowMs: base + 200_000, read: (file) => (file === 'd' ? { ok: true, text: log } : { ok: false, text: '', reason: 'EBUSY' }) });
+  assert.deepEqual([blind.available, blind.scans.started], [true, 0]);
+});
+
+test('the watching thread\'s memory with a scope: the unpacked executable runs into TIMEOUT on its own clock, and a file once named as coming from the launcher stays the attempt\'s when that entry has left the log', () => {
+  const tracker = createScanTracker({ executable: LAUNCHER, scope: PORTABLE, sinceMs: PORTABLE_BEGIN });
+  const look = (text) => tracker.observe(parseDetections(logAt(PORTABLE_LOG, utc(text))), utc(text)).map((item) => `${item.id}:${item.state}`);
+  assert.deepEqual(look('17:00:10.000'), ['3904860054:PENDING']);
+  assert.deepEqual(look('17:00:30.000'), ['3904860054:COMPLETED', '4214899032:PENDING']);
+  assert.deepEqual(look('17:01:57.000'), ['3904860054:COMPLETED', '4214899032:TIMEOUT']);
+  const renamed = `${TEMP}\\k1\\Renamed Main.exe`;
+  const other = createScanTracker({ executable: LAUNCHER, scope: PORTABLE, sinceMs: PORTABLE_BEGIN });
+  const log = parseDetections(started('17:00:00.000', '21', renamed));
+  assert.deepEqual(other.observe(log, utc('17:00:01.000')), [], 'not the attempt\'s while nothing says so');
+  assert.deepEqual(other.observe(log, utc('17:00:03.000'), new Set([normalizePath(renamed)])).map((item) => [item.id, item.state, item.match]), [['21', 'PENDING', 'temp-source']]);
+  assert.deepEqual(other.observe(log, utc('17:01:31.000'), new Set()).map((item) => [item.id, item.state]), [['21', 'TIMEOUT']], 'the clock is the scan\'s own start, and the source entry need not be read again');
+});
+
+test('the watching thread on files, a Portable attempt: the launcher\'s scan ends, the unpacked executable\'s does not: the STOP file names that file and the rule; another program in the temp folder stops nothing', async () => {
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-secwatch-'));
+  const began = Date.now();
+  const flag = new SharedArrayBuffer(8);
+  const view = new Int32Array(flag);
+  const file = path.join(folder, 'detections.log');
+  const sandboxFile = path.join(folder, 'autosandbox.log');
+  const stopFile = path.join(folder, 'LAUNCH-STOP.json');
+  const watchFile = path.join(folder, 'watch.jsonl');
+  await writeFile(file, `${[started(began + 10, '1', LAUNCHER), finished(began + 30, '1'), started(began + 40, '2', `${TEMP}\\is-ABC12.tmp\\SomeInstaller.exe`)].join('\r\n')}\r\n`);
+  const worker = new Worker(new URL('./qaSecurityWatch.mjs', import.meta.url), { workerData: { file, sandboxFile, executable: LAUNCHER, scope: PORTABLE, sinceMs: began, stopFile, launchId: 'L-PORTABLE', flag, intervalMs: 40, watchFile, timeoutMs: 600 } });
+  const exited = new Promise((resolve) => { worker.once('exit', resolve); });
+  const until = async (condition, ms = 5_000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await condition()) return true; await new Promise((resolve) => setTimeout(resolve, 20)); } return condition(); };
+  try {
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    assert.equal(Atomics.load(view, 0), 0, 'the other program\'s scan is far past the limit and is not this attempt\'s: no signal');
+    await assert.rejects(readFile(stopFile, 'utf8'), /ENOENT/u);
+    await appendFile(file, `${started(Date.now(), '3', UNPACKED)}\r\n`);
+    assert.equal(await until(() => Atomics.load(view, 0) === 1), true, 'the unpacked main executable\'s scan has no end: the signal');
+    await exited;
+    const stop = JSON.parse(await readFile(stopFile, 'utf8'));
+    assert.equal(stop.class, 'SECURITY_SANDBOX_SIGNAL');
+    assert.match(stop.summary, /its analysis of "DS1 Multi Randomizer\.exe" in the temp folder of the attempt \(unpacked from, or started by, the executable under test\) within 1 s: scan 3,/u);
+    const seen = (await readFile(watchFile, 'utf8')).split('\n').filter(Boolean).map((text) => JSON.parse(text));
+    assert.deepEqual(seen.at(-1).analyses.map((item) => [item.id, item.state, item.match ?? 'executable']), [['1', 'COMPLETED', 'executable'], ['3', 'TIMEOUT', 'temp-name']]);
+    assert.equal(seen.some((entry) => entry.analyses.some((item) => item.id === '2')), false);
+  } finally { Atomics.store(view, 1, 1); Atomics.notify(view, 1); await exited; await rm(folder, { recursive: true, force: true }); }
 });

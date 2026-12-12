@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { listIncidents, openIncident } from './qaIncidents.mjs';
-import { ANALYSIS_TIMEOUT_MS, ANALYSIS_TIMEOUT_TEXT, defaultSecurityLogs, securitySnapshot } from './qaSecurityLog.mjs';
+import { ANALYSIS_TIMEOUT_MS, ANALYSIS_TIMEOUT_TEXT, attemptScope, defaultSecurityLogs, describeAnalysed, securitySnapshot } from './qaSecurityLog.mjs';
 
 /** The least time between the complete end of one attempt and the start of the next. A constant: there is no parameter, option or environment variable that changes it. */
 export const MIN_GAP_MS = 90_000;
@@ -38,6 +38,11 @@ export const GATE_FILES = Object.freeze({ ledger: 'launch-ledger.jsonl', state: 
 const STOP_NAMES = new Set([GATE_FILES.stop, 'SYSTEM-STALL-STOP.json']);
 /** The arguments the gate sets itself; a driver that passes one of them is refused (it would pick a port, a log file or a data folder behind the gate's back). */
 const OWNED_ARGUMENTS = /^--(remote-debugging-port|user-data-dir|log-file|enable-logging)(=|$)/u;
+/**
+ * The executables the packaged product consists of: its main executable and the helper programs it starts. A single-file Portable build unpacks them into a folder of the temp folder and starts
+ * them there, so an analysis of one of these names inside the temp folder of an attempt is an analysis of that attempt (qaSecurityLog.mjs, "WHICH FILES BELONG TO AN ATTEMPT").
+ */
+export const PRODUCT_EXECUTABLES = Object.freeze(['DS1 Multi Randomizer.exe', 'FogHost.exe', 'DsrDataTool.exe']);
 /** Outcome classes that are a suspicion about the machine, not about the application: they also write the STOP file. */
 const SYSTEM_LEVEL = new Set(['SUSPECTED_SYSTEM_STALL', 'SUSPECTED_PROCESS_START_STALL', 'SECURITY_SANDBOX_SIGNAL']);
 
@@ -151,7 +156,7 @@ function stopMarkersIn(stateFolder) {
 /**
  * A gate over explicit folders and injectable time, hashing, spawning and log reading. For tests. The tools use `productionLaunchGate()`, which takes no argument at all.
  */
-export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), spawnProcess = spawnDetachedProcess, hashFile = sha256File, securityLogs = defaultSecurityLogs(), readSecurity = securitySnapshot, watch = true, report = () => {} }) {
+export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), spawnProcess = spawnDetachedProcess, hashFile = sha256File, securityLogs = defaultSecurityLogs(), readSecurity = securitySnapshot, watch = true, report = () => {}, productExecutables = [] }) {
   if (!stateFolder || !incidentsFolder) throw new Error('a launch gate needs its state folder and the incidents folder (there is no default: a gate that can be pointed elsewhere by an omitted argument is no gate)');
   const files = { ledger: path.join(stateFolder, GATE_FILES.ledger), state: path.join(stateFolder, GATE_FILES.state), mutex: path.join(stateFolder, GATE_FILES.mutex), stop: path.join(stateFolder, GATE_FILES.stop) };
   const watchers = new Map();
@@ -198,20 +203,20 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
     const previous = readLedger().attempts.filter((attempt) => attempt.spawned && attempt.begin).at(-1);
     if (!previous) return null;
     if ((await listIncidents(incidentsFolder)).some((entry) => entry.status === 'resolved' && namedBy(entry).includes(previous.id))) return null;
-    const snapshot = readSecurity({ logs: securityLogs, executable: previous.begin.executable, sinceMs: Date.parse(previous.begin.at), nowMs: clock() });
+    const snapshot = readSecurity({ logs: securityLogs, executable: previous.begin.executable, scope: previous.begin.scan ?? null, sinceMs: Date.parse(previous.begin.at), nowMs: clock() });
     if (!snapshot.available) return null;
     const problems = [];
     const late = snapshot.scans.timeout ?? [];
     const custody = late.length > 0;
-    if (custody) problems.push(`the security product never reported the end of its analysis of attempt ${previous.id} (state TIMEOUT): scan ${late.map((entry) => entry.id).join(', ')}, started ${late[0].at}, has no "finished" entry in its detection log`);
+    if (custody) problems.push(`the security product never reported the end of its analysis of attempt ${previous.id} (state TIMEOUT): scan ${late.map((entry) => entry.id).join(', ')} of ${describeAnalysed(late[0])}, started ${late[0].at}, has no "finished" entry in its detection log`);
     if (!custody && (snapshot.scans.pending?.length ?? 0) > 0) problems.push(`the security product's analysis of attempt ${previous.id} is still in progress (state PENDING: scan ${snapshot.scans.pending.map((entry) => entry.id).join(', ')})`);
     return problems.length > 0 ? { previous, problems, custody } : null;
   }
-  function startWatch(id, executable, sinceMs, logFolder) {
+  function startWatch(id, executable, scope, sinceMs, logFolder) {
     if (!watch || !securityLogs?.detections) return null;
     try {
       const flag = new SharedArrayBuffer(8);
-      const worker = new Worker(new URL('./qaSecurityWatch.mjs', import.meta.url), { workerData: { file: securityLogs.detections, executable, sinceMs, stopFile: files.stop, launchId: id, flag, intervalMs: WATCH_INTERVAL_MS, watchFile: logFolder ? path.join(logFolder, `${id}-security-watch.jsonl`) : null } });
+      const worker = new Worker(new URL('./qaSecurityWatch.mjs', import.meta.url), { workerData: { file: securityLogs.detections, sandboxFile: securityLogs.autosandbox ?? null, executable, scope, sinceMs, stopFile: files.stop, launchId: id, flag, intervalMs: WATCH_INTERVAL_MS, watchFile: logFolder ? path.join(logFolder, `${id}-security-watch.jsonl`) : null } });
       worker.on('error', () => undefined);
       worker.unref();
       const entry = { view: new Int32Array(flag), worker };
@@ -282,8 +287,11 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
         if (logFolder) mkdirSync(logFolder, { recursive: true });
         const finalArgs = [`--user-data-dir=${userData}`, ...(cdp ? ['--remote-debugging-port=0'] : []), ...(chromiumLog ? ['--enable-logging=file', `--log-file=${chromiumLog}`, '--v=1'] : []), ...args.map(String)];
         const environment = env ?? process.env;
-        append({ r: 'begin', id, at: iso(beganMs), tool, experiment, purpose, driverPid: process.pid, executable, exeSha256: identity.sha256, exeBytes: identity.bytes, args: finalArgs, userData, temp: environment.TEMP ?? environment.TMPDIR ?? null, chromiumLog, cdp: cdp ? 'dynamic' : 'none' });
-        const watcher = startWatch(id, executable, beganMs, logFolder);
+        // The files of this attempt, for the detector: the executable, its application folder when it is started from one, and what is unpacked into the temp folder it is started with
+        // under one of the attempt's executable names. A driver cannot widen or narrow this: it is derived from what is started and from the product's own list.
+        const scan = attemptScope({ executable, appFolder: existsSync(path.join(path.dirname(executable), 'resources')) ? path.dirname(executable) : null, tempFolders: [environment.TMP, environment.TEMP].filter(Boolean), names: productExecutables });
+        append({ r: 'begin', id, at: iso(beganMs), tool, experiment, purpose, driverPid: process.pid, executable, exeSha256: identity.sha256, exeBytes: identity.bytes, args: finalArgs, userData, temp: environment.TEMP ?? environment.TMPDIR ?? null, chromiumLog, cdp: cdp ? 'dynamic' : 'none', scan });
+        const watcher = startWatch(id, executable, scan, beganMs, logFolder);
         const callBeganMs = clock();
         let child;
         try { child = spawnProcess(executable, finalArgs, env); }
@@ -292,7 +300,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
         if (!Number.isInteger(child.pid)) { stopWatch(id); append({ r: 'spawn-failed', id, at: iso(clock()), error: 'the process was not created (no process id)' }); throw new Error(`the application could not be started: ${executable}`); }
         append({ r: 'spawned', id, at: iso(clock()), pid: child.pid, launchCallMs });
         return {
-          id, pid: child.pid, executable, userData, chromiumLog, experiment, tool, launchCallMs, launchBeganAtMs: callBeganMs,
+          id, pid: child.pid, executable, scan, userData, chromiumLog, experiment, tool, launchCallMs, launchBeganAtMs: callBeganMs,
           exited: child.exited, exitCode: child.exitCode, unref: child.unref,
           /** The debugging port the application was given, or null while Chromium has not written it yet. */
           cdpPort: () => (cdp ? readDevToolsPort(userData) : null),
@@ -315,7 +323,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
     async conclude(attempt, { complete, outcome, summary = '', details = {}, incident = null, leftRunning = [] } = {}) {
       const watched = stopWatch(attempt.id);
       const sinceMs = attempt.launchBeganAtMs ?? clock();
-      let security = readSecurity({ logs: securityLogs, executable: attempt.executable, sinceMs, nowMs: clock() });
+      let security = readSecurity({ logs: securityLogs, executable: attempt.executable, scope: attempt.scan ?? null, sinceMs, nowMs: clock() });
       const reasons = [];
       const timedOut = (snapshot) => snapshot.available && (snapshot.scans.timeout?.length ?? 0) > 0;
       const pending = (snapshot) => snapshot.available && (snapshot.scans.pending?.length ?? 0) > 0;
@@ -325,12 +333,12 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
         // before a next start. An analysis that is not completed in that time has run into TIMEOUT by then.
         for (let waited = 0; waited < SCAN_SETTLE_MS && !custody && pending(security); waited += SCAN_POLL_MS) {
           await sleep(SCAN_POLL_MS);
-          security = readSecurity({ logs: securityLogs, executable: attempt.executable, sinceMs, nowMs: clock() });
+          security = readSecurity({ logs: securityLogs, executable: attempt.executable, scope: attempt.scan ?? null, sinceMs, nowMs: clock() });
           if (!security.available) break;
           custody = custody || timedOut(security);
         }
       }
-      if (custody) reasons.push(`${ANALYSIS_TIMEOUT_TEXT}${timedOut(security) ? `: scan ${security.scans.timeout.map((entry) => entry.id).join(', ')}` : ''}`);
+      if (custody) reasons.push(`${ANALYSIS_TIMEOUT_TEXT}${timedOut(security) ? `: scan ${security.scans.timeout.map((entry) => `${entry.id}${entry.match ? ` of ${describeAnalysed(entry)}` : ''}`).join(', ')}` : ''}`);
       if (!custody && pending(security)) reasons.push(`the security product's analysis of this start was still in progress (state PENDING: scan ${security.scans.pending.map((entry) => entry.id).join(', ')}) when the attempt was concluded`);
       if (complete !== true) reasons.push('the driver did not confirm the complete end of the attempt');
       const completeFinal = reasons.length === 0;
@@ -363,5 +371,5 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
 export function productionLaunchGate() {
   const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
   const stateFolder = path.join(repository, '.workspace', 'final-qa');
-  return createLaunchGate({ stateFolder, incidentsFolder: path.join(stateFolder, 'incidents'), report: (line) => console.log(line) });
+  return createLaunchGate({ stateFolder, incidentsFolder: path.join(stateFolder, 'incidents'), report: (line) => console.log(line), productExecutables: PRODUCT_EXECUTABLES });
 }

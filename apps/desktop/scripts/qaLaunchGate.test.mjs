@@ -8,7 +8,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { listIncidents, resolveIncident } from './qaIncidents.mjs';
-import { GATE_FILES, LaunchRefused, MIN_GAP_MS, SCAN_SETTLE_MS, attemptState, createLaunchGate, evaluateGate, foldLedger, productionLaunchGate, readDevToolsPort, spawnDetachedProcess } from './qaLaunchGate.mjs';
+import { GATE_FILES, LaunchRefused, MIN_GAP_MS, PRODUCT_EXECUTABLES, SCAN_SETTLE_MS, attemptState, createLaunchGate, evaluateGate, foldLedger, productionLaunchGate, readDevToolsPort, spawnDetachedProcess } from './qaLaunchGate.mjs';
+import { normalizePath, securitySnapshot } from './qaSecurityLog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = Date.parse('2026-12-12T10:00:00.000Z');
@@ -394,7 +395,8 @@ test('an analysis of this start in the state TIMEOUT (a scan the product started
     assert.equal(end.outcome, 'SECURITY_SANDBOX_SIGNAL');
     assert.deepEqual(end.security.timeout, [LATE]);
     assert.match(verdict.reasons[0], /did not report the end of its analysis of the executable under test within 90 s \(state TIMEOUT.*\): scan 77$/u);
-    assert.deepEqual(w.securityCalls[0], { logs: { autosandbox: 'unused', detections: 'unused' }, executable: EXE, sinceMs: attempt.launchBeganAtMs, nowMs: w.t }, 'asked about this executable since this start, at the gate\'s own time');
+    assert.deepEqual(w.securityCalls[0], { logs: { autosandbox: 'unused', detections: 'unused' }, executable: EXE, scope: attempt.scan, sinceMs: attempt.launchBeganAtMs, nowMs: w.t }, 'asked about the files of this attempt since this start, at the gate\'s own time');
+    assert.equal(attempt.scan.executable, EXE.replace(/\//gu, '\\').toLowerCase());
     w.t += 86_400_000;
     assert.deepEqual(await refusalCodes(w.launch('b')), ['stop-file', 'open-incident', 'attempt-incomplete']);
   } finally { await w.end(); }
@@ -600,4 +602,117 @@ test('the watcher is given no time limit by the gate: the 90 seconds are a const
   assert.match(reader, /export const ANALYSIS_TIMEOUT_MS = 90_000;/u);
   assert.match(code, /workerData: \{ file: securityLogs\.detections, /u);
   assert.equal(SCAN_SETTLE_MS > 90_000, true, 'the conclusion of an attempt waits at least as long as the detector needs to decide');
+});
+
+// ---------------------------------------------------------------- the files of an attempt: a Portable launcher and what it unpacks (qaSecurityLog.mjs, "WHICH FILES BELONG TO AN ATTEMPT")
+
+const stampUtc = (ms) => new Date(ms).toISOString().replace('T', ' ').replace('Z', '');
+const scanStarted = (ms, id, file) => `[${stampUtc(ms)}] [info   ] [cli_logic  ] [24132:29800] [BF599D: 143] snx scan started '${id}', '${file}'`;
+const scanFinished = (ms, id) => `[${stampUtc(ms)}] [info   ] [cli_logic  ] [24132:29800] [BF599D: 143] snx scan finished (notify) '${id}', '1'`;
+
+/** A gate with the REAL reading of the security logs over a text the test changes, the product's executable names, and a Portable launcher (a file of that name) with a temp folder of its own. */
+async function portableWorld() {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-gate-portable-'));
+  const state = path.join(root, 'state');
+  const w = { root, state, incidents: path.join(state, 'incidents'), t: BASE, detections: '', nextPid: 5000, spawned: [] };
+  w.launcher = path.join(root, 'portable', 'DS1-Multi-Randomizer-9.9.9-Portable-x64.exe');
+  w.temp = path.join(root, 'temp');
+  w.unpacked = path.join(w.temp, '3LvJnGfpzoIaCUJ13n8eBGeOOOo', 'DS1 Multi Randomizer.exe');
+  await mkdir(path.dirname(w.launcher), { recursive: true });
+  await writeFile(w.launcher, 'not a program: only its path is used');
+  const read = (file) => (file === 'detections' ? { ok: true, text: w.detections } : { ok: true, text: '' });
+  w.gate = createLaunchGate({
+    stateFolder: state, incidentsFolder: w.incidents, clock: () => w.t, sleep: async (ms) => { w.t += ms; }, hashFile: async () => ({ sha256: 'b'.repeat(64), bytes: 99 }),
+    spawnProcess: (command, args, env) => { const child = { pid: w.nextPid++, exited: new Promise(() => {}), exitCode: () => null, unref() {} }; w.spawned.push({ command, env }); return child; },
+    securityLogs: { autosandbox: 'autosandbox', detections: 'detections' }, readSecurity: (query) => securitySnapshot({ ...query, read }), watch: false, productExecutables: PRODUCT_EXECUTABLES,
+  });
+  w.launch = (name, extra = {}) => w.gate.launch({ tool: 'test-tool', executable: w.launcher, userData: path.join(root, 'userdata', name), env: { TEMP: w.temp, TMP: w.temp }, ...extra });
+  w.ledger = async () => foldLedger(await readFile(w.gate.files.ledger, 'utf8'));
+  w.end = () => rm(root, { recursive: true, force: true });
+  return w;
+}
+
+test('THE FILES OF AN ATTEMPT are derived by the gate and written on the ledger before the process exists: the executable, its temp folder, the product\'s executable names; an application folder only when the executable is started from one', async () => {
+  const w = await portableWorld();
+  try {
+    const attempt = await w.launch('a');
+    const expected = { executable: normalizePath(w.launcher), appFolder: null, tempFolders: [normalizePath(w.temp)], names: ['ds1-multi-randomizer-9.9.9-portable-x64.exe', 'ds1 multi randomizer.exe', 'foghost.exe', 'dsrdatatool.exe'] };
+    assert.deepEqual(attempt.scan, expected);
+    assert.deepEqual((await w.ledger()).attempts[0].begin.scan, expected);
+    assert.deepEqual(w.spawned[0].env, { TEMP: w.temp, TMP: w.temp }, 'the temp folder on record is the one the process was started with');
+    await w.gate.conclude(attempt, { complete: true, outcome: 'PASSED' });
+    // an unpacked application: the folder of the executable is the application's own when "resources" is next to it
+    const app = path.join(w.root, 'variant');
+    await mkdir(path.join(app, 'resources'), { recursive: true });
+    await writeFile(path.join(app, 'DS1 Multi Randomizer.exe'), 'x');
+    w.t += MIN_GAP_MS;
+    const unpacked = await w.gate.launch({ tool: 'test-tool', executable: path.join(app, 'DS1 Multi Randomizer.exe'), userData: path.join(w.root, 'userdata', 'b'), env: { TEMP: w.temp } });
+    assert.equal(unpacked.scan.appFolder, normalizePath(app));
+    assert.deepEqual(unpacked.scan.names, ['ds1 multi randomizer.exe', 'foghost.exe', 'dsrdatatool.exe']);
+  } finally { await w.end(); }
+});
+
+test('A PORTABLE ATTEMPT whose launcher was analysed and released, and whose unpacked main executable was never reported finished: SECURITY_SANDBOX_SIGNAL, the STOP file, and the record names the file', async () => {
+  const w = await portableWorld();
+  try {
+    const attempt = await w.launch('a');
+    const began = w.t;
+    w.detections = [scanStarted(began + 2_000, '3904860054', w.launcher), scanFinished(began + 27_700, '3904860054'), scanStarted(began + 33_200, '4214899032', w.unpacked), scanStarted(began + 34_000, '77', path.join(w.temp, 'is-X1.tmp', 'SomeInstaller.exe'))].join('\r\n');
+    w.t = began + 40_000;
+    // what following the launcher's path alone says at the end of the wait: a finished scan and nothing else
+    assert.deepEqual(securitySnapshot({ logs: { autosandbox: 'a', detections: 'd' }, executable: w.launcher, sinceMs: began, nowMs: began + 200_000, read: () => ({ ok: true, text: w.detections }) }).scans.analyses.map((item) => item.state), ['COMPLETED']);
+    const verdict = await w.gate.conclude(attempt, { complete: true, outcome: 'PASSED', summary: 'the driver saw nothing wrong' });
+    assert.deepEqual([verdict.complete, verdict.custody, verdict.outcome], [false, true, 'SECURITY_SANDBOX_SIGNAL']);
+    assert.ok(w.t >= began + 33_200 + 90_000, 'the conclusion waited until the unpacked executable\'s own 90 seconds were over');
+    assert.match(verdict.reasons[0], /: scan 4214899032 of "DS1 Multi Randomizer\.exe" in the temp folder of the attempt \(unpacked from, or started by, the executable under test\)$/u);
+    assert.equal(JSON.parse(await readFile(w.gate.files.stop, 'utf8')).class, 'SECURITY_SANDBOX_SIGNAL');
+    const end = (await w.ledger()).attempts[0].end;
+    assert.deepEqual(end.security.analyses.map((item) => [item.id, item.state, item.match ?? 'executable']), [['3904860054', 'COMPLETED', 'executable'], ['4214899032', 'TIMEOUT', 'temp-name']], 'the other program in the temp folder is not on the record of this attempt');
+    assert.deepEqual(await refusalCodes(w.launch('b')), ['stop-file', 'open-incident', 'attempt-incomplete']);
+  } finally { await w.end(); }
+});
+
+test('BEFORE the next start the files of the PREVIOUS attempt are read from the ledger: an unpacked executable whose scan appeared after the conclusion and never ended refuses the start; a ledger record without them is read by its path, as before', async () => {
+  const w = await portableWorld();
+  try {
+    const attempt = await w.launch('a');
+    const began = w.t;
+    w.t += 30_000;
+    assert.equal((await w.gate.conclude(attempt, { complete: true, outcome: 'PASSED' })).complete, true, 'nothing in the log yet');
+    w.detections = scanStarted(began + 31_000, '555', w.unpacked);
+    w.t += MIN_GAP_MS + 60_000;
+    let refused = null;
+    try { await w.launch('b'); } catch (error) { refused = error; }
+    assert.equal(refused?.name, 'LaunchRefused');
+    assert.deepEqual(refused.refusals.map((entry) => entry.code), ['security-log']);
+    assert.match(refused.refusals[0].text, /scan 555 of "DS1 Multi Randomizer\.exe" in the temp folder of the attempt/u);
+    assert.equal(existsSync(w.gate.files.stop), true);
+  } finally { await w.end(); }
+  // a ledger written before attempts had their files on record
+  const old = await world({ security: (query) => { old.query = query; return QUIET; } });
+  try {
+    await mkdir(old.state, { recursive: true });
+    await writeFile(old.gate.files.ledger, [{ r: 'begin', id: 'L-OLD', at: new Date(BASE - 600_000).toISOString(), tool: 't', executable: EXE, userData: old.userData('old') }, { r: 'spawned', id: 'L-OLD', at: new Date(BASE - 599_000).toISOString(), pid: 1 }, { r: 'end', id: 'L-OLD', at: new Date(BASE - 500_000).toISOString(), complete: true, outcome: 'PASSED' }].map((record) => JSON.stringify(record)).join('\n') + '\n');
+    await old.launch('new');
+    assert.deepEqual([old.query.executable, old.query.scope], [EXE, null]);
+  } finally { await old.end(); }
+});
+
+test('the product\'s executable names are the ones the packaging produces, the tools\' gate always uses them, and no driver can give an attempt other files to watch', async () => {
+  const repository = path.resolve(here, '..', '..', '..');
+  const productName = /^productName:\s*(.+)$/mu.exec(await readFile(path.join(here, '..', 'electron-builder.yml'), 'utf8'))[1].trim();
+  assert.equal(PRODUCT_EXECUTABLES[0], `${productName}.exe`);
+  const policy = await readFile(path.join(repository, 'tools', 'release', 'release-policy.json'), 'utf8');
+  for (const name of PRODUCT_EXECUTABLES.slice(1)) assert.ok(policy.includes(name), `${name} is a file of the package`);
+  assert.equal(Object.isFrozen(PRODUCT_EXECUTABLES), true);
+  const source = await readFile(path.join(here, 'qaLaunchGate.mjs'), 'utf8');
+  assert.match(source, /report: \(line\) => console\.log\(line\), productExecutables: PRODUCT_EXECUTABLES \}\);/u);
+  assert.match(source, /const \{ tool, executable, userData, experiment = null, purpose = null, args = \[\], cdp = true, logFolder = null, reuseUserData = false, env = undefined \} = request \?\? \{\};/u, 'a launch request has no field for the files to watch');
+  assert.match(source, /workerData: \{ file: securityLogs\.detections, sandboxFile: securityLogs\.autosandbox \?\? null, executable, scope, sinceMs,/u, 'the watching thread gets the same files');
+  const w = await portableWorld();
+  try {
+    const attempt = await w.launch('a', { scan: { executable: 'c:\\elsewhere\\x.exe', tempFolders: [], names: [] }, scope: null, names: ['x.exe'] });
+    assert.equal(attempt.scan.executable, normalizePath(w.launcher), 'what a driver passes is ignored');
+    assert.equal(attempt.scan.names.includes('x.exe'), false);
+  } finally { await w.end(); }
 });
