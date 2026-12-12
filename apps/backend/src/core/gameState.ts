@@ -3,6 +3,9 @@ import { createHash, randomBytes } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import type { GameFilesRecreate, GameFilesReport, GameRecognition, SnapshotIntegrity, SnapshotProvenance, SnapshotTrust } from '@ds1tr/contracts';
+import { readSteamBuildInfo } from './gameDiscovery.js';
+import { matchInstallation, type GameReference, type ObservedGame, type RecognitionResult, type SteamBuildInfo } from './gameReference.js';
 import { validateInstallation } from './installation.js';
 
 /**
@@ -36,6 +39,41 @@ export interface PristineSnapshot {
   provenance: { legacyArtifactsChecked: true; referenceHashesVerified: boolean };
 }
 
+/**
+ * Where a snapshot comes from (docs/GAME_REFERENCE.md). Stored beside `snapshot.json`, never inside it: `snapshot.json` and the
+ * `snapshotId` derived from its content stay exactly as before 1.2.0. A missing or inconsistent record means "unverified".
+ */
+export interface SnapshotProvenanceRecord {
+  schemaVersion: 1;
+  snapshotId: string;
+  level: 'reference' | 'user-confirmed';
+  referenceId: string | null;
+  createdAt: string;
+  /** When the person confirmed the files (level `user-confirmed`). */
+  confirmedAt: string | null;
+  appVersion: string | null;
+  /** What the installation was recognized as when the snapshot was made. */
+  recognition: GameRecognition;
+  /** Steam Build ID at that time (auxiliary). */
+  buildId: string | null;
+  /** The Steam depot manifests that were installed then; a later difference means the game was updated. */
+  steamDepots: Record<string, string>;
+}
+
+/** The durable record of a snapshot replacement in progress (`txn.json`); it is how an interrupted replacement is completed or undone. */
+interface SnapshotTransaction {
+  schemaVersion: 1;
+  id: string;
+  /** `building`: only the candidate exists, nothing was replaced (undone on recovery). `swapping`: committed, completed on recovery. */
+  phase: 'building' | 'swapping';
+  /** Swap steps already completed. */
+  step: number;
+  oldSnapshotId: string | null;
+  newSnapshotId: string | null;
+  /** The stale activation journal is retired together with the swap and the history is updated. */
+  retiredActivation: boolean;
+}
+
 export interface ActivationJournal {
   schemaVersion: 1;
   status: 'activating' | 'active';
@@ -62,6 +100,24 @@ export interface GameStateReport {
   snapshotId: string | null;
   activePackage: string | null;
   problems: string[];
+  snapshotTrust?: SnapshotTrust;
+  snapshotProblem?: string;
+}
+
+/** What the person has decided when a restore point is saved. */
+export interface RestorePointOptions {
+  /** The person's own confirmation that the files are original (needed only when the files cannot be verified against a known original). */
+  userConfirmed?: boolean;
+}
+
+interface StatePaths {
+  root: string; snapshot: string; pristine: string; journal: string; lock: string; provenance: string; txn: string;
+  candidate: string; snapshotNext: string; provenanceNext: string; archive: string;
+}
+
+/** A deliberate refusal inside the snapshot transaction (the candidate is discarded, nothing is replaced). */
+class Refusal extends Error {
+  constructor(readonly result: { ok: false; code: string; message: string; problems: string[] }) { super(result.message); }
 }
 
 export type AuthorityResult<T = object> =
@@ -73,11 +129,24 @@ export interface GameStateAuthorityOptions {
   stateRoot: string;
   isGameRunning?: () => Promise<boolean>;
   /**
-   * Optional verification against known vanilla hashes. Returns problems.
-   * Without it a snapshot only proves the absence of known legacy artifacts.
+   * Optional verification against known vanilla hashes. Returns problems. Superseded by `references`; kept for the isolated tests and tools that bring their own.
    */
   verifyReferenceHashes?: (files: SnapshotFile[], executable: SnapshotFile) => Promise<string[]>;
-  /** Injectable for fault tests; must behave like `fs.copyFile`. */
+  /**
+   * The bundled references of known original builds (docs/GAME_REFERENCE.md). When given, the trust rules apply: a snapshot is made
+   * automatically only from files that equal a reference, anything else needs the person's confirmation, a known build whose files
+   * differ is refused, and an unverified or mismatching snapshot blocks Generate and Apply. When omitted (isolated tests and QA
+   * tools that manage their own data) the snapshot is made as before and no trust gate applies. The application always passes it.
+   */
+  references?: readonly GameReference[];
+  /** Steam's local view of the installed build (Build ID, depot manifests). Defaults to reading the local app manifest; never online. */
+  readSteamInfo?: (gamePath: string) => Promise<SteamBuildInfo | null>;
+  /** Recorded with a new snapshot. */
+  appVersion?: string;
+  /** Called when a stale activation journal was retired with a snapshot replacement (the history must stop showing that world as applied). Idempotent. */
+  onActivationRetired?: () => Promise<void>;
+  /** Injectable for fault tests; must behave like `fs.rename`. */
+  rename?: (from: string, to: string) => Promise<void>;  /** Injectable for fault tests; must behave like `fs.copyFile`. */
   copyFile?: (from: string, to: string) => Promise<void>;
 }
 
@@ -85,11 +154,21 @@ interface GameInspection {
   report: GameStateReport;
   snapshot: PristineSnapshot | null;
   journal: ActivationJournal | null;
+  trust: TrustEvaluation | null;
   /** Lower-cased snapshot path -> current game SHA-256 (null when missing). */
   current: Map<string, string | null>;
 }
 
 const maxListed = 20;
+
+/** The trust of a snapshot plus the reference it equals (internal: the report carries only `SnapshotTrust`). */
+interface TrustEvaluation {
+  trust: SnapshotTrust;
+  reference: GameReference | null;
+  provenance: SnapshotProvenanceRecord | null;
+  /** Unverified or mismatching: Generate and Apply are closed. */
+  blocked: boolean;
+}
 
 async function sha256File(file: string): Promise<string> {
   return createHash('sha256').update(await readFile(file)).digest('hex');
@@ -149,6 +228,24 @@ async function readJson<T>(file: string): Promise<T | null> {
   }
 }
 
+/** Steam's installed depot manifests differ from the ones a snapshot was made for: the game was updated. */
+function depotsChanged(known: Record<string, string>, steam: SteamBuildInfo): boolean {
+  return Object.entries(known).some(([depot, manifest]) => steam.depots[depot] !== undefined && steam.depots[depot] !== manifest);
+}
+
+/** Plain lines for the person: what is different from the closest known original. */
+function describeDeviation(found: RecognitionResult): string[] {
+  const lines: string[] = [];
+  if (found.recognition === 'partial') lines.push(`The game data equals a known original but ${executableName} is not a known one.`);
+  else if (found.recognition === 'new-build') lines.push('Steam reports a build of the game that this application does not know.');
+  else if (found.recognition === 'unknown') lines.push('This version of the game is not known to this application.');
+  else if (!found.exeMatches) lines.push(`${executableName} differs from the known original.`);
+  for (const file of found.differing) lines.push(`Changed file: ${file}`);
+  for (const file of found.missing) lines.push(`Missing file: ${file}`);
+  for (const file of found.extra) lines.push(`Extra file: ${file}`);
+  return lines;
+}
+
 function isLegacyArtifact(relative: string): boolean {
   return /\.bak$/i.test(relative);
 }
@@ -187,12 +284,22 @@ export class GameStateAuthority {
   private readonly isGameRunning: () => Promise<boolean>;
   private readonly verifyReferenceHashes?: GameStateAuthorityOptions['verifyReferenceHashes'];
   private readonly copy: (from: string, to: string) => Promise<void>;
+  private readonly references: readonly GameReference[] | undefined;
+  private readonly readSteamInfo: (gamePath: string) => Promise<SteamBuildInfo | null>;
+  private readonly appVersion: string | null;
+  private readonly onActivationRetired: (() => Promise<void>) | undefined;
+  private readonly renameFile: (from: string, to: string) => Promise<void>;
 
   constructor(options: GameStateAuthorityOptions) {
     this.stateRoot = path.resolve(options.stateRoot);
     this.isGameRunning = options.isGameRunning ?? defaultIsGameRunning;
     this.verifyReferenceHashes = options.verifyReferenceHashes;
     this.copy = options.copyFile ?? ((from, to) => copyFile(from, to));
+    this.references = options.references;
+    this.readSteamInfo = options.readSteamInfo ?? ((gamePath) => readSteamBuildInfo(gamePath));
+    this.appVersion = options.appVersion ?? null;
+    this.onActivationRetired = options.onActivationRetired;
+    this.renameFile = options.rename ?? ((from, to) => rename(from, to));
   }
 
   /** Per-installation state directory, keyed by the normalized game path. */
@@ -201,7 +308,7 @@ export class GameStateAuthority {
     return path.join(this.stateRoot, 'installs', id);
   }
 
-  private paths(gamePath: string) {
+  private paths(gamePath: string): StatePaths {
     const root = this.installDirectory(gamePath);
     return {
       root,
@@ -209,6 +316,12 @@ export class GameStateAuthority {
       pristine: path.join(root, 'pristine'),
       journal: path.join(root, 'activation.json'),
       lock: path.join(root, 'lock'),
+      provenance: path.join(root, 'provenance.json'),
+      txn: path.join(root, 'txn.json'),
+      candidate: path.join(root, 'pristine.new'),
+      snapshotNext: path.join(root, 'snapshot.next.json'),
+      provenanceNext: path.join(root, 'provenance.next.json'),
+      archive: path.join(root, 'archive', 'previous'),
     };
   }
 
@@ -240,20 +353,31 @@ export class GameStateAuthority {
     const installation = await validateInstallation(root);
     if (!installation.valid) {
       report.problems = installation.problems;
-      return { report, snapshot: null, journal: null, current };
+      return { report, snapshot: null, journal: null, trust: null, current };
     }
+    if (await exists(paths.txn)) report.snapshotProblem = 'A snapshot replacement was interrupted and is not completed.';
     const snapshot = await readJson<PristineSnapshot>(paths.snapshot);
     if (!snapshot) {
       report.state = 'no-snapshot';
-      return { report, snapshot: null, journal: null, current };
+      return { report, snapshot: null, journal: null, trust: null, current };
     }
     report.snapshotId = snapshot.snapshotId;
     const journal = await readJson<ActivationJournal>(paths.journal);
     report.activePackage = journal?.packagePath ?? null;
+    const trust = this.references ? this.evaluateTrust(snapshot, await this.readProvenance(paths.provenance, snapshot)) : null;
+    if (trust) report.snapshotTrust = trust.trust;
     if (await tryHash(path.join(root, executableName)) !== snapshot.executable.sha256) {
       report.state = 'version-changed';
       report.problems.push(`${executableName} differs from the pristine snapshot; the game was updated or replaced.`);
-      return { report, snapshot, journal, current };
+      return { report, snapshot, journal, trust, current };
+    }
+    // A data-only update (the executable did not change): Steam's local app manifest names other depot manifests than the snapshot was made for.
+    const steam = this.references ? await this.readSteamInfo(root).catch(() => null) : null;
+    const snapshotDepots = trust ? this.snapshotDepots(trust) : null;
+    if (steam && snapshotDepots && depotsChanged(snapshotDepots, steam)) {
+      report.state = 'version-changed';
+      report.problems.push('Steam reports a different build of the game than the one the pristine snapshot was made for.');
+      return { report, snapshot, journal, trust, current };
     }
 
     const known = new Map(snapshot.files.map((file) => [key(file.path), file]));
@@ -276,6 +400,11 @@ export class GameStateAuthority {
       unexpected.push(hash === null ? `Missing file: ${file.path}` : `Changed file: ${file.path}`);
     }
     report.problems = [...unexpected];
+    if (unexpected.length > 0 && trust && trust.trust.level !== 'unverified' && await this.isOtherBuild(root, trust, steam)) {
+      report.state = 'version-changed';
+      report.problems.push('The game files are another known or newer build than the one the pristine snapshot was made for.');
+      return { report, snapshot, journal, trust, current };
+    }
     if (journal && journal.snapshotId !== snapshot.snapshotId) {
       report.problems.push('The activation journal belongs to a different snapshot.');
       report.state = 'modified';
@@ -290,7 +419,7 @@ export class GameStateAuthority {
       report.state = 'interrupted';
       report.problems.push(`Activation of ${journal.packagePath} did not complete (${atPackage}/${journal.files.length} files applied).`);
     }
-    return { report, snapshot, journal, current };
+    return { report, snapshot, journal, trust, current };
   }
 
   /**
@@ -306,24 +435,203 @@ export class GameStateAuthority {
 
   /** Read-only state detection. Never writes to the game or the state root. */
   async detectState(gamePath: string): Promise<GameStateReport> {
+    await this.recoverIfNeeded(gamePath);
     return (await this.inspect(gamePath)).report;
   }
 
+  // ---- The trust of a snapshot (docs/GAME_REFERENCE.md) -------------------------------------------------------------
+
+  private async readProvenance(file: string, snapshot: PristineSnapshot): Promise<SnapshotProvenanceRecord | null> {
+    try {
+      const record = await readJson<SnapshotProvenanceRecord>(file);
+      if (!record || record.schemaVersion !== 1 || record.snapshotId !== snapshot.snapshotId) return null;
+      return record.level === 'reference' || record.level === 'user-confirmed' ? record : null;
+    } catch { return null; }
+  }
+
   /**
-   * Copies the managed game data into the backend-owned pristine store. The
-   * snapshot is committed only after every copy is hash-verified.
+   * Where the snapshot comes from. A snapshot whose content equals a bundled reference IS reference verified, whatever its record
+   * says (so every 1.0.0 / 1.1.0 snapshot of an original game is recognized without writing anything). Otherwise only the person's
+   * recorded confirmation counts; a snapshot of a known build with other files is a mismatch; everything else is unverified.
    */
-  async importPristine(gamePath: string): Promise<AuthorityResult<{ snapshot: PristineSnapshot }>> {
+  private evaluateTrust(snapshot: PristineSnapshot, provenance: SnapshotProvenanceRecord | null): TrustEvaluation {
+    const match = matchInstallation(this.references ?? [], { executable: { sha256: snapshot.executable.sha256 }, files: snapshot.files }, null);
+    let level: SnapshotProvenance = 'unverified';
+    let verdict: 'ok' | 'mismatch' = 'ok';
+    let reference: GameReference | null = null;
+    if (match.recognition === 'known') { level = 'reference'; reference = match.reference; }
+    else if (provenance?.level === 'user-confirmed') level = 'user-confirmed';
+    else if (match.recognition === 'known-modified') verdict = 'mismatch';
+    const trust: SnapshotTrust = {
+      level, verdict, referenceId: reference?.id ?? null,
+      generation: level === 'reference' && reference?.generationCompatible ? 'supported' : 'unsupported',
+      buildId: provenance?.buildId ?? reference?.steamBuildIds[0] ?? null,
+    };
+    return { trust, reference, provenance, blocked: level === 'unverified' || verdict === 'mismatch' };
+  }
+
+  /** The Steam depot manifests the snapshot's game had: recorded with it, or those of the reference it equals. */
+  private snapshotDepots(evaluation: TrustEvaluation): Record<string, string> | null {
+    const recorded = evaluation.provenance?.steamDepots;
+    if (recorded && Object.keys(recorded).length > 0) return recorded;
+    if (evaluation.reference && evaluation.reference.depots.length > 0) {
+      return Object.fromEntries(evaluation.reference.depots.map((depot) => [String(depot.depotId), depot.manifestId]));
+    }
+    return null;
+  }
+
+  /** Every managed file and the executable as they are on disk now (hashed). */
+  private async observeGame(root: string): Promise<ObservedGame> {
+    const files: ObservedGame['files'] = [];
+    for (const relative of await listManaged(root, managedRoots)) {
+      const target = toNative(root, relative);
+      const sha256 = await tryHash(target);
+      if (sha256) files.push({ path: relative, size: (await stat(target)).size, sha256 });
+    }
+    const executable = await tryHash(path.join(root, executableName));
+    return { executable: executable ? { sha256: executable } : null, files };
+  }
+
+  /** The files of the game are another known build (or Steam reports another build) than the snapshot's: an update, not a modification. */
+  private async isOtherBuild(root: string, evaluation: TrustEvaluation, steam: SteamBuildInfo | null): Promise<boolean> {
+    const found = matchInstallation(this.references ?? [], await this.observeGame(root), steam);
+    if (found.recognition === 'known') return found.reference?.id !== evaluation.trust.referenceId;
+    return found.recognition === 'new-build' && found.steamSameBuild === false;
+  }
+
+  /** How many of the files a stale-or-active activation journal names carry the packaged content right now. */
+  private async appliedFileCount(root: string, journal: ActivationJournal | null): Promise<number> {
+    let applied = 0;
+    for (const file of journal?.files ?? []) {
+      if (await tryHash(toNative(root, file.path)) === file.packageSha256) applied++;
+    }
+    return applied;
+  }
+
+  /**
+   * The reason Generate, Apply or Restore must not run on this snapshot (null when they may). Restore is only closed for a mismatch
+   * (it would put modified files back); an unverified snapshot still restores. Generation additionally needs a supported game version.
+   */
+  private gate(report: GameStateReport, evaluation: TrustEvaluation | null, purpose: 'generate' | 'apply' | 'restore'): { code: string; message: string } | null {
+    if (report.snapshotProblem) return { code: 'SNAPSHOT_INCONSISTENT', message: 'A snapshot replacement was interrupted and could not be completed. Restart the application; if this stays, the original files must be saved again.' };
+    if (!evaluation) return null;
+    if (evaluation.trust.verdict === 'mismatch') {
+      return { code: 'SNAPSHOT_MISMATCH', message: 'The saved original files do not match the known original game. Verify the game files in Steam, then save the original files again.' };
+    }
+    if (purpose !== 'restore' && evaluation.trust.level === 'unverified') {
+      return { code: 'SNAPSHOT_UNVERIFIED', message: 'The saved original files were never verified. Save the original files again after a Steam verification, or confirm them.' };
+    }
+    if (purpose === 'generate' && evaluation.trust.generation === 'unsupported') {
+      return { code: 'GENERATION_UNSUPPORTED_VERSION', message: 'This version of Dark Souls Remastered is not supported by the randomizers. The original files can still be restored.' };
+    }
+    return null;
+  }
+
+  // ---- Snapshot replacement: transaction, recovery -------------------------------------------------------------------
+
+  private async discardCandidate(paths: StatePaths): Promise<void> {
+    await rm(paths.candidate, { recursive: true, force: true });
+    await rm(paths.snapshotNext, { force: true });
+    await rm(paths.provenanceNext, { force: true });
+    await rm(paths.txn, { force: true });
+  }
+
+  /**
+   * Completes the swap of a verified candidate. Every step is idempotent and the finished steps are recorded durably, so a crash
+   * at any point is finished by the next run: the new snapshot is committed by renaming `snapshot.json` last.
+   */
+  private async runSwap(paths: StatePaths, transaction: SnapshotTransaction): Promise<void> {
+    const move = async (from: string, to: string): Promise<void> => {
+      if (!await exists(from) || await exists(to)) return;
+      await mkdir(path.dirname(to), { recursive: true });
+      await this.renameFile(from, to);
+    };
+    const steps: Array<() => Promise<void>> = [
+      // The generation before the current one is dropped only now, when the new snapshot is verified and ready.
+      async () => { await rm(paths.archive, { recursive: true, force: true }); },
+      async () => {
+        await move(paths.pristine, path.join(paths.archive, 'pristine'));
+        await move(paths.snapshot, path.join(paths.archive, 'snapshot.json'));
+        await move(paths.provenance, path.join(paths.archive, 'provenance.json'));
+        if (transaction.retiredActivation) await move(paths.journal, path.join(paths.archive, 'activation.json'));
+      },
+      async () => {
+        if (!await exists(paths.candidate)) return;
+        if (await exists(paths.pristine)) throw new Error('The pristine folder is still in place; the replacement cannot continue safely.');
+        await this.renameFile(paths.candidate, paths.pristine);
+      },
+      async () => {
+        if (await exists(paths.provenanceNext)) await this.renameFile(paths.provenanceNext, paths.provenance);
+        // snapshot.json last: its presence commits the new snapshot.
+        if (await exists(paths.snapshotNext)) await this.renameFile(paths.snapshotNext, paths.snapshot);
+      },
+    ];
+    for (let index = transaction.step; index < steps.length; index++) {
+      await steps[index]();
+      transaction.step = index + 1;
+      await writeJsonAtomic(paths.txn, transaction);
+    }
+    if (transaction.retiredActivation) await this.onActivationRetired?.();
+    await rm(paths.txn, { force: true });
+  }
+
+  /** Undoes a replacement that had not committed, or completes one that had. Throws when it cannot (the state then stays blocked). */
+  private async recoverTransaction(paths: StatePaths): Promise<void> {
+    const transaction = await readJson<SnapshotTransaction>(paths.txn);
+    if (!transaction) return;
+    if (transaction.phase === 'building') { await this.discardCandidate(paths); return; }
+    await this.runSwap(paths, transaction);
+  }
+
+  /** Runs the recovery under the lock when an interrupted replacement is recorded. Silent when another process is working on it. */
+  private async recoverIfNeeded(gamePath: string): Promise<void> {
+    const paths = this.paths(gamePath);
+    if (!await exists(paths.txn)) return;
+    await this.withLock(gamePath, async () => {
+      try { await this.recoverTransaction(paths); } catch { /* the state stays blocked; the report says so */ }
+      return { ok: true as const };
+    });
+  }
+
+  /** Under the lock: finishes or undoes an interrupted replacement. Returns a message when that was impossible. */
+  private async recoverLocked(paths: StatePaths): Promise<string | null> {
+    try { await this.recoverTransaction(paths); return null; } catch (error) { return String(error); }
+  }
+
+  // ---- Creating, replacing and confirming the snapshot ------------------------------------------------------------
+
+  /**
+   * Saves the original game files (docs/GAME_REFERENCE.md). The files are copied into a candidate beside the live snapshot and
+   * hash-verified; only then are they swapped in, with the previous generation kept in the archive. Without bundled references the
+   * snapshot is made as before. With them: files equal to a known original are accepted by the application itself; files of a known
+   * build that differ are refused; anything else needs \`userConfirmed\`.
+   */
+  async importPristine(gamePath: string, options: RestorePointOptions = {}): Promise<AuthorityResult<{ snapshot: PristineSnapshot; level: SnapshotProvenance; retiredActivation: boolean }>> {
+    return this.createSnapshot(gamePath, 'import', options);
+  }
+
+  /** Replaces the snapshot with one made from the game as it is now (the game must be original; see \`importPristine\`). */
+  async recreateSnapshot(gamePath: string, options: RestorePointOptions = {}): Promise<AuthorityResult<{ snapshot: PristineSnapshot; level: SnapshotProvenance; retiredActivation: boolean }>> {
+    return this.createSnapshot(gamePath, 'recreate', options);
+  }
+
+  private async createSnapshot(gamePath: string, mode: 'import' | 'recreate', options: RestorePointOptions)
+    : Promise<AuthorityResult<{ snapshot: PristineSnapshot; level: SnapshotProvenance; retiredActivation: boolean }>> {
     return this.withLock(gamePath, async () => {
       const root = path.resolve(gamePath);
       const paths = this.paths(root);
       const installation = await validateInstallation(root);
       if (!installation.valid) return failure('GAME_INVALID', 'Not a DSR installation.', installation.problems);
-      if (await exists(paths.snapshot)) {
-        return failure('SNAPSHOT_EXISTS', 'A pristine snapshot already exists for this installation.');
-      }
-      if (await exists(paths.journal)) {
+      const recovery = await this.recoverLocked(paths);
+      if (recovery) return failure('SNAPSHOT_INCONSISTENT', 'An interrupted snapshot replacement could not be completed.', [recovery]);
+      const current = await readJson<PristineSnapshot>(paths.snapshot);
+      if (current && mode === 'import') return failure('SNAPSHOT_EXISTS', 'A pristine snapshot already exists for this installation.');
+      const journalPresent = await exists(paths.journal);
+      if (journalPresent && !current) {
         return failure('GAME_STATE_UNKNOWN', 'An activation journal exists without a snapshot; refusing to import.');
+      }
+      if ((this.references || mode === 'recreate') && await this.isGameRunning()) {
+        return failure('GAME_RUNNING', 'Close Dark Souls Remastered before saving the original files.');
       }
       const relatives = await listManaged(root, managedRoots);
       const artifacts = relatives.filter((relative) => isLegacyArtifact(relative) || relative.endsWith(tempSuffix));
@@ -332,12 +640,48 @@ export class GameStateAuthority {
           'The installation contains backup or temporary files left by other randomizers; it is probably not clean. Verify the game files in Steam first.',
           artifacts);
       }
-      const partial = path.join(paths.root, `pristine.partial-${randomBytes(4).toString('hex')}`);
-      await rm(paths.pristine, { recursive: true, force: true });
+      // A world that is applied right now can never become the "original". A journal is stale only when none of the files it names
+      // carries the packaged content (for example after a Steam verification); then it is retired together with the swap.
+      let retiredActivation = false;
+      if (journalPresent) {
+        const journal = await readJson<ActivationJournal>(paths.journal);
+        const applied = await this.appliedFileCount(root, journal);
+        if (applied > 0) {
+          return failure(applied === (journal?.files.length ?? 0) ? 'ACTIVE_WORLD_PRESENT' : 'GAME_STATE_AMBIGUOUS',
+            applied === (journal?.files.length ?? 0)
+              ? 'A randomized world is applied to the game. Restore the original game first.'
+              : 'Some, but not all, files of an applied world are in the game. Restore the original game or verify the game files in Steam first.',
+            [`${applied} of ${journal?.files.length ?? 0} files of the applied world are present.`]);
+        }
+        retiredActivation = true;
+      }
+
+      let steam: SteamBuildInfo | null = null;
+      let level: SnapshotProvenance = 'unverified';
+      let recognition: RecognitionResult | null = null;
+      if (this.references) {
+        // Decide before copying anything: the files on disk are hashed and recognized first.
+        steam = await this.readSteamInfo(root).catch(() => null);
+        recognition = matchInstallation(this.references, await this.observeGame(root), steam);
+        if (recognition.recognition === 'known') level = 'reference';
+        else if (recognition.recognition === 'known-modified') {
+          return failure('NOT_VANILLA', 'The installation does not match the known original Dark Souls Remastered files. Verify the game files in Steam first.', describeDeviation(recognition));
+        } else if (!options.userConfirmed) {
+          return failure('SNAPSHOT_CONFIRMATION_REQUIRED', 'These game files cannot be verified against a known original. Confirm that they are original to save them.', describeDeviation(recognition));
+        } else level = 'user-confirmed';
+      }
+
+      const transaction: SnapshotTransaction = {
+        schemaVersion: 1, id: randomBytes(4).toString('hex'), phase: 'building', step: 0,
+        oldSnapshotId: current?.snapshotId ?? null, newSnapshotId: null, retiredActivation,
+      };
+      await writeJsonAtomic(paths.txn, transaction);
+      let snapshot: PristineSnapshot;
       try {
+        await rm(paths.candidate, { recursive: true, force: true });
         const copyVerified = async (relative: string): Promise<SnapshotFile> => {
           const from = toNative(root, relative);
-          const to = toNative(partial, relative);
+          const to = toNative(paths.candidate, relative);
           const sourceHash = await sha256File(from);
           await mkdir(path.dirname(to), { recursive: true });
           await this.copy(from, to);
@@ -345,48 +689,146 @@ export class GameStateAuthority {
           if (copied !== sourceHash) throw new Error(`Copy verification failed: ${relative}`);
           return { path: relative, size: (await stat(to)).size, sha256: copied };
         };
-        for (const managed of managedRoots) await mkdir(toNative(partial, managed), { recursive: true });
+        for (const managed of managedRoots) await mkdir(toNative(paths.candidate, managed), { recursive: true });
         const executable = await copyVerified(executableName);
         const files: SnapshotFile[] = [];
         for (const relative of relatives) files.push(await copyVerified(relative));
-        let referenceHashesVerified = false;
-        if (this.verifyReferenceHashes) {
+        let referenceHashesVerified = level === 'reference';
+        if (!this.references && this.verifyReferenceHashes) {
           const problems = await this.verifyReferenceHashes(files, executable);
-          if (problems.length > 0) {
-            await rm(partial, { recursive: true, force: true });
-            return failure('NOT_VANILLA', 'The installation does not match known vanilla DSR data.', problems);
-          }
+          if (problems.length > 0) throw new Refusal(failure('NOT_VANILLA', 'The installation does not match known vanilla DSR data.', problems));
           referenceHashesVerified = true;
         }
+        if (recognition) {
+          // The decision was made on the files as they were before copying: they must not have changed while being copied.
+          const decided = await this.observeGame(root);
+          const copiedByPath = new Map([executable, ...files].map((file) => [key(file.path), file.sha256]));
+          if (decided.executable?.sha256 !== executable.sha256 || decided.files.length !== files.length
+            || decided.files.some((file) => copiedByPath.get(key(file.path)) !== file.sha256)) {
+            throw new Refusal(failure('GAME_CHANGED_DURING_SAVE', 'The game files changed while they were being saved. Nothing was replaced; try again.'));
+          }
+        }
+        const damaged = await this.verifyPristineCopies(paths.candidate, [executable, ...files]);
+        if (damaged.length > 0) throw new Refusal(failure('PRISTINE_IMPORT_FAILED', 'The new copy failed verification; nothing was replaced.', damaged));
         const snapshotId = createHash('sha256')
           .update(JSON.stringify({ executable, files }))
           .digest('hex');
-        const snapshot: PristineSnapshot = {
-          schemaVersion: 1, gamePath: root, createdAt: new Date().toISOString(), snapshotId,
+        const createdAt = new Date().toISOString();
+        snapshot = {
+          schemaVersion: 1, gamePath: root, createdAt, snapshotId,
           executable, roots: [...managedRoots], files,
           provenance: { legacyArtifactsChecked: true, referenceHashesVerified },
         };
-        await rename(partial, paths.pristine);
-        // snapshot.json is written last: its presence commits the snapshot.
-        await writeJsonAtomic(paths.snapshot, snapshot);
-        return { ok: true, snapshot };
+        if (this.references) {
+          const record: SnapshotProvenanceRecord = {
+            schemaVersion: 1, snapshotId, level: level === 'reference' ? 'reference' : 'user-confirmed',
+            referenceId: level === 'reference' ? recognition?.reference?.id ?? null : null,
+            createdAt, confirmedAt: level === 'user-confirmed' ? createdAt : null, appVersion: this.appVersion,
+            recognition: recognition?.recognition ?? 'unknown', buildId: steam?.buildId ?? null, steamDepots: steam?.depots ?? {},
+          };
+          await writeJsonAtomic(paths.provenanceNext, record);
+        }
+        await writeJsonAtomic(paths.snapshotNext, snapshot);
+        // Committed to the swap only now: the candidate is complete and verified.
+        transaction.phase = 'swapping';
+        transaction.newSnapshotId = snapshotId;
+        await writeJsonAtomic(paths.txn, transaction);
       } catch (error) {
-        await rm(partial, { recursive: true, force: true });
+        await this.discardCandidate(paths).catch(() => undefined);
+        if (error instanceof Refusal) return error.result;
         return failure('PRISTINE_IMPORT_FAILED', `Pristine import failed: ${String(error)}`);
       }
+      try {
+        await this.runSwap(paths, transaction);
+      } catch (error) {
+        return failure('SNAPSHOT_REPLACE_INTERRUPTED',
+          'Saving the original files was interrupted after the new copy was verified. It is completed automatically the next time the application checks the game.', [String(error)]);
+      }
+      return { ok: true, snapshot, level, retiredActivation };
     });
   }
 
   /**
+   * Why Generate is closed for this installation, or null. A missing snapshot is not reported here (the pipeline asks for the
+   * import itself). Used by the generation pipeline before it touches the snapshot.
+   */
+  async generationBlock(gamePath: string): Promise<{ code: string; message: string } | null> {
+    await this.recoverIfNeeded(gamePath);
+    const paths = this.paths(gamePath);
+    const problem = await exists(paths.txn);
+    const snapshot = await readJson<PristineSnapshot>(paths.snapshot);
+    const report: GameStateReport = { state: 'vanilla', gamePath, snapshotId: snapshot?.snapshotId ?? null, activePackage: null, problems: [], ...(problem ? { snapshotProblem: 'interrupted' } : {}) };
+    if (!snapshot) return problem ? this.gate(report, null, 'generate') : null;
+    const evaluation = this.references ? this.evaluateTrust(snapshot, await this.readProvenance(paths.provenance, snapshot)) : null;
+    return this.gate(report, evaluation, 'generate');
+  }
+
+  /**
    * Trusted pristine-source provider for the generation pipeline. Returns the
-   * snapshot directory only when every stored copy still verifies.
+   * snapshot directory only when the snapshot is trusted for generation and
+   * every stored copy still verifies.
    */
   async getPristineSource(gamePath: string): Promise<{ directory: string; snapshotId: string } | null> {
+    if (await this.generationBlock(gamePath)) return null;
     const paths = this.paths(gamePath);
     const snapshot = await readJson<PristineSnapshot>(paths.snapshot);
     if (!snapshot) return null;
     const problems = await this.verifyPristineCopies(paths.pristine, [snapshot.executable, ...snapshot.files]);
     return problems.length === 0 ? { directory: paths.pristine, snapshotId: snapshot.snapshotId } : null;
+  }
+
+  /**
+   * The full "Game files" check (hashes the managed files of the game and the stored copies): what the installed game is, where the
+   * saved restore point comes from, whether its copies are intact and whether a new one can be saved. Read only apart from
+   * finishing an interrupted replacement.
+   */
+  async gameFiles(gamePath: string): Promise<GameFilesReport> {
+    await this.recoverIfNeeded(gamePath);
+    const root = path.resolve(gamePath);
+    const paths = this.paths(root);
+    const { report, snapshot, journal, trust } = await this.inspect(root);
+    const gameRunning = await this.isGameRunning().catch(() => false);
+    const out: GameFilesReport = {
+      gamePath: root, state: report.state, problems: report.problems, gameRunning, installed: null, snapshot: null,
+      versionRelation: 'no-snapshot', recreate: { mode: 'blocked', reason: 'invalid' }, block: null, snapshotProblem: report.snapshotProblem ?? null,
+    };
+    if (report.state === 'invalid') return out;
+
+    const steam = this.references ? await this.readSteamInfo(root).catch(() => null) : null;
+    const observed = await this.observeGame(root);
+    const found = matchInstallation(this.references ?? [], observed, steam);
+    out.installed = {
+      recognition: found.recognition,
+      referenceId: found.recognition === 'unknown' ? null : found.reference?.id ?? null,
+      buildId: steam?.buildId ?? null,
+      executableSha256: observed.executable?.sha256 ?? null,
+      matching: found.matching, differing: found.differing.length, missing: found.missing.length, extra: found.extra.length,
+      differingFiles: found.differing.slice(0, maxListed), missingFiles: found.missing.slice(0, maxListed), extraFiles: found.extra.slice(0, maxListed),
+    };
+
+    if (snapshot) {
+      const copies = await this.verifyPristineCopies(paths.pristine, [snapshot.executable, ...snapshot.files]);
+      const integrity: SnapshotIntegrity = copies.length === 0 ? 'intact' : 'damaged';
+      out.snapshot = {
+        snapshotId: snapshot.snapshotId, createdAt: snapshot.createdAt, fileCount: snapshot.files.length + 1,
+        sizeBytes: snapshot.files.reduce((sum, file) => sum + file.size, snapshot.executable.size),
+        level: trust?.trust.level ?? 'unverified', verdict: trust?.trust.verdict ?? 'ok', referenceId: trust?.trust.referenceId ?? null,
+        buildId: trust?.trust.buildId ?? null, integrity, damagedFiles: copies.length,
+        generation: trust?.trust.generation ?? 'supported', confirmedAt: trust?.provenance?.confirmedAt ?? null,
+      };
+      out.versionRelation = report.state === 'version-changed' ? 'different' : report.state === 'modified' ? 'unknown' : 'same';
+    }
+
+    let recreate: GameFilesRecreate = found.recognition === 'known'
+      ? { mode: 'reference', reason: null }
+      : found.recognition === 'known-modified' ? { mode: 'blocked', reason: 'known-modified' } : { mode: 'confirmation', reason: null };
+    const artifacts = observed.files.filter((file) => isLegacyArtifact(file.path) || file.path.endsWith(tempSuffix));
+    if (artifacts.length > 0) recreate = { mode: 'blocked', reason: 'legacy-artifacts' };
+    else if (journal && await this.appliedFileCount(root, journal) > 0) recreate = { mode: 'blocked', reason: 'active-world' };
+    if (report.snapshotProblem) recreate = { mode: 'blocked', reason: 'snapshot-problem' };
+    out.recreate = recreate;
+    out.block = snapshot ? this.gate(report, trust, 'generate') : null;
+    return out;
   }
 
   private async verifyPristineCopies(pristine: string, files: SnapshotFile[]): Promise<string[]> {
@@ -490,9 +932,13 @@ export class GameStateAuthority {
       if (await this.isGameRunning()) return failure('GAME_RUNNING', 'Close Dark Souls Remastered before activating.');
       const root = path.resolve(gamePath);
       if (contained(root, packagePath)) return failure('PACKAGE_INVALID', 'The package must be outside the game installation.');
-      const { report, snapshot } = await this.inspect(root);
+      const recovery = await this.recoverLocked(this.paths(root));
+      if (recovery) return failure('SNAPSHOT_INCONSISTENT', 'An interrupted snapshot replacement could not be completed.', [recovery]);
+      const { report, snapshot, trust } = await this.inspect(root);
       if (!snapshot) return failure(report.state === 'invalid' ? 'GAME_INVALID' : 'PRISTINE_IMPORT_REQUIRED',
         'Import a pristine snapshot before activation.', report.problems);
+      const closed = this.gate(report, trust, 'apply');
+      if (closed) return failure(closed.code, closed.message, report.problems);
       if (report.state !== 'vanilla') {
         return failure('GAME_STATE_NOT_VANILLA',
           `Activation requires a vanilla installation; current state is '${report.state}'. Restore first.`, report.problems);
@@ -574,9 +1020,13 @@ export class GameStateAuthority {
     return this.withLock(gamePath, async () => {
       if (await this.isGameRunning()) return failure('GAME_RUNNING', 'Close Dark Souls Remastered before restoring.');
       const root = path.resolve(gamePath);
-      const { report, snapshot, current } = await this.inspect(root);
+      const recovery = await this.recoverLocked(this.paths(root));
+      if (recovery) return failure('SNAPSHOT_INCONSISTENT', 'An interrupted snapshot replacement could not be completed.', [recovery]);
+      const { report, snapshot, current, trust } = await this.inspect(root);
       if (report.state === 'invalid') return failure('GAME_INVALID', 'Not a DSR installation.', report.problems);
       if (!snapshot) return failure('PRISTINE_IMPORT_REQUIRED', 'No pristine snapshot exists for this installation.');
+      const closed = this.gate(report, trust, 'restore');
+      if (closed) return failure(closed.code, closed.message, report.problems);
       if (report.state === 'version-changed') {
         return failure('SNAPSHOT_STALE', 'The game executable changed since the snapshot; restoring old data could break the game. Verify the game files in Steam.', report.problems);
       }

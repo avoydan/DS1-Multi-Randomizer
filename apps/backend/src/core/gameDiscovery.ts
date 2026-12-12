@@ -64,6 +64,40 @@ export function parseInstallDir(text: string): string | null {
 
 const normalize = (value: string): string => path.resolve(value).toLowerCase();
 
+/** What Steam's local app manifest records about the installed game: Build ID, the install state and the manifest id of every installed depot. */
+export interface SteamAppState {
+  buildId: string | null;
+  targetBuildId: string | null;
+  stateFlags: string | null;
+  depots: Record<string, string>;
+}
+
+/** Parses the app manifest (`appmanifest_570940.acf`). Only flat `"key" "value"` pairs and the `InstalledDepots` blocks are read. */
+export function parseAppManifest(text: string): SteamAppState {
+  const value = (key: string): string | null => text.match(new RegExp(`"${key}"\\s+"([^"]*)"`, 'iu'))?.[1] ?? null;
+  const depots: Record<string, string> = {};
+  const section = /"InstalledDepots"\s*\{([\s\S]*?)\n\t\}/u.exec(text)?.[1] ?? '';
+  for (const match of section.matchAll(/"(\d+)"\s*\{\s*"manifest"\s+"(\d+)"/gu)) depots[match[1]] = match[2];
+  return { buildId: value('buildid'), targetBuildId: value('TargetBuildID'), stateFlags: value('StateFlags'), depots };
+}
+
+/**
+ * The Steam Build ID and the installed depot manifests of this installation, read from the local app manifest next to the
+ * `common` folder. Offline and read only. `null` when the game is not in a Steam library, the manifest is missing or Steam is in
+ * the middle of an update (then the numbers do not describe the files on disk and nothing is assumed).
+ */
+export async function readSteamBuildInfo(gamePath: string, readText: (file: string) => Promise<string | null> = defaultDiscoveryEnvironment.readText)
+  : Promise<{ buildId: string | null; depots: Record<string, string> } | null> {
+  const root = path.resolve(gamePath);
+  const common = path.dirname(root);
+  if (path.basename(common).toLowerCase() !== 'common') return null;
+  const text = await readText(path.join(path.dirname(common), `appmanifest_${dsrSteamAppId}.acf`));
+  if (!text) return null;
+  const state = parseAppManifest(text);
+  if (state.stateFlags !== '4' || !state.buildId || state.buildId !== state.targetBuildId) return null;
+  return { buildId: state.buildId, depots: state.depots };
+}
+
 /**
  * Finds Dark Souls: Remastered in the Steam libraries of this computer without asking the user anything: the Steam folder
  * comes from the registry (or the usual install locations), every library from libraryfolders.vdf, and the game folder

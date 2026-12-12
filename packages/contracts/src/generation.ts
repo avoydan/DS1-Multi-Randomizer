@@ -281,12 +281,13 @@ export const OUTCOME_MESSAGES = {
  */
 export type RunPhase = 'ready' | 'generated' | 'applied' | 'repair' | 'blocked' | 'working';
 
-export function deriveRunPhase(input: { busy: boolean; gameState: string | null; hasGeneratedWorld: boolean }): RunPhase {
+/** `snapshotBlocked`: the saved original files are unverified or do not match the references, so nothing may be generated or applied (docs/GAME_REFERENCE.md). */
+export function deriveRunPhase(input: { busy: boolean; gameState: string | null; hasGeneratedWorld: boolean; snapshotBlocked?: boolean }): RunPhase {
   if (input.busy) return 'working';
   switch (input.gameState) {
     case 'active': return 'applied';
     case 'interrupted': return 'repair';
-    case 'vanilla': return input.hasGeneratedWorld ? 'generated' : 'ready';
+    case 'vanilla': return input.snapshotBlocked ? 'blocked' : input.hasGeneratedWorld ? 'generated' : 'ready';
     default: return 'blocked';
   }
 }

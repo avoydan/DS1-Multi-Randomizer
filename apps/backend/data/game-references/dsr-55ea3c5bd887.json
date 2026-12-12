@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": 1,
+  "id": "dsr-55ea3c5bd887",
+  "aliases": {
+    "steamBuildIds": [
+      "10943698"
+    ],
+    "note": "Build IDs are aliases only: a Build ID changes when any depot of the app changes. The identity is the content (executable + managed file hashes)."
+  },
+  "gameVersionLabel": null,
+  "gameVersionNote": "unknown on purpose: the executable resource says 1,0,0,0 and carries no usable version. Fill in only a number read from the game itself.",
+  "generationCompatible": true,
+  "scope": "SHA-256 of the executable and of every file under the managed roots. Everything else (characters, parts, sound, movies, shaders, dlls) was compared with Steam by name and size only (dlls also by SHA-1).",
+  "status": "Shipped reference: taken from one Steam-verified installation and cross-checked with Valve depot manifests (see provenance). It is not an independent certification.",
+  "game": {
+    "name": "DARK SOULS: REMASTERED",
+    "edition": "Steam, Windows x64",
+    "steamAppId": 570940
+  },
+  "steam": {
+    "buildId": "10943698",
+    "buildIdNote": "auxiliary only (read from the Steam app manifest on the acquisition machine); the depot manifest ids and the hashes are the identity",
+    "depots": [
+      {
+        "depotId": 570941,
+        "manifestId": "2900566705832487094",
+        "role": "game data (all languages)",
+        "manifestCreatedUtc": "2018-07-03T13:10:36.000Z",
+        "fileEntries": 6012,
+        "bytes": 7316141051,
+        "manifestFileSha256": "452d10d6b06dbccf03bf8bc5e1951735da74c4d5d666f154ce4dfd39cd63611c"
+      },
+      {
+        "depotId": 570943,
+        "manifestId": "2385633508013979570",
+        "role": "DarkSoulsRemastered.exe",
+        "manifestCreatedUtc": "2022-10-11T02:19:31.000Z",
+        "fileEntries": 1,
+        "bytes": 50286344,
+        "manifestFileSha256": "475b81ab020df560b8a0f8972ed9c149455e1d74672453a77cde6bf083a356a2"
+      }
+    ],
+    "sharedDepot": "228986 (Steamworks common redistributables, shared with app 228980; contains no managed file)"
+  },
+  "executable": {
+    "path": "DarkSoulsRemastered.exe",
+    "size": 50286344,
+    "sha256": "a45aaa36dd2f6cc151670a639ea5547043cf38ea79ff4178b963c6ed71f98d7b",
+    "steamSha1": "9150cc63c617332ed3c2c66e7566ed67e3292da0",
+    "peVersionResource": {
+      "fileVersion": "1,0,0,0",
+      "productVersion": "1",
+      "usableAsGameVersion": false
+    },
+    "authenticode": {
+      "status": "Valid",
+      "signer": "FromSoftware, Inc."
+    }
+  },
+  "language": {
+    "perLanguageFilesAreSeparate": false,
+    "note": "All 13 msg/<LANGUAGE> folders are part of depot 570941; the Steam language setting only selects the in-game language and changes no file. One manifest covers every language.",
+    "languageFolders": [
+      "ENGLISH",
+      "FRENCH",
+      "GERMAN",
+      "ITALIAN",
+      "JAPANESE",
+      "KOREAN",
+      "NSPANISH",
+      "POLISH",
+      "PORTUGUESE",
+      "RUSSIAN",
+      "SCHINESE",
+      "SPANISH",
+      "TCHINESE"
+    ]
+  },
+  "managedRoots": [
+    "event",
+    "map/MapStudio",
+    "msg",
+    "param/GameParam",
+    "paramdef",
+    "script",
+    "sfx"
+  ],
+  "fileCount": 198,
+  "totalBytes": 151579320,
+  "provenance": {
+    "acquiredUtc": "2026-12-12",
+    "source": "The owner's own Steam installation, immediately after Steam \"Verify integrity of game files\"; no mod or randomizer files present.",
+    "crossCheck": {
+      "against": "Steam depot manifests cached locally by the Steam client (depotcache), matched to the installed build by depot id and manifest id",
+      "installedFiles": 6013,
+      "namesEqual": "every installed file is listed in the depot manifests and every listed file is installed (0 extra, 0 missing); 104/104 directories",
+      "sizesEqual": "all files",
+      "steamSha1Verified": 205,
+      "steamSha1Scope": "the executable, every file under the managed roots and every file in the game root (dlls)",
+      "mismatches": 0,
+      "notHashed": "files outside the managed roots (characters, parts, sound, movies, shaders) were compared by name and size only"
+    },
+    "earlierWitnesses": [
+      "the executable SHA-256 is already pinned in tools/qa-telemetry (ExactBuild.cs) from an earlier acquisition",
+      "19 map (.msb) files and GameParam.parambnd.dcx pinned in tools/fog-host DataRoot.cs from a clean install of 2025-04-12 are identical to this reference"
+    ],
+    "tool": "workspace helper (read-only): parses the Steam depot manifests, hashes the managed files, compares both",
+    "publicLookup": {
+      "confirmed": "Depots 570941 (\"Youka Content\") and 570943 (\"Youka EXE\") belong to app 570940 (package 262430) in the public SteamDB listing.",
+      "notConfirmed": "The two manifest ids could not be looked up publicly (SteamDB refuses automated access); they come from the local Steam app manifest and depot manifest files only.",
+      "unverifiedDepot": "A third depot, 570942 (JapaneseYouka_JP), exists publicly; its content is not known and it is not covered by this reference."
+    },
+    "limits": [
+      "A single acquisition machine; no second machine or person has confirmed the hashes.",
+      "The Valve SHA-1 values come from Steam's local cache, which this application cannot authenticate cryptographically.",
+      "Only the executable and the managed folders are compared by SHA-256; the rest of the installation is not part of this reference."
+    ]
+  },
+  "files": [
+    {
+      "path": "event/common.emedf.dcx",
+      "size": 9830,
+      "sha256": "bdc45f9d5c85f9974c6993e77fbda9813f62bbfdc3318a3f13fd4ac0d9bbb752",
+      "steamSha1": "9be95a073ff698335b2643be1f8772c38015a148"
+    },
+    {
+      "path": "event/common.emeld.dcx",
+      "size": 1108,
+      "sha256": "274e2e7808fbbc55c7c3f39ac4137883de9faa3104ca30d2361c230342690012",
+      "steamSha1": "03fe00a310a0cbd706f018abd904025faf4adf9b"
+    },
+    {
+      "path": "event/common.emevd.dcx",
+      "size": 7890,
+      "sha256": "84758a6888d5ece12abed648b7390ff5427f9766ae66337c52df81d43347faa0",
+      "steamSha1": "2fdce77eb97fbd7901e7873b7c18a5f30ac9f0d1"
+    },
+    {
+      "path": "event/common.evd.dcx",
+      "size": 7476,
+      "sha256": "7e2e2c2b27648aac1f721dbf2aa4f264b485e5ee5ae976c685b3f8b8f58636ae",
+      "steamSha1": "9ce236ed6e72b3c4379da848fc8975c7e6b39395"
+    },
+    {
+      "path": "event/ev6302.nfd",
+      "size": 952,
+      "sha256": "c6255f295edeaa337f306f588c131fc8b7708f6af358d9ab1682e7a035bf21ce",
+      "steamSha1": "435a0792ba89c11fa3e0d036cf7b1be5ce8f60a5"
+    },
+    {
+      "path": "event/m10_00_00_00.emeld.dcx",
+      "size": 1067,
+      "sha256": "da7a5d581cbf820d5951ad9085c328ec1170e35f22ce532cc20e0b97fa97f031",
+      "steamSha1": "529d79bf04cfbce1deef073b8ff8fa42ef396633"
+    },
+    {
+      "path": "event/m10_00_00_00.emevd.dcx",
+      "size": 5601,
+      "sha256": "119df77057b9d56a3f13bf03bd7e4fd2c4bbf990e236573561da82d3d2b615e3",
+      "steamSha1": "268cccc2e4ca7edeb443c75f5e94994d88d409a9"
+    },
+    {
+      "path": "event/m10_01_00_00.emeld.dcx",
+      "size": 2139,
+      "sha256": "5029ad8c59aa82bd85ef4cf0c2993d5355184534c59048603b73f6df49b23804",
+      "steamSha1": "08625b9b707d05fef22a327dd8ff616f60c5c366"
+    },
+    {
+      "path": "event/m10_01_00_00.emevd.dcx",
+      "size": 14021,
+      "sha256": "29472f6360e1c8be472b92dd2c5e553d8cb1dcf3eaf3ef17dc29df5517d55f6f",
+      "steamSha1": "b1fa70cfc873047547b76e6d358366a5ed9053e5"
+    },
+    {
+      "path": "event/m10_02_00_00.emeld.dcx",
+      "size": 1273,
+      "sha256": "9a7418ded36659f77559f371984e7d714254c6ac4a918fdc3594905a47b8bce4",
+      "steamSha1": "72ebd60843a72d568b6d4d2e40bc1d8d35e9031c"
+    },
+    {
+      "path": "event/m10_02_00_00.emevd.dcx",
+      "size": 8704,
+      "sha256": "b519c70b1d3bdbaf7deb0472b47355b827cbae5f61b91c9edd915e41cec0d346",
+      "steamSha1": "928395e9e18b623b3387a7f58121fef12985b962"
+    },
+    {
+      "path": "event/m10.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m10.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m11_00_00_00.emeld.dcx",
+      "size": 1141,
+      "sha256": "31614d01388d1144e69e7a1881db6b2517ca3c805a88ac37c1ee12952f15fb5f",
+      "steamSha1": "63f6cdf6eda8d52be8386580665a775917cb245d"
+    },
+    {
+      "path": "event/m11_00_00_00.emevd.dcx",
+      "size": 8249,
+      "sha256": "f0edaad3713f2548b43928ece91451eb8c00415eccf56cd0292e42e9c49a76a0",
+      "steamSha1": "17e0c9a479beb87b5271717edd73019d6caa08e0"
+    },
+    {
+      "path": "event/m11.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m11.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m12_00_00_00.emeld.dcx",
+      "size": 1398,
+      "sha256": "bd6e93e6efd41c0043f4aab94e5a523a13acef2b7152e5798af8d9de4c2e1072",
+      "steamSha1": "405eb3ddf27428259537de84f14085020dfb2207"
+    },
+    {
+      "path": "event/m12_00_00_00.emevd.dcx",
+      "size": 9096,
+      "sha256": "2e13def5aa25a2d4b500906c2bd08d329da58a3aa9521325dbd38943adb00b6e",
+      "steamSha1": "1877a1a5189979ae8193d1ec9332104a53807b10"
+    },
+    {
+      "path": "event/m12_01_00_00.emeld.dcx",
+      "size": 3452,
+      "sha256": "3d444b069ef733b6b12540f9a2dc831ef8392a489d29175c1e9551330657d541",
+      "steamSha1": "2fc6187ffe5c931fe4774321b7aca65ffad780cb"
+    },
+    {
+      "path": "event/m12_01_00_00.emevd.dcx",
+      "size": 28126,
+      "sha256": "4ec4aff38d973916bc39da2427b0596f697b629fef6efde09ad0229094670616",
+      "steamSha1": "68b0d25962b7a870dfe688262bc3bbc70346ed34"
+    },
+    {
+      "path": "event/m12.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m12.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m13_00_00_00.emeld.dcx",
+      "size": 1223,
+      "sha256": "053d516c8adb34f7aefa9047bf93ba827ace1af47d9fca65d8621d5b4f8e3306",
+      "steamSha1": "ac2e264268f1bf2146a082fbf687018e5824dfc6"
+    },
+    {
+      "path": "event/m13_00_00_00.emevd.dcx",
+      "size": 8679,
+      "sha256": "691516e02235c8770629d032b6512e2ce1e14844487b198a1ee88756207431ba",
+      "steamSha1": "88f0cafd5c4ed46b38be93e7a4feb446774d82e7"
+    },
+    {
+      "path": "event/m13_01_00_00.emeld.dcx",
+      "size": 1018,
+      "sha256": "c1c1edd14b80a1c3e356919c3564b018690753c13535e5b293f096f844103767",
+      "steamSha1": "090aa0fc4c3bba4ed078139309e92133338870d7"
+    },
+    {
+      "path": "event/m13_01_00_00.emevd.dcx",
+      "size": 6955,
+      "sha256": "4c51cd8828862bb16cd2e3544a03f0885f77411908201948407691eca96f9925",
+      "steamSha1": "c7433132af3b76701a1c3a5bef2516ead8855a56"
+    },
+    {
+      "path": "event/m13_02_00_00.emeld.dcx",
+      "size": 589,
+      "sha256": "3fc9cabdfe127f627d4c5d8d82cac3aa0fb86ba105d6badba9b738609acd3606",
+      "steamSha1": "4bdaca2aca36d0a7bb4da7b4254b76e89187d7ec"
+    },
+    {
+      "path": "event/m13_02_00_00.emevd.dcx",
+      "size": 2922,
+      "sha256": "6fcc2aaacc89a019ac0e8e7e9d2b876ce1b9595f154fbab09754f80ffc44dd26",
+      "steamSha1": "1fbe29fc616af56e7057d0053860945eb19edd8a"
+    },
+    {
+      "path": "event/m13.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m13.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m14_00_00_00.emeld.dcx",
+      "size": 1298,
+      "sha256": "ed6b9321c673fbb8421513fb2645d5cc67d4407bf1061976048d2e2ed5eff3e5",
+      "steamSha1": "76866f79ff8f8533eea67f51d3268a7dc73f1ce8"
+    },
+    {
+      "path": "event/m14_00_00_00.emevd.dcx",
+      "size": 8153,
+      "sha256": "9239b8aa5e25b626aab9b086491da034f9bb9b8f172ddce02ed76426581b517c",
+      "steamSha1": "0a1a241a3ddb41fa1a13a9944792bbc28724d8a6"
+    },
+    {
+      "path": "event/m14_01_00_00.emeld.dcx",
+      "size": 1697,
+      "sha256": "3447c82feddb39b2a44a76076546e1781716ff977cda53c475384da06755bdc9",
+      "steamSha1": "ab802fad0a320d6ebfe172ffa89e36b9338a2133"
+    },
+    {
+      "path": "event/m14_01_00_00.emevd.dcx",
+      "size": 12782,
+      "sha256": "dc0e348fc53082dd8dfbefa6573c774d0157c2880afaa640daa4e59a819b1deb",
+      "steamSha1": "73a7425091d67984369fd0f4cd00316b430da149"
+    },
+    {
+      "path": "event/m14.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m14.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m15_00_00_00.emeld.dcx",
+      "size": 1412,
+      "sha256": "9c7ad3e2af179d50232783413e4a9cbf73419841e346f88c0fc097a27cffd5cf",
+      "steamSha1": "e06ad0bba8f751efdd5e1632c064544d81ecff72"
+    },
+    {
+      "path": "event/m15_00_00_00.emevd.dcx",
+      "size": 10407,
+      "sha256": "a3ef09ffdfca8bb98af8ed0804888f43c7ece94f80f52c9c917796466cd2ee08",
+      "steamSha1": "dfe2e9e14841d799eebb86cb6a3b18d7c98df5e1"
+    },
+    {
+      "path": "event/m15_01_00_00.emeld.dcx",
+      "size": 1736,
+      "sha256": "eca7ddd4cc982517885e5a6d1ffe9d09c63e64e69c274a3106b8891af37441f3",
+      "steamSha1": "72ed9bb51ae822b89cabdaab11e780c70da936fa"
+    },
+    {
+      "path": "event/m15_01_00_00.emevd.dcx",
+      "size": 13429,
+      "sha256": "ee6349fcf667b64a1e038db2f67c886548e3aabc768599ff86375a176b3b04f7",
+      "steamSha1": "22c19a5519ea511fcf1f0642d7d4873fd95e0c0e"
+    },
+    {
+      "path": "event/m15.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m15.emevd.dcx",
+      "size": 134,
+      "sha256": "93bd75d27dc7d8ba883e8412cbf530022f0d3c72e65bff0518386aee667d581e",
+      "steamSha1": "16155630f46923f3eafba07631d58c901ded83f2"
+    },
+    {
+      "path": "event/m16_00_00_00.emeld.dcx",
+      "size": 1331,
+      "sha256": "7f23d3beb23f55c1400c1902b3349d73190050b9e204a394546787bdd928d477",
+      "steamSha1": "c005d6dc7bfa0316dd6bf0af93f7e7348fddd567"
+    },
+    {
+      "path": "event/m16_00_00_00.emevd.dcx",
+      "size": 9351,
+      "sha256": "42c4244f869332b5b483412f833dccf0c2b073126c92d17313a8e80837bdafe0",
+      "steamSha1": "e19e83c8a77a72b3ef754f921f12b7dfea6f8ba9"
+    },
+    {
+      "path": "event/m16.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m16.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m17_00_00_00.emeld.dcx",
+      "size": 1408,
+      "sha256": "ebd044413ae18b35e3b4ea9118a8b1beba7b014aa018155aa1fc47499061c216",
+      "steamSha1": "460022093954ede9253099f1ba1b42beff7be09c"
+    },
+    {
+      "path": "event/m17_00_00_00.emevd.dcx",
+      "size": 9343,
+      "sha256": "4d00d0abd8d6e3334e56a2c3c2da539df8b026781b87239da322ed7f96349066",
+      "steamSha1": "c577b1a83b4f8c37d453d90828bcd8e3d7ce2e37"
+    },
+    {
+      "path": "event/m17.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m17.emevd.dcx",
+      "size": 97,
+      "sha256": "bbddcce9ab569b4957164bdff558812562bd4bc654c2f785b096792a9089cfde",
+      "steamSha1": "c6b4cff295da2f158b228a2e4ce1c665bc0d40cd"
+    },
+    {
+      "path": "event/m18_00_00_00.emeld.dcx",
+      "size": 865,
+      "sha256": "1e03b4c4309ddf8c63f86729d36fabf61585cb65b6de8367204fbc6e6577cb70",
+      "steamSha1": "fcb3afd5fabfe98c8eeb6f443d7f868eca36aec6"
+    },
+    {
+      "path": "event/m18_00_00_00.emevd.dcx",
+      "size": 4419,
+      "sha256": "e49eb2fdfb9748f804d1d3ddc3acfe2310465ab5419487cb3c49260595b11256",
+      "steamSha1": "0b4a3780b68553b55fb6c4d49559e25eb34f1d8b"
+    },
+    {
+      "path": "event/m18_01_00_00.emeld.dcx",
+      "size": 915,
+      "sha256": "cc4b4feaff7d32995080cc7547752589c0aeb0cd95592da296da97a21b2eb5fe",
+      "steamSha1": "92530a802aec1e849c0383a3f7362748e334a899"
+    },
+    {
+      "path": "event/m18_01_00_00.emevd.dcx",
+      "size": 5673,
+      "sha256": "9ca12188f5b6d5bd38fbfd116a4d9b0f0ca8063fcc8d042252b403d22e319665",
+      "steamSha1": "fa98098b71ea34314d30a33c6b8c7b0b95c6c87a"
+    },
+    {
+      "path": "event/m18.emeld.dcx",
+      "size": 203,
+      "sha256": "280868611a59b1044b670812302cbcce604e81f434a7b87f4d22d059097418d9",
+      "steamSha1": "ea3c2291aabcdcb087e542981ec8287d95b62418"
+    },
+    {
+      "path": "event/m18.emevd.dcx",
+      "size": 692,
+      "sha256": "a70fc688144884394b87e2d940735bde198820135dad045353fede210acd660a",
+      "steamSha1": "9f4ce8f51a9112c3a3aa399cb61fa90865ae6615"
+    },
+    {
+      "path": "event/m99_80_00_00.emeld.dcx",
+      "size": 154,
+      "sha256": "1a229c8617ab357c3c5ecd484b6e6d0d181e0c40e3ecd0c30a4a49c20183a17a",
+      "steamSha1": "7c0248d46be7223e70546f3fdd00a62ddc66a9d9"
+    },
+    {
+      "path": "event/m99_80_00_00.emevd.dcx",
+      "size": 273,
+      "sha256": "1b9fe7cd7b27d08e47ed87d9123b9e75f958ab6ee2bda0d9d741e67dead35d66",
+      "steamSha1": "777cabadb4fafe6728e7c7871a1f046f9942f197"
+    },
+    {
+      "path": "event/m99_80_10_00.emeld.dcx",
+      "size": 177,
+      "sha256": "c34538c22f66b8bc293ad488de0bf77f6c2cfe0c636373d3f7087d044cb93c0a",
+      "steamSha1": "dbff6f152b2e4b26266516f99f46d8ee9c564e2f"
+    },
+    {
+      "path": "event/m99_80_10_00.emevd.dcx",
+      "size": 265,
+      "sha256": "cb6468a2271e25ae5b3a29dd3f1b35e90c355d6c2be0ba5464a907380fdcc294",
+      "steamSha1": "4c72954e0197c70869a37254059b85a19a75e114"
+    },
+    {
+      "path": "event/m99_99_98_07.emeld.dcx",
+      "size": 179,
+      "sha256": "0f69723fc6ad2ee484c418ae5fa0d3faa11cc3e7eb4cbd62ed5d42330db9d660",
+      "steamSha1": "bdca6c950eeb582d59a2fe371800d6f4ff867efa"
+    },
+    {
+      "path": "event/m99_99_98_07.emevd.dcx",
+      "size": 195,
+      "sha256": "28060d9f91f3c3caf6e5023ebf159d7bc33611f364bb3a4c5e8d4b91e132e7ea",
+      "steamSha1": "8684de13d457a489a103b8c87d5a657d05b909d2"
+    },
+    {
+      "path": "event/m99_99_98_08.emeld.dcx",
+      "size": 760,
+      "sha256": "f6c62c2295ade62c7dcfa2a2846b595209ee4ccf567b9f390c108b3e8730ec0a",
+      "steamSha1": "529a0fefd5e4d8f286d32eefe25588fd73873239"
+    },
+    {
+      "path": "event/m99_99_98_08.emevd.dcx",
+      "size": 1957,
+      "sha256": "5f38f6f177968300e5383afbc6ba56381c649ad438778b8f4fe0d40daa27fc15",
+      "steamSha1": "0acd3ca5d70cf9ad7231e8019ccc5dcc20c9551f"
+    },
+    {
+      "path": "event/m99_99_98_25.emeld.dcx",
+      "size": 136,
+      "sha256": "1e94adbd41b0d2b27a24955b568da550a813a105568365c3fc0399b759959315",
+      "steamSha1": "af964483a85465d5db44d90acaa388cf84cd5a87"
+    },
+    {
+      "path": "event/m99_99_98_25.emevd.dcx",
+      "size": 212,
+      "sha256": "84c6a29a02fd6a96fc8c3b8b991ca0dc20a93208935d5dce720ce57e272082a3",
+      "steamSha1": "0e1d3d6c8d28b08010664dd6bf81fe441f451474"
+    },
+    {
+      "path": "map/MapStudio/m10_00_00_00.msb",
+      "size": 177300,
+      "sha256": "bda3f68445f13730b5bcd950c5413d747a9cf8dbb999d2c11c72f5ba5b8a8ac0",
+      "steamSha1": "183fb550ade665b2c9d46e3d5b69e1be07be4a3f"
+    },
+    {
+      "path": "map/MapStudio/m10_01_00_00.msb",
+      "size": 361908,
+      "sha256": "d33134ff30f3811d9052d1270731eb843d7d2f333f7d968c895cc1dffed4f1d5",
+      "steamSha1": "4a0f4068e1ae8a4eda8552dfa679fea6f7330a8e"
+    },
+    {
+      "path": "map/MapStudio/m10_02_00_00.msb",
+      "size": 89416,
+      "sha256": "0d1656fe2c8a4bdf37232565abbc936b86b3cbabdb898de299a4576587bac086",
+      "steamSha1": "31b4b9e6da50f635b534c4965cb0e2bf80ab69ee"
+    },
+    {
+      "path": "map/MapStudio/m11_00_00_00.msb",
+      "size": 179744,
+      "sha256": "d0fd37f91d82f26413d7dec29cc2e66638c52e0502c1373581bc5d13db0b01f0",
+      "steamSha1": "84567e9ff2c249a4bbfb4973da3fd62b344a3e6a"
+    },
+    {
+      "path": "map/MapStudio/m12_00_00_00.msb",
+      "size": 207936,
+      "sha256": "eeb088800c225df4a6a313002d85bb41b626e29a9dc42257027ab3373c751e00",
+      "steamSha1": "4ab9dfc5d62412ef12edec74c7764622c8d64d1b"
+    },
+    {
+      "path": "map/MapStudio/m12_00_00_01.msb",
+      "size": 210180,
+      "sha256": "5680674234f89c7899f4ec16df8acd24fca51d20ddf98fd7a25bc721b67a3fc9",
+      "steamSha1": "77ef61cfe2861755dbf378148500b1c2b32b1d74"
+    },
+    {
+      "path": "map/MapStudio/m12_01_00_00.msb",
+      "size": 405920,
+      "sha256": "e68be5d13ee27ecf42e30f50b649a98a4bc4fcba75c0207cb34d37c774a605e1",
+      "steamSha1": "5bf5bb8de1001bb4c0e44f05e8b98975283f4d32"
+    },
+    {
+      "path": "map/MapStudio/m13_00_00_00.msb",
+      "size": 230556,
+      "sha256": "9bff6063d0e7ce80f8a316d49dc737a7d1d27328ced29c105d7cf32d9b737585",
+      "steamSha1": "84a0657e9446a5d020b63c2763b96d5b464a0148"
+    },
+    {
+      "path": "map/MapStudio/m13_01_00_00.msb",
+      "size": 157608,
+      "sha256": "5d5a2956d467a98f10b296a0b04c8d30bbfd3e3794a9a106c25381d82cd19394",
+      "steamSha1": "6ce52605a9bd0f7d5d0f76d98d7e2c2cb601bfa4"
+    },
+    {
+      "path": "map/MapStudio/m13_02_00_00.msb",
+      "size": 169104,
+      "sha256": "de8f234dd5af3e022e8508c772011fd44e8d36e0d1d0dad042adf8bab09dc779",
+      "steamSha1": "2ab5dd2214e98b53a438fbf628267f65cf78b980"
+    },
+    {
+      "path": "map/MapStudio/m14_00_00_00.msb",
+      "size": 323292,
+      "sha256": "4ecb1a8329d66d21f726c12617f63f0a3b2a62279da251b200eaca664a16e4e9",
+      "steamSha1": "127230260df1a3f7c2b729bf0df656164013510d"
+    },
+    {
+      "path": "map/MapStudio/m14_01_00_00.msb",
+      "size": 288032,
+      "sha256": "eb3262dce99a28667c487dea46b3bb0e97fa884cf7544901ab1984bc9cddd86f",
+      "steamSha1": "1ee8b4e15a10167b47d60f8edc6e63d72a907339"
+    },
+    {
+      "path": "map/MapStudio/m15_00_00_00.msb",
+      "size": 136240,
+      "sha256": "1828f5540dbd3cb91e0a2b1143e2a7b83ed7764554f6e4cf70e2028ad5a45419",
+      "steamSha1": "a419677d0c46f0482b8104b57b003a59c9aaef88"
+    },
+    {
+      "path": "map/MapStudio/m15_01_00_00.msb",
+      "size": 180740,
+      "sha256": "a077593fda6c8d73b7220366f23e23716560f1d1fbd03b09bdc97be11d271367",
+      "steamSha1": "5b62889d62972a81bbd541878efb04f8a4a8019e"
+    },
+    {
+      "path": "map/MapStudio/m16_00_00_00.msb",
+      "size": 138492,
+      "sha256": "b6c61a5e90882d450d8dea85f49c90f926b2b893df05c993c25c1908e457e01a",
+      "steamSha1": "4bf1692cd93d4130b654aae3619f3d5e7225064a"
+    },
+    {
+      "path": "map/MapStudio/m17_00_00_00.msb",
+      "size": 228768,
+      "sha256": "b8eed7579c30abcaf731c4c470a79f69c8449ac266dd5c3875d178168fa22fc0",
+      "steamSha1": "ca5eb070aa94e385a7ce3ff69938431abebc601c"
+    },
+    {
+      "path": "map/MapStudio/m18_00_00_00.msb",
+      "size": 54296,
+      "sha256": "ddb52ac2638e47ef963917080844405adcbe93986becc7cee19fa2086150c6af",
+      "steamSha1": "049c325e3939f41dbd2309a9a4f27054caee000d"
+    },
+    {
+      "path": "map/MapStudio/m18_01_00_00.msb",
+      "size": 109036,
+      "sha256": "d9051999ea31aaffe77accad352985cc7629b791c115d28266ea20c8b36aa56e",
+      "steamSha1": "862780242ef78ed1a59782ab9d4602c2962eb799"
+    },
+    {
+      "path": "map/MapStudio/m99_80_00_00.msb",
+      "size": 11620,
+      "sha256": "7b5e48c6d152cb2df836fb7c62f40cbc3df0f046d85331e357fff1568ad59f88",
+      "steamSha1": "9fbdf92d687516b0280d378488574cea6132c1ff"
+    },
+    {
+      "path": "map/MapStudio/m99_80_00_01.msb",
+      "size": 4212,
+      "sha256": "502210c3710e5f5d3420cc0f7d25c57723897155d0da166d513272d26e4c83df",
+      "steamSha1": "dcea0e7105d9ebd70f18c49599baa9d91913e975"
+    },
+    {
+      "path": "map/MapStudio/m99_80_00_02.msb",
+      "size": 1836,
+      "sha256": "42c0816c7c2cef3f6c45be697d26da1350a0bea3e436e46ae02f59e615b5fef0",
+      "steamSha1": "f6c0c9af4e2c6831f4c97f9ebc0e844721680c7a"
+    },
+    {
+      "path": "map/MapStudio/m99_80_10_00.msb",
+      "size": 2820,
+      "sha256": "975f2a2bb96881716f0703e30b8e773af1a8c36d7bf71a6e6f74955bd9927c76",
+      "steamSha1": "0ed773b029157e744d9372ccc3c6846dfffcc373"
+    },
+    {
+      "path": "map/MapStudio/m99_80_10_01.msb",
+      "size": 1676,
+      "sha256": "ae95d2e0e4fc0df1f4cebc50fe8fe129e44611f1f33479c40ffcf9152ba2fe7a",
+      "steamSha1": "158a89e340ae016e4bbb44112d79e302759b84ac"
+    },
+    {
+      "path": "map/MapStudio/m99_80_10_02.msb",
+      "size": 3036,
+      "sha256": "534243dea2161b85026560e9495afc664e810a75fe0271815cbf44d5193f4045",
+      "steamSha1": "e26cd1d7335322102e2fdc1e166e439f5d84a3e3"
+    },
+    {
+      "path": "map/MapStudio/m99_80_20_00.msb",
+      "size": 8924,
+      "sha256": "7592891d1fce7cdd8540b7a0ec74107a5e0e89ee43673d75f85484be0e5d5cfe",
+      "steamSha1": "83840ed83bab25e0d7394c8fb41039220422b3a8"
+    },
+    {
+      "path": "map/MapStudio/m99_99_97_00.msb",
+      "size": 16524,
+      "sha256": "3f4e7344ae7a9cc91035f88fa5365c8865c063eed7f67ca2596c790493757072",
+      "steamSha1": "4fcef5a7b788f0a0149fb826ce5af8c93e825cf5"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_00.msb",
+      "size": 10884,
+      "sha256": "6237e91db3b528c6c6d6d20e92e00b6ef989fd2e407c1323d77501fab3e0ad33",
+      "steamSha1": "e0ca4234984665edfa5d738dd54157b374ac04cd"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_03.msb",
+      "size": 18804,
+      "sha256": "39c5607c44a12d875aabf91b8c6849a15d9524fde62f7fe1f9cf09de02b714b1",
+      "steamSha1": "f53dd405ff15813f6a9968edcfd0e4ba5b419175"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_07.msb",
+      "size": 55080,
+      "sha256": "cd61fd98428f532e4b032a8791add4af69dbde9a1ed0263c9b317f51d3d5abd8",
+      "steamSha1": "28a07194df5ebf5c9e090fe20735ff5acd5b9fe2"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_08.msb",
+      "size": 38236,
+      "sha256": "02e19201a9c8884b885602186c49621627bbc52f3bcf246b0624f56b49c65830",
+      "steamSha1": "08e814f3ebd846d008f872bb302146a68cfe720d"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_09.msb",
+      "size": 11036,
+      "sha256": "cf306f1da89586ea6019fc4167fba6b2259902bd944e3219f86a6822f4e43677",
+      "steamSha1": "60ccf284ab32f426b1365ad5e09441ced4434775"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_20.msb",
+      "size": 20880,
+      "sha256": "dfb1272a31a2ed6b29e12e9d5541b85f6cf662859745a956a71de42f0bee4354",
+      "steamSha1": "79d3edf905732f02d339e600c9da2144d0a6cba9"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_23.msb",
+      "size": 26368,
+      "sha256": "0bb1e68722339e5cf8c38b3f7b21c4c7d1efff0fe1367609c461e2ce24e8ce7e",
+      "steamSha1": "acb5e8604e505b7f9f79da224d4bda00e9a846f0"
+    },
+    {
+      "path": "map/MapStudio/m99_99_98_25.msb",
+      "size": 18960,
+      "sha256": "27a4b00315d6cce1a6589315587f1af78fb95f0c220239a8e53ce6b2e48988a3",
+      "steamSha1": "ebea69f2c2465be757edb702fd6ee79abba9acd2"
+    },
+    {
+      "path": "map/MapStudio/m99_99_99_99.msb",
+      "size": 8000,
+      "sha256": "92ffdca741f1371377cd80843c3f68a73a0898b33bc61a6668cc186b65adcc5b",
+      "steamSha1": "325a01df199448d813b0c4a0f46d9e29fd65c3e4"
+    },
+    {
+      "path": "msg/ENGLISH/item.msgbnd.dcx",
+      "size": 346275,
+      "sha256": "20193b611fdf087da4d7d098f9ff754b0bb59f636519c483ba7960f77cfbf691",
+      "steamSha1": "02606fb5353d2f88f3146d9a70ee925003022aa3"
+    },
+    {
+      "path": "msg/ENGLISH/menu.msgbnd.dcx",
+      "size": 329829,
+      "sha256": "0c9d6c7e6a12bf4ad7ab68ec1fd31419651667e7521f52f267c782e85967627b",
+      "steamSha1": "a4b69ee2521248ff5129af2410d3d621309f44fd"
+    },
+    {
+      "path": "msg/FRENCH/item.msgbnd.dcx",
+      "size": 359756,
+      "sha256": "1689fd66c2cb426426dfdb0ede1e273859f9471cabcf4bacf05b024ce25f9b29",
+      "steamSha1": "3424497c5697ec5795d16870de35d73ea31a175c"
+    },
+    {
+      "path": "msg/FRENCH/menu.msgbnd.dcx",
+      "size": 355183,
+      "sha256": "591b836c1b471fe814fb9800203e437bdb2b0b7063f5b75613664074cb8b016b",
+      "steamSha1": "e08cfb58aa5941408d65150cd652e72d7590cdf5"
+    },
+    {
+      "path": "msg/GERMAN/item.msgbnd.dcx",
+      "size": 361342,
+      "sha256": "8955c346a27950a2634bd1122f7f40226e92f1e83031d5c526508b2d3f898d61",
+      "steamSha1": "d3b81cc6b0231c534c559846ff2f100d916f1bc3"
+    },
+    {
+      "path": "msg/GERMAN/menu.msgbnd.dcx",
+      "size": 348747,
+      "sha256": "4865a9e4311f686e7aa4b0403370ae9a323fdd3d28067d5621672d466c68423b",
+      "steamSha1": "469623f99e7f988ded0673204c72e69f5d5f31ac"
+    },
+    {
+      "path": "msg/ITALIAN/item.msgbnd.dcx",
+      "size": 352198,
+      "sha256": "1ad8533e1dc50fe0856f0bcd718939720c1e094d0498252c0f0402a13e417706",
+      "steamSha1": "02bbfd8d92e088a4df7dbdd699353585d7e2ccca"
+    },
+    {
+      "path": "msg/ITALIAN/menu.msgbnd.dcx",
+      "size": 332123,
+      "sha256": "ac92b13628936463f2e385bc687d6dc61337134d974c784b69000753c2509ffd",
+      "steamSha1": "94fe5357d5b7e9fb61a90f8c7fd2ed78f2cf7401"
+    },
+    {
+      "path": "msg/JAPANESE/item.msgbnd.dcx",
+      "size": 280783,
+      "sha256": "cf6ff23895ba796b3e580764ba2a2d10473c6ef9c47a06b281df4d5519d08d67",
+      "steamSha1": "fba2a12a60dbe3b7c26915ead1647e063f70c9a6"
+    },
+    {
+      "path": "msg/JAPANESE/menu.msgbnd.dcx",
+      "size": 204065,
+      "sha256": "7bfa98273e33a659271847e1f33ec6a66aea6ba84629d4aa2abdf30c2ffb751d",
+      "steamSha1": "03a1fbf8e4a96747f0c4cf45876050fa0a06b6f2"
+    },
+    {
+      "path": "msg/KOREAN/item.msgbnd.dcx",
+      "size": 291325,
+      "sha256": "2e4f4a64c7f07c69c63d1f1bbe3051f134b204ef410560240405d596b94e1cf0",
+      "steamSha1": "47d51246ceb82e844b78036e91e7c7f2b05009cc"
+    },
+    {
+      "path": "msg/KOREAN/menu.msgbnd.dcx",
+      "size": 265085,
+      "sha256": "ddcea496e7b8dee49f7b5f60110a280759fc239ac5c320a88191b4d671a471b4",
+      "steamSha1": "1f064bd9b00068b0de1419c3d60c27aa89fb61eb"
+    },
+    {
+      "path": "msg/NSPANISH/item.msgbnd.dcx",
+      "size": 347246,
+      "sha256": "9ca5b8a834f2c5a7829caf2c6345718cb6eed35584227379d215837ff72c2936",
+      "steamSha1": "3df5176591123455b916ca0d6cbb530ad475f26e"
+    },
+    {
+      "path": "msg/NSPANISH/menu.msgbnd.dcx",
+      "size": 331154,
+      "sha256": "adaa2a250138cc782e0b3ff430a344d9584819e5f9e0d818dc3eb5a27fdb099f",
+      "steamSha1": "cd1dd6113e7ec75777f0194a61574bb56650da87"
+    },
+    {
+      "path": "msg/POLISH/item.msgbnd.dcx",
+      "size": 362106,
+      "sha256": "9551fe998a2c39975e75fc3938699ed00f135a60a5c6c4001cfb21835d7ff9d7",
+      "steamSha1": "95b4c9d645709f467bedb8899adfd6acfbab725d"
+    },
+    {
+      "path": "msg/POLISH/menu.msgbnd.dcx",
+      "size": 342746,
+      "sha256": "66dae7c51179811b4ec3a1175b9599728463f0fddc504702572ab504f6879cc6",
+      "steamSha1": "4304746a901f1ed18c39e34205d94deb8359bda6"
+    },
+    {
+      "path": "msg/PORTUGUESE/item.msgbnd.dcx",
+      "size": 357748,
+      "sha256": "7bb0120a661e5bf4e893aa9d6c951650c1788c8db5a157739bf06a3045f38352",
+      "steamSha1": "ea8314d7a6b4f76f02ce078be6ead13230468c35"
+    },
+    {
+      "path": "msg/PORTUGUESE/menu.msgbnd.dcx",
+      "size": 333684,
+      "sha256": "797d3b65f9a6da21b1e372425b5c033490fe93e03528589c09345ab84e52ec51",
+      "steamSha1": "558479664b79cc7b779819c53f8603ab226717f7"
+    },
+    {
+      "path": "msg/RUSSIAN/item.msgbnd.dcx",
+      "size": 346323,
+      "sha256": "fcb26892e1aa4026825e4c527312e12a58fbb3243f75a5ff3ac9394b1ed4397e",
+      "steamSha1": "3fabf22e294d2ff8fb4b68bd0e0a98edaa43f02e"
+    },
+    {
+      "path": "msg/RUSSIAN/menu.msgbnd.dcx",
+      "size": 343475,
+      "sha256": "e71c4ca3d80076cd43ce2812f6a3856f252c41bfcbd8628aae9a93872353edab",
+      "steamSha1": "1ded752446c733563898464533b5e5afc4ba1ed8"
+    },
+    {
+      "path": "msg/SCHINESE/item.msgbnd.dcx",
+      "size": 277035,
+      "sha256": "2cf242f0996136d6f8903f682aed3cede24aa99b244b12205ff4bb54cd4472f2",
+      "steamSha1": "ec2a83a7a1bae5fad2bf81c98d7075bcdb0d7a29"
+    },
+    {
+      "path": "msg/SCHINESE/menu.msgbnd.dcx",
+      "size": 253276,
+      "sha256": "4a98e427e747ca35195cf83b59705d6f5cfd2d94e392ace52aa20d0846fc0f20",
+      "steamSha1": "57ae0d89eefd61fc5451fb206ac673fb60d1638a"
+    },
+    {
+      "path": "msg/SPANISH/item.msgbnd.dcx",
+      "size": 353131,
+      "sha256": "830fb6645e6d42b8d8fb547699bf874bf16eb451f3f5775684d60684c1710050",
+      "steamSha1": "d63c3d9fe9f319d62190cce6c5f3c64b1865ddd5"
+    },
+    {
+      "path": "msg/SPANISH/menu.msgbnd.dcx",
+      "size": 333346,
+      "sha256": "f85a9f25b3abe628cfde276b9a92190e8a505b1d7bb6e0dd89080edbcd7ba03c",
+      "steamSha1": "34508f92461c31818110fc3e00418b740b4967ef"
+    },
+    {
+      "path": "msg/TCHINESE/item.msgbnd.dcx",
+      "size": 278085,
+      "sha256": "83f6879f135d5c84cdf3b7b5d0aefd245e0c8fe7847e66aa573d052bb0569985",
+      "steamSha1": "3f10d9d950560bc46dae7c2f96199c5ec7369732"
+    },
+    {
+      "path": "msg/TCHINESE/menu.msgbnd.dcx",
+      "size": 255801,
+      "sha256": "85e36073ad0b2fac013d35abff59c634f691f28f647e09de57295fe89447c9fd",
+      "steamSha1": "3d92e613171e99c549e05eec7fb658518575e0a4"
+    },
+    {
+      "path": "param/GameParam/GameParam.parambnd.dcx",
+      "size": 498505,
+      "sha256": "cc4a81cc87f028534d965c908a8aa7dba2f9e235ac30f5e72ddf6bb45dc7b5ab",
+      "steamSha1": "7dd9a1a21f4e56d5efaeefddb3b6918f289d7272"
+    },
+    {
+      "path": "paramdef/paramdef.paramdefbnd.dcx",
+      "size": 60242,
+      "sha256": "647bd58afc8f4f30c6d007626bf50fc0e66d9a93f6bf56666e29c0d767e0f6e6",
+      "steamSha1": "12d20f7561a1f15f1f5f0a57fca41e15a65b8366"
+    },
+    {
+      "path": "script/aiCommon.luabnd.dcx",
+      "size": 159260,
+      "sha256": "70dde39542ea46659bbce0a9334fd5fd43453558379fc592c32cb144ed48f3a2",
+      "steamSha1": "b1b22df6af3d909f08c15416d7a506d46d062623"
+    },
+    {
+      "path": "script/eventCommon.luabnd.dcx",
+      "size": 41172,
+      "sha256": "d45e5c0cce6102195e89e725bfcecbe99d6d028289367484ba89ad8f0ce43816",
+      "steamSha1": "363c5befc5380199e5655c4d7ce405bf7539f92e"
+    },
+    {
+      "path": "script/m10_00_00_00.luabnd.dcx",
+      "size": 49005,
+      "sha256": "3a3e6d9cc364c5714bf923e08a01f789132e41c25a298d522c789b981496de85",
+      "steamSha1": "6a1e9208f67782d4c9c23bca3027e0383484f743"
+    },
+    {
+      "path": "script/m10_01_00_00.luabnd.dcx",
+      "size": 108380,
+      "sha256": "452a257e5adffe57fb21c5cd0afe0ddb99fd151e5d7efa10de01c4da5e1f76fe",
+      "steamSha1": "28a8fbe399451164c5fe62748f3967a7718728ce"
+    },
+    {
+      "path": "script/m10_02_00_00.luabnd.dcx",
+      "size": 62874,
+      "sha256": "be92913bc75c7e96453ef77638485dcf5da05b9d019e60dd6c573e3e3d1a0044",
+      "steamSha1": "55ac11fddcbd56245a31b454308f8d6aa4078b53"
+    },
+    {
+      "path": "script/m11_00_00_00.luabnd.dcx",
+      "size": 47038,
+      "sha256": "64a93523f60ec76f9f18d1249918d3c2fae36c57a3470aca461f1727b9c1124e",
+      "steamSha1": "df9a20bf865e5e311e142aad2b366851748043f2"
+    },
+    {
+      "path": "script/m12_00_00_00.luabnd.dcx",
+      "size": 67623,
+      "sha256": "7b2c732cab38775c266870e1509c34f090cd304edb812faeace58f31c8f49014",
+      "steamSha1": "76c143c9c0068e35e732d29cb7f7d19036f4d1e9"
+    },
+    {
+      "path": "script/m12_01_00_00.luabnd.dcx",
+      "size": 100825,
+      "sha256": "c3cf623062c3ea53e185c94987b47eb9f9839387c6131afc7ef40df6f3198b3e",
+      "steamSha1": "e4074079f836e5cf45180688d74bfabd2d8bb0c4"
+    },
+    {
+      "path": "script/m13_00_00_00.luabnd.dcx",
+      "size": 40612,
+      "sha256": "f902d64981f27c8e78dc0092bccbe19eb5c1d7c9d11d70e02c0d2289837b04bc",
+      "steamSha1": "20b06a29a1e3fcd7a4ebc3e62cd368fb359b7007"
+    },
+    {
+      "path": "script/m13_01_00_00.luabnd.dcx",
+      "size": 51496,
+      "sha256": "1b88579d86fe6b5fd0b6707334be1b3e21f1036ffb702ac094a43be0c734cb05",
+      "steamSha1": "e295dbcd13ce207fff565a9e62a07872d943c849"
+    },
+    {
+      "path": "script/m13_02_00_00.luabnd.dcx",
+      "size": 22198,
+      "sha256": "c9e2476cce24f26c77150f896736c742ed9090516601b376239d9707a973c3af",
+      "steamSha1": "32f150be0e5bb11d02b2d272cf0e77c6bead4f1a"
+    },
+    {
+      "path": "script/m14_00_00_00.luabnd.dcx",
+      "size": 52357,
+      "sha256": "c398d39cb499fcf5eb2f7ce44ecc0b7351df8985bdf3ffb6b5afef4edeb66d10",
+      "steamSha1": "828f82248b6d4bee3ddf0ae773c9a778da9848b1"
+    },
+    {
+      "path": "script/m14_01_00_00.luabnd.dcx",
+      "size": 80508,
+      "sha256": "0f37d596f0911a9c72a7333c55b739fadb97137c0286d3f5aef8320f9d7cd40e",
+      "steamSha1": "0f2e6caf5672280273cb5ad9b331da56fdd4caf7"
+    },
+    {
+      "path": "script/m15_00_00_00.luabnd.dcx",
+      "size": 64069,
+      "sha256": "0ab0d9e8e22fe026086b7484e1e8790ca83314fa0e13055354f294e981df6816",
+      "steamSha1": "6a2b8e7a3fa7e0b5437f153804bbdeb755cf84e0"
+    },
+    {
+      "path": "script/m15_01_00_00.luabnd.dcx",
+      "size": 119047,
+      "sha256": "cf0ec76a5d183828779168ef3de35c38e45194d36fd0fbf5a64d4c0a9499431a",
+      "steamSha1": "43f8ba4df3cf2451cdd82dee43e7d6b6ef6530e4"
+    },
+    {
+      "path": "script/m16_00_00_00.luabnd.dcx",
+      "size": 38794,
+      "sha256": "61d93b5de62816d9e20960dea1561cbd4b00bd5c93a66c8a68c421da53d7ccce",
+      "steamSha1": "e040c514eaa17854f3fb02d1c6164b49ce6f3daa"
+    },
+    {
+      "path": "script/m17_00_00_00.luabnd.dcx",
+      "size": 52761,
+      "sha256": "db5b1b73244dc2fda896acf8a04ad3fbcaaecfbb823e9fe4a23e867c51484ba9",
+      "steamSha1": "0d21861dbd7795f7f22757b0418793a251284344"
+    },
+    {
+      "path": "script/m18_00_00_00.luabnd.dcx",
+      "size": 23988,
+      "sha256": "892ab23d4fdcaedc6d27a4c67af22c9acbadc68257101f507aadd20831333269",
+      "steamSha1": "7fac990faf5810ef7bc716fff54192c7ab6f2064"
+    },
+    {
+      "path": "script/m18_01_00_00.luabnd.dcx",
+      "size": 40272,
+      "sha256": "996fcd93b5bc960cf17cebdf18b75a5b8ec627d90d7ea0ac06f5a3af55910afc",
+      "steamSha1": "c73ca61474d6b974bbe887e19a4174ba509e5d02"
+    },
+    {
+      "path": "script/merge/aiCommon.luabnd.dcx",
+      "size": 159260,
+      "sha256": "70dde39542ea46659bbce0a9334fd5fd43453558379fc592c32cb144ed48f3a2",
+      "steamSha1": "b1b22df6af3d909f08c15416d7a506d46d062623"
+    },
+    {
+      "path": "script/talk/m10_00_00_00.talkesdbnd.dcx",
+      "size": 11069,
+      "sha256": "afef6c73272edae08a98670d469b68266d656d0d8fae0ee71f248f9f7a08b591",
+      "steamSha1": "7bd4c0328ab784f8298e05a6432d5ea9f8e234eb"
+    },
+    {
+      "path": "script/talk/m10_01_00_00.talkesdbnd.dcx",
+      "size": 31998,
+      "sha256": "db97dd40e40f152c418441abd0dfabfcf5312c8a85539ae89da939bf8a2da6eb",
+      "steamSha1": "e148caf3fd15c3fc1d1078872c411373ea0e7a8a"
+    },
+    {
+      "path": "script/talk/m10_02_00_00.talkesdbnd.dcx",
+      "size": 62638,
+      "sha256": "68936061967d55942f5e1a65defb2590d558bc22779ddefd12f88d2d508319bb",
+      "steamSha1": "0749855233f37e708efd62fdd02bd6126371a33a"
+    },
+    {
+      "path": "script/talk/m11_00_00_00.talkesdbnd.dcx",
+      "size": 6710,
+      "sha256": "372c1dfa75d465e48a24ce0fbdbfdd53214caa9b010ab0855910d077c2b9a282",
+      "steamSha1": "4bae278f7f1a19f211e1ff2e1907f7f04ce05c5d"
+    },
+    {
+      "path": "script/talk/m12_00_00_00.talkesdbnd.dcx",
+      "size": 15133,
+      "sha256": "2265bdb4bdc54edf45e83637c5133f45ac04ae92d0d60dd64d76e9cd30edbe76",
+      "steamSha1": "43d782fc6e12e7d1112c2e56f8f55244aeab6095"
+    },
+    {
+      "path": "script/talk/m12_00_00_01.talkesdbnd.dcx",
+      "size": 4426,
+      "sha256": "992226d5fffc4e3b93073f889e5147cf7e65b2b2ce0e1a5df3205fb5493a026f",
+      "steamSha1": "c9a7b52cf410b9f4d49efa5dd4465e601bb24c20"
+    },
+    {
+      "path": "script/talk/m12_01_00_00.talkesdbnd.dcx",
+      "size": 22129,
+      "sha256": "b1387e4d88bf89f5d25c45f3341e06c88c066a875f2da700883246607e2f914a",
+      "steamSha1": "1fcb3835bf7b01c2c490676763075c6e8d83f84a"
+    },
+    {
+      "path": "script/talk/m13_00_00_00.talkesdbnd.dcx",
+      "size": 13827,
+      "sha256": "ffa020e8a0e8ebf27976e8653d40ee848446557e1f02961bff6285a928fd65de",
+      "steamSha1": "21c5b8f2fb74044bc80ec4c33bef27621e8c67d6"
+    },
+    {
+      "path": "script/talk/m13_01_00_00.talkesdbnd.dcx",
+      "size": 12579,
+      "sha256": "2a200cf6353de517bf9e744fdbedd16a6868427d2c47cb141668f9f860bda4a2",
+      "steamSha1": "18b44a6fed35bc2bf9e9d18cd74e5a7a4bc26d5d"
+    },
+    {
+      "path": "script/talk/m13_02_00_00.talkesdbnd.dcx",
+      "size": 8922,
+      "sha256": "1f9bbcba5bd6862c2acec5d1fd9edd91a245fbb0d4027f022d9d3c5d351dac77",
+      "steamSha1": "0637481b66b67f85a1c7ddb940f2eacb0bc05bc5"
+    },
+    {
+      "path": "script/talk/m14_00_00_00.talkesdbnd.dcx",
+      "size": 27753,
+      "sha256": "2a32513f22db2de1f129261efac2fe8f3a1bb15b892051152608be5fb1d0048f",
+      "steamSha1": "c81a99e318ecc199132d2deb91f8caa1eef2fb44"
+    },
+    {
+      "path": "script/talk/m14_01_00_00.talkesdbnd.dcx",
+      "size": 9710,
+      "sha256": "4cbcf60927e548aa7b545229a1b193dcc90cc1d2f6d96982c91eb6679138938c",
+      "steamSha1": "a693ec312c6152b7f8e1244f2e41abb47d4b0301"
+    },
+    {
+      "path": "script/talk/m14_02_00_00.talkesdbnd.dcx",
+      "size": 103,
+      "sha256": "bd4bc59fff98d0ff75b2b07085b641fc41c21d387802c8267d8ad6fad17a8db4",
+      "steamSha1": "7866c761bd8fbd77ae46a1a48c6be51000a0a0f5"
+    },
+    {
+      "path": "script/talk/m15_00_00_00.talkesdbnd.dcx",
+      "size": 10672,
+      "sha256": "051041daea0709fa1f1201f099de030392239d8192e53851f6206f4b82b8bad5",
+      "steamSha1": "1a20fae2e20e5a122da09381df839f938d580745"
+    },
+    {
+      "path": "script/talk/m15_01_00_00.talkesdbnd.dcx",
+      "size": 25323,
+      "sha256": "40c2baac4981aef295ad01152002fa720213649cdeaa339aec91cfe00720ff61",
+      "steamSha1": "64943eace07d53102af47ec3307345fafff969eb"
+    },
+    {
+      "path": "script/talk/m16_00_00_00.talkesdbnd.dcx",
+      "size": 20181,
+      "sha256": "df53540ee729b92849012366a15ad8969b8e81e8758b75a5ebbd38e9528bca29",
+      "steamSha1": "bc5abb34a0339450af33744a1dddd912443fb156"
+    },
+    {
+      "path": "script/talk/m17_00_00_00.talkesdbnd.dcx",
+      "size": 11736,
+      "sha256": "c7965e05ae1af091310ac460e0350e82618bb018233c887eadbac34472a31f72",
+      "steamSha1": "c467137de7c4315e6110668b85f6b94c6cdadadd"
+    },
+    {
+      "path": "script/talk/m18_00_00_00.talkesdbnd.dcx",
+      "size": 21230,
+      "sha256": "90bcecd264afd83a2aabc11d932ef295c0ed71f6a36703f8aae1c8afcee7d6d1",
+      "steamSha1": "e3678af4f571c27d184b42d0fec547ed2db90af3"
+    },
+    {
+      "path": "script/talk/m18_01_00_00.talkesdbnd.dcx",
+      "size": 7242,
+      "sha256": "500a6719a5a60df07397c8e955996716c2a0d172a174640f06b2db0b0e806094",
+      "steamSha1": "0767a40d996b59fa1b76ce686922b9f373eeab82"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_c3471.ffxbnd.dcx",
+      "size": 395800,
+      "sha256": "207b2fdc461baa9b67fc576583f622fb08567f144e4b3a64c4779a6f0bb4b97b",
+      "steamSha1": "349bf3c0c52b511775064d812461d31401db7b1c"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_c4100.ffxbnd.dcx",
+      "size": 189253,
+      "sha256": "5bdede1110549ee254857f03973a30762beb6e490c77bf4a97c1be70484ce579",
+      "steamSha1": "60812c4bc93e82bf77ac3f57859fbdedbce082fe"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_c4500.ffxbnd.dcx",
+      "size": 305495,
+      "sha256": "074309aa6b95b84b95267890b590e1035ccfbfed984dbeaa95037995eb814dec",
+      "steamSha1": "60ae67f9a601c28b873b30e05e05cff28f8a0d15"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_c4510.ffxbnd.dcx",
+      "size": 59953,
+      "sha256": "5eda01e3187fc696a54a53f762dd2351c8b6e1073053136e5fb92230820a0cb4",
+      "steamSha1": "1d9aa51ad2429f5089deb50ab68dfb9e2b4e90c1"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx",
+      "size": 67445412,
+      "sha256": "00d0e8e70d8f623e256c5fee964fbc85ec8075fa06fa4d6ad834d5b14f6419a1",
+      "steamSha1": "bc53531d6681895a60216a857d3a6287feebf277"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m10_00.ffxbnd.dcx",
+      "size": 1398024,
+      "sha256": "0f22ab019899e588fac7b2b03f0fadabc37e75d76c82c14105e7449cd8bf2ac6",
+      "steamSha1": "e1afc72c89d966121a51ea9bce5d4138fad46a09"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m10_01.ffxbnd.dcx",
+      "size": 1394407,
+      "sha256": "9ec0c47e233901ea12c9d34b3249b6e6915e7098c5d0742b6c7bea6ca02fd11e",
+      "steamSha1": "441c8de677464fff4c9edfb4791695f5e4ffff9d"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m10_02.ffxbnd.dcx",
+      "size": 143556,
+      "sha256": "7fc4e3cf4fb79d9d2d183af3505858e18446773239dd22adc6818b6d612229d0",
+      "steamSha1": "ffe9dc7bb29f78b62be2688ed3aff3c7b15d86e7"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m10.ffxbnd.dcx",
+      "size": 222762,
+      "sha256": "1e16cd284fe16743ba48e070791d2a92f4073d4c6851af1df4a9c24de6990d86",
+      "steamSha1": "dd431d98d1fe86a587c78f95f1160657f533dc1a"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m11.ffxbnd.dcx",
+      "size": 954271,
+      "sha256": "8475c3d6ab0e3841d671a5507d6ca7957d8583c8d3509e3747b0af31b7afa821",
+      "steamSha1": "ef67db5cc05a502b55644db48722c6d50bc00156"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m12_00.ffxbnd.dcx",
+      "size": 772223,
+      "sha256": "2f18cac5687e552468dc072454913cadd99618550cdbdd650c08bf469ec1f948",
+      "steamSha1": "036d789d36bc8ec85f2598f9e87e3e9a7e47b1dd"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m12_01.ffxbnd.dcx",
+      "size": 1467396,
+      "sha256": "9e712d43ea279a46daba6fb5672cf3fda9caaf69ab2feb296fe08141da33dfec",
+      "steamSha1": "728b19fe9098954a46b714268bdd6a0643268b4d"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m12.ffxbnd.dcx",
+      "size": 1308938,
+      "sha256": "47bd8d91558d3fda8c86df92c7f9d4ca37eb6d6ab5084602801093690f57e6dc",
+      "steamSha1": "d081af6ddd1463399855b648e05421a24b5b171f"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m13_00.ffxbnd.dcx",
+      "size": 180062,
+      "sha256": "f2f4d6499b0799ffff8b27ce7925ea7a15da2e5d78ec7c075e7e8bce20441e71",
+      "steamSha1": "de2f0ef73548724d9b553c021c332034834ef3f8"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m13_01.ffxbnd.dcx",
+      "size": 282837,
+      "sha256": "9046ac3231f58ee77b646d7359524635a771569ca3436be32c7b92edf4dca75b",
+      "steamSha1": "d988b72a607196f4696d8cbd654673302a3215a4"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m13_02.ffxbnd.dcx",
+      "size": 504686,
+      "sha256": "0d2d6f2a381c8869db8b03c489bdc106c24775548cb05de6efb735daacc97c63",
+      "steamSha1": "147a8349ceec0a3db2e8116cf2afd3184cfb617e"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m13.ffxbnd.dcx",
+      "size": 364045,
+      "sha256": "85765097176c26db5b2ce618ecb5ad80f026d52d595091f1d61bc012ed4d7efd",
+      "steamSha1": "25c12c90866d76e86030e5b6746d501a6f85cf05"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m14_00.ffxbnd.dcx",
+      "size": 210593,
+      "sha256": "2787fb3ccdb237c6690675ed10bde00534cd14d7fd05f97e642a82973472f870",
+      "steamSha1": "6376f0609dbeef90b000db1676675372ddfda608"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m14_01.ffxbnd.dcx",
+      "size": 838249,
+      "sha256": "a9745d4284390e5a2560845a2fd9744bc3792e328bedfcae0381ce56432b1fd9",
+      "steamSha1": "105dfbcba8f25bb165fe956fd4f66e00faa230d5"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m14.ffxbnd.dcx",
+      "size": 1860829,
+      "sha256": "64c95c7606a96c60d665eb84053501864af9edd4100d6da6c1d9fa343e85423f",
+      "steamSha1": "9eb2e9ed82387cb7277407d8940870c656dc6ea9"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m15_00.ffxbnd.dcx",
+      "size": 417178,
+      "sha256": "0051fb7c85ed1fc58533be4126abf720e3724d274299a1b05b4ce3eb85b84d1d",
+      "steamSha1": "ccecbe4e65ec08302edf0b815c8453bcfb5ada02"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m15_01.ffxbnd.dcx",
+      "size": 677151,
+      "sha256": "be6e2e67b01808f626bbbcd036110def390a088509f3377df05705cfde63880b",
+      "steamSha1": "552bbfbf94f98b674685e83eb853c91d5c13936d"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m15.ffxbnd.dcx",
+      "size": 123437,
+      "sha256": "25c4266a27a65a617673546dda9cbc28ca495da299975437e9baeaea81f43828",
+      "steamSha1": "516635bc5274aff76bd347fc28efe7537fadd3ea"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m16.ffxbnd.dcx",
+      "size": 1653641,
+      "sha256": "b12e6860323c9594cdf6dfd34cb03da69eb8f2e6acb9205e9a2faf1fd14b1ea6",
+      "steamSha1": "731150f35bb2f70655c9e87308b9854386ca0017"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m17.ffxbnd.dcx",
+      "size": 1069320,
+      "sha256": "730923171c50fd89ab25f9c80e48bc07523e6be6b2e98fe829ec6c2172c28caa",
+      "steamSha1": "3d5979062f26b392412ea83216e89d8845d7253b"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m18_00.ffxbnd.dcx",
+      "size": 242470,
+      "sha256": "0a54ed2e1ff0b21ee9adfb14514a5b11b42e1d20c081bf9dd88649751d15cea4",
+      "steamSha1": "44d0f7caea0b7ec3d39afc583c72d12591da8839"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m18_01.ffxbnd.dcx",
+      "size": 125679,
+      "sha256": "0dc692dd503833d1878f74d5b74d3b3a9d7e4dcfd3849ef7ecbdac192a6d161c",
+      "steamSha1": "eaadec992429fee89010b0a4e50975a477bf5720"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_m18.ffxbnd.dcx",
+      "size": 194263,
+      "sha256": "aeabe9bfa3259b64125916cf379cd777c25dcfdaa3d3dd2fdcbdaf4e0dcd459c",
+      "steamSha1": "9be12ae7337cc9a7d845ad7fa93ff45cf05441cd"
+    },
+    {
+      "path": "sfx/FRPG_SfxBnd_Patch.ffxbnd.dcx",
+      "size": 1753816,
+      "sha256": "d9f8faf72da5300cdc6e69366fca917131bf050780c8a833feec881ba5c9497b",
+      "steamSha1": "7ed01f96fc82f58c79143653fcf81e979b9fba4a"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { GenerationSettings } from './generation.js';
+import type { SnapshotTrust } from './gameFiles.js';
 export type EngineName = 'combined' | 'fog';
 
 /**
@@ -344,6 +345,10 @@ export interface GameStateReport {
   snapshotId: string | null;
   activePackage: string | null;
   problems: string[];
+  /** The trust of the saved snapshot (docs/GAME_REFERENCE.md); absent for an older backend and when there is no snapshot. */
+  snapshotTrust?: SnapshotTrust;
+  /** Set when a snapshot replacement was interrupted and has not been completed: nothing that writes may run. */
+  snapshotProblem?: string;
 }
 
 export type OperationResult<T> = ({ ok: true; correlationId?: string } & T) | {
@@ -401,3 +406,4 @@ export * from './diagnostics.js';
 export * from './problemText.js';
 export * from './settingsRegistry.js';
 export * from './challengeOverlay.js';
+export * from './gameFiles.js';

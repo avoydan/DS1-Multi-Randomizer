@@ -9,7 +9,8 @@ import { createPipelinePlan } from './core/pipeline.js';
 import { generateRun, type GenerationRequest } from './core/generationPipeline.js';
 import { InvalidConfigurationError, validateRandomizerConfig } from './core/configValidation.js';
 import { exportPreset, importPreset } from './core/preset.js';
-import { GameStateAuthority, defaultStateRoot } from './core/gameState.js';
+import { GameStateAuthority, defaultStateRoot, managedRoots } from './core/gameState.js';
+import { loadGameReferences } from './core/gameReference.js';
 import { describeEnemyPool } from './adapters/enemyPool.js';
 import { discoverGameInstallations } from './core/gameDiscovery.js';
 import { userMessageFor } from './core/userMessages.js';
@@ -43,12 +44,20 @@ const HOST = process.env.DS1TR_HOST ?? '127.0.0.1';
 const PORT = Number(process.env.DS1TR_PORT ?? 43177);
 const TOKEN = process.env.DS1TR_API_TOKEN;
 // The single backup/restore authority is also the only trusted pristine source.
-const authority = new GameStateAuthority({ stateRoot: defaultStateRoot() });
+// The bundled references of known original game builds (docs/GAME_REFERENCE.md); without them every game would read as unknown and the application
+// would refuse to save the original files on its own. A reference that fails to load is skipped and logged, never fatal.
+const gameReferences = await loadGameReferences(managedRoots);
+const history = new RunHistory(defaultStateRoot());
+const authority = new GameStateAuthority({
+  stateRoot: defaultStateRoot(), references: gameReferences.references, appVersion: process.env.DS1TR_DESKTOP_VERSION,
+  // A retired stale activation must stop showing as an applied world (the overlay and the history read it).
+  onActivationRetired: () => history.markRestored(),
+});
 const generationDependencies = {
   getPristineSource: (gamePath: string) => authority.getPristineSource(gamePath),
+  pristineBlock: (gamePath: string) => authority.generationBlock(gamePath),
 };
 const runRoot = path.join(defaultStateRoot(), 'runs');
-const history = new RunHistory(defaultStateRoot());
 // Protected spoiler storage (docs/HINT_SHEET.md): the installation key arrives from the desktop shell over the private IPC channel (never from a file, an argument or the environment of a
 // packaged build). Without it nothing spoiler-bearing is written or read; worlds still generate and apply.
 const spoilerStorage = new SpoilerStorage(awaitKeyHandoff(process, process.env, process.env.DS1TR_RUNTIME_ROOT));
@@ -62,6 +71,8 @@ const spoilerIntegrity = new SpoilerIntegrity(defaultStateRoot(), {
 // Support logging (docs/DIAGNOSTICS.md): structured lines with a stage and a correlation id, secrets removed as they are written.
 const logger = new AppLogger(path.join(defaultStateRoot(), 'logs', 'backend.log'), { redact: createRedactor(redactionContext({ directories: [] })) });
 const operations = new OperationTracker(defaultStateRoot(), logger);
+for (const problem of gameReferences.problems) logger.warning('APP', `game reference skipped: ${problem}`);
+logger.info('APP', `game references loaded: ${gameReferences.references.map((reference) => reference.id).join(', ') || 'none'}`);
 // What is working on files right now: the desktop shell asks before it restarts to install an update (docs/RELEASING.md).
 const activity = new ActivityTracker();
 /**
@@ -217,9 +228,25 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && url.pathname === '/api/game/import') {
-      const body = await readJson<{ gamePath?: string }>(req);
-      const result = await authority.importPristine(body.gamePath ?? '');
+      const body = await readJson<{ gamePath?: string; userConfirmed?: boolean }>(req);
+      const result = await authority.importPristine(body.gamePath ?? '', { userConfirmed: body.userConfirmed === true });
       return send(res, result.ok ? 200 : 409, result);
+    }
+
+    // The "Game files" card: the full check (hashes the managed files and the stored copies) and saving the original files again.
+    if (req.method === 'POST' && url.pathname === '/api/game/files') {
+      const body = await readJson<{ gamePath?: string }>(req);
+      return send(res, 200, await authority.gameFiles(body.gamePath ?? ''));
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/game/recreate') {
+      const body = await readJson<{ gamePath?: string; userConfirmed?: boolean }>(req);
+      if (!body.gamePath) return send(res, 400, { error: 'Game path is required.' });
+      const operation = operations.begin('restore');
+      const result = await authority.recreateSnapshot(body.gamePath, { userConfirmed: body.userConfirmed === true });
+      if (result.ok) operation.finish({ ok: true });
+      else { operation.note('error', 'RESTORE', `${result.code}: ${result.message}`, result.code); operation.finish({ ok: false, code: result.code }); }
+      return send(res, result.ok ? 200 : 409, { ...result, correlationId: operation.correlationId });
     }
 
     if (req.method === 'POST' && url.pathname === '/api/game/activate') {

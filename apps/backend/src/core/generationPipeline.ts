@@ -86,6 +86,8 @@ export type { FogPrerequisites } from '../adapters/fogPrerequisites.js';
 export interface GenerationDependencies {
   /** Must return an independently verified, backend-owned pristine snapshot. */
   getPristineSource: (gamePath: string) => Promise<PristineSource | null>;
+  /** Why the saved original files may not feed a generation (unverified, mismatching, unsupported game version); null when they may. Optional: tests and QA tools that bring their own pristine source omit it. */
+  pristineBlock?: (gamePath: string) => Promise<{ code: string; message: string } | null>;
   /** The read set depends on the Fog message language. */
   getFogPrerequisites: (language: FogLanguage, context?: FogPreparationContext) => Promise<FogPrerequisites | FogPrerequisiteFailure | null>;
   combined: typeof executeCombinedGeneration;
@@ -197,6 +199,8 @@ export async function generateRun(
   if (!installation.valid) return fail('verify', 'GAME_INVALID', installation.problems.join(' '));
   progress('verify', 0.05, 'DSR installation verified.');
 
+  const closed = services.pristineBlock ? await services.pristineBlock(config.gamePath) : null;
+  if (closed) return fail('import', closed.code, closed.message);
   const pristine = await services.getPristineSource(config.gamePath);
   if (!pristine) return fail('import', 'PRISTINE_IMPORT_REQUIRED',
     'Import and verify a clean DSR snapshot with the backend pristine-data authority before generation.');
