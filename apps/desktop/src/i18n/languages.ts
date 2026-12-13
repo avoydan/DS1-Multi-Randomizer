@@ -1,5 +1,6 @@
 /**
- * The languages of the application, in the PRODUCT order (this is also the order of the language selector; it is deliberately not alphabetical).
+ * The languages of the application, in the PRODUCT order (the order of the data: settings, tools, generated files). A language selector does not show this order: it lists
+ * LANGUAGES_FOR_SELECTOR, below.
  * Pure data with erasable syntax only, so the Node test runner and tools/i18n can import this file directly.
  *
  * - `code`: the folder name under `locales/` and the value saved in userData/settings.json. `no` is Norwegian Bokmål; `zh-CN` is Simplified
@@ -40,6 +41,17 @@ export const LANGUAGES = [
 
 export type AppLanguage = (typeof LANGUAGES)[number]['code'];
 export const LANGUAGE_CODES: readonly AppLanguage[] = LANGUAGES.map((language) => language.code);
+/**
+ * The order in which a language selector lists the languages (after its own first entry, such as Automatic): the languages written in the Latin alphabet by their own names, alphabetically,
+ * then the others in one fixed order. The two Portuguese and the two Chinese translations stand next to each other. Only the order of display: codes, names and everything else are those of
+ * LANGUAGES. A language that is not named here is listed after the named ones, so the selector can never lose one.
+ */
+const SELECTOR_ORDER: readonly AppLanguage[] = [
+  'cs', 'da', 'de', 'en', 'es', 'fr', 'it', 'hu', 'nl', 'no', 'pl', 'pt-BR', 'pt-PT', 'ro', 'fi', 'sv', 'vi', 'tr',
+  'zh-CN', 'zh-TW', 'ko', 'uk', 'ja', 'th',
+];
+const selectorPosition = (code: AppLanguage): number => { const index = SELECTOR_ORDER.indexOf(code); return index === -1 ? SELECTOR_ORDER.length : index; };
+export const LANGUAGES_FOR_SELECTOR: readonly (typeof LANGUAGES)[number][] = [...LANGUAGES].sort((a, b) => selectorPosition(a.code) - selectorPosition(b.code));
 /** What the person chooses: Automatic (follow the operating system) or one language. Automatic is stored as no value. */
 export type LanguageSetting = 'auto' | AppLanguage;
 

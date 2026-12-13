@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { applyLanguage, type LanguageSetting } from './i18n';
-import { isAppLanguage, LANGUAGES } from './i18n/languages';
+import { isAppLanguage, LANGUAGES_FOR_SELECTOR } from './i18n/languages';
 
 /**
  * Language: Automatic, then every language by its own name (an endonym constant, never a translation key: a person who cannot read the
- * current language must still find theirs) in the fixed product order, which is deliberately not alphabetical. The choice is saved by the main
+ * current language must still find theirs) in the selector order (LANGUAGES_FOR_SELECTOR: the Latin-alphabet names alphabetically, then the others). The choice is saved by the main
  * process; switching re-renders immediately. The language never reaches a world: it is not in the Seed Code or the generation settings.
  */
 export function LanguageSelect() {
@@ -28,7 +28,7 @@ export function LanguageSelect() {
       <span>{t('common.language.label')}</span>
       <select value={setting} aria-label={t('common.language.label')} onChange={(event) => void change(event.target.value as LanguageSetting)}>
         <option value="auto">{t('common.language.auto')}</option>
-        {LANGUAGES.map((language) => <option key={language.code} value={language.code} lang={language.code}>{language.endonym}</option>)}
+        {LANGUAGES_FOR_SELECTOR.map((language) => <option key={language.code} value={language.code} lang={language.code}>{language.endonym}</option>)}
       </select>
     </label>
   );

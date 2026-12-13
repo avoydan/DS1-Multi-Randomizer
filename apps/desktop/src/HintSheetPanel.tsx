@@ -8,7 +8,7 @@ import {
 } from '@ds1tr/contracts';
 import { api } from './api';
 import { currentLanguage, i18n } from './i18n';
-import { LANGUAGES, type AppLanguage } from './i18n/languages';
+import { LANGUAGES, LANGUAGES_FOR_SELECTOR, type AppLanguage } from './i18n/languages';
 import { formatDateTime } from './i18n/format';
 import { shortSeedCode } from './SeedPanel';
 
@@ -268,7 +268,7 @@ export function HintSheetPanel({ entryId, exportFirst = false, onClose }: Props)
               <label className="field-label" htmlFor="hint-export-language">{t('hints.viewer.exportLanguage')}</label>
               <select id="hint-export-language" value={exportLanguage} onChange={(event) => setExportLanguage(event.target.value as ExportChoice)}>
                 <option value="current">{t('hints.viewer.exportCurrent', { language: LANGUAGES.find((entry) => entry.code === currentLanguage())?.endonym ?? 'English' })}</option>
-                {LANGUAGES.map((entry) => <option key={entry.code} value={entry.code} lang={entry.code}>{entry.endonym}</option>)}
+                {LANGUAGES_FOR_SELECTOR.map((entry) => <option key={entry.code} value={entry.code} lang={entry.code}>{entry.endonym}</option>)}
               </select>
               <div className="run-actions">
                 <button className="secondary" onClick={() => void exportAs('html')}>{t('hints.viewer.exportHtml')}</button>

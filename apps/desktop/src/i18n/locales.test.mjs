@@ -283,10 +283,10 @@ test('the CJK, Thai and Vietnamese scripts have a font fallback stack under :lan
   assert.match(index, /document\.documentElement\.lang = language/u);
 });
 
-test('the language selector lists Automatic and then every language by its own name, in the product order, and the endonyms are constants (not translation keys)', () => {
+test('the language selector lists Automatic and then every language by its own name, in the selector order, and the endonyms are constants (not translation keys)', () => {
   const select = readFileSync(path.join(root, '..', 'LanguageSelect.tsx'), 'utf8');
-  assert.match(select, /LANGUAGES\.map\(\(language\) => <option key=\{language\.code\} value=\{language\.code\} lang=\{language\.code\}>\{language\.endonym\}<\/option>\)/u);
-  assert.ok(select.indexOf('common.language.auto') < select.indexOf('LANGUAGES.map'));
+  assert.match(select, /LANGUAGES_FOR_SELECTOR\.map\(\(language\) => <option key=\{language\.code\} value=\{language\.code\} lang=\{language\.code\}>\{language\.endonym\}<\/option>\)/u);
+  assert.ok(select.indexOf('common.language.auto') < select.indexOf('LANGUAGES_FOR_SELECTOR.map'));
   for (const code of ['en', ...present]) {
     const common = load(code).common.language;
     assert.deepEqual(Object.keys(common).sort(), ['auto', 'label'], `${code}: only Automatic and the label are translated`);
@@ -295,5 +295,5 @@ test('the language selector lists Automatic and then every language by its own n
 
 test('the hint export language list is the same 24 languages by their own names', () => {
   const panel = readFileSync(path.join(root, '..', 'HintSheetPanel.tsx'), 'utf8');
-  assert.match(panel, /LANGUAGES\.map\(\(entry\) => <option key=\{entry\.code\} value=\{entry\.code\} lang=\{entry\.code\}>\{entry\.endonym\}<\/option>\)/u);
+  assert.match(panel, /LANGUAGES_FOR_SELECTOR\.map\(\(entry\) => <option key=\{entry\.code\} value=\{entry\.code\} lang=\{entry\.code\}>\{entry\.endonym\}<\/option>\)/u);
 });
