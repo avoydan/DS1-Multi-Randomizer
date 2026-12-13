@@ -1,6 +1,6 @@
-# Nexus Mods page description (prepared, not published)
+# Nexus Mods page description
 
-The text for the mod page of the Nexus edition (`docs/RELEASING.md`, section 5). Nothing has been uploaded, and the owner decides the AI-usage tags, the permissions fields and the final wording. Keep it in step with the README and the release notes of the version; it states no claim they do not make. Written for Nexus Mods visitors who may not know the project; the text between the lines is the page.
+The text for the mod page of the Nexus edition (`docs/RELEASING.md`, section 5). The page is https://www.nexusmods.com/darksoulsremastered/mods/1621; the owner maintains it and decides the AI-usage tags, the permissions fields and the final wording. Keep it in step with the README and the release notes of the version; it states no claim they do not make. Written for Nexus Mods visitors who may not know the project; the text between the lines is the page.
 
 ---
 

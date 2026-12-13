@@ -63,8 +63,8 @@ Documents marked *(generated)* are produced by a script and checked by a test; e
 
 ## Release and distribution
 
-- [RELEASING.md](RELEASING.md): the release procedure, repository settings and the prepared (not published) Nexus edition.
-- [NEXUS_PAGE.md](NEXUS_PAGE.md): the prepared (not published) description text of the Nexus Mods page.
+- [RELEASING.md](RELEASING.md): the release procedure, repository settings and the Nexus edition.
+- [NEXUS_PAGE.md](NEXUS_PAGE.md): the description text of the Nexus Mods page.
 - [RELEASE_HISTORY.md](RELEASE_HISTORY.md): published releases and their provenance records.
 - [release-notes/](release-notes/): the notes of each published version (`v<version>.md`; the release workflow reads them).
 - [PRE_NEXUS_AUDIT.md](PRE_NEXUS_AUDIT.md): the licensing and provenance audit made before the Nexus edition.

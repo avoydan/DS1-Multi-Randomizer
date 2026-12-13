@@ -10,7 +10,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 | Next release | None in preparation. |
 | Versions in the tree | desktop, backend and contracts `1.2.1`; FogHost project `0.9.1`, `HostVersion` `0.7.3`; generator profile `ds1tr-gen-v7` |
 | Generation profile | `ds1tr-gen-v7` (current). v3 to v6 replay old Seed Codes; v1 and v2 are retired (`RETIRED_PROFILE`). `docs/GENERATION_COMPATIBILITY.md` |
-| Distribution | GitHub Releases (Setup and Portable), unsigned, with build provenance attestations. **Nexus Mods: prepared, not published.** No in-app updates. |
+| Distribution | GitHub Releases (Setup and Portable), unsigned, with build provenance attestations. **Nexus Mods:** the mod page is https://www.nexusmods.com/darksoulsremastered/mods/1621; the owner uploads the locally built Nexus edition by hand (no attestation). No in-app updates. |
 | Platform | Windows 64-bit, Dark Souls Remastered only (PTDE out of scope) |
 
 ## What the application does
@@ -63,5 +63,5 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 
 ## After 1.2.0
 
-1. **Nexus Mods** is a separate decision of the owner. The Nexus edition of 1.2.0 is built from the release commit (sizes and hashes in `docs/RELEASE_HISTORY.md`); nothing has been uploaded.
+1. **Nexus Mods** is in the owner's hands: the mod page exists (`docs/RELEASING.md`, section 5), and the Nexus edition of 1.2.1 is built from the release commit (sizes and hashes in `docs/RELEASE_HISTORY.md`). What is uploaded there is not tracked in this repository.
 2. **Noted for a later version, nothing started:** the backend answering one request at a time while it prepares the world data; the two items owed at the update to Electron 46; the repeat of the 1.1.0 profile migration check; the open items above.

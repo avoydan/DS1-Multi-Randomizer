@@ -22,9 +22,14 @@ A Seed Code is the whole world, so share it when you want the other player to ha
 
 ## Download
 
-[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.2.1`)
+[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) from GitHub. That page always shows the current version, with its files and its release notes.
 
-The recommended file is `DS1-Multi-Randomizer-1.2.1-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.2.1-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.2.1 release notes](docs/release-notes/v1.2.1.md) (a text fix: the fog randomizer's texts in every game language) and the [1.2.0 release notes](docs/release-notes/v1.2.0.md) (the [1.1.0 notes](docs/release-notes/v1.1.0.md) and the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds were withdrawn and are not offered ([release history](docs/RELEASE_HISTORY.md)).
+- **Setup** (`DS1-Multi-Randomizer-X.Y.Z-Setup-x64.exe`, where `X.Y.Z` is the version): the installer and the recommended download. It installs for the current user and needs no administrator rights.
+- **Portable** (`DS1-Multi-Randomizer-X.Y.Z-Portable-x64.exe`): a single executable that runs without installation. It extracts to a temporary folder each time it starts, which can trigger more antivirus warnings.
+
+The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed in each version is in the release notes on that page and in [docs/release-notes](docs/release-notes/); earlier pre-1.0 builds were withdrawn and are not offered ([release history](docs/RELEASE_HISTORY.md)).
+
+**Nexus Mods:** the mod's official page is [DS1 Multi Randomizer on Nexus Mods](https://www.nexusmods.com/darksoulsremastered/mods/1621). Files offered there are the Nexus edition: the same application, built by the author from the same source, with executables named `DS1-Multi-Randomizer-X.Y.Z-Nexus-Setup-x64.exe` and `DS1-Multi-Randomizer-X.Y.Z-Nexus-Portable-x64.exe`. They are not built by the GitHub release workflow, so `SHA256SUMS.txt` and the attestations described below cover the GitHub files only. The GitHub releases page and that Nexus Mods page are the only official download pages.
 
 ## What it does
 
@@ -52,10 +57,10 @@ The **Your game** screen also has an optional, local **Skill Issue Mode** conven
 Each release includes `SHA256SUMS.txt` and a versioned release manifest. In PowerShell, calculate a file's hash with:
 
 ```powershell
-Get-FileHash .\DS1-Multi-Randomizer-1.2.1-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\DS1-Multi-Randomizer-X.Y.Z-Setup-x64.exe -Algorithm SHA256
 ```
 
-Compare the `Hash` value with the line for that exact filename in `SHA256SUMS.txt`. A matching hash shows that the file matches the published checksum; it is not a code signature or a safety certification.
+Replace `X.Y.Z` with the version you downloaded. Compare the `Hash` value with the line for that exact filename in `SHA256SUMS.txt`. A matching hash shows that the file matches the published checksum; it is not a code signature or a safety certification.
 
 ### Verify where a release came from
 
@@ -73,7 +78,7 @@ Replace `X.Y.Z` with the version you downloaded, and repeat the command for `DS1
 
 ## Privacy and network use
 
-There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The application has **no built-in mechanism for checking for or installing updates**: download new versions by hand from the official distribution page. DS1 Multi Randomizer runs locally and makes **no automatic outbound Internet connections** during normal runtime, in either edition: nothing is downloaded and nothing is sent anywhere; the only traffic is between the window and the app's own helper process on your computer. Links (the GPL page, the Nexus page, the Steam launch) open only when you click them. Every world is generated from the files in the package and your own game, with no extra data to fetch. **Seed Codes from the retired generator versions v1 and v2 are no longer supported**: the app recognises such a code and says so instead of generating a different world; Seed Codes of generator versions v3 to v7 keep working. See the [network audit](docs/NETWORK_AUDIT.md) and [generation compatibility](docs/GENERATION_COMPATIBILITY.md). The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
+There is no telemetry, analytics, account, crash reporting, or automatic support-bundle upload, and no Dark Souls game files are bundled (the app works on your own installed copy). The application has **no built-in mechanism for checking for or installing updates**: download new versions by hand from the page you got the application from (the GitHub releases page or the Nexus Mods page, see [Download](#download)). DS1 Multi Randomizer runs locally and makes **no automatic outbound Internet connections** during normal runtime, in either edition: nothing is downloaded and nothing is sent anywhere; the only traffic is between the window and the app's own helper process on your computer. Links (the GPL page, the Nexus page, the Steam launch) open only when you click them. Every world is generated from the files in the package and your own game, with no extra data to fetch. **Seed Codes from the retired generator versions v1 and v2 are no longer supported**: the app recognises such a code and says so instead of generating a different world; Seed Codes of generator versions v3 to v7 keep working. See the [network audit](docs/NETWORK_AUDIT.md) and [generation compatibility](docs/GENERATION_COMPATIBILITY.md). The app does not need administrator rights. Read the [trust summary and privacy statement](docs/SECURITY_AND_PRIVACY.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Credits and upstream projects
 
@@ -126,7 +131,7 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
-- [Release notes 1.2.1](docs/release-notes/v1.2.1.md), [release notes 1.2.0](docs/release-notes/v1.2.0.md), [release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and the [release history with hashes](docs/RELEASE_HISTORY.md)
+- [Release notes of every version](docs/release-notes/) and the [release history with hashes](docs/RELEASE_HISTORY.md)
 - [Languages and localization (how the 24 languages work, quality statement)](docs/I18N.md)
 - [Documentation index](docs/README.md)
 - [Releasing and distribution (the application has no in-app updates)](docs/RELEASING.md)
