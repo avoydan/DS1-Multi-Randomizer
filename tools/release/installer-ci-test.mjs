@@ -16,7 +16,7 @@
 // Exit code 0 when every check passed, 1 otherwise. Every check is printed.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -138,7 +138,7 @@ if (isMain) {
   check('4. the program folder is untouched', JSON.stringify(inventory(programFolder)) === JSON.stringify(beforeFourth));
   check('4. the existing rollback folder is untouched', JSON.stringify(Object.keys(inventory(rollbackFolder))) === JSON.stringify(['kept-from-an-earlier-run.txt']));
   rmSync(path.join(rollbackFolder, 'kept-from-an-earlier-run.txt'));
-  rmSync(rollbackFolder, { recursive: false });
+  rmdirSync(rollbackFolder); // the folder itself, and only when it is empty
   check('4. after the folder is moved away, the same run succeeds: exit code 0', run(setup, ['/S', CONSENT_SWITCH]) === 0);
   exact('4. the program folder is exactly the build');
 
