@@ -253,7 +253,7 @@ test('the application stops in a fixed order: processes written down, the interf
 
 test('a forced end of the backend is never quiet: it is a FAIL record, and the grace is a named limit that is shorter than nothing it hides', async () => {
   const main = await readFile(new URL('./main.ts', import.meta.url), 'utf8');
-  const stop = /async function stopBackend\(reason: string\): Promise<void> \{([\s\S]*?)\n\}\n/u.exec(main)?.[1] ?? '';
+  const stop = /async function stopBackend\(reason: string\): Promise<void> \{([\s\S]*?)\r?\n\}\r?\n/u.exec(main)?.[1] ?? '';
   assert.match(main, /const BACKEND_STOP_GRACE_MS = 3_000;/u, 'the grace was not raised to cover a slow stop');
   assert.match(stop, /child\.postMessage\('shutdown'\)/u);
   assert.match(stop, /breadcrumb\('BACKEND_STOP', clean \? 'INFO' : 'FAIL', \{ event: 'ended'[^}]*graceful: clean, forced: false, code: ended\.code/u, 'an end on request is clean only with exit code 0');
