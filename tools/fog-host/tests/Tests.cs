@@ -6752,9 +6752,12 @@ namespace FogHost.Tests
             {
                 JsonNode response = ExpectOk(run);
                 JsonArray files = response["files"]!.AsArray();
-                // 18 event + 17 MSB (FogMod reads but never writes the PTDE-era m12_00_00_00) + GameParam + msg + 17 talk.
-                Check(files.Count == 54, $"expected 54 written files, got {files.Count}");
+                // 18 event + 17 MSB (FogMod reads but never writes the PTDE-era m12_00_00_00) + GameParam + msg + 17 talk,
+                // plus the menu file of every other game language the staging holds (FogLocalizedMessages; none in FogMod's own fixture, twelve in a game copy).
                 string game = Path.Combine(dir, "game");
+                int otherLanguages = FogLocalizedMessages.GameLanguages.Count(language => language != FogLocalizedMessages.English
+                    && File.Exists(Path.Combine(game, "msg", language, "menu.msgbnd.dcx")));
+                Check(files.Count == 54 + otherLanguages, $"expected {54 + otherLanguages} written files, got {files.Count}");
                 Check(Directory.GetFiles(game, "*.bak", SearchOption.AllDirectories).Length == 0, ".bak left in staging");
                 string commonPath = Path.Combine(game, "event", "common.emevd.dcx");
                 EMEVD common = EMEVD.Read(DCX.Decompress(File.ReadAllBytes(commonPath)));
