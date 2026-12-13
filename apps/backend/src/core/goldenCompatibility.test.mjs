@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { RETIRED_GENERATION_PROFILES } from '@ds1tr/contracts';
-import { buildSettings, seedCodeForProfile, v5ExtraCaseSets, v6ExtraCaseSets, v7ExtraCaseSets } from '../../scripts/goldenCompatibility.mjs';
+import { buildSettings, isLocalizedFogMessageCopy, packageDigest, seedCodeForProfile, v5ExtraCaseSets, v6ExtraCaseSets, v7ExtraCaseSets } from '../../scripts/goldenCompatibility.mjs';
+import { FOG_LANGUAGES } from '@ds1tr/contracts';
 import { canonicalSettingsJson } from '../../dist/core/canonicalSettings.js';
 import { currentGenerationProfile, resolveGenerationProfile, supportedGenerationProfiles } from '../../dist/core/generationProfiles.js';
 import { decodeSeedCode, encodeSeedCode } from '../../dist/core/seedCode.js';
@@ -169,6 +170,40 @@ test('every recorded Seed Code decodes to its recorded profile, master seed and 
       assert.equal(encodeSeedCode(decoded.envelope), entry.seedCode, `${entry.name}: the code is byte-for-byte reproducible`);
     }
   }
+});
+
+test('the Fog texts added to the other game languages leave every recorded digest reproducible: only the copies outside fog.language are set aside', async () => {
+  const copy = (language) => `msg/${language}/menu.msgbnd.dcx`;
+  let fogCases = 0;
+  for (const fixture of await fixtures()) {
+    for (const entry of fixture.cases) {
+      const recorded = Object.entries(entry.expected.files).map(([file, sha256]) => ({ path: file, sha256 }));
+      // The recorded file list alone still gives the recorded digest (no Fog fixture carries a placement plan, which would need the package).
+      if (recorded.some((file) => file.path === 'randomizer.json')) { assert.equal(entry.settings.fog.enabled, false, entry.name); continue; }
+      assert.equal((await packageDigest(recorded, '')).digest, entry.expected.digest, `${entry.name}: the recorded files give the recorded digest`);
+      if (!entry.settings.fog.enabled) continue;
+      fogCases += 1;
+      const language = entry.settings.fog.language;
+      assert.ok(Object.hasOwn(entry.expected.files, copy(language)), `${entry.name}: the file FogMod writes is recorded`);
+      // What a package holds since 1.2.1: the recorded files plus the texts in the twelve other languages.
+      const others = FOG_LANGUAGES.filter((other) => other !== language).map((other) => ({ path: copy(other), sha256: 'f'.repeat(64) }));
+      assert.equal(others.length, 12);
+      const withCopies = [...recorded, ...others];
+      const compared = await packageDigest(withCopies, '', { fogLanguage: language });
+      assert.equal(compared.digest, entry.expected.digest, `${entry.name}: the added copies do not change the recorded digest`);
+      assert.equal(compared.fileCount, recorded.length);
+      assert.equal(compared.files[copy(language)], entry.expected.files[copy(language)], `${entry.name}: FogMod's own file stays in the digest`);
+      // Without the Seed Code's language every file counts, and a change of FogMod's own file is never set aside.
+      assert.notEqual((await packageDigest(withCopies, '')).digest, entry.expected.digest);
+      const changedOwnFile = recorded.map((file) => (file.path === copy(language) ? { ...file, sha256: '0'.repeat(64) } : file));
+      assert.notEqual((await packageDigest([...changedOwnFile, ...others], '', { fogLanguage: language })).digest, entry.expected.digest);
+    }
+  }
+  assert.equal(fogCases, 10);
+  assert.equal(isLocalizedFogMessageCopy('msg/POLISH/menu.msgbnd.dcx', 'ENGLISH'), true);
+  assert.equal(isLocalizedFogMessageCopy('msg/ENGLISH/menu.msgbnd.dcx', 'ENGLISH'), false);
+  assert.equal(isLocalizedFogMessageCopy('msg/POLISH/item.msgbnd.dcx', 'ENGLISH'), false);
+  assert.equal(isLocalizedFogMessageCopy('msg/POLISH/menu.msgbnd.dcx', null), false);
 });
 
 test('regenerating the golden worlds reproduces the recorded package hashes (needs a clean game copy)', { skip: !process.env.DS1TR_GOLDEN_GAME_SOURCE && 'set DS1TR_GOLDEN_GAME_SOURCE to run the real regeneration' }, () => {

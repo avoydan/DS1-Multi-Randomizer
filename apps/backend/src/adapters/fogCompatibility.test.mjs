@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  buildFogCompatibility, decideFogRetry, fogReadSet, planFogStaging, validateFogCompatibility,
+  buildFogCompatibility, decideFogRetry, fogOtherMessageFiles, fogReadSet, planFogStaging, validateFogCompatibility,
 } from '../../dist/adapters/fogCompatibility.js';
 
 const hash = (character) => character.repeat(64);
@@ -83,6 +83,23 @@ test('lists the FogMod read set deterministically', () => {
     'msg/POLISH/menu.msgbnd.dcx',
     'param/GameParam/GameParam.parambnd.dcx',
   ]);
+});
+
+test('stages the menu files of the other game languages next to the read set, never the language itself twice', () => {
+  const others = fogOtherMessageFiles('POLISH');
+  assert.equal(others.length, 12);
+  assert.ok(!others.includes('msg/POLISH/menu.msgbnd.dcx'));
+  assert.ok(others.includes('msg/ENGLISH/menu.msgbnd.dcx') && others.includes('msg/TCHINESE/menu.msgbnd.dcx'));
+  // The caller passes only the files its game copy has; here two of them.
+  assert.deepEqual(fogReadSet(['common.emevd.dcx'], [], 'POLISH', ['msg/GERMAN/menu.msgbnd.dcx', 'msg/ENGLISH/menu.msgbnd.dcx']), [
+    'event/common.emevd.dcx',
+    'msg/ENGLISH/menu.msgbnd.dcx',
+    'msg/GERMAN/menu.msgbnd.dcx',
+    'msg/POLISH/menu.msgbnd.dcx',
+    'param/GameParam/GameParam.parambnd.dcx',
+  ]);
+  // Without them the read set is what it always was.
+  assert.deepEqual(fogReadSet([], [], 'ENGLISH'), ['msg/ENGLISH/menu.msgbnd.dcx', 'param/GameParam/GameParam.parambnd.dcx']);
 });
 
 test('plans staging from pristine data overlaid with combined output plus merge bases', () => {

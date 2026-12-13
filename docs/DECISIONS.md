@@ -1973,3 +1973,11 @@ How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the 
 3. **What was observed** on the day of the release, on the owner's computer with the security product active and no new exclusion: the start/close cycles of the unpacked and the Portable build, the storage checks and the engine runs all passed; every scan the product logged for them ended; no Windows stall was observed during those runs or during the owner's own acceptance of the installed version.
 4. **What it does not mean.** It is a practically verified baseline, not a guarantee that the earlier system-wide stalls are gone: their cause is not established (`docs/DIAGNOSTICS.md`, section 7).
 5. **Reference files.** The six published files, their sizes and SHA-256 are in `docs/RELEASE_HISTORY.md`, and their build provenance attestations are on GitHub. When a later version behaves differently under the same conditions, it is compared with this one first.
+
+# The fog randomizer's texts exist in every game language (1.2.1, 2026-12-13)
+
+**Status: ACTIVE.**
+
+1. **Rule.** FogMod's four own texts are present in the menu file of every game language of a generated world, each in that language, with the place and menu names the game itself uses there. FogHost adds them (`FogLocalizedMessages`); the vendored FogMod writer is not changed.
+2. **Compatibility.** No generation profile was added. Every file an existing Seed Code produced keeps its bytes, including the file of `fog.language`, which stays FogMod's own; the twelve added files are outside the recorded identity of a world. Rule, proof and the remaining limit: `docs/GENERATION_COMPATIBILITY.md`, "Fog texts in every game language".
+3. **Wording.** The texts are project translations, not game text; only the names are the game's. They name a place in its dictionary form (for example "Return: place"), so no language needs an inflected name. Every character used occurs in that language's own game text. They were not read in the game in each language.

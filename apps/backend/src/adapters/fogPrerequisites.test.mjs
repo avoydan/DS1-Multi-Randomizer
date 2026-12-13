@@ -161,3 +161,16 @@ test('the shared configuration has no Fog data folder setting; the old desktop s
   const app = await readFile(new URL('../../../desktop/src/App.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(app, /FogMod data root|dist\/DS1R|selectFogDataRoot|fogDataRoot/u);
 });
+
+test('Fog texts in every game language: the other languages\' menu files are staged when the game copy has them, and only then', async () => {
+  const pristine = await tmp();
+  for (const language of ['ENGLISH', 'POLISH', 'GERMAN']) {
+    await mkdir(path.join(pristine, 'msg', language), { recursive: true });
+    await writeFile(path.join(pristine, 'msg', language, 'menu.msgbnd.dcx'), language);
+  }
+  // The language of the Seed Code is FogMod's own file and is never listed among the others.
+  assert.deepEqual(await fogPrerequisitesModule.presentOtherMessageFiles(pristine, 'ENGLISH'), ['msg/GERMAN/menu.msgbnd.dcx', 'msg/POLISH/menu.msgbnd.dcx']);
+  assert.deepEqual(await fogPrerequisitesModule.presentOtherMessageFiles(pristine, 'POLISH'), ['msg/ENGLISH/menu.msgbnd.dcx', 'msg/GERMAN/menu.msgbnd.dcx']);
+  // A copy without the other languages stages none of them: the run is what it was before.
+  assert.deepEqual(await fogPrerequisitesModule.presentOtherMessageFiles(await tmp(), 'ENGLISH'), []);
+});

@@ -266,6 +266,8 @@ namespace FogHost
             };
             hooks.PreservedNpcParams.UnionWith(preserved);
             new GameDataWriter { Hooks = hooks }.Write(opt, ann, graph, staging, FromGame.DS1R);
+            // FogMod wrote its four texts into the request's language only; every other game language staged by the backend gets them in its own wording.
+            FogLocalizedMessages.Defer(hooks, staging, request.Language, graph.start.Name, graph.entranceIds["1702901"].IsFixed);
             merge.ThrowIfConflicts();
             var unmerged = mergeInputs.Keys.Where(name => !merge.Merged.Contains(name)).ToList();
             if (unmerged.Count > 0) throw Invalid($"FogMod did not process combined event files: {string.Join(", ", unmerged)}");

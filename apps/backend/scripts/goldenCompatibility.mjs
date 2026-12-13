@@ -53,8 +53,19 @@ async function stablePlanHash(packagePath) {
   return createHash('sha256').update(JSON.stringify({ placementHash: plan.placementHash, placements: plan.placements })).digest('hex');
 }
 
-export async function packageDigest(files, packagePath) {
-  const entries = files.filter((file) => !volatilePackageFiles.has(file.path)).map((file) => ({ path: file.path, sha256: file.sha256 }));
+/**
+ * The fog randomizer's own texts in the game languages other than the Seed Code's `fog.language` (FogHost adds them since 1.2.1 so the
+ * game shows them whatever language it runs in). They are outside a world's recorded identity: the frozen fixtures predate them, they
+ * decide nothing about the world, and the file of `fog.language` itself - the one FogMod writes - stays in the digest with its recorded hash.
+ */
+export function isLocalizedFogMessageCopy(filePath, fogLanguage) {
+  const match = /^msg\/([A-Z]+)\/menu\.msgbnd\.dcx$/u.exec(filePath);
+  return Boolean(fogLanguage) && match !== null && match[1] !== fogLanguage;
+}
+
+/** `fogLanguage` is given when a package is compared with a recorded fixture (record, verify); callers that compare two packages with each other omit it and hash every file. */
+export async function packageDigest(files, packagePath, { fogLanguage = null } = {}) {
+  const entries = files.filter((file) => !volatilePackageFiles.has(file.path) && !isLocalizedFogMessageCopy(file.path, fogLanguage)).map((file) => ({ path: file.path, sha256: file.sha256 }));
   for (const entry of entries) {
     if (entry.path === 'randomizer.json') entry.sha256 = await stablePlanHash(packagePath);
   }
@@ -247,7 +258,7 @@ async function main() {
           name: spec.name, seedCode: prepared.seedCode, masterSeed: prepared.config.masterSeed, profile: prepared.profile.id,
           settings: JSON.parse(canonicalSettingsJson(prepared.envelope.settings)),
           expected: {
-            ...(await packageDigest(result.manifest.files, result.packagePath)),
+            ...(await packageDigest(result.manifest.files, result.packagePath, { fogLanguage: prepared.config.fog.language })),
             modelGraceMaps: grace,
             attempts: result.manifest.attempts.map((attempt) => attempt.result),
             fogSeeds: result.manifest.attempts.map((attempt) => attempt.fogSeed),
@@ -273,7 +284,7 @@ async function main() {
         checked += 1;
         perProfile.set(fixture.profile, (perProfile.get(fixture.profile) ?? 0) + 1);
         const { prepared, result } = await run(context, { seedCode: entry.seedCode }, entry.name, appVersion);
-        const actual = result.ok ? await packageDigest(result.manifest.files, result.packagePath) : null;
+        const actual = result.ok ? await packageDigest(result.manifest.files, result.packagePath, { fogLanguage: prepared.config.fog.language }) : null;
         const good = result.ok && actual.digest === entry.expected.digest && prepared.profile.id === entry.profile
           && prepared.config.masterSeed === entry.masterSeed && canonicalSettingsJson(prepared.envelope.settings) === JSON.stringify(entry.settings);
         if (!good) {

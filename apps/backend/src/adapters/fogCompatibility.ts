@@ -1,5 +1,5 @@
 import path from 'node:path';
-import type { FogLanguage } from '@ds1tr/contracts';
+import { FOG_LANGUAGES, type FogLanguage } from '@ds1tr/contracts';
 
 /**
  * Combined -> Fog compatibility bridge (Task 11). Pure and deterministic:
@@ -220,15 +220,33 @@ export function buildFogCompatibility(
   return { ok: true, value: { baseDirectory, combinedFiles, preservedNpcParams } };
 }
 
-/** Game-relative files FogMod reads from `gameDir` (see FOGHOST_INTEGRATION.md). */
+/** The menu text file of one game language: where the fog randomizer's own texts are written. */
+export function fogMessageFile(language: FogLanguage): string {
+  return `msg/${language}/menu.msgbnd.dcx`;
+}
+
+/**
+ * The menu text files of the other game languages. FogMod writes its texts into the file of `language` only; FogHost adds them, worded in
+ * each language, to every one of these that is staged, so the game shows them whatever language it runs in (FOGHOST_INTEGRATION.md).
+ */
+export function fogOtherMessageFiles(language: FogLanguage): string[] {
+  return FOG_LANGUAGES.filter((other) => other !== language).map(fogMessageFile);
+}
+
+/**
+ * Game-relative files staged for FogHost from the pristine data: what FogMod reads from `gameDir` (see FOGHOST_INTEGRATION.md), plus the
+ * given menu files of the other game languages (`fogOtherMessageFiles`, reduced by the caller to the ones the game copy has).
+ */
 export function fogReadSet(
   distEventFiles: readonly string[],
   distMapFiles: readonly string[],
   language: FogLanguage,
+  otherMessageFiles: readonly string[] = [],
 ): string[] {
   const paths = new Set<string>([
     'param/GameParam/GameParam.parambnd.dcx',
-    `msg/${language}/menu.msgbnd.dcx`,
+    fogMessageFile(language),
+    ...otherMessageFiles,
     ...distEventFiles.map((name) => `event/${name}`),
     ...distMapFiles.map((name) => `map/MapStudio/${name}`),
   ]);

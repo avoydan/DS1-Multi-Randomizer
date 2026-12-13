@@ -30,6 +30,23 @@ namespace FogHost.Tests
                 return ProcessHarness.RunProcessTreeChild(args[1]);
 
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            // The Fog texts alone, in this process: no FogHost.exe is needed or started.
+            if (args.Contains("localized-messages", StringComparer.Ordinal))
+            {
+                Directory.CreateDirectory(Scratch);
+                try
+                {
+                    Test("Fog texts: every game language has the four texts, with the game's own place names", () => FogLocalizedMessagesTest.VerifyTable(RepoRoot()));
+                    PristineTest("Fog texts: the other languages' menu files gain exactly the four texts, and the writer matches FogMod's bytes",
+                        pristineRoot => FogLocalizedMessagesTest.VerifyWrittenFiles(pristineRoot, Scratch));
+                }
+                finally
+                {
+                    try { Directory.Delete(Scratch, true); } catch { }
+                }
+                Console.WriteLine($"Localized Fog text checks: {passed} passed, {failed} failed, {skipped} skipped.");
+                return failed == 0 ? 0 : 1;
+            }
             // The suite checks the route diagnostics themselves (witness, FogMod's listing), which exist only for internal QA; tests of the public behavior set it explicitly.
             Environment.SetEnvironmentVariable(InternalQa.Variable, "1");
             try
@@ -142,6 +159,9 @@ namespace FogHost.Tests
                 Test("Fog connection list: independent of the order the graph is built in", FogConnectionsTest.VerifyOrderOfTheGraphDoesNotMatter);
                 Test("Fog connection list: carries nothing of the route (no cost, scaling, order, reachability, key or boss data)", FogConnectionsTest.VerifyNothingOfTheRouteIsWritten);
                 Test("Fog connection list: written for every accepted graph, not behind internal QA, and a failure to write never fails generation", () => FogConnectionsTest.VerifyItIsWrittenWithoutInternalQa(RepoRoot()));
+                Test("Fog texts: every game language has the four texts, with the game's own place names", () => FogLocalizedMessagesTest.VerifyTable(RepoRoot()));
+                PristineTest("Fog texts: the other languages' menu files gain exactly the four texts, and the writer matches FogMod's bytes",
+                    pristineRoot => FogLocalizedMessagesTest.VerifyWrittenFiles(pristineRoot, Scratch));
                 if (dataRoot != null)
                 {
                     Test("v7 annotation file is the verified upstream fog.txt, with no project-only data", UpstreamV7Test.VerifyAnnotationFileIsTheVerifiedUpstreamFile);
@@ -371,6 +391,19 @@ namespace FogHost.Tests
                 return;
             }
             Test(name, body);
+        }
+
+        /// <summary>A test that reads a clean game copy (DS1TR_PRISTINE_DSR_ROOT); skipped without one.</summary>
+        private static void PristineTest(string name, Action<string> body)
+        {
+            string pristineRoot = Environment.GetEnvironmentVariable("DS1TR_PRISTINE_DSR_ROOT");
+            if (string.IsNullOrWhiteSpace(pristineRoot) || !Directory.Exists(pristineRoot))
+            {
+                skipped++;
+                Console.WriteLine($"SKIP {name} (DS1TR_PRISTINE_DSR_ROOT not set)");
+                return;
+            }
+            Test(name, () => body(Path.GetFullPath(pristineRoot)));
         }
 
         private static void Check(bool condition, string message)

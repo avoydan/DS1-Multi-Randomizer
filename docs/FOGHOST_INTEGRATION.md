@@ -261,6 +261,7 @@ host never calls `Program.Main`.
 | `param\GameParam\GameParam.parambnd.dcx` |
 | 17 `script\talk\m*.talkesdbnd.dcx` (plain copy from `dist`) |
 | `msg\<lang>\menu.msgbnd.dcx` |
+| the same four texts in `msg\<other language>\menu.msgbnd.dcx` for each other game language staged (written by FogHost's `FogLocalizedMessages`, not by FogMod; `docs/GENERATION_COMPATIBILITY.md`, "Fog texts in every game language") |
 | `.bak` next to every file matching a `dist\DS1R` base file (`SFUtil.Backup`) |
 
 ## Host design
@@ -584,7 +585,7 @@ the original analysis gate 4 ("pass explicit key-location data"; Git history).
 - combined-only files (Lua bundles, FFX) come from the combined package;
 - shared files (MSB, EMEVD, GameParam) come from the post-bridge Fog output
   (FogHost `write` on the staging directory);
-- Fog-only files (talk ESDs, `menu.msgbnd`) come from the Fog output.
+- Fog-only files (talk ESDs, `menu.msgbnd` of `fog.language` and, from 1.2.1, of the other game languages) come from the Fog output.
 
 ## Decision: FogHost carries a minimal FogMod patch set
 

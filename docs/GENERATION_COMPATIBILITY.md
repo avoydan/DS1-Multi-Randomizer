@@ -20,6 +20,20 @@ The generation profiles `ds1tr-gen-v1` and `ds1tr-gen-v2` are **retired** in 1.0
 - Identifiers that v3 to v7 still use keep their historical names: `seed-derivation-v1`, the roaming-boss fit policy `legacy-v1` (v3), the destination policy `protected-v1`, `compact-fog-item-tracking-v1`, and the `DS1TR1-` Seed Code prefix. Retiring a profile did not rename anything a supported profile depends on.
 - `DS1TR_FOG_DATA_ROOT` is no longer read by the application or the backend. The C# FogHost test harness (`tools/fog-host/tests`) still reads it for its data tests, which are reported as skipped without it. A world-data cache folder `f394fa536ba9b66d` left behind on a computer that ran an earlier GitHub build is neither read nor deleted by 1.0.0; it may be removed by hand.
 
+## Fog texts in every game language (1.2.1): added files, no new profile
+
+**Defect.** FogMod writes its four own texts (`Event_text_` entries `15000280` to `15000283`: the bonfire menu line that returns to the start, "Sealed in New Londo Ruins", the online warning and the jail prompt) into `msg/<fog.language>/menu.msgbnd.dcx` only. The game reads the folder of the language it runs in, so with any other game language the entries did not exist and the game printed a placeholder (`?ActionEventInfo?`, cut to `?ActionE` in the bonfire menu).
+
+**Change.** FogHost (project 0.9.1, `HostVersion` still `0.7.3`) adds the same four entries, worded in each language with the game's own place and menu names, to the menu file of the twelve other game languages (`FogLocalizedMessages`); the backend stages those files next to FogMod's read set. A package made with Fog on therefore holds twelve more files.
+
+**What an existing Seed Code keeps.** Every file it produced before, byte for byte: the vendored FogMod writer is untouched, and the file of `fog.language` is still written by FogMod alone (its English wording). The world, the seeds, the attempts and the Seed Code format are not involved; `fog.language` keeps its meaning (the folder FogMod writes) and its place in the code.
+
+**Why no new profile.** The added files decide nothing about the world and replace no recorded file, so no recorded hash changes. They are set aside when a package is compared with a recorded fixture (`isLocalizedFogMessageCopy` in `goldenCompatibility.mjs`: only the copies **outside** `fog.language`; FogMod's own file stays in the digest). No fixture file was edited or re-recorded.
+
+**Proof.** `goldenCompatibility.test.mjs`: for each of the ten Fog fixtures the recorded file list plus twelve added copies gives the recorded digest, and a change of FogMod's own file still breaks it. FogHost test `localized-messages` on a clean game copy: each of the other languages' files gains exactly the four entries and keeps every other byte of every text file, and the writer reproduces the recorded hashes of FogMod's own file in the `ENGLISH` and the `POLISH` folder. **Not run for this change:** the regeneration of the golden worlds.
+
+**Known remaining limit.** A Seed Code whose `fog.language` is not `ENGLISH` keeps FogMod's English wording in that one folder (its frozen file), while every other folder is in its own language. Wording that folder too would change a recorded file and belongs in a new profile.
+
 ## Application version vs generation profile
 
 The application version (`0.30.0`, ...) describes the software. A **generation profile** (`ds1tr-gen-v1`, ...) describes the

@@ -7,8 +7,8 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 | | |
 |---|---|
 | Last published release | **1.2.0** (GitHub, 2026-12-13, stable; commit `271a6ef`, tag `v1.2.0`). Earlier: 1.1.0 (2026-12-10, 24 languages) and 1.0.0 (2026-12-09, the first stable release). Records and hashes: `docs/RELEASE_HISTORY.md`. **1.2.0 is the project's Known Good reference version** (`docs/DECISIONS.md`). |
-| Next release | None in preparation. The development of 1.2.0 is closed and no work on a later version has started. |
-| Versions in the tree | desktop, backend and contracts `1.2.0`; FogHost project `0.9.0`, `HostVersion` `0.7.3`; generator profile `ds1tr-gen-v7` |
+| Next release | **1.2.1** (hotfix, prepared for the owner's acceptance, not published): the fog randomizer's own texts in every game language. Nothing else changed. |
+| Versions in the tree | desktop, backend and contracts `1.2.1`; FogHost project `0.9.1`, `HostVersion` `0.7.3`; generator profile `ds1tr-gen-v7` |
 | Generation profile | `ds1tr-gen-v7` (current). v3 to v6 replay old Seed Codes; v1 and v2 are retired (`RETIRED_PROFILE`). `docs/GENERATION_COMPATIBILITY.md` |
 | Distribution | GitHub Releases (Setup and Portable), unsigned, with build provenance attestations. **Nexus Mods: prepared, not published.** No in-app updates. |
 | Platform | Windows 64-bit, Dark Souls Remastered only (PTDE out of scope) |
@@ -31,6 +31,7 @@ The current state of DS1 Multi Randomizer, in one page. **This is not a log.** U
 | Window tracker (passive foreground-window polling through Koffi 2.16.4) | IMPLEMENTED; part of the owner's manual Challenge Overlay tests (same acceptance); the real Koffi load is an automatic check | `docs/CHALLENGE_OVERLAY.md`, section 3 |
 | Original game files (reference-verified restore point, "Original game files" card, Steam verification, transactional re-save) | IMPLEMENTED; backend tests on synthetic data pass; **runtime QA on a real installation pending** | `docs/GAME_REFERENCE.md` |
 | Internal QA mode (solver route, smoke tools; never in a public build) | IMPLEMENTED | `docs/INTERNAL_QA.md`, `docs/SOLVER_WITNESS.md` |
+| Fog texts in every game language (1.2.1; fixes the `?ActionE` bonfire menu line) | IMPLEMENTED; file-level test on a clean game copy passes; **not read in the game**; the golden regeneration was not repeated for it | `docs/GENERATION_COMPATIBILITY.md` |
 
 "Implemented" means the code exists and passed unit tests, mocks and static checks. It does **not** mean it was exercised on a real machine; an unrun test is not a pass.
 

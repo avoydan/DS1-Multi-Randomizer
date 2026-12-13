@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import type { FogLanguage } from '@ds1tr/contracts';
-import { fogReadSet } from './fogCompatibility.js';
+import { fogOtherMessageFiles, fogReadSet } from './fogCompatibility.js';
 import {
   compactRuntimeWorldDataId, compactRuntimeWorldDataV2Id, compactRuntimeWorldDataV3Id, compactRuntimeWorldDataManifest, prepareWorldData,
   upstreamV7AnnotationSha256, upstreamV7WorldDataId, upstreamV7WorldDataManifest,
@@ -94,6 +94,15 @@ export function worldDataOptionsForProfile(
   };
 }
 
+/** The other languages' menu files that this game copy has (all of them in a complete copy); a missing one is simply not staged. */
+export async function presentOtherMessageFiles(pristineDirectory: string, language: FogLanguage): Promise<string[]> {
+  const present: string[] = [];
+  for (const relative of fogOtherMessageFiles(language)) {
+    try { await access(path.join(pristineDirectory, ...relative.split('/'))); present.push(relative); } catch { /* not in this copy */ }
+  }
+  return present;
+}
+
 async function names(directory: string): Promise<string[]> {
   try {
     return (await readdir(directory, { withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => entry.name);
@@ -161,7 +170,7 @@ export async function resolveFogPrerequisites(
         executablePath,
         progressionModelExecutablePath,
         dataRoot,
-        readSet: fogReadSet(events, maps, language),
+        readSet: fogReadSet(events, maps, language, await presentOtherMessageFiles(context.pristineDirectory, language)),
         annotationSource,
         pristineGameDirectory: path.resolve(context.pristineDirectory),
         upstreamProjection,
@@ -184,7 +193,7 @@ export async function resolveFogPrerequisites(
       executablePath,
       progressionModelExecutablePath,
       dataRoot,
-      readSet: fogReadSet(events, maps, language),
+      readSet: fogReadSet(events, maps, language, await presentOtherMessageFiles(context.pristineDirectory, language)),
       annotationSource,
       pristineGameDirectory: path.resolve(context.pristineDirectory),
       compactProjection,
