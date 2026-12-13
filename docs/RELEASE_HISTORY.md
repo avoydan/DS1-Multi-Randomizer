@@ -19,7 +19,7 @@ All three are stable GitHub Releases built by the `Release (draft)` workflow in 
 
 The other four assets of each release are the Setup `.blockmap`, `latest.yml` (inert electron-builder metadata; the application has no updater that reads it), `release-manifest-X.Y.Z.json` (commit, `workingTreeClean: true`, `UNSIGNED`, `ds1tr-gen-v7`) and `SHA256SUMS.txt`.
 
-Verified after each publication (anonymously): `/releases/latest` redirects to the new tag, every asset downloads at its expected size, `sha256sum -c SHA256SUMS.txt` passes, the attestation verifies for all six files, the release body equals the notes file in this repository. No downloaded executable was run.
+Verified after each publication (anonymously): `/releases/latest` redirects to the new tag, every asset downloads at its expected size, `sha256sum -c SHA256SUMS.txt` passes, the attestation verifies for all six files, the release body equals the notes file in this repository. No downloaded executable was run. The description of 1.2.0 was revised once after publication, on the same day (text only: the stability summary, a shorter verification status and shorter known limits); the tag, the commit and the six files were not changed, and `docs/release-notes/v1.2.0.md` was brought in line with the published text.
 
 The other four files of 1.2.0: `.blockmap` `4e2b112a4b67f28b68502587cb21213a8e39738ebce12ef061def05ba5657a06`, `latest.yml` `262a06b90ce8382e054839c2346bb2d7dcdc71d642c496ae903fa3036337e14f`, `release-manifest-1.2.0.json` `e0d114102bc0dbdb84ca1df4511d6143bd2c400bfafd529921b7a4a324cee832`, `SHA256SUMS.txt` `0968e5b4e257c4ee62648c9ebcc301c084517c2171bb57dda077315f3854c486`. The manifest records Electron 45.7.0 and electron-builder 26.15.3.
 
