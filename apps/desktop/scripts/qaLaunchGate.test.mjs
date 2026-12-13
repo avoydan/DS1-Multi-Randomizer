@@ -107,6 +107,35 @@ test('the decision as a pure function: the wait counts from the LAST record, and
 
 // ---- a start ----
 
+test('a plain start is the start a person makes: no argument at all reaches the application, and every rule of the gate still applies to it', async () => {
+  const w = await world();
+  try {
+    const profile = w.userData('default-profile');
+    const attempt = await w.gate.launch({ tool: 'test-tool', executable: EXE, userData: profile, experiment: 'RV-1', plain: true });
+    const { begin } = (await w.ledger()).attempts[0];
+    assert.deepEqual(w.spawned[0].args, [], 'no user data folder, no debugging port, no Chromium log, no switch');
+    assert.deepEqual(begin.args, []);
+    assert.equal(begin.plain, true);
+    assert.equal(begin.cdp, 'none');
+    assert.equal(begin.chromiumLog, null);
+    assert.equal(begin.userData, profile, 'the default folder is on record, for the gate\'s own checks');
+    assert.equal(attempt.cdpPort(), null);
+    // what would turn it into a diagnostic start is an error of the driver, before anything is on the ledger
+    for (const extra of [{ args: ['--enable-logging'] }, { args: ['--anything'] }, { logFolder: path.join(w.root, 'logs') }, { cdp: true }]) {
+      await assert.rejects(w.gate.launch({ tool: 'test-tool', executable: EXE, userData: w.userData('other'), plain: true, ...extra }), /a plain start passes no argument/u);
+    }
+    assert.equal((await w.ledger()).attempts.length, 1);
+    // the rules: one start per experiment, the profile of an earlier start only when the driver says so, and the gap
+    await done(w, attempt);
+    assert.deepEqual(await refusalCodes(w.gate.launch({ tool: 'test-tool', executable: EXE, userData: w.userData('x'), experiment: 'RV-1', plain: true })), ['experiment-already-started']);
+    assert.deepEqual(await refusalCodes(w.gate.launch({ tool: 'test-tool', executable: EXE, userData: profile, experiment: 'RV-2', plain: true })), ['user-data-reused']);
+    const endedAt = w.t;
+    await w.gate.launch({ tool: 'test-tool', executable: EXE, userData: profile, experiment: 'RV-2', plain: true, reuseUserData: true });
+    assert.ok(w.spawned[1].at - endedAt >= MIN_GAP_MS, 'the gap is the same for a plain start');
+    assert.deepEqual(w.spawned[1].args, []);
+  } finally { await w.end(); }
+});
+
 test('a start is identified in full on the ledger BEFORE the process exists, with a debugging port and a Chromium log that belong to this start only', async () => {
   const w = await world();
   try {
@@ -707,7 +736,7 @@ test('the product\'s executable names are the ones the packaging produces, the t
   assert.equal(Object.isFrozen(PRODUCT_EXECUTABLES), true);
   const source = await readFile(path.join(here, 'qaLaunchGate.mjs'), 'utf8');
   assert.match(source, /report: \(line\) => console\.log\(line\), productExecutables: PRODUCT_EXECUTABLES \}\);/u);
-  assert.match(source, /const \{ tool, executable, userData, experiment = null, purpose = null, args = \[\], cdp = true, logFolder = null, reuseUserData = false, env = undefined \} = request \?\? \{\};/u, 'a launch request has no field for the files to watch');
+  assert.match(source, /const \{ tool, executable, userData, experiment = null, purpose = null, args = \[\], logFolder = null, reuseUserData = false, env = undefined, plain = false \} = request \?\? \{\};/u, 'a launch request has no field for the files to watch');
   assert.match(source, /workerData: \{ file: securityLogs\.detections, sandboxFile: securityLogs\.autosandbox \?\? null, executable, scope, sinceMs,/u, 'the watching thread gets the same files');
   const w = await portableWorld();
   try {

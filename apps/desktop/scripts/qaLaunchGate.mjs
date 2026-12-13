@@ -241,13 +241,19 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
 
     /**
      * Starts the application once. Waits for the gap here. Throws LaunchRefused when a start is not allowed.
-     * request: { tool, executable, userData, experiment?, purpose?, args?, cdp? (default true), logFolder? (a Chromium log of this start is written there), reuseUserData?, env? }
+     * request: { tool, executable, userData, experiment?, purpose?, args?, cdp? (default true), logFolder? (a Chromium log of this start is written there), reuseUserData?, env?, plain? }
+     *
+     * `plain: true` is the start a person makes: the executable gets NO argument at all (no user data folder, no debugging port, no Chromium log), so the application uses its own default user
+     * data folder. `userData` is then that default folder, named by the driver, and the gate uses it only for its own checks (the lock of a running application, an earlier start in it). Every
+     * rule of the gate applies unchanged: the ledger, the gap, the STOP files, the incidents, the security product's log.
      */
     async launch(request) {
-      const { tool, executable, userData, experiment = null, purpose = null, args = [], cdp = true, logFolder = null, reuseUserData = false, env = undefined } = request ?? {};
+      const { tool, executable, userData, experiment = null, purpose = null, args = [], logFolder = null, reuseUserData = false, env = undefined, plain = false } = request ?? {};
+      const cdp = plain ? false : (request?.cdp ?? true);
       if (!tool || typeof tool !== 'string') throw new Error('a launch needs the name of the tool that asks for it');
       if (!executable || !path.isAbsolute(executable) || !existsSync(executable)) throw new Error(`a launch needs an existing executable with an absolute path (got "${executable}")`);
       if (!userData || !path.isAbsolute(userData)) throw new Error('a launch needs the user data folder of this start (an absolute path)');
+      if (plain && (args.length > 0 || logFolder || request?.cdp === true)) throw new Error('a plain start passes no argument to the application: it takes no args, no debugging port and no Chromium log');
       const owned = args.find((argument) => OWNED_ARGUMENTS.test(String(argument)));
       if (owned) throw new Error(`"${owned}" is set by the launch gate itself (the data folder, the debugging port and the Chromium log of a start are not a driver's choice)`);
       mkdirSync(stateFolder, { recursive: true });
@@ -285,12 +291,12 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
         const identity = await hashFile(executable);
         const chromiumLog = logFolder ? path.join(logFolder, `${id}-chromium.log`) : null;
         if (logFolder) mkdirSync(logFolder, { recursive: true });
-        const finalArgs = [`--user-data-dir=${userData}`, ...(cdp ? ['--remote-debugging-port=0'] : []), ...(chromiumLog ? ['--enable-logging=file', `--log-file=${chromiumLog}`, '--v=1'] : []), ...args.map(String)];
+        const finalArgs = plain ? [] : [`--user-data-dir=${userData}`, ...(cdp ? ['--remote-debugging-port=0'] : []), ...(chromiumLog ? ['--enable-logging=file', `--log-file=${chromiumLog}`, '--v=1'] : []), ...args.map(String)];
         const environment = env ?? process.env;
         // The files of this attempt, for the detector: the executable, its application folder when it is started from one, and what is unpacked into the temp folder it is started with
         // under one of the attempt's executable names. A driver cannot widen or narrow this: it is derived from what is started and from the product's own list.
         const scan = attemptScope({ executable, appFolder: existsSync(path.join(path.dirname(executable), 'resources')) ? path.dirname(executable) : null, tempFolders: [environment.TMP, environment.TEMP].filter(Boolean), names: productExecutables });
-        append({ r: 'begin', id, at: iso(beganMs), tool, experiment, purpose, driverPid: process.pid, executable, exeSha256: identity.sha256, exeBytes: identity.bytes, args: finalArgs, userData, temp: environment.TEMP ?? environment.TMPDIR ?? null, chromiumLog, cdp: cdp ? 'dynamic' : 'none', scan });
+        append({ r: 'begin', id, at: iso(beganMs), tool, experiment, purpose, driverPid: process.pid, executable, exeSha256: identity.sha256, exeBytes: identity.bytes, args: finalArgs, userData, temp: environment.TEMP ?? environment.TMPDIR ?? null, chromiumLog, cdp: cdp ? 'dynamic' : 'none', ...(plain ? { plain: true } : {}), scan });
         const watcher = startWatch(id, executable, scan, beganMs, logFolder);
         const callBeganMs = clock();
         let child;
