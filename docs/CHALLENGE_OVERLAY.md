@@ -82,7 +82,7 @@ Native calls exist only in the main process. The renderer and the overlay window
 | Source | the official `koffi` package on npm (Koffi project by Niels Martignène); version taken from the registry |
 | Licence | MIT, compatible with the project; `LICENSE.txt` is shipped as `Koffi-MIT.txt`; `THIRD_PARTY_NOTICES.md` updated |
 | Version | **2.16.4** (pinned exactly in `package.json` and `package-lock.json`). 3.5.0 was rejected: newer (2026-12-09), a recent leak regression (fixed in 3.4.1 on 2026-12-06), a per-platform optionalDependencies distribution |
-| Compatibility | N-API module, so it is not tied to an Electron ABI; Node 24 and Electron 44.7.0 compatibility is expected from N-API but **NOT TESTED** here |
+| Compatibility | N-API module, so it is not tied to an Electron ABI; Node 24 and Electron 45.7.0 compatibility is expected from N-API (the module ABI number changed between Electron 44 and 45, which an N-API module does not depend on) but **NOT TESTED** here |
 | Architectures | the 2.16.4 tarball contains all platform prebuilds; only `win32_x64` is shipped and used |
 | Binary provenance | the tarball integrity (`sha512-EE31wJCADvsUntlzrbWvSh9Eii6hRJRWYSREWqWnKT+f3j0PWt7cFp7Gzb6FKtEk/yBIJu/HxfzfDl+FcDp1Sg==`) matches the lockfile; `koffi.node` (1 602 048 bytes, sha256 `b79db60f...7992d`) and `index.js` (20 869 bytes) are pinned in `apps/desktop/scripts/koffi-pin.json` and verified at staging time and again by `release-verify` |
 | Known issues | no CVE or advisory was found in the sources checked (Snyk, Socket); a search is not proof |

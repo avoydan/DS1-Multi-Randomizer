@@ -48,3 +48,14 @@ test('main window installs popup and navigation guards before loading renderer c
   assert.match(source, /setWindowOpenHandler\(\(\{ url \}\) => handleWindowOpenRequest\(url/u);
   assert.match(source, /shell\.openExternal\(externalUrl\)/u);
 });
+
+test('the sandboxed preload scripts load only the electron module and use none of the Node pieces a sandboxed preload lost in Electron 45', () => {
+  // Electron 45: a sandboxed preload can no longer require events, timers or url, and has no Buffer, setImmediate or clearImmediate (docs/RELEASE_TRUST.md).
+  for (const name of ['preload.cts', 'overlayPreload.cts']) {
+    const source = readFileSync(fileURLToPath(new URL(`./${name}`, import.meta.url)), 'utf8');
+    const code = source.split(/\r?\n/u).filter((line) => !/^\s*(\/\/|\/\*|\*)/u.test(line)).join('\n');
+    const loaded = [...code.matchAll(/^import (?!type )[^;]*? from '([^']+)';/gmu)].map((match) => match[1]);
+    assert.deepEqual(loaded, ['electron'], `${name} loads the electron module and nothing else at run time`);
+    assert.doesNotMatch(code, /\brequire\(|\bBuffer\b|\bsetImmediate\b|\bclearImmediate\b/u, name);
+  }
+});

@@ -47,7 +47,7 @@ Process model and the privacy rules that follow from it: `docs/SECURITY_AND_PRIV
 
 ### The backend process
 
-On the branch `experiment/norton-compat` the packaged main process hosts the backend in an Electron **utility process** (`utilityProcess.fork`, service name `DS1TR backend`) instead of a Node child started with `spawn`: the request to start it returns at once and the process is created off the main thread, so a process creation that something on the machine holds back cannot block the main thread (`docs/DECISIONS.md`, "The backend runs in an Electron utility process"; experimental, not validated at runtime). The private channel is the utility process's parent port (`apps/backend/src/core/parentChannel.ts`): the installation key and the stop request travel over it, nothing else. The backend's own helpers (DsrDataTool, FogHost) are started by the backend exactly as before.
+From 1.2.0 on the packaged main process hosts the backend in an Electron **utility process** (`utilityProcess.fork`, service name `DS1TR backend`) instead of a Node child started with `spawn`: the request to start it returns at once and the process is created off the main thread, so a process creation that something on the machine holds back cannot block the main thread (`docs/DECISIONS.md`, "The backend runs in an Electron utility process"; part of the 1.2.0 candidate, not validated at runtime). The private channel is the utility process's parent port (`apps/backend/src/core/parentChannel.ts`): the installation key and the stop request travel over it, nothing else. The backend's own helpers (DsrDataTool, FogHost) are started by the backend exactly as before.
 
 ### Stopping the backend
 

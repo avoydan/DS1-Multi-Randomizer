@@ -16,8 +16,8 @@
   ],
   "thirdPartyBinaries": [
     { "path": "d3dcompiler_47.dll", "owner": "Microsoft (already signed)" },
-    { "path": "dxcompiler.dll", "owner": "Electron / Chromium (Dawn custom build; unsigned in Electron 44.7.0)" },
-    { "path": "dxil.dll", "owner": "Microsoft (already signed)" },
+    { "path": "dxcompiler.dll", "owner": "Electron / Chromium (Dawn custom build; unsigned in Electron 45.7.0)" },
+    { "path": "electron_wer.dll", "owner": "Electron (Windows Error Reporting helper of the crash reporter, new in Electron 45; unsigned; shipped as Electron ships it and never registered: the application starts no crash reporter)" },
     { "path": "ffmpeg.dll", "owner": "Electron / Chromium" },
     { "path": "resources/koffi/win32_x64/koffi.node", "owner": "Koffi 2.16.4 (MIT, Niels Martignene; native module of the optional Challenge Overlay, shipped unmodified and not re-signed; pinned in apps/desktop/scripts/koffi-pin.json)" },
     { "path": "vk_swiftshader.dll", "owner": "Electron / Chromium (SwiftShader)" },

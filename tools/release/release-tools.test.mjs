@@ -135,6 +135,8 @@ const isCurrentBuild = async (unpacked) => {
     // A package built before the Challenge Overlay's native module was staged (resources/koffi, apps/desktop/scripts/stage-koffi.mjs) is older than the release policy and is not "current":
     // the verifier would correctly reject it, so these checks wait for the next `package:win` instead of failing on a stale local build.
     await readFile(path.join(unpacked, 'resources', 'koffi', 'win32_x64', 'koffi.node'));
+    // The same holds for a package built with an Electron before 45: its files (dxil.dll, no electron_wer.dll) are not the ones the policy lists now.
+    await readFile(path.join(unpacked, 'electron_wer.dll'));
     return Boolean(asar && JSON.parse(buildInfo).version === releaseVersion);
   } catch {
     return false;
