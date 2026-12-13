@@ -1,25 +1,29 @@
 # Release history and provenance records
 
-The authoritative record of what was published, with sizes and SHA-256 hashes, so that a downloaded file can be checked against the repository. The release notes of the two current releases are `docs/release-notes/v1.0.0.md` and `v1.1.0.md`; the procedure is `docs/RELEASING.md`.
+The authoritative record of what was published, with sizes and SHA-256 hashes, so that a downloaded file can be checked against the repository. The release notes of the current releases are `docs/release-notes/v1.0.0.md`, `v1.1.0.md` and `v1.2.0.md`; the procedure is `docs/RELEASING.md`.
 
 ## Current public releases
 
-The commit and tag hashes in this document are the ones recorded when each build was made. The history was rewritten once on 2026-12-12 (`docs/DECISIONS.md`), so they are no longer hashes of the repository; they stay here as the record of what was built.
+The commit and tag hashes in this document are the ones recorded when each build was made. The history was rewritten once on 2026-12-12 (`docs/DECISIONS.md`), so the hashes of 1.0.0 and 1.1.0 are no longer hashes of the repository; they stay here as the record of what was built. The hashes of 1.2.0 are hashes of the present repository.
 
-Both are stable GitHub Releases built by the `Release (draft)` workflow in CI (not locally), unsigned, with GitHub build provenance attestations for all six files (`gh attestation verify`, see the README). **Nexus Mods is not published.** The golden fixtures cannot run in CI; the 13/13 PASS of each release (v3 1, v4 3, v5 2, v6 4, v7 3) was run locally on the release commit on a clean game copy. Builds are not claimed to be reproducible: the local rehearsal bytes of the same commit differ from the CI bytes, and only the CI bytes were published.
+All three are stable GitHub Releases built by the `Release (draft)` workflow in CI (not locally), unsigned, with GitHub build provenance attestations for all six files (`gh attestation verify`, see the README). **Nexus Mods is not published.** The golden fixtures cannot run in CI; the 13/13 PASS of each release (v3 1, v4 3, v5 2, v6 4, v7 3) was run locally on a clean game copy: for 1.0.0 and 1.1.0 on the release commit, for 1.2.0 on commit `33fda61`, from which the release commit differs only in the release workflow, the CI installation test script and one line of `docs/RELEASING.md` (no generator, backend or fixture file). Builds are not claimed to be reproducible: the local rehearsal bytes of the same commit differ from the CI bytes, and only the CI bytes were published.
 
-| | 1.1.0 | 1.0.0 |
-|---|---|---|
-| Published | 2026-12-10 (24-language localization) | 2026-12-09 (first stable release) |
-| Release commit | `5c0be22221826b1e753c2ad0456e8261d02839b7` | `3a70df8df1001685e73e230ae3a3fe08d73ba46b` |
-| Annotated tag object | `v1.1.0` = `4561dd9efd2581eec7e8f89eb54b0cec0a6dd4bf` | `v1.0.0` = `e092325fb9124999cd84dc9bad1bc8ebc612f7b8` |
-| Workflow run | 48467304627 | 48233422851 |
-| Setup | 160,993,356 bytes, `621f997459683f563d32d00105b6fb4074ecb38825e70156a59bda53ae662644` | 160,551,838 bytes, `30cbeec1b263614b2a57ae0268f29ac31f4212c967555e9a2cd774e1beba5085` |
-| Portable | 160,356,626 bytes, `3da0d0769c7b9f0864dbbbfa431d682a4a6a7af0307b25ac4c1a496b707320c1` | 159,915,124 bytes, `2f63b4ede5dc1c770850f021b4749f0d8838a53d5d93222d9050c31a1775005a` |
+| | 1.2.0 | 1.1.0 | 1.0.0 |
+|---|---|---|---|
+| Published | 2026-12-13 (fog connection hints, spoiler record and encrypted spoiler storage, Challenge Overlay; **the Known Good reference version**, `docs/DECISIONS.md`) | 2026-12-10 (24-language localization) | 2026-12-09 (first stable release) |
+| Release commit | `271a6ef2abdc94fa2f73ef731ce8d29656675a9e` | `5c0be22221826b1e753c2ad0456e8261d02839b7` | `3a70df8df1001685e73e230ae3a3fe08d73ba46b` |
+| Annotated tag object | `v1.2.0` = `0ceb1473fb8c155f9b475df903e029124d451fb0` | `v1.1.0` = `4561dd9efd2581eec7e8f89eb54b0cec0a6dd4bf` | `v1.0.0` = `e092325fb9124999cd84dc9bad1bc8ebc612f7b8` |
+| Workflow run | 49136675497 | 48467304627 | 48233422851 |
+| Setup | 162,432,128 bytes, `5e255840213f789a3e8c7ab81445170f7f0af0d98b5985ff22152abfaff55b0b` | 160,993,356 bytes, `621f997459683f563d32d00105b6fb4074ecb38825e70156a59bda53ae662644` | 160,551,838 bytes, `30cbeec1b263614b2a57ae0268f29ac31f4212c967555e9a2cd774e1beba5085` |
+| Portable | 161,790,538 bytes, `e402245698293738acaa1c608de0174d1290a8a60796a24dd68ee377ddc5eb9c` | 160,356,626 bytes, `3da0d0769c7b9f0864dbbbfa431d682a4a6a7af0307b25ac4c1a496b707320c1` | 159,915,124 bytes, `2f63b4ede5dc1c770850f021b4749f0d8838a53d5d93222d9050c31a1775005a` |
 
 The other four assets of each release are the Setup `.blockmap`, `latest.yml` (inert electron-builder metadata; the application has no updater that reads it), `release-manifest-X.Y.Z.json` (commit, `workingTreeClean: true`, `UNSIGNED`, `ds1tr-gen-v7`) and `SHA256SUMS.txt`.
 
 Verified after each publication (anonymously): `/releases/latest` redirects to the new tag, every asset downloads at its expected size, `sha256sum -c SHA256SUMS.txt` passes, the attestation verifies for all six files, the release body equals the notes file in this repository. No downloaded executable was run.
+
+The other four files of 1.2.0: `.blockmap` `4e2b112a4b67f28b68502587cb21213a8e39738ebce12ef061def05ba5657a06`, `latest.yml` `262a06b90ce8382e054839c2346bb2d7dcdc71d642c496ae903fa3036337e14f`, `release-manifest-1.2.0.json` `e0d114102bc0dbdb84ca1df4511d6143bd2c400bfafd529921b7a4a324cee832`, `SHA256SUMS.txt` `0968e5b4e257c4ee62648c9ebcc301c084517c2171bb57dda077315f3854c486`. The manifest records Electron 45.7.0 and electron-builder 26.15.3.
+
+The 1.2.0 Nexus-edition files (built locally from the release commit; not uploaded, not signed, no attestation): `DS1-Multi-Randomizer-1.2.0-Nexus-Setup-x64.exe` 162,418,077 bytes `c1e5f78ee4bb3cfe6ce6060f01dbf3ff989bf2955b5a493f1392519c5ae61e26`, `DS1-Multi-Randomizer-1.2.0-Nexus-Portable-x64.exe` 161,776,485 bytes `f99008441d92b553a6fe2280c59fc92200b15ce00a4b365882d9b0e71b5709d5`.
 
 The 1.1.0 Nexus-edition files built for rehearsal (not uploaded, not signed, no attestation): `DS1-Multi-Randomizer-1.1.0-Nexus-Setup-x64.exe` 160,979,660 bytes `b84516dc28f1e3b4a489413c72ff82019262a5f66411af6462458cd0d7efbfde`, `DS1-Multi-Randomizer-1.1.0-Nexus-Portable-x64.exe` 160,342,941 bytes `dcf8a5b2dc304b475cc2da6849ab7e282b643f1153999d335ed0243308fd2ef5`.
 

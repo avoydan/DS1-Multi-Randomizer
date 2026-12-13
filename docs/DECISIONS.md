@@ -1963,3 +1963,13 @@ How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the 
 2. **Decision.** The check accepts a look without an answer only when the application's own log of the present session proves that the preparation of the world data was running while the look waited, the request finished within a fixed limit (30 seconds), and a look asked after its end was answered. Every other unanswered look fails the check. The accepted looks are written into the record as an observation.
 3. **What is not changed.** The other checks of the cycle, the phase limits, the stop signals and the detection of stalls and of a blocked close. The limit is not a claim about how long the preparation may take on other machines; a longer one fails the check and is looked at.
 4. **Known performance limit.** A backend that answers nothing else for the length of this request is recorded as a known performance limit of 1.2.0 (`docs/IMPLEMENTATION_STATUS.md`), to be considered after the release. It is not changed in 1.2.0 (feature freeze).
+
+# 1.2.0 is the Known Good reference version (2026-12-13, owner decision)
+
+**Status: ACTIVE.**
+
+1. **What it is.** Release 1.2.0 (commit `271a6ef2abdc94fa2f73ef731ce8d29656675a9e`, tag `v1.2.0`, published 2026-12-13) is the stable reference of the project: the baseline a later version is compared with, in behaviour and in compatibility with the security product of the test machine (Norton).
+2. **What it consists of.** Electron 45.7.0; the backend in an Electron utility process; a controlled stop of the backend and of its child processes when the application closes (the backend ends by itself with exit code 0, and a forced end is a logged failure); generator profile `ds1tr-gen-v7` with Golden 13/13 (`docs/RELEASE_HISTORY.md` says on which commit).
+3. **What was observed** on the day of the release, on the owner's computer with the security product active and no new exclusion: the start/close cycles of the unpacked and the Portable build, the storage checks and the engine runs all passed; every scan the product logged for them ended; no Windows stall was observed during those runs or during the owner's own acceptance of the installed version.
+4. **What it does not mean.** It is a practically verified baseline, not a guarantee that the earlier system-wide stalls are gone: their cause is not established (`docs/DIAGNOSTICS.md`, section 7).
+5. **Reference files.** The six published files, their sizes and SHA-256 are in `docs/RELEASE_HISTORY.md`, and their build provenance attestations are on GitHub. When a later version behaves differently under the same conditions, it is compared with this one first.
