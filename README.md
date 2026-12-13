@@ -4,7 +4,7 @@ DS1 Multi Randomizer is a Windows desktop application that combines item, enemy 
 
 **One application, one configuration, one world.** Instead of configuring and running separate randomizer workflows in sequence, you set up the whole world once, in a single interface. DS1 Multi Randomizer runs the required generation stages in the correct order, passes their results from one stage to the next, validates the generated data, and automatically retries recoverable generation failures within defined limits. A world is offered for **Apply to game** only after every enabled stage has completed successfully.
 
-**Version 1.2.0 adds fog-gate connection hints, a record of whether you have looked at a world's spoilers, encrypted storage of the spoiler data on your computer, and an optional on-screen card for challenge runs** (1.1.0 brought the whole application to 24 languages; the first stable release was 1.0.0). DS1 Multi Randomizer runs locally on your own copy of the game and does not make automatic outbound Internet connections during normal runtime.
+**Version 1.2.0 adds fog-gate connection hints, a record of whether you have looked at a world's spoilers, encrypted storage of the spoiler data on your computer, and an optional on-screen card for challenge runs** (1.2.1 is a text fix on top of it: the fog randomizer's own texts now exist in every game language; 1.1.0 brought the whole application to 24 languages; the first stable release was 1.0.0). DS1 Multi Randomizer runs locally on your own copy of the game and does not make automatic outbound Internet connections during normal runtime.
 
 ## One Master Seed. One Seed Code. One World.
 
@@ -22,9 +22,9 @@ A Seed Code is the whole world, so share it when you want the other player to ha
 
 ## Download
 
-[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.2.0`)
+[Download the latest release](https://github.com/avoydan/DS1-Multi-Randomizer/releases/latest) (`1.2.1`)
 
-The recommended file is `DS1-Multi-Randomizer-1.2.0-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.2.0-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.2.0 release notes](docs/release-notes/v1.2.0.md) (the [1.1.0 notes](docs/release-notes/v1.1.0.md) and the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds were withdrawn and are not offered ([release history](docs/RELEASE_HISTORY.md)).
+The recommended file is `DS1-Multi-Randomizer-1.2.1-Setup-x64.exe`. A portable executable, `DS1-Multi-Randomizer-1.2.1-Portable-x64.exe`, is also provided; it extracts to a temporary folder each time it starts, which can trigger more antivirus warnings. The SHA-256 of every file is in `SHA256SUMS.txt` on the release page. What changed is in the [1.2.1 release notes](docs/release-notes/v1.2.1.md) (a text fix: the fog randomizer's texts in every game language) and the [1.2.0 release notes](docs/release-notes/v1.2.0.md) (the [1.1.0 notes](docs/release-notes/v1.1.0.md) and the [1.0.0 notes](docs/release-notes/v1.0.0.md) remain available); earlier pre-1.0 builds were withdrawn and are not offered ([release history](docs/RELEASE_HISTORY.md)).
 
 ## What it does
 
@@ -52,7 +52,7 @@ The **Your game** screen also has an optional, local **Skill Issue Mode** conven
 Each release includes `SHA256SUMS.txt` and a versioned release manifest. In PowerShell, calculate a file's hash with:
 
 ```powershell
-Get-FileHash .\DS1-Multi-Randomizer-1.2.0-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\DS1-Multi-Randomizer-1.2.1-Setup-x64.exe -Algorithm SHA256
 ```
 
 Compare the `Hash` value with the line for that exact filename in `SHA256SUMS.txt`. A matching hash shows that the file matches the published checksum; it is not a code signature or a safety certification.
@@ -126,7 +126,7 @@ Issues: [GitHub issue tracker](https://github.com/avoydan/DS1-Multi-Randomizer/i
 
 ## Further information
 
-- [Release notes 1.2.0](docs/release-notes/v1.2.0.md), [release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and the [release history with hashes](docs/RELEASE_HISTORY.md)
+- [Release notes 1.2.1](docs/release-notes/v1.2.1.md), [release notes 1.2.0](docs/release-notes/v1.2.0.md), [release notes 1.1.0](docs/release-notes/v1.1.0.md), [release notes 1.0.0](docs/release-notes/v1.0.0.md) and the [release history with hashes](docs/RELEASE_HISTORY.md)
 - [Languages and localization (how the 24 languages work, quality statement)](docs/I18N.md)
 - [Documentation index](docs/README.md)
 - [Releasing and distribution (the application has no in-app updates)](docs/RELEASING.md)
