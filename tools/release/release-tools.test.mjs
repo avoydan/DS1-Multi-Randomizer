@@ -7,7 +7,10 @@ import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { coveringExclusion, describeRuntimeContext, nexusProblems, prepareRuntime, runtimeLayout } from './qa-runtime.mjs';
+import { coveringExclusion, describeRuntimeContext, nexusProblems, prepareRuntime, runtimeLayout, withSdkFirst } from './qa-runtime.mjs';
+import { HARNESS_CHECKS, findMakensis, judgeHarness } from './installer-harness.mjs';
+import { CONSENT_SWITCH, INSTALLER_OWN_FILES, inventoryProblems } from './installer-ci-test.mjs';
+import { DEFAULT_USER_DATA_NAME } from '../../apps/desktop/scripts/qaLaunchGate.mjs';
 import { asarEntryProblem, INTERNAL_INSTRUCTION_FILE, internalInstructionFiles, parseArguments, readAsarEntry, readSignatures, readJson, repositoryRoot, trackedFiles } from './release-lib.mjs';
 
 // The release tooling's own guarantees (docs/RELEASE_TRUST.md): none of these builds or signs anything.
@@ -435,4 +438,107 @@ test('the verifier applies the internal-file check to the tracked files, the pac
   // The packager copies named folders and files into the package; none of its sources is the repository root as a whole, and it never names the file.
   assert.doesNotMatch(await read('apps', 'desktop', 'scripts', 'package-win.mjs'), /AGENTS/iu);
   assert.doesNotMatch(await read('apps', 'desktop', 'electron-builder.yml'), /AGENTS/iu);
+});
+
+test('the project\'s .NET SDK is first on the search path of a QA step WHATEVER THE SHELL: one entry whatever the spelling of the caller\'s variable, and the caller\'s value never replaces it', () => {
+  const sdk = 'C:\\repo\\.workspace\\sdk';
+  const windows = { caseInsensitive: true, delimiter: ';' };
+  // started from PowerShell (the variable is spelled Path), from Git Bash (PATH), and with both spellings in one object (what a merge of two environments can produce)
+  for (const caller of [{ Path: 'C:\\a;C:\\b' }, { PATH: 'C:\\a;C:\\b' }, { path: 'C:\\a;C:\\b' }]) {
+    const env = withSdkFirst({ KEEP: '1', ...caller, DOTNET_ROOT: 'C:\\other-sdk' }, sdk, windows);
+    assert.deepEqual(Object.keys(env).filter((key) => key.toLowerCase() === 'path'), ['Path'], 'exactly one search path variable reaches the child');
+    assert.equal(env.Path, `${sdk};C:\\a;C:\\b`);
+    assert.equal(env.DOTNET_ROOT, sdk);
+    assert.equal(env.KEEP, '1');
+  }
+  const both = withSdkFirst({ PATH: 'C:\\from-bash', Path: 'C:\\from-powershell', dotnet_root: 'x' }, sdk, windows);
+  assert.deepEqual(Object.keys(both).sort(), ['DOTNET_ROOT', 'Path']);
+  assert.equal(both.Path, `${sdk};C:\\from-bash;C:\\from-powershell`);
+  assert.equal(withSdkFirst({}, sdk, windows).Path, sdk, 'no search path at all: the SDK alone');
+  // where names are case-sensitive only PATH is the search path
+  const posix = withSdkFirst({ PATH: '/usr/bin', Path: 'unrelated' }, '/sdk', { caseInsensitive: false, delimiter: ':' });
+  assert.equal(posix.PATH, '/sdk:/usr/bin');
+  assert.equal(posix.Path, 'unrelated');
+});
+
+test('the QA runner: the SDK path is set after the caller\'s environment is merged, no stage is begun while the launch gate refuses a start, and a start made outside the tools can be declared', async () => {
+  const runner = await readFile(path.join(repositoryRoot, 'tools', 'release', 'final-qa.mjs'), 'utf8');
+  assert.match(runner, /const env = existsSync\(path\.join\(sdk, 'dotnet\.exe'\)\) \? withSdkFirst\(merged, sdk\) : merged;/u);
+  assert.doesNotMatch(runner, /\$\{process\.env\.PATH\}/u, 'the runner builds no search path from one spelling of the variable');
+  const gateCheck = runner.indexOf('const gateNow = await productionLaunchGate().status();');
+  assert.ok(gateCheck > 0 && gateCheck < runner.indexOf("const record = { status: 'FAIL', startedAt:"), 'the gate is asked before the stage is recorded as begun');
+  assert.match(runner.slice(gateCheck, gateCheck + 600), /if \(gateNow\.refusals\.length > 0\) \{[\s\S]*?process\.exit\(4\);/u);
+  assert.match(runner, /if \(command === 'record-external'\) \{[\s\S]*?productionLaunchGate\(\)\.recordExternal\(/u);
+});
+
+// ---- the installer: the clean reinstall when the previous version's uninstaller cannot be started (apps/desktop/build/installer.nsh) ----
+
+test('the installer script: the template\'s hooks are defined, consent is asked with "No" as the default, no uninstaller is ever started by it, and nothing is deleted recursively before the link scan', async () => {
+  const script = await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'build', 'installer.nsh'), 'utf8');
+  const code = script.split(/\r?\n/u).filter((line) => !line.trimStart().startsWith(';')).join('\n');
+  for (const macro of ['customHeader', 'customUnInstallCheck', 'customUnInstallCheckCurrentUser', 'customInstall']) assert.match(code, new RegExp(`^!macro ${macro}$`, 'mu'), `the template hook ${macro}`);
+  // electron-builder includes build/installer.nsh by itself; the configuration names no other script and no other resources folder
+  const config = await readFile(path.join(repositoryRoot, 'apps', 'desktop', 'electron-builder.yml'), 'utf8');
+  assert.doesNotMatch(config, /^\s*(include|script|buildResources):/mu);
+  // consent: one question, the default button is "No", and a silent run never answers "Yes" by itself
+  assert.equal((code.match(/MB_YESNO/gu) ?? []).length, 1);
+  assert.match(code, /MessageBox MB_YESNO\|MB_ICONEXCLAMATION\|MB_DEFBUTTON2 "\$ds1trT2" IDYES ds1tr_agreed/u);
+  assert.doesNotMatch(code, /\/SD IDYES/u);
+  assert.match(code, /\$\{If\} \$\{Silent\}\s+\$\{GetParameters\} \$ds1trA\s+Call ds1trConsentGiven\s+\$\{If\} \$ds1trR != "1"\s+StrCpy \$ds1trR "refused:silent"\s+Call ds1trStop/u, 'a silent installation without the consent switch stops');
+  assert.match(script, new RegExp(`!define DS1TR_CONSENT_SWITCH "${CONSENT_SWITCH}"`, 'u'));
+  // it starts no uninstaller and no other program but the system's own reg.exe
+  assert.doesNotMatch(code, /\bExecWait\b|\bExecShell\b|\bExecShellWait\b|^\s*Exec\s/mu);
+  const started = [...code.matchAll(/nsExec::Exec\s+'([^']*)'/gu)].map((found) => found[1].split(' ')[0]);
+  assert.deepEqual([...new Set(started)], ['"$SYSDIR\\reg.exe"']);
+  // every recursive delete comes right after the scan for links, and only when the scan found none
+  const deletes = [...code.matchAll(/Call ds1trTreeHasLink\s+Pop \$ds1trT1\s+\$\{If\} \$ds1trT1 == "0"\s+RMDir \/r "(\$[A-Za-z0-9]+)"/gu)].map((found) => found[1]);
+  assert.deepEqual(deletes, ['$ds1trRollbackDir', '$INSTDIR']);
+  assert.equal((code.match(/RMDir \/r/gu) ?? []).length, 2, 'no other recursive delete');
+  assert.doesNotMatch(code, /\bDelete\b(?!RegKey)[^\n]*\$APPDATA/u, 'the user data is never deleted');
+  // an existing rollback folder is refused before anything is renamed
+  assert.ok(code.indexOf('StrCpy $ds1trR "refused:earlier-run-unfinished"') < code.indexOf('Rename "$ds1trOldDir" "$ds1trRollbackDir"'));
+  // the user data folder the installer protects is the application's own
+  assert.match(script, new RegExp(`!define DS1TR_USER_DATA_FOLDER_NAME "${DEFAULT_USER_DATA_NAME}"`, 'u'));
+  // the exit codes: 2 with nothing changed or the previous state restored, 3 when the state is inconsistent; never a success after a failed check
+  assert.match(code, /StrCpy \$ds1trR "inconsistent:[a-z-]+"/u);
+  assert.match(code, /could NOT be restored[^\n]*\n\s+MessageBox[^\n]*\n\s+SetErrorLevel 3\s+Quit/u);
+});
+
+test('the installer test program: PASS only when every check ran and passed; a run that did not reach its end is INTERRUPTED, never a pass and never a verdict about the installer', () => {
+  const log = (checks, failed, lines = Array.from({ length: checks - failed }, (_, index) => `PASS check ${index}`)) => [...lines, ...Array.from({ length: failed }, (_, index) => `FAIL check x${index}: got [a], expected [b]`), `SUMMARY checks ${checks} failed ${failed}`].join('\r\n') + '\r\n';
+  assert.ok(HARNESS_CHECKS >= 70);
+  assert.deepEqual(judgeHarness({ exitCode: 0, logText: log(HARNESS_CHECKS, 0) }), { outcome: 'PASS', checks: HARNESS_CHECKS, failures: [], reason: null });
+  assert.equal(judgeHarness({ exitCode: 1, logText: log(HARNESS_CHECKS, 2) }).outcome, 'FAIL');
+  assert.equal(judgeHarness({ exitCode: 0, logText: log(HARNESS_CHECKS, 1) }).outcome, 'FAIL', 'a failed check is a failure whatever the exit code');
+  assert.equal(judgeHarness({ exitCode: 0, logText: log(HARNESS_CHECKS - 1, 0) }).outcome, 'FAIL', 'fewer checks than the program has');
+  assert.equal(judgeHarness({ exitCode: 0, logText: log(HARNESS_CHECKS, 0, ['PASS only one']) }).outcome, 'FAIL', 'the summary and the lines do not agree');
+  assert.equal(judgeHarness({ exitCode: 5, logText: log(HARNESS_CHECKS, 0) }).outcome, 'FAIL');
+  for (const cut of [null, '', 'PASS a\r\nPASS b\r\n', 'PASS a\r\nSUMMARY checks 1']) {
+    const verdict = judgeHarness({ exitCode: cut === null ? null : 0, logText: cut });
+    assert.equal(verdict.outcome, 'INTERRUPTED', JSON.stringify(cut));
+    assert.match(verdict.reason, /did not write its summary/u);
+  }
+  assert.equal(findMakensis(path.join(os.tmpdir(), 'ds1tr-no-such-cache')), null, 'no compiler is found where there is none, and none is downloaded');
+});
+
+test('the installation test of the CI machine: it refuses to run on a person\'s computer, and its inventory accepts exactly the build plus the installer\'s own files', async () => {
+  const script = path.join(repositoryRoot, 'tools', 'release', 'installer-ci-test.mjs');
+  const refused = spawnSync(process.execPath, [script], { encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: '' } });
+  assert.equal(refused.status, 2);
+  assert.match(refused.stderr, /REFUSED/u);
+  const source = await readFile(script, 'utf8');
+  assert.match(source, /process\.env\.GITHUB_ACTIONS !== 'true'/u);
+  assert.doesNotMatch(source, /process\.argv\.includes|--force|--allow/u, 'no switch lets it run elsewhere');
+  const own = INSTALLER_OWN_FILES('DS1 Multi Randomizer');
+  const build = { 'app.exe': { bytes: 3, sha256: 'a' }, 'resources/app.asar': { bytes: 9, sha256: 'b' } };
+  const installed = { ...build, 'uninstall ds1 multi randomizer.exe': { bytes: 1, sha256: 'u' }, 'uninstallericon.ico': { bytes: 1, sha256: 'i' } };
+  assert.deepEqual(inventoryProblems(build, installed, own), []);
+  assert.deepEqual(inventoryProblems(build, { ...installed, 'dxil.dll': { bytes: 1, sha256: 'x' } }, own), ['not a file of this version: dxil.dll'], 'a file left from an older version is a problem');
+  assert.deepEqual(inventoryProblems(build, { ...installed, 'app.exe': { bytes: 3, sha256: 'other' } }, own), ['different bytes: app.exe']);
+  const { 'resources/app.asar': _gone, ...partial } = installed;
+  assert.deepEqual(inventoryProblems(build, partial, own), ['missing: resources/app.asar']);
+  assert.deepEqual(inventoryProblems(build, build, own), ['missing: uninstall ds1 multi randomizer.exe']);
+  const workflow = await readFile(path.join(repositoryRoot, '.github', 'workflows', 'release.yml'), 'utf8');
+  const order = ['run: node apps/desktop/scripts/dpapiGated.mjs', 'run: npm run package:win:github', 'run: node tools/release/installer-harness.mjs --run', 'run: node tools/release/installer-ci-test.mjs', 'name: Keep the files as a workflow artifact'].map((text) => workflow.indexOf(text));
+  assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), 'the installer is tested after it is built and before anything is kept, attested or drafted');
 });

@@ -68,6 +68,18 @@ const MILESTONES = [
 const FAULTS = new Set(['RENDERER_GONE', 'CHILD_PROCESS_GONE', 'WINDOW_UNRESPONSIVE', 'STARTUP_FAILED', 'BACKEND_UNAVAILABLE']);
 
 /**
+ * The lines of a start-up log that were written at or after `sinceMs`: the lines of ONE session. A user data folder that was used before (the default folder of an installation, a copied
+ * profile, a folder a driver starts twice) holds the lines of earlier starts too, with their own process ids and times; nothing of them may be read as a fact about the present start.
+ * Lines that do not parse or carry no time are dropped.
+ */
+export function linesSince(text, sinceMs) {
+  return String(text ?? '').split(/\r?\n/u).filter((line) => {
+    if (!line.trim()) return false;
+    try { const at = Date.parse(JSON.parse(line).t); return Number.isFinite(at) && at >= sinceMs; } catch { return false; }
+  }).join('\n');
+}
+
+/**
  * Reads the NDJSON of startup.log. Lines that do not parse are ignored (the file can be read while it is being written). Returns the first time of each milestone (ms since the epoch), the
  * process creation time and the numbers the application measured itself, and the faults it logged.
  */

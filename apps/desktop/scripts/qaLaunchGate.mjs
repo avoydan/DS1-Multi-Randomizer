@@ -42,6 +42,8 @@ const OWNED_ARGUMENTS = /^--(remote-debugging-port|user-data-dir|log-file|enable
  * The executables the packaged product consists of: its main executable and the helper programs it starts. A single-file Portable build unpacks them into a folder of the temp folder and starts
  * them there, so an analysis of one of these names inside the temp folder of an attempt is an analysis of that attempt (qaSecurityLog.mjs, "WHICH FILES BELONG TO AN ATTEMPT").
  */
+/** The name of the application's default user data folder under %APPDATA% (what a start without arguments uses). */
+export const DEFAULT_USER_DATA_NAME = 'ds1-triple-randomizer-desktop';
 export const PRODUCT_EXECUTABLES = Object.freeze(['DS1 Multi Randomizer.exe', 'FogHost.exe', 'DsrDataTool.exe']);
 /** Outcome classes that are a suspicion about the machine, not about the application: they also write the STOP file. */
 const SYSTEM_LEVEL = new Set(['SUSPECTED_SYSTEM_STALL', 'SUSPECTED_PROCESS_START_STALL', 'SECURITY_SANDBOX_SIGNAL']);
@@ -75,6 +77,7 @@ export function foldLedger(text) {
     else if (record.r === 'spawned') attempt.spawned = record;
     else if (record.r === 'spawn-failed') attempt.spawnFailed = record;
     else if (record.r === 'end') attempt.end = record;
+    else if (record.r === 'external') attempt.external = record; // the last record of an id is the one that counts (its end, once it is known)
     else attempt.notes.push(record);
   }
   return { attempts: [...attempts.values()], records, damaged };
@@ -82,6 +85,7 @@ export function foldLedger(text) {
 
 /** 'concluded' (the complete end was confirmed), 'not-started' (the process was never created), 'incomplete' (ended, but the complete end was not confirmed) or 'open' (no end on record). */
 export function attemptState(attempt) {
+  if (attempt.external) return 'concluded'; // not a start by the gate: it only counts for the gap
   if (attempt.end) return attempt.end.complete === true ? 'concluded' : 'incomplete';
   if (attempt.spawnFailed) return 'not-started';
   return 'open';
@@ -90,7 +94,7 @@ export function attemptState(attempt) {
 /** The attempts an incident names: `evidence.launchId`, or `evidence.launchIds` of a driver that ended abnormally with several of them. */
 const namedBy = (incident) => [incident.evidence?.launchId, ...(Array.isArray(incident.evidence?.launchIds) ? incident.evidence.launchIds : [])].filter((value) => typeof value === 'string');
 
-const lastTimeOf = (attempt) => Math.max(...[attempt.begin?.at, attempt.spawned?.at, attempt.spawnFailed?.at, attempt.end?.at].map((value) => Date.parse(value ?? '')).filter(Number.isFinite), 0);
+const lastTimeOf = (attempt) => Math.max(...[attempt.begin?.at, attempt.spawned?.at, attempt.spawnFailed?.at, attempt.end?.at, attempt.external?.at].map((value) => Date.parse(value ?? '')).filter(Number.isFinite), 0);
 
 /**
  * The decision, as a pure function of what is on record. `refusals` is every reason not to start at all; `waitMs` is how long the gap still has to run when there is none.
@@ -114,6 +118,27 @@ export function evaluateGate({ ledger, state = null, incidents = [], stopMarkers
   if (referenceMs > nowMs + 5_000) refusals.push({ code: 'clock-behind-ledger', text: `the clock (${iso(nowMs)}) is earlier than the last record of the ledger (${iso(referenceMs)})` });
   const waitMs = referenceMs === 0 ? 0 : Math.max(0, referenceMs + MIN_GAP_MS - nowMs);
   return { refusals, waitMs, referenceMs };
+}
+
+/**
+ * The starts an application's own start-up log holds: one per ELECTRON_BOOT line, with the time of its last line and whether it recorded the end of its own quit. Lines that are not JSON
+ * or carry no time are skipped.
+ */
+export function startupSessions(text) {
+  const sessions = [];
+  for (const line of String(text ?? '').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    const at = Date.parse(entry?.t ?? '');
+    if (!Number.isFinite(at)) continue;
+    if (entry.p === 'ELECTRON_BOOT' && entry.s === 'START') sessions.push({ bootMs: at, lastMs: at, quit: false });
+    const current = sessions.at(-1);
+    if (!current) continue;
+    current.lastMs = Math.max(current.lastMs, at);
+    if (entry.p === 'APP_QUIT' && entry.s === 'DONE') current.quit = true;
+  }
+  return sessions;
 }
 
 /** SHA-256 and size of a file, streamed. */
@@ -156,7 +181,7 @@ function stopMarkersIn(stateFolder) {
 /**
  * A gate over explicit folders and injectable time, hashing, spawning and log reading. For tests. The tools use `productionLaunchGate()`, which takes no argument at all.
  */
-export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), spawnProcess = spawnDetachedProcess, hashFile = sha256File, securityLogs = defaultSecurityLogs(), readSecurity = securitySnapshot, watch = true, report = () => {}, productExecutables = [] }) {
+export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), spawnProcess = spawnDetachedProcess, hashFile = sha256File, securityLogs = defaultSecurityLogs(), readSecurity = securitySnapshot, watch = true, report = () => {}, productExecutables = [], defaultUserData = null }) {
   if (!stateFolder || !incidentsFolder) throw new Error('a launch gate needs its state folder and the incidents folder (there is no default: a gate that can be pointed elsewhere by an omitted argument is no gate)');
   const files = { ledger: path.join(stateFolder, GATE_FILES.ledger), state: path.join(stateFolder, GATE_FILES.state), mutex: path.join(stateFolder, GATE_FILES.mutex), stop: path.join(stateFolder, GATE_FILES.stop) };
   const watchers = new Map();
@@ -177,6 +202,68 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
   }
   async function judge(experiment) {
     return evaluateGate({ ledger: readLedger(), state: readState(), incidents: await listIncidents(incidentsFolder), stopMarkers: stopMarkersIn(stateFolder), nowMs: clock(), experiment });
+  }
+  /**
+   * A start of the application that this ledger did not make (a start by hand, from the Start menu or a shortcut): seen in the application's OWN start-up log of its default user data folder,
+   * the only place such a start leaves a trace the gate can read as text. Only the last start in that log is looked at. null when there is no default folder, no log, or the last start is
+   * an attempt of this ledger. A start with another user data folder leaves no trace here and is not seen.
+   */
+  function outsideStart() {
+    if (!defaultUserData) return null;
+    let text;
+    try { text = readFileSync(path.join(defaultUserData, 'logs', 'startup.log'), 'utf8'); } catch { return null; }
+    const last = startupSessions(text).at(-1);
+    if (!last) return null;
+    const folder = path.resolve(defaultUserData).toLowerCase();
+    const ledger = readLedger();
+    const ours = ledger.attempts.some((attempt) => attempt.begin?.userData && path.resolve(attempt.begin.userData).toLowerCase() === folder
+      && Date.parse(attempt.begin.at) - 5_000 <= last.bootMs && (!attempt.end || Date.parse(attempt.end.at) + 5_000 >= last.bootMs));
+    if (ours) return null;
+    const startedAt = iso(last.bootMs);
+    return { startedAt, endedAt: iso(last.lastMs), lastMs: last.lastMs, quitRecorded: last.quit, running: !last.quit && existsSync(path.join(defaultUserData, 'lockfile')), known: ledger.attempts.some((attempt) => attempt.external?.kind === 'application-start-outside-gate' && attempt.external.startedAt === startedAt) };
+  }
+  /** Writes a start that was not made by the gate to the ledger, so that the gap counts from its end. */
+  function appendExternal(fields) {
+    const id = fields.id ?? `X-${stamp(clock())}-${randomBytes(2).toString('hex')}`;
+    append({ r: 'external', id, at: fields.endedAt ?? fields.startedAt, ...fields, id });
+    return id;
+  }
+  /**
+   * The turn of a start: every refusal of the gate (STOP files, incidents, attempts without a confirmed end, the security product's log about the previous attempt, an application running
+   * outside the gate) and then the gap. Used by a launch of the application and by a start that only counts for the gap. Returns when the start may be made; throws LaunchRefused otherwise.
+   */
+  async function waitForTurn({ experiment = null, tool, extraRefusals = () => [] }) {
+    for (let round = 0; ; round += 1) {
+      await nameBlockingAttempts();
+      const outside = outsideStart();
+      if (outside && !outside.running && !outside.known) appendExternal({ kind: 'application-start-outside-gate', source: 'detected', startedAt: outside.startedAt, endedAt: outside.endedAt, quitRecorded: outside.quitRecorded, detail: 'a start of the application in its default user data folder that no attempt of this ledger made (read from the application\'s own start-up log)' });
+      const verdict = await judge(experiment);
+      const refusals = [...verdict.refusals, ...extraRefusals()];
+      if (outside?.running) refusals.push({ code: 'application-running-outside-gate', text: `the application is running in its default user data folder and this ledger did not start it (started ${outside.startedAt}); close it, then wait for the gap` });
+      if (refusals.length > 0) throw new LaunchRefused(refusals);
+      const security = await previousAttemptSecurity();
+      if (security) {
+        // The stop signal is a system-level class and writes the STOP file; an analysis that is only still in progress blocks through its incident, as it does at the conclusion of an attempt.
+        if (security.custody) writeStop({ class: 'SECURITY_SANDBOX_SIGNAL', launchId: security.previous.id, summary: security.problems.join('; ') });
+        await openIncident(incidentsFolder, {
+          ...(security.custody ? { kind: 'security-sandbox-signal', classification: 'SECURITY_SANDBOX_SIGNAL' } : { kind: 'attempt-not-concluded', classification: 'ATTEMPT_NOT_CONCLUDED' }),
+          summary: security.problems.join('; '), stage: tool, runId: experiment, processes: [{ role: 'application', pid: security.previous.spawned.pid }], evidence: { launchId: security.previous.id, ledger: files.ledger },
+        }, new Date(clock())).catch(() => undefined);
+        throw new LaunchRefused(security.problems.map((text) => ({ code: 'security-log', text })));
+      }
+      if (verdict.waitMs <= 0) return;
+      if (round >= 3) throw new LaunchRefused([{ code: 'gap-not-reached', text: `the gap of ${MIN_GAP_MS / 1000} s was not reached after waiting for it (the clock or the ledger changed)` }]);
+      report(`launch gate: waiting ${Math.ceil(verdict.waitMs / 1000)} s (at least ${MIN_GAP_MS / 1000} s after the end of the previous start)`);
+      await sleep(verdict.waitMs);
+    }
+  }
+  function takeMutex(tool) {
+    mkdirSync(stateFolder, { recursive: true });
+    try { const mutex = openSync(files.mutex, 'wx'); writeSync(mutex, JSON.stringify({ pid: process.pid, tool, at: iso(clock()) })); closeSync(mutex); }
+    catch (error) {
+      if (error && error.code === 'EEXIST') throw new LaunchRefused([{ code: 'gate-busy', text: `another launch is being prepared, or a driver ended inside the gate (${files.mutex}). Look at the ledger, make sure nothing is starting, then remove that file by hand.` }]);
+      throw error;
+    }
   }
   /** An attempt that blocks and that no incident names yet gets one, so that the owner has something to resolve. Opened once per attempt. */
   async function nameBlockingAttempts() {
@@ -237,7 +324,48 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
   return {
     files,
     /** What the gate would decide now, without starting, waiting or writing anything. */
-    async status(experiment = null) { return { ...(await judge(experiment)), minGapMs: MIN_GAP_MS, ledgerFile: files.ledger }; },
+    async status(experiment = null) {
+      const verdict = await judge(experiment);
+      const outside = outsideStart();
+      const refusals = [...verdict.refusals, ...(outside?.running ? [{ code: 'application-running-outside-gate', text: `the application is running in its default user data folder and this ledger did not start it (started ${outside.startedAt})` }] : [])];
+      const waitMs = outside && !outside.running && !outside.known ? Math.max(verdict.waitMs, outside.lastMs + MIN_GAP_MS - clock(), 0) : verdict.waitMs;
+      return { ...verdict, refusals, waitMs, outsideStart: outside, minGapMs: MIN_GAP_MS, ledgerFile: files.ledger };
+    },
+
+    /**
+     * A start that is NOT a launch of the application by the gate but counts for the gap all the same: a headless development Electron of a test, a test program of the installer. It waits for
+     * its turn exactly as a launch does, runs `run`, and writes the beginning and the end to the ledger (the beginning first, so that a run that never returns still counts).
+     */
+    async external({ tool, kind, detail = null } = {}, run) {
+      if (!tool || !kind || typeof run !== 'function') throw new Error('an external start needs the tool that makes it, its kind and the function that makes it');
+      takeMutex(tool);
+      try {
+        await waitForTurn({ tool });
+        const startedAt = iso(clock());
+        const id = appendExternal({ tool, kind, source: 'tool', startedAt, endedAt: null, detail });
+        let result; let failure = null;
+        try { result = await run(); } catch (error) { failure = error; }
+        appendExternal({ id, tool, kind, source: 'tool', startedAt, endedAt: iso(clock()), detail, ...(failure ? { error: String(failure).slice(0, 300) } : {}) });
+        if (failure) throw failure;
+        return result;
+      } finally {
+        try { unlinkSync(files.mutex); } catch { /* already gone */ }
+      }
+    },
+
+    /** When the gate began the last start of the application in this user data folder (ms), or null. Lines of the folder's start-up log written before that belong to an earlier session. */
+    sessionStartMs(userData) {
+      const folder = path.resolve(userData).toLowerCase();
+      const at = Date.parse(readLedger().attempts.filter((attempt) => attempt.begin?.userData && path.resolve(attempt.begin.userData).toLowerCase() === folder).at(-1)?.begin?.at ?? '');
+      return Number.isFinite(at) ? at : null;
+    },
+
+    /** Writes down a start somebody made outside the tools (the Setup, an uninstaller, a start by hand), so that the gap counts from its end. Declared, not measured. */
+    recordExternal({ kind, startedAt = null, endedAt, detail = null, tool = 'declared' } = {}) {
+      if (!kind || !Number.isFinite(Date.parse(endedAt ?? ''))) throw new Error('a declared start needs its kind and the time it ended (ISO 8601)');
+      if (Date.parse(endedAt) > clock() + 5_000) throw new Error('a declared start cannot end in the future');
+      return appendExternal({ tool, kind, source: 'declared', startedAt: startedAt ?? endedAt, endedAt: new Date(Date.parse(endedAt)).toISOString(), detail });
+    },
 
     /**
      * Starts the application once. Waits for the gap here. Throws LaunchRefused when a start is not allowed.
@@ -256,36 +384,12 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
       if (plain && (args.length > 0 || logFolder || request?.cdp === true)) throw new Error('a plain start passes no argument to the application: it takes no args, no debugging port and no Chromium log');
       const owned = args.find((argument) => OWNED_ARGUMENTS.test(String(argument)));
       if (owned) throw new Error(`"${owned}" is set by the launch gate itself (the data folder, the debugging port and the Chromium log of a start are not a driver's choice)`);
-      mkdirSync(stateFolder, { recursive: true });
-      let mutex;
-      try { mutex = openSync(files.mutex, 'wx'); writeSync(mutex, JSON.stringify({ pid: process.pid, tool, at: iso(clock()) })); closeSync(mutex); }
-      catch (error) {
-        if (error && error.code === 'EEXIST') throw new LaunchRefused([{ code: 'gate-busy', text: `another launch is being prepared, or a driver ended inside the gate (${files.mutex}). Look at the ledger, make sure nothing is starting, then remove that file by hand.` }]);
-        throw error;
-      }
+      takeMutex(tool);
       try {
-        for (let round = 0; ; round += 1) {
-          await nameBlockingAttempts();
-          const verdict = await judge(experiment);
-          const refusals = [...verdict.refusals];
-          if (existsSync(path.join(userData, 'lockfile'))) refusals.push({ code: 'user-data-in-use', text: `the user data folder still has the lock of a running application: ${userData}` });
-          if (!reuseUserData && readLedger().attempts.some((attempt) => attempt.begin?.userData === userData)) refusals.push({ code: 'user-data-reused', text: `the user data folder was used by an earlier start: ${userData}` });
-          if (refusals.length > 0) throw new LaunchRefused(refusals);
-          const security = await previousAttemptSecurity();
-          if (security) {
-            // The stop signal is a system-level class and writes the STOP file; an analysis that is only still in progress blocks through its incident, as it does at the conclusion of an attempt.
-            if (security.custody) writeStop({ class: 'SECURITY_SANDBOX_SIGNAL', launchId: security.previous.id, summary: security.problems.join('; ') });
-            await openIncident(incidentsFolder, {
-              ...(security.custody ? { kind: 'security-sandbox-signal', classification: 'SECURITY_SANDBOX_SIGNAL' } : { kind: 'attempt-not-concluded', classification: 'ATTEMPT_NOT_CONCLUDED' }),
-              summary: security.problems.join('; '), stage: tool, runId: experiment, processes: [{ role: 'application', pid: security.previous.spawned.pid }], evidence: { launchId: security.previous.id, ledger: files.ledger },
-            }, new Date(clock())).catch(() => undefined);
-            throw new LaunchRefused(security.problems.map((text) => ({ code: 'security-log', text })));
-          }
-          if (verdict.waitMs <= 0) break;
-          if (round >= 3) throw new LaunchRefused([{ code: 'gap-not-reached', text: `the gap of ${MIN_GAP_MS / 1000} s was not reached after waiting for it (the clock or the ledger changed)` }]);
-          report(`launch gate: waiting ${Math.ceil(verdict.waitMs / 1000)} s (at least ${MIN_GAP_MS / 1000} s after the end of the previous attempt)`);
-          await sleep(verdict.waitMs);
-        }
+        await waitForTurn({ experiment, tool, extraRefusals: () => [
+          ...(existsSync(path.join(userData, 'lockfile')) ? [{ code: 'user-data-in-use', text: `the user data folder still has the lock of a running application: ${userData}` }] : []),
+          ...(!reuseUserData && readLedger().attempts.some((attempt) => attempt.begin?.userData === userData) ? [{ code: 'user-data-reused', text: `the user data folder was used by an earlier start: ${userData}` }] : []),
+        ] });
         const beganMs = clock();
         const id = `L-${stamp(beganMs)}-${randomBytes(2).toString('hex')}`;
         const identity = await hashFile(executable);
@@ -377,5 +481,7 @@ export function createLaunchGate({ stateFolder, incidentsFolder, clock = () => D
 export function productionLaunchGate() {
   const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
   const stateFolder = path.join(repository, '.workspace', 'final-qa');
-  return createLaunchGate({ stateFolder, incidentsFolder: path.join(stateFolder, 'incidents'), report: (line) => console.log(line), productExecutables: PRODUCT_EXECUTABLES });
+  // The application's default user data folder (what a start by hand uses): where the gate looks for a start it did not make.
+  const defaultUserData = process.env.APPDATA ? path.join(process.env.APPDATA, DEFAULT_USER_DATA_NAME) : null;
+  return createLaunchGate({ stateFolder, incidentsFolder: path.join(stateFolder, 'incidents'), report: (line) => console.log(line), productExecutables: PRODUCT_EXECUTABLES, defaultUserData });
 }

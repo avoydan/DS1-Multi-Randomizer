@@ -126,6 +126,10 @@ jobs:
           npm run build -w @ds1tr/desktop
           npm test -w @ds1tr/desktop
 
+      - name: The installation key through the real DPAPI (headless Electron; a skipped test fails)
+        # The test starts a real Electron, so it runs through the QA launch gate program, which also refuses to call a skipped run a pass (apps/desktop/scripts/dpapiGated.mjs).
+        run: node apps/desktop/scripts/dpapiGated.mjs
+
       - name: Koffi loads for real (no game files, no interactive desktop)
         # The only native dependency. Declares the ten passive Win32 prototypes of the window tracker and calls them against this very process (docs/CHALLENGE_OVERLAY.md).
         run: npm run koffi:smoke -w @ds1tr/desktop
@@ -138,6 +142,15 @@ jobs:
         run: |
           node tools/release/release-verify.mjs --publication --tag "v$VERSION" --manifest apps/desktop/release/release-manifest.json
           node tools/release/release-assets.mjs --tag "v$VERSION" --stage apps/desktop/release/assets
+
+      - name: The installer's clean-reinstall code (test program on a scratch folder)
+        # apps/desktop/build/installer.nsh, compiled with the NSIS compiler the packaging step downloaded, run against a scratch folder and a scratch registry key (docs/RELEASING.md).
+        run: node tools/release/installer-harness.mjs --run
+
+      - name: Install, update, clean reinstall and uninstall the Setup build (this disposable machine only)
+        # The Setup that was just built, run silently: a first installation, the normal update, the update when the previous uninstaller cannot be started (refused without consent,
+        # clean with it, never over an earlier unfinished run), and the uninstallation. The independent check of the installer and the uninstaller (docs/RELEASE_GATE.md).
+        run: node tools/release/installer-ci-test.mjs
 
       - name: Keep the files as a workflow artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

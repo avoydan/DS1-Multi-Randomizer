@@ -25,7 +25,7 @@ import { ANALYSIS_TIMEOUT_TEXT } from './qaSecurityLog.mjs';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, describeUse, detectLoopStall, evaluateStartup, parseStartupLog, requestFacts, shutdownFacts } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, describeUse, detectLoopStall, evaluateStartup, linesSince, parseStartupLog, requestFacts, shutdownFacts } from './qaStartup.mjs';
 
 export const TIMED_OUT = Symbol('timed out');
 
@@ -356,13 +356,30 @@ export function createRealIo({ gate, tool, executable, userDataRoot, logFolder =
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   /** The debugging port the application was given (the gate asks for a dynamic one); null while Chromium has not written it yet. */
   const portOf = (handle) => { if (!ports.has(handle)) { const port = handle.cdpPort(); if (port !== null) ports.set(handle, port); } return ports.get(handle) ?? null; };
+  // ONE SESSION ONLY. A user data folder can hold the start-up log of earlier starts (a copied profile, a folder started twice): their lines carry other process ids and other times. Every
+  // reader below gets only the lines written since the present start of that folder was begun: the gate's own record of it, and the moment this object made the start.
+  const begun = new Map();
+  const key = (userData) => path.resolve(userData).toLowerCase();
+  const sessionStart = (userData) => {
+    const times = [begun.get(key(userData)), typeof gate.sessionStartMs === 'function' ? gate.sessionStartMs(userData) : null].filter(Number.isFinite);
+    return times.length > 0 ? Math.max(...times) : null;
+  };
   return {
     sleep,
     now: () => Date.now(),
     makeUserData: () => mkdtemp(path.join(userDataRoot, 'ds1tr-cycle-')),
-    launch: (userData) => gate.launch({ tool, executable, userData, experiment, purpose, logFolder, ...(args.length > 0 ? { args } : {}) }),
+    launch: async (userData) => {
+      const handle = await gate.launch({ tool, executable, userData, experiment, purpose, logFolder, ...(args.length > 0 ? { args } : {}) });
+      begun.set(key(userData), handle.launchBeganAtMs ?? Date.now());
+      return handle;
+    },
     conclude: (handle, verdict) => gate.conclude(handle, { ...verdict, incident: verdict.incident ? { ...verdict.incident, ...incidentDetails() } : null }),
-    readStartupLog: (userData) => readFile(path.join(userData, 'logs', 'startup.log'), 'utf8').catch(() => null),
+    /** The start-up log of the PRESENT session of this folder (null when there is no log yet, or when no start of the folder is on record: lines of an unknown session are never analysed). */
+    readStartupLog: async (userData) => {
+      const text = await readFile(path.join(userData, 'logs', 'startup.log'), 'utf8').catch(() => null);
+      const since = sessionStart(userData);
+      return text === null || since === null ? null : linesSince(text, since);
+    },
     async probe(handle) {
       const port = portOf(handle);
       if (port === null) return null;

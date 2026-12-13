@@ -601,3 +601,32 @@ test('the real input and output can look at the page (the observation is not ski
   assert.equal(typeof io.uiState, 'function');
   assert.ok(START_LIMITS.dwellMs >= 15_000 && START_LIMITS.dwellMaxMs >= START_LIMITS.dwellMs + START_LIMITS.quietMs);
 });
+
+test('ONE SESSION ONLY: the start-up log a driver reads holds the lines of the PRESENT start of the folder; the lines of earlier starts in the same folder (a copied profile, a second start) never reach it, and a folder with no start on record is not read at all', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-session-'));
+  try {
+    const userData = path.join(root, 'profile');
+    await mkdir(path.join(userData, 'logs'), { recursive: true });
+    const line = (ms, p, s, extra = {}) => JSON.stringify({ t: new Date(ms).toISOString(), p, s, ...extra });
+    // an old session of five weeks ago with its own process ids (what a copied profile brings with it), then the present one
+    const old = [line(BASE - 3_000_000_000, 'ELECTRON_BOOT', 'START', { pid: 111 }), line(BASE - 3_000_000_000 + 900, 'BACKEND_SPAWN', 'DONE', { pid: 40008 }), line(BASE - 2_999_990_000, 'APP_QUIT', 'DONE')];
+    await writeFile(path.join(userData, 'logs', 'startup.log'), old.join('\r\n') + '\r\n');
+    let ledgerStart = null;
+    const gate = { launch: async () => ({ id: 'L-1', launchBeganAtMs: BASE }), conclude: async () => ({}), sessionStartMs: () => ledgerStart };
+    const io = createRealIo({ gate, tool: 'a-tool', executable: process.execPath, userDataRoot: root });
+    assert.equal(await io.readStartupLog(userData), null, 'no start of this folder is on record: the lines of an unknown session are not analysed');
+    await io.launch(userData);
+    assert.equal(await io.readStartupLog(userData), '', 'the present start has written nothing yet: nothing of the old session is returned');
+    const mine = [line(BASE + 700, 'ELECTRON_BOOT', 'START', { pid: 33204 }), line(BASE + 1_900, 'BACKEND_SPAWN', 'DONE', { pid: 21228 })];
+    await writeFile(path.join(userData, 'logs', 'startup.log'), [...old, ...mine].join('\r\n') + '\r\n');
+    assert.equal(await io.readStartupLog(userData), mine.join('\n'));
+    assert.equal(await io.readStartupLog(userData.toUpperCase()), mine.join('\n'), 'the folder is compared as Windows compares paths');
+    // a tool that asked the gate itself for the start (the packaged storage QA restarts a folder): the gate's own record of the beginning is the limit, and the later one counts
+    const other = createRealIo({ gate, tool: 'a-tool', executable: process.execPath, userDataRoot: root });
+    assert.equal(await other.readStartupLog(userData), null);
+    ledgerStart = BASE + 1_000;
+    assert.equal(await other.readStartupLog(userData), mine[1]);
+    assert.equal(await io.readStartupLog(userData), mine[1], 'a later start of the same folder moves the limit forward');
+    assert.equal(await io.readStartupLog(path.join(root, 'no-such-folder')), null);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

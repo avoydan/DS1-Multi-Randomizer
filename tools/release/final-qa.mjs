@@ -7,6 +7,7 @@
 //   node tools/release/final-qa.mjs incidents                  the persistent STOP lock: every incident and whether it is open (an open one refuses `run` and `prepare-runtime`, and the drivers)
 //   node tools/release/final-qa.mjs register-incident --kind=<kind> --summary="..." [--stage=N] [--run=<run id>] [--ref="..."] [--evidence=<path>]    open an incident by hand (the owner's decision)
 //   node tools/release/final-qa.mjs resolve-incident <id> --decision="why QA may resume" --reference="..." --owner-confirmed    end a diagnostic session; ONLY on the owner's instruction
+//   node tools/release/final-qa.mjs record-external --kind=<what was started> --ended=<ISO 8601 time> [--started=<ISO 8601 time>] [--detail="..."]    write down a start made OUTSIDE the tools (the Setup, an uninstaller, a start by hand) so that the launch gate counts its 90 seconds from that end
 //   node tools/release/final-qa.mjs verify-nexus               stage 6: confirm the Nexus package in the release folder was built from this commit (manifest commit, clean tree, file hashes)
 //   node tools/release/final-qa.mjs prepare-runtime            copy the built artifacts of this commit to the isolated QA root and verify every file (needs stage 1 PASS)
 //   Options: --variant=default (runtime stages without redirecting TEMP, user data and workspace), --allow-repo-runtime (run from the repository build folder; recorded as such), --game=<clean game copy> (or DS1TR_GOLDEN_GAME_SOURCE, or "gameSource" in .workspace/final-qa/config.json), --allow-dirty (the run is then marked dirty and never counts as release evidence)
@@ -26,8 +27,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INCIDENT_KINDS, listIncidents, openIncident, openIncidents, refusalText, resolveIncident } from '../../apps/desktop/scripts/qaIncidents.mjs';
+import { productionLaunchGate } from '../../apps/desktop/scripts/qaLaunchGate.mjs';
 import { runnerMinutes } from '../../apps/desktop/scripts/qaStartup.mjs';
-import { describeRuntimeContext, runtimeLayout } from './qa-runtime.mjs';
+import { describeRuntimeContext, runtimeLayout, withSdkFirst } from './qa-runtime.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argv = process.argv.slice(2);
@@ -100,7 +102,8 @@ const STAGES = [
     step('3 start/close cycles of win-unpacked', null, { argv: () => ['apps/desktop/scripts/startCloseCycles.mjs', unpacked, '--cycles=3'], inspectable: true, minutes: runnerMinutes(3) }),
   ] },
   { id: 3, title: 'Spoiler Storage Protection (real DPAPI, win-unpacked)', needsGame: true, runtime: () => ({ 'application, backend, helpers and native library (win-unpacked)': unpacked, 'temp': tempFolder(), 'user data': userDataFolder(), 'game copy and generated worlds': workspaceFolder(), 'headless Electron of the DPAPI test and test drivers (repository)': root }), steps: [
-    step('real-DPAPI test (headless Electron)', `${node} --test electron/spoilerKeyDpapi.test.mjs`, { cwd: 'apps/desktop' }),
+    // Through the launch gate (the headless Electron takes its turn like every start), and a run in which the test was skipped is a FAILURE (apps/desktop/scripts/dpapiGated.mjs).
+    step('real-DPAPI test (headless Electron, through the launch gate; a skipped test fails)', null, { argv: () => ['apps/desktop/scripts/dpapiGated.mjs'], minutes: 10 }),
     step('packaged storage QA on win-unpacked', () => `${node} apps/desktop/scripts/packagedStorageQa.mjs "${unpacked}"`, { env: () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource }), minutes: 25 }),
     step('storage leak test on real worlds', `${node} --test src/server.storageLeak.realworld.test.mjs`, { cwd: 'apps/backend', env: () => ({ DS1TR_GOLDEN_GAME_SOURCE: gameSource, ...helperEnv() }), minutes: 30 }),
   ] },
@@ -133,10 +136,11 @@ const runStep = (s, stage) => new Promise((resolve) => {
   const cmd = direct ? `"${process.execPath}" ${direct.map((a) => (/\s/u.test(a) ? `"${a}"` : a)).join(' ')}` : (typeof s.cmd === 'function' ? s.cmd() : s.cmd);
   const extra = { ...(typeof s.env === 'function' ? s.env() : s.env ?? {}), ...(stage.runtime ? runtimeEnv() : {}) };
   const sdk = path.join(root, '.workspace', 'sdk');
-  const sdkEnv = existsSync(path.join(sdk, 'dotnet.exe')) ? { PATH: `${sdk}${path.delimiter}${process.env.PATH}`, DOTNET_ROOT: sdk } : {};
   // A step that names `freshState` gets a NEW EMPTY state folder of its own (never a reused one): nothing is warmed, and no other step shares it.
   const stateOverride = s.freshState ? { DS1TR_STATE_DIR: freshStateFolder(s.freshState) } : {};
-  const env = { ...sdkEnv, DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', ...(s.env === cleanEnv ? cleanEnv() : process.env), ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)), ...stateOverride };
+  const merged = { DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', ...(s.env === cleanEnv ? cleanEnv() : process.env), ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)), ...stateOverride };
+  // The project's own SDK goes first on the search path AFTER everything else is merged, so the caller's variable (whatever its spelling) can never replace it.
+  const env = existsSync(path.join(sdk, 'dotnet.exe')) ? withSdkFirst(merged, sdk) : merged;
   appendFileSync(log, `# ${s.name}\n# ${new Date().toISOString()}  commit ${commit}  cwd ${s.cwd ?? '.'}\n# ${cmd}\n${stateOverride.DS1TR_STATE_DIR ? `# state folder (new, empty): ${stateOverride.DS1TR_STATE_DIR}\n` : ''}\n`);
   console.log(`  ... ${s.name}`);
   const started = Date.now();
@@ -177,13 +181,28 @@ function printStatus() {
   console.log(`Logs: ${folder}`);
 }
 
+/** What the launch gate would decide now (read only: nothing is started, waited for or written). */
+const printGate = async () => {
+  const now = await productionLaunchGate().status();
+  if (now.refusals.length > 0) console.log(`Launch gate: REFUSES a start now:\n${now.refusals.map((entry) => `  [${entry.code}] ${entry.text}`).join('\n')}`);
+  else console.log(`Launch gate: a start is allowed ${now.waitMs > 0 ? `in ${Math.ceil(now.waitMs / 1000)} s (at least ${now.minGapMs / 1000} s after the end of the previous start)` : 'now'}`);
+  if (now.outsideStart && !now.outsideStart.known) console.log(`  a start of the application that no tool made is in its own log (started ${now.outsideStart.startedAt}${now.outsideStart.running ? ', still running' : `, last line ${now.outsideStart.endedAt}`}); the gate counts it`);
+};
+
 const printIncidents = async () => {
   const all = await listIncidents(incidentsFolder);
   if (all.length === 0) { console.log('Incidents: none'); return; }
   console.log(`Incidents (the persistent STOP lock; ${all.filter((i) => i.status === 'open').length} open):`);
   for (const i of all) console.log(`  ${i.status.toUpperCase().padEnd(8)} ${i.id}  ${i.classification ?? i.kind}: ${i.summary}${i.resolution ? `\n           resolved ${i.resolution.resolvedAt}: ${i.resolution.decision} [${i.resolution.reference}]` : ''}`);
 };
-if (command === 'status') { printStatus(); await printIncidents(); process.exit(0); }
+if (command === 'status') { printStatus(); await printIncidents(); await printGate(); process.exit(0); }
+if (command === 'record-external') {
+  // A start that no tool made and that the gate cannot see by itself (the Setup, an uninstaller, a start of a build with another user data folder). Declared by the person who made it.
+  try {
+    const id = productionLaunchGate().recordExternal({ kind: option('kind'), startedAt: option('started') ?? null, endedAt: option('ended'), detail: option('detail') ?? null, tool: 'final-qa record-external' });
+    console.log(`Recorded ${id}: the launch gate counts its 90 seconds from ${new Date(Date.parse(option('ended'))).toISOString()}.`); process.exit(0);
+  } catch (error) { console.error(`${String(error.message ?? error)}\nusage: record-external --kind=<what was started> --ended=<ISO 8601 time> [--started=<ISO 8601 time>] [--detail="..."]`); process.exit(2); }
+}
 if (command === 'incidents') { await printIncidents(); process.exit(0); }
 if (command === 'register-incident') {
   const kind = option('kind'); const summary = option('summary');
@@ -238,7 +257,7 @@ if (command === 'verify-nexus') {
   console.log(`${child.stdout}${child.stderr}`.trim());
   process.exit(child.status ?? 1);
 }
-if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime | diagnostic-cycle | verify-nexus | incidents | register-incident | resolve-incident'); process.exit(2); }
+if (command !== 'run') { console.error('commands: status | run | mark | prepare-runtime | diagnostic-cycle | verify-nexus | record-external | incidents | register-incident | resolve-incident'); process.exit(2); }
 
 if (dirty && !flag('allow-dirty')) { console.error('The working tree is not clean. Commit first so that the evidence names a commit, or pass --allow-dirty (the record is then marked as no release evidence).'); process.exit(2); }
 if (dirty) state.dirty = true;
@@ -254,6 +273,13 @@ for (const stage of STAGES) {
   }
   if (stage.needsGame && !gameSource) { state.stages[stage.id] = { status: 'SKIP', reason: 'no game copy configured (--game, DS1TR_GOLDEN_GAME_SOURCE or gameSource in .workspace/final-qa/config.json)' }; save(); printStatus(); process.exit(3); }
   if (stage.manual && have?.automatic === 'PASS') { console.log(`Stage ${stage.id}: the automatic part already passed on this commit.\nSTAGE ${stage.id} NEEDS A PERSON: ${stage.manual}`); printStatus(); process.exit(3); }
+  // THE GLOBAL GATE FIRST. A stage is not begun while the launch gate refuses a start (a STOP file, an open incident, an attempt whose end is not confirmed, a damaged ledger, the application
+  // running outside the tools): whatever the stage does, the computer is then in a state in which QA does not continue. The 90 seconds themselves are waited inside the gate by each start.
+  const gateNow = await productionLaunchGate().status();
+  if (gateNow.refusals.length > 0) {
+    console.error(`Stage ${stage.id} is NOT begun: the launch gate refuses a start now.\n${gateNow.refusals.map((entry) => `  [${entry.code}] ${entry.text}`).join('\n')}\nNothing was run. The stage keeps its earlier status.`);
+    process.exit(4);
+  }
   console.log(`Stage ${stage.id}: ${stage.title}`);
   const record = { status: 'FAIL', startedAt: new Date().toISOString(), steps: [] }; state.stages[stage.id] = record;
   if (stage.runtime) {

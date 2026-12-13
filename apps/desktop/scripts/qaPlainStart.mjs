@@ -11,10 +11,11 @@
 //   * the application stays open until the person closes it; one that is still open after the use limit is LEFT RUNNING and the attempt is not concluded (ATTEMPT_NOT_CONCLUDED).
 import { ANALYSIS_TIMEOUT_TEXT } from './qaSecurityLog.mjs';
 import { waitForEnd } from './qaStartClose.mjs';
-import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, detectLoopStall, evaluateStartup, parseStartupLog, shutdownFacts } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, detectLoopStall, evaluateStartup, linesSince, parseStartupLog, shutdownFacts } from './qaStartup.mjs';
 
-/** The folder name of the application's default user data (the `name` of the packaged package.json, apps/desktop/scripts/package-win.mjs): `%APPDATA%\<this>`. */
-export const DEFAULT_USER_DATA_NAME = 'ds1-triple-randomizer-desktop';
+/** The folder name of the application's default user data (the `name` of the packaged package.json, apps/desktop/scripts/package-win.mjs): `%APPDATA%\<this>`. One definition, the launch gate's. */
+export { DEFAULT_USER_DATA_NAME } from './qaLaunchGate.mjs';
+export { linesSince };
 /** How long the person may use the application before closing it. A limit of the tool: the driver must end by itself. */
 export const PLAIN_USE_MAX_MS = 30 * 60_000;
 
@@ -27,16 +28,6 @@ const INCIDENT_KIND = {
 };
 const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
 
-/**
- * The lines of a start-up log that were written at or after `sinceMs`. The default user data folder is used by every start of the installation, so its log holds earlier starts too; the launch
- * gate guarantees that the previous one ended at least 90 seconds before this one began. Lines that do not parse or carry no time are dropped.
- */
-export function linesSince(text, sinceMs) {
-  return String(text ?? '').split(/\r?\n/u).filter((line) => {
-    if (!line.trim()) return false;
-    try { const at = Date.parse(JSON.parse(line).t); return Number.isFinite(at) && at >= sinceMs; } catch { return false; }
-  }).join('\n');
-}
 
 /**
  * Is this executable a file of the build of the present commit? `manifest` is the release manifest the packaging wrote (release-manifest.json), `head` the commit that is checked out.

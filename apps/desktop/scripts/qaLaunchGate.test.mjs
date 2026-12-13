@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { listIncidents, resolveIncident } from './qaIncidents.mjs';
-import { GATE_FILES, LaunchRefused, MIN_GAP_MS, PRODUCT_EXECUTABLES, SCAN_SETTLE_MS, attemptState, createLaunchGate, evaluateGate, foldLedger, productionLaunchGate, readDevToolsPort, spawnDetachedProcess } from './qaLaunchGate.mjs';
+import { DEFAULT_USER_DATA_NAME, GATE_FILES, LaunchRefused, MIN_GAP_MS, PRODUCT_EXECUTABLES, SCAN_SETTLE_MS, attemptState, createLaunchGate, evaluateGate, foldLedger, productionLaunchGate, readDevToolsPort, spawnDetachedProcess, startupSessions } from './qaLaunchGate.mjs';
 import { normalizePath, securitySnapshot } from './qaSecurityLog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -22,11 +22,11 @@ async function world({ security = () => QUIET, spawnProcess = null, hashFile = a
   const root = await mkdtemp(path.join(os.tmpdir(), 'ds1tr-gate-'));
   const state = path.join(root, 'state');
   const incidents = path.join(state, 'incidents');
-  const w = { root, state, incidents, t: BASE, sleeps: [], spawned: [], reports: [], securityCalls: [], nextPid: 4000 };
+  const w = { root, state, incidents, t: BASE, sleeps: [], spawned: [], reports: [], securityCalls: [], nextPid: 4000, defaultUserData: path.join(root, 'appdata', DEFAULT_USER_DATA_NAME) };
   const fake = (command, args, env) => { const child = { pid: w.nextPid++, exited: new Promise(() => {}), exitCode: () => null, unref() {} }; w.spawned.push({ command, args, env, pid: child.pid, at: w.t }); return child; };
   w.gate = createLaunchGate({
     stateFolder: state, incidentsFolder: incidents, clock: () => w.t, sleep: async (ms) => { w.sleeps.push(ms); w.t += ms; }, spawnProcess: spawnProcess ?? fake, hashFile,
-    securityLogs: { autosandbox: 'unused', detections: 'unused' }, readSecurity: (query) => { w.securityCalls.push(query); return security(query, w); }, watch: false, report: (line) => w.reports.push(line),
+    securityLogs: { autosandbox: 'unused', detections: 'unused' }, readSecurity: (query) => { w.securityCalls.push(query); return security(query, w); }, watch: false, report: (line) => w.reports.push(line), defaultUserData: w.defaultUserData,
   });
   w.userData = (name) => path.join(root, 'userdata', name);
   w.ledger = async () => foldLedger(await readFile(w.gate.files.ledger, 'utf8'));
@@ -520,7 +520,7 @@ test('the gate of this repository keeps its ledger in ONE fixed place under the 
   const repository = path.resolve(here, '..', '..', '..');
   assert.equal(gate.files.ledger, path.join(repository, '.workspace', 'final-qa', GATE_FILES.ledger));
   assert.equal(gate.files.stop, path.join(repository, '.workspace', 'final-qa', GATE_FILES.stop));
-  assert.deepEqual(Object.keys(gate).sort(), ['conclude', 'files', 'launch', 'note', 'status']);
+  assert.deepEqual(Object.keys(gate).sort(), ['conclude', 'external', 'files', 'launch', 'note', 'recordExternal', 'sessionStartMs', 'status']);
 });
 
 test('a scan of the previous attempt that is still in progress, found only before the next start, blocks through an incident (no STOP file); once the owner has resolved it, the same old log entry is not judged again', async () => {
@@ -735,7 +735,7 @@ test('the product\'s executable names are the ones the packaging produces, the t
   for (const name of PRODUCT_EXECUTABLES.slice(1)) assert.ok(policy.includes(name), `${name} is a file of the package`);
   assert.equal(Object.isFrozen(PRODUCT_EXECUTABLES), true);
   const source = await readFile(path.join(here, 'qaLaunchGate.mjs'), 'utf8');
-  assert.match(source, /report: \(line\) => console\.log\(line\), productExecutables: PRODUCT_EXECUTABLES \}\);/u);
+  assert.match(source, /report: \(line\) => console\.log\(line\), productExecutables: PRODUCT_EXECUTABLES, defaultUserData \}\);/u);
   assert.match(source, /const \{ tool, executable, userData, experiment = null, purpose = null, args = \[\], logFolder = null, reuseUserData = false, env = undefined, plain = false \} = request \?\? \{\};/u, 'a launch request has no field for the files to watch');
   assert.match(source, /workerData: \{ file: securityLogs\.detections, sandboxFile: securityLogs\.autosandbox \?\? null, executable, scope, sinceMs,/u, 'the watching thread gets the same files');
   const w = await portableWorld();
@@ -743,5 +743,142 @@ test('the product\'s executable names are the ones the packaging produces, the t
     const attempt = await w.launch('a', { scan: { executable: 'c:\\elsewhere\\x.exe', tempFolders: [], names: [] }, scope: null, names: ['x.exe'] });
     assert.equal(attempt.scan.executable, normalizePath(w.launcher), 'what a driver passes is ignored');
     assert.equal(attempt.scan.names.includes('x.exe'), false);
+  } finally { await w.end(); }
+});
+
+// ---- starts the gate does not make itself: they count for the gap all the same ----
+
+const logLine = (ms, p, s, extra = {}) => JSON.stringify({ t: new Date(ms).toISOString(), p, s, ...extra });
+const sessionLog = (bootMs, { quit = true, lastMs = bootMs + 4_000 } = {}) => [logLine(bootMs, 'ELECTRON_BOOT', 'START'), logLine(bootMs + 1_500, 'STARTUP_COMPLETE', 'DONE'), ...(quit ? [logLine(lastMs - 300, 'APP_QUIT', 'START'), logLine(lastMs, 'APP_QUIT', 'DONE')] : [logLine(lastMs, 'HEARTBEAT', 'INFO')])].join('\n') + '\n';
+async function writeDefaultLog(w, text, { locked = false } = {}) {
+  await mkdir(path.join(w.defaultUserData, 'logs'), { recursive: true });
+  await writeFile(path.join(w.defaultUserData, 'logs', 'startup.log'), text);
+  if (locked) await writeFile(path.join(w.defaultUserData, 'lockfile'), '');
+}
+
+test('the starts in an application\'s own start-up log: one per ELECTRON_BOOT line, each with its last line and whether its quit was recorded; lines without a time or that are not JSON are skipped', () => {
+  const text = ['not json', JSON.stringify({ p: 'ELECTRON_BOOT', s: 'START' }), logLine(BASE - 5_000, 'APP_QUIT', 'DONE'), sessionLog(BASE).trimEnd(), '', sessionLog(BASE + 600_000, { quit: false, lastMs: BASE + 660_000 })].join('\r\n');
+  assert.deepEqual(startupSessions(text), [{ bootMs: BASE, lastMs: BASE + 4_000, quit: true }, { bootMs: BASE + 600_000, lastMs: BASE + 660_000, quit: false }]);
+  assert.deepEqual(startupSessions(''), []);
+  assert.deepEqual(startupSessions(null), []);
+});
+
+test('A START THAT IS NOT A LAUNCH OF THE APPLICATION (a headless development Electron, a test program) takes its turn like one: it waits for the gap, is on the ledger before it runs, and the next start waits 90 s after ITS end', async () => {
+  const w = await world();
+  try {
+    await done(w, await w.launch('a'));
+    const endedAt = w.t;
+    let ranAt = null; let onLedgerBeforeRun = null;
+    const result = await w.gate.external({ tool: 'dpapi-test', kind: 'dev-electron-headless', detail: 'x' }, async () => {
+      ranAt = w.t;
+      onLedgerBeforeRun = (await w.ledger()).attempts.at(-1).external;
+      assert.equal(existsSync(w.gate.files.mutex), true, 'nothing else can start while it runs');
+      w.t += 7_000;
+      return 'the result';
+    });
+    assert.equal(result, 'the result');
+    assert.ok(ranAt - endedAt >= MIN_GAP_MS, 'it waited for the gap after the previous start');
+    assert.equal(onLedgerBeforeRun.kind, 'dev-electron-headless');
+    assert.equal(onLedgerBeforeRun.endedAt, null, 'the beginning is written first: a run that never returns still counts');
+    const record = (await w.ledger()).attempts.at(-1);
+    assert.equal(attemptState(record), 'concluded', 'it is never an open attempt of the application');
+    assert.equal(record.external.tool, 'dpapi-test');
+    assert.equal(Date.parse(record.external.endedAt), ranAt + 7_000);
+    assert.equal(existsSync(w.gate.files.mutex), false);
+    const externalEndedAt = w.t;
+    await w.launch('b');
+    assert.ok(w.spawned[1].at - externalEndedAt >= MIN_GAP_MS, 'the next start of the application counts from the end of the external start');
+    assert.equal(w.spawned.length, 2, 'the gate itself started nothing for the external start');
+  } finally { await w.end(); }
+});
+
+test('an external start that fails is still on the ledger with its end, the failure reaches the caller and the mutex is released; every refusal of the gate applies to it; it needs its tool, kind and function', async () => {
+  const w = await world();
+  try {
+    await assert.rejects(w.gate.external({ tool: 't', kind: 'k' }, async () => { w.t += 1_000; throw new Error('the program failed'); }), /the program failed/u);
+    const record = (await w.ledger()).attempts.at(-1).external;
+    assert.match(record.error, /the program failed/u);
+    assert.equal(Date.parse(record.endedAt), w.t);
+    assert.equal(existsSync(w.gate.files.mutex), false);
+    await assert.rejects(w.gate.external({ tool: 't' }, async () => 1), /needs the tool/u);
+    await assert.rejects(w.gate.external({ tool: 't', kind: 'k' }), /needs the tool/u);
+    await mkdir(w.state, { recursive: true });
+    await writeFile(w.gate.files.stop, '{}');
+    let ran = false;
+    assert.deepEqual(await refusalCodes(w.gate.external({ tool: 't', kind: 'k' }, async () => { ran = true; })), ['stop-file']);
+    assert.equal(ran, false, 'a refused external start runs nothing');
+    assert.equal(existsSync(w.gate.files.mutex), false);
+  } finally { await w.end(); }
+});
+
+test('a start somebody made outside the tools can be DECLARED (the Setup, an uninstaller, a start by hand): the gap counts from the end that was declared; an end in the future or without a time is refused', async () => {
+  const w = await world();
+  try {
+    assert.throws(() => w.gate.recordExternal({ kind: 'setup', endedAt: 'yesterday' }), /needs its kind and the time it ended/u);
+    assert.throws(() => w.gate.recordExternal({ endedAt: new Date(w.t).toISOString() }), /needs its kind/u);
+    assert.throws(() => w.gate.recordExternal({ kind: 'setup', endedAt: new Date(w.t + 60_000).toISOString() }), /in the future/u);
+    const id = w.gate.recordExternal({ kind: 'setup', endedAt: new Date(w.t - 30_000).toISOString(), detail: 'the owner ran the Setup' });
+    assert.match(id, /^X-/u);
+    const record = (await w.ledger()).attempts.at(-1).external;
+    assert.equal(record.source, 'declared');
+    assert.equal((await w.gate.status()).waitMs, MIN_GAP_MS - 30_000);
+    await w.launch('a');
+    assert.equal(w.spawned[0].at, BASE + MIN_GAP_MS - 30_000, 'the start waited until 90 s after the declared end');
+  } finally { await w.end(); }
+});
+
+test('A START OF THE APPLICATION OUTSIDE THE GATE (by hand, from a shortcut) is seen in the application\'s own log of its default user data folder: status reports it without writing, the next start records it once and waits 90 s after its last line', async () => {
+  const w = await world();
+  try {
+    await writeDefaultLog(w, sessionLog(BASE - 600_000) + sessionLog(BASE - 20_000, { lastMs: BASE - 10_000 }));
+    const before = await w.gate.status();
+    assert.equal(before.outsideStart.startedAt, new Date(BASE - 20_000).toISOString());
+    assert.equal(before.outsideStart.running, false);
+    assert.deepEqual(before.refusals, []);
+    assert.equal(before.waitMs, MIN_GAP_MS - 10_000);
+    assert.equal(existsSync(w.gate.files.ledger), false, 'status writes nothing');
+    const first = await w.launch('a');
+    assert.equal(w.spawned[0].at, BASE - 10_000 + MIN_GAP_MS);
+    const externals = (await w.ledger()).attempts.filter((attempt) => attempt.external);
+    assert.equal(externals.length, 1, 'only the LAST start of the log is looked at');
+    assert.equal(externals[0].external.kind, 'application-start-outside-gate');
+    assert.equal(externals[0].external.source, 'detected');
+    await done(w, first);
+    await w.launch('b');
+    assert.equal((await w.ledger()).attempts.filter((attempt) => attempt.external).length, 1, 'the same outside start is written down once');
+  } finally { await w.end(); }
+});
+
+test('an application that is RUNNING outside the gate (no quit in its log and its lock still in the folder) refuses every start, of the application and of an external program, and status says so', async () => {
+  const w = await world();
+  try {
+    await writeDefaultLog(w, sessionLog(BASE - 20_000, { quit: false, lastMs: BASE - 5_000 }), { locked: true });
+    assert.deepEqual((await w.gate.status()).refusals.map((entry) => entry.code), ['application-running-outside-gate']);
+    assert.deepEqual(await refusalCodes(w.launch('a')), ['application-running-outside-gate']);
+    assert.deepEqual(await refusalCodes(w.gate.external({ tool: 't', kind: 'k' }, async () => 1)), ['application-running-outside-gate']);
+    assert.equal(w.spawned.length, 0);
+    assert.equal(existsSync(w.gate.files.mutex), false);
+    // the lock is gone (the application ended without recording its quit): the start is recorded as ended at its last line and the gap applies
+    await rm(path.join(w.defaultUserData, 'lockfile'));
+    await w.launch('a');
+    assert.equal(w.spawned[0].at, BASE - 5_000 + MIN_GAP_MS);
+  } finally { await w.end(); }
+});
+
+test('a start the gate made in the default user data folder is not an outside start; and the gate knows when it began the present session of a folder', async () => {
+  const w = await world();
+  try {
+    assert.equal(w.gate.sessionStartMs(w.defaultUserData), null);
+    const attempt = await w.gate.launch({ tool: 'test-tool', executable: EXE, userData: w.defaultUserData });
+    const beganAt = w.t;
+    await writeDefaultLog(w, sessionLog(BASE - 900_000) + sessionLog(w.t + 800, { lastMs: w.t + 9_000 }));
+    w.t += 10_000;
+    await done(w, attempt);
+    assert.equal((await w.gate.status()).outsideStart, null);
+    assert.equal(w.gate.sessionStartMs(w.defaultUserData), beganAt);
+    assert.equal(w.gate.sessionStartMs(w.defaultUserData.toUpperCase()), beganAt, 'the folder is compared as Windows compares paths');
+    assert.equal(w.gate.sessionStartMs(w.userData('never-started')), null);
+    await w.launch('b');
+    assert.equal((await w.ledger()).attempts.filter((attempt) => attempt.external).length, 0);
   } finally { await w.end(); }
 });

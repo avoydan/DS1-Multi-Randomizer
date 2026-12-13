@@ -49,7 +49,7 @@ Documents marked *(generated)* are produced by a script and checked by a test; e
 
 ## Testing and QA
 
-- [RELEASE_GATE.md](RELEASE_GATE.md): **the one consolidated runtime-QA and release plan for 1.2.0** (not executed yet; runs on the owner's main computer through `tools/release/final-qa.mjs`).
+- [RELEASE_GATE.md](RELEASE_GATE.md): **the one consolidated runtime-QA and release plan for 1.2.0** (runs on the owner's main computer through `tools/release/final-qa.mjs`; the results are in the local record of the commit they ran on).
 - [INTERNAL_QA.md](INTERNAL_QA.md): the internal QA mode and what stays out of public builds.
 - [SMOKE_TESTS.md](SMOKE_TESTS.md) *(generated)* and [FINAL_GAMEPLAY_QA.md](FINAL_GAMEPLAY_QA.md): test worlds and the owner's playtest checklist.
 - [DIAGNOSTICS.md](DIAGNOSTICS.md), section 7: the open investigation of Windows system stalls.

@@ -36,6 +36,21 @@ export function coveringExclusion(target, exclusions = []) {
   return null;
 }
 
+/**
+ * The environment of a step with the project's own .NET SDK FIRST on the search path, whatever the shell that started the runner. On Windows the variable is one variable whatever its
+ * spelling (`Path` from PowerShell, `PATH` from Git Bash), but an object can hold both spellings, and the one a child process gets is then not the one that was meant: started from Git Bash
+ * the caller's `PATH` replaced the runner's and `dotnet` found no SDK. Here every spelling is folded into ONE entry that begins with the SDK folder, and DOTNET_ROOT names the same folder.
+ */
+export function withSdkFirst(env, sdkFolder, { caseInsensitive = process.platform === 'win32', delimiter = path.delimiter } = {}) {
+  const same = (key, name) => (caseInsensitive ? key.toLowerCase() === name.toLowerCase() : key === name);
+  const result = {};
+  const searchPaths = [];
+  for (const [key, value] of Object.entries(env)) {
+    if (same(key, 'PATH')) { if (value) searchPaths.push(value); } else if (!same(key, 'DOTNET_ROOT')) result[key] = value;
+  }
+  return { ...result, [caseInsensitive ? 'Path' : 'PATH']: [sdkFolder, ...searchPaths].join(delimiter), DOTNET_ROOT: sdkFolder };
+}
+
 /** The standard layout under the QA root. */
 export function runtimeLayout(root, commit12) {
   return {
