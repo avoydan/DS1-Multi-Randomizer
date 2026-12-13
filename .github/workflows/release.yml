@@ -126,6 +126,10 @@ jobs:
           npm run build -w @ds1tr/desktop
           npm test -w @ds1tr/desktop
 
+      - name: Install the Electron development binary (the package's own installer, checked against its checksum list)
+        # "npm ci" leaves this binary out on the runner, and the real-DPAPI test below refuses to pass without it. Packaging does not use this copy: electron-builder fetches its own.
+        run: node node_modules/electron/install.js
+
       - name: The installation key through the real DPAPI (headless Electron; a skipped test fails)
         # The test starts a real Electron, so it runs through the QA launch gate program, which also refuses to call a skipped run a pass (apps/desktop/scripts/dpapiGated.mjs).
         run: node apps/desktop/scripts/dpapiGated.mjs
