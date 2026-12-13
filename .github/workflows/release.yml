@@ -149,6 +149,9 @@ jobs:
 
       - name: The installer's clean-reinstall code (test program on a scratch folder)
         # apps/desktop/build/installer.nsh, compiled with the NSIS compiler the packaging step downloaded, run against a scratch folder and a scratch registry key (docs/RELEASING.md).
+        # The packaging step keeps electron-builder's downloads in its own folder (apps/desktop/scripts/package-win.mjs), so the compiler is looked for there.
+        env:
+          ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/apps/desktop/release/builder-cache
         run: node tools/release/installer-harness.mjs --run
 
       - name: Install, update, clean reinstall and uninstall the Setup build (this disposable machine only)
