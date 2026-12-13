@@ -53,6 +53,9 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
       // The backend's own record of a request of the interface (only with `ui`): it starts right after the renderer is ready and finishes at `requestDoneAfter` (null: never).
       if (ui && offsets.renderer + 100 <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + offsets.renderer + 100).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'START', route: '/api/game/detect', n: 1 }));
       if (ui && ui.requestDoneAfter !== null && (ui.requestDoneAfter ?? offsets.renderer + 200) <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + (ui.requestDoneAfter ?? offsets.renderer + 200)).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'DONE', route: '/api/game/detect', n: 1, ms: 100 }));
+      // The backend's own record of a long request (only with `ui.prepare`): the preparation of the world data, or another route, from `from` to `to` (null: never finished).
+      if (ui?.prepare && ui.prepare.from <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + ui.prepare.from).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'START', route: ui.prepare.route ?? '/api/world-data/prepare', n: 2 }));
+      if (ui?.prepare && ui.prepare.to !== null && ui.prepare.to <= since) lines.push(JSON.stringify({ t: new Date(spawnedAt + ui.prepare.to).toISOString(), pid: 9000 + launches, c: 'backend', p: 'REQUEST', s: 'DONE', route: ui.prepare.route ?? '/api/world-data/prepare', n: 2, ms: ui.prepare.to - ui.prepare.from }));
       // What the application writes about its own end, once it has been asked to close.
       if (closed) {
         const end = closedAt - spawnedAt;
@@ -66,7 +69,8 @@ function mock({ offsets = {}, interactiveAfter = 1_200, closeBlocked = false, ke
       return lines.join('\n');
     },
     probe: async () => (t - spawnedAt >= interactiveAfter ? { connection: { apiBase: 'http://127.0.0.1:1', token: 't' }, browserSocket: 'ws://x' } : null),
-    backendAnswers: async () => !closed || orphan,
+    // With `ui.silent` the backend gives no answer in that window after the launch, and the look waits its two seconds, as the real one does.
+    backendAnswers: async () => { const since = t - spawnedAt; if (ui?.silent && since >= ui.silent.from && since < ui.silent.to) { t += 2_000; return false; } return !closed || orphan; },
     capabilities: async () => ({ internalQa }),
     askClose: async () => { events.push('close asked'); if (!closeBlocked) handles[handles.length - 1].end(); return askResult; },
     processEnded: async (pid) => closed && !(backendLingers && pid === 9000 + launches) && !(childLingers && pid === 7000 + launches),
@@ -629,4 +633,51 @@ test('ONE SESSION ONLY: the start-up log a driver reads holds the lines of the P
     assert.equal(await io.readStartupLog(userData), mine[1], 'a later start of the same folder moves the limit forward');
     assert.equal(await io.readStartupLog(path.join(root, 'no-such-folder')), null);
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+// ---------------------------------------------------------------- an unanswered look at the backend (owner decision of 2026-12-13)
+const backendCheck = (result) => result.checks.find((check) => /the backend answered every look/u.test(check.name));
+
+test('a backend that does not answer WHILE it prepares the world data passes only with the record of that request, its end within the limit, and answered looks after it', async () => {
+  const { result, events } = await run({ offsets: NORMAL, ui: { prepare: { from: 3_000, to: 14_600 }, silent: { from: 3_000, to: 14_600 } } });
+  assert.equal(result.outcome.class, 'PASSED');
+  const check = backendCheck(result);
+  assert.equal(check.ok, true);
+  assert.match(check.detail, /looks got no answer while the backend prepared the world data \(\/api\/world-data\/prepare: .* 11600 ms; limit 30000 ms\); every other look was answered, \d+ of them after that request had ended/u);
+  assert.ok(result.observations.some((line) => /cycle 1: .*a known performance limit, not a hang/u.test(line)), 'what was accepted is written down');
+  assert.ok(events.includes('close asked'));
+  assert.equal(result.incident, null);
+});
+
+test('a backend that does not answer with NO record of a preparation of the world data fails the cycle, as before', async () => {
+  const { result } = await run({ offsets: NORMAL, ui: { silent: { from: 3_000, to: 9_000 } } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.equal(backendCheck(result).ok, false);
+  assert.match(backendCheck(result).detail, /looks got no answer; at the look at .* the application's log records no running preparation of the world data/u);
+  assert.equal(result.observations.some((line) => /known performance limit/u.test(line)), false);
+});
+
+test('a backend that stays silent AFTER the preparation of the world data has ended fails the cycle: full responsiveness must return', async () => {
+  const { result } = await run({ offsets: NORMAL, ui: { prepare: { from: 3_000, to: 8_000 }, silent: { from: 3_000, to: 20_000 } } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.match(backendCheck(result).detail, /records no running preparation of the world data/u);
+});
+
+test('a preparation of the world data that runs longer than its limit fails the cycle', async () => {
+  const { result } = await run({ offsets: NORMAL, ui: { prepare: { from: 3_000, to: 3_000 + START_LIMITS.worldPrepareMs + 4_000 }, silent: { from: 3_000, to: 3_000 + START_LIMITS.worldPrepareMs + 4_000 } } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.match(backendCheck(result).detail, /the preparation of the world data ran 34000 ms \(limit 30000 ms\)/u);
+});
+
+test('a preparation of the world data that never finishes fails the cycle on both lines: the unanswered looks and the open request', async () => {
+  const { result } = await run({ offsets: NORMAL, ui: { prepare: { from: 3_000, to: null }, silent: { from: 3_000, to: 600_000 } } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.match(backendCheck(result).detail, /has not finished/u);
+  assert.ok(result.checks.some((check) => /first requests of the interface have finished/u.test(check.name) && !check.ok && /still open: \/api\/world-data\/prepare/u.test(check.detail)));
+});
+
+test('another long request does not explain an unanswered look: the rule names one route', async () => {
+  const { result } = await run({ offsets: NORMAL, ui: { prepare: { from: 3_000, to: 14_600, route: '/api/game/import' }, silent: { from: 3_000, to: 14_600 } } });
+  assert.equal(result.outcome.class, 'TEST_FAILED');
+  assert.match(backendCheck(result).detail, /records no running preparation of the world data/u);
 });

@@ -219,3 +219,36 @@ test('the runner\'s limit covers the longest observation of every cycle', async 
   const { driverWorstCaseMs, START_LIMITS: limits } = await import('./qaStartup.mjs');
   assert.equal(driverWorstCaseMs(1, limits) - driverWorstCaseMs(1, { ...limits, dwellMaxMs: 0 }), limits.dwellMaxMs);
 });
+
+test('judgeBackendLooks: an unanswered look is accepted only inside a recorded, finished, bounded preparation of the world data that is followed by an answered look', async () => {
+  const { judgeBackendLooks, requestSpans, WORLD_PREPARE_ROUTE, START_LIMITS: limits } = await import('./qaStartup.mjs');
+  const T = Date.parse('2026-12-13T14:41:40.000Z');
+  const row = (ms, s, extra = {}) => JSON.stringify({ t: new Date(T + ms).toISOString(), pid: 10524, c: 'backend', p: 'REQUEST', s, route: WORLD_PREPARE_ROUTE, n: 7, ...extra });
+  // the measured case: the request ran 11 566 ms; two looks waited their two seconds inside it
+  const log = [row(2_093, 'START'), row(13_659, 'DONE', { ms: 11_566 })].join('\n');
+  const spans = requestSpans(log, WORLD_PREPARE_ROUTE);
+  assert.deepEqual(spans, [{ route: WORLD_PREPARE_ROUTE, n: 7, startMs: T + 2_093, endMs: T + 13_659, ms: 11_566 }]);
+  assert.deepEqual(requestSpans(log, '/api/game/import'), []);
+  assert.deepEqual(requestSpans(null, WORLD_PREPARE_ROUTE), []);
+  const look = (ms, backend, waited = backend ? 20 : 2_000) => ({ atMs: ms, backend, backendAskedAt: T + ms, backendGaveUpAt: T + ms + waited });
+  const measured = [look(2_000, true), look(4_000, false), look(8_000, false), look(12_000, true, 1_700), look(14_000, true), look(16_000, true)];
+  const accepted = judgeBackendLooks({ samples: measured, spans });
+  assert.equal(accepted.ok, true);
+  assert.match(accepted.detail, /^2 of 6 looks got no answer while the backend prepared the world data \(\/api\/world-data\/prepare: 14:41:42\.093Z to 14:41:53\.659Z, 11566 ms; limit 30000 ms\); every other look was answered, 2 of them after that request had ended$/u);
+  assert.match(accepted.observation, /a known performance limit, not a hang$/u);
+  // every look answered: nothing to judge, nothing to note
+  assert.deepEqual(judgeBackendLooks({ samples: [look(2_000, true), look(4_000, true)], spans }), { ok: true, detail: '2 of 2', observation: null });
+  assert.deepEqual(judgeBackendLooks({ samples: [], spans }), { ok: false, detail: 'no look was taken', observation: null });
+  const refused = (samples, withSpans = spans, withLimits = limits) => { const verdict = judgeBackendLooks({ samples, spans: withSpans, limits: withLimits }); assert.equal(verdict.ok, false); assert.equal(verdict.observation, null); return verdict.detail; };
+  // 1. EVIDENCE: no record, a look before the request began, a look after it ended, a look with no time on record
+  assert.match(refused(measured, []), /records no running preparation/u);
+  assert.match(refused([look(0, false, 2_000), look(4_000, false), look(14_000, true)]), /at the look at 0\.0 s the application's log records no running preparation/u);
+  assert.match(refused([look(4_000, false), look(14_000, false), look(18_000, true)]), /at the look at 14\.0 s the application's log records no running preparation/u);
+  assert.match(refused([{ atMs: 4_000, backend: false }, look(14_000, true)]), /has no time on record/u);
+  // 2. A BOUNDED WAIT: the request is still open, or it ran longer than the limit
+  assert.match(refused(measured, requestSpans(row(2_093, 'START'), WORLD_PREPARE_ROUTE)), /has not finished/u);
+  assert.match(refused(measured, spans, { ...limits, worldPrepareMs: 11_000 }), /ran 11566 ms \(limit 11000 ms\)/u);
+  // 3. RECOVERY: no look after the end of the request, or none of them answered
+  assert.match(refused([look(2_000, true), look(4_000, false), look(8_000, false)]), /no look after the end of the preparation of the world data \(14:41:53\.659Z\) was answered/u);
+  assert.match(refused([look(4_000, false), look(12_000, true, 1_700)]), /no look after the end/u, 'a look asked before the end and answered at the end is not yet the proof of recovery');
+});

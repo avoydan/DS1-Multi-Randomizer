@@ -1954,3 +1954,12 @@ How to apply: keep the layout in `apps/desktop/src/ui/layout.ts` (a view of the 
 2. **What the record says.** An owner acceptance of earlier results. It is never worded as a manual test executed on the final commit, and no document claims one.
 3. **What still runs on the final commit.** Every automatic check: the real Koffi load, the backend and generator tests, the .NET tests, the real Golden regeneration, the packaged start/close and storage checks.
 4. **Reopening.** Only for a concrete regression found in one of the two areas.
+
+# An unanswered look at the backend is accepted only during a proven, bounded and finished preparation of the world data (2026-12-13, owner decision)
+
+**Status: ACTIVE.** QA tooling only; no application code is changed. Details: `docs/RELEASE_GATE.md`, "An unanswered look at the backend".
+
+1. **What was found.** At a first start with a fresh profile and an original, reference-verified game the interface asks the backend to prepare the world data (`/api/world-data/prepare`). In the one measured start the request ran 11.6 seconds, and the backend answered no other request in that time; the start/close check "the backend answered every look" failed on two of eight looks. Nothing else failed, and the backend answered again when the request had ended.
+2. **Decision.** The check accepts a look without an answer only when the application's own log of the present session proves that the preparation of the world data was running while the look waited, the request finished within a fixed limit (30 seconds), and a look asked after its end was answered. Every other unanswered look fails the check. The accepted looks are written into the record as an observation.
+3. **What is not changed.** The other checks of the cycle, the phase limits, the stop signals and the detection of stalls and of a blocked close. The limit is not a claim about how long the preparation may take on other machines; a longer one fails the check and is looked at.
+4. **Known performance limit.** A backend that answers nothing else for the length of this request is recorded as a known performance limit of 1.2.0 (`docs/IMPLEMENTATION_STATUS.md`), to be considered after the release. It is not changed in 1.2.0 (feature freeze).

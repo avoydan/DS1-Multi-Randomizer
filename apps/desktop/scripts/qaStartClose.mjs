@@ -25,7 +25,7 @@ import { ANALYSIS_TIMEOUT_TEXT } from './qaSecurityLog.mjs';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, describeBackendStop, describeTimeout, describeUse, detectLoopStall, evaluateStartup, linesSince, parseStartupLog, requestFacts, shutdownFacts } from './qaStartup.mjs';
+import { OBSERVE_ABOVE_MS, SLOW_PHASE_NOTE, START_LIMITS, WORLD_PREPARE_ROUTE, describeBackendStop, describeTimeout, describeUse, detectLoopStall, evaluateStartup, linesSince, parseStartupLog, requestFacts, requestSpans, shutdownFacts } from './qaStartup.mjs';
 
 export const TIMED_OUT = Symbol('timed out');
 
@@ -203,6 +203,7 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       const dwellBegan = io.now();
       const samples = [];
       let requests = requestFacts(null);
+      let sessionLog = null;
       let signature = null;
       let lastChange = dwellBegan;
       let lastWake = dwellBegan;
@@ -224,9 +225,12 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
         let uiError = null;
         try { ui = await io.uiState(probe); } catch (error) { uiError = String(error?.message ?? error).slice(0, 120); }
         const answerMs = io.now() - lookAt;
+        const backendAskedAt = io.now();
         const backend = await io.backendAnswers(probe.connection).catch(() => false);
-        requests = requestFacts(await io.readStartupLog(userData).catch(() => null));
-        samples.push({ atMs: lookAt - dwellBegan, answerMs, ui: ui && typeof ui === 'object' ? ui : null, uiError, backend });
+        const backendGaveUpAt = io.now();
+        sessionLog = await io.readStartupLog(userData).catch(() => null);
+        requests = requestFacts(sessionLog);
+        samples.push({ atMs: lookAt - dwellBegan, answerMs, ui: ui && typeof ui === 'object' ? ui : null, uiError, backend, backendAskedAt, backendGaveUpAt });
         const next = `${ui?.apiRequests ?? '?'}/${requests.started}/${requests.done}`;
         if (next !== signature) { signature = next; lastChange = io.now(); }
         lastWake = io.now();
@@ -239,7 +243,13 @@ export async function runCycles({ cycles, io, limits = START_LIMITS, report = ()
       details.looks = samples.length;
       details.lastLook = samples.at(-1)?.ui ?? null;
       details.requests = { started: requests.started, done: requests.done, open: requests.open };
-      for (const entry of describeUse({ samples, requests, quiet, observedMs, endedDuring, limits })) functional = check(`cycle ${cycle}: ${entry.name}`, entry.ok, entry.detail) && functional;
+      // An unanswered look at the backend is judged against the application's own record of the present session (judgeBackendLooks): only a recorded, bounded and finished preparation of the
+      // world data, followed by an answered look, explains it. What was accepted that way is written down as an observation of the cycle.
+      const spans = requestSpans(sessionLog, WORLD_PREPARE_ROUTE);
+      for (const entry of describeUse({ samples, requests, quiet, observedMs, endedDuring, limits, spans })) {
+        functional = check(`cycle ${cycle}: ${entry.name}`, entry.ok, entry.detail) && functional;
+        if (entry.observation) observations.push(`cycle ${cycle}: ${entry.observation}`);
+      }
     }
 
     const closeBegan = io.now();

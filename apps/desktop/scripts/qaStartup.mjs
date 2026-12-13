@@ -46,7 +46,16 @@ export const START_LIMITS = Object.freeze({
   dwellPollMs: 2_000,
   quietMs: 6_000,
   uiAnswerMs: 5_000,
+  // the longest preparation of the world data during which a look at the backend may go unanswered (see judgeBackendLooks). Evidence: one preparation of 11.6 s at a first start with an
+  // original game; the limit only bounds the wait, a longer preparation fails the check.
+  worldPrepareMs: 30_000,
 });
+
+/**
+ * The one request of the backend during which an unanswered look is judged by its own rule: the preparation of the world data at a first start (owner decision of 2026-12-13,
+ * docs/DECISIONS.md). The backend does not answer other requests while it runs; that is a known performance limit of 1.2.0, not a hang, when the three conditions of judgeBackendLooks hold.
+ */
+export const WORLD_PREPARE_ROUTE = '/api/world-data/prepare';
 
 /** A finished phase longer than this is only written down. */
 export const OBSERVE_ABOVE_MS = 20_000;
@@ -164,14 +173,69 @@ export function requestFacts(text) {
 }
 
 /**
+ * The recorded requests of one route with their times (the backend's own REQUEST START / DONE lines): [{ route, n, startMs, endMs | null, ms | null }]. Times are the log's own clock.
+ */
+export function requestSpans(text, route) {
+  const spans = new Map();
+  for (const line of String(text ?? '').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    if (!entry || typeof entry !== 'object' || entry.c !== 'backend' || entry.p !== 'REQUEST' || entry.route !== route) continue;
+    const key = `${entry.pid}:${entry.n}`;
+    const atMs = Date.parse(entry.t);
+    if (entry.s === 'START') spans.set(key, { route, n: entry.n ?? null, startMs: atMs, endMs: null, ms: null });
+    if (entry.s === 'DONE' && spans.has(key) && spans.get(key).endMs === null) Object.assign(spans.get(key), { endMs: atMs, ms: Number.isFinite(entry.ms) ? entry.ms : null });
+  }
+  return [...spans.values()];
+}
+
+/**
+ * Did the backend answer the looks? Every look must be answered, with ONE exception that has to be proven look by look (owner decision of 2026-12-13): a look that got no answer is accepted
+ * only when ALL of this holds:
+ *   1. EVIDENCE: the application's own log of the present session records a preparation of the world data (WORLD_PREPARE_ROUTE) that was running while that look waited for its answer;
+ *   2. A BOUNDED WAIT: that request has finished, and it ran no longer than limits.worldPrepareMs;
+ *   3. RECOVERY: a later look, asked after that request had ended, was answered.
+ * A look without an answer at any other time (before the request, after its end, during another request, or with no record at all) fails the check, as before. Pure: the looks are data.
+ * @param samples  one per look: { atMs, backend, backendAskedAt, backendGaveUpAt } (the last two: the clock when the backend was asked and when the look ended)
+ * @param spans    requestSpans(log, WORLD_PREPARE_ROUTE) at the end of the observation
+ * @returns { ok, detail, observation: null | string }
+ */
+export function judgeBackendLooks({ samples, spans = [], limits = START_LIMITS }) {
+  if (samples.length === 0) return { ok: false, detail: 'no look was taken', observation: null };
+  const silent = samples.filter((sample) => sample.backend !== true);
+  if (silent.length === 0) return { ok: true, detail: `${samples.length} of ${samples.length}`, observation: null };
+  const plain = `${silent.length} of ${samples.length} looks got no answer`;
+  const at = (sample) => `${(sample.atMs / 1000).toFixed(1)} s`;
+  const clock = (ms) => new Date(ms).toISOString().slice(11);
+  const used = new Set();
+  for (const look of silent) {
+    if (!Number.isFinite(look.backendAskedAt) || !Number.isFinite(look.backendGaveUpAt)) return { ok: false, detail: `${plain}; the look at ${at(look)} has no time on record`, observation: null };
+    const span = spans.find((entry) => Number.isFinite(entry.startMs) && entry.startMs <= look.backendGaveUpAt && (entry.endMs === null || entry.endMs >= look.backendAskedAt));
+    if (!span) return { ok: false, detail: `${plain}; at the look at ${at(look)} the application's log records no running preparation of the world data`, observation: null };
+    if (span.endMs === null) return { ok: false, detail: `${plain}; the preparation of the world data that began at ${clock(span.startMs)} has not finished`, observation: null };
+    const ranMs = span.endMs - span.startMs;
+    if (ranMs > limits.worldPrepareMs) return { ok: false, detail: `${plain}; the preparation of the world data ran ${ranMs} ms (limit ${limits.worldPrepareMs} ms)`, observation: null };
+    used.add(span);
+  }
+  const lastEnd = Math.max(...[...used].map((span) => span.endMs));
+  const after = samples.filter((sample) => Number.isFinite(sample.backendAskedAt) && sample.backendAskedAt >= lastEnd);
+  if (!after.some((sample) => sample.backend === true)) return { ok: false, detail: `${plain}; no look after the end of the preparation of the world data (${clock(lastEnd)}) was answered`, observation: null };
+  const spansText = [...used].map((span) => `${clock(span.startMs)} to ${clock(span.endMs)}, ${span.endMs - span.startMs} ms`).join('; ');
+  const text = `${silent.length} of ${samples.length} looks got no answer while the backend prepared the world data (${WORLD_PREPARE_ROUTE}: ${spansText}; limit ${limits.worldPrepareMs} ms); every other look was answered, ${after.length} of them after that request had ended`;
+  return { ok: true, detail: text, observation: `${text}. The backend answers no other request while it prepares the world data: a known performance limit, not a hang` };
+}
+
+/**
  * What the observation between "interactive" and the close request showed. Pure: the looks are data.
- * @param samples      one per look: { atMs, answerMs, ui: null | { readyState, shell, main, mainChildren, buttons, textLength, startupError, apiRequests }, uiError, backend }
+ * @param samples      one per look: { atMs, answerMs, ui: null | { readyState, shell, main, mainChildren, buttons, textLength, startupError, apiRequests }, uiError, backend, backendAskedAt, backendGaveUpAt }
+ * @param spans        the recorded preparations of the world data (requestSpans) at the end of the observation: see judgeBackendLooks
  * @param requests     requestFacts of the startup log at the last look
  * @param quiet        no request open and no change of the request counts for the quiet time
  * @param endedDuring  the exit code when the application ended by itself during the observation, else null
- * @returns [{ name, ok, detail }]
+ * @returns [{ name, ok, detail, observation? }]
  */
-export function describeUse({ samples, requests, quiet, observedMs, endedDuring = null, limits = START_LIMITS }) {
+export function describeUse({ samples, requests, quiet, observedMs, endedDuring = null, limits = START_LIMITS, spans = [] }) {
   const secondsText = `${(observedMs / 1000).toFixed(1)} s`;
   const last = samples.at(-1) ?? null;
   const ui = last?.ui ?? null;
@@ -179,7 +243,7 @@ export function describeUse({ samples, requests, quiet, observedMs, endedDuring 
   const slowest = samples.reduce((most, sample) => Math.max(most, sample.answerMs), 0);
   const stayed = endedDuring === null && samples.length > 0 && !failedLook;
   const complete = Boolean(ui) && ui.readyState === 'complete' && ui.shell === true && ui.main === true && ui.mainChildren > 0 && ui.buttons >= 3 && ui.textLength >= 200 && ui.startupError === false;
-  const backendSilent = samples.filter((sample) => sample.backend !== true).length;
+  const backendLooks = judgeBackendLooks({ samples, spans, limits });
   const seen = Math.max(requests.started, ui?.apiRequests ?? 0);
   return [
     {
@@ -196,9 +260,10 @@ export function describeUse({ samples, requests, quiet, observedMs, endedDuring 
       detail: ui ? `document ${ui.readyState}; shell ${ui.shell}; main view ${ui.main} with ${ui.mainChildren} part(s); ${ui.buttons} buttons; ${ui.textLength} characters of text; startup error shown: ${ui.startupError}` : 'the last look at the page got no answer',
     },
     {
-      name: 'the backend answered every look',
-      ok: samples.length > 0 && backendSilent === 0,
-      detail: samples.length === 0 ? 'no look was taken' : backendSilent === 0 ? `${samples.length} of ${samples.length}` : `${backendSilent} of ${samples.length} looks got no answer`,
+      name: 'the backend answered every look (a look during a recorded, bounded and finished preparation of the world data is judged by its own rule)',
+      ok: backendLooks.ok,
+      detail: backendLooks.detail,
+      observation: backendLooks.observation,
     },
     {
       name: 'the first requests of the interface have finished (as far as the page and the backend record them)',
