@@ -7,7 +7,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { CloseBlockedError, closeControlled } from './qaAppControl.mjs';
-import { cdpClose, launchDetached } from './qaStartClose.mjs';
+import { spawnDetachedProcess as launchDetached } from './qaLaunchGate.mjs';
+import { cdpClose } from './qaStartClose.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sleeper = () => launchDetached(process.execPath, ['-e', 'setTimeout(() => {}, 60000)']);
@@ -59,15 +60,22 @@ test('cdpClose: a reset AFTER the request was sent is a delivered close (the rea
   assert.equal(await cdpClose('ws://x', fakeSocket((s) => { s.onclose(); })), false, 'closed before the request');
 });
 
-test('packagedStorageQa.mjs starts the application detached, never kills it, and leaves an unfinished application running with an incident', async () => {
+test('packagedStorageQa.mjs starts the application through the launch gate only, never kills it, and leaves an unfinished application as it is with an incident of the gate', async () => {
   const text = await readFile(path.join(here, 'packagedStorageQa.mjs'), 'utf8');
   const code = text.split('\n').filter((line) => !line.trimStart().startsWith('//')).join('\n');
   assert.doesNotMatch(code, /taskkill/u, 'no forced end of a process tree');
   assert.doesNotMatch(code, /detached:\s*false/u);
   assert.doesNotMatch(code, /\.kill\(/u);
-  assert.match(code, /launchDetached\(executable/u);
+  assert.match(code, /const gate = productionLaunchGate\(\);/u);
+  assert.match(code, /await gate\.launch\(\{ tool: 'packaged-storage-qa', executable, userData, logFolder: runFolder, reuseUserData: true/u, 'the restart of the same data is a start through the gate too');
+  assert.doesNotMatch(code, /node:child_process|remote-debugging-port|Math\.random/u, 'it creates no process and picks no debugging port');
   assert.match(code, /closeControlled\(/u);
-  assert.match(code, /openIncident\(incidentsFolder/u);
+  // every attempt is concluded on the gate's ledger: after a confirmed end, or as NOT complete with the incident that names it
+  assert.match(code, /describeBackendStop\(facts\)/u, 'a backend that was ended by force is a failed check');
+  assert.match(code, /await waitForEnd\(\{ io, userData, connection, pids \}\)/u);
+  assert.match(code, /await gate\.conclude\(child, \{\s*complete,/u);
+  assert.match(code, /await gate\.conclude\(running, \{\s*complete: false,/u);
+  assert.doesNotMatch(code, /openIncident\(/u, 'the incident of an attempt is the gate\'s: it names the attempt, which is what later releases it');
   assert.match(code, /running\.unref\(\)/u);
   // abort (time limit, SIGINT, a crash) leaves the application for inspection before it concludes the run
   assert.match(code, /async function abort[\s\S]*?leaveForInspection\([\s\S]*?await conclude\(status/u);

@@ -11,13 +11,17 @@
 //
 // WHAT COUNTS AS A SYSTEM-LEVEL SUSPICION (and therefore a STOP): a phase that ends in the application's own code (the first line, the backend spawn) did not finish within its limit, or the driver's own polling
 // loop stood still for much longer than its interval. A long delay that ENDS inside the limit is not one.
+//
+// THE END OF A START is read from the same log (shutdownFacts): how the application says its backend stopped, which failures it recorded, and the ids of its own processes at the moment it began
+// to quit. A backend that had to be ended by force, or any failure record, fails the cycle: a start that reached "interactive" is not a PASS when its end was not a correct one.
+import { MIN_GAP_MS, SCAN_SETTLE_MS } from './qaLaunchGate.mjs';
 
 export const START_LIMITS = Object.freeze({
   // from creating the process to the application's first line of code (ELECTRON_BOOT). Evidence: 27.0-41.5 s in 7 logged analyses (several processes analysed one after the other can add up).
   firstLineMs: 90_000,
   // from the application's first line to the start of the backend start (settings, single-instance lock): tiny in every log; a generous limit only catches a real hang
   preludeMs: 30_000,
-  // the synchronous backend spawn call (BACKEND_START -> BACKEND_CHILD "spawned"). Evidence: 28.6 s and 29.8 s.
+  // from the request for the backend process to the process existing (BACKEND_START -> BACKEND_CHILD "spawned"). Evidence: 28.6 s and 29.8 s with the earlier synchronous spawn, 3.6 to 4.9 s as a utility process.
   backendSpawnMs: 90_000,
   // from the spawn call returning to "backend is listening" (BACKEND_READY). Evidence: 78 ms boot, 12 ms to listen.
   backendReadyMs: 15_000,
@@ -32,6 +36,16 @@ export const START_LIMITS = Object.freeze({
   // the driver's own polling interval and the gap that means "the driver itself was not running": see detectLoopStall
   pollMs: 500,
   loopStallMs: 60_000,
+  // after the application's main process has ended: how long its other processes, its debugging port and the lock of its user data folder may take to be gone
+  endConfirmMs: 15_000,
+  // AFTER "interactive" and BEFORE the close request the application is observed: it is not closed at its first sign of readiness. The driver looks at the page and at the backend every dwellPollMs
+  // for at least dwellMs, and goes on (to dwellMaxMs at most) while a request of the interface is open or the request counts changed in the last quietMs. A look at the page that takes longer
+  // than uiAnswerMs is a failed look.
+  dwellMs: 20_000,
+  dwellMaxMs: 60_000,
+  dwellPollMs: 2_000,
+  quietMs: 6_000,
+  uiAnswerMs: 5_000,
 });
 
 /** A finished phase longer than this is only written down. */
@@ -68,6 +82,8 @@ export function parseStartupLog(text) {
     if (!entry || typeof entry !== 'object' || entry.c !== 'main') continue;
     const at = Date.parse(entry.t);
     if (!Number.isFinite(at)) continue;
+    // An end of a child process that Chromium reports as clean is recorded by the application as information, not as a fault.
+    if (entry.p === 'CHILD_PROCESS_GONE' && entry.s !== 'FAIL') continue;
     for (const [name, matches] of MILESTONES) if (milestones[name] === undefined && matches(entry)) milestones[name] = at;
     if (entry.p === 'ELECTRON_BOOT' && entry.s === 'START') {
       const created = Date.parse(entry.processCreatedAt);
@@ -77,11 +93,119 @@ export function parseStartupLog(text) {
     }
     if (entry.p === 'BACKEND_CHILD' && entry.event === 'spawned') {
       if (typeof entry.spawnCallMs === 'number') measured.spawnCallMs = entry.spawnCallMs;
+      if (typeof entry.forkCallMs === 'number') measured.forkCallMs = entry.forkCallMs;
       if (Number.isInteger(entry.childPid)) measured.backendPid = entry.childPid;
     }
     if (FAULTS.has(entry.p)) faults.push({ p: entry.p, at });
   }
   return { milestones, measured, faults };
+}
+
+/**
+ * How the application says it ended, from the whole log (the shell's lines and the backend's):
+ *   backendStop    the shell's BACKEND_STOP record: { event, graceful, forced, code } (null when the log has none)
+ *   backendClosed  the backend's own last record of a controlled stop (BACKEND_SHUTDOWN "closed"), with what it had to cut
+ *   failures       every record with the status FAIL: [{ p, c, detail }]
+ *   processes      the application's own processes when it began to quit (APP_PROCESSES): [{ pid, type, name }]
+ *   quit           { started, done }
+ *   backendPid     the id of the backend process of the LAST start in the log (a user data folder that was started twice has two)
+ */
+export function shutdownFacts(text) {
+  const facts = { backendStop: null, backendClosed: null, failures: [], processes: [], quit: { started: false, done: false }, backendPid: null };
+  for (const line of String(text ?? '').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    if (!entry || typeof entry !== 'object') continue;
+    if (entry.s === 'FAIL') facts.failures.push({ p: entry.p, c: entry.c ?? null, detail: [entry.event, entry.reason, entry.type, entry.name].filter((value) => value !== undefined && value !== null).join(' ') });
+    if (entry.c === 'main' && entry.p === 'BACKEND_STOP') {
+      // The last word counts, and a forced end is never overwritten by a later line.
+      if (!facts.backendStop?.forced) facts.backendStop = { event: entry.event ?? null, graceful: entry.graceful === true, forced: entry.forced === true || entry.event === 'forced' || entry.event === 'forced-done', code: entry.code ?? null };
+    }
+    if (entry.c === 'backend' && entry.p === 'BACKEND_SHUTDOWN' && entry.event === 'closed') facts.backendClosed = { interruptedRequests: entry.interruptedRequests ?? null, endedChildren: entry.endedChildren ?? null, ms: entry.ms ?? null };
+    if (entry.c === 'main' && entry.p === 'APP_PROCESSES' && typeof entry.processes === 'string') {
+      facts.processes = entry.processes.split(',').filter(Boolean).map((item) => { const [pid, type, ...name] = item.split(':'); return { pid: Number(pid), type: type ?? '', name: name.join(':') }; }).filter((item) => Number.isInteger(item.pid));
+    }
+    if (entry.c === 'main' && entry.p === 'BACKEND_CHILD' && entry.event === 'spawned' && Number.isInteger(entry.childPid)) facts.backendPid = entry.childPid;
+    if (entry.c === 'main' && entry.p === 'APP_QUIT') { if (entry.s === 'START') facts.quit.started = true; if (entry.s === 'DONE') facts.quit.done = true; }
+  }
+  return facts;
+}
+
+/**
+ * The requests the backend itself recorded (its REQUEST START / DONE lines; the backend records its longer routes, not every request): how many started, how many finished, and which are open.
+ */
+export function requestFacts(text) {
+  const open = new Map();
+  let started = 0;
+  let done = 0;
+  for (const line of String(text ?? '').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    if (!entry || typeof entry !== 'object' || entry.c !== 'backend' || entry.p !== 'REQUEST') continue;
+    const key = `${entry.pid}:${entry.n}`;
+    if (entry.s === 'START') { started += 1; open.set(key, { route: entry.route ?? null, n: entry.n ?? null }); }
+    if (entry.s === 'DONE' && open.delete(key)) done += 1;
+  }
+  return { started, done, open: [...open.values()] };
+}
+
+/**
+ * What the observation between "interactive" and the close request showed. Pure: the looks are data.
+ * @param samples      one per look: { atMs, answerMs, ui: null | { readyState, shell, main, mainChildren, buttons, textLength, startupError, apiRequests }, uiError, backend }
+ * @param requests     requestFacts of the startup log at the last look
+ * @param quiet        no request open and no change of the request counts for the quiet time
+ * @param endedDuring  the exit code when the application ended by itself during the observation, else null
+ * @returns [{ name, ok, detail }]
+ */
+export function describeUse({ samples, requests, quiet, observedMs, endedDuring = null, limits = START_LIMITS }) {
+  const secondsText = `${(observedMs / 1000).toFixed(1)} s`;
+  const last = samples.at(-1) ?? null;
+  const ui = last?.ui ?? null;
+  const failedLook = samples.find((sample) => !sample.ui || sample.answerMs > limits.uiAnswerMs);
+  const slowest = samples.reduce((most, sample) => Math.max(most, sample.answerMs), 0);
+  const stayed = endedDuring === null && samples.length > 0 && !failedLook;
+  const complete = Boolean(ui) && ui.readyState === 'complete' && ui.shell === true && ui.main === true && ui.mainChildren > 0 && ui.buttons >= 3 && ui.textLength >= 200 && ui.startupError === false;
+  const backendSilent = samples.filter((sample) => sample.backend !== true).length;
+  const seen = Math.max(requests.started, ui?.apiRequests ?? 0);
+  return [
+    {
+      name: `the application stayed open and its interface answered every look for ${secondsText}`,
+      ok: stayed,
+      detail: endedDuring !== null ? `the application ended by itself with exit code ${endedDuring} during the observation`
+        : samples.length === 0 ? 'no look was taken'
+          : failedLook ? `the look at ${(failedLook.atMs / 1000).toFixed(1)} s ${failedLook.ui ? `took ${failedLook.answerMs} ms (limit ${limits.uiAnswerMs} ms)` : `got no answer (${failedLook.uiError ?? 'no detail'})`}`
+            : `${samples.length} looks, the slowest answer took ${slowest} ms`,
+    },
+    {
+      name: 'the interface is complete (the application shell, its main view and its controls are drawn; no startup error is shown)',
+      ok: complete,
+      detail: ui ? `document ${ui.readyState}; shell ${ui.shell}; main view ${ui.main} with ${ui.mainChildren} part(s); ${ui.buttons} buttons; ${ui.textLength} characters of text; startup error shown: ${ui.startupError}` : 'the last look at the page got no answer',
+    },
+    {
+      name: 'the backend answered every look',
+      ok: samples.length > 0 && backendSilent === 0,
+      detail: samples.length === 0 ? 'no look was taken' : backendSilent === 0 ? `${samples.length} of ${samples.length}` : `${backendSilent} of ${samples.length} looks got no answer`,
+    },
+    {
+      name: 'the first requests of the interface have finished (as far as the page and the backend record them)',
+      ok: seen >= 1 && requests.open.length === 0 && quiet === true,
+      detail: requests.open.length > 0 ? `still open: ${requests.open.map((entry) => entry.route).join(', ')}`
+        : seen < 1 ? 'no request of the interface was seen at all'
+          : `${ui?.apiRequests ?? '?'} finished request(s) seen by the page, ${requests.done} of ${requests.started} recorded by the backend finished${quiet ? '' : `; the counts were still changing after ${secondsText}`}`,
+    },
+  ];
+}
+
+/** Was the backend's stop a correct one? Only a stop on request that ended by itself with exit code 0, and that the backend itself recorded as closed. */
+export function describeBackendStop(facts) {
+  const stop = facts.backendStop;
+  if (!stop) return { ok: false, detail: 'the application logged no record of how its backend stopped' };
+  if (stop.forced) return { ok: false, detail: 'the backend did not stop on request and was ENDED BY FORCE' };
+  if (!stop.graceful || stop.code !== 0) return { ok: false, detail: `the backend ended with exit code ${stop.code} after the stop request` };
+  if (!facts.backendClosed) return { ok: false, detail: 'the backend ended with exit code 0 but left no record of a controlled stop' };
+  return { ok: true, detail: `exit code 0${facts.backendClosed.interruptedRequests ? `; ${facts.backendClosed.interruptedRequests} request(s) were cut at the stop` : ''}` };
 }
 
 /** The phases: independent intervals between two milestones; a phase is pending while its start is known and its end is not. */
@@ -177,7 +301,8 @@ export function detectLoopStall(gapMs, { intervalMs = START_LIMITS.pollMs, stall
  * (and destroy the classification the driver was about to write).
  */
 export function driverWorstCaseMs(cycles, limits = START_LIMITS, slackPerCycleMs = 15_000) {
-  return cycles * (limits.totalMs + limits.closeMs + slackPerCycleMs);
+  // Every start waits at the launch gate (qaLaunchGate.mjs), and every end is confirmed before the next start may be asked for.
+  return cycles * (MIN_GAP_MS + limits.totalMs + (limits.dwellMaxMs ?? 0) + limits.closeMs + (limits.endConfirmMs ?? 0) + SCAN_SETTLE_MS + slackPerCycleMs);
 }
 
 /** Minutes for the runner: the driver's worst case plus five minutes. */

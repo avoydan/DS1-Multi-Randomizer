@@ -1,8 +1,8 @@
 import { backendContext, executableSha256, extendedDiagnostics, firstRun, memorySnapshot, recordExecutableIdentity, userDataDir as bootUserData } from './startupBoot.js';
 import { type BackendAttemptResult, isRetryableBackendFailure, startWithRetry } from './backendStart.js';
 import { breadcrumb, heartbeatPlan, markStartComplete, stage, startHeartbeat } from './startupLog.js';
-import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, screen, session, shell, Tray, type IpcMainInvokeEvent } from 'electron';
-import { spawn, execFile, type ChildProcess } from 'node:child_process';
+import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, screen, session, shell, Tray, utilityProcess, type IpcMainInvokeEvent, type UtilityProcess } from 'electron';
+import { spawn, execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,11 @@ import { mainMessage, normalizeLanguageSetting, resolveLanguage, type AppLanguag
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const runtimeRoot = path.join(process.resourcesPath, 'runtime');
 const settingsPath = () => path.join(app.getPath('userData'), 'settings.json');
-let backend: ChildProcess | null = null;
+let backend: UtilityProcess | null = null;
+/** True from a requested stop of the backend until the next backend process exists: its end is then expected, however it ended. */
+let backendStopRequested = false;
+/** Where the backend child is in its life: asked of the launcher, running, or ended. */
+let backendPhase: 'none' | 'launching' | 'running' | 'ended' = 'none';
 let backendUrl: string | null = null;
 let backendError: string | null = null;
 let sessionToken = '';
@@ -93,24 +97,55 @@ async function loadSettings(): Promise<void> {
   } catch { settings = {}; }
 }
 
-async function stopBackend(): Promise<void> {
+/**
+ * How long a backend that was asked to stop may take before it is ended by force. The backend's own stop has a shorter fixed end (requests in flight get 1.5 s, apps/backend
+ * gracefulShutdown.ts), so this limit is reached only by a backend that no longer answers. It is not the fix for a slow stop and must not be raised to hide one.
+ */
+const BACKEND_STOP_GRACE_MS = 3_000;
+
+/**
+ * Stops the backend child and records how it ended (docs/DIAGNOSTICS.md, BACKEND_STOP). The normal end is the backend's own: it is asked over the private channel, finishes or cuts its
+ * requests, ends its helper processes and exits with code 0. An end by force stays as the last resort for a backend that does not answer, and it is always recorded as a failure:
+ * a forced end is an incorrect stop, never a quiet one.
+ */
+async function stopBackend(reason: string): Promise<void> {
   const child = backend;
+  const phase = backendPhase;
   backend = null;
   backendUrl = null;
-  if (!child?.pid || child.exitCode !== null) return;
-  const graceful = new Promise<boolean>((resolve) => {
-    const timeout = setTimeout(() => resolve(false), 3000);
-    child.once('exit', () => { clearTimeout(timeout); resolve(true); });
-    try { child.send('shutdown'); } catch { clearTimeout(timeout); resolve(false); }
+  if (!child) return;
+  // A utility process has a process id only while it runs: none before its launch has finished and none after it ended.
+  const pid = child.pid;
+  if (pid === undefined) {
+    // A launch that has not produced a process yet is given up: the launch itself ends the process the moment it exists (BACKEND_CHILD "abandoned").
+    if (phase === 'launching') breadcrumb('BACKEND_STOP', 'INFO', { event: 'launch-abandoned', reason });
+    return;
+  }
+  backendStopRequested = true;
+  const began = Date.now();
+  const ended: { code: number | null } = { code: null };
+  const exitedInTime = await new Promise<boolean>((resolve) => {
+    const timeout = setTimeout(() => resolve(false), BACKEND_STOP_GRACE_MS);
+    child.once('exit', (code) => { ended.code = code; clearTimeout(timeout); resolve(true); });
+    try { child.postMessage('shutdown'); } catch { clearTimeout(timeout); resolve(false); }
   });
-  if (await graceful) return;
+  if (exitedInTime) {
+    const clean = ended.code === 0;
+    breadcrumb('BACKEND_STOP', clean ? 'INFO' : 'FAIL', { event: 'ended', reason, childPid: pid, graceful: clean, forced: false, code: ended.code, ms: Date.now() - began });
+    if (!clean) desktopLog.write('warning', `the backend ended with exit code ${String(ended.code)} when it was asked to stop`, 'BACKEND_STOP_UNCLEAN');
+    return;
+  }
+  breadcrumb('BACKEND_STOP', 'FAIL', { event: 'forced', reason, childPid: pid, graceful: false, forced: true, graceMs: BACKEND_STOP_GRACE_MS });
+  desktopLog.write('error', `the backend did not stop within ${BACKEND_STOP_GRACE_MS} ms of the request and was ended by force`, 'BACKEND_STOP_FORCED');
   if (process.platform === 'win32') {
+    // By its own id, with its helper processes: a backend that no longer answers cannot end them itself.
     await new Promise<void>((resolve) => {
-      execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => resolve());
+      execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true }, () => resolve());
     });
   } else {
     child.kill();
   }
+  breadcrumb('BACKEND_STOP', 'FAIL', { event: 'forced-done', reason, childPid: pid, ms: Date.now() - began });
 }
 
 /** At most one backend child exists and at most one start is in progress: a second call while a start is running joins it instead of spawning another process. */
@@ -145,21 +180,42 @@ async function launchBackend(): Promise<void> {
 let installationKey: Promise<InstallationKey> | null = null;
 const spoilerKey = (): Promise<InstallationKey> => (installationKey ??= prepareInstallationKey({ safeStorage, keyFile: keyFileOf(app.getPath('userData')) }).catch((): InstallationKey => ({ state: 'unavailable', key: null, reason: 'unexpected-error' })));
 
-/** One attempt: the previous child (if any) is stopped and gone before the new one is spawned, so at most one backend process exists at any time. */
+/** The name of the backend among the application's processes (`app.getAppMetrics`, `child-process-gone`). */
+const BACKEND_SERVICE_NAME = 'DS1TR backend';
+/**
+ * How long the creation of the backend process may take. Security software that analyses a new program can hold the creation of a process for about half a minute (docs/DIAGNOSTICS.md); the
+ * limit only ends a launch that will never finish.
+ */
+const BACKEND_LAUNCH_LIMIT_MS = 120_000;
+/** From the process existing to its "listening" line. */
+const BACKEND_LISTEN_LIMIT_MS = 15_000;
+
+/**
+ * One attempt: the previous child (if any) is stopped and gone before the new one is started, so at most one backend process exists at any time.
+ *
+ * The backend is a utility process of the application (docs/DECISIONS.md): Chromium's own process launcher creates it on its launcher thread and the call returns at once. It must never be
+ * created by a synchronous call on this thread: a process creation that is held for longer than 15 seconds while the application starts leaves the network service unconnected (it ends
+ * itself), and the window then never loads.
+ */
 async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptResult> {
-  await stopBackend();
+  await stopBackend('restart');
   sessionToken = randomUUID();
   const key = await spoilerKey();
   desktopLog.write('info', `spoiler storage key: ${describeKeyState(key)}`);
   const entry = path.join(runtimeRoot, 'apps', 'backend', 'dist', 'server.js');
   const dataTool = path.join(runtimeRoot, 'engines', 'combined', 'vendor', 'tools', 'DsrDataTool', 'DsrDataTool.exe');
+  const inherited: Record<string, string> = {};
+  for (const [name, value] of Object.entries(process.env)) if (value !== undefined) inherited[name] = value;
+  // A key is never taken from the environment of a packaged build: the backend ignores this variable there, and it is not even passed on.
+  delete inherited.DS1TR_DEV_SPOILER_KEY;
+  // A child with this variable would start as plain Node instead of as a utility process.
+  delete inherited.ELECTRON_RUN_AS_NODE;
   const began = Date.now();
   const timing: { spawnEventMs?: number; firstOutputMs?: number } = {};
-  const child = spawn(process.execPath, [entry], {
+  const child = utilityProcess.fork(entry, [], {
     cwd: app.getPath('userData'),
     env: {
-      ...process.env,
-      ELECTRON_RUN_AS_NODE: '1',
+      ...inherited,
       DS1TR_HOST: '127.0.0.1',
       DS1TR_PORT: '0',
       DS1TR_API_TOKEN: sessionToken,
@@ -172,27 +228,25 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       DS1TR_DESKTOP_VERSION: app.getVersion(),
       DS1TR_INSTALL_MODE: installModeOf(app.isPackaged, process.env),
       DS1TR_STARTUP_CTX: backendContext(),
-      // A key is never taken from the environment of a packaged build: the backend ignores this variable there, and it is not even passed on.
-      DS1TR_DEV_SPOILER_KEY: undefined,
     },
-    stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
-    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    serviceName: BACKEND_SERVICE_NAME,
   });
-  const spawnReturnedMs = Date.now() - began;
+  const forkReturnedMs = Date.now() - began;
   backend = child;
-  try { child.send(keyMessage(key)); } catch { /* the backend then has no key and spoiler data stays unavailable; worlds still generate */ }
-  breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid: child.pid ?? null, attempt: attemptNumber, spawnCallMs: spawnReturnedMs });
-  child.once('spawn', () => { timing.spawnEventMs = Date.now() - began; });
-  /** The separate stages of one attempt, from the request to spawn: the call, Node's own 'spawn' event, the first byte the child wrote, and its "listening" line. */
-  const logTiming = (outcome: string): void => breadcrumb('BACKEND_TIMING', 'INFO', { attempt: attemptNumber, outcome, spawnCallMs: spawnReturnedMs, spawnEventMs: timing.spawnEventMs, firstOutputMs: timing.firstOutputMs, totalMs: Date.now() - began });
-  child.once('exit', (code, signal) => breadcrumb('BACKEND_CHILD', 'INFO', { event: 'exit', childPid: child.pid ?? null, code, signal }));
-  desktopLog.write('info', 'backend process started');
+  backendPhase = 'launching';
+  breadcrumb('BACKEND_CHILD', 'INFO', { event: 'requested', attempt: attemptNumber, forkCallMs: forkReturnedMs });
+  let childPid: number | null = null;
+  /** The separate stages of one attempt, from the request: the process existing ('spawn'), the first byte the child wrote, and its "listening" line. */
+  const logTiming = (outcome: string): void => breadcrumb('BACKEND_TIMING', 'INFO', { attempt: attemptNumber, outcome, forkCallMs: forkReturnedMs, spawnCallMs: timing.spawnEventMs, spawnEventMs: timing.spawnEventMs, firstOutputMs: timing.firstOutputMs, totalMs: Date.now() - began });
   let output = '';
   let errors = '';
   let listening = false;
   let exited = false;
+  /** The launch was given up, or the application stopped wanting this child, before the process existed: it is ended as soon as it does. */
+  let abandoned = false;
   return new Promise<BackendAttemptResult>((resolve) => {
-    const timeout = setTimeout(() => finish(say('backendTimeout')), 15000);
+    let timeout = setTimeout(() => { abandoned = true; logTiming('launch-timeout'); finish(say('backendTimeout')); }, BACKEND_LAUNCH_LIMIT_MS);
     let finished = false;
     function finish(error?: string): void {
       if (finished) return;
@@ -200,8 +254,26 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       clearTimeout(timeout);
       if (!error) { resolve({ ok: true }); return; }
       const message = `${error}${errors ? ` ${errors.slice(-500)}` : ''}`;
-      resolve({ ok: false, error: message, retryable: isRetryableBackendFailure({ exited, elapsedMs: Date.now() - began, stderr: errors }) });
+      resolve({ ok: false, error: message, retryable: isRetryableBackendFailure({ exited, elapsedMs: Date.now() - began - (timing.spawnEventMs ?? 0), stderr: errors }) });
     }
+    child.once('spawn', () => {
+      timing.spawnEventMs = Date.now() - began;
+      childPid = child.pid ?? null;
+      if (abandoned || backend !== child) {
+        // Nobody waits for this process any more (the launch limit passed, or the application is stopping): it is ended at once, and that is written down.
+        breadcrumb('BACKEND_CHILD', 'INFO', { event: 'abandoned', childPid, attempt: attemptNumber, spawnCallMs: timing.spawnEventMs, limitPassed: abandoned });
+        child.kill();
+        return;
+      }
+      backendPhase = 'running';
+      backendStopRequested = false;
+      // The key goes over the private channel of the utility process and nowhere else.
+      try { child.postMessage(keyMessage(key)); } catch { /* the backend then has no key and spoiler data stays unavailable; worlds still generate */ }
+      breadcrumb('BACKEND_CHILD', 'INFO', { event: 'spawned', childPid, attempt: attemptNumber, spawnCallMs: timing.spawnEventMs, forkCallMs: forkReturnedMs });
+      desktopLog.write('info', 'backend process started');
+      clearTimeout(timeout);
+      timeout = setTimeout(() => finish(say('backendTimeout')), BACKEND_LISTEN_LIMIT_MS);
+    });
     child.stdout?.on('data', (chunk: Buffer) => {
       if (timing.firstOutputMs === undefined) timing.firstOutputMs = Date.now() - began;
       if (listening) return;
@@ -210,13 +282,15 @@ async function spawnBackendOnce(attemptNumber: number): Promise<BackendAttemptRe
       if (match) { listening = true; backendUrl = `http://127.0.0.1:${match[1]}/api`; desktopLog.write('info', 'backend is listening'); breadcrumb('BACKEND_READY', 'INFO', { port: Number(match[1]) }); logTiming('ready'); finish(); }
     });
     child.stderr?.on('data', (chunk: Buffer) => { if (timing.firstOutputMs === undefined) timing.firstOutputMs = Date.now() - began; errors = (errors + chunk.toString()).slice(-4096); });
-    child.on('error', (error) => finish(say('backendCannotStart', { reason: error.message })));
-    child.on('exit', (code) => {
+    child.on('error', (type, location) => finish(say('backendCannotStart', { reason: `${type} (${location})` })));
+    child.once('exit', (code) => {
       exited = true;
+      if (backend === child || backend === null) backendPhase = 'ended';
+      breadcrumb('BACKEND_CHILD', 'INFO', { event: 'exit', childPid, code });
       if (!listening) logTiming('exited');
-      backendUrl = null;
+      if (backend === child || backend === null) backendUrl = null;
       finish(say('backendExited', { code: String(code) }));
-      if (finished && listening) backendError = `${say('backendExited', { code: String(code) })}${errors ? ` ${errors.slice(-500)}` : ''}`;
+      if (finished && listening && backend === child) backendError = `${say('backendExited', { code: String(code) })}${errors ? ` ${errors.slice(-500)}` : ''}`;
     });
   });
 }
@@ -479,7 +553,14 @@ ipcMain.on('overlay:world-changed', (event, gamePath: unknown) => {
 // asks the running one to show itself and exits, so the number of application processes never multiplies with the number of clicks (docs/DIAGNOSTICS.md).
 const singleInstance = app.requestSingleInstanceLock();
 breadcrumb('SINGLE_INSTANCE_LOCK', 'INFO', { acquired: singleInstance });
-app.on('child-process-gone', (_event, details) => breadcrumb('CHILD_PROCESS_GONE', 'FAIL', { type: details.type, reason: details.reason, exitCode: details.exitCode }));
+// Every end of a child process is recorded, the backend's included. Only an end that Chromium itself reports as clean is not a failure; a killed, crashed or abnormally ended child is one,
+// whether or not the application had asked it to stop (a stop that had to be forced is an incorrect stop, docs/DIAGNOSTICS.md).
+app.on('child-process-gone', (_event, details) => {
+  breadcrumb('CHILD_PROCESS_GONE', details.reason === 'clean-exit' ? 'INFO' : 'FAIL', {
+    type: details.type, reason: details.reason, exitCode: details.exitCode, name: details.name ?? null, serviceName: details.serviceName ?? null,
+    stopRequested: details.name === BACKEND_SERVICE_NAME ? backendStopRequested : null, quitting,
+  });
+});
 if (!singleInstance) {
   app.quit();
 } else {
@@ -497,7 +578,7 @@ if (!singleInstance) {
       // workingSetSize and privateBytes are kilobytes: the Electron processes' resident and committed (private) memory, summed.
       const workingSetMB = Math.round(metrics.reduce((sum, item) => sum + item.memory.workingSetSize, 0) / 1024);
       const privateMB = Math.round(metrics.reduce((sum, item) => sum + (item.memory.privateBytes ?? 0), 0) / 1024);
-      return { appProcesses: metrics.length, appWorkingSetMB: workingSetMB, appPrivateMB: privateMB, backendAlive: backend !== null && backend.exitCode === null, ...memorySnapshot() };
+      return { appProcesses: metrics.length, appWorkingSetMB: workingSetMB, appPrivateMB: privateMB, backendAlive: backend !== null && backend.pid !== undefined, ...memorySnapshot() };
     } });
     await stage('BUILD_INFO', loadBuildInfo);
     await stage('SETTINGS_LOAD', loadSettings);
@@ -514,16 +595,27 @@ if (!singleInstance) {
     if (extendedDiagnostics) setTimeout(() => { void recordExecutableIdentity().then((sha) => { if (sha) markStartComplete(bootUserData, app.getVersion(), sha); }); }, 3000).unref();
   }).catch((error) => { breadcrumb('STARTUP_FAILED', 'FAIL', { error: String(error).slice(0, 200) }); dialog.showErrorBox(say('startupFailedTitle'), String(error)); app.quit(); });
 }
+/**
+ * The one way the application ends. The order is fixed (docs/ARCHITECTURE.md, "Stopping the backend"):
+ *   1. the processes of the application are written down by id, so that their end can be confirmed afterwards without searching for them;
+ *   2. the interface goes first: with no page left nothing sends the backend a new request, and the requests of the page end with it;
+ *   3. the backend is asked to stop and its end is awaited (stopBackend);
+ *   4. only then does the application quit.
+ */
 app.on('before-quit', (event) => {
   if (quitting) return;
   event.preventDefault();
   quitting = true;
+  breadcrumb('APP_QUIT', 'START');
+  breadcrumb('APP_PROCESSES', 'INFO', { event: 'at-quit', processes: app.getAppMetrics().map((item) => `${item.pid}:${item.type}${item.name ? `:${item.name}` : ''}`).join(',') });
   flushSettingsSave();
   overlay.dispose();
   tray?.destroy();
   tray = null;
-  void stopBackend().finally(() => app.quit());
+  for (const window of BrowserWindow.getAllWindows()) window.destroy();
+  void stopBackend('quit').finally(() => { breadcrumb('APP_QUIT', 'DONE'); app.quit(); });
 });
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+  // While the application is stopping, the windows are closed by the stop itself; it quits when the backend has ended.
+  if (!quitting && process.platform !== 'darwin') app.quit();
 });

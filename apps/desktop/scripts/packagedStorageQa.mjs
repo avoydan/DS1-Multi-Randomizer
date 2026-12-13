@@ -10,15 +10,20 @@
 // written BEFORE the temporary user data folder is touched), an overall time limit (DS1TR_QA_TIMEOUT_MS, default 20 minutes), and no deletion of anything from an unsuccessful run: its user data folder is
 // left where it is and named in run.json. Exit codes: 0 pass, 1 fail, 3 refused (lock held or an unresolved incident), 4 time limit, 5 interrupted or crashed, 6 stopped (an incident was opened).
 //
+// EVERY START GOES THROUGH THE LAUNCH GATE (qaLaunchGate.mjs; docs/RELEASE_GATE.md, "The launch gate"): the restart in the middle of this run is a second start and waits at least 90 seconds after the
+// complete end of the first one; a backend that had to be ended by force is a FAILED check; an end that is not confirmed stops the run with an incident.
+//
 // The application is started DETACHED and this script NEVER kills it (qaAppControl.mjs, docs/RELEASE_GATE.md): it asks it to close itself and waits for its process to end. An application that does not end,
 // or one that is still running when this script times out, is crashed or is interrupted, is LEFT RUNNING for inspection: an incident (the persistent STOP lock) names its process id and the script ends by itself.
 import { cp, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openIncident } from './qaIncidents.mjs';
 import { CloseBlockedError, browserSocketOf, closeControlled } from './qaAppControl.mjs';
-import { launchDetached } from './qaStartClose.mjs';
+import { MIN_GAP_MS, SCAN_SETTLE_MS, productionLaunchGate } from './qaLaunchGate.mjs';
+import { ANALYSIS_TIMEOUT_TEXT } from './qaSecurityLog.mjs';
+import { createRealIo, waitForEnd } from './qaStartClose.mjs';
+import { START_LIMITS, describeBackendStop, shutdownFacts } from './qaStartup.mjs';
 import { acquireRunLock, appendResultLine, createRunRecord, describeKeyInspection, finishRunRecord, inspectKeyFile, newRunId, preserveLogs, refusalMessage } from './qaRun.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -40,7 +45,7 @@ const check = (name, ok, detail = '') => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // A folder (win-unpacked) or the path of a single executable (the Portable build).
-const executable = /\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (await readdir(unpacked)).find((name) => /\.exe$/iu.test(name) && !/uninstall|elevate/iu.test(name)));
+const executable = path.resolve(/\.exe$/iu.test(unpacked) ? unpacked : path.join(unpacked, (await readdir(unpacked)).find((name) => /\.exe$/iu.test(name) && !/uninstall|elevate/iu.test(name))));
 
 // One run at a time, before anything is created or copied.
 const qaRoot = path.join(repo, '.workspace', 'qa-runs');
@@ -60,8 +65,15 @@ console.log(`QA run ${runId}; logs: ${runFolder}`);
 
 let userData = null;
 let gameCopy = null;
-/** The application process this run started (and only that one), as a detached handle: { pid, exited, exitCode(), unref() }. It is never killed. */
+/** The application process this run started (and only that one), as the launch gate's attempt: { id, pid, exited, exitCode(), unref(), cdpPort(), securitySignal() }. It is never killed. */
 let currentChild = null;
+/** The attempts whose end is on record in the launch gate's ledger, and the incident the gate opened for one whose end was not complete. */
+const concludedAttempts = new Set();
+let stopIncident = null;
+let refusedByGate = false;
+const gate = productionLaunchGate();
+const io = createRealIo({ gate, tool: 'packaged-storage-qa', executable, userDataRoot: os.tmpdir(), logFolder: runFolder });
+class StopRun extends Error {}
 let concluded = false;
 /** Writes the end of the run once: the preserved logs first, then run.json, then the lock (only a normal PASS or FAIL releases it). Never deletes anything. */
 async function conclude(status, detail = {}) {
@@ -76,18 +88,26 @@ async function conclude(status, detail = {}) {
 }
 /** An application this run started that is not known to have ended is LEFT RUNNING: an incident names it (nothing else would remember its id) and its handle is released so that this script can end. */
 async function leaveForInspection(kind, why) {
-  const running = currentChild && currentChild.exitCode() === null ? currentChild : null;
+  // An attempt whose end is not on record: still running, or ended without this run having confirmed and recorded it.
+  const running = currentChild && !concludedAttempts.has(currentChild.id) ? currentChild : null;
   if (!running) return null;
-  const incident = await openIncident(incidentsFolder, {
-    kind, summary: `${why}; the application it started is left running for inspection`, stage: 'packaged-storage-qa', runId,
-    processes: [{ role: 'qa-driver', pid: process.pid }, { role: 'application', pid: running.pid }],
-    evidence: { runFolder, runRecord: path.join(runFolder, 'run.json'), resultsLog: path.join(runFolder, 'results.log'), userDataFolders: userData ? [userData] : [] },
+  concludedAttempts.add(running.id);
+  const summary = `${why}; the application it started is left ${running.exitCode() === null ? 'running for inspection' : 'as it ended, without a confirmed complete end'}`;
+  // The launch gate records the end of the attempt as NOT complete and opens the incident that names it: no later start until the owner resolves it.
+  const verdict = await gate.conclude(running, {
+    complete: false, outcome: kind, summary,
+    incident: { kind, summary, stage: 'packaged-storage-qa', runId, processes: [{ role: 'qa-driver', pid: process.pid }, { role: 'application', pid: running.pid }], evidence: incidentEvidence() },
   }).catch(() => null);
+  const incident = verdict?.incidentId ? { id: verdict.incidentId } : null;
+  if (incident) stopIncident = incident;
   running.unref();
-  const line = `LEFT RUNNING FOR INSPECTION  application ${running.pid}${incident ? `; incident ${incident.id} (${kind}): QA is locked until the owner resolves it` : ''}; this script kills nothing`;
+  const line = `LEFT FOR INSPECTION  application ${running.pid}${incident ? `; incident ${incident.id} (${kind}): QA is locked until the owner resolves it` : '; THE INCIDENT COULD NOT BE OPENED, the attempt stays unconcluded in the launch ledger and blocks every later start'}; this script kills nothing`;
   console.error(line);
   appendResultLine(runFolder, line);
-  return incident;
+  return incident ?? { id: null };
+}
+function incidentEvidence() {
+  return { runFolder, runRecord: path.join(runFolder, 'run.json'), resultsLog: path.join(runFolder, 'results.log'), userDataFolders: userData ? [userData] : [] };
 }
 async function abort(status, exitCode, why) {
   console.error(`QA run ${status}: ${why}`);
@@ -95,26 +115,32 @@ async function abort(status, exitCode, why) {
   await conclude(status, { reason: why });
   process.exit(exitCode);
 }
-const timeoutMs = Number(process.env.DS1TR_QA_TIMEOUT_MS) > 0 ? Number(process.env.DS1TR_QA_TIMEOUT_MS) : 20 * 60 * 1000;
+// The default covers the two waits at the launch gate and the two confirmed ends of this run on top of the work itself.
+const timeoutMs = Number(process.env.DS1TR_QA_TIMEOUT_MS) > 0 ? Number(process.env.DS1TR_QA_TIMEOUT_MS) : 20 * 60 * 1000 + 2 * (MIN_GAP_MS + SCAN_SETTLE_MS + START_LIMITS.endConfirmMs);
 setTimeout(() => { void abort('timeout', 4, `the time limit of ${timeoutMs} ms was reached`); }, timeoutMs).unref();
 process.on('SIGINT', () => { void abort('interrupted', 5, 'SIGINT'); });
 process.on('SIGTERM', () => { void abort('interrupted', 5, 'SIGTERM'); });
 process.on('uncaughtException', (error) => { void abort('crashed', 5, `uncaught exception: ${String(error).slice(0, 300)}`); });
 process.on('unhandledRejection', (error) => { void abort('crashed', 5, `unhandled rejection: ${String(error).slice(0, 300)}`); });
 
-userData = await mkdtemp(path.join(process.env.DS1TR_QA_USERDATA_ROOT ?? os.tmpdir(), 'ds1tr-packaged-'));
+userData = await mkdtemp(path.join(path.resolve(process.env.DS1TR_QA_USERDATA_ROOT ?? os.tmpdir()), 'ds1tr-packaged-'));
 gameCopy = await mkdtemp(path.join(process.env.DS1TR_QA_WORKSPACE_ROOT ?? os.tmpdir(), 'ds1tr-packaged-game-'));
 await finishRunRecord(runFolder, { userDataFolder: userData });
 await cp(path.join(source, executableName), path.join(gameCopy, executableName));
 for (const managed of managedRoots) await cp(path.join(source, ...managed.split('/')), path.join(gameCopy, ...managed.split('/')), { recursive: true });
-const debugPort = 9333 + Math.floor(Math.random() * 400);
 
+/** One start, through the launch gate: it waits for the gap, refuses a start that is not allowed (LaunchRefused), and gives the application a debugging port of its own choosing. */
 async function launch() {
-  const child = launchDetached(executable, [`--user-data-dir=${userData}`, `--remote-debugging-port=${debugPort}`]);
+  const child = await gate.launch({ tool: 'packaged-storage-qa', executable, userData, logFolder: runFolder, reuseUserData: true, purpose: 'packaged storage QA' });
   currentChild = child;
-  appendResultLine(runFolder, `LAUNCHED  application ${child.pid} userData ${userData}`);
+  appendResultLine(runFolder, `LAUNCHED  application ${child.pid} attempt ${child.id} userData ${userData} chromiumLog ${child.chromiumLog}`);
   for (let attempt = 0; attempt < 200; attempt += 1) {
     await sleep(500);
+    // The stop signal of the security product's log: nothing more is asked of the application or of the machine.
+    if (child.securitySignal()) throw new StopRun(ANALYSIS_TIMEOUT_TEXT);
+    if (child.exitCode() !== null) throw new Error(`the packaged application ended by itself (exit code ${child.exitCode()}) before it came up`);
+    const debugPort = child.cdpPort();
+    if (debugPort === null) continue;
     try {
       const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json();
       const page = targets.find((target) => target.type === 'page' && target.webSocketDebuggerUrl);
@@ -135,12 +161,32 @@ function evaluate(wsUrl, expression) {
 }
 
 /** A controlled close of the application this run started: the request goes through its own endpoint and nothing is killed. An application that does not end raises CloseBlockedError and is left running. */
-async function stop(child) {
-  if (child.exitCode() !== null) { await sleep(1500); return; }
-  const result = await closeControlled({ handle: child, browserSocket: () => browserSocketOf(debugPort) });
-  check('the application ended after a controlled close request', result.asked && result.closed, result.closed ? `${result.ms} ms${result.asked ? '' : '; the request was not confirmed as delivered'}` : `NOT ENDED within the limit; process ${child.pid} is left running`);
-  if (!result.closed) throw new CloseBlockedError(child.pid, result.ms);
-  await sleep(1500);
+async function stop(child, connection = null) {
+  if (concludedAttempts.has(child.id)) return;
+  if (child.exitCode() === null) {
+    const result = await closeControlled({ handle: child, browserSocket: () => browserSocketOf(child.cdpPort()) });
+    check('the application ended after a controlled close request', result.asked && result.closed, result.closed ? `${result.ms} ms${result.asked ? '' : '; the request was not confirmed as delivered'}` : `NOT ENDED within the limit; process ${child.pid} is left running`);
+    if (!result.closed) throw new CloseBlockedError(child.pid, result.ms);
+  }
+  // What the application says about its own end (its log is complete now), then the end of its backend and of its other processes, by their own ids. Nothing is listed and nothing is ended.
+  const facts = shutdownFacts(await io.readStartupLog(userData));
+  const backendStop = describeBackendStop(facts);
+  check('the backend stopped on request by itself with exit code 0 (not ended by force)', backendStop.ok, backendStop.detail);
+  check('the application recorded no failure', facts.failures.length === 0, [...new Set(facts.failures.map((entry) => entry.p))].join(', '));
+  const pids = [...new Set([...(facts.backendPid !== null ? [facts.backendPid] : []), ...facts.processes.map((entry) => entry.pid)])].filter((pid) => pid !== child.pid);
+  const end = await waitForEnd({ io, userData, connection, pids });
+  const complete = end.pending.length === 0 && facts.backendPid !== null;
+  const why = end.pending.length > 0 ? end.pending.map((entry) => entry.text).join(', ') : facts.backendPid === null ? 'the backend process id is not in the startup log, so its end cannot be confirmed' : '';
+  check('the complete end of the application was confirmed (its backend and its other processes are gone)', complete, complete ? `${pids.length} process id(s) checked, ${end.ms} ms` : why);
+  concludedAttempts.add(child.id);
+  const summary = complete ? 'the application ended completely after a controlled close' : `the application's main process ended, but the complete end was not confirmed: ${why}`;
+  const verdict = await gate.conclude(child, {
+    complete, outcome: complete ? 'ENDED' : 'ATTEMPT_NOT_CONCLUDED', summary, details: { backendPid: facts.backendPid, backendStop: facts.backendStop, processes: facts.processes, pending: end.pending.map((entry) => entry.text) },
+    incident: complete ? null : { kind: 'attempt-not-concluded', classification: 'ATTEMPT_NOT_CONCLUDED', summary, stage: 'packaged-storage-qa', runId, evidence: incidentEvidence() },
+  });
+  if (verdict.incidentId) stopIncident = { id: verdict.incidentId };
+  // The gate's answer is the final one: it also reads the security product's log, and it can only be stricter than this run's own.
+  if (!verdict.complete) throw new StopRun(`the end of attempt ${child.id} is not complete (${verdict.reasons.join('; ')}); incident ${verdict.incidentId}`);
 }
 
 const api = (connection) => async (route, body = {}) => (await fetch(`${connection.apiBase}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-DS1TR-Token': connection.token }, body: JSON.stringify(body) })).json();
@@ -212,7 +258,7 @@ try {
 
   // Restart: the DPAPI key survives, the status and the first-view time persist, the data decrypts again.
   const keyBefore = await readFile(keyFile, 'utf8');
-  await stop(child);
+  await stop(child, connection);
   ({ child, connection } = await launch());
   call = api(connection);
   const restarted = (await call('/history/list')).entries[0];
@@ -247,22 +293,26 @@ try {
   const afterDelete = (await call('/history/list')).entries[0];
   check('after deleting the entry and clearing the history the same Seed Code is still SPOILED', afterDelete.spoilerIntegrity.status === 'SPOILED' && afterDelete.spoilerIntegrity.firstViewedAt === firstViewed);
 
-  await stop(child);
+  await stop(child, connection);
 } catch (error) {
   check('the QA run completed', false, String(error));
-  // A failure with the application still running (an error in the middle, an application that never came up): one controlled close; one that does not end is left running, not killed.
-  if (currentChild && currentChild.exitCode() === null && !(error instanceof CloseBlockedError)) await stop(currentChild).catch(() => undefined);
+  if (error && error.name === 'LaunchRefused') refusedByGate = true;
+  // A failure with an attempt whose end is not on record yet (an error in the middle, an application that never came up): one controlled close and one confirmation of its end; an application that does not
+  // end is left running, not killed. After a stop (a blocked close, the stop signal, an unconfirmed end) nothing more is asked of the application.
+  if (currentChild && !concludedAttempts.has(currentChild.id) && !(error instanceof CloseBlockedError) && !(error instanceof StopRun)) await stop(currentChild).catch(() => undefined);
 } finally {
   // The game copy is only a copy of the clean game: it always goes. The user data folder (the application's own state, logs included) is deleted only after a clean PASS; otherwise it stays.
   await rm(gameCopy, { recursive: true, force: true }).catch(() => undefined);
 }
 const failed = results.filter((entry) => !entry.ok);
 // An application that is still running at the end did not close in control: it is left for inspection, which is a STOP (an incident), not an ordinary failure.
-const stopped = (await leaveForInspection('close-blocked', 'the application did not end after a controlled close request')) !== null;
+const left = await leaveForInspection(currentChild?.securitySignal() ? 'security-sandbox-signal' : 'close-blocked', currentChild?.securitySignal() ? ANALYSIS_TIMEOUT_TEXT : 'the application did not end, or its complete end was not confirmed, after a controlled close request');
+const stopped = left !== null || stopIncident !== null;
+if (stopIncident?.id) { const line = `INCIDENT  ${stopIncident.id}; QA is locked until the owner resolves it`; console.error(line); appendResultLine(runFolder, line); }
 console.log(failed.length === 0 && !stopped ? `RESULT: PASS (${results.length} checks)` : `RESULT: ${stopped ? 'STOP' : 'FAIL'} (${failed.length} of ${results.length})`);
 const finalStatus = failed.length === 0 && !stopped ? 'passed' : stopped ? 'stopped' : 'failed';
 await conclude(finalStatus);
 if (finalStatus === 'passed') await rm(userData, { recursive: true, force: true }).catch(() => undefined);
 else console.log(`The user data folder of this run was kept: ${userData}`);
-process.exitCode = finalStatus === 'passed' ? 0 : stopped ? 6 : 1;
+process.exitCode = finalStatus === 'passed' ? 0 : stopped ? 6 : refusedByGate ? 3 : 1;
 void stat;

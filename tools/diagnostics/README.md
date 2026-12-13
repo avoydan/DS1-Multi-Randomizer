@@ -8,7 +8,7 @@ PowerShell scripts for investigating a system-wide Windows stall around launchin
 | `disable-manual-kernel-dump.ps1` | Restores exactly the recorded original values; a value changed by someone else since is left alone and reported. `-DryRun` available. | Yes (registry, needs Administrator) |
 | `check-manual-kernel-dump.ps1` | Read-only status: keyboard driver path, service states, dump settings, pagefile, existing dump files, whether a restart is still required. No Administrator needed. | No |
 | `collect-stall-evidence.ps1` / `collect-freeze-evidence.ps1` | Read-only post-reboot collectors of event-log evidence around a time window. They never copy a dump. | No |
-| `repeated-launch-test.ps1`, `fresh-hash-matrix.ps1`, `startup-probe.ps1` | Developer harnesses that launch a **test copy** of the application several times and sample processes and memory. Use only on an unpacked test build, never on a machine you cannot afford to freeze. | Starts processes |
+| `repeated-launch-test.ps1`, `fresh-hash-matrix.ps1`, `startup-probe.ps1` | **Retired.** Earlier developer harnesses that started a test copy of the application several times by themselves and sampled processes and memory. They refuse to run: every start by a tool goes through the launch gate (`docs/RELEASE_GATE.md`, "The launch gate"). The files are kept for reference. | No (they exit at once) |
 
 ## Manual kernel dump (if a stall happens by itself)
 

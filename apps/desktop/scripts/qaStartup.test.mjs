@@ -124,3 +124,98 @@ test('the runner\'s limit is longer than the worst case of its driver (it must n
   assert.ok(runnerMinutes(3) * 60_000 > 3 * (START_LIMITS.totalMs + START_LIMITS.closeMs));
   assert.deepEqual([START_LIMITS.firstLineMs, START_LIMITS.backendSpawnMs, START_LIMITS.backendReadyMs, START_LIMITS.windowMs, START_LIMITS.totalMs], [90_000, 90_000, 15_000, 120_000, 300_000]);
 });
+
+// ---- the end of a start, from the application's own log ----
+
+const endLine = (fields) => JSON.stringify({ t: '2026-12-12T16:30:00.000Z', up: 1, pid: 1, c: 'main', v: '1.2.0', ...fields });
+
+test('shutdownFacts: a backend that stopped on request by itself with exit code 0, and the application\'s own list of its processes', async () => {
+  const { shutdownFacts, describeBackendStop } = await import('./qaStartup.mjs');
+  const facts = shutdownFacts([
+    endLine({ p: 'BACKEND_CHILD', s: 'INFO', event: 'spawned', childPid: 2520 }),
+    endLine({ p: 'APP_QUIT', s: 'START' }),
+    endLine({ p: 'APP_PROCESSES', s: 'INFO', event: 'at-quit', processes: '14320:Browser,2520:Utility:DS1TR backend,777:GPU,888:Utility:Network Service' }),
+    endLine({ c: 'backend', p: 'BACKEND_SHUTDOWN', s: 'INFO', event: 'requested', reason: 'shell-request', activeRequests: 1 }),
+    endLine({ c: 'backend', p: 'BACKEND_SHUTDOWN', s: 'INFO', event: 'closed', ms: 31, interruptedRequests: 0, endedChildren: 0 }),
+    endLine({ p: 'BACKEND_STOP', s: 'INFO', event: 'ended', graceful: true, forced: false, code: 0, ms: 40 }),
+    endLine({ p: 'APP_QUIT', s: 'DONE' }),
+    'not json',
+  ].join('\n'));
+  assert.deepEqual(facts.backendStop, { event: 'ended', graceful: true, forced: false, code: 0 });
+  assert.deepEqual(facts.backendClosed, { interruptedRequests: 0, endedChildren: 0, ms: 31 });
+  assert.deepEqual(facts.processes, [{ pid: 14320, type: 'Browser', name: '' }, { pid: 2520, type: 'Utility', name: 'DS1TR backend' }, { pid: 777, type: 'GPU', name: '' }, { pid: 888, type: 'Utility', name: 'Network Service' }]);
+  assert.deepEqual(facts.quit, { started: true, done: true });
+  assert.equal(facts.backendPid, 2520);
+  assert.deepEqual(facts.failures, []);
+  assert.deepEqual(describeBackendStop(facts), { ok: true, detail: 'exit code 0' });
+});
+
+test('describeBackendStop: a forced end, a non-zero exit code, a stop without the backend\'s own record and a log without any record are all NOT a correct stop', async () => {
+  const { shutdownFacts, describeBackendStop } = await import('./qaStartup.mjs');
+  // the E06 cycles 1 and 2: the request was logged by the backend, "closed" never was, and the shell ended the process tree after its grace time
+  const forced = shutdownFacts([
+    endLine({ c: 'backend', p: 'BACKEND_SHUTDOWN', s: 'INFO', event: 'requested' }),
+    endLine({ p: 'BACKEND_STOP', s: 'FAIL', event: 'forced', forced: true, graceMs: 3000 }),
+    endLine({ p: 'BACKEND_STOP', s: 'FAIL', event: 'forced-done', forced: true }),
+    endLine({ p: 'CHILD_PROCESS_GONE', s: 'FAIL', type: 'Utility', reason: 'killed', name: 'DS1TR backend' }),
+  ].join('\n'));
+  assert.equal(describeBackendStop(forced).ok, false);
+  assert.match(describeBackendStop(forced).detail, /ENDED BY FORCE/u);
+  assert.deepEqual(forced.failures.map((entry) => entry.p), ['BACKEND_STOP', 'BACKEND_STOP', 'CHILD_PROCESS_GONE']);
+  // a later "ended" line never hides a forced end (two starts in one user data folder)
+  const hidden = shutdownFacts([endLine({ p: 'BACKEND_STOP', s: 'FAIL', event: 'forced', forced: true }), endLine({ p: 'BACKEND_STOP', s: 'INFO', event: 'ended', graceful: true, forced: false, code: 0 })].join('\n'));
+  assert.equal(describeBackendStop(hidden).ok, false);
+  const code = shutdownFacts(endLine({ p: 'BACKEND_STOP', s: 'FAIL', event: 'ended', graceful: false, forced: false, code: 1 }));
+  assert.match(describeBackendStop(code).detail, /exit code 1/u);
+  const silent = shutdownFacts(endLine({ p: 'BACKEND_STOP', s: 'INFO', event: 'ended', graceful: true, forced: false, code: 0 }));
+  assert.match(describeBackendStop(silent).detail, /no record of a controlled stop/u);
+  assert.match(describeBackendStop(shutdownFacts('')).detail, /no record of how its backend stopped/u);
+  assert.match(describeBackendStop(shutdownFacts(null)).detail, /no record/u);
+  const cut = shutdownFacts([endLine({ c: 'backend', p: 'BACKEND_SHUTDOWN', s: 'INFO', event: 'closed', ms: 1500, interruptedRequests: 2, endedChildren: 1 }), endLine({ p: 'BACKEND_STOP', s: 'INFO', event: 'ended', graceful: true, forced: false, code: 0 })].join('\n'));
+  assert.deepEqual(describeBackendStop(cut), { ok: true, detail: 'exit code 0; 2 request(s) were cut at the stop' });
+});
+
+test('a clean end of a child process is not a fault of the start; an unclean one is', () => {
+  const clean = parseStartupLog(endLine({ p: 'CHILD_PROCESS_GONE', s: 'INFO', type: 'Utility', reason: 'clean-exit' }));
+  assert.deepEqual(clean.faults, []);
+  const crashed = parseStartupLog(endLine({ p: 'CHILD_PROCESS_GONE', s: 'FAIL', type: 'GPU', reason: 'crashed' }));
+  assert.deepEqual(crashed.faults.map((fault) => fault.p), ['CHILD_PROCESS_GONE']);
+});
+
+test('the driver\'s worst case counts the wait at the launch gate, the confirmation of the end and the wait for the security product\'s scans, for EVERY start', async () => {
+  const { MIN_GAP_MS, SCAN_SETTLE_MS } = await import('./qaLaunchGate.mjs');
+  assert.ok(driverWorstCaseMs(1) >= MIN_GAP_MS + SCAN_SETTLE_MS + START_LIMITS.endConfirmMs + START_LIMITS.totalMs + START_LIMITS.closeMs);
+  assert.equal(driverWorstCaseMs(3), 3 * driverWorstCaseMs(1));
+  assert.ok(runnerMinutes(3) * 60_000 > driverWorstCaseMs(3));
+});
+
+// ---------------------------------------------------------------- the observation before the close request
+test('requestFacts pairs the backend\'s own request records by process and number', async () => {
+  const { requestFacts } = await import('./qaStartup.mjs');
+  const row = (fields) => JSON.stringify({ t: '2026-12-12T10:00:00.000Z', c: 'backend', p: 'REQUEST', ...fields });
+  const text = [row({ pid: 7, s: 'START', route: '/api/game/detect', n: 1 }), row({ pid: 7, s: 'DONE', route: '/api/game/detect', n: 1 }), row({ pid: 7, s: 'START', route: '/api/runs/list', n: 2 }), JSON.stringify({ c: 'main', p: 'REQUEST', s: 'START', pid: 1, n: 9 }), 'not json'].join('\n');
+  assert.deepEqual(requestFacts(text), { started: 2, done: 1, open: [{ route: '/api/runs/list', n: 2 }] });
+  assert.deepEqual(requestFacts(null), { started: 0, done: 0, open: [] });
+});
+
+test('describeUse: a complete, answering interface with finished requests passes every line; each defect fails its own line', async () => {
+  const { describeUse } = await import('./qaStartup.mjs');
+  const ui = { readyState: 'complete', shell: true, main: true, mainChildren: 2, buttons: 9, textLength: 700, startupError: false, apiRequests: 3 };
+  const good = { samples: [{ atMs: 2_000, answerMs: 30, ui, backend: true }, { atMs: 4_000, answerMs: 45, ui, backend: true }], requests: { started: 1, done: 1, open: [] }, quiet: true, observedMs: 20_000 };
+  const verdict = (overrides) => describeUse({ ...good, ...overrides }).map((entry) => entry.ok);
+  assert.deepEqual(verdict({}), [true, true, true, true]);
+  assert.deepEqual(verdict({ endedDuring: 1 }), [false, true, true, true]);
+  assert.deepEqual(verdict({ samples: [] }), [false, false, false, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, shell: false }, backend: true }] }), [true, false, true, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, readyState: 'loading' }, backend: true }] }), [true, false, true, true]);
+  assert.deepEqual(verdict({ samples: [{ atMs: 2_000, answerMs: 30, ui, backend: false }] }), [true, true, false, true]);
+  assert.deepEqual(verdict({ requests: { started: 2, done: 1, open: [{ route: '/api/x', n: 2 }] } }), [true, true, true, false]);
+  assert.deepEqual(verdict({ quiet: false }), [true, true, true, false]);
+  assert.deepEqual(verdict({ requests: { started: 0, done: 0, open: [] }, samples: [{ atMs: 2_000, answerMs: 30, ui: { ...ui, apiRequests: 0 }, backend: true }] }), [true, true, true, false], 'an interface that asked the backend nothing is not "finished"');
+  assert.match(describeUse(good)[0].detail, /2 looks, the slowest answer took 45 ms/u);
+});
+
+test('the runner\'s limit covers the longest observation of every cycle', async () => {
+  const { driverWorstCaseMs, START_LIMITS: limits } = await import('./qaStartup.mjs');
+  assert.equal(driverWorstCaseMs(1, limits) - driverWorstCaseMs(1, { ...limits, dwellMaxMs: 0 }), limits.dwellMaxMs);
+});

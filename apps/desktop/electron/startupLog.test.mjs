@@ -75,7 +75,7 @@ test('the main process: the boot module is first, one instance per user data fol
   assert.ok(main.indexOf('requestSingleInstanceLock') < main.indexOf('app.whenReady()'), 'the lock is taken before any startup work is registered');
   assert.equal((main.match(/app\.whenReady\(\)/gu) ?? []).length, 1);
   assert.match(main, /let backendStarting: Promise<void> \| null = null;[\s\S]*launchBackend\(\)\.finally/u, 'concurrent start requests join one start');
-  assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'the backend has exactly one spawn site');
+  assert.equal((main.match(/utilityProcess\.fork\(/gu) ?? []).length, 1, 'the backend has exactly one launch site');
   assert.equal((main.match(/[^n] launchBackend\(\)|= launchBackend\(\)|launchBackend\(\)\.finally/gu) ?? []).length, 1, 'launchBackend is only called from the single-flight wrapper');
   assert.doesNotMatch(main, /armCursorHelperAfterStart|cursorHelper|createCursorHelper/u, 'no helper is armed or created by the start');
   const boot = readFileSync(path.join(electronDir, 'startupBoot.ts'), 'utf8');
@@ -125,9 +125,12 @@ test('backend start: what counts as retryable', () => {
 
 test('the main process starts the backend only through the bounded retry, one attempt at a time', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
-  assert.equal((main.match(/spawn\(process\.execPath/gu) ?? []).length, 1, 'one spawn site');
+  assert.equal((main.match(/utilityProcess\.fork\(/gu) ?? []).length, 1, 'one launch site');
+  // A process creation that security software holds must never block the main thread while the application starts (docs/DECISIONS.md): the backend is a utility process, never a synchronous spawn of the executable.
+  assert.doesNotMatch(main, /spawn(Sync)?\(process\.execPath|ELECTRON_RUN_AS_NODE: '1'|execFileSync|execSync|spawnSync/u, 'no synchronous or run-as-Node start of the executable');
+  assert.match(main, /child\.once\('spawn', \(\) => \{[\s\S]*?BACKEND_LISTEN_LIMIT_MS\);\n    \}\);/u, 'the listen limit starts when the process exists, not when the launch is requested');
   assert.match(main, /startWithRetry\(\{\n\s+attempt: spawnBackendOnce,/u);
-  assert.match(main, /async function spawnBackendOnce[\s\S]*?await stopBackend\(\);[\s\S]*?const child = spawn\(process\.execPath/u, 'the previous child is stopped before the next is spawned');
+  assert.match(main, /async function spawnBackendOnce[\s\S]*?await stopBackend\('restart'\);[\s\S]*?const child = utilityProcess\.fork\(entry/u, 'the previous child is stopped before the next is started');
   assert.equal((main.match(/spawnBackendOnce/gu) ?? []).length, 2, 'the attempt function is only referenced by the retry wrapper (plus its own definition)');
   assert.match(main, /output = \(output \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup output is bounded');
   assert.match(main, /errors = \(errors \+ chunk\.toString\(\)\)\.slice\(-4096\)/u, 'startup errors are bounded');
@@ -185,7 +188,7 @@ test('executable identity: classification, streamed SHA-256, and a hash cache ke
 test('the main process records the stages of a backend start separately, the commit figures, and the deferred executable hash', () => {
   const main = readFileSync(path.join(electronDir, 'main.ts'), 'utf8').replace(/\r\n/gu, '\n');
   assert.match(main, /const logTiming = \(outcome: string\): void => breadcrumb\('BACKEND_TIMING'[^\n]*spawnCallMs[^\n]*spawnEventMs[^\n]*firstOutputMs[^\n]*totalMs/u);
-  assert.match(main, /child\.once\('spawn', \(\) => \{ timing\.spawnEventMs = Date\.now\(\) - began; \}\);/u);
+  assert.match(main, /child\.once\('spawn', \(\) => \{\n      timing\.spawnEventMs = Date\.now\(\) - began;/u, 'the time until the process exists is measured at its spawn event');
   assert.match(main, /\.\.\.memorySnapshot\(\) \};\n    \} \}\);/u, 'every heartbeat carries the memory snapshot');
   assert.match(main, /breadcrumb\('STARTUP_COMPLETE', 'INFO', \{[^\n]*\.\.\.memorySnapshot\(\) \}\);/u);
   assert.match(main, /setTimeout\(\(\) => \{ void recordExecutableIdentity\(\)[^\n]*\}, 3000\)\.unref\(\);/u, 'hashing waits until the start has completed');
@@ -234,4 +237,37 @@ test('the Setup installer does not start the application when it finishes', () =
   const nexus = readFileSync(path.join(electronDir, '..', 'electron-builder.nexus.yml'), 'utf8');
   assert.match(nexus, /^extends: electron-builder\.yml$/mu, 'the Nexus configuration inherits it');
   assert.doesNotMatch(nexus, /runAfterFinish/u);
+});
+
+// ---- stopping the backend (docs/ARCHITECTURE.md, "Stopping the backend") ----
+
+test('the application stops in a fixed order: processes written down, the interface closed, the backend stopped, then quit', async () => {
+  const main = await readFile(new URL('./main.ts', import.meta.url), 'utf8');
+  const quit = /app\.on\('before-quit', \(event\) => \{([\s\S]*?)\n\}\);/u.exec(main)?.[1] ?? '';
+  const order = ["breadcrumb('APP_QUIT', 'START')", "breadcrumb('APP_PROCESSES'", 'window.destroy()', "stopBackend('quit')", 'app.quit()'].map((needle) => quit.indexOf(needle));
+  assert.ok(order.every((index) => index >= 0), `every step is there (${order.join(', ')})`);
+  assert.deepEqual([...order].sort((x, y) => x - y), order, 'in this order');
+  assert.match(quit, /void stopBackend\('quit'\)\.finally\(\(\) => \{ breadcrumb\('APP_QUIT', 'DONE'\); app\.quit\(\); \}\)/u, 'the application quits only after the backend stop has ended');
+  assert.match(main, /app\.on\('window-all-closed', \(\) => \{[\s\S]{0,200}if \(!quitting && process\.platform !== 'darwin'\) app\.quit\(\);/u, 'closing the windows during the stop does not quit before the backend has ended');
+});
+
+test('a forced end of the backend is never quiet: it is a FAIL record, and the grace is a named limit that is shorter than nothing it hides', async () => {
+  const main = await readFile(new URL('./main.ts', import.meta.url), 'utf8');
+  const stop = /async function stopBackend\(reason: string\): Promise<void> \{([\s\S]*?)\n\}\n/u.exec(main)?.[1] ?? '';
+  assert.match(main, /const BACKEND_STOP_GRACE_MS = 3_000;/u, 'the grace was not raised to cover a slow stop');
+  assert.match(stop, /child\.postMessage\('shutdown'\)/u);
+  assert.match(stop, /breadcrumb\('BACKEND_STOP', clean \? 'INFO' : 'FAIL', \{ event: 'ended'[^}]*graceful: clean, forced: false, code: ended\.code/u, 'an end on request is clean only with exit code 0');
+  assert.match(stop, /breadcrumb\('BACKEND_STOP', 'FAIL', \{ event: 'forced'[^}]*forced: true/u);
+  assert.ok(stop.indexOf("event: 'forced'") < stop.indexOf("execFile('taskkill'"), 'the forced end is written down before it is done');
+  assert.match(stop, /desktopLog\.write\('error', [^\n]*'BACKEND_STOP_FORCED'\)/u);
+  assert.match(stop, /if \(phase === 'launching'\) breadcrumb\('BACKEND_STOP', 'INFO', \{ event: 'launch-abandoned', reason \}\)/u, 'a launch that is given up is recorded');
+  assert.match(main, /if \(abandoned \|\| backend !== child\) \{[\s\S]{0,400}breadcrumb\('BACKEND_CHILD', 'INFO', \{ event: 'abandoned'[\s\S]{0,200}child\.kill\(\);/u, 'a process nobody waits for is ended as soon as it exists, on record');
+});
+
+test('every end of a child process is recorded; only an end Chromium reports as clean is not a failure', async () => {
+  const main = await readFile(new URL('./main.ts', import.meta.url), 'utf8');
+  const handler = /app\.on\('child-process-gone', \(_event, details\) => \{([\s\S]*?)\n\}\);/u.exec(main)?.[1] ?? '';
+  assert.match(handler, /breadcrumb\('CHILD_PROCESS_GONE', details\.reason === 'clean-exit' \? 'INFO' : 'FAIL'/u);
+  assert.doesNotMatch(handler, /\breturn\b/u, 'no event is skipped');
+  assert.match(handler, /stopRequested:/u);
 });

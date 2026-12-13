@@ -48,8 +48,9 @@ test('the watcher, its tests and the helper project no longer exist', () => {
 test('the application has no startup or periodic tasklist.exe: the main process never lists processes', () => {
   const main = readFileSync(path.join(here, 'main.ts'), 'utf8');
   assert.doesNotMatch(main.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/^\s*\/\/.*$/gmu, ''), /tasklist|createGameProcessProbe/u);
-  // The only process creations left in the main process: the backend, the game launch the person asked for, and taskkill when the backend does not stop by itself.
-  assert.equal((main.match(/\bspawn\(/gu) ?? []).length, 2);
+  // The only process creations left in the main process: the backend (a utility process), the game launch the person asked for, and taskkill when the backend does not stop by itself.
+  assert.equal((main.match(/\butilityProcess\.fork\(/gu) ?? []).length, 1);
+  assert.equal((main.match(/\bspawn\(/gu) ?? []).length, 1);
   assert.deepEqual([...main.matchAll(/execFile\('([^']+)'/gu)].map((match) => match[1]), ['taskkill']);
 });
 

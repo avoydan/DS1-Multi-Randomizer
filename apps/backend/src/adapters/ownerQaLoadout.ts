@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import type { ChildProcess, SpawnOptions } from 'node:child_process';
+import { rememberChild } from '../core/childRegistry.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +40,7 @@ export async function applyOwnerQaLoadout(
   let child: ChildProcess;
   try {
     child = (options.spawnProcess ?? spawn)(dotnet, commandArgs, { stdio: ['ignore', 'pipe', 'pipe'] });
+    rememberChild(child);
   } catch (error) {
     return { ok: false, code: 'OWNER_QA_TOOL_MISSING', message: error instanceof Error ? error.message : String(error), stdout: '', stderr: '' };
   }

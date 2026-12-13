@@ -28,9 +28,12 @@ import { fogConnectionsForEntry, fogHintsStateFor, fogHostLogFor } from './core/
 import { appliedWorld } from './core/appliedWorld.js';
 import { hasRunFolders, migrateRuns, purgeFailedRun, sealGeneratedRun, SEALED_RAW_SPOILER_FILE_NAME } from './core/runSpoilerFiles.js';
 import { awaitKeyHandoff, SpoilerStorage } from './core/spoilerStorage.js';
+import { parentChannel } from './core/parentChannel.js';
 import { SpoilerIntegrity, worldKeyOf } from './core/spoilerIntegrity.js';
 import { manifestTextWithoutPlacementAreas, withoutPlacementAreas } from './core/manifestRedaction.js';
 import { backendBoot, breadcrumb, trackRequest } from './core/breadcrumb.js';
+import { endChildren } from './core/childRegistry.js';
+import { installShutdown } from './core/gracefulShutdown.js';
 import { internalQaEnabled } from './core/internalQa.js';
 import { persistSolverWitness, solverRouteAvailableFor, solverRouteForEntry } from './core/solverWitnessStore.js';
 import { AppLogger, LOG_STAGES, type LogLevel, type LogStage } from './core/appLog.js';
@@ -60,7 +63,8 @@ const generationDependencies = {
 const runRoot = path.join(defaultStateRoot(), 'runs');
 // Protected spoiler storage (docs/HINT_SHEET.md): the installation key arrives from the desktop shell over the private IPC channel (never from a file, an argument or the environment of a
 // packaged build). Without it nothing spoiler-bearing is written or read; worlds still generate and apply.
-const spoilerStorage = new SpoilerStorage(awaitKeyHandoff(process, process.env, process.env.DS1TR_RUNTIME_ROOT));
+const shellChannel = parentChannel(process);
+const spoilerStorage = new SpoilerStorage(awaitKeyHandoff(shellChannel, process.env, process.env.DS1TR_RUNTIME_ROOT));
 // Spoiler Integrity (docs/HINT_SHEET.md): which worlds this installation has revealed, keyed by Seed Code, in a sealed ledger of its own that no history cleanup touches.
 const spoilerIntegrity = new SpoilerIntegrity(defaultStateRoot(), {
   storage: spoilerStorage,
@@ -142,6 +146,8 @@ backendBoot();
 const BREADCRUMB_ROUTES: ReadonlySet<string> = new Set(['/api/installation/validate', '/api/game/detect', '/api/game/state', '/api/pipeline/plan']);
 
 const server = http.createServer(async (req, res) => {
+  // A backend that is stopping takes no new work (docs/ARCHITECTURE.md, "Stopping the backend").
+  if (shutdown.refuse(res)) return;
   // The packaged renderer has a null file origin; Vite uses its local dev origin.
   // Reject ordinary web pages before they can call game-mutating endpoints.
   const origin = req.headers.origin;
@@ -577,6 +583,16 @@ server.listen(PORT, HOST, () => {
   breadcrumb('BACKEND_LISTENING', 'INFO', { port: typeof address === 'object' && address ? address.port : PORT });
   console.log(`[backend] http://${HOST}:${typeof address === 'object' && address ? address.port : PORT}`);
 });
-process.on('message', (message) => {
-  if (message === 'shutdown') server.close(() => process.exit(0));
+/** The one stop path: no new work, requests in flight finish or are cut after a fixed limit, helper processes are ended, exit code 0. Every step leaves a record; a stop that cut work says so. */
+const shutdown = installShutdown(server, {
+  log: (event, fields) => breadcrumb('BACKEND_SHUTDOWN', 'INFO', { event, ...fields }),
+  exit: (code) => process.exit(code),
+  endChildren,
 });
+const onShellMessage = (message: unknown): void => {
+  if (message !== 'shutdown') return;
+  // The channel has done its last job: nothing more is read from it.
+  shellChannel.off?.('message', onShellMessage);
+  shutdown.begin('shell-request');
+};
+shellChannel.on('message', onShellMessage);
